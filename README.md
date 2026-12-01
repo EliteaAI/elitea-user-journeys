@@ -15,12 +15,16 @@ latest evidence and history.
 | Path | What | Kept |
 |---|---|---|
 | `MAPPING.md` | the cross-feature status map (generated) | latest |
-| `journeys/<feature>.md` | the journeys: goal, steps, old app observed vs NG expected, controls, fixture plan | latest |
-| `specs/<feature>/` | one playwright-cli spec per journey (`jN-<slug>.js`), its helpers and runner | latest |
-| `evidence/<feature>/<slug>.json` | latest run of the journey: steps, checks, defects, verdict, links to its video/screenshots | latest |
-| `reports/<feature>/<date>-<qa>.md` | every round's report: verdicts, defects with root cause, parity differences | all |
-| `history/runs.jsonl`, `history/<feature>.md` | every published run of every journey: date, QA, env, build, verdicts, defects | all |
-| Release `evidence-<feature>` | videos and screenshots, **latest run only** (`<slug>-<step>.png`, `<slug>-<VERDICT>.webm`, `ctrl-*`, `old-*` = old app) | latest |
+| `journeys/<area>/<ID>-<slug>.md` | one journey per file: front matter (id, title, priority, area, spec, old status, TMS cases), goal, steps (old app observed vs NG expected), control | latest |
+| `journeys/<area>/README.md` | the area's journey index and why these journeys were chosen | latest |
+| `specs/<area>/` | one playwright-cli spec per journey (`jN-<slug>.js`), its helpers and runner | latest |
+| `reports/<area>/<date>-<qa>.md` | every round's report: verdicts, defects with root cause, parity differences | all |
+| `evidence/<area>/<ID>.json` | latest run of the journey: steps, checks, defects, verdict, links to its video/screenshots | latest |
+| `history/runs.jsonl`, `history/<area>.md` | every published run of every journey: date, QA, env, build, verdicts, defects | all |
+| Release `evidence-<area>` | videos and screenshots, **latest run only** (`<ID>-<step>.png`, `<ID>-<VERDICT>.webm`, `ctrl-*`, `old-*` = old app) | latest |
+
+`journeys/`, `specs/`, `reports/` and `evidence/` use the same `<area>/` folders (`skill`, `agent`, …). A journey's ID
+(`UJ-<AREA>-NNN`) never changes and is never reused. Priority 1 = core business value, 2 = important, 3 = edge.
 
 Binaries never go into git. Only the latest run's binaries are kept, so the repo stays small. Statuses and reports
 are kept for every run.
@@ -35,6 +39,6 @@ are kept for every run.
 
 ## Re-run a journey
 
-See `specs/<feature>/README.md`. In short: open a logged-in playwright-cli session on the NG env, then run
-`./run.sh check && ./run.sh N` from `specs/<feature>/`. Each spec seeds its own fixtures. A defect-tagged check
+See `specs/<area>/README.md`. In short: open a logged-in playwright-cli session on the NG env, then run
+`./run.sh check && ./run.sh N` from `specs/<area>/`. Each spec seeds its own fixtures. A defect-tagged check
 prints `known Dn: not reproduced` once the defect is fixed.

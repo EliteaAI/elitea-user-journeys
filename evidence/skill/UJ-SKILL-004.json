@@ -1,0 +1,126 @@
+{
+ "spec": "specs/skill/j4-model-chat-skill.js",
+ "run": "12011212",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the skill (API)",
+   "ok": true,
+   "at": "091238",
+   "shot": "evidence/j4-0.png",
+   "ms": 5069
+  },
+  {
+   "n": "1",
+   "title": "Open a new model chat",
+   "ok": true,
+   "at": "091243",
+   "shot": "evidence/j4-1.png",
+   "ms": 6678
+  },
+  {
+   "n": "2",
+   "title": "Type ~ and pick the skill",
+   "ok": true,
+   "at": "091250",
+   "shot": "evidence/j4-2.png",
+   "ms": 7102
+  },
+  {
+   "n": "3",
+   "title": "Send and read the reply",
+   "ok": true,
+   "at": "091257",
+   "shot": "evidence/j4-3.png",
+   "ms": 17278
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the composer is shown, no agent in the chat",
+   "ok": true,
+   "observed": "/app/chat"
+  },
+  {
+   "step": "2",
+   "name": "the picked skill shows in the composer",
+   "ok": true,
+   "observed": "qa5-release-notes-12011212"
+  },
+  {
+   "step": "3",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "84"
+   }
+  },
+  {
+   "step": "3",
+   "name": "the reply follows the skill: \"What changed\" heading",
+   "ok": true,
+   "observed": "What changed\nFixed login timeout issues to improve sign-in reliability.\nAdded dark mode support for a more comfortable viewing experience.\n\nRef: REL-12011212"
+  },
+  {
+   "step": "3",
+   "name": "the reply ends with this run's marker",
+   "ok": true,
+   "observed": "What changed\nFixed login timeout issues to improve sign-in reliability.\nAdded dark mode support for a more comfortable viewing experience.\n\nRef: REL-12011212"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "qa5-release-notes-12011212": {
+   "kind": "skill",
+   "id": "21",
+   "versions": [
+    {
+     "name": "base",
+     "id": "27"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-SKILL-004",
+ "slug": "model-chat-skill",
+ "n": 4,
+ "title": "Use a skill in chat without an agent",
+ "priority": "1",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-01",
+  "qa": "aliaksandr-valadzko",
+  "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
+  "report": "reports/skill/2026-12-01-aliaksandr-valadzko.md"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-004-model-chat-skill.md",
+ "assets": [
+  "UJ-SKILL-004-0.png",
+  "UJ-SKILL-004-1.png",
+  "UJ-SKILL-004-2.png",
+  "UJ-SKILL-004-3-reply.png",
+  "UJ-SKILL-004-3.png",
+  "UJ-SKILL-004-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-0.png",
+  "UJ-SKILL-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-1.png",
+  "UJ-SKILL-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-2.png",
+  "UJ-SKILL-004-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-3-reply.png",
+  "UJ-SKILL-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-3.png",
+  "UJ-SKILL-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-PASS.webm"
+ }
+}
