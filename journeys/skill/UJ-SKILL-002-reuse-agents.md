@@ -5,7 +5,7 @@ priority: "1"
 area: "skill"
 feature: "skills"
 round_journey: "J2"
-spec: "specs/skill/j2-reuse-agents.js"
+spec: "specs/skill/journeys/UJ-SKILL-002-reuse-agents.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -24,7 +24,7 @@ Priority **1** · old app **WORKS**
 | Old app path | Agent → Skills `+ Skill`; Test Agent; `~` mention; skill editor Save |
 | Old TMS / auto cases | ELITEA-1735, 1736, 1791, 4155; `test_agent_instructions_tilde_mention.py` |
 | NG app equivalent | Agent → Skills `+ Skill`; agent chat; `~` picker |
-| Spec | [`j2-reuse-agents.js`](../../specs/skill/j2-reuse-agents.js) · `./run.sh 2` from `specs/skill/` |
+| Spec | [`UJ-SKILL-002-reuse-agents.js`](../../specs/skill/journeys/UJ-SKILL-002-reuse-agents.js) · `./run.sh UJ-SKILL-002` from `specs/skill/` |
 | Evidence (latest run) | [UJ-SKILL-002 evidence](../../evidence/skill/UJ-SKILL-002.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 

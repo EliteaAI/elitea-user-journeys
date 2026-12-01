@@ -1,3 +1,4 @@
+// UJ-SKILL-002 — Reuse across agents, single source of truth · journey doc journeys/skill/UJ-SKILL-002-reuse-agents.md · run: ./run.sh UJ-SKILL-002
 // SPEC j2-reuse-agents — Attach one skill to two agents, use it, edit it once and see both agents change
 // Journey:  JOURNEYS.md J2 · feature skills · written 2026-12-01 by aliaksandr-valadzko
 // Repro:    ./run.sh 2            (./envcheck.sh first)

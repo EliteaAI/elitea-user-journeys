@@ -5,7 +5,7 @@ priority: "1"
 area: "skill"
 feature: "skills"
 round_journey: "J3"
-spec: "specs/skill/j3-versions.js"
+spec: "specs/skill/journeys/UJ-SKILL-003-versions.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -24,7 +24,7 @@ Priority **1** · old app **WORKS**
 | Old app path | Save As Version; card `base ⌄` → Versions → v2 |
 | Old TMS / auto cases | ELITEA-3289–3352, 2437, 1789; `test_skill_agent_version_selector.py`, `test_skill_version_set_default.py` |
 | NG app equivalent | version dropdown, New version, Compare, Set default; card version switch (promised by ng docs) |
-| Spec | [`j3-versions.js`](../../specs/skill/j3-versions.js) · `./run.sh 3` from `specs/skill/` |
+| Spec | [`UJ-SKILL-003-versions.js`](../../specs/skill/journeys/UJ-SKILL-003-versions.js) · `./run.sh UJ-SKILL-003` from `specs/skill/` |
 | Evidence (latest run) | [UJ-SKILL-003 evidence](../../evidence/skill/UJ-SKILL-003.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 

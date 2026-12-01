@@ -1,3 +1,4 @@
+// UJ-SKILL-005 — Share & distribute · journey doc journeys/skill/UJ-SKILL-005-share.md · run: ./run.sh UJ-SKILL-005
 // SPEC j5-share — Share a skill: export → import elsewhere; publish → Marketplace → add to another agent → unpublish
 // Journey:  JOURNEYS.md J5 · feature skills · written 2026-12-01 by aliaksandr-valadzko
 // Repro:    ./run.sh 5            (./envcheck.sh first)

@@ -1,45 +1,48 @@
-# skills (new app): journey repro specs
+# skill: journey specs (Elitea NG)
 
-Each `specs/jN-*.js` file replays one user journey from `JOURNEYS.md` in the new Elitea app, through playwright-cli.
-`REPORT.md` holds the verdicts and defects of the round that wrote the specs (2026-12-01, aliaksandr-valadzko, https://demo.elitea.ai project 15).
+Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-01 (aliaksandr-valadzko) on
+https://demo.elitea.ai project 15.
 
-## Re-run a case
+## Layout
+
+| Path | What |
+|---|---|
+| `journeys/<ID>-<slug>.js` | one spec per journey; the name is the journey's ID in [`journeys/skill/`](../../journeys/skill/) |
+| `controls/ctrl-*.js` | control runs that isolate a defect (not journeys) |
+| `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
+| `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
+| `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
+| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+
+## Re-run a journey
 
 1. Have playwright-cli: `npx @playwright/cli --version` (0.1.25 or later).
-2. Open the browser session and log in **yourself**. The specs never type credentials.
+2. Open the browser session and log in **yourself** (the specs never type credentials):
+   `npx @playwright/cli -s=demo open https://demo.elitea.ai --persistent --headed --browser=chrome`
+3. From this folder:
    ```bash
-   npx @playwright/cli -s=demo open https://demo.elitea.ai --persistent --headed --browser=chrome
+   harness/envcheck.sh      # env up, session logged in, project reachable
+   ./run.sh check           # syntax gate
+   ./run.sh UJ-SKILL-001   # → evidence/UJ-SKILL-001-<VERDICT>.webm, UJ-SKILL-001-<step>.png, UJ-SKILL-001.json
    ```
-3. Run it from this folder:
-   ```bash
-   ./envcheck.sh          # env up, session logged in, project reachable
-   ./run.sh check         # syntax gate
-   ./run.sh 4             # replay journey 4 → evidence/j4-<VERDICT>.webm, j4-<step>.png, j4.json
-   ```
-   For another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 4`. That session must be logged in there.
+   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
-Each spec creates its own fixtures in step 0, with names ending in the run stamp, so a run never depends on an
-earlier one. A spec's header lists what the project must already have (for example a chat model).
-
-## Read the result
-
-| Verdict | Meaning |
-|---------|---------|
-| PASS | the journey works as JOURNEYS.md expects |
-| KNOWN | only checks tagged with a known defect failed (`[Dn]` in the output): that defect still reproduces |
-| FAIL | something else broke: open the PNG of the failing step, then the video |
-| ENV | the env was down or unstable; nothing was judged |
-| LOGIN | the session is logged out; log in and re-run |
-
-Once a defect is fixed, the output line `known Dn: not reproduced` shows it.
+Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
+defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
 
 ## Journeys
 
-| N | Spec | Journey | Last verdict | Known defects |
-|---|------|---------|--------------|---------------|
-| 1 | `specs/j1-author-prove.js` | Author & prove a skill | KNOWN | D1, D2 |
-| 2 | `specs/j2-reuse-agents.js` | Reuse across agents | PASS | — |
-| 3 | `specs/j3-versions.js` | Evolve with versions | KNOWN | D3 |
-| 4 | `specs/j4-model-chat-skill.js` | Skill in a model chat | PASS | — |
-| 5 | `specs/j5-share.js` | Export/import/publish/Marketplace | PASS | — |
-| ctrl | `specs/ctrl-j3-v2-pinned-api.js` (`./run.sh ctrl-j3-v2-pinned-api`) | D3 control: v2 pinned over the API | needs agent 28 | — |
+| ID | Journey | Priority | Spec | Run | Latest evidence |
+|---|---|---|---|---|---|
+| [UJ-SKILL-001](../../journeys/skill/UJ-SKILL-001-author-prove.md) | Author & prove a skill | 1 | [`UJ-SKILL-001-author-prove.js`](journeys/UJ-SKILL-001-author-prove.js) | `./run.sh UJ-SKILL-001` | [evidence](../../evidence/skill/UJ-SKILL-001.md) |
+| [UJ-SKILL-002](../../journeys/skill/UJ-SKILL-002-reuse-agents.md) | Reuse across agents, single source of truth | 1 | [`UJ-SKILL-002-reuse-agents.js`](journeys/UJ-SKILL-002-reuse-agents.js) | `./run.sh UJ-SKILL-002` | [evidence](../../evidence/skill/UJ-SKILL-002.md) |
+| [UJ-SKILL-003](../../journeys/skill/UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | [`UJ-SKILL-003-versions.js`](journeys/UJ-SKILL-003-versions.js) | `./run.sh UJ-SKILL-003` | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
+| [UJ-SKILL-004](../../journeys/skill/UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | [`UJ-SKILL-004-model-chat-skill.js`](journeys/UJ-SKILL-004-model-chat-skill.js) | `./run.sh UJ-SKILL-004` | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
+| [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) | Share & distribute | 1 | [`UJ-SKILL-005-share.js`](journeys/UJ-SKILL-005-share.js) | `./run.sh UJ-SKILL-005` | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
+
+## Controls
+
+| Spec | Run |
+|---|---|
+| [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |

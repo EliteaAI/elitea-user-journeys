@@ -2,7 +2,7 @@
 # envcheck.sh — is the browser session open, on the new app, logged in, and is the API answering?
 # One try + 2 retries 20 s apart. Exit 0 = OK, 4 = needs login (ask the user), 3 = env down (STOP, tell the user),
 # 5 = no browser session (open one: ./pw open <BASE> --persistent --headed, then ask the user to log in).
-cd "$(dirname "$0")"; [ -f round.env ] && . ./round.env
+cd "$(dirname "$0")"; if [ -f round.env ]; then . ./round.env; elif [ -f ../round.env ]; then . ../round.env; fi
 BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; PW_SESSION="${RUN_SESSION:-${PW_SESSION:-demo}}"
 if ! npx @playwright/cli list 2>/dev/null | grep -q "^- ${PW_SESSION:-demo}:"; then
   echo "NO_SESSION: playwright-cli session '${PW_SESSION:-demo}' is not open"

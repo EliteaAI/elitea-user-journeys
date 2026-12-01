@@ -5,7 +5,7 @@ priority: "1"
 area: "skill"
 feature: "skills"
 round_journey: "J1"
-spec: "specs/skill/j1-author-prove.js"
+spec: "specs/skill/journeys/UJ-SKILL-001-author-prove.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -24,7 +24,7 @@ Priority **1** · old app **WORKS**
 | Old app path | Skills → Add → New Skill; Test skill panel |
 | Old TMS / auto cases | ELITEA-2430, 4275, 4635; `test_skill_editor_test_button_execution.py` |
 | NG app equivalent | `/skills/create`; **Test skill** → `Try:` chat |
-| Spec | [`j1-author-prove.js`](../../specs/skill/j1-author-prove.js) · `./run.sh 1` from `specs/skill/` |
+| Spec | [`UJ-SKILL-001-author-prove.js`](../../specs/skill/journeys/UJ-SKILL-001-author-prove.js) · `./run.sh UJ-SKILL-001` from `specs/skill/` |
 | Evidence (latest run) | [UJ-SKILL-001 evidence](../../evidence/skill/UJ-SKILL-001.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 

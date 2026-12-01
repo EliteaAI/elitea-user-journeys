@@ -5,7 +5,7 @@ priority: "1"
 area: "skill"
 feature: "skills"
 round_journey: "J5"
-spec: "specs/skill/j5-share.js"
+spec: "specs/skill/journeys/UJ-SKILL-005-share.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -24,7 +24,7 @@ Priority **1** · old app **WORKS**
 | Old app path | ⋮ Export; Add → Import from file; ⋮ Publish |
 | Old TMS / auto cases | ELITEA-2438, 3749, 2602, 4194; `test_skill_export_import.py` |
 | NG app equivalent | ⋮ Export; List tab Import; Publish → `/marketplace`; Fork |
-| Spec | [`j5-share.js`](../../specs/skill/j5-share.js) · `./run.sh 5` from `specs/skill/` |
+| Spec | [`UJ-SKILL-005-share.js`](../../specs/skill/journeys/UJ-SKILL-005-share.js) · `./run.sh UJ-SKILL-005` from `specs/skill/` |
 | Evidence (latest run) | [UJ-SKILL-005 evidence](../../evidence/skill/UJ-SKILL-005.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 

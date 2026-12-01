@@ -3,6 +3,9 @@
 # recorded as one video, with a screenshot per step and a JSON result. Output is compact (✔/✘ lines).
 #   ./run.sh check              syntax-check every spec (no browser)
 #   ./run.sh 1 3                run specs/j1-*.js and specs/j3-*.js → evidence/jN-<VERDICT>.webm, jN-<step>.png, jN.json
+#   ./run.sh UJ-SKILL-001       published layout (elitea-user-journeys specs/<area>/): journeys/<ID>-*.js → evidence/<ID>…
+# Layouts: round folder = specs/jN-*.js, specs/ctrl-*.js, specs/lib/, tools next to run.sh;
+#          published     = journeys/<ID>-*.js, controls/ctrl-*.js, harness/lib/, tools in harness/ (detected by journeys/).
 #   ./run.sh diag <name>        run specs/diag-<name>.js without video → notes/diag-<name>.json (locator hunting; not a retry)
 #   ./run.sh list               specs with their last verdict
 #   ./run.sh export <dir>       copy the portable repro bundle to <dir>/<feature>/ (specs, runner, journeys, report, evidence)
@@ -13,18 +16,23 @@
 # 3 times (1 run + 2 retries) is refused unless FORCE=1 (the user's call).
 cd "$(dirname "$0")"
 [ -f round.env ] && . ./round.env
+if [ -d journeys ]; then SPECS=journeys; CTRL=controls; LIB=harness/lib; TOOLS=harness; else SPECS=specs; CTRL=specs; LIB=specs/lib; TOOLS=.; fi
 BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; SES="${RUN_SESSION:-${PW_SESSION:-demo}}"
 export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.sh / pw honour them too
 OUT="$PWD"; MAX_FAILS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
 shopt -s nullglob
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
-spec_of() { case "$1" in ctrl-*) [ -f "specs/$1.js" ] && echo "specs/$1.js"; return ;; esac; local f=(specs/j"$1"-*.js); [ ${#f[@]} -eq 1 ] && echo "${f[0]}"; }   # N → specs/jN-*.js; ctrl-<x> → specs/ctrl-<x>.js
+spec_of() {   # N → specs/jN-*.js · <ID> → journeys/<ID>-*.js · ctrl-<x> → <controls>/ctrl-<x>.js
+  case "$1" in ctrl-*) [ -f "$CTRL/$1.js" ] && echo "$CTRL/$1.js"; return ;; esac
+  local f; if [[ "$1" =~ ^[0-9]+$ ]]; then f=("$SPECS"/j"$1"-*.js); else f=("$SPECS"/"$1"-*.js); fi
+  [ ${#f[@]} -eq 1 ] && echo "${f[0]}"; }
+label_of() { case "$1" in ctrl-*|UJ-*) echo "$1" ;; *) echo "j$1" ;; esac; }   # evidence/<label>.json, <label>-<step>.png
 
 build() {  # build <spec> <label> <out.js>
   { echo 'async page => {'
     echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)' };"
-    cat specs/lib/_helpers.js specs/lib/_ng.js
+    cat "$LIB/_helpers.js" "$LIB/_ng.js"
     echo 'try {'; cat "$1"; echo; echo 'return finish();'; echo '} catch (e) { return crash(e); }'
     echo '}'; } > "$3"
 }
@@ -76,9 +84,11 @@ PY
 }
 
 case "$1" in
-  check) rc=0; for f in specs/j*.js specs/diag-*.js; do build "$f" jX "$TMP/chk.js"; syntax "$TMP/chk.js" || { echo "✘ $f"; rc=1; }; done
-         [ $rc -eq 0 ] && echo "syntax OK ($(ls specs/j*.js 2>/dev/null | wc -l | tr -d ' ') specs)"; exit $rc ;;
-  list)  for f in specs/j*.js; do n=$(basename "$f" .js); j=${n%%-*}
+  check) rc=0; S=("$SPECS"/*.js); [ "$SPECS" = specs ] && S=(specs/j*.js)
+         for f in "${S[@]}" "$CTRL"/ctrl-*.js specs/diag-*.js; do build "$f" jX "$TMP/chk.js"; syntax "$TMP/chk.js" || { echo "✘ $f"; rc=1; }; done
+         [ $rc -eq 0 ] && echo "syntax OK (${#S[@]} journey specs)"; exit $rc ;;
+  list)  S=("$SPECS"/*.js); [ "$SPECS" = specs ] && S=(specs/j*.js)
+         for f in "${S[@]}"; do n=$(basename "$f" .js); if [ "$SPECS" = specs ]; then j=${n%%-*}; else j=$(echo "$n" | grep -oE '^UJ-[A-Z0-9]+-[0-9]+'); fi
            v=$(python3 -c "import json;d=json.load(open('evidence/$j.json'));print(d.get('verdict'),d.get('run',''))" 2>/dev/null || echo "not run")
            echo "$n: $v"; done; exit ;;
   diag)  f="specs/diag-$2.js"; [ -f "$f" ] || { echo "no $f"; exit 2; }
@@ -97,10 +107,10 @@ case "$1" in
   ""|-h|--help) sed -n 2,12p "$0"; exit ;;
 esac
 
-./envcheck.sh | tail -1; rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || exit "$rc"
+"$TOOLS/envcheck.sh" | tail -1; rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || exit "$rc"
 strikes=0
 for n in "$@"; do
-  case "$n" in ctrl-*) L="$n" ;; *) L="j$n" ;; esac; f=$(spec_of "$n"); [ -n "$f" ] || { echo "$L: no single specs/j$n-*.js"; continue; }
+  L=$(label_of "$n"); f=$(spec_of "$n"); [ -n "$f" ] || { echo "$L: no single spec for $n in $SPECS/"; continue; }
   prev=(evidence/attempts/$L-try*-FAIL.json); fails=${#prev[@]}
   [ -f "evidence/$L.json" ] && grep -q '"verdict": "FAIL"' "evidence/$L.json" && fails=$((fails + 1))
   if [ $fails -ge $MAX_FAILS ] && [ -z "$FORCE" ]; then
@@ -122,7 +132,7 @@ for n in "$@"; do
   summarize "$TMP/out-$n.txt" "evidence/$L.json" "$L $(basename "$f" .js)" > "$TMP/sum-$n.txt"
   sed '$d' "$TMP/sum-$n.txt"; verdict=$(tail -1 "$TMP/sum-$n.txt")
   if [ "$verdict" = "ENV?" ]; then   # failed with 5xx responses: the env is either down (ENV) or answered 500s (FAIL)
-    ./envcheck.sh > /dev/null && verdict=FAIL || verdict=ENV
+    "$TOOLS/envcheck.sh" > /dev/null && verdict=FAIL || verdict=ENV
     python3 -c "import json;p='evidence/$L.json';d=json.load(open(p));d['verdict']='$verdict';json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)"
     echo "$L: 5xx responses during the spec, env probe says → $verdict"
   fi
@@ -131,7 +141,7 @@ for n in "$@"; do
   if [ "$verdict" = LOGIN ]; then echo "LOGIN: the session is logged out. STOP: ask the user to log in to $BASE, then re-run."; exit 4; fi
   if [ "$verdict" = ENV ]; then
     strikes=$((strikes + 1))
-    ./envcheck.sh | tail -1; rc=${PIPESTATUS[0]}
+    "$TOOLS/envcheck.sh" | tail -1; rc=${PIPESTATUS[0]}
     if [ "$rc" -ne 0 ] || [ $strikes -ge 2 ]; then
       echo "ENV DOWN / unstable ($strikes env strikes). STOP: ask the user to check $BASE health."; exit 3
     fi

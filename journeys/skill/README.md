@@ -4,11 +4,11 @@ One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Status of
 
 | ID | Journey | Priority | Old app | Spec | Evidence |
 |---|---|---|---|---|---|
-| [UJ-SKILL-001](UJ-SKILL-001-author-prove.md) | Author & prove a skill | 1 | WORKS | [spec](../../specs/skill/j1-author-prove.js) | [evidence](../../evidence/skill/UJ-SKILL-001.md) |
-| [UJ-SKILL-002](UJ-SKILL-002-reuse-agents.md) | Reuse across agents, single source of truth | 1 | WORKS | [spec](../../specs/skill/j2-reuse-agents.js) | [evidence](../../evidence/skill/UJ-SKILL-002.md) |
-| [UJ-SKILL-003](UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | WORKS | [spec](../../specs/skill/j3-versions.js) | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
-| [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | [spec](../../specs/skill/j4-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
-| [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | [spec](../../specs/skill/j5-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
+| [UJ-SKILL-001](UJ-SKILL-001-author-prove.md) | Author & prove a skill | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-001-author-prove.js) | [evidence](../../evidence/skill/UJ-SKILL-001.md) |
+| [UJ-SKILL-002](UJ-SKILL-002-reuse-agents.md) | Reuse across agents, single source of truth | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-002-reuse-agents.js) | [evidence](../../evidence/skill/UJ-SKILL-002.md) |
+| [UJ-SKILL-003](UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-003-versions.js) | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
+| [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
+| [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
 
 ## Why these journeys (round 2026-12-01, aliaksandr-valadzko)
 

@@ -1,3 +1,4 @@
+// UJ-SKILL-001 — Author & prove a skill · journey doc journeys/skill/UJ-SKILL-001-author-prove.md · run: ./run.sh UJ-SKILL-001
 // SPEC j1-author-prove — Author a skill under the name rules and prove it works before sharing it
 // Journey:  JOURNEYS.md J1 · feature skills · written 2026-12-01 by aliaksandr-valadzko
 // Repro:    ./run.sh 1            (from the round folder; ./envcheck.sh first: the browser session must be logged in)

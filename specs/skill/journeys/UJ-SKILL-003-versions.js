@@ -1,3 +1,4 @@
+// UJ-SKILL-003 — Evolve safely with versions · journey doc journeys/skill/UJ-SKILL-003-versions.md · run: ./run.sh UJ-SKILL-003
 // SPEC j3-versions — Evolve a skill with a v2 and keep agent A on v2 while agent B stays on base
 // Journey:  JOURNEYS.md J3 · feature skills · written 2026-12-01 by aliaksandr-valadzko
 // Repro:    ./run.sh 3            (./envcheck.sh first)

@@ -5,7 +5,7 @@ priority: "1"
 area: "skill"
 feature: "skills"
 round_journey: "J4"
-spec: "specs/skill/j4-model-chat-skill.js"
+spec: "specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -24,7 +24,7 @@ Priority **1** · old app **WORKS**
 | Old app path | Chat → `+` → Skills → participant chip (Switch Skill, version selector) |
 | Old TMS / auto cases | ELITEA-4263–4273; `test_chat_add_skill_participant_plus_menu.py`, `test_chat_tilde_mention_skill_without_agent.py` |
 | NG app equivalent | model chat → pin skill / `~` picker |
-| Spec | [`j4-model-chat-skill.js`](../../specs/skill/j4-model-chat-skill.js) · `./run.sh 4` from `specs/skill/` |
+| Spec | [`UJ-SKILL-004-model-chat-skill.js`](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) · `./run.sh UJ-SKILL-004` from `specs/skill/` |
 | Evidence (latest run) | [UJ-SKILL-004 evidence](../../evidence/skill/UJ-SKILL-004.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 

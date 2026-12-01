@@ -1,3 +1,4 @@
+// UJ-SKILL-004 — Use a skill in chat without an agent · journey doc journeys/skill/UJ-SKILL-004-model-chat-skill.md · run: ./run.sh UJ-SKILL-004
 // SPEC j4-model-chat-skill — Use a project skill directly in a model chat (no agent), invoked with `~`
 // Journey:  JOURNEYS.md J4 · feature skills · written 2026-12-01 by aliaksandr-valadzko
 // Repro:    ./run.sh 4            (./envcheck.sh first: the browser session must be logged in)
