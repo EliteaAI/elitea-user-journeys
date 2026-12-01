@@ -1,0 +1,162 @@
+{
+ "spec": "specs/skills/j1-author-prove.js",
+ "run": "12011145",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (none: the skill is authored in the UI)",
+   "ok": true,
+   "at": "084512",
+   "shot": "evidence/j1-0.png",
+   "ms": 4930
+  },
+  {
+   "n": "1",
+   "title": "Invalid name is rejected on the create form",
+   "ok": false,
+   "at": "084517",
+   "shot": "evidence/j1-1.png",
+   "ms": 9503
+  },
+  {
+   "n": "2",
+   "title": "Fix the name, fill the form and Save",
+   "ok": true,
+   "at": "084527",
+   "shot": "evidence/j1-2.png",
+   "ms": 10073
+  },
+  {
+   "n": "3",
+   "title": "Instructions preview renders Markdown",
+   "ok": true,
+   "at": "084537",
+   "shot": "evidence/j1-3.png",
+   "ms": 4203
+  },
+  {
+   "n": "4",
+   "title": "Test skill opens a Try chat that answers with the skill",
+   "ok": false,
+   "at": "084541",
+   "shot": "evidence/j1-4.png",
+   "ms": 159126
+  },
+  {
+   "n": "5",
+   "title": "The skill is found by name in the Skills list",
+   "ok": true,
+   "at": "084820",
+   "shot": "evidence/j1-5.png",
+   "ms": 5717
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "a name-rule error is shown under Name",
+   "ok": false,
+   "observed": "error texts found: 0",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "Save stays disabled for an invalid name",
+   "ok": false,
+   "observed": "Save disabled=false",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the saved skill page opens with its name",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/skills/all/17 name=qa5-release-notes-12011145"
+  },
+  {
+   "step": "3",
+   "name": "the Markdown heading is rendered",
+   "ok": true,
+   "observed": "headings: 1"
+  },
+  {
+   "step": "4",
+   "name": "a \"Try: <name>\" chat opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/75"
+  },
+  {
+   "step": "4",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "75",
+    "url": "https://demo.elitea.ai/app/chat/75"
+   }
+  },
+  {
+   "step": "4",
+   "name": "Try reply ends with this run's marker",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n2 minutes ago",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "search returns the new skill",
+   "ok": true,
+   "observed": "qa5-release-notes-12011145"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "qa5-release-notes-12011145": {
+   "kind": "skill",
+   "id": "17",
+   "created": "UI"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "journey": "skills/author-prove",
+ "n": 1,
+ "title": "Author & prove a skill",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-01",
+  "qa": "aliaksandr-valadzko",
+  "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
+  "report": "reports/skills/2026-12-01-aliaksandr-valadzko.md"
+ },
+ "assets": [
+  "author-prove-0.png",
+  "author-prove-1.png",
+  "author-prove-2.png",
+  "author-prove-3.png",
+  "author-prove-4-reply.png",
+  "author-prove-4.png",
+  "author-prove-5.png",
+  "author-prove-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "author-prove-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-0.png",
+  "author-prove-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-1.png",
+  "author-prove-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-2.png",
+  "author-prove-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-3.png",
+  "author-prove-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-4-reply.png",
+  "author-prove-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-4.png",
+  "author-prove-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-5.png",
+  "author-prove-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-KNOWN.webm"
+ }
+}

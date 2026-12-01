@@ -1,0 +1,203 @@
+{
+ "spec": "specs/skills/j2-reuse-agents.js",
+ "run": "12011150",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "085018",
+   "shot": "evidence/j2-0.png",
+   "ms": 5505
+  },
+  {
+   "n": "1",
+   "title": "Agent A: attach both skills",
+   "ok": true,
+   "at": "085023",
+   "shot": "evidence/j2-1.png",
+   "ms": 18953
+  },
+  {
+   "n": "2",
+   "title": "Agent B: attach both skills",
+   "ok": true,
+   "at": "085042",
+   "shot": "evidence/j2-2.png",
+   "ms": 18054
+  },
+  {
+   "n": "3",
+   "title": "Agent B uses the haiku skill on its own",
+   "ok": true,
+   "at": "085100",
+   "shot": "evidence/j2-3.png",
+   "ms": 19397
+  },
+  {
+   "n": "4",
+   "title": "Agent A: ~ picks the release-notes skill explicitly",
+   "ok": true,
+   "at": "085120",
+   "shot": "evidence/j2-4.png",
+   "ms": 32205
+  },
+  {
+   "n": "5",
+   "title": "Edit the skill once (marker → REL-…2) and Save",
+   "ok": true,
+   "at": "085152",
+   "shot": "evidence/j2-5.png",
+   "ms": 12323
+  },
+  {
+   "n": "6",
+   "title": "Agent B picks up the edit without any change to the agent",
+   "ok": true,
+   "at": "085204",
+   "shot": "evidence/j2-6.png",
+   "ms": 22200
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "both cards show on agent A",
+   "ok": true,
+   "observed": "2/50 skills added."
+  },
+  {
+   "step": "1",
+   "name": "counter reads 2/50 skills added",
+   "ok": true,
+   "observed": "2/50 skills added."
+  },
+  {
+   "step": "2",
+   "name": "counter reads 2/50 on agent B",
+   "ok": true,
+   "observed": "2/50 skills added."
+  },
+  {
+   "step": "3",
+   "name": "reply contains Seal: HK-BASE-1",
+   "ok": true,
+   "observed": "Amber Leaves Drift Down\nCool Winds Stir The Quiet Fields\nAutumn Holds Its Breath\nSeal: HK-BASE-1"
+  },
+  {
+   "step": "4",
+   "name": "the ~ picker lists both attached skills",
+   "ok": true,
+   "observed": "qa5-release-notes-12011150 / qa5-haiku-reply-12011150"
+  },
+  {
+   "step": "4",
+   "name": "reply contains this run's marker REL-…1",
+   "ok": true,
+   "observed": "What changed\nFixed an issue that could cause login requests to time out.\nAdded dark mode support across the application.\n\nRef: REL-120111501"
+  },
+  {
+   "step": "5",
+   "name": "reopened skill shows the edited marker",
+   "ok": true,
+   "observed": " changed\", then 2-3 bullets.\nEnd with a line that is exactly: Ref: REL-120111502"
+  },
+  {
+   "step": "6",
+   "name": "reply contains the edited marker REL-…2",
+   "ok": true,
+   "observed": "What changed\nFixed an issue that could cause login sessions to time out unexpectedly.\nAdded dark mode for a more comfortable low-light experience.\n\nRef: REL-120111502"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "qa5-release-notes-12011150": {
+   "kind": "skill",
+   "id": "18",
+   "versions": [
+    {
+     "name": "base",
+     "id": "22"
+    }
+   ]
+  },
+  "qa5-haiku-reply-12011150": {
+   "kind": "skill",
+   "id": "19",
+   "versions": [
+    {
+     "name": "base",
+     "id": "23"
+    }
+   ]
+  },
+  "QA5-Skills-A-12011150": {
+   "kind": "agent",
+   "id": "26",
+   "versions": [
+    {
+     "name": "base",
+     "id": "29"
+    }
+   ]
+  },
+  "QA5-Skills-B-12011150": {
+   "kind": "agent",
+   "id": "27",
+   "versions": [
+    {
+     "name": "base",
+     "id": "30"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "journey": "skills/reuse-agents",
+ "n": 2,
+ "title": "Reuse across agents, single source of truth",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-01",
+  "qa": "aliaksandr-valadzko",
+  "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
+  "report": "reports/skills/2026-12-01-aliaksandr-valadzko.md"
+ },
+ "assets": [
+  "reuse-agents-0.png",
+  "reuse-agents-1.png",
+  "reuse-agents-2.png",
+  "reuse-agents-3-reply.png",
+  "reuse-agents-3.png",
+  "reuse-agents-4-picker.png",
+  "reuse-agents-4-reply.png",
+  "reuse-agents-4.png",
+  "reuse-agents-5.png",
+  "reuse-agents-6-reply.png",
+  "reuse-agents-6.png",
+  "reuse-agents-PASS.webm"
+ ],
+ "asset_urls": {
+  "reuse-agents-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-0.png",
+  "reuse-agents-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-1.png",
+  "reuse-agents-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-2.png",
+  "reuse-agents-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-3-reply.png",
+  "reuse-agents-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-3.png",
+  "reuse-agents-4-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-4-picker.png",
+  "reuse-agents-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-4-reply.png",
+  "reuse-agents-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-4.png",
+  "reuse-agents-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-5.png",
+  "reuse-agents-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-6-reply.png",
+  "reuse-agents-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-6.png",
+  "reuse-agents-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/reuse-agents-PASS.webm"
+ }
+}

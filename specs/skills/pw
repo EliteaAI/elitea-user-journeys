@@ -1,0 +1,5 @@
+#!/bin/bash
+# pw <playwright-cli args…> — playwright-cli bound to the round's session (round.env PW_SESSION, default demo)
+cd "$(dirname "$0")"; [ -f round.env ] && . ./round.env
+BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; PW_SESSION="${RUN_SESSION:-${PW_SESSION:-demo}}"
+exec npx @playwright/cli -s="${PW_SESSION:-demo}" "$@"
