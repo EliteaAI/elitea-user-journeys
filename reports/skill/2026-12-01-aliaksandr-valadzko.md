@@ -1,3 +1,5 @@
+> Published 2026-12-01 by aliaksandr-valadzko. `evidence/…` and `old/…` below are the round's local files: the latest run of each journey is in [`evidence/skill/`](../../evidence/skill/) (one page per journey ID, screenshots inline), the files themselves in the Release `evidence-skill`.
+
 # skills — top-5 user journeys on demo.elitea.ai (2026-12-01)
 
 Scope: does the new platform (elitea-ng/elitea-platform, https://demo.elitea.ai, project 15, default model GPT-5.6-Terra) deliver the business value of the
