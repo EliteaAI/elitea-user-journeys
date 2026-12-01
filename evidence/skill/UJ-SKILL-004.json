@@ -1,5 +1,5 @@
 {
- "spec": "specs/skills/j4-model-chat-skill.js",
+ "spec": "specs/skill/j4-model-chat-skill.js",
  "run": "12011212",
  "base": "https://demo.elitea.ai",
  "project": "15",
@@ -92,31 +92,35 @@
  "page_errors": [],
  "env_suspect": false,
  "verdict": "PASS",
- "journey": "skills/model-chat-skill",
+ "id": "UJ-SKILL-004",
+ "slug": "model-chat-skill",
  "n": 4,
  "title": "Use a skill in chat without an agent",
+ "priority": "1",
+ "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PASS",
  "published": {
   "date": "2026-12-01",
   "qa": "aliaksandr-valadzko",
   "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
-  "report": "reports/skills/2026-12-01-aliaksandr-valadzko.md"
+  "report": "reports/skill/2026-12-01-aliaksandr-valadzko.md"
  },
+ "journey_doc": "journeys/skill/UJ-SKILL-004-model-chat-skill.md",
  "assets": [
-  "model-chat-skill-0.png",
-  "model-chat-skill-1.png",
-  "model-chat-skill-2.png",
-  "model-chat-skill-3-reply.png",
-  "model-chat-skill-3.png",
-  "model-chat-skill-PASS.webm"
+  "UJ-SKILL-004-0.png",
+  "UJ-SKILL-004-1.png",
+  "UJ-SKILL-004-2.png",
+  "UJ-SKILL-004-3-reply.png",
+  "UJ-SKILL-004-3.png",
+  "UJ-SKILL-004-PASS.webm"
  ],
  "asset_urls": {
-  "model-chat-skill-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-0.png",
-  "model-chat-skill-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-1.png",
-  "model-chat-skill-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-2.png",
-  "model-chat-skill-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-3-reply.png",
-  "model-chat-skill-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-3.png",
-  "model-chat-skill-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/model-chat-skill-PASS.webm"
+  "UJ-SKILL-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-0.png",
+  "UJ-SKILL-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-1.png",
+  "UJ-SKILL-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-2.png",
+  "UJ-SKILL-004-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-3-reply.png",
+  "UJ-SKILL-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-3.png",
+  "UJ-SKILL-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-004-PASS.webm"
  }
 }

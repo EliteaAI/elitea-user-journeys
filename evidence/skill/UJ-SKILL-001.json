@@ -1,5 +1,5 @@
 {
- "spec": "specs/skills/j1-author-prove.js",
+ "spec": "specs/skill/j1-author-prove.js",
  "run": "12011145",
  "base": "https://demo.elitea.ai",
  "project": "15",
@@ -128,35 +128,39 @@
  "page_errors": [],
  "env_suspect": false,
  "verdict": "KNOWN",
- "journey": "skills/author-prove",
+ "id": "UJ-SKILL-001",
+ "slug": "author-prove",
  "n": 1,
  "title": "Author & prove a skill",
+ "priority": "1",
+ "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
  "published": {
   "date": "2026-12-01",
   "qa": "aliaksandr-valadzko",
   "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
-  "report": "reports/skills/2026-12-01-aliaksandr-valadzko.md"
+  "report": "reports/skill/2026-12-01-aliaksandr-valadzko.md"
  },
+ "journey_doc": "journeys/skill/UJ-SKILL-001-author-prove.md",
  "assets": [
-  "author-prove-0.png",
-  "author-prove-1.png",
-  "author-prove-2.png",
-  "author-prove-3.png",
-  "author-prove-4-reply.png",
-  "author-prove-4.png",
-  "author-prove-5.png",
-  "author-prove-KNOWN.webm"
+  "UJ-SKILL-001-0.png",
+  "UJ-SKILL-001-1.png",
+  "UJ-SKILL-001-2.png",
+  "UJ-SKILL-001-3.png",
+  "UJ-SKILL-001-4-reply.png",
+  "UJ-SKILL-001-4.png",
+  "UJ-SKILL-001-5.png",
+  "UJ-SKILL-001-KNOWN.webm"
  ],
  "asset_urls": {
-  "author-prove-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-0.png",
-  "author-prove-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-1.png",
-  "author-prove-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-2.png",
-  "author-prove-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-3.png",
-  "author-prove-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-4-reply.png",
-  "author-prove-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-4.png",
-  "author-prove-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-5.png",
-  "author-prove-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skills/author-prove-KNOWN.webm"
+  "UJ-SKILL-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-0.png",
+  "UJ-SKILL-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-1.png",
+  "UJ-SKILL-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-2.png",
+  "UJ-SKILL-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-3.png",
+  "UJ-SKILL-001-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-4-reply.png",
+  "UJ-SKILL-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-4.png",
+  "UJ-SKILL-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-5.png",
+  "UJ-SKILL-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-KNOWN.webm"
  }
 }
