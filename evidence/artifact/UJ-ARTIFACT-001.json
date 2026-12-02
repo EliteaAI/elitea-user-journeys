@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js",
- "run": "12021500",
+ "run": "12021608",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,65 +9,65 @@
    "n": "0",
    "title": "Open the Artifacts page",
    "ok": true,
-   "at": "120009",
+   "at": "130838",
    "shot": "evidence/j1-0.png",
-   "ms": 5501
+   "ms": 5530
   },
   {
    "n": "1",
    "title": "Invalid bucket names are refused",
    "ok": true,
-   "at": "120015",
+   "at": "130844",
    "shot": "evidence/j1-1.png",
-   "ms": 7225
+   "ms": 7279
   },
   {
    "n": "2",
    "title": "Create the bucket",
    "ok": true,
-   "at": "120022",
+   "at": "130851",
    "shot": "evidence/j1-2.png",
-   "ms": 6225
+   "ms": 6242
   },
   {
    "n": "3",
    "title": "The same name is refused",
    "ok": true,
-   "at": "120028",
+   "at": "130857",
    "shot": "evidence/j1-3.png",
-   "ms": 8041
+   "ms": 8013
   },
   {
    "n": "4",
    "title": "Upload one file to the bucket root",
    "ok": true,
-   "at": "120036",
+   "at": "130905",
    "shot": "evidence/j1-4.png",
-   "ms": 5802
+   "ms": 6322
   },
   {
    "n": "5",
    "title": "Upload two files into docs/sub",
    "ok": true,
-   "at": "120042",
+   "at": "130912",
    "shot": "evidence/j1-5.png",
-   "ms": 7311
+   "ms": 6833
   },
   {
    "n": "6",
    "title": "Uploading a colliding file shows the duplicate dialog",
    "ok": true,
-   "at": "120049",
+   "at": "130918",
    "shot": "evidence/j1-6.png",
-   "ms": 11284
+   "ms": 11316
   },
   {
    "n": "7",
    "title": "Replace overwrites the file",
    "ok": true,
-   "at": "120100",
+   "at": "130930",
    "shot": "evidence/j1-7.png",
-   "ms": 9522
+   "ms": 9604
   }
  ],
  "checks": [
@@ -99,13 +99,13 @@
    "step": "2",
    "name": "the new bucket is listed and selected",
    "ok": true,
-   "observed": "qa5-art-12021500"
+   "observed": "qa5-art-12021608"
   },
   {
    "step": "2",
    "name": "its heading shows the name",
    "ok": true,
-   "observed": "qa5-art-12021500"
+   "observed": "qa5-art-12021608"
   },
   {
    "step": "3",
@@ -195,11 +195,11 @@
  "priority": "1",
  "area": "artifact",
  "old_status": "DIFFERS",
- "report_verdict": "PASS / PARTIAL / FAIL / BLOCKED",
+ "report_verdict": "PASS",
  "published": {
   "date": "2026-12-02",
   "qa": "dzianisslava",
-  "build": "…",
+  "build": "demo.elitea.ai (version not shown in the UI)",
   "report": "reports/artifact/2026-12-02-dzianisslava.md"
  },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md",
