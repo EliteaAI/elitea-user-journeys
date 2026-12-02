@@ -1,0 +1,236 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js",
+ "run": "12021500",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Open the Artifacts page",
+   "ok": true,
+   "at": "120009",
+   "shot": "evidence/j1-0.png",
+   "ms": 5501
+  },
+  {
+   "n": "1",
+   "title": "Invalid bucket names are refused",
+   "ok": true,
+   "at": "120015",
+   "shot": "evidence/j1-1.png",
+   "ms": 7225
+  },
+  {
+   "n": "2",
+   "title": "Create the bucket",
+   "ok": true,
+   "at": "120022",
+   "shot": "evidence/j1-2.png",
+   "ms": 6225
+  },
+  {
+   "n": "3",
+   "title": "The same name is refused",
+   "ok": true,
+   "at": "120028",
+   "shot": "evidence/j1-3.png",
+   "ms": 8041
+  },
+  {
+   "n": "4",
+   "title": "Upload one file to the bucket root",
+   "ok": true,
+   "at": "120036",
+   "shot": "evidence/j1-4.png",
+   "ms": 5802
+  },
+  {
+   "n": "5",
+   "title": "Upload two files into docs/sub",
+   "ok": true,
+   "at": "120042",
+   "shot": "evidence/j1-5.png",
+   "ms": 7311
+  },
+  {
+   "n": "6",
+   "title": "Uploading a colliding file shows the duplicate dialog",
+   "ok": true,
+   "at": "120049",
+   "shot": "evidence/j1-6.png",
+   "ms": 11284
+  },
+  {
+   "n": "7",
+   "title": "Replace overwrites the file",
+   "ok": true,
+   "at": "120100",
+   "shot": "evidence/j1-7.png",
+   "ms": 9522
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the Artifacts page shows the bucket sidebar",
+   "ok": true,
+   "observed": "Buckets"
+  },
+  {
+   "step": "1",
+   "name": "the form is prefilled with new-bucket",
+   "ok": true,
+   "observed": "new-bucket"
+  },
+  {
+   "step": "1",
+   "name": "the submit button is disabled for \"1bad\"",
+   "ok": true,
+   "observed": "1bad"
+  },
+  {
+   "step": "1",
+   "name": "the submit button is disabled for \"qa5_bad\"",
+   "ok": true,
+   "observed": "qa5_bad"
+  },
+  {
+   "step": "2",
+   "name": "the new bucket is listed and selected",
+   "ok": true,
+   "observed": "qa5-art-12021500"
+  },
+  {
+   "step": "2",
+   "name": "its heading shows the name",
+   "ok": true,
+   "observed": "qa5-art-12021500"
+  },
+  {
+   "step": "3",
+   "name": "an \"already exists\" message is shown",
+   "ok": true,
+   "observed": "already exists"
+  },
+  {
+   "step": "4",
+   "name": "qa5-a.txt is a row of the file table",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "5",
+   "name": "a docs folder row appears",
+   "ok": true,
+   "observed": "docs"
+  },
+  {
+   "step": "5",
+   "name": "docs/sub lists both files",
+   "ok": true,
+   "observed": "qa5-b.txt qa5-d.txt"
+  },
+  {
+   "step": "6",
+   "name": "the \"Files already exist\" dialog lists qa5-a.txt",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "6",
+   "name": "the dialog offers Cancel",
+   "ok": true,
+   "observed": "Cancel"
+  },
+  {
+   "step": "6",
+   "name": "the dialog offers Skip duplicates",
+   "ok": true,
+   "observed": "Skip duplicates"
+  },
+  {
+   "step": "6",
+   "name": "the dialog offers Keep both",
+   "ok": true,
+   "observed": "Keep both"
+  },
+  {
+   "step": "6",
+   "name": "the dialog offers Replace",
+   "ok": true,
+   "observed": "Replace"
+  },
+  {
+   "step": "7",
+   "name": "both dialogs are gone",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "7",
+   "name": "exactly one qa5-a.txt row in the file table",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "7",
+   "name": "the preview shows the replaced content (v2 marker)",
+   "ok": true,
+   "observed": "v2 replaced"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-001",
+ "slug": "bucket-upload",
+ "n": 1,
+ "title": "Create a bucket and get files into it",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS / PARTIAL / FAIL / BLOCKED",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "…",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md",
+ "assets": [
+  "UJ-ARTIFACT-001-0.png",
+  "UJ-ARTIFACT-001-1-invalid.png",
+  "UJ-ARTIFACT-001-1.png",
+  "UJ-ARTIFACT-001-2.png",
+  "UJ-ARTIFACT-001-3-duplicate.png",
+  "UJ-ARTIFACT-001-3.png",
+  "UJ-ARTIFACT-001-4.png",
+  "UJ-ARTIFACT-001-5-sub.png",
+  "UJ-ARTIFACT-001-5.png",
+  "UJ-ARTIFACT-001-6-duplicate-dialog.png",
+  "UJ-ARTIFACT-001-6.png",
+  "UJ-ARTIFACT-001-7-preview.png",
+  "UJ-ARTIFACT-001-7.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-0.png",
+  "UJ-ARTIFACT-001-1-invalid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-1-invalid.png",
+  "UJ-ARTIFACT-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-1.png",
+  "UJ-ARTIFACT-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-2.png",
+  "UJ-ARTIFACT-001-3-duplicate.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-3-duplicate.png",
+  "UJ-ARTIFACT-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-3.png",
+  "UJ-ARTIFACT-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-4.png",
+  "UJ-ARTIFACT-001-5-sub.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-5-sub.png",
+  "UJ-ARTIFACT-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-5.png",
+  "UJ-ARTIFACT-001-6-duplicate-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-6-duplicate-dialog.png",
+  "UJ-ARTIFACT-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-6.png",
+  "UJ-ARTIFACT-001-7-preview.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-7-preview.png",
+  "UJ-ARTIFACT-001-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-7.png"
+ }
+}
