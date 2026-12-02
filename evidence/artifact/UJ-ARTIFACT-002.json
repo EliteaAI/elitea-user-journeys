@@ -1,0 +1,242 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-002-preview-edit.js",
+ "run": "12021609",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with a Markdown file (API)",
+   "ok": true,
+   "at": "130947",
+   "shot": "evidence/j2-0.png",
+   "ms": 11017
+  },
+  {
+   "n": "1",
+   "title": "Open the file: Rendered by default, Save/Discard inactive",
+   "ok": true,
+   "at": "130958",
+   "shot": "evidence/j2-1.png",
+   "ms": 9146
+  },
+  {
+   "n": "2",
+   "title": "Switch to Code",
+   "ok": true,
+   "at": "131007",
+   "shot": "evidence/j2-2.png",
+   "ms": 3337
+  },
+  {
+   "n": "3",
+   "title": "Edit and Save: the Rendered view shows the new line",
+   "ok": true,
+   "at": "131011",
+   "shot": "evidence/j2-3.png",
+   "ms": 8883
+  },
+  {
+   "n": "4",
+   "title": "Discard reverts; closing with unsaved changes warns",
+   "ok": true,
+   "at": "131020",
+   "shot": "evidence/j2-4.png",
+   "ms": 16488
+  },
+  {
+   "n": "5",
+   "title": "Open in canvas and save the edit back to the same file",
+   "ok": true,
+   "at": "131036",
+   "shot": "evidence/j2-5.png",
+   "ms": 13053
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the file is listed in the bucket",
+   "ok": true,
+   "observed": "qa5-note.md"
+  },
+  {
+   "step": "1",
+   "name": "Markdown is rendered as a heading",
+   "ok": true,
+   "observed": "QA5 note"
+  },
+  {
+   "step": "1",
+   "name": "the marker is visible",
+   "ok": true,
+   "observed": "Ref: ART-12021609"
+  },
+  {
+   "step": "1",
+   "name": "Rendered is the pressed mode",
+   "ok": true,
+   "observed": "Rendered"
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "1",
+   "name": "Discard is disabled",
+   "ok": true,
+   "observed": "Discard"
+  },
+  {
+   "step": "2",
+   "name": "the Markdown source shows the marker",
+   "ok": true,
+   "observed": "# QA5 note\nRef: ART-12021609\n\n"
+  },
+  {
+   "step": "3",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "3",
+   "name": "Save is disabled again after saving",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "3",
+   "name": "the Rendered view shows the edit",
+   "ok": true,
+   "observed": "Edited: ART-12021609"
+  },
+  {
+   "step": "3",
+   "name": "the stored file contains the edit (read back)",
+   "ok": true,
+   "observed": "# QA5 note\nRef: ART-12021609\n\nEdited: ART-12021609"
+  },
+  {
+   "step": "4",
+   "name": "Discard is enabled after an edit",
+   "ok": true,
+   "observed": "Discard"
+  },
+  {
+   "step": "4",
+   "name": "the edit is gone after Discard",
+   "ok": true,
+   "observed": "# QA5 note\nRef: ART-12021609\n\n\nEdited: ART-12021609"
+  },
+  {
+   "step": "4",
+   "name": "a second unsaved edit is pending (Save enabled)",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "4",
+   "name": "closing shows \"Discard unsaved changes?\"",
+   "ok": true,
+   "observed": "Discard unsaved changes?"
+  },
+  {
+   "step": "4",
+   "name": "the dialog offers Keep editing and Discard",
+   "ok": true,
+   "observed": "Keep editing / Discard"
+  },
+  {
+   "step": "4",
+   "name": "Keep editing leaves the editor open with the edit",
+   "ok": true,
+   "observed": "editor"
+  },
+  {
+   "step": "4",
+   "name": "the stored file never received the discarded text",
+   "ok": true,
+   "observed": "# QA5 note\nRef: ART-12021609\n\nEdited: ART-12021609"
+  },
+  {
+   "step": "5",
+   "name": "the canvas shows the stored text",
+   "ok": true,
+   "observed": "Edited: ART-12021609"
+  },
+  {
+   "step": "5",
+   "name": "the save dialog is prefilled with the same file name",
+   "ok": true,
+   "observed": "qa5-note.md"
+  },
+  {
+   "step": "5",
+   "name": "the preview shows the canvas edit",
+   "ok": true,
+   "observed": "Canvas: ART-12021609"
+  },
+  {
+   "step": "5",
+   "name": "the same object holds the canvas edit (no second file)",
+   "ok": true,
+   "observed": "# QA5 note\n\nRef: ART-12021609\n\nEdited: ART-12021609 Canvas: ART-12021609"
+  },
+  {
+   "step": "5",
+   "name": "the bucket still has exactly one qa5-note row",
+   "ok": true,
+   "observed": "1"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-002",
+ "slug": "preview-edit",
+ "n": 2,
+ "title": "Preview and edit a file in place",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-002-preview-edit.md",
+ "assets": [
+  "UJ-ARTIFACT-002-0.png",
+  "UJ-ARTIFACT-002-1.png",
+  "UJ-ARTIFACT-002-2.png",
+  "UJ-ARTIFACT-002-3-edited.png",
+  "UJ-ARTIFACT-002-3.png",
+  "UJ-ARTIFACT-002-4-close-warning.png",
+  "UJ-ARTIFACT-002-4.png",
+  "UJ-ARTIFACT-002-5-final.png",
+  "UJ-ARTIFACT-002-5.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-0.png",
+  "UJ-ARTIFACT-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-1.png",
+  "UJ-ARTIFACT-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-2.png",
+  "UJ-ARTIFACT-002-3-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-3-edited.png",
+  "UJ-ARTIFACT-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-3.png",
+  "UJ-ARTIFACT-002-4-close-warning.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-4-close-warning.png",
+  "UJ-ARTIFACT-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-4.png",
+  "UJ-ARTIFACT-002-5-final.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-5-final.png",
+  "UJ-ARTIFACT-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-5.png"
+ }
+}

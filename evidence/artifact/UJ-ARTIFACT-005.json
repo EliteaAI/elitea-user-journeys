@@ -1,0 +1,120 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-005-chat-reads.js",
+ "run": "12021632",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed bucket, file, Artifact toolkit and agent (API)",
+   "ok": true,
+   "at": "133216",
+   "shot": "evidence/j5-0.png",
+   "ms": 10509
+  },
+  {
+   "n": "1",
+   "title": "The agent reads the stored file and quotes its Seal line",
+   "ok": true,
+   "at": "133226",
+   "shot": "evidence/j5-1.png",
+   "ms": 11197
+  },
+  {
+   "n": "2",
+   "title": "Attach a file to a chat message",
+   "ok": true,
+   "at": "133237",
+   "shot": "evidence/j5-2.png",
+   "ms": 11546
+  },
+  {
+   "n": "3",
+   "title": "The attachment is listed in the chat-attachments bucket",
+   "ok": true,
+   "at": "133249",
+   "shot": "evidence/j5-3.png",
+   "ms": 10154
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the file is in the bucket",
+   "ok": true,
+   "observed": "qa5-facts.txt"
+  },
+  {
+   "step": "1",
+   "name": "the reply quotes this run's Seal line",
+   "ok": true,
+   "observed": "Seal: ART-12021632"
+  },
+  {
+   "step": "2",
+   "name": "the attachment chip shows the file name",
+   "ok": true,
+   "observed": "qa5-d.txt"
+  },
+  {
+   "step": "2",
+   "name": "the reply quotes the attached file's Seal line",
+   "ok": true,
+   "observed": "Seal: ART-12021632 attached"
+  },
+  {
+   "step": "3",
+   "name": "the conversation has its own folder (named by its uuid)",
+   "ok": true,
+   "observed": "5f775a0f-6d3f-4a48-8f39-9ee48a9d39d9"
+  },
+  {
+   "step": "3",
+   "name": "qa5-d.txt is inside it",
+   "ok": true,
+   "observed": "qa5-d.txt"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-005",
+ "slug": "chat-reads",
+ "n": 5,
+ "title": "Use bucket content in chat",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-005-chat-reads.md",
+ "assets": [
+  "UJ-ARTIFACT-005-0.png",
+  "UJ-ARTIFACT-005-1-reply.png",
+  "UJ-ARTIFACT-005-1.png",
+  "UJ-ARTIFACT-005-2-reply.png",
+  "UJ-ARTIFACT-005-2.png",
+  "UJ-ARTIFACT-005-3-attachments.png",
+  "UJ-ARTIFACT-005-3.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-0.png",
+  "UJ-ARTIFACT-005-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-1-reply.png",
+  "UJ-ARTIFACT-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-1.png",
+  "UJ-ARTIFACT-005-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-2-reply.png",
+  "UJ-ARTIFACT-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-2.png",
+  "UJ-ARTIFACT-005-3-attachments.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-3-attachments.png",
+  "UJ-ARTIFACT-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-005-3.png"
+ }
+}

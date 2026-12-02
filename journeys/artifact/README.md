@@ -5,10 +5,14 @@ One file per journey (`UJ-ARTIFACT-NNN-<slug>.md`). Priority 1 = highest. Status
 | ID | Journey | Priority | Old app | Spec | Evidence |
 |---|---|---|---|---|---|
 | [UJ-ARTIFACT-001](UJ-ARTIFACT-001-bucket-upload.md) | Create a bucket and get files into it | 1 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-001.md) |
+| [UJ-ARTIFACT-002](UJ-ARTIFACT-002-preview-edit.md) | Preview and edit a file in place | 1 | WORKS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-002-preview-edit.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-002.md) |
+| [UJ-ARTIFACT-003](UJ-ARTIFACT-003-organise-export.md) | Organise and take files out | 1 | WORKS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-003-organise-export.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-003.md) |
+| [UJ-ARTIFACT-004](UJ-ARTIFACT-004-toolkit-writes.md) | Agent or pipeline produces files, user downloads them | 1 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-004-toolkit-writes.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-004.md) |
+| [UJ-ARTIFACT-005](UJ-ARTIFACT-005-chat-reads.md) | Use bucket content in chat | 1 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-005-chat-reads.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-005.md) |
 
 ## Why these journeys (round 2026-12-02, dzianisslava)
 
-Written by `document-user-journeys`. Env: https://demo.elitea.ai, project 35, 2026-12-02. **DRAFT, old app walked for J1–J5 (new app not yet verified)**: old docs (`elitea.github.io@mintlify`), TMS, elitea-testing-public, new docs and new e2e were read; `elitea_core`, `artifacts`, `elitea-api-testing` are cloned but not yet read. `EliteaSkills` does not exist under github.com/EliteaAI (needed for the old-app walk). Old-app walk done on dev.elitea.ai build 2.0.8, project 827, run 12021308. In the step tables the "Old app" column is still the documented (TMS) text; the observed behaviour is in each journey's *Observed* paragraph, and wins where they differ.
+Written by `document-user-journeys`. Env: https://demo.elitea.ai, project 35, 2026-12-02. **Old app walked and new app verified for J1–J5 (all PASS, run 2026-12-02)**: old docs (`elitea.github.io@mintlify`), TMS, elitea-testing-public, new docs and new e2e were read; `elitea_core`, `artifacts`, `elitea-api-testing` are cloned but not yet read. `EliteaSkills` does not exist under github.com/EliteaAI (needed for the old-app walk). Old-app walk done on dev.elitea.ai build 2.0.8, project 827, run 12021308. In the step tables the "Old app" column is still the documented (TMS) text; the observed behaviour is in each journey's *Observed* paragraph, and wins where they differ.
 
 Business value of artifacts: *project-scoped, bucket-organised file storage that people, agents, pipelines and chats share: put files in once, preview/edit them in place, and let agents read and write them.*
 
