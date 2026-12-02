@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-005-chat-reads.js",
- "run": "12021613",
+ "run": "12021632",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,33 +9,33 @@
    "n": "0",
    "title": "Seed bucket, file, Artifact toolkit and agent (API)",
    "ok": true,
-   "at": "131400",
+   "at": "133216",
    "shot": "evidence/j5-0.png",
-   "ms": 11319
+   "ms": 10509
   },
   {
    "n": "1",
    "title": "The agent reads the stored file and quotes its Seal line",
    "ok": true,
-   "at": "131412",
+   "at": "133226",
    "shot": "evidence/j5-1.png",
-   "ms": 12588
+   "ms": 11197
   },
   {
    "n": "2",
    "title": "Attach a file to a chat message",
    "ok": true,
-   "at": "131424",
+   "at": "133237",
    "shot": "evidence/j5-2.png",
-   "ms": 9924
+   "ms": 11546
   },
   {
    "n": "3",
    "title": "The attachment is listed in the chat-attachments bucket",
    "ok": true,
-   "at": "131434",
+   "at": "133249",
    "shot": "evidence/j5-3.png",
-   "ms": 10138
+   "ms": 10154
   }
  ],
  "checks": [
@@ -49,7 +49,7 @@
    "step": "1",
    "name": "the reply quotes this run's Seal line",
    "ok": true,
-   "observed": "Seal: ART-12021613"
+   "observed": "Seal: ART-12021632"
   },
   {
    "step": "2",
@@ -61,13 +61,13 @@
    "step": "2",
    "name": "the reply quotes the attached file's Seal line",
    "ok": true,
-   "observed": "Seal: ART-12021613 attached"
+   "observed": "Seal: ART-12021632 attached"
   },
   {
    "step": "3",
    "name": "the conversation has its own folder (named by its uuid)",
    "ok": true,
-   "observed": "60a1fd95-5b07-442b-afa0-cb6a10cb8907"
+   "observed": "5f775a0f-6d3f-4a48-8f39-9ee48a9d39d9"
   },
   {
    "step": "3",

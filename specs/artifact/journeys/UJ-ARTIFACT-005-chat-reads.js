@@ -16,6 +16,7 @@ const TK = fresh('QA5-art-tk');
 const AG = fresh('QA5-art-reader');
 const SEAL = `Seal: ART-${RUN}`;
 const ATT = `Seal: ART-${RUN} attached`;
+const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const vis = async l => l.isVisible().catch(() => false);
 let agent, toolkit, chat;
 
@@ -57,7 +58,7 @@ try {
     await chatWithAgent(agent.id);
     chat = chatId();
     await send(`Use the ${TK} toolkit read_file tool to read qa5-facts.txt and quote its Seal line exactly.`);
-    const r = await answer(new RegExp(SEAL.replace(/[-]/g, '\\-')));
+    const r = await answer(new RegExp(esc(SEAL)));
     await shot('1-reply', await lastMessage());
     await expect('the reply quotes this run\'s Seal line', !!r, r ? r.text.slice(-150) : 'no matching reply');
   });
@@ -69,7 +70,7 @@ try {
     await page.keyboard.press('Escape').catch(() => {});
     await expect('the attachment chip shows the file name', await waitText(/qa5-d\.txt/, 20000), 'qa5-d.txt');
     await send('I attached qa5-d.txt. Quote its Seal line exactly.');
-    const r = await answer(new RegExp(ATT.replace(/[-]/g, '\\-')));
+    const r = await answer(new RegExp(esc(ATT)));
     await shot('2-reply', await lastMessage());
     await expect('the reply quotes the attached file\'s Seal line', !!r, r ? r.text.slice(-150) : 'no matching reply');
   });
