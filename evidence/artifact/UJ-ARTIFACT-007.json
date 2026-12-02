@@ -1,0 +1,236 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-007-preview-types.js",
+ "run": "12021732",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with one file of each kind (API)",
+   "ok": true,
+   "at": "143236",
+   "shot": "evidence/j7-0.png",
+   "ms": 12178
+  },
+  {
+   "n": "1",
+   "title": "CSV opens as a table, Code shows the source",
+   "ok": true,
+   "at": "143248",
+   "shot": "evidence/j7-1.png",
+   "ms": 8134
+  },
+  {
+   "n": "2",
+   "title": "TSV opens as a table too",
+   "ok": true,
+   "at": "143256",
+   "shot": "evidence/j7-2.png",
+   "ms": 6499
+  },
+  {
+   "n": "3",
+   "title": "Mermaid opens as a diagram, Code shows the source",
+   "ok": false,
+   "at": "143303",
+   "shot": "evidence/j7-3.png",
+   "ms": 21003
+  },
+  {
+   "n": "4",
+   "title": "MDX renders; its import line does not run",
+   "ok": false,
+   "at": "143324",
+   "shot": "evidence/j7-4.png",
+   "ms": 6501
+  },
+  {
+   "n": "5",
+   "title": "JSON opens as code",
+   "ok": true,
+   "at": "143330",
+   "shot": "evidence/j7-5.png",
+   "ms": 6477
+  },
+  {
+   "n": "6",
+   "title": "PNG opens as an image",
+   "ok": true,
+   "at": "143337",
+   "shot": "evidence/j7-6.png",
+   "ms": 7961
+  },
+  {
+   "n": "7",
+   "title": "PDF opens as pages",
+   "ok": true,
+   "at": "143345",
+   "shot": "evidence/j7-7.png",
+   "ms": 6514
+  },
+  {
+   "n": "8",
+   "title": "An empty file opens without an error",
+   "ok": true,
+   "at": "143351",
+   "shot": "evidence/j7-8.png",
+   "ms": 9504
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "all eight files are listed",
+   "ok": true,
+   "observed": "201,201,201,201,201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "a table shows the header and the rows",
+   "ok": true,
+   "observed": "name qty apple pear"
+  },
+  {
+   "step": "1",
+   "name": "Code shows the comma separated source",
+   "ok": true,
+   "observed": "name,qty"
+  },
+  {
+   "step": "2",
+   "name": "the table shows apple and 3",
+   "ok": true,
+   "observed": "apple 3"
+  },
+  {
+   "step": "3",
+   "name": "the Rendered mode draws the diagram (an SVG with the nodes), not only the source",
+   "ok": false,
+   "observed": "source only: Live Mermaid rendering is not enabled. The diagram definition is shown below.",
+   "defect": "D4"
+  },
+  {
+   "step": "3",
+   "name": "Code shows graph TD",
+   "ok": true,
+   "observed": "graph TD"
+  },
+  {
+   "step": "3",
+   "name": "Open in canvas draws the diagram",
+   "ok": true,
+   "observed": "svg in canvas"
+  },
+  {
+   "step": "4",
+   "name": "the MDX file can be previewed (no \"Preview unavailable\")",
+   "ok": false,
+   "observed": "Preview unavailable: This file type cannot be previewed",
+   "defect": "D3"
+  },
+  {
+   "step": "4",
+   "name": "rest of step 4 skipped",
+   "ok": true,
+   "info": true,
+   "observed": "no MDX preview (D3)"
+  },
+  {
+   "step": "5",
+   "name": "the JSON source is shown in the editor",
+   "ok": true,
+   "observed": "{\"a\":1}"
+  },
+  {
+   "step": "6",
+   "name": "an image is shown",
+   "ok": true,
+   "observed": "a.png"
+  },
+  {
+   "step": "6",
+   "name": "the editor controls are not offered for an image",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "7",
+   "name": "the PDF viewer shows a page indicator or canvas",
+   "ok": true,
+   "observed": "pdf viewer"
+  },
+  {
+   "step": "8",
+   "name": "the preview opens (header with the file name)",
+   "ok": true,
+   "observed": "e.md"
+  },
+  {
+   "step": "8",
+   "name": "no error text is shown",
+   "ok": true,
+   "observed": "no error"
+  }
+ ],
+ "defects": {
+  "D4": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-007",
+ "slug": "preview-types",
+ "n": 7,
+ "title": "Open files of different kinds in a suitable view",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-007-preview-types.md",
+ "assets": [
+  "UJ-ARTIFACT-007-0.png",
+  "UJ-ARTIFACT-007-1-table.png",
+  "UJ-ARTIFACT-007-1.png",
+  "UJ-ARTIFACT-007-2.png",
+  "UJ-ARTIFACT-007-3-canvas.png",
+  "UJ-ARTIFACT-007-3-rendered.png",
+  "UJ-ARTIFACT-007-3.png",
+  "UJ-ARTIFACT-007-4-mdx.png",
+  "UJ-ARTIFACT-007-4.png",
+  "UJ-ARTIFACT-007-5.png",
+  "UJ-ARTIFACT-007-6-image.png",
+  "UJ-ARTIFACT-007-6.png",
+  "UJ-ARTIFACT-007-7-pdf.png",
+  "UJ-ARTIFACT-007-7.png",
+  "UJ-ARTIFACT-007-8.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-0.png",
+  "UJ-ARTIFACT-007-1-table.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-1-table.png",
+  "UJ-ARTIFACT-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-1.png",
+  "UJ-ARTIFACT-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-2.png",
+  "UJ-ARTIFACT-007-3-canvas.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-3-canvas.png",
+  "UJ-ARTIFACT-007-3-rendered.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-3-rendered.png",
+  "UJ-ARTIFACT-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-3.png",
+  "UJ-ARTIFACT-007-4-mdx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-4-mdx.png",
+  "UJ-ARTIFACT-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-4.png",
+  "UJ-ARTIFACT-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-5.png",
+  "UJ-ARTIFACT-007-6-image.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-6-image.png",
+  "UJ-ARTIFACT-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-6.png",
+  "UJ-ARTIFACT-007-7-pdf.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-7-pdf.png",
+  "UJ-ARTIFACT-007-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-7.png",
+  "UJ-ARTIFACT-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-8.png"
+ }
+}
