@@ -17,7 +17,7 @@ latest evidence and history.
 | `MAPPING.md` | the cross-feature status map (generated) | latest |
 | `journeys/<area>/<ID>-<slug>.md` | one journey per file: front matter (id, title, priority, area, spec, old status, TMS cases), goal, steps (old app observed vs NG expected), control | latest |
 | `journeys/<area>/README.md` | the area's journey index and why these journeys were chosen | latest |
-| `specs/<area>/` | one playwright-cli spec per journey (`jN-<slug>.js`), its helpers and runner | latest |
+| `specs/<area>/` | `journeys/<ID>-<slug>.js` one playwright-cli spec per journey · `controls/` defect controls · `harness/` helpers and tools · `run.sh` | latest |
 | `reports/<area>/<date>-<qa>.md` | every round's report: verdicts, defects with root cause, parity differences | all |
 | `evidence/<area>/<ID>.json` | latest run of the journey: steps, checks, defects, verdict, links to its video/screenshots | latest |
 | `history/runs.jsonl`, `history/<area>.md` | every published run of every journey: date, QA, env, build, verdicts, defects | all |
@@ -40,5 +40,5 @@ are kept for every run.
 ## Re-run a journey
 
 See `specs/<area>/README.md`. In short: open a logged-in playwright-cli session on the NG env, then run
-`./run.sh check && ./run.sh N` from `specs/<area>/`. Each spec seeds its own fixtures. A defect-tagged check
+`./run.sh check && ./run.sh <ID>` from `specs/<area>/`. Each spec seeds its own fixtures. A defect-tagged check
 prints `known Dn: not reproduced` once the defect is fixed.

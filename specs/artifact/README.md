@@ -1,0 +1,38 @@
+# artifact: journey specs (Elitea NG)
+
+Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-02 (dzianisslava) on
+https://demo.elitea.ai project 35.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `journeys/<ID>-<slug>.js` | one spec per journey; the name is the journey's ID in [`journeys/artifact/`](../../journeys/artifact/) |
+| `controls/ctrl-*.js` | control runs that isolate a defect (not journeys) |
+| `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
+| `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
+| `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
+| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+
+## Re-run a journey
+
+1. Have playwright-cli: `npx @playwright/cli --version` (0.1.25 or later).
+2. Open the browser session and log in **yourself** (the specs never type credentials):
+   `npx @playwright/cli -s=demo open https://demo.elitea.ai --persistent --headed --browser=chrome`
+3. From this folder:
+   ```bash
+   harness/envcheck.sh      # env up, session logged in, project reachable
+   ./run.sh check           # syntax gate
+   ./run.sh UJ-ARTIFACT-001   # → evidence/UJ-ARTIFACT-001-<VERDICT>.webm, UJ-ARTIFACT-001-<step>.png, UJ-ARTIFACT-001.json
+   ```
+   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
+
+Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
+defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
+
+## Journeys
+
+| ID | Journey | Priority | Spec | Run | Latest evidence |
+|---|---|---|---|---|---|
+| [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md) | Create a bucket and get files into it | 1 | [`UJ-ARTIFACT-001-bucket-upload.js`](journeys/UJ-ARTIFACT-001-bucket-upload.js) | `./run.sh UJ-ARTIFACT-001` | [evidence](../../evidence/artifact/UJ-ARTIFACT-001.md) |
