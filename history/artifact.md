@@ -4,6 +4,8 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first. 
 
 | Date | ID | Journey | QA | Env | Build | Run | NG verdict | Run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | UJ-ARTIFACT-007 | preview-types | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021732` | PARTIAL | KNOWN | D3, D4 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-02 | UJ-ARTIFACT-006 | html-sandbox | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021717` | PARTIAL | KNOWN | D1, D2 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-005 | chat-reads | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021632` | PASS | PASS | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-005 | chat-reads | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021613` | PASS | PASS | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-004 | toolkit-writes | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021612` | PASS | PASS | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |

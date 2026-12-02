@@ -20,6 +20,8 @@ Filed: nothing to file (no defects)
 | J3 | Organise and take files out (UJ-ARTIFACT-003) | **PASS** | Yes: pin (survives reload), folder navigation, rename (taken name refused), ZIP download, delete file and folder. | `12021610` · `evidence/j3-PASS.webm` |
 | J4 | Agent writes files, user downloads them (UJ-ARTIFACT-004) | **PASS** | Yes: the agent creates a root and a `reports/` file, both listed, previewable and zippable. No approval prompt appears (the old app asked for each `create_file`). | `12021612` · `evidence/j4-PASS.webm` |
 | J5 | Use bucket content in chat (UJ-ARTIFACT-005) | **PASS** | Yes: the agent quotes a stored file and an attached file; the attachment sits in `chat-attachments/<conversation uuid>/`. | `12021613` · `evidence/j5-PASS.webm` |
+| J6 | Run an HTML mini-app safely (UJ-ARTIFACT-006) | **PARTIAL** | The agent writes the file and it is listed, but HTML has no rendered Preview in the new app (D1), so JS execution and the sandbox cannot be used or tested; on demo saving HTML also fails behind a WAF (D2). | `12021717` · `evidence/j6-KNOWN.webm` |
+| J7 | Open files of different kinds (UJ-ARTIFACT-007) | **PARTIAL** | CSV/TSV tables, JSON, images, a paged PDF viewer (new), empty files all work; MDX cannot be previewed (D3) and the Mermaid Rendered tab shows only the source (D4; the diagram exists in Open in canvas). | `12021732` · `evidence/j7-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -53,7 +55,14 @@ Filed: nothing to file (no defects)
 
 ## Defects / quality findings
 
-No defects: every journey passes and no check failed on product behaviour.
+Four defects from J6 and J7 (J1–J5: no defects).
+
+| ID | Sev | Finding | Evidence |
+|---|---|---|---|
+| D1 | **Medium** | **HTML files cannot be previewed or run in the new Artifacts.** The old app rendered an `.html` file in a sandboxed iframe (`sandbox="allow-scripts"`) and ran its JavaScript (probes: JS ran, `fetch`/external script/parent blocked, form inert); the new app opens `.html` in the code editor only (no Rendered/Preview, same in Open in canvas). Reproduces 4/4 runs. Cause in code: `features/artifacts/ui/ArtifactPreviewContent.tsx:123-129` renders only markdown, csv/tsv and mermaid; no `iframe`/`srcDoc` outside `PdfPreview.tsx`. Docs: new docs list code, Markdown, MDX, CSV/TSV, Mermaid, images, DOCX; HTML is not mentioned and has no parity item. Impact: the "AI makes an HTML mini-app, open it" flow (old TMS ELITEA-3145…3182, 3181) is gone; workaround: download the file and open it locally. | `./run.sh 6` (step 2, check tagged D1); `evidence/j6-2.png`, `evidence/j6-KNOWN.webm`; old `old/j6-1-preview.png` |
+| D2 | Low | **Saving an edited HTML file fails with only "Failed to save file."** while the upload dialog explains "blocked before it reached Elitea (HTTP 403 from a proxy)". On demo a Cloudflare WAF refuses every request body with HTML tags (HTML upload, `.txt` with tags, editor save); the editor does not say why. Reproduces 4/4. | `./run.sh 6` (step 5, check tagged D2); `evidence/j6-5.png`; `notes/new-j6-ui-upload.png` |
+| D3 | **Medium** | **A `.mdx` file cannot be previewed in the new Artifacts**: it shows "Preview unavailable — This file type cannot be previewed. Download file". The old app rendered MDX (heading, bold, a `<Note>` as an info callout, `import` line hidden); the new docs list MDX among the types that render; the code has no `mdx` kind (`features/artifacts/lib/artifactParsers.ts`). Reproduces 3/3. Impact: old TMS MDX cases (ELITEA-3870…3876) cannot pass; workaround: download. | `./run.sh 7` (step 4, check tagged D3); `evidence/j7-4.png`; old `old/j7-a_mdx.png` |
+| D4 | Low | **The Mermaid "Rendered" tab shows only the source**: "Live Mermaid rendering is not enabled. The diagram definition is shown below." (`ArtifactPreviewContent.tsx:129-138`). The old app drew the diagram; in the new app the diagram appears only after Open in canvas. The docs say Mermaid renders. Reproduces 3/3. | `./run.sh 7` (step 3, check tagged D4); `evidence/j7-3-rendered.png`, `evidence/j7-3-canvas.png`; old `old/j7-a_mmd-wait.png` |
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -77,7 +86,15 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 2 | `specs/j2-preview-edit.js` | 0–5 | as J1 + canvas feature | none | `12021609` PASS |
 | 3 | `specs/j3-organise-export.js` | 0–6 | as J1 | none | `12021610` PASS |
 | 4 | `specs/j4-toolkit-writes.js` | 0–4 | as J1 + toolkit/agent create + tool-calling default model | none | `12021612` PASS |
-| 5 | `specs/j5-chat-reads.js` | 0–3 | as J4 + chat attachments | none | `12021613` PASS |
+| 5 | `specs/j5-chat-reads.js` | 0–3 | as J4 + chat attachments | none | `12021632` PASS |
+| 7 | `specs/j7-preview-types.js` | 0–8 | as J1 (no HTML/SVG fixtures: WAF) | D3 (step 4), D4 (step 3) | `12021732` KNOWN |
+| 6 | `specs/j6-html-sandbox.js` | 0–5 | as J4 | D1 (step 2), D2 (step 5) | `12021717` KNOWN |
+
+**J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
+- Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
+- Step 2 → code editor only, no Rendered/Preview (`evidence/j6-2.png`), D1; steps 3–4 skipped while D1 reproduces.
+- Step 5 → edit then Save → "Failed to save file." (`evidence/j6-5.png`), D2.
+- Attempts: 7 (HTML upload was refused by the WAF so the fixture became agent-written; later tries were my selector and flow fixes).
 
 ## Parity differences (by design / docs, not defects)
 
@@ -116,3 +133,8 @@ Nothing filed. Tracker for elitea-ng defects: not needed (no defects).
 | F10 | verify §3 | New-app payloads found by trial: attach a toolkit to an agent needs `entity_id` in the PATCH body (without it 500); object names with `/` create folders; conversation `uuid` names the chat-attachments folder | 5 calls | payload | appended to FEATURE.md §5 and `_shared/references/ng-api.md` | applied |
 | F11 | verify §3 | New-app UI traps: first click on "Create bucket" often only blurs the field; the Artifacts table is hidden from role locators while a dialog is open; chat has no `input[type=file]` until the "plus menu" opens | 4 calls | gotcha | → `_shared/references/ui-gotchas.md` | applied |
 | F12 | verify | `api.sh` fails with "Failed to parse URL" when the page sits on about:blank after a run | 1 call | gotcha | run `./pw goto <base>/app` first → `_shared/references/ui-gotchas.md` | applied |
+| F13 | verify §3 | Demo sits behind a Cloudflare WAF that returns 403 for any request body with HTML tags (HTML upload, `.txt` with tags, editor save); an API-seeded HTML fixture is impossible there | 8 calls | gotcha | seed HTML through an agent whose prompt has no tags (j6), never by upload; document in `_shared/references/ng-api.md` and `ui-gotchas.md` | open |
+| F14 | verify §3 | `./run.sh diag <name>` records `note()` only as a video overlay, not in the JSON; use `info()` to get values into `notes/diag-<name>.json` | 2 calls | tool | → `_shared/harness/README.md` | open |
+| F15 | investigate | TMS cases contradict each other (ELITEA-2725 "scripts do not run" vs 3145… "run"); only the old app's observed behaviour settled it | 3 calls | rule | already in the skill (observed wins); no change | applied |
+| F16 | verify §3 | A first old-app walk loop clicked `Preview <file>` for every file, but the old viewer replaces the table with a tree view, so only the first click worked; later files must be opened from the tree | 5 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
+| F17 | verify §3 | The old Mermaid diagram needs ~9 s to draw; a 3 s screenshot looked empty and almost recorded a false "old app broken" | 2 calls | gotcha | wait ≥10 s before judging a diagram → `_shared/references/old-app-exploration.md` | open |
