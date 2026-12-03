@@ -1,0 +1,148 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js",
+ "run": "12031357",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with an image and two large text files, the Artifact toolkit and an agent (API)",
+   "ok": true,
+   "at": "105750",
+   "shot": "evidence/j13-0.png",
+   "ms": 9412
+  },
+  {
+   "n": "1",
+   "title": "An image is uploaded through the UI and the agent tells the text drawn in it",
+   "ok": false,
+   "at": "105759",
+   "shot": "evidence/j13-1.png",
+   "ms": 21702
+  },
+  {
+   "n": "2",
+   "title": "A file of about 80k characters is read in full",
+   "ok": true,
+   "at": "105821",
+   "shot": "evidence/j13-2.png",
+   "ms": 16260
+  },
+  {
+   "n": "3",
+   "title": "A file of about 300k characters hits the size limit",
+   "ok": true,
+   "at": "105837",
+   "shot": "evidence/j13-3.png",
+   "ms": 13316
+  },
+  {
+   "n": "4",
+   "title": "A line range of the large file is read",
+   "ok": false,
+   "at": "105850",
+   "shot": "evidence/j13-4.png",
+   "ms": 11868
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the PNG uploads (the server answers 2xx)",
+   "ok": false,
+   "observed": "403"
+  },
+  {
+   "step": "1",
+   "name": "the reply contains the text drawn in the image (this run's marker)",
+   "ok": false,
+   "observed": "The toolkit returned: “Could not read the file: no such file or bucket. Check the name with list_files.”"
+  },
+  {
+   "step": "2",
+   "name": "the reply quotes the last line of the file",
+   "ok": true,
+   "observed": "“Last: ART-12031357-M”"
+  },
+  {
+   "step": "2",
+   "name": "no size-limit error is reported for it",
+   "ok": true,
+   "observed": "“Last: ART-12031357-M”"
+  },
+  {
+   "step": "3",
+   "name": "the reply reports a size limit",
+   "ok": true,
+   "observed": "The tool returned that the file is too large to read in full: content_too_large — qa5-xlarge.txt is 292,465 characters/bytes, exceeding the 200,000-character limit. It has 7,501 lines."
+  },
+  {
+   "step": "3",
+   "name": "the last line of the file is not returned",
+   "ok": true,
+   "observed": "The tool returned that the file is too large to read in full: content_too_large — qa5-xlarge.txt is 292,465 characters/bytes, exceeding the 200,000-character limit. It has 7,501 lines."
+  },
+  {
+   "step": "4",
+   "name": "the reply quotes the first line (this run's marker)",
+   "ok": false,
+   "observed": "The tool did not return the requested lines. It returned: content_too_large — the full file is 292,465 characters/bytes, above the 200,000-character limit. So I can’t quote its first line from that result."
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-ARTIFACT-013",
+ "slug": "agent-reads-media",
+ "n": 13,
+ "title": "An agent reads an image and big files",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-013-agent-reads-media.md",
+ "assets": [
+  "UJ-ARTIFACT-013-0.png",
+  "UJ-ARTIFACT-013-1-reply.png",
+  "UJ-ARTIFACT-013-1-upload.png",
+  "UJ-ARTIFACT-013-1.png",
+  "UJ-ARTIFACT-013-2-reply.png",
+  "UJ-ARTIFACT-013-2.png",
+  "UJ-ARTIFACT-013-3-reply.png",
+  "UJ-ARTIFACT-013-3.png",
+  "UJ-ARTIFACT-013-4-reply.png",
+  "UJ-ARTIFACT-013-4.png",
+  "UJ-ARTIFACT-013-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-0.png",
+  "UJ-ARTIFACT-013-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-1-reply.png",
+  "UJ-ARTIFACT-013-1-upload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-1-upload.png",
+  "UJ-ARTIFACT-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-1.png",
+  "UJ-ARTIFACT-013-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-2-reply.png",
+  "UJ-ARTIFACT-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-2.png",
+  "UJ-ARTIFACT-013-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-3-reply.png",
+  "UJ-ARTIFACT-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-3.png",
+  "UJ-ARTIFACT-013-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-4-reply.png",
+  "UJ-ARTIFACT-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-4.png",
+  "UJ-ARTIFACT-013-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-FAIL.webm"
+ }
+}
