@@ -25,6 +25,7 @@ Filed: not yet (D1-D5, pending triage)
 | J8 | Agent maintains a file (UJ-ARTIFACT-008) | **PASS** | Yes: append, replace, an accurate failed-edit message and delete all work, each checked in the file preview; no Authorize prompt even for `delete_file` (the old app asked). | `12030901` · `evidence/j8-PASS.webm` |
 | J9 | Pipeline with an Artifact node writes a file (UJ-ARTIFACT-009) | **KNOWN (D5)** | No: a pipeline's `toolkit` node refuses to run even though the Artifact toolkit is genuinely attached (shown in both the Flow node and the Tools panel) — the chat reply is an attachment error, not a file. The same `create_file` call works from an agent (J4, J8). | `12031104` · `evidence/j9-KNOWN.webm` |
 | J10 | Find and open things fast in a big bucket (UJ-ARTIFACT-010) | **PASS** | Yes: 10 rows per page with a correct pager, page sizes 10/25/50/100, search in a bucket and in the bucket list, empty states, and `?bucket=&folder=&file=` links (the old app ignores them). | `12031152` · `evidence/j10-PASS.webm` |
+| J11 | Keep storage tidy with retention (UJ-ARTIFACT-011) | **PASS** | Yes: retention in days at create and in Edit, validation (0 refused), Cancel keeps the old value, Bucket info shows the policy ("No expiration" when empty), a pinned bucket stays pinned after an edit. | `12031227` · `evidence/j11-PASS.webm` |
 
 ## Evidence per journey
 
@@ -67,6 +68,12 @@ Filed: not yet (D1-D5, pending triage)
 - Step 7 → folder link lists `d1.txt` and `d2.txt`, file link opens the preview, missing bucket says "Bucket not found" (`evidence/j10-7-folder-link.png`, `evidence/j10-7-file-link.png`).
 - Attempts: 1.
 
+**J11.** spec `specs/j11-retention.js`, run `12031227` → PASS, video `evidence/j11-PASS.webm`, result `evidence/j11.json`
+- Step 1 → Bucket info "Retention Policy: 10 days" (`evidence/j11-1.png`); step 2 → "Retention must be greater than 0." and Save disabled (`evidence/j11-2.png`).
+- Step 4 → 20 days after Save (`evidence/j11-4.png`); step 5 → 7 days from the create form; step 6 → "No expiration" when empty (`evidence/j11-6.png`).
+- Step 7 → the pinned bucket stays pinned and shows 30 days (`evidence/j11-7.png`).
+- Attempts: 1 (second run only to record the video after ffmpeg was installed).
+
 ## Defects / quality findings
 
 Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
@@ -88,6 +95,7 @@ Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
 | Q5 | Info | **`Save As Version` on a pipeline answered HTTP 500 once** during manual investigation of D5 (`PUT /elitea_core/versions/prompt_lib/{pid}/{id}`); not reproduced by the spec (which never calls it) and not pursued further — noted here so it isn't lost. | manual testing only, 2026-12-03 |
 | Q6 | Info | **A search with no match says "No files in this bucket"** (new and old app alike). It reads as an empty bucket; "No results for …" would tell the user to change the search. | `./run.sh 10` (step 4); `evidence/j10-4.png` |
 | Q7 | Info | **Parity improvement: deep links and named paging arrows.** The new app opens `?bucket=&folder=&file=` links (folder listing, file preview, "Bucket not found"); the old app drops the query and shows the plain page. The new paging arrows are named "Go to previous/next page"; the old ones have no accessible name. | `evidence/j10-7-folder-link.png`; old `old/j10-1-many.png` |
+| Q8 | Info | **Retention changed from unit + value to whole days.** The old form took Days/Weeks/Months/Years plus a value (default 1 year); the new form takes days only and an empty value means no expiration. After Cancel in the Edit form the selection moved to another bucket once in a manual probe. | `evidence/j11-2.png`; old `old/j13-2-edit.png` |
 
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
@@ -111,6 +119,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 6 | `specs/j6-html-sandbox.js` | 0–5 | as J4 | D1 (step 2), D2 (step 5) | `12021717` KNOWN |
 | 9 | `specs/j9-pipeline-writes.js` | 0–3 | create buckets, toolkits and pipelines (no chat model needed) | D5 (step 2) | `12031104` KNOWN |
 | 10 | `specs/j10-find-fast.js` | 0–7 | as J1 (no model, no second user) | none | `12031152` PASS |
+| 11 | `specs/j11-retention.js` | 0–7 | as J1 (create, edit and pin buckets; no model, no second user) | none | `12031227` PASS |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -174,3 +183,5 @@ Filed: not yet (D1-D5, pending triage).
 | F18 | verify | After a night the `demo` browser session was logged out (API 401). The window is already open (`headed: true`), so `open` printed nothing; the user must click "Sign in with EPAM" in THAT window, and any `pw goto`/`envcheck.sh` while the SSO runs breaks the flow (OIDC callback "missing state cookie") | 6 calls | gotcha | tell the user to log in in the existing window, bring it to front with `osascript … frontmost`, and do not touch the session until "done" → `_shared/references/ui-gotchas.md` §Session | applied |
 | F19 | verify §3 (J9) | `lastReply().done` requires the `answer-text-item` testid, which an error-bubble reply never has, so `waitReply()` (no regex) silently times out at 120 s and returns `{text:''}` instead of throwing — a false "defect not reproduced" | 1 run | gotcha | for error-shaped replies, poll on `!!r.text` directly, not `r.done`; add an explicit "got any reply" check before judging a known-defect regex → `_shared/references/ui-gotchas.md` | applied |
 | F20 | verify §3 (J9) | `run.sh`'s retry reuses the same live browser page across attempts; a leftover `beforeunload` dialog from earlier manual exploration (outside the spec) blocked the next attempt's first `goto` | 1 retry | gotcha | before `./run.sh N`, `playwright-cli -s=<session> dialog-accept` if a prior manual session may have left one | open |
+| F21 | verify | `playwright-cli video-start` printed "FFmpeg is not installed" and `run.sh` still reported a video path: no .webm was written until `playwright-cli install-browser ffmpeg` was run | 2 calls | tool | run `playwright-cli install-browser ffmpeg` once per machine; add to the setup → `_shared/references/ui-gotchas.md` | applied |
+| F22 | verify §3 (J11) | A spec helper named `info` clashes with the harness `info(name, observed)` (same global scope) | 1 call | gotcha | do not declare locals named `info`, `note`, `shot`, `step`, `expect` in specs → `_shared/harness/README.md` | open |
