@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: ART-<run>` / `Seal: ART-<run>`) so the UI result proves which content the product used.
 
 QA: dzianisslava · started 2026-12-02 · Build: demo.elitea.ai (version not shown in the UI)
-Filed: not yet (D1-D5, pending triage)
+Filed: not yet (D1-D8, pending triage)
 
 ## Verdicts
 
@@ -27,6 +27,7 @@ Filed: not yet (D1-D5, pending triage)
 | J10 | Find and open things fast in a big bucket (UJ-ARTIFACT-010) | **PASS** | Yes: 10 rows per page with a correct pager, page sizes 10/25/50/100, search in a bucket and in the bucket list, empty states, and `?bucket=&folder=&file=` links (the old app ignores them). | `12031152` · `evidence/j10-PASS.webm` |
 | J11 | Keep storage tidy with retention (UJ-ARTIFACT-011) | **PASS** | Yes: retention in days at create and in Edit, validation (0 refused), Cancel keeps the old value, Bucket info shows the policy ("No expiration" when empty), a pinned bucket stays pinned after an edit. | `12031227` · `evidence/j11-PASS.webm` |
 | J12 | Upload hygiene (UJ-ARTIFACT-012) | **PARTIAL** | Forbidden names and bad folder paths are refused with clear messages, depth limit 10 works, existing folders are not duplicated; but files named with `@ + & = ,` or a space plus parentheses upload and then cannot be opened (D6; the old app opens them). | `12031305` · `evidence/j12-KNOWN.webm` |
+| J13 | An agent reads an image and big files (UJ-ARTIFACT-013) | **PARTIAL** | The 80k-character file is read in full and the 300k one reports the size limit, as in the old app (old app also reads an uploaded PNG in the chat); but a PNG cannot be uploaded at all (the demo answers 403, D7) so reading an image is not checkable, and a line range on the big file still returns `content_too_large` (D8; the old app returns the slice). | `12031357` · `evidence/j13-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -81,9 +82,15 @@ Filed: not yet (D1-D5, pending triage)
 - Steps 5–6 → no duplicate `docs` folder; a 10 level path uploads.
 - Attempts: 1.
 
+**J13.** spec `specs/j13-agent-reads-media.js`, run `12031357` → KNOWN (D7, D8), video `evidence/j13-KNOWN.webm`
+- Step 1 → the PNG upload through the dialog answers 403, so the agent says the file does not exist (`evidence/j13-1.png`), D7.
+- Step 2 → the last line of the 80k file is quoted (`evidence/j13-2.png`); step 3 → the 300k file reports a size limit and the last line is not returned (`evidence/j13-3.png`).
+- Step 4 → "content_too_large … above the 200,000-character limit" for `start_line 1 / end_line 3` (`evidence/j13-4.png`), D8.
+- Attempts: 4 (the first runs only tried other PNG sizes before the cause was found).
+
 ## Defects / quality findings
 
-Six defects from J6, J7, J9 and J12 (J1–J5, J8, J10, J11: no defects).
+Eight defects from J6, J7, J9, J12 and J13 (J1–J5, J8, J10, J11: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -93,6 +100,8 @@ Six defects from J6, J7, J9 and J12 (J1–J5, J8, J10, J11: no defects).
 | D4 | Low | **The Mermaid "Rendered" tab shows only the source**: "Live Mermaid rendering is not enabled. The diagram definition is shown below." (`ArtifactPreviewContent.tsx:129-138`). The old app drew the diagram; in the new app the diagram appears only after Open in canvas. The docs say Mermaid renders. Reproduces 3/3. | `./run.sh 7` (step 3, check tagged D4); `evidence/j7-3-rendered.png`, `evidence/j7-3-canvas.png`; old `old/j7-a_mmd-wait.png` |
 | D5 | **Medium** | **A pipeline's `toolkit` node refuses to run an attached Artifact toolkit, reporting it as not attached.** The toolkit genuinely is attached: `GET /elitea_core/application/prompt_lib/{pid}/{id}` lists it under `version_details.tools`; the Flow editor's own Toolkit dropdown on the node resolves and pre-selects it (it would not be a valid option otherwise); the editor's Tools panel lists it with a working delete icon. Chatting with the pipeline (the only way to trigger an unattended pipeline from the UI) answers *"Node \"WriteFile\" uses the \"<toolkit>\" toolkit, which is not attached to this pipeline. Attach \"<toolkit>\" under Tools → Toolkit, then run the pipeline again"* — i.e. it tells the user to do exactly what is already done. Reproduces 4/4 (2 manual runs, 2 spec runs). Pipeline execution is not part of this workspace's cloned repos (`elitea_core`, `elitea-sdk`), so no code line is cited; by elimination (identical attach call works for agents — J4, J8) the desync is specific to how the pipeline *execution* engine resolves `toolkit_name`, not to the attach API or the editor. Impact: a pipeline cannot use the Artifact toolkit at all in this build — the only documented workaround is to delegate the file-writing step to an agent instead of doing it directly in the pipeline. | `./run.sh 9` (step 2, check tagged D5); `evidence/j9-2-reply.png`, `evidence/j9-KNOWN.webm` |
 | D6 | **Medium** | **Files whose name contains `@`, `+`, `&`, `=` or `,` (or a space together with parentheses) upload but cannot be opened.** The preview and editor show "Failed to load file content"; `GET /artifacts/objects/{pid}/{bucket}/<name>` answers 404 for `at%40x.txt`, `pl%2Bus.txt`, `am%26p.txt`, `eq%3D1.txt`, `cm%2Ca.txt` and `report%20(final).txt`, but 200 for the same key written with the literal character or fully percent-encoded (`report%20%28final%29.txt`). The UI encodes with `encodeURIComponent` (`shared/api/artifacts.ts:48`), so the fault is in how the server or gateway decodes the path. The old app opens all of these names; TMS ELITEA-0293 expects them to open. Reproduces 3/3 (spec run, API-seeded files, manual probe). Impact: a user can upload a report named `report (final).txt` and then not read or edit it; workaround: rename it. | `./run.sh 12` (step 4, checks tagged D6); `evidence/j12-4-failed.png`; old `old/j14-0-list.png` |
+| D7 | **High** | **A real PNG cannot be uploaded.** The demo answers 403 with an HTML page to every PNG from about 700 bytes up, in the UI upload dialog and in a plain request: a blank 420×90 PNG (1,181 B), an 82 KB screenshot and text images from 100×20 up were refused, while a 265-byte PNG and 3,000 zero bytes went through; 1,000–3,000 bytes of other content were refused whatever the name or content type. The old app takes the same file (200). Looks like the gateway rule that already refuses HTML bodies (D2). Impact: a user cannot keep a picture in a bucket, and agents cannot read images from it. | `./run.sh 13` (step 1); `evidence/j13-1.png` |
+| D8 | **Medium** | **`read_file` with `start_line`/`end_line` on a file over 200,000 characters still returns `content_too_large`.** The 300k-character file answers with the size limit even for lines 1–3 (two runs; parameter names taken from the toolkit schema), although the message itself suggests a line range. The old app returns the requested slice. TMS ELITEA-0351 expects it. Impact: a big log or data file cannot be read at all through an agent; workaround: split the file. | `./run.sh 13` (step 4); `evidence/j13-4.png` |
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -130,6 +139,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 10 | `specs/j10-find-fast.js` | 0–7 | as J1 (no model, no second user) | none | `12031152` PASS |
 | 11 | `specs/j11-retention.js` | 0–7 | as J1 (create, edit and pin buckets; no model, no second user) | none | `12031227` PASS |
 | 12 | `specs/j12-upload-hygiene.js` | 0–6 | as J1 (no model, no second user) | D6 (step 4) | `12031305` KNOWN |
+| 13 | `specs/j13-agent-reads-media.js` | 0–4 | as J4 (toolkit and agent; a model that calls tools) | D7 (step 1), D8 (step 4) | `12031357` KNOWN |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -167,7 +177,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - https://demo.elitea.ai project 35: none (every spec deletes its bucket, toolkit, agent/pipeline and chat; leftovers of crashed runs were removed by exact id).
 - https://dev.elitea.ai project 827: none (old-walk buckets, agent, toolkit, chat and the attachment were deleted by exact id).
 
-Filed: not yet (D1-D5, pending triage).
+Filed: not yet (D1-D8, pending triage).
 
 ## Skill feedback
 
@@ -197,3 +207,5 @@ Filed: not yet (D1-D5, pending triage).
 | F22 | verify §3 (J11) | A spec helper named `info` clashes with the harness `info(name, observed)` (same global scope) | 1 call | gotcha | do not declare locals named `info`, `note`, `shot`, `step`, `expect` in specs → `_shared/harness/README.md` | open |
 | F23 | verify §3 (J12) | The table's rows-per-page is not kept after a navigation, so a name on page 2 has no "Preview" button; isolate a row with the table search or open the bucket with few files | 3 calls | gotcha | → `_shared/references/ui-gotchas.md` | open |
 | F24 | investigate | The old UI repo (`EliteaUI`) holds the real validation messages (`artifacts/lib/helpers/pathValidation.helpers.js`); read it before probing the old upload dialog by hand | 4 calls | fact | → `_shared/references/old-app-exploration.md` | open |
+| F25 | verify §3 (J13) | The demo gateway refuses binary uploads of about 700 bytes and up (a real PNG), so an image fixture cannot be seeded; test a tiny file first and treat the 403 as a finding, not a spec bug | 6 calls | gotcha | → `_shared/references/ui-gotchas.md` | open |
+| F26 | verify (old walk) | The old agent page opens only from the list link `/app/{pid}/agents/all/{id}?viewMode=owner` (my guess `/app/agents/latest/{id}` showed "Insufficient permissions"); the predict API gave a wrong answer for image reading ("No readable text") that the chat did not, so verify through the chat UI, not predict | 5 calls | fact | → `_shared/references/old-app-exploration.md` | open |
