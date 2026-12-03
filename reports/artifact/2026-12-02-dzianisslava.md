@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: ART-<run>` / `Seal: ART-<run>`) so the UI result proves which content the product used.
 
 QA: dzianisslava · started 2026-12-02 · Build: demo.elitea.ai (version not shown in the UI)
-Filed: nothing to file (no defects)
+Filed: not yet (D1-D4, pending triage)
 
 ## Verdicts
 
@@ -123,7 +123,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - https://demo.elitea.ai project 35: none (every spec deletes its bucket, toolkit, agent and chat; leftovers of two crashed runs were removed by exact id).
 - https://dev.elitea.ai project 827: none (old-walk buckets, agent, toolkit, chat and the attachment were deleted by exact id).
 
-Nothing filed. Tracker for elitea-ng defects: not needed (no defects).
+Not filed yet. Tracker for elitea-ng defects: D1-D4 pending triage (4 found: 2 Medium, 2 Low).
 
 ## Skill feedback
 
