@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first. 
 
 | Date | ID | Journey | QA | Env | Build | Run | NG verdict | Run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | UJ-ARTIFACT-009 | pipeline-writes | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031104` | KNOWN (D5) | KNOWN | D5 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-008 | agent-keeps-file | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12030901` | PASS | PASS | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-007 | preview-types | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021732` | PARTIAL | KNOWN | D3, D4 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-006 | html-sandbox | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021717` | PARTIAL | KNOWN | D1, D2 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
