@@ -1,0 +1,265 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js",
+ "run": "12031305",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed an empty bucket (API)",
+   "ok": true,
+   "at": "100511",
+   "shot": "evidence/j12-0.png",
+   "ms": 6781
+  },
+  {
+   "n": "1",
+   "title": "Files with forbidden characters in the name are refused",
+   "ok": true,
+   "at": "100518",
+   "shot": "evidence/j12-1.png",
+   "ms": 16222
+  },
+  {
+   "n": "2",
+   "title": "The folder path is validated in the upload dialog",
+   "ok": true,
+   "at": "100534",
+   "shot": "evidence/j12-2.png",
+   "ms": 27193
+  },
+  {
+   "n": "3",
+   "title": "Valid names with spaces, @, !, parentheses and non-Latin letters upload",
+   "ok": true,
+   "at": "100601",
+   "shot": "evidence/j12-3.png",
+   "ms": 18897
+  },
+  {
+   "n": "4",
+   "title": "Each of them opens in the preview",
+   "ok": false,
+   "at": "100620",
+   "shot": "evidence/j12-4.png",
+   "ms": 34140
+  },
+  {
+   "n": "5",
+   "title": "Uploading into an existing folder does not duplicate it",
+   "ok": true,
+   "at": "100655",
+   "shot": "evidence/j12-5.png",
+   "ms": 15059
+  },
+  {
+   "n": "6",
+   "title": "A path of 10 levels uploads",
+   "ok": true,
+   "at": "100710",
+   "shot": "evidence/j12-6.png",
+   "ms": 10253
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the bucket exists and is empty",
+   "ok": true,
+   "observed": "200"
+  },
+  {
+   "step": "1",
+   "name": "test#.txt is refused with a message that names the problem",
+   "ok": true,
+   "observed": "/Filenames cannot contain \"#\"/"
+  },
+  {
+   "step": "1",
+   "name": "~test.txt is refused with a message that names the problem",
+   "ok": true,
+   "observed": "/Filenames cannot contain \"~\"/"
+  },
+  {
+   "step": "1",
+   "name": "tes..t.txt is refused with a message that names the problem",
+   "ok": true,
+   "observed": "/Filenames cannot contain consecutive dots/"
+  },
+  {
+   "step": "1",
+   "name": "none of them was stored",
+   "ok": true,
+   "observed": "0 rows"
+  },
+  {
+   "step": "1",
+   "name": "message wording",
+   "ok": true,
+   "info": true,
+   "observed": "the new message stops after the character; the old UI code adds \"Please rename your file and try again.\""
+  },
+  {
+   "step": "2",
+   "name": "\"/invalid\" is refused (absolute path)",
+   "ok": true,
+   "observed": "nal folder path Absolute paths are not allowed. Path must be relative to the current location. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"invalid//folder\" is refused (double slash)",
+   "ok": true,
+   "observed": "05 Additional folder path Additional folder path Path must not contain consecutive separators. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"a/../b\" is refused (path traversal)",
+   "ok": true,
+   "observed": "th Additional folder path Path contains forbidden pattern \"..\". Path traversal is not allowed. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"a#b\" is refused (forbidden character)",
+   "ok": true,
+   "observed": "12031305 Additional folder path Additional folder path \"a#b\" contains forbidden character \"#\". Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"a b/c\" is refused (space in a folder name)",
+   "ok": true,
+   "observed": "ontains invalid characters. Only letters, numbers, dots, hyphens, and underscores are allowed. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10\" is refused (11 levels)",
+   "ok": true,
+   "observed": "-hyg-12031305 Additional folder path Additional folder path Maximum folder depth is 10 levels. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"valid/path\" is accepted",
+   "ok": true,
+   "observed": "itional folder path Leave empty to upload to the current folder. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "\"trail/\" is accepted (the trailing slash is dropped)",
+   "ok": true,
+   "observed": "itional folder path Leave empty to upload to the current folder. Cancel Continue"
+  },
+  {
+   "step": "2",
+   "name": "10 levels are accepted",
+   "ok": true,
+   "observed": "itional folder path Leave empty to upload to the current folder. Cancel Continue"
+  },
+  {
+   "step": "3",
+   "name": "all four files are listed",
+   "ok": true,
+   "observed": "true,true,true,true"
+  },
+  {
+   "step": "4",
+   "name": "test-file_v2.txt opens and shows its content",
+   "ok": true,
+   "observed": "content"
+  },
+  {
+   "step": "4",
+   "name": "New Text 子.txt opens and shows its content",
+   "ok": true,
+   "observed": "content"
+  },
+  {
+   "step": "4",
+   "name": "report (final).txt opens and shows its content",
+   "ok": false,
+   "observed": "Failed to load file content",
+   "defect": "D6"
+  },
+  {
+   "step": "4",
+   "name": "ts uplo@ad @!.txt opens and shows its content",
+   "ok": false,
+   "observed": "Failed to load file content",
+   "defect": "D6"
+  },
+  {
+   "step": "5",
+   "name": "there is exactly one \"docs\" folder",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "5",
+   "name": "the folder holds both files",
+   "ok": true,
+   "observed": "a.txt, b.txt"
+  },
+  {
+   "step": "6",
+   "name": "the top folder l0 appears",
+   "ok": true,
+   "observed": "l0"
+  }
+ ],
+ "defects": {
+  "D6": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-012",
+ "slug": "upload-hygiene",
+ "n": 12,
+ "title": "Upload hygiene",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md",
+ "assets": [
+  "UJ-ARTIFACT-012-0.png",
+  "UJ-ARTIFACT-012-1-refused.png",
+  "UJ-ARTIFACT-012-1.png",
+  "UJ-ARTIFACT-012-2-dialog.png",
+  "UJ-ARTIFACT-012-2.png",
+  "UJ-ARTIFACT-012-3-listed.png",
+  "UJ-ARTIFACT-012-3.png",
+  "UJ-ARTIFACT-012-4-failed.png",
+  "UJ-ARTIFACT-012-4.png",
+  "UJ-ARTIFACT-012-5-docs.png",
+  "UJ-ARTIFACT-012-5.png",
+  "UJ-ARTIFACT-012-6-deep.png",
+  "UJ-ARTIFACT-012-6.png",
+  "UJ-ARTIFACT-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-0.png",
+  "UJ-ARTIFACT-012-1-refused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-1-refused.png",
+  "UJ-ARTIFACT-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-1.png",
+  "UJ-ARTIFACT-012-2-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-2-dialog.png",
+  "UJ-ARTIFACT-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-2.png",
+  "UJ-ARTIFACT-012-3-listed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3-listed.png",
+  "UJ-ARTIFACT-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3.png",
+  "UJ-ARTIFACT-012-4-failed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4-failed.png",
+  "UJ-ARTIFACT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4.png",
+  "UJ-ARTIFACT-012-5-docs.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-5-docs.png",
+  "UJ-ARTIFACT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-5.png",
+  "UJ-ARTIFACT-012-6-deep.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-6-deep.png",
+  "UJ-ARTIFACT-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-6.png",
+  "UJ-ARTIFACT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-KNOWN.webm"
+ }
+}

@@ -26,6 +26,7 @@ Filed: not yet (D1-D5, pending triage)
 | J9 | Pipeline with an Artifact node writes a file (UJ-ARTIFACT-009) | **KNOWN (D5)** | No: a pipeline's `toolkit` node refuses to run even though the Artifact toolkit is genuinely attached (shown in both the Flow node and the Tools panel) — the chat reply is an attachment error, not a file. The same `create_file` call works from an agent (J4, J8). | `12031104` · `evidence/j9-KNOWN.webm` |
 | J10 | Find and open things fast in a big bucket (UJ-ARTIFACT-010) | **PASS** | Yes: 10 rows per page with a correct pager, page sizes 10/25/50/100, search in a bucket and in the bucket list, empty states, and `?bucket=&folder=&file=` links (the old app ignores them). | `12031152` · `evidence/j10-PASS.webm` |
 | J11 | Keep storage tidy with retention (UJ-ARTIFACT-011) | **PASS** | Yes: retention in days at create and in Edit, validation (0 refused), Cancel keeps the old value, Bucket info shows the policy ("No expiration" when empty), a pinned bucket stays pinned after an edit. | `12031227` · `evidence/j11-PASS.webm` |
+| J12 | Upload hygiene (UJ-ARTIFACT-012) | **PARTIAL** | Forbidden names and bad folder paths are refused with clear messages, depth limit 10 works, existing folders are not duplicated; but files named with `@ + & = ,` or a space plus parentheses upload and then cannot be opened (D6; the old app opens them). | `12031305` · `evidence/j12-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -74,9 +75,15 @@ Filed: not yet (D1-D5, pending triage)
 - Step 7 → the pinned bucket stays pinned and shows 30 days (`evidence/j11-7.png`).
 - Attempts: 1 (second run only to record the video after ffmpeg was installed).
 
+**J12.** spec `specs/j12-upload-hygiene.js`, run `12031305` → KNOWN (D6), video `evidence/j12-KNOWN.webm`
+- Step 1 → `test#.txt`, `~test.txt`, `tes..t.txt` refused with a message that names the character (`evidence/j12-1-refused.png`); step 2 → the folder-path rules (`evidence/j12-2.png`).
+- Step 4 → `report (final).txt` and `ts uplo@ad @!.txt` say "Failed to load file content" (`evidence/j12-4-failed.png`), D6.
+- Steps 5–6 → no duplicate `docs` folder; a 10 level path uploads.
+- Attempts: 1.
+
 ## Defects / quality findings
 
-Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
+Six defects from J6, J7, J9 and J12 (J1–J5, J8, J10, J11: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -85,6 +92,7 @@ Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
 | D3 | **Medium** | **A `.mdx` file cannot be previewed in the new Artifacts**: it shows "Preview unavailable — This file type cannot be previewed. Download file". The old app rendered MDX (heading, bold, a `<Note>` as an info callout, `import` line hidden); the new docs list MDX among the types that render; the code has no `mdx` kind (`features/artifacts/lib/artifactParsers.ts`). Reproduces 3/3. Impact: old TMS MDX cases (ELITEA-3870…3876) cannot pass; workaround: download. | `./run.sh 7` (step 4, check tagged D3); `evidence/j7-4.png`; old `old/j7-a_mdx.png` |
 | D4 | Low | **The Mermaid "Rendered" tab shows only the source**: "Live Mermaid rendering is not enabled. The diagram definition is shown below." (`ArtifactPreviewContent.tsx:129-138`). The old app drew the diagram; in the new app the diagram appears only after Open in canvas. The docs say Mermaid renders. Reproduces 3/3. | `./run.sh 7` (step 3, check tagged D4); `evidence/j7-3-rendered.png`, `evidence/j7-3-canvas.png`; old `old/j7-a_mmd-wait.png` |
 | D5 | **Medium** | **A pipeline's `toolkit` node refuses to run an attached Artifact toolkit, reporting it as not attached.** The toolkit genuinely is attached: `GET /elitea_core/application/prompt_lib/{pid}/{id}` lists it under `version_details.tools`; the Flow editor's own Toolkit dropdown on the node resolves and pre-selects it (it would not be a valid option otherwise); the editor's Tools panel lists it with a working delete icon. Chatting with the pipeline (the only way to trigger an unattended pipeline from the UI) answers *"Node \"WriteFile\" uses the \"<toolkit>\" toolkit, which is not attached to this pipeline. Attach \"<toolkit>\" under Tools → Toolkit, then run the pipeline again"* — i.e. it tells the user to do exactly what is already done. Reproduces 4/4 (2 manual runs, 2 spec runs). Pipeline execution is not part of this workspace's cloned repos (`elitea_core`, `elitea-sdk`), so no code line is cited; by elimination (identical attach call works for agents — J4, J8) the desync is specific to how the pipeline *execution* engine resolves `toolkit_name`, not to the attach API or the editor. Impact: a pipeline cannot use the Artifact toolkit at all in this build — the only documented workaround is to delegate the file-writing step to an agent instead of doing it directly in the pipeline. | `./run.sh 9` (step 2, check tagged D5); `evidence/j9-2-reply.png`, `evidence/j9-KNOWN.webm` |
+| D6 | **Medium** | **Files whose name contains `@`, `+`, `&`, `=` or `,` (or a space together with parentheses) upload but cannot be opened.** The preview and editor show "Failed to load file content"; `GET /artifacts/objects/{pid}/{bucket}/<name>` answers 404 for `at%40x.txt`, `pl%2Bus.txt`, `am%26p.txt`, `eq%3D1.txt`, `cm%2Ca.txt` and `report%20(final).txt`, but 200 for the same key written with the literal character or fully percent-encoded (`report%20%28final%29.txt`). The UI encodes with `encodeURIComponent` (`shared/api/artifacts.ts:48`), so the fault is in how the server or gateway decodes the path. The old app opens all of these names; TMS ELITEA-0293 expects them to open. Reproduces 3/3 (spec run, API-seeded files, manual probe). Impact: a user can upload a report named `report (final).txt` and then not read or edit it; workaround: rename it. | `./run.sh 12` (step 4, checks tagged D6); `evidence/j12-4-failed.png`; old `old/j14-0-list.png` |
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -96,6 +104,7 @@ Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
 | Q6 | Info | **A search with no match says "No files in this bucket"** (new and old app alike). It reads as an empty bucket; "No results for …" would tell the user to change the search. | `./run.sh 10` (step 4); `evidence/j10-4.png` |
 | Q7 | Info | **Parity improvement: deep links and named paging arrows.** The new app opens `?bucket=&folder=&file=` links (folder listing, file preview, "Bucket not found"); the old app drops the query and shows the plain page. The new paging arrows are named "Go to previous/next page"; the old ones have no accessible name. | `evidence/j10-7-folder-link.png`; old `old/j10-1-many.png` |
 | Q8 | Info | **Retention changed from unit + value to whole days.** The old form took Days/Weeks/Months/Years plus a value (default 1 year); the new form takes days only and an empty value means no expiration. After Cancel in the Edit form the selection moved to another bucket once in a manual probe. | `evidence/j11-2.png`; old `old/j13-2-edit.png` |
+| Q9 | Info | **Forbidden-name message is shorter than before.** The old UI code says "Filenames cannot contain \"#\". Please rename your file and try again."; the new toast stops after the character, and a name with several problems (`test#~..combo.txt`) names only one of them. A trailing slash in the folder path is accepted (dropped) in both apps although TMS 0315 expects it to be refused. | `evidence/j12-1-refused.png` |
 
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
@@ -120,6 +129,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 9 | `specs/j9-pipeline-writes.js` | 0–3 | create buckets, toolkits and pipelines (no chat model needed) | D5 (step 2) | `12031104` KNOWN |
 | 10 | `specs/j10-find-fast.js` | 0–7 | as J1 (no model, no second user) | none | `12031152` PASS |
 | 11 | `specs/j11-retention.js` | 0–7 | as J1 (create, edit and pin buckets; no model, no second user) | none | `12031227` PASS |
+| 12 | `specs/j12-upload-hygiene.js` | 0–6 | as J1 (no model, no second user) | D6 (step 4) | `12031305` KNOWN |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -185,3 +195,5 @@ Filed: not yet (D1-D5, pending triage).
 | F20 | verify §3 (J9) | `run.sh`'s retry reuses the same live browser page across attempts; a leftover `beforeunload` dialog from earlier manual exploration (outside the spec) blocked the next attempt's first `goto` | 1 retry | gotcha | before `./run.sh N`, `playwright-cli -s=<session> dialog-accept` if a prior manual session may have left one | open |
 | F21 | verify | `playwright-cli video-start` printed "FFmpeg is not installed" and `run.sh` still reported a video path: no .webm was written until `playwright-cli install-browser ffmpeg` was run | 2 calls | tool | run `playwright-cli install-browser ffmpeg` once per machine; add to the setup → `_shared/references/ui-gotchas.md` | applied |
 | F22 | verify §3 (J11) | A spec helper named `info` clashes with the harness `info(name, observed)` (same global scope) | 1 call | gotcha | do not declare locals named `info`, `note`, `shot`, `step`, `expect` in specs → `_shared/harness/README.md` | open |
+| F23 | verify §3 (J12) | The table's rows-per-page is not kept after a navigation, so a name on page 2 has no "Preview" button; isolate a row with the table search or open the bucket with few files | 3 calls | gotcha | → `_shared/references/ui-gotchas.md` | open |
+| F24 | investigate | The old UI repo (`EliteaUI`) holds the real validation messages (`artifacts/lib/helpers/pathValidation.helpers.js`); read it before probing the old upload dialog by hand | 4 calls | fact | → `_shared/references/old-app-exploration.md` | open |
