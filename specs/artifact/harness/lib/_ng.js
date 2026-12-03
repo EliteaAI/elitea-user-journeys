@@ -83,6 +83,14 @@ async function chatWithAgent(agentId) {
   await poll(() => page.url(), u => /\/chat\/\d+/.test(u), 30000);
   await composer().waitFor({ timeout: 30000 });
 }
+// Pipeline editor → "Chat" opens a new conversation with that pipeline (URL /chat/<id>). Mirrors chatWithAgent:
+// both agents and pipelines are `application` entities, only the route and testid differ.
+async function chatWithPipeline(pipelineId) {
+  await openApp(`pipelines/all/${pipelineId}`, page.getByTestId('chat-with-pipeline-button'));
+  await page.getByTestId('chat-with-pipeline-button').click();
+  await poll(() => page.url(), u => /\/chat\/\d+/.test(u), 30000);
+  await composer().waitFor({ timeout: 30000 });
+}
 // Create an agent fixture; returns { id, versionId } (version id = attach target).
 async function agentFixture(name, instructions = 'You are a concise assistant. Use your skills when they fit the request.') {
   const a = await fixture('agent', { list: `/elitea_core/applications/prompt_lib/${PID}?limit=100`, create: `/elitea_core/applications/prompt_lib/${PID}`,

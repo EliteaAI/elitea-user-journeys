@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: ART-<run>` / `Seal: ART-<run>`) so the UI result proves which content the product used.
 
 QA: dzianisslava · started 2026-12-02 · Build: demo.elitea.ai (version not shown in the UI)
-Filed: not yet (D1-D4, pending triage)
+Filed: not yet (D1-D5, pending triage)
 
 ## Verdicts
 
@@ -23,6 +23,7 @@ Filed: not yet (D1-D4, pending triage)
 | J6 | Run an HTML mini-app safely (UJ-ARTIFACT-006) | **PARTIAL** | The agent writes the file and it is listed, but HTML has no rendered Preview in the new app (D1), so JS execution and the sandbox cannot be used or tested; on demo saving HTML also fails behind a WAF (D2). | `12021717` · `evidence/j6-KNOWN.webm` |
 | J7 | Open files of different kinds (UJ-ARTIFACT-007) | **PARTIAL** | CSV/TSV tables, JSON, images, a paged PDF viewer (new), empty files all work; MDX cannot be previewed (D3) and the Mermaid Rendered tab shows only the source (D4; the diagram exists in Open in canvas). | `12021732` · `evidence/j7-KNOWN.webm` |
 | J8 | Agent maintains a file (UJ-ARTIFACT-008) | **PASS** | Yes: append, replace, an accurate failed-edit message and delete all work, each checked in the file preview; no Authorize prompt even for `delete_file` (the old app asked). | `12030901` · `evidence/j8-PASS.webm` |
+| J9 | Pipeline with an Artifact node writes a file (UJ-ARTIFACT-009) | **KNOWN (D5)** | No: a pipeline's `toolkit` node refuses to run even though the Artifact toolkit is genuinely attached (shown in both the Flow node and the Tools panel) — the chat reply is an attachment error, not a file. The same `create_file` call works from an agent (J4, J8). | `12031104` · `evidence/j9-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -54,9 +55,14 @@ Filed: not yet (D1-D4, pending triage)
 - Step 1 → reply quotes `Seal: ART-<run>` (`evidence/j5-1-reply.png`); step 2 → the attached file's Seal line is quoted (`evidence/j5-2-reply.png`); step 3 → folder named by the conversation uuid holds `qa5-d.txt` (`evidence/j5-3-attachments.png`).
 - Attempts: 5 (try 1–3 FAIL, spec locators only: no file input before the "plus menu" opens, bucket is `chat-attachments`, folder rows have no Size cell; then rewritten to find the conversation's own folder by uuid; final runs PASS).
 
+**J9.** spec `specs/j9-pipeline-writes.js`, run `12031104` → KNOWN (D5), video `evidence/j9-KNOWN.webm`
+- Step 0 → bucket, Artifact toolkit and pipeline created and attached (API); step 1 → the Flow node's Toolkit field and the Tools panel both already show the toolkit attached (`evidence/j9-1-attached.png`).
+- Step 2 → the chat reply is *"Node \"WriteFile\" uses the … toolkit, which is not attached to this pipeline…"* (`evidence/j9-2-reply.png`) — tagged D5; step 3 skipped (no file to check).
+- Attempts: 2 (try 1 FAIL: a leftover `beforeunload` dialog from earlier manual exploration blocked navigation; dismissed, reran clean). D5 also reproduced twice manually before the spec existed (4/4 total).
+
 ## Defects / quality findings
 
-Four defects from J6 and J7 (J1–J5: no defects).
+Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -64,6 +70,7 @@ Four defects from J6 and J7 (J1–J5: no defects).
 | D2 | Low | **Saving an edited HTML file fails with only "Failed to save file."** while the upload dialog explains "blocked before it reached Elitea (HTTP 403 from a proxy)". On demo a Cloudflare WAF refuses every request body with HTML tags (HTML upload, `.txt` with tags, editor save); the editor does not say why. Reproduces 4/4. | `./run.sh 6` (step 5, check tagged D2); `evidence/j6-5.png`; `notes/new-j6-ui-upload.png` |
 | D3 | **Medium** | **A `.mdx` file cannot be previewed in the new Artifacts**: it shows "Preview unavailable — This file type cannot be previewed. Download file". The old app rendered MDX (heading, bold, a `<Note>` as an info callout, `import` line hidden); the new docs list MDX among the types that render; the code has no `mdx` kind (`features/artifacts/lib/artifactParsers.ts`). Reproduces 3/3. Impact: old TMS MDX cases (ELITEA-3870…3876) cannot pass; workaround: download. | `./run.sh 7` (step 4, check tagged D3); `evidence/j7-4.png`; old `old/j7-a_mdx.png` |
 | D4 | Low | **The Mermaid "Rendered" tab shows only the source**: "Live Mermaid rendering is not enabled. The diagram definition is shown below." (`ArtifactPreviewContent.tsx:129-138`). The old app drew the diagram; in the new app the diagram appears only after Open in canvas. The docs say Mermaid renders. Reproduces 3/3. | `./run.sh 7` (step 3, check tagged D4); `evidence/j7-3-rendered.png`, `evidence/j7-3-canvas.png`; old `old/j7-a_mmd-wait.png` |
+| D5 | **Medium** | **A pipeline's `toolkit` node refuses to run an attached Artifact toolkit, reporting it as not attached.** The toolkit genuinely is attached: `GET /elitea_core/application/prompt_lib/{pid}/{id}` lists it under `version_details.tools`; the Flow editor's own Toolkit dropdown on the node resolves and pre-selects it (it would not be a valid option otherwise); the editor's Tools panel lists it with a working delete icon. Chatting with the pipeline (the only way to trigger an unattended pipeline from the UI) answers *"Node \"WriteFile\" uses the \"<toolkit>\" toolkit, which is not attached to this pipeline. Attach \"<toolkit>\" under Tools → Toolkit, then run the pipeline again"* — i.e. it tells the user to do exactly what is already done. Reproduces 4/4 (2 manual runs, 2 spec runs). Pipeline execution is not part of this workspace's cloned repos (`elitea_core`, `elitea-sdk`), so no code line is cited; by elimination (identical attach call works for agents — J4, J8) the desync is specific to how the pipeline *execution* engine resolves `toolkit_name`, not to the attach API or the editor. Impact: a pipeline cannot use the Artifact toolkit at all in this build — the only documented workaround is to delegate the file-writing step to an agent instead of doing it directly in the pipeline. | `./run.sh 9` (step 2, check tagged D5); `evidence/j9-2-reply.png`, `evidence/j9-KNOWN.webm` |
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -71,6 +78,8 @@ Four defects from J6 and J7 (J1–J5: no defects).
 | Q2 | Info | **Docs drift: chat attachments are stored in `chat-attachments`, not `attachments`.** New docs say `attachments`; the new app opens `chat-attachments` (folder per conversation uuid) and `attachments` shows "Bucket not found". | `evidence/j5-3-attachments.png` |
 | Q3 | Info | **Docs drift: retention.** New docs say a bucket has no retention at creation; the create form has an optional "Retention (days)". | `notes/new-j1-1.png` |
 | Q4 | Info | **The file table hides the Size column at ~1200 px width** (visible at 2000 px). Old app always showed it. | `evidence/j1-7.png` (hidden) vs `evidence/j2-4-close-warning.png` (shown) |
+| Q5 | Info | **`Save As Version` on a pipeline answered HTTP 500 once** during manual investigation of D5 (`PUT /elitea_core/versions/prompt_lib/{pid}/{id}`); not reproduced by the spec (which never calls it) and not pursued further — noted here so it isn't lost. | manual testing only, 2026-12-03 |
+
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -91,6 +100,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 8 | `specs/j8-agent-keeps-file.js` | 0–4 | as J4 | none | `12030901` PASS |
 | 7 | `specs/j7-preview-types.js` | 0–8 | as J1 (no HTML/SVG fixtures: WAF) | D3 (step 4), D4 (step 3) | `12021732` KNOWN |
 | 6 | `specs/j6-html-sandbox.js` | 0–5 | as J4 | D1 (step 2), D2 (step 5) | `12021717` KNOWN |
+| 9 | `specs/j9-pipeline-writes.js` | 0–3 | create buckets, toolkits and pipelines (no chat model needed) | D5 (step 2) | `12031104` KNOWN |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -103,6 +113,11 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Step 3 → *No edits were applied to qa5-notes.txt. Normalized OLD block not found …* (`evidence/j8-3.png`), identical to the old app.
 - Step 4 → the file disappears from the bucket list, 0 approval prompts (`evidence/j8-4.png`).
 - Attempts: 1.
+
+**J9.** spec `specs/j9-pipeline-writes.js`, run `12031104` → KNOWN, video `evidence/j9-KNOWN.webm`
+- Step 0–1 → bucket, toolkit and pipeline created and attached; the Flow node's Toolkit field and the Tools panel both show the toolkit attached (`evidence/j9-1-attached.png`).
+- Step 2 → the pipeline refuses to run, D5 (`evidence/j9-2-reply.png`); step 3 skipped (no file was written).
+- Attempts: 2 (try 1 FAIL: a leftover `beforeunload` dialog, unrelated to the defect, blocked navigation; dismissed, reran clean).
 
 ## Parity differences (by design / docs, not defects)
 
@@ -120,10 +135,10 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 ## Test data left
 
-- https://demo.elitea.ai project 35: none (every spec deletes its bucket, toolkit, agent and chat; leftovers of two crashed runs were removed by exact id).
+- https://demo.elitea.ai project 35: none (every spec deletes its bucket, toolkit, agent/pipeline and chat; leftovers of crashed runs were removed by exact id).
 - https://dev.elitea.ai project 827: none (old-walk buckets, agent, toolkit, chat and the attachment were deleted by exact id).
 
-Not filed yet. Tracker for elitea-ng defects: D1-D4 pending triage (4 found: 2 Medium, 2 Low).
+Filed: not yet (D1-D5, pending triage).
 
 ## Skill feedback
 
@@ -147,3 +162,5 @@ Not filed yet. Tracker for elitea-ng defects: D1-D4 pending triage (4 found: 2 M
 | F16 | verify §3 | A first old-app walk loop clicked `Preview <file>` for every file, but the old viewer replaces the table with a tree view, so only the first click worked; later files must be opened from the tree | 5 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
 | F17 | verify §3 | The old Mermaid diagram needs ~9 s to draw; a 3 s screenshot looked empty and almost recorded a false "old app broken" | 2 calls | gotcha | wait ≥10 s before judging a diagram → `_shared/references/old-app-exploration.md` | open |
 | F18 | verify | After a night the `demo` browser session was logged out (API 401). The window is already open (`headed: true`), so `open` printed nothing; the user must click "Sign in with EPAM" in THAT window, and any `pw goto`/`envcheck.sh` while the SSO runs breaks the flow (OIDC callback "missing state cookie") | 6 calls | gotcha | tell the user to log in in the existing window, bring it to front with `osascript … frontmost`, and do not touch the session until "done" → `_shared/references/ui-gotchas.md` §Session | applied |
+| F19 | verify §3 (J9) | `lastReply().done` requires the `answer-text-item` testid, which an error-bubble reply never has, so `waitReply()` (no regex) silently times out at 120 s and returns `{text:''}` instead of throwing — a false "defect not reproduced" | 1 run | gotcha | for error-shaped replies, poll on `!!r.text` directly, not `r.done`; add an explicit "got any reply" check before judging a known-defect regex → `_shared/references/ui-gotchas.md` | applied |
+| F20 | verify §3 (J9) | `run.sh`'s retry reuses the same live browser page across attempts; a leftover `beforeunload` dialog from earlier manual exploration (outside the spec) blocked the next attempt's first `goto` | 1 retry | gotcha | before `./run.sh N`, `playwright-cli -s=<session> dialog-accept` if a prior manual session may have left one | open |
