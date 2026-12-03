@@ -22,6 +22,7 @@ Filed: nothing to file (no defects)
 | J5 | Use bucket content in chat (UJ-ARTIFACT-005) | **PASS** | Yes: the agent quotes a stored file and an attached file; the attachment sits in `chat-attachments/<conversation uuid>/`. | `12021613` · `evidence/j5-PASS.webm` |
 | J6 | Run an HTML mini-app safely (UJ-ARTIFACT-006) | **PARTIAL** | The agent writes the file and it is listed, but HTML has no rendered Preview in the new app (D1), so JS execution and the sandbox cannot be used or tested; on demo saving HTML also fails behind a WAF (D2). | `12021717` · `evidence/j6-KNOWN.webm` |
 | J7 | Open files of different kinds (UJ-ARTIFACT-007) | **PARTIAL** | CSV/TSV tables, JSON, images, a paged PDF viewer (new), empty files all work; MDX cannot be previewed (D3) and the Mermaid Rendered tab shows only the source (D4; the diagram exists in Open in canvas). | `12021732` · `evidence/j7-KNOWN.webm` |
+| J8 | Agent maintains a file (UJ-ARTIFACT-008) | **PASS** | Yes: append, replace, an accurate failed-edit message and delete all work, each checked in the file preview; no Authorize prompt even for `delete_file` (the old app asked). | `12030901` · `evidence/j8-PASS.webm` |
 
 ## Evidence per journey
 
@@ -66,7 +67,7 @@ Four defects from J6 and J7 (J1–J5: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| Q1 | Info | **The Sensitive Action approval on `create_file` is gone in the new app.** The old app stopped every `create_file` at "Sensitive Action Authorization Required" (Authorize / Block); the new app writes files straight away (J4, 0 prompts). Neither set of docs mentions it. If the gate was meant to stay, this is a security regression; if it was dropped on purpose, say so in the docs. | `old/j4-2-approval.png`; `evidence/j4-1-reply.png`; `./run.sh 4` |
+| Q1 | Info | **The Sensitive Action approval on `create_file` is gone in the new app.** The old app stopped `create_file` and `delete_file` at "Sensitive Action Authorization Required" (Authorize / Block; `append_data` and `edit_file` were not gated); the new app writes and deletes straight away (J4 and J8, 0 prompts). Neither set of docs mentions it. If the gate was meant to stay, this is a security regression; if it was dropped on purpose, say so in the docs. | `old/j4-2-approval.png`; `evidence/j4-1-reply.png`; `./run.sh 4` |
 | Q2 | Info | **Docs drift: chat attachments are stored in `chat-attachments`, not `attachments`.** New docs say `attachments`; the new app opens `chat-attachments` (folder per conversation uuid) and `attachments` shows "Bucket not found". | `evidence/j5-3-attachments.png` |
 | Q3 | Info | **Docs drift: retention.** New docs say a bucket has no retention at creation; the create form has an optional "Retention (days)". | `notes/new-j1-1.png` |
 | Q4 | Info | **The file table hides the Size column at ~1200 px width** (visible at 2000 px). Old app always showed it. | `evidence/j1-7.png` (hidden) vs `evidence/j2-4-close-warning.png` (shown) |
@@ -87,6 +88,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 3 | `specs/j3-organise-export.js` | 0–6 | as J1 | none | `12021610` PASS |
 | 4 | `specs/j4-toolkit-writes.js` | 0–4 | as J1 + toolkit/agent create + tool-calling default model | none | `12021612` PASS |
 | 5 | `specs/j5-chat-reads.js` | 0–3 | as J4 + chat attachments | none | `12021632` PASS |
+| 8 | `specs/j8-agent-keeps-file.js` | 0–4 | as J4 | none | `12030901` PASS |
 | 7 | `specs/j7-preview-types.js` | 0–8 | as J1 (no HTML/SVG fixtures: WAF) | D3 (step 4), D4 (step 3) | `12021732` KNOWN |
 | 6 | `specs/j6-html-sandbox.js` | 0–5 | as J4 | D1 (step 2), D2 (step 5) | `12021717` KNOWN |
 
@@ -95,6 +97,12 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Step 2 → code editor only, no Rendered/Preview (`evidence/j6-2.png`), D1; steps 3–4 skipped while D1 reproduces.
 - Step 5 → edit then Save → "Failed to save file." (`evidence/j6-5.png`), D2.
 - Attempts: 7 (HTML upload was refused by the WAF so the fixture became agent-written; later tries were my selector and flow fixes).
+
+**J8.** spec `specs/j8-agent-keeps-file.js`, run `12030901` → PASS, video `evidence/j8-PASS.webm`
+- Step 1–2 → the file preview shows the added line and `Status: final` (`evidence/j8-1.png`, `evidence/j8-2.png`).
+- Step 3 → *No edits were applied to qa5-notes.txt. Normalized OLD block not found …* (`evidence/j8-3.png`), identical to the old app.
+- Step 4 → the file disappears from the bucket list, 0 approval prompts (`evidence/j8-4.png`).
+- Attempts: 1.
 
 ## Parity differences (by design / docs, not defects)
 
@@ -138,3 +146,4 @@ Nothing filed. Tracker for elitea-ng defects: not needed (no defects).
 | F15 | investigate | TMS cases contradict each other (ELITEA-2725 "scripts do not run" vs 3145… "run"); only the old app's observed behaviour settled it | 3 calls | rule | already in the skill (observed wins); no change | applied |
 | F16 | verify §3 | A first old-app walk loop clicked `Preview <file>` for every file, but the old viewer replaces the table with a tree view, so only the first click worked; later files must be opened from the tree | 5 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
 | F17 | verify §3 | The old Mermaid diagram needs ~9 s to draw; a 3 s screenshot looked empty and almost recorded a false "old app broken" | 2 calls | gotcha | wait ≥10 s before judging a diagram → `_shared/references/old-app-exploration.md` | open |
+| F18 | verify | After a night the `demo` browser session was logged out (API 401). The window is already open (`headed: true`), so `open` printed nothing; the user must click "Sign in with EPAM" in THAT window, and any `pw goto`/`envcheck.sh` while the SSO runs breaks the flow (OIDC callback "missing state cookie") | 6 calls | gotcha | tell the user to log in in the existing window, bring it to front with `osascript … frontmost`, and do not touch the session until "done" → `_shared/references/ui-gotchas.md` §Session | applied |
