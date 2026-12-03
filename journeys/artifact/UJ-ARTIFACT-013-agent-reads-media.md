@@ -6,7 +6,7 @@ area: "artifact"
 feature: "artifacts"
 round_journey: "J13"
 spec: "specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js"
-old_status: "DIFFERS"
+old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "TMS 0351, 0362, 0364 (read_file size limit)"
@@ -16,7 +16,7 @@ report: "reports/artifact/2026-12-02-dzianisslava.md"
 
 # UJ-ARTIFACT-013 — An agent reads an image and big files
 
-Priority **2** · old app **DIFFERS**
+Priority **2** · old app **WORKS**
 
 | | |
 |---|---|
@@ -31,7 +31,7 @@ Priority **2** · old app **DIFFERS**
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
 | 0 | Seed a bucket with the two text files, an Artifact toolkit with read_file and an agent (API) | seeded the same way | all created | [j13-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-0.png) |
-| 1 | Upload a PNG with the run marker drawn in it, then ask the agent to read it and tell the text | upload works; the agent did not quote the text (see above) | the PNG uploads; the reply quotes the marker (D7: the upload answers 403, so the file is not there and the agent says "no such file") | [j13-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-1.png) |
+| 1 | Upload a PNG with the run marker drawn in it, then ask the agent to read it and tell the text | uploaded in the dialog; the chat quotes the text drawn in the image | the PNG uploads; the reply quotes the marker (D7: the upload answers 403, so the file is not there and the agent says "no such file") | [j13-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-1.png) |
 | 2 | Ask the agent to read the whole ~80k-character file and quote its last line | last line quoted, no size error | the last line is quoted | [j13-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-2.png) |
 | 3 | Ask the agent to read the whole ~300k-character file | `content_too_large`, limit 200,000 | the reply reports a size limit and does not return the last line | [j13-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-3.png) |
 | 4 | Ask the agent to read lines 1–3 of the 300k file and quote the first line | the first line is quoted | the first line is quoted (D8: the new app answers `content_too_large` again) | [j13-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-4.png) |

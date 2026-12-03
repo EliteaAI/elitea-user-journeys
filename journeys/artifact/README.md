@@ -16,7 +16,7 @@ One file per journey (`UJ-ARTIFACT-NNN-<slug>.md`). Priority 1 = highest. Status
 | [UJ-ARTIFACT-010](UJ-ARTIFACT-010-find-fast.md) | Find and open things fast in a bucket with many files | 2 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-010.md) |
 | [UJ-ARTIFACT-011](UJ-ARTIFACT-011-retention.md) | Keep storage tidy with retention | 2 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-011.md) |
 | [UJ-ARTIFACT-012](UJ-ARTIFACT-012-upload-hygiene.md) | Upload hygiene | 2 | WORKS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-012.md) |
-| [UJ-ARTIFACT-013](UJ-ARTIFACT-013-agent-reads-media.md) | An agent reads an image and big files | 2 | DIFFERS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-013.md) |
+| [UJ-ARTIFACT-013](UJ-ARTIFACT-013-agent-reads-media.md) | An agent reads an image and big files | 2 | WORKS | [spec](../../specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js) | [evidence](../../evidence/artifact/UJ-ARTIFACT-013.md) |
 
 ## Why these journeys (round 2026-12-02, dzianisslava)
 
