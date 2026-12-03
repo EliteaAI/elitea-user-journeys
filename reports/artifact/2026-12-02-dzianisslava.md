@@ -24,6 +24,7 @@ Filed: not yet (D1-D5, pending triage)
 | J7 | Open files of different kinds (UJ-ARTIFACT-007) | **PARTIAL** | CSV/TSV tables, JSON, images, a paged PDF viewer (new), empty files all work; MDX cannot be previewed (D3) and the Mermaid Rendered tab shows only the source (D4; the diagram exists in Open in canvas). | `12021732` · `evidence/j7-KNOWN.webm` |
 | J8 | Agent maintains a file (UJ-ARTIFACT-008) | **PASS** | Yes: append, replace, an accurate failed-edit message and delete all work, each checked in the file preview; no Authorize prompt even for `delete_file` (the old app asked). | `12030901` · `evidence/j8-PASS.webm` |
 | J9 | Pipeline with an Artifact node writes a file (UJ-ARTIFACT-009) | **KNOWN (D5)** | No: a pipeline's `toolkit` node refuses to run even though the Artifact toolkit is genuinely attached (shown in both the Flow node and the Tools panel) — the chat reply is an attachment error, not a file. The same `create_file` call works from an agent (J4, J8). | `12031104` · `evidence/j9-KNOWN.webm` |
+| J10 | Find and open things fast in a big bucket (UJ-ARTIFACT-010) | **PASS** | Yes: 10 rows per page with a correct pager, page sizes 10/25/50/100, search in a bucket and in the bucket list, empty states, and `?bucket=&folder=&file=` links (the old app ignores them). | `12031152` · `evidence/j10-PASS.webm` |
 
 ## Evidence per journey
 
@@ -60,6 +61,12 @@ Filed: not yet (D1-D5, pending triage)
 - Step 2 → the chat reply is *"Node \"WriteFile\" uses the … toolkit, which is not attached to this pipeline…"* (`evidence/j9-2-reply.png`) — tagged D5; step 3 skipped (no file to check).
 - Attempts: 2 (try 1 FAIL: a leftover `beforeunload` dialog from earlier manual exploration blocked navigation; dismissed, reran clean). D5 also reproduced twice manually before the spec existed (4/4 total).
 
+**J10.** spec `specs/j10-find-fast.js`, run `12031152` → PASS, video `evidence/j10-PASS.webm`, result `evidence/j10.json`
+- Step 1 → "1 - 10 of 13" with 10 rows (`evidence/j10-1.png`); step 2 → "11 - 13 of 13" (`evidence/j10-2-page2.png`); step 3 → 25 rows per page shows all 13 (`evidence/j10-3-25rows.png`).
+- Step 4 → search `f1` leaves 3 rows (`evidence/j10-4-search.png`); step 5 → bucket list narrows and says "No buckets found" (`evidence/j10-5-bucket-search.png`).
+- Step 7 → folder link lists `d1.txt` and `d2.txt`, file link opens the preview, missing bucket says "Bucket not found" (`evidence/j10-7-folder-link.png`, `evidence/j10-7-file-link.png`).
+- Attempts: 1.
+
 ## Defects / quality findings
 
 Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
@@ -79,6 +86,8 @@ Five defects from J6, J7 and J9 (J1–J5, J8: no defects).
 | Q3 | Info | **Docs drift: retention.** New docs say a bucket has no retention at creation; the create form has an optional "Retention (days)". | `notes/new-j1-1.png` |
 | Q4 | Info | **The file table hides the Size column at ~1200 px width** (visible at 2000 px). Old app always showed it. | `evidence/j1-7.png` (hidden) vs `evidence/j2-4-close-warning.png` (shown) |
 | Q5 | Info | **`Save As Version` on a pipeline answered HTTP 500 once** during manual investigation of D5 (`PUT /elitea_core/versions/prompt_lib/{pid}/{id}`); not reproduced by the spec (which never calls it) and not pursued further — noted here so it isn't lost. | manual testing only, 2026-12-03 |
+| Q6 | Info | **A search with no match says "No files in this bucket"** (new and old app alike). It reads as an empty bucket; "No results for …" would tell the user to change the search. | `./run.sh 10` (step 4); `evidence/j10-4.png` |
+| Q7 | Info | **Parity improvement: deep links and named paging arrows.** The new app opens `?bucket=&folder=&file=` links (folder listing, file preview, "Bucket not found"); the old app drops the query and shows the plain page. The new paging arrows are named "Go to previous/next page"; the old ones have no accessible name. | `evidence/j10-7-folder-link.png`; old `old/j10-1-many.png` |
 
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
@@ -101,6 +110,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 7 | `specs/j7-preview-types.js` | 0–8 | as J1 (no HTML/SVG fixtures: WAF) | D3 (step 4), D4 (step 3) | `12021732` KNOWN |
 | 6 | `specs/j6-html-sandbox.js` | 0–5 | as J4 | D1 (step 2), D2 (step 5) | `12021717` KNOWN |
 | 9 | `specs/j9-pipeline-writes.js` | 0–3 | create buckets, toolkits and pipelines (no chat model needed) | D5 (step 2) | `12031104` KNOWN |
+| 10 | `specs/j10-find-fast.js` | 0–7 | as J1 (no model, no second user) | none | `12031152` PASS |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).

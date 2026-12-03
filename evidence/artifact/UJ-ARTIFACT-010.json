@@ -1,0 +1,246 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js",
+ "run": "12031152",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with 12 files and a folder, and an empty bucket (API)",
+   "ok": true,
+   "at": "085259",
+   "shot": "evidence/j10-0.png",
+   "ms": 9649
+  },
+  {
+   "n": "1",
+   "title": "Open the big bucket: the first page shows 10 of 13 rows",
+   "ok": true,
+   "at": "085308",
+   "shot": "evidence/j10-1.png",
+   "ms": 9786
+  },
+  {
+   "n": "2",
+   "title": "Go to the next page and back",
+   "ok": true,
+   "at": "085318",
+   "shot": "evidence/j10-2.png",
+   "ms": 6294
+  },
+  {
+   "n": "3",
+   "title": "Show more rows per page",
+   "ok": true,
+   "at": "085325",
+   "shot": "evidence/j10-3.png",
+   "ms": 4883
+  },
+  {
+   "n": "4",
+   "title": "Search inside the bucket",
+   "ok": true,
+   "at": "085329",
+   "shot": "evidence/j10-4.png",
+   "ms": 6265
+  },
+  {
+   "n": "5",
+   "title": "Search the bucket list",
+   "ok": true,
+   "at": "085336",
+   "shot": "evidence/j10-5.png",
+   "ms": 4783
+  },
+  {
+   "n": "6",
+   "title": "Open the empty bucket",
+   "ok": true,
+   "at": "085340",
+   "shot": "evidence/j10-6.png",
+   "ms": 5547
+  },
+  {
+   "n": "7",
+   "title": "Open a folder, a file and a missing bucket straight from a link",
+   "ok": true,
+   "at": "085346",
+   "shot": "evidence/j10-7.png",
+   "ms": 12881
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "both buckets and all 14 files were created",
+   "ok": true,
+   "observed": "200,200,201,201,201,201,201,201,201,201,201,201,201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the pager reads \"1 - 10 of 13\" (12 files + the docs folder)",
+   "ok": true,
+   "observed": "1 - 10 of 13"
+  },
+  {
+   "step": "1",
+   "name": "exactly 10 rows are listed",
+   "ok": true,
+   "observed": "10"
+  },
+  {
+   "step": "1",
+   "name": "Previous page is disabled, Next page is enabled",
+   "ok": true,
+   "observed": "prev disabled, next enabled"
+  },
+  {
+   "step": "1",
+   "name": "the default page size is 10",
+   "ok": true,
+   "observed": "Rows per page: 10"
+  },
+  {
+   "step": "2",
+   "name": "page 2 reads \"11 - 13 of 13\" with 3 rows",
+   "ok": true,
+   "observed": "11 - 13 of 13 / 3 rows"
+  },
+  {
+   "step": "2",
+   "name": "on the last page Next is disabled and Previous is enabled",
+   "ok": true,
+   "observed": "next disabled, prev enabled"
+  },
+  {
+   "step": "2",
+   "name": "Previous returns to \"1 - 10 of 13\"",
+   "ok": true,
+   "observed": "1 - 10 of 13"
+  },
+  {
+   "step": "3",
+   "name": "the page-size menu offers 10, 25, 50 and 100",
+   "ok": true,
+   "observed": "10, 25, 50, 100"
+  },
+  {
+   "step": "3",
+   "name": "with 25 rows per page everything fits: \"1 - 13 of 13\", 13 rows",
+   "ok": true,
+   "observed": "1 - 13 of 13 / 13 rows"
+  },
+  {
+   "step": "4",
+   "name": "searching \"f1\" leaves f10, f11 and f12",
+   "ok": true,
+   "observed": "1 - 3 of 3"
+  },
+  {
+   "step": "4",
+   "name": "a search with no match says no files are shown",
+   "ok": true,
+   "observed": "No files in this bucket"
+  },
+  {
+   "step": "4",
+   "name": "clearing the search brings all 13 rows back",
+   "ok": true,
+   "observed": "1 - 13 of 13"
+  },
+  {
+   "step": "5",
+   "name": "the list narrows to the one matching bucket",
+   "ok": true,
+   "observed": "qa5-empty-12031152"
+  },
+  {
+   "step": "5",
+   "name": "a bucket search with no match says so",
+   "ok": true,
+   "observed": "No buckets found"
+  },
+  {
+   "step": "6",
+   "name": "an empty bucket says \"No files in this bucket\"",
+   "ok": true,
+   "observed": "No files in this bucket"
+  },
+  {
+   "step": "7",
+   "name": "?folder=docs lists the files of that folder",
+   "ok": true,
+   "observed": "d1.txt, d2.txt"
+  },
+  {
+   "step": "7",
+   "name": "?file=… opens that file in the preview",
+   "ok": true,
+   "observed": "x docs/d1.txt"
+  },
+  {
+   "step": "7",
+   "name": "a link to a missing bucket says \"Bucket not found\"",
+   "ok": true,
+   "observed": "Bucket not found"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-010",
+ "slug": "find-fast",
+ "n": 10,
+ "title": "Find and open things fast in a bucket with many files",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-010-find-fast.md",
+ "assets": [
+  "UJ-ARTIFACT-010-0.png",
+  "UJ-ARTIFACT-010-1.png",
+  "UJ-ARTIFACT-010-2-page2.png",
+  "UJ-ARTIFACT-010-2.png",
+  "UJ-ARTIFACT-010-3-25rows.png",
+  "UJ-ARTIFACT-010-3.png",
+  "UJ-ARTIFACT-010-4-search.png",
+  "UJ-ARTIFACT-010-4.png",
+  "UJ-ARTIFACT-010-5-bucket-search.png",
+  "UJ-ARTIFACT-010-5.png",
+  "UJ-ARTIFACT-010-6-empty.png",
+  "UJ-ARTIFACT-010-6.png",
+  "UJ-ARTIFACT-010-7-file-link.png",
+  "UJ-ARTIFACT-010-7-folder-link.png",
+  "UJ-ARTIFACT-010-7.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-0.png",
+  "UJ-ARTIFACT-010-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-1.png",
+  "UJ-ARTIFACT-010-2-page2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-2-page2.png",
+  "UJ-ARTIFACT-010-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-2.png",
+  "UJ-ARTIFACT-010-3-25rows.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-3-25rows.png",
+  "UJ-ARTIFACT-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-3.png",
+  "UJ-ARTIFACT-010-4-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-4-search.png",
+  "UJ-ARTIFACT-010-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-4.png",
+  "UJ-ARTIFACT-010-5-bucket-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-5-bucket-search.png",
+  "UJ-ARTIFACT-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-5.png",
+  "UJ-ARTIFACT-010-6-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-6-empty.png",
+  "UJ-ARTIFACT-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-6.png",
+  "UJ-ARTIFACT-010-7-file-link.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7-file-link.png",
+  "UJ-ARTIFACT-010-7-folder-link.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7-folder-link.png",
+  "UJ-ARTIFACT-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7.png"
+ }
+}
