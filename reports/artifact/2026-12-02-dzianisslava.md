@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: ART-<run>` / `Seal: ART-<run>`) so the UI result proves which content the product used.
 
 QA: dzianisslava · started 2026-12-02 · Build: demo.elitea.ai (version not shown in the UI)
-Filed: not yet (D1-D9, pending triage)
+Filed: not yet (D1-D11, pending triage)
 
 ## Verdicts
 
@@ -29,6 +29,7 @@ Filed: not yet (D1-D9, pending triage)
 | J12 | Upload hygiene (UJ-ARTIFACT-012) | **PARTIAL** | Forbidden names and bad folder paths are refused with clear messages, depth limit 10 works, existing folders are not duplicated; but files named with `@ + & = ,` or a space plus parentheses upload and then cannot be opened (D6; the old app opens them). | `12031305` · `evidence/j12-KNOWN.webm` |
 | J13 | An agent reads an image and big files (UJ-ARTIFACT-013) | **PARTIAL** | The 80k-character file is read in full and the 300k one reports the size limit, as in the old app (old app also reads an uploaded PNG in the chat); but a PNG cannot be uploaded at all (the demo answers 403, D7) so reading an image is not checkable, and a line range on the big file still returns `content_too_large` (D8; the old app returns the slice). | `12031357` · `evidence/j13-KNOWN.webm` |
 | J14 | Chat output becomes an artifact (UJ-ARTIFACT-014) | **PARTIAL** | The agent creates the file and it lands in the bucket, and the file can be edited and saved from the Artifacts page; but the chat shows no file item for it, so there is no View/Edit to open it in the canvas from the chat (D9; the old app has it). | `12031635` · `evidence/j14-KNOWN.webm` |
+| J15 | Agent works with files through the other Artifact tools (UJ-ARTIFACT-015) | **PARTIAL** | Search with context, file metadata and editing an empty file behave as in the old app; but the agent cannot create a bucket (D10) and deleting a file that does not exist is reported as a success (D11). | `12041130` · `evidence/j15-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -95,9 +96,15 @@ Filed: not yet (D1-D9, pending triage)
 - Step 4 → the file is edited and saved from the Artifacts page and holds both lines (`evidence/j14-4.png`).
 - Attempts: 4 (a markdown file opens in Rendered mode, the spec had to switch to Code first).
 
+**J15.** spec `specs/j15-agent-tools.js`, run `12041130` → KNOWN (D10, D11), video `evidence/j15-KNOWN.webm`
+- Step 1 → the match and two lines before and after (`evidence/j15-1.png`); step 2 → size in bytes and a text type (`evidence/j15-2.png`); step 5 → nothing changed, file still empty (`evidence/j15-5.png`).
+- Step 3 → "this runtime has no access to the platform's bucket API", no bucket created (`evidence/j15-3.png`), D10.
+- Step 4 → `File "qa5-ghost.txt" deleted successfully.` for a file that never existed (`evidence/j15-4.png`), D11.
+- Attempts: 3 (the first run read the reply before the platform's automatic continuation ended).
+
 ## Defects / quality findings
 
-Nine defects from J6, J7, J9, J12, J13 and J14 (J1–J5, J8, J10, J11: no defects).
+Eleven defects from J6, J7, J9, J12, J13, J14 and J15 (J1–J5, J8, J10, J11: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -110,6 +117,8 @@ Nine defects from J6, J7, J9, J12, J13 and J14 (J1–J5, J8, J10, J11: no defect
 | D7 | **High** | **A real PNG cannot be uploaded.** The demo answers 403 with an HTML page to every PNG from about 700 bytes up, in the UI upload dialog and in a plain request: a blank 420×90 PNG (1,181 B), an 82 KB screenshot and text images from 100×20 up were refused, while a 265-byte PNG and 3,000 zero bytes went through; 1,000–3,000 bytes of other content were refused whatever the name or content type. The old app takes the same file (200). Looks like the gateway rule that already refuses HTML bodies (D2). Impact: a user cannot keep a picture in a bucket, and agents cannot read images from it. | `./run.sh 13` (step 1); `evidence/j13-1.png` |
 | D8 | **Medium** | **`read_file` with `start_line`/`end_line` on a file over 200,000 characters still returns `content_too_large`.** The 300k-character file answers with the size limit even for lines 1–3 (two runs; parameter names taken from the toolkit schema), although the message itself suggests a line range. The old app returns the requested slice. TMS ELITEA-0351 expects it. Impact: a big log or data file cannot be read at all through an agent; workaround: split the file. | `./run.sh 13` (step 4); `evidence/j13-4.png` |
 | D9 | **Medium** | **A file an agent creates in chat gets no file item and no View/Edit.** The agent creates `qa5-note.md` (reply "Created qa5-note.md", file in the bucket) but the chat shows no file card and no View/Edit or Open in canvas action (3 runs; also after a reload). The reply menu's "Open as document" opens only the reply text, not the bucket file. The old app shows an item that opens the file in the canvas (Preview/Raw, Save) and saves back into the bucket. The web code has the card (`NormalAttachment.tsx`), but the team's e2e notes the server stores no attachment rows, so the card never gets data. TMS ELITEA-2709 and 3861 expect it. Impact: after the agent writes a document the user must go to Artifacts and find it by name. | `./run.sh 14` (steps 2–3); `evidence/j14-2.png`; old `old/j14-2-main-chat.png`, `old/j14-4-canvas.png` |
+| D10 | **Medium** | **An agent cannot create a bucket with `create_new_bucket`.** In an ordinary chat the tool answers "Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product." (3 runs, the bucket list stays unchanged). The old app creates the bucket and answers `{"message": "Created", "name": …}`. TMS ELITEA-1430 (ART01) expects a created bucket. Impact: an agent cannot set up its own storage; the user must create buckets in the UI. | `./run.sh 15` (step 3); `evidence/j15-3.png`; old `old/j15-3-bucket.png` |
+| D11 | **Medium** | **`delete_file` on a file that does not exist reports success.** `File "qa5-ghost.txt" deleted successfully.` for a file that never existed (3 runs); the old app answers with a tool error. TMS ELITEA-1413 (ART17) expects a proper error. Impact: an agent tells the user a file was deleted when nothing happened, so a wrong name or a wrong bucket goes unnoticed. | `./run.sh 15` (step 4); `evidence/j15-4.png`; old `old/j15-4-ghost.png` |
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -149,6 +158,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 12 | `specs/j12-upload-hygiene.js` | 0–6 | as J1 (no model, no second user) | D6 (step 4) | `12031305` KNOWN |
 | 13 | `specs/j13-agent-reads-media.js` | 0–4 | as J4 (toolkit and agent; a model that calls tools) | D7 (step 1), D8 (step 4) | `12031357` KNOWN |
 | 14 | `specs/j14-chat-output.js` | 0–4 | as J4 (toolkit and agent; a model that calls tools) | D9 (steps 2–3) | `12031635` KNOWN |
+| 15 | `specs/j15-agent-tools.js` | 0–5 | as J4 (toolkit and agent; a model that calls tools) | D10 (step 3), D11 (step 4) | `12041130` KNOWN |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -186,7 +196,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - https://demo.elitea.ai project 35: none (every spec deletes its bucket, toolkit, agent/pipeline and chat; leftovers of crashed runs were removed by exact id).
 - https://dev.elitea.ai project 827: none (old-walk buckets, agent, toolkit, chat and the attachment were deleted by exact id).
 
-Filed: not yet (D1-D9, pending triage).
+Filed: not yet (D1-D11, pending triage).
 
 ## Skill feedback
 
@@ -219,3 +229,4 @@ Filed: not yet (D1-D9, pending triage).
 | F25 | verify §3 (J13) | The demo gateway refuses binary uploads of about 700 bytes and up (a real PNG), so an image fixture cannot be seeded; test a tiny file first and treat the 403 as a finding, not a spec bug | 6 calls | gotcha | → `_shared/references/ui-gotchas.md` | open |
 | F26 | verify (old walk) | The old agent page opens only from the list link `/app/{pid}/agents/all/{id}?viewMode=owner` (my guess `/app/agents/latest/{id}` showed "Insufficient permissions"); the predict API gave a wrong answer for image reading ("No readable text") that the chat did not, so verify through the chat UI, not predict | 5 calls | fact | → `_shared/references/old-app-exploration.md` | open |
 | F27 | verify (old walk) | In the old app the file item's View/Edit appears only when the card itself is hovered (`[data-testid=chat-artifact-file-card]`); hovering the inner text shows nothing, and the canvas opens about 3 s after the click | 3 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
+| F28 | verify §3 (J15) | The new chat can continue a reply by itself ("Not done yet ... Continued automatically"): `lastReply()` returns the first, incomplete reply. Wait until the last reply stops changing before checking it | 2 calls | gotcha | → `_shared/references/ui-gotchas.md`, `_shared/harness/README.md` | open |
