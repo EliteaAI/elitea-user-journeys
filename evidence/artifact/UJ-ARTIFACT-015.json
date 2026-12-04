@@ -1,0 +1,182 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-015-agent-tools.js",
+ "run": "12041130",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with a search file and an empty file, the Artifact toolkit and an agent (API)",
+   "ok": true,
+   "at": "083037",
+   "shot": "evidence/j15-0.png",
+   "ms": 9586
+  },
+  {
+   "n": "1",
+   "title": "The agent searches a file for a pattern and returns the lines around the match",
+   "ok": true,
+   "at": "083047",
+   "shot": "evidence/j15-1.png",
+   "ms": 29344
+  },
+  {
+   "n": "2",
+   "title": "The agent reports the metadata of a file",
+   "ok": true,
+   "at": "083116",
+   "shot": "evidence/j15-2.png",
+   "ms": 28359
+  },
+  {
+   "n": "3",
+   "title": "The agent creates a new bucket with a retention and it shows up in Artifacts",
+   "ok": false,
+   "at": "083145",
+   "shot": "evidence/j15-3.png",
+   "ms": 27602
+  },
+  {
+   "n": "4",
+   "title": "Deleting a file that does not exist is reported as an error, not as success",
+   "ok": false,
+   "at": "083212",
+   "shot": "evidence/j15-4.png",
+   "ms": 63825
+  },
+  {
+   "n": "5",
+   "title": "Editing an empty file is reported honestly and the file stays empty",
+   "ok": true,
+   "at": "083316",
+   "shot": "evidence/j15-5.png",
+   "ms": 25506
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the reply has the matching line",
+   "ok": true,
+   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+  },
+  {
+   "step": "1",
+   "name": "the reply has the two lines before and after it",
+   "ok": true,
+   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+  },
+  {
+   "step": "1",
+   "name": "lines further away are not returned",
+   "ok": true,
+   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+  },
+  {
+   "step": "2",
+   "name": "the reply has the size of the file in bytes",
+   "ok": true,
+   "observed": "expected 190: Size: 190 bytes Type: text/plain"
+  },
+  {
+   "step": "2",
+   "name": "the reply has a text type",
+   "ok": true,
+   "observed": "Size: 190 bytes Type: text/plain"
+  },
+  {
+   "step": "3",
+   "name": "the agent answers",
+   "ok": true,
+   "observed": "Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product."
+  },
+  {
+   "step": "3",
+   "name": "the new bucket opens in Artifacts",
+   "ok": false,
+   "observed": "Bucket not found"
+  },
+  {
+   "step": "4",
+   "name": "the reply says the file was not found or does not exist",
+   "ok": false,
+   "observed": "File \"qa5-ghost.txt\" deleted successfully."
+  },
+  {
+   "step": "4",
+   "name": "the reply does not claim the file was deleted",
+   "ok": false,
+   "observed": "File \"qa5-ghost.txt\" deleted successfully."
+  },
+  {
+   "step": "5",
+   "name": "the reply says nothing was changed or the text was not found",
+   "ok": true,
+   "observed": "Could not edit the file: the platform refused it as invalid. The content is empty or not text, or the name is not a valid file name. Nothing was changed."
+  },
+  {
+   "step": "5",
+   "name": "the empty file is still empty",
+   "ok": true,
+   "observed": "length 0"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-ARTIFACT-015",
+ "slug": "agent-tools",
+ "n": 15,
+ "title": "Agent works with files through the other Artifact tools",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-015-agent-tools.md",
+ "assets": [
+  "UJ-ARTIFACT-015-0.png",
+  "UJ-ARTIFACT-015-1-reply.png",
+  "UJ-ARTIFACT-015-1.png",
+  "UJ-ARTIFACT-015-2-reply.png",
+  "UJ-ARTIFACT-015-2.png",
+  "UJ-ARTIFACT-015-3-reply.png",
+  "UJ-ARTIFACT-015-3.png",
+  "UJ-ARTIFACT-015-4-reply.png",
+  "UJ-ARTIFACT-015-4.png",
+  "UJ-ARTIFACT-015-5-reply.png",
+  "UJ-ARTIFACT-015-5.png",
+  "UJ-ARTIFACT-015-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-0.png",
+  "UJ-ARTIFACT-015-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-1-reply.png",
+  "UJ-ARTIFACT-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-1.png",
+  "UJ-ARTIFACT-015-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-2-reply.png",
+  "UJ-ARTIFACT-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-2.png",
+  "UJ-ARTIFACT-015-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-3-reply.png",
+  "UJ-ARTIFACT-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-3.png",
+  "UJ-ARTIFACT-015-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4-reply.png",
+  "UJ-ARTIFACT-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4.png",
+  "UJ-ARTIFACT-015-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-5-reply.png",
+  "UJ-ARTIFACT-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-5.png",
+  "UJ-ARTIFACT-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-FAIL.webm"
+ }
+}
