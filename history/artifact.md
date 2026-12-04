@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first. 
 
 | Date | ID | Journey | QA | Env | Build | Run | NG verdict | Run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | UJ-ARTIFACT-016 | confluence-attach | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041226` | PASS | PASS | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-015 | agent-tools | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041130` | PARTIAL | FAIL | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-014 | chat-output | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031635` | PARTIAL | FAIL | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 | UJ-ARTIFACT-013 | agent-reads-media | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031357` | PARTIAL | FAIL | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |

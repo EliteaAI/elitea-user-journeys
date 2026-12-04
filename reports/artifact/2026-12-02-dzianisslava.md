@@ -30,6 +30,7 @@ Filed: not yet (D1-D11, pending triage)
 | J13 | An agent reads an image and big files (UJ-ARTIFACT-013) | **PARTIAL** | The 80k-character file is read in full and the 300k one reports the size limit, as in the old app (old app also reads an uploaded PNG in the chat); but a PNG cannot be uploaded at all (the demo answers 403, D7) so reading an image is not checkable, and a line range on the big file still returns `content_too_large` (D8; the old app returns the slice). | `12031357` · `evidence/j13-KNOWN.webm` |
 | J14 | Chat output becomes an artifact (UJ-ARTIFACT-014) | **PARTIAL** | The agent creates the file and it lands in the bucket, and the file can be edited and saved from the Artifacts page; but the chat shows no file item for it, so there is no View/Edit to open it in the canvas from the chat (D9; the old app has it). | `12031635` · `evidence/j14-KNOWN.webm` |
 | J15 | Agent works with files through the other Artifact tools (UJ-ARTIFACT-015) | **PARTIAL** | Search with context, file metadata and editing an empty file behave as in the old app; but the agent cannot create a bucket (D10) and deleting a file that does not exist is reported as a success (D11). | `12041130` · `evidence/j15-KNOWN.webm` |
+| J16 | Send a stored file to Confluence (UJ-ARTIFACT-016) | **PASS** | Yes: the agent attaches a bucket file to a Confluence page and the page lists it as an attachment (confirmed by a separate read-only call); same message as in the old app. | `12041226` · screenshots only (video withheld) |
 
 ## Evidence per journey
 
@@ -102,9 +103,14 @@ Filed: not yet (D1-D11, pending triage)
 - Step 4 → `File "qa5-ghost.txt" deleted successfully.` for a file that never existed (`evidence/j15-4.png`), D11.
 - Attempts: 3 (the first run read the reply before the platform's automatic continuation ended).
 
+**J16.** spec `specs/j16-confluence-attach.js`, run `12041226` → PASS, screenshots `evidence/j16-*.png` (the video shows a personal page link and is withheld)
+- Step 1 → "File '…txt' uploaded and added to page … as file." (`evidence/j16-1.png`); step 2 → the file name is listed (`evidence/j16-2.png`).
+- Separate read-only check of the page's attachments: name, 35 bytes, marker text, created by the QA user.
+- Attempts: 1. The attachment stays on the Confluence page after the run (no delete tool): one file per run, removed by hand.
+
 ## Defects / quality findings
 
-Eleven defects from J6, J7, J9, J12, J13, J14 and J15 (J1–J5, J8, J10, J11: no defects).
+Eleven defects from J6, J7, J9, J12, J13, J14 and J15 (J1–J5, J8, J10, J11, J16: no defects).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -131,6 +137,8 @@ Eleven defects from J6, J7, J9, J12, J13, J14 and J15 (J1–J5, J8, J10, J11: no
 | Q7 | Info | **Parity improvement: deep links and named paging arrows.** The new app opens `?bucket=&folder=&file=` links (folder listing, file preview, "Bucket not found"); the old app drops the query and shows the plain page. The new paging arrows are named "Go to previous/next page"; the old ones have no accessible name. | `evidence/j10-7-folder-link.png`; old `old/j10-1-many.png` |
 | Q8 | Info | **Retention changed from unit + value to whole days.** The old form took Days/Weeks/Months/Years plus a value (default 1 year); the new form takes days only and an empty value means no expiration. After Cancel in the Edit form the selection moved to another bucket once in a manual probe. | `evidence/j11-2.png`; old `old/j13-2-edit.png` |
 | Q9 | Info | **Forbidden-name message is shorter than before.** The old UI code says "Filenames cannot contain \"#\". Please rename your file and try again."; the new toast stops after the character, and a name with several problems (`test#~..combo.txt`) names only one of them. A trailing slash in the folder path is accepted (dropped) in both apps although TMS 0315 expects it to be refused. | `evidence/j12-1-refused.png` |
+| Q10 | Info | **The Confluence credential's "Test connection" is refused for the corporate Confluence host although the tools work.** The red message says the host is refused by the egress policy of the toolkit connection check (`ELITEA_TOOLKIT_CHECK_ALLOWLIST` of `elitea-main`); saving works and `get_page_attachments` and `add_file_to_page` reach the host from an agent (J16). A user sees a red error for a credential that works. | J16 notes; credential form screenshot (not published) |
+| Q11 | Info | **Part of the Confluence toolkit is not served in the toolkit's inline test.** `create_page`, `search_pages`, `get_page_id_by_title` and `execute_generic_confluence` answer "The toolkit family is not supported", `read_page_by_id` answered a gateway time-out (504) and `add_file_to_page` is refused as data-changing; `get_page_attachments` works. Unclear which of these an agent can use. | API probes of `POST /elitea_core/test_tool/prompt_lib/{pid}/{toolkit}` |
 
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
@@ -159,6 +167,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 13 | `specs/j13-agent-reads-media.js` | 0–4 | as J4 (toolkit and agent; a model that calls tools) | D7 (step 1), D8 (step 4) | `12031357` KNOWN |
 | 14 | `specs/j14-chat-output.js` | 0–4 | as J4 (toolkit and agent; a model that calls tools) | D9 (steps 2–3) | `12031635` KNOWN |
 | 15 | `specs/j15-agent-tools.js` | 0–5 | as J4 (toolkit and agent; a model that calls tools) | D10 (step 3), D11 (step 4) | `12041130` KNOWN |
+| 16 | `specs/j16-confluence-attach.js` | 0–2 | as J4 plus a saved Confluence credential and a page you may attach files to (`RUN_CONF_PAGE`, `RUN_CONF_SPACE`, `RUN_CONF_CRED`) | none | `12041226` PASS |
 
 **J6.** spec `specs/j6-html-sandbox.js`, run `12021717` → KNOWN, video `evidence/j6-KNOWN.webm`
 - Step 1 → the agent creates `qa5-app.html` from a prompt without tags (`evidence/j6-1.png`).
@@ -230,3 +239,5 @@ Filed: not yet (D1-D11, pending triage).
 | F26 | verify (old walk) | The old agent page opens only from the list link `/app/{pid}/agents/all/{id}?viewMode=owner` (my guess `/app/agents/latest/{id}` showed "Insufficient permissions"); the predict API gave a wrong answer for image reading ("No readable text") that the chat did not, so verify through the chat UI, not predict | 5 calls | fact | → `_shared/references/old-app-exploration.md` | open |
 | F27 | verify (old walk) | In the old app the file item's View/Edit appears only when the card itself is hovered (`[data-testid=chat-artifact-file-card]`); hovering the inner text shows nothing, and the canvas opens about 3 s after the click | 3 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
 | F28 | verify §3 (J15) | The new chat can continue a reply by itself ("Not done yet ... Continued automatically"): `lastReply()` returns the first, incomplete reply. Wait until the last reply stops changing before checking it | 2 calls | gotcha | → `_shared/references/ui-gotchas.md`, `_shared/harness/README.md` | open |
+| F29 | publish | A screenshot, video or JSON can carry a personal link or e-mail (the agent's reply quoted a Confluence URL with the user's e-mail in the path); the privacy scan reads only text and the bundled ffmpeg has no `drawbox` or image encoders. Redact images by drawing over them in a browser page (the originals are 1.7x the displayed size on a retina screen), scrub the JSON, and withhold a video that cannot be redacted | 12 calls | gotcha | → `_shared/references/ui-gotchas.md`, `_shared/scripts/publish.py` | open |
+| F30 | verify §3 (J16) | A test that needs external credentials: keep the secret out of the chat (read it from a local file, create the credential over the API, delete the file) and pass identifiers as `RUN_*` variables instead of writing them into the spec | 8 calls | pattern | → `_shared/harness/README.md` | open |
