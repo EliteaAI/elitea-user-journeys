@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-009-pipeline-writes.js",
- "run": "12031104",
+ "run": "12041429",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,33 +9,33 @@
    "n": "0",
    "title": "Seed a bucket, an Artifact toolkit and a pipeline with one toolkit node (API)",
    "ok": true,
-   "at": "080406",
+   "at": "112954",
    "shot": "evidence/j9-0.png",
-   "ms": 7863
+   "ms": 8990
   },
   {
    "n": "1",
    "title": "Open the pipeline: its Flow node and Tools panel both show the toolkit attached",
    "ok": true,
-   "at": "080414",
+   "at": "113003",
    "shot": "evidence/j9-1.png",
-   "ms": 7067
+   "ms": 8707
   },
   {
    "n": "2",
    "title": "Chat: trigger the pipeline (one unattended toolkit node, no input needed)",
    "ok": false,
-   "at": "080421",
+   "at": "113011",
    "shot": "evidence/j9-2.png",
-   "ms": 9414
+   "ms": 12721
   },
   {
    "n": "3",
    "title": "Open the bucket: the file exists with this run's marker",
    "ok": true,
-   "at": "080430",
+   "at": "113024",
    "shot": "evidence/j9-3.png",
-   "ms": 1851
+   "ms": 1869
   }
  ],
  "checks": [
@@ -47,27 +47,27 @@
   },
   {
    "step": "1",
-   "name": "the WriteFile node's Toolkit field already shows the attached toolkit",
+   "name": "the WriteFile node already shows the attached toolkit",
    "ok": true,
-   "observed": "QA5-pipe-tk-12031104"
+   "observed": "QA5-pipe-tk-12041429 › create_file"
   },
   {
    "step": "1",
    "name": "the Tools panel lists the same toolkit as attached",
    "ok": true,
-   "observed": "QA5-pipe-tk-12031104"
+   "observed": "QA5-pipe-tk-12041429"
   },
   {
    "step": "2",
    "name": "the pipeline finishes and replies (not a silent timeout)",
    "ok": true,
-   "observed": "Elitea\n\nNode \"WriteFile\" uses the \"QA5-pipe-tk-12031104\" toolkit, which is not attached to this pipeline. Attach \"QA5-pipe-tk-12031104\" under Tools → Toolkit, then run the pipeline again.\n\nDetails for support\nless than a minute ago"
+   "observed": "Elitea\n\nNode \"WriteFile\" uses the \"QA5-pipe-tk-12041429\" toolkit, which is not attached to this pipeline. Attach \"QA5-pipe-tk-12041429\" under Tools → Toolkit, then run the pipeline again.\n\nDetails for support\nless than a minute ago"
   },
   {
    "step": "2",
    "name": "the pipeline writes the file instead of answering with a toolkit-attachment error",
    "ok": false,
-   "observed": "Elitea\n\nNode \"WriteFile\" uses the \"QA5-pipe-tk-12031104\" toolkit, which is not attached to this pipeline. Attach \"QA5-pipe-tk-12031104\" under Tools → Toolkit, then run the pipeline again.\n\nDetails for support\nless than a minute ago",
+   "observed": "Elitea\n\nNode \"WriteFile\" uses the \"QA5-pipe-tk-12041429\" toolkit, which is not attached to this pipeline. Attach \"QA5-pipe-tk-12041429\" under Tools → Toolkit, then run the pipeline again.\n\nDetails for support\nless than a minute ago",
    "defect": "D5"
   },
   {
@@ -116,7 +116,8 @@
   "UJ-ARTIFACT-009-1.png",
   "UJ-ARTIFACT-009-2-reply.png",
   "UJ-ARTIFACT-009-2.png",
-  "UJ-ARTIFACT-009-3.png"
+  "UJ-ARTIFACT-009-3.png",
+  "UJ-ARTIFACT-009-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-0.png",
@@ -124,6 +125,7 @@
   "UJ-ARTIFACT-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-1.png",
   "UJ-ARTIFACT-009-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-2-reply.png",
   "UJ-ARTIFACT-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-2.png",
-  "UJ-ARTIFACT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-3.png"
+  "UJ-ARTIFACT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-3.png",
+  "UJ-ARTIFACT-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-KNOWN.webm"
  }
 }

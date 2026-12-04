@@ -62,8 +62,15 @@ try {
 
   await step(1, 'Open the pipeline: its Flow node and Tools panel both show the toolkit attached', async () => {
     await openApp(`pipelines/all/${pipeline.id}`, page.getByRole('heading', { name: PIPE, level: 1 }));
+    // the node shows its toolkit either in a Toolkit combobox (older UI) or as a card line "<toolkit> > <tool>" (current UI)
     const nodeToolkit = page.getByRole('combobox', { name: 'Toolkit' });
-    await expect('the WriteFile node\'s Toolkit field already shows the attached toolkit', await nodeToolkit.innerText().then(t => t.includes(TK)).catch(() => false), await nodeToolkit.innerText().catch(() => '(not found)'));
+    const nodeText = await poll(async () => {
+      const c = await nodeToolkit.innerText({ timeout: 1500 }).catch(() => '');
+      if (c.includes(TK)) return c;
+      const card = page.getByText(new RegExp(TK + '\\s*[>›]\\s*create_file')).first();
+      return (await vis(card)) ? await card.innerText().catch(() => '') : '';
+    }, Boolean, 15000).catch(() => '');
+    await expect('the WriteFile node already shows the attached toolkit', nodeText.includes(TK), nodeText || '(not found)');
     const expandBtn = page.getByRole('button', { name: 'Expand the configuration panel' });
     if (await vis(expandBtn)) await expandBtn.click();
     await expect('the Tools panel lists the same toolkit as attached', await vis(page.getByText(TK, { exact: true }).last()), TK);

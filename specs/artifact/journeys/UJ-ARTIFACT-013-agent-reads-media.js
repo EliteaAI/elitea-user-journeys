@@ -31,6 +31,12 @@ async function ask(text) {
     if (!l.user && l.done && l.text.trim()) { r = l; break; }
     await wait(1500);
   }
+  // the platform may continue a reply by itself ("Continued automatically"): wait until the last reply stops changing
+  for (let quiet = 0; r && quiet < 3 && Date.now() < end;) {
+    await wait(4000);
+    const l = await lastReply();
+    if (!l.user && l.done && l.text.trim() && l.text !== r.text) { r = l; quiet = 0; } else quiet++;
+  }
   return r;
 }
 const tail = r => (r ? r.text.replace(/\s+/g, ' ').slice(-220) : 'no reply');
