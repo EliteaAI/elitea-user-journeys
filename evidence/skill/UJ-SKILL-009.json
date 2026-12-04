@@ -1,0 +1,275 @@
+{
+  "spec": "specs/skill/journeys/UJ-SKILL-009-organize-library.js",
+  "run": "12041235",
+  "base": "https://demo.elitea.ai",
+  "project": "<RUN_PID>",
+  "ok": false,
+  "steps": [
+    {
+      "n": "0",
+      "title": "Seed 4 tagged skills (API)",
+      "ok": true,
+      "at": "083550",
+      "shot": "evidence/UJ-SKILL-009-0.png",
+      "ms": 13344
+    },
+    {
+      "n": "1",
+      "title": "Search by name narrows the list",
+      "ok": true,
+      "at": "083603",
+      "shot": "evidence/UJ-SKILL-009-1.png",
+      "ms": 8819
+    },
+    {
+      "n": "2",
+      "title": "Tag filter: one tag, then two tags (AND)",
+      "ok": true,
+      "at": "083612",
+      "shot": "evidence/UJ-SKILL-009-2.png",
+      "ms": 9707
+    },
+    {
+      "n": "3",
+      "title": "Create a folder, move skill 1 into it, open the folder",
+      "ok": true,
+      "at": "083621",
+      "shot": "evidence/UJ-SKILL-009-3.png",
+      "ms": 13560
+    },
+    {
+      "n": "4",
+      "title": "Remove skill 1 from the folder",
+      "ok": true,
+      "at": "083635",
+      "shot": "evidence/UJ-SKILL-009-4.png",
+      "ms": 9722
+    },
+    {
+      "n": "5",
+      "title": "Pin the oldest skill (1)",
+      "ok": true,
+      "at": "083645",
+      "shot": "evidence/UJ-SKILL-009-5.png",
+      "ms": 8113
+    },
+    {
+      "n": "6",
+      "title": "Switch to the table view",
+      "ok": true,
+      "at": "083653",
+      "shot": "evidence/UJ-SKILL-009-6.png",
+      "ms": 6496
+    },
+    {
+      "n": "7",
+      "title": "Share a skill: copy its link from the skill page",
+      "ok": false,
+      "at": "083659",
+      "shot": "evidence/UJ-SKILL-009-7.png",
+      "ms": 5531
+    }
+  ],
+  "checks": [
+    {
+      "step": "0",
+      "name": "all 4 run skills are listed",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
+    },
+    {
+      "step": "1",
+      "name": "search applies",
+      "ok": true,
+      "info": true,
+      "observed": "as you type"
+    },
+    {
+      "step": "1",
+      "name": "only the searched skill is shown",
+      "ok": true,
+      "observed": "qa5-lib-2-12041235"
+    },
+    {
+      "step": "1",
+      "name": "clearing the search lists all 4 again",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
+    },
+    {
+      "step": "2",
+      "name": "tag qa5red-12041235 shows skills 1 and 3",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235, qa5-lib-3-12041235"
+    },
+    {
+      "step": "2",
+      "name": "red + blue shows only skill 3 (tags combine with AND)",
+      "ok": true,
+      "observed": "qa5-lib-3-12041235"
+    },
+    {
+      "step": "2",
+      "name": "clearing the tags lists all 4 again",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
+    },
+    {
+      "step": "3",
+      "name": "the new folder is listed in Folders",
+      "ok": true,
+      "observed": "qa5-folder-12041235"
+    },
+    {
+      "step": "3",
+      "name": "the folder shows only skill 1",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235"
+    },
+    {
+      "step": "3",
+      "name": "the open folder is kept in the page address",
+      "ok": true,
+      "observed": "/app/skills/all?view=cards&entity_folder=%224%22"
+    },
+    {
+      "step": "4",
+      "name": "the folder no longer shows skill 1",
+      "ok": true,
+      "observed": "cards in folder: 0"
+    },
+    {
+      "step": "4",
+      "name": "empty folder view",
+      "ok": true,
+      "info": true,
+      "observed": "\"No skills yet\""
+    },
+    {
+      "step": "4",
+      "name": "All lists the 4 skills again",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
+    },
+    {
+      "step": "4",
+      "name": "the emptied folder stays in Folders",
+      "ok": true,
+      "observed": "qa5-folder-12041235"
+    },
+    {
+      "step": "5",
+      "name": "the card shows it as pinned (Unpin)",
+      "ok": true,
+      "observed": "Unpin qa5-lib-1-12041235"
+    },
+    {
+      "step": "5",
+      "name": "position of skill 1 in All after pinning",
+      "ok": true,
+      "info": true,
+      "observed": "4 of 4"
+    },
+    {
+      "step": "5",
+      "name": "the Pinned group lists skill 1 (and no other run skill)",
+      "ok": true,
+      "observed": "qa5-lib-1-12041235"
+    },
+    {
+      "step": "6",
+      "name": "table columns",
+      "ok": true,
+      "info": true,
+      "observed": " | Name & Description | Authors | Created | Folder | Actions"
+    },
+    {
+      "step": "6",
+      "name": "the table has Name & Description, Authors and Created",
+      "ok": true,
+      "observed": "Name & Description | Authors | Created | Folder | Actions"
+    },
+    {
+      "step": "6",
+      "name": "the table has a row for each of the 4 run skills",
+      "ok": true,
+      "observed": "rows: 4"
+    },
+    {
+      "step": "7",
+      "name": "the skill page has a Share / Copy link action",
+      "ok": false,
+      "observed": "header buttons: New version, Discard, Save, Test skill, Publish, Export, Delete, Edit with AI, Icon, qa5red-12041235, Preview",
+      "defect": "D6"
+    },
+    {
+      "step": "7",
+      "name": "cleanup folder",
+      "ok": true,
+      "info": true,
+      "observed": "qa5-folder-12041235"
+    }
+  ],
+  "defects": {
+    "D6": "reproduced"
+  },
+  "fixtures": {
+    "qa5-lib-1-12041235": {
+      "kind": "skill"
+    },
+    "qa5-lib-2-12041235": {
+      "kind": "skill"
+    },
+    "qa5-lib-3-12041235": {
+      "kind": "skill"
+    },
+    "qa5-lib-4-12041235": {
+      "kind": "skill"
+    }
+  },
+  "watched": {},
+  "server_errors": [],
+  "req_failed": [],
+  "page_errors": [],
+  "env_suspect": false,
+  "verdict": "KNOWN",
+  "id": "UJ-SKILL-009",
+  "slug": "organize-library",
+  "n": 9,
+  "title": "Find and organize a growing skill library",
+  "priority": "2",
+  "area": "skill",
+  "old_status": "DIFFERS",
+  "report_verdict": "PARTIAL",
+  "published": {
+    "date": "2026-12-04",
+    "qa": "maryna-apanasik",
+    "build": "demo.elitea.ai (version not shown in the UI)",
+    "report": "reports/skill/2026-12-04-maryna-apanasik.md"
+  },
+  "journey_doc": "journeys/skill/UJ-SKILL-009-organize-library.md",
+  "assets": [
+    "UJ-SKILL-009-0.png",
+    "UJ-SKILL-009-1.png",
+    "UJ-SKILL-009-2-red.png",
+    "UJ-SKILL-009-2.png",
+    "UJ-SKILL-009-3.png",
+    "UJ-SKILL-009-4.png",
+    "UJ-SKILL-009-5.png",
+    "UJ-SKILL-009-6.png",
+    "UJ-SKILL-009-7.png",
+    "UJ-SKILL-009-KNOWN.webm"
+  ],
+  "asset_urls": {
+    "UJ-SKILL-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-0.png",
+    "UJ-SKILL-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-1.png",
+    "UJ-SKILL-009-2-red.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-2-red.png",
+    "UJ-SKILL-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-2.png",
+    "UJ-SKILL-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-3.png",
+    "UJ-SKILL-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-4.png",
+    "UJ-SKILL-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-5.png",
+    "UJ-SKILL-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-6.png",
+    "UJ-SKILL-009-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-7.png",
+    "UJ-SKILL-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-KNOWN.webm"
+  }
+}

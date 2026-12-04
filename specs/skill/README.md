@@ -40,6 +40,7 @@ defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect p
 | [UJ-SKILL-003](../../journeys/skill/UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | [`UJ-SKILL-003-versions.js`](journeys/UJ-SKILL-003-versions.js) | `./run.sh UJ-SKILL-003` | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
 | [UJ-SKILL-004](../../journeys/skill/UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | [`UJ-SKILL-004-model-chat-skill.js`](journeys/UJ-SKILL-004-model-chat-skill.js) | `./run.sh UJ-SKILL-004` | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
 | [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) | Share & distribute | 1 | [`UJ-SKILL-005-share.js`](journeys/UJ-SKILL-005-share.js) | `./run.sh UJ-SKILL-005` | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
+| [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 
 ## Controls
 
