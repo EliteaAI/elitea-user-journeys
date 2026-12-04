@@ -1,0 +1,114 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-016-confluence-attach.js",
+ "run": "12041226",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with a text file, a Confluence toolkit and an agent (API)",
+   "ok": true,
+   "at": "092605",
+   "shot": "evidence/j16-0.png",
+   "ms": 9105
+  },
+  {
+   "n": "1",
+   "title": "The agent attaches the stored file to the Confluence page",
+   "ok": true,
+   "at": "092614",
+   "shot": "evidence/j16-1.png",
+   "ms": 45807
+  },
+  {
+   "n": "2",
+   "title": "The page lists the file as an attachment",
+   "ok": true,
+   "at": "092659",
+   "shot": "evidence/j16-2.png",
+   "ms": 46541
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, file, Confluence toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the agent answers",
+   "ok": true,
+   "observed": "File 'qa5-conf-12041226.txt' uploaded and added to page 3024971670 as file. View at: <link to the Confluence page>"
+  },
+  {
+   "step": "1",
+   "name": "the reply reports the file as added",
+   "ok": true,
+   "observed": "File 'qa5-conf-12041226.txt' uploaded and added to page 3024971670 as file. View at: <link to the Confluence page>"
+  },
+  {
+   "step": "2",
+   "name": "the reply lists the file name",
+   "ok": true,
+   "observed": "qa5-conf-12041226.txt"
+  },
+  {
+   "step": "2",
+   "name": "left on the Confluence page",
+   "ok": true,
+   "info": true,
+   "observed": "attachment qa5-conf-12041226.txt on page 3024971670: delete it by hand"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [
+  {
+   "at": "092701",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/events/prompt_lib/35"
+  },
+  {
+   "at": "092701",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/notifications/events/prompt_lib/35"
+  }
+ ],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-016",
+ "slug": "confluence-attach",
+ "n": 16,
+ "title": "Send a stored file to Confluence",
+ "priority": "3",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-016-confluence-attach.md",
+ "assets": [
+  "UJ-ARTIFACT-016-0.png",
+  "UJ-ARTIFACT-016-1-reply.png",
+  "UJ-ARTIFACT-016-1.png",
+  "UJ-ARTIFACT-016-2-reply.png",
+  "UJ-ARTIFACT-016-2.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-0.png",
+  "UJ-ARTIFACT-016-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1-reply.png",
+  "UJ-ARTIFACT-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1.png",
+  "UJ-ARTIFACT-016-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-2-reply.png",
+  "UJ-ARTIFACT-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-2.png"
+ }
+}
