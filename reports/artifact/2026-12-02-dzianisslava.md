@@ -31,6 +31,8 @@ Filed: not yet (D1-D11, pending triage)
 | J14 | Chat output becomes an artifact (UJ-ARTIFACT-014) | **PARTIAL** | The agent creates the file and it lands in the bucket, and the file can be edited and saved from the Artifacts page; but the chat shows no file item for it, so there is no View/Edit to open it in the canvas from the chat (D9; the old app has it). | `12031635` · `evidence/j14-KNOWN.webm` |
 | J15 | Agent works with files through the other Artifact tools (UJ-ARTIFACT-015) | **PARTIAL** | Search with context, file metadata and editing an empty file behave as in the old app; but the agent cannot create a bucket (D10) and deleting a file that does not exist is reported as a success (D11). | `12041130` · `evidence/j15-KNOWN.webm` |
 | J16 | Send a stored file to Confluence (UJ-ARTIFACT-016) | **PASS** | Yes: the agent attaches a bucket file to a Confluence page and the page lists it as an attachment (confirmed by a separate read-only call); same message as in the old app. | `12041226` · screenshots only (video withheld) |
+| J18 | Resolve upload conflicts (UJ-ARTIFACT-018) | **KNOWN (D12)** | Mostly: Cancel, Skip and Keep both work as in the old app; the "Files already exist" dialog has no close (X) button. | `12071144` |
+| J19 | Take files out and delete them (UJ-ARTIFACT-019) | **KNOWN (D13, D14)** | Mostly: single and ZIP download, delete of a file, selected files, a folder and from the editor work; the editor has no Copy Content and the row delete dialog does not name the file. | `12071413` |
 
 ## Evidence per journey
 
