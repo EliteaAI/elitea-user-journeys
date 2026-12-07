@@ -1,0 +1,336 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-019-take-out-delete.js",
+ "run": "12071413",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the bucket and open it",
+   "ok": true,
+   "at": "111305",
+   "shot": "evidence/j19-0.png",
+   "ms": 9189
+  },
+  {
+   "n": "1",
+   "title": "Download one file from its row",
+   "ok": true,
+   "at": "111315",
+   "shot": "evidence/j19-1.png",
+   "ms": 7171
+  },
+  {
+   "n": "2",
+   "title": "Download all files as a ZIP with the header checkbox",
+   "ok": true,
+   "at": "111322",
+   "shot": "evidence/j19-2.png",
+   "ms": 15896
+  },
+  {
+   "n": "3",
+   "title": "Editor header: Copy Content and Download",
+   "ok": false,
+   "at": "111338",
+   "shot": "evidence/j19-3.png",
+   "ms": 11332
+  },
+  {
+   "n": "4",
+   "title": "Delete one file from its row: Cancel and close keep it, Delete removes it",
+   "ok": false,
+   "at": "111349",
+   "shot": "evidence/j19-4.png",
+   "ms": 20647
+  },
+  {
+   "n": "5",
+   "title": "Delete two selected files",
+   "ok": true,
+   "at": "111410",
+   "shot": "evidence/j19-5.png",
+   "ms": 11179
+  },
+  {
+   "n": "6",
+   "title": "Delete a folder with its checkbox",
+   "ok": true,
+   "at": "111421",
+   "shot": "evidence/j19-6.png",
+   "ms": 8916
+  },
+  {
+   "n": "7",
+   "title": "Delete the last file from the editor",
+   "ok": true,
+   "at": "111430",
+   "shot": "evidence/j19-7.png",
+   "ms": 12721
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the bucket and six files are created",
+   "ok": true,
+   "observed": "200,201,201,201,201,201,201"
+  },
+  {
+   "step": "0",
+   "name": "the bucket lists docs, qa5-a.txt, qa5-b.txt, qa5-c.txt, qa5-d.txt",
+   "ok": true,
+   "observed": "rows"
+  },
+  {
+   "step": "1",
+   "name": "the file is saved under its own name, not as a ZIP",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "1",
+   "name": "the saved file has the original text",
+   "ok": true,
+   "observed": "Ref: ART-12071413 file qa5-a.txt\n"
+  },
+  {
+   "step": "1",
+   "name": "no packaging dialog is shown for one file",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "2",
+   "name": "a .zip is saved",
+   "ok": true,
+   "observed": "qa5-out-12071413.zip"
+  },
+  {
+   "step": "2",
+   "name": "zip content",
+   "ok": true,
+   "info": true,
+   "observed": "docs/ | docs/qa5-x.txt | docs/qa5-y.txt | qa5-d.txt | qa5-c.txt | qa5-b.txt | qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains qa5-a.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains qa5-b.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains qa5-c.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains qa5-d.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains docs/qa5-x.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the ZIP contains docs/qa5-y.txt",
+   "ok": true,
+   "observed": "docs/,docs/qa5-x.txt,docs/qa5-y.txt,qa5-d.txt,qa5-c.txt,qa5-b.txt,qa5-a.txt"
+  },
+  {
+   "step": "3",
+   "name": "editor buttons",
+   "ok": true,
+   "info": true,
+   "observed": "Toggle sidebar | Notifications | Collapse sidebar | P\nProject:\nPrivate | Chats | Search chats | New folder | New chat | More chat options | Hide chats | Previous 7 days\n1 | Archived | New application | New bucket | Workshop | New agent | New pipeline | New skill | New toolkit | New MCP | DS\nDzianis Slava\n, Account menu | Create bucket | Search buckets | Collapse buckets panel | Storage:\nPlatform storage | chat-attachments | Pin chat-attachments | Edit chat-attachments | Delete chat-attachments | excel | Pin excel | Edit excel | Delete excel | qa5-out-12071413 | Pin qa5-out-12071413 | Edit qa5-out-12071413 | Delete qa5-out-12071413 | docs | qa5-a.txt | qa5-b.txt | qa5-c.txt | qa5-d.txt | Discard | Save | Open in canvas | Download file | Delete file | Close preview"
+  },
+  {
+   "step": "3",
+   "name": "the editor offers Copy Content",
+   "ok": false,
+   "observed": "no Copy Content in the editor header",
+   "defect": "D13"
+  },
+  {
+   "step": "3",
+   "name": "the editor download keeps the file name",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "3",
+   "name": "and the text",
+   "ok": true,
+   "observed": "Ref: ART-12071413 file qa5-a.txt\n"
+  },
+  {
+   "step": "4",
+   "name": "the dialog names qa5-b.txt",
+   "ok": false,
+   "observed": "Delete selected artifacts? This action cannot be undone. Cancel Delete",
+   "defect": "D14"
+  },
+  {
+   "step": "4",
+   "name": "Cancel keeps qa5-b.txt",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "no X in the delete dialog",
+   "ok": true,
+   "info": true,
+   "observed": "closed with Escape"
+  },
+  {
+   "step": "4",
+   "name": "closing the dialog keeps qa5-b.txt",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "qa5-b.txt is removed from the table",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "qa5-a.txt is still there",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "5",
+   "name": "the dialog speaks about the selected files",
+   "ok": true,
+   "observed": "Delete selected artifacts? This action cannot be undone. Cancel Delete"
+  },
+  {
+   "step": "5",
+   "name": "qa5-c.txt and qa5-d.txt are gone",
+   "ok": true,
+   "observed": "c, d"
+  },
+  {
+   "step": "5",
+   "name": "docs and qa5-a.txt remain",
+   "ok": true,
+   "observed": "docs, a"
+  },
+  {
+   "step": "6",
+   "name": "the docs folder is gone from the table",
+   "ok": true,
+   "observed": "docs"
+  },
+  {
+   "step": "6",
+   "name": "its files are gone as well (only qa5-a.txt is left in the bucket)",
+   "ok": true,
+   "observed": "{\"common_prefixes\":[],\"objects\":[{\"key\":\"qa5-a.txt\",\"size_bytes\":33,\"media_type\":\"text/plain\",\"etag\":\"CNXgt/yUwZgDEAE=\",\"modified_at\":\"2026-12-07T11:13:09.196Z\"}]}\n"
+  },
+  {
+   "step": "7",
+   "name": "the dialog names qa5-a.txt",
+   "ok": true,
+   "observed": "Delete file? This will permanently remove qa5-a.txt. Cancel Delete"
+  },
+  {
+   "step": "7",
+   "name": "the bucket shows its empty state",
+   "ok": true,
+   "observed": "No files in this bucket"
+  },
+  {
+   "step": "7",
+   "name": "the bucket itself is still listed",
+   "ok": true,
+   "observed": "qa5-out-12071413"
+  }
+ ],
+ "defects": {
+  "D13": "reproduced",
+  "D14": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-019",
+ "slug": "take-out-delete",
+ "n": 19,
+ "title": "Take files out and delete them (every route)",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D13, D14)",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-07T12:59Z"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-019-take-out-delete.md",
+ "assets": [
+  "UJ-ARTIFACT-019-0-bucket.png",
+  "UJ-ARTIFACT-019-0.png",
+  "UJ-ARTIFACT-019-1-single.png",
+  "UJ-ARTIFACT-019-1.png",
+  "UJ-ARTIFACT-019-2-zip.png",
+  "UJ-ARTIFACT-019-2.png",
+  "UJ-ARTIFACT-019-3-editor.png",
+  "UJ-ARTIFACT-019-3.png",
+  "UJ-ARTIFACT-019-4-after.png",
+  "UJ-ARTIFACT-019-4-confirm.png",
+  "UJ-ARTIFACT-019-4.png",
+  "UJ-ARTIFACT-019-5-after.png",
+  "UJ-ARTIFACT-019-5-selected.png",
+  "UJ-ARTIFACT-019-5.png",
+  "UJ-ARTIFACT-019-6-after.png",
+  "UJ-ARTIFACT-019-6.png",
+  "UJ-ARTIFACT-019-7-empty.png",
+  "UJ-ARTIFACT-019-7.png",
+  "UJ-ARTIFACT-019-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-019-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-0-bucket.png",
+  "UJ-ARTIFACT-019-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-0.png",
+  "UJ-ARTIFACT-019-1-single.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-1-single.png",
+  "UJ-ARTIFACT-019-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-1.png",
+  "UJ-ARTIFACT-019-2-zip.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-2-zip.png",
+  "UJ-ARTIFACT-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-2.png",
+  "UJ-ARTIFACT-019-3-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-3-editor.png",
+  "UJ-ARTIFACT-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-3.png",
+  "UJ-ARTIFACT-019-4-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4-after.png",
+  "UJ-ARTIFACT-019-4-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4-confirm.png",
+  "UJ-ARTIFACT-019-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4.png",
+  "UJ-ARTIFACT-019-5-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5-after.png",
+  "UJ-ARTIFACT-019-5-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5-selected.png",
+  "UJ-ARTIFACT-019-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5.png",
+  "UJ-ARTIFACT-019-6-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-6-after.png",
+  "UJ-ARTIFACT-019-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-6.png",
+  "UJ-ARTIFACT-019-7-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-7-empty.png",
+  "UJ-ARTIFACT-019-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-7.png",
+  "UJ-ARTIFACT-019-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-KNOWN.webm"
+ }
+}

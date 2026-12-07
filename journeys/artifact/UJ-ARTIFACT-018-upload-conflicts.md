@@ -9,7 +9,7 @@ spec: "specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
-tms_cases: ""
+tms_cases: "ELITEA-1825, 1829, 1831, 1832"
 written: "2026-12-02 dzianisslava"
 report: "reports/artifact/2026-12-02-dzianisslava.md"
 ---
@@ -20,6 +20,10 @@ Priority **1** · old app **WORKS**
 
 | | |
 |---|---|
+| Goal | Resolve upload conflicts: cancel the upload dialog; close, Cancel, Skip or Keep both in the duplicate dialog |
+| Old app path | Upload files → Path → Resolve duplicates (Cancel / Skip / Replace / Keep both, X) |
+| Old TMS / auto cases | ELITEA-1825, 1829, 1831, 1832 |
+| NG app equivalent | same upload flow; dialog "Files already exist" (no X: D12) |
 | Spec | [`UJ-ARTIFACT-018-upload-conflicts.js`](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · `./run.sh UJ-ARTIFACT-018` from `specs/artifact/` |
 | Evidence (latest run) | [UJ-ARTIFACT-018 evidence](../../evidence/artifact/UJ-ARTIFACT-018.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
