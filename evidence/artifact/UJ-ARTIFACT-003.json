@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-003-organise-export.js",
- "run": "12021610",
+ "run": "12071623",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,57 +9,57 @@
    "n": "0",
    "title": "Seed two buckets (API)",
    "ok": true,
-   "at": "131057",
-   "shot": "evidence/j3-0.png",
-   "ms": 11612
+   "at": "132325",
+   "shot": "evidence/UJ-ARTIFACT-003-0.png",
+   "ms": 10550
   },
   {
    "n": "1",
    "title": "Pin the second bucket",
    "ok": true,
-   "at": "131109",
-   "shot": "evidence/j3-1.png",
-   "ms": 5630
+   "at": "132335",
+   "shot": "evidence/UJ-ARTIFACT-003-1.png",
+   "ms": 6408
   },
   {
    "n": "2",
    "title": "Reload: the pin survives",
    "ok": true,
-   "at": "131114",
-   "shot": "evidence/j3-2.png",
-   "ms": 6970
+   "at": "132341",
+   "shot": "evidence/UJ-ARTIFACT-003-2.png",
+   "ms": 5903
   },
   {
    "n": "3",
-   "title": "Navigate into docs/sub",
+   "title": "Navigate into docs/sub and back through the breadcrumb, then switch buckets",
    "ok": true,
-   "at": "131121",
-   "shot": "evidence/j3-3.png",
-   "ms": 7107
+   "at": "132347",
+   "shot": "evidence/UJ-ARTIFACT-003-3.png",
+   "ms": 25903
   },
   {
    "n": "4",
    "title": "Rename a file: a taken name is refused, a free name works",
    "ok": true,
-   "at": "131128",
-   "shot": "evidence/j3-4.png",
-   "ms": 14911
+   "at": "132413",
+   "shot": "evidence/UJ-ARTIFACT-003-4.png",
+   "ms": 18898
   },
   {
    "n": "5",
    "title": "Download two files as a ZIP",
    "ok": true,
-   "at": "131143",
-   "shot": "evidence/j3-5.png",
-   "ms": 3808
+   "at": "132432",
+   "shot": "evidence/UJ-ARTIFACT-003-5.png",
+   "ms": 7851
   },
   {
    "n": "6",
    "title": "Delete a file, then the docs folder",
    "ok": true,
-   "at": "131147",
-   "shot": "evidence/j3-6.png",
-   "ms": 8853
+   "at": "132440",
+   "shot": "evidence/UJ-ARTIFACT-003-6.png",
+   "ms": 12941
   }
  ],
  "checks": [
@@ -67,38 +67,38 @@
    "step": "0",
    "name": "both buckets are listed in the sidebar",
    "ok": true,
-   "observed": "qa5-org-12021610, qa5-pin-12021610"
+   "observed": "qa5-org-12071623, qa5-pin-12071623"
   },
   {
    "step": "1",
    "name": "the bucket moves to the top of the list",
    "ok": true,
-   "observed": "qa5-pin-12021610, qa5-org-12021610"
+   "observed": "qa5-pin-12071623, qa5-org-12071623"
   },
   {
    "step": "1",
    "name": "its pin button now offers Unpin",
    "ok": true,
-   "observed": "Unpin qa5-pin-12021610"
+   "observed": "Unpin qa5-pin-12071623"
   },
   {
    "step": "1",
    "name": "order before",
    "ok": true,
    "info": true,
-   "observed": "qa5-org-12021610, qa5-pin-12021610"
+   "observed": "qa5-org-12071623, qa5-pin-12071623"
   },
   {
    "step": "2",
    "name": "the pinned bucket is still first",
    "ok": true,
-   "observed": "qa5-pin-12021610, qa5-org-12021610"
+   "observed": "qa5-pin-12071623, qa5-org-12071623"
   },
   {
    "step": "2",
    "name": "and still offers Unpin",
    "ok": true,
-   "observed": "Unpin qa5-pin-12021610"
+   "observed": "Unpin qa5-pin-12071623"
   },
   {
    "step": "3",
@@ -111,6 +111,48 @@
    "name": "docs/sub shows qa5-s.txt",
    "ok": true,
    "observed": "qa5-s.txt"
+  },
+  {
+   "step": "3",
+   "name": "the address contains the bucket and the folder",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12071623&folder=docs%2Fsub"
+  },
+  {
+   "step": "3",
+   "name": "the bucket name is a link in the header",
+   "ok": true,
+   "observed": "qa5-org-12071623"
+  },
+  {
+   "step": "3",
+   "name": "a click on the bucket name returns to the root (docs and qa5-a.txt listed)",
+   "ok": true,
+   "observed": "root rows"
+  },
+  {
+   "step": "3",
+   "name": "the address has no folder any more",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12071623"
+  },
+  {
+   "step": "3",
+   "name": "the other bucket shows its file",
+   "ok": true,
+   "observed": "qa5-x.txt"
+  },
+  {
+   "step": "3",
+   "name": "the address names the other bucket",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-pin-12071623"
+  },
+  {
+   "step": "3",
+   "name": "back on the first bucket its files are shown again",
+   "ok": true,
+   "observed": "qa5-a.txt"
   },
   {
    "step": "4",
@@ -146,7 +188,7 @@
    "step": "5",
    "name": "the browser receives a .zip",
    "ok": true,
-   "observed": "qa5-org-12021610.zip"
+   "observed": "qa5-org-12071623.zip"
   },
   {
    "step": "6",
@@ -183,21 +225,25 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-02T13:28Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-003-organise-export.md",
+ "published": {
+  "date": "2026-12-07",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-07-1327-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-07T13:27Z",
+  "reason": "retest",
+  "note": "re-run after PR 23: J3 checks the address, the header link and the bucket switch; J7 has the new steps 9-10 (xlsx, zip; D15)"
+ },
  "assets": [
   "UJ-ARTIFACT-003-0.png",
   "UJ-ARTIFACT-003-1-pinned.png",
   "UJ-ARTIFACT-003-1.png",
   "UJ-ARTIFACT-003-2.png",
+  "UJ-ARTIFACT-003-3-root.png",
   "UJ-ARTIFACT-003-3-sub.png",
+  "UJ-ARTIFACT-003-3-switch.png",
   "UJ-ARTIFACT-003-3.png",
   "UJ-ARTIFACT-003-4-taken.png",
   "UJ-ARTIFACT-003-4.png",
@@ -205,14 +251,17 @@
   "UJ-ARTIFACT-003-5.png",
   "UJ-ARTIFACT-003-6-after.png",
   "UJ-ARTIFACT-003-6-confirm.png",
-  "UJ-ARTIFACT-003-6.png"
+  "UJ-ARTIFACT-003-6.png",
+  "UJ-ARTIFACT-003-PASS.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-0.png",
   "UJ-ARTIFACT-003-1-pinned.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-1-pinned.png",
   "UJ-ARTIFACT-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-1.png",
   "UJ-ARTIFACT-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-2.png",
+  "UJ-ARTIFACT-003-3-root.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-3-root.png",
   "UJ-ARTIFACT-003-3-sub.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-3-sub.png",
+  "UJ-ARTIFACT-003-3-switch.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-3-switch.png",
   "UJ-ARTIFACT-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-3.png",
   "UJ-ARTIFACT-003-4-taken.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-4-taken.png",
   "UJ-ARTIFACT-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-4.png",
@@ -220,6 +269,7 @@
   "UJ-ARTIFACT-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-5.png",
   "UJ-ARTIFACT-003-6-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6-after.png",
   "UJ-ARTIFACT-003-6-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6-confirm.png",
-  "UJ-ARTIFACT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6.png"
+  "UJ-ARTIFACT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6.png",
+  "UJ-ARTIFACT-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-PASS.webm"
  }
 }
