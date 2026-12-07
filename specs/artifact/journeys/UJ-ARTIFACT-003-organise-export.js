@@ -55,13 +55,26 @@ try {
     await expect('and still offers Unpin', await vis(page.getByRole('button', { name: `Unpin ${B}` })), `Unpin ${B}`);
   });
 
-  await step(3, 'Navigate into docs/sub', async () => {
+  await step(3, 'Navigate into docs/sub and back through the breadcrumb, then switch buckets', async () => {
     await openApp(`artifacts?bucket=${A}`, cell('qa5-a.txt'));
     await expect('the bucket root lists docs, qa5-a.txt and qa5-c.txt', (await vis(cell('docs'))) && (await vis(cell('qa5-a.txt'))) && (await vis(cell('qa5-c.txt'))), 'docs, qa5-a.txt, qa5-c.txt');
     await cell('docs').click(); await cell('sub').waitFor({ timeout: 10000 }).catch(() => {});
     await cell('sub').click(); await cell('qa5-s.txt').waitFor({ timeout: 10000 }).catch(() => {});
     await shot('3-sub', page.locator('main'));
     await expect('docs/sub shows qa5-s.txt', await vis(cell('qa5-s.txt')), 'qa5-s.txt');
+    await expect('the address contains the bucket and the folder', page.url().includes(`bucket=${A}`) && /folder=docs/.test(decodeURIComponent(page.url())), page.url());
+    const crumb = page.getByRole('button', { name: A, exact: true }).or(page.getByRole('link', { name: A, exact: true })).first();
+    await expect('the bucket name is a link in the header', await vis(crumb), A);
+    await crumb.click(); await wait(1500);
+    await shot('3-root', page.locator('main'));
+    await expect('a click on the bucket name returns to the root (docs and qa5-a.txt listed)', (await vis(cell('docs'))) && (await vis(cell('qa5-a.txt'))), 'root rows');
+    await expect('the address has no folder any more', !/folder=/.test(decodeURIComponent(page.url())), page.url());
+    await page.getByText(B, { exact: true }).first().click(); await wait(1500);
+    await shot('3-switch', page.locator('main'));
+    await expect('the other bucket shows its file', await vis(cell('qa5-x.txt')), 'qa5-x.txt');
+    await expect('the address names the other bucket', page.url().includes(`bucket=${B}`), page.url());
+    await page.getByText(A, { exact: true }).first().click(); await wait(1500);
+    await expect('back on the first bucket its files are shown again', await vis(cell('qa5-a.txt')), 'qa5-a.txt');
   });
 
   await step(4, 'Rename a file: a taken name is refused, a free name works', async () => {

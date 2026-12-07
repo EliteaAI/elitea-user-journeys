@@ -9,7 +9,7 @@
 // Needs:    a project where you may create and delete artifact buckets; English UI. Files are uploaded over the API: some
 //           deployments put a WAF in front (demo.elitea.ai refuses request bodies with HTML tags, so no .html/.svg fixtures here)
 // Fixtures: step 0 seeds bucket qa5-types-<run> with a.csv, a.tsv, a.mmd, a.mdx, a.json, a.png, a.pdf and an empty e.md; deleted at the end
-// Known:    D3 (step 4): a .mdx file shows "Preview unavailable" (the old app rendered MDX with its JSX callouts; the new docs list MDX).
+// Known:    D15 (step 10): an archive row has a preview icon (the old app and TMS 1863 show only the actions menu); D3 (step 4): a .mdx file shows "Preview unavailable" (the old app rendered MDX with its JSX callouts; the new docs list MDX).
 //           D4 (step 3): Rendered mode of a Mermaid file prints "Live Mermaid rendering is not enabled" and only the source (the old app drew the
 //           diagram); the diagram is available through Open in canvas, which this step also checks.
 // Evidence: evidence/j7-<VERDICT>.webm · evidence/j7-<step>.png · evidence/j7.json
@@ -26,6 +26,8 @@ const FILES = [
   ['a.mdx', 'text/plain', '# Title\n\nplain mdx **bold**\n\nimport Foo from "./x"\n\n<Note>jsx note</Note>\n'],
   ['a.json', 'application/json', '{"a":1}'],
   ['e.md', 'text/markdown', ''],
+  ['a.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'PK qa5 not a real workbook'],
+  ['a.zip', 'application/zip', 'PK qa5 not a real archive'],
 ];
 async function openFile(name) {
   const close = page.getByRole('button', { name: 'Close preview' });
@@ -48,7 +50,7 @@ try {
     }, [PID, BUCKET, FILES, PNG]);
     await note('fixtures', { bucket: BUCKET, bucketStatus: c.status, uploads: codes });
     await openApp(`artifacts?bucket=${BUCKET}`, cell('a.csv'));
-    await expect('all eight files are listed', (await Promise.all(['a.csv', 'a.tsv', 'a.mmd', 'a.mdx', 'a.json', 'a.png', 'a.pdf', 'e.md'].map(n => vis(cell(n))))).every(Boolean), codes.join(','));
+    await expect('all ten files are listed', (await Promise.all(['a.csv', 'a.tsv', 'a.mmd', 'a.mdx', 'a.json', 'a.png', 'a.pdf', 'e.md', 'a.xlsx', 'a.zip'].map(n => vis(cell(n))))).every(Boolean), codes.join(','));
   });
 
   await step(1, 'CSV opens as a table, Code shows the source', async () => {
@@ -115,6 +117,24 @@ try {
     await openFile('e.md');
     await expect('the preview opens (header with the file name)', await vis(page.getByRole('heading', { name: 'e.md' })), 'e.md');
     await expect('no error text is shown', !(await waitText(/error|failed|could not/i, 1500)), 'no error');
+  });
+
+  await step(9, 'A spreadsheet opens with "Preview not available" and a Download button', async () => {
+    await openFile('a.xlsx');
+    await shot('9-xlsx', page.locator('body'));
+    await expect('a message says the preview is not available', await vis(page.getByText(/preview (is )?(not available|unavailable)/i).first()), 'Preview unavailable');
+    await expect('a Download button is offered', await vis(page.getByRole('button', { name: /^download/i }).last()), 'Download');
+    await expect('no Preview/Raw tabs are shown', !(await vis(page.getByRole('button', { name: /^(Raw|Code)$/ }).first())), 'no tabs');
+  });
+
+  await step(10, 'An archive has no preview, only Download and Delete', async () => {
+    const close = page.getByRole('button', { name: 'Close preview' });
+    if (await vis(close)) { await close.click(); await wait(800); }
+    await shot('10-zip', page.locator('main'));
+    const zipPreview = await vis(page.getByRole('button', { name: 'Preview a.zip' }));
+    await expect('the zip row has no preview icon', !zipPreview, zipPreview ? 'the row has a Preview a.zip icon' : 'no Preview a.zip', { defect: 'D15' });
+    await expect('the zip row offers Download', await vis(page.getByRole('button', { name: 'Download a.zip' })), 'Download a.zip');
+    await expect('the zip row offers Delete', await vis(page.getByRole('button', { name: 'Delete a.zip' })), 'Delete a.zip');
   });
 } finally {
   try { const r = await api('DELETE', `/artifacts/buckets/${PID}/${BUCKET}`); await note('cleanup', { bucket: BUCKET, status: r.status }); } catch (e) { info('cleanup failed', String(e.message).slice(0, 120)); }

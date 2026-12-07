@@ -39,6 +39,10 @@ Priority **1** · old app **WORKS**
 | 6 | Open a.png | image | an image; no editor controls | [j7-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-6.png) |
 | 7 | Open a.pdf | "Preview Not Available" + Download | a paged PDF viewer (new capability) | [j7-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-7.png) |
 | 8 | Open the empty e.md | opens without error | opens, no error text | [j7-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-8.png) |
+| 9 | Open `a.xlsx` (a spreadsheet the viewer cannot show) | a "Preview Not Available" page with a Download button and no Preview/Raw tabs (TMS 1863; the old app was not re-walked for this step) | a "Preview unavailable — This file type cannot be previewed" page with a "Download file" button; the wording differs from the TMS | pending the next run |
+| 10 | Close the preview and look at the row of `a.zip` | no preview icon, only the actions menu with Download and Delete (TMS 1863) | the row has Download and Delete icons **and** a preview icon (D15) | pending the next run |
+
+Note 2026-12-07: steps 9 and 10 were added for TMS 1863. D15 (Low): an archive row offers a preview icon; the old app and the TMS show none. The preview is only the "Preview unavailable" page.
 
 Docs vs observed: new docs say "code, Markdown, MDX, CSV/TSV, Mermaid, images, and DOCX all render with type-appropriate views": MDX (D3) and the in-preview Mermaid diagram (D4) do not; DOCX was not tested (no fixture could be built without a real DOCX file). PDF is not in the docs list but works (better than the old app).
 Control run for J7: each file type is its own step, so one broken viewer does not hide the others; the canvas check isolates D4 to the Rendered tab.
