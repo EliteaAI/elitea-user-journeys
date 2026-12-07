@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them: latest run
 
-**PASS** · run `12021612` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
+**PASS** · run `12021612` · published 2026-12-02 13:28 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
 
-Journey: [UJ-ARTIFACT-004](../../journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md) · spec: [UJ-ARTIFACT-004-toolkit-writes.js](../../specs/artifact/journeys/UJ-ARTIFACT-004-toolkit-writes.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-004](../../journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md) · spec: [UJ-ARTIFACT-004-toolkit-writes.js](../../specs/artifact/journeys/UJ-ARTIFACT-004-toolkit-writes.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-004.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Seed bucket, Artifact toolkit and agent (API)
 

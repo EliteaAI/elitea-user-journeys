@@ -1,0 +1,9 @@
+# UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them: published runs
+
+Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = published by a parity round, rerun = the published spec re-run later (regression or retest).
+
+Journey: [UJ-ARTIFACT-004](../../journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md) · latest evidence: [UJ-ARTIFACT-004](../../evidence/artifact/UJ-ARTIFACT-004.md) · spec: [UJ-ARTIFACT-004-toolkit-writes.js](../../specs/artifact/journeys/UJ-ARTIFACT-004-toolkit-writes.js) · all artifact runs: [artifact.md](../artifact.md)
+
+| Published (UTC) | Kind | QA | Env | Build | Run | Run verdict | Journey verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 13:28 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021612` | PASS | PASS | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

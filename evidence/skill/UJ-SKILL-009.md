@@ -1,12 +1,12 @@
 # UJ-SKILL-009 — Find and organize a growing skill library: latest run
 
-**KNOWN** · run `12041235` · 2026-12-04 · maryna-apanasik · demo.elitea.ai (QA's own project, `RUN_PID`) · journey verdict **PARTIAL** · old app **DIFFERS** · priority 2
+**KNOWN** · run `12041235` · published 2026-12-04 08:56 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL** · old app **DIFFERS** · priority 2
 
-Journey: [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) · spec: [UJ-SKILL-009-organize-library.js](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) · report: [2026-12-04-maryna-apanasik.md](../../reports/skill/2026-12-04-maryna-apanasik.md) · [history](../../history/skill.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) · spec: [UJ-SKILL-009-organize-library.js](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) · report: [2026-12-04-maryna-apanasik.md](../../reports/skill/2026-12-04-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-009.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
 🎬 **Video of the whole run:** [UJ-SKILL-009-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D6 reproduced** (step 7: the skill page has no Share / Copy link).
+Known defects: **D6** reproduced
 
 ## Step 0 ✔ Seed 4 tagged skills (API)
 
@@ -28,8 +28,8 @@ Known defects: **D6 reproduced** (step 7: the skill page has no Share / Copy lin
 - ✔ red + blue shows only skill 3 (tags combine with AND) → "qa5-lib-3-12041235"
 - ✔ clearing the tags lists all 4 again → "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
 
-![UJ-SKILL-009-2-red.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-2-red.png)
 ![UJ-SKILL-009-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-2.png)
+![UJ-SKILL-009-2-red.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-2-red.png)
 
 ## Step 3 ✔ Create a folder, move skill 1 into it, open the folder
 
@@ -42,7 +42,7 @@ Known defects: **D6 reproduced** (step 7: the skill page has no Share / Copy lin
 ## Step 4 ✔ Remove skill 1 from the folder
 
 - ✔ the folder no longer shows skill 1 → "cards in folder: 0"
-- ℹ empty folder view → ""No skills yet""
+- ℹ empty folder view → "\"No skills yet\""
 - ✔ All lists the 4 skills again → "qa5-lib-1-12041235, qa5-lib-2-12041235, qa5-lib-3-12041235, qa5-lib-4-12041235"
 - ✔ the emptied folder stays in Folders → "qa5-folder-12041235"
 
@@ -66,6 +66,8 @@ Known defects: **D6 reproduced** (step 7: the skill page has no Share / Copy lin
 
 ## Step 7 ✘ Share a skill: copy its link from the skill page
 
-- ✘ the skill page has a Share / Copy link action (known D6) → "header buttons: New version, Discard, Save, Test skill, Publish, Export, Delete, Edit with AI, Icon, qa5red-12041235, Preview"
+- ✘ the skill page has a Share / Copy link action `[D6]` → "header buttons: New version, Discard, Save, Test skill, Publish, Export, Delete, Edit with AI, Icon, qa5red-12041235, Preview"
+- ℹ cleanup folder → "qa5-folder-12041235"
 
 ![UJ-SKILL-009-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-009-7.png)
+

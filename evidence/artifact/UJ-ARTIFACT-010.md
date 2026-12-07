@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-010 — Find and open things fast in a bucket with many files: latest run
 
-**PASS** · run `12031152` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 2
+**PASS** · run `12031152` · published 2026-12-03 09:07 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 2
 
-Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-010.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Seed a bucket with 12 files and a folder, and an empty bucket (API)
 
