@@ -75,11 +75,11 @@ try {
     await dlg.getByRole('button', { name: 'Continue', exact: true }).click();
     const up = await resp; await wait(2000);
     await shot('1-upload', page);
-    await expect('the PNG uploads (the server answers 2xx)', !!up && up.status() < 300, String(up ? up.status() : 'no response'));
+    await expect('the PNG uploads (the server answers 2xx)', !!up && up.status() < 300, String(up ? up.status() : 'no response'), { defect: 'D7' });
     await chatWithAgent(agent.id); chat = chatId();
     const r = await ask(`Use the ${TK} toolkit read_file tool to read the image qa5-pic.png. Tell me exactly what text is written in the image.`);
     await shot('1-reply', await lastMessage());
-    await expect('the reply contains the text drawn in the image (this run\'s marker)', !!r && r.text.includes(MARK), tail(r));
+    await expect('the reply contains the text drawn in the image (this run\'s marker)', !!r && r.text.includes(MARK), tail(r), { defect: 'D7' });
   });
 
   await step(2, 'A file of about 80k characters is read in full', async () => {
@@ -99,7 +99,7 @@ try {
   await step(4, 'A line range of the large file is read', async () => {
     const r = await ask('Use read_file on qa5-xlarge.txt with start_line 1 and end_line 3 and quote its first line exactly.');
     await shot('4-reply', await lastMessage());
-    await expect('the reply quotes the first line (this run\'s marker)', !!r && r.text.includes(`First: ${MARK}-F`), tail(r));
+    await expect('the reply quotes the first line (this run\'s marker)', !!r && r.text.includes(`First: ${MARK}-F`), tail(r), { defect: 'D8' });
   });
 } finally {
   const del = async (m, p, what) => { try { const r = await api(m, p); await note('cleanup', { what, status: r.status }, 800); } catch (e) { info('cleanup failed ' + what, String(e.message).slice(0, 100)); } };
