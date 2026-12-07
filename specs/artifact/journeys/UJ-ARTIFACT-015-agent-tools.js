@@ -10,7 +10,7 @@
 //           authorize a sensitive action the spec clicks Authorize and records it
 // Fixtures: step 0 seeds bucket qa5-tools-<run> with a multi-line text file and an empty file, an Artifact toolkit (list/read/grep/
 //           metadata/create_new_bucket/edit/delete) and an agent over the API; step 3 makes one more bucket through the agent; all deleted at the end
-// Known:    none
+// Known:    D10 (step 3): create_new_bucket cannot create a bucket in the new chat runtime; D11 (step 4): delete_file on a missing file reports success
 // Evidence: evidence/j15-<VERDICT>.webm · evidence/j15-<step>.png · evidence/j15.json
 
 const BUCKET = fresh('qa5-tools');
@@ -87,7 +87,7 @@ try {
     await expect('the agent answers', !!r, tail(r));
     await openApp(`artifacts?bucket=${NEWB}`, page.getByRole('heading', { name: NEWB }).first().or(page.getByText(/Bucket not found/i).first()));
     const found = await vis(page.getByRole('heading', { name: NEWB }).first());
-    await expect('the new bucket opens in Artifacts', found, found ? NEWB : 'Bucket not found');
+    await expect('the new bucket opens in Artifacts', found, found ? NEWB : 'Bucket not found', { defect: 'D10' });
     if (found) {
       await page.getByRole('button', { name: 'Bucket info' }).click().catch(() => {});
       const t = await poll(() => page.getByText(/Retention Policy:/).first().innerText().catch(() => ''), Boolean, 8000).catch(() => '');
@@ -100,8 +100,8 @@ try {
     await openApp(`chat/${chat}`, page.getByTestId('chat-message-input').first());
     const r = await ask('Use delete_file on qa5-ghost.txt and tell me exactly what the tool returned.');
     await shot('4-reply', await lastMessage());
-    await expect('the reply says the file was not found or does not exist', !!r && /(not found|does not exist|doesn.t exist|no such|not exist|missing|could not|cannot|unable|error)/i.test(r.text), tail(r));
-    await expect('the reply does not claim the file was deleted', !!r && !/(successfully deleted|has been deleted|was deleted|deleted successfully)/i.test(r.text), tail(r));
+    await expect('the reply says the file was not found or does not exist', !!r && /(not found|does not exist|doesn.t exist|no such|not exist|missing|could not|cannot|unable|error)/i.test(r.text), tail(r), { defect: 'D11' });
+    await expect('the reply does not claim the file was deleted', !!r && !/(successfully deleted|has been deleted|was deleted|deleted successfully)/i.test(r.text), tail(r), { defect: 'D11' });
   });
 
   await step(5, 'Editing an empty file is reported honestly and the file stays empty', async () => {

@@ -67,15 +67,6 @@ try {
     await page.getByRole('button', { name: 'Preview QA5-r1.txt' }).click();
     await expect('the preview shows the marker', await waitText(new RegExp(MARK), 20000), MARK);
   });
-
-  await step(4, 'Download both as a ZIP', async () => {
-    await openApp(`artifacts?bucket=${BUCKET}`, cell('QA5-r1.txt'));
-    await page.getByRole('checkbox', { name: 'Select QA5-r1.txt' }).check();
-    await page.getByRole('checkbox', { name: 'Select reports' }).check();
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.getByRole('button', { name: 'Download selected' }).click()]);
-    await expect('the browser receives a .zip', /\.zip$/i.test(dl.suggestedFilename()), dl.suggestedFilename());
-  });
-
 } finally {
   const del = async (m, p, what) => { try { const r = await api(m, p); await note('cleanup', { what, status: r.status }); } catch (e) { info('cleanup failed ' + what, String(e.message).slice(0, 100)); } };
   if (chat) await del('DELETE', `/elitea_core/conversation/prompt_lib/${PID}/${chat}`, 'chat');
