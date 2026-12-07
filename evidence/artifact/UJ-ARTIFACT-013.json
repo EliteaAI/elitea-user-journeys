@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js",
- "run": "12041430",
+ "run": "12071331",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,41 +9,41 @@
    "n": "0",
    "title": "Seed a bucket with an image and two large text files, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "113049",
-   "shot": "evidence/j13-0.png",
-   "ms": 9832
+   "at": "103132",
+   "shot": "evidence/UJ-ARTIFACT-013-0.png",
+   "ms": 9679
   },
   {
    "n": "1",
    "title": "An image is uploaded through the UI and the agent tells the text drawn in it",
    "ok": false,
-   "at": "113059",
-   "shot": "evidence/j13-1.png",
-   "ms": 35400
+   "at": "103142",
+   "shot": "evidence/UJ-ARTIFACT-013-1.png",
+   "ms": 52443
   },
   {
    "n": "2",
    "title": "A file of about 80k characters is read in full",
    "ok": true,
-   "at": "113134",
-   "shot": "evidence/j13-2.png",
-   "ms": 29941
+   "at": "103234",
+   "shot": "evidence/UJ-ARTIFACT-013-2.png",
+   "ms": 26890
   },
   {
    "n": "3",
    "title": "A file of about 300k characters hits the size limit",
    "ok": true,
-   "at": "113204",
-   "shot": "evidence/j13-3.png",
-   "ms": 26941
+   "at": "103301",
+   "shot": "evidence/UJ-ARTIFACT-013-3.png",
+   "ms": 25357
   },
   {
    "n": "4",
    "title": "A line range of the large file is read",
    "ok": false,
-   "at": "113231",
-   "shot": "evidence/j13-4.png",
-   "ms": 31927
+   "at": "103326",
+   "shot": "evidence/UJ-ARTIFACT-013-4.png",
+   "ms": 37425
   }
  ],
  "checks": [
@@ -57,53 +57,59 @@
    "step": "1",
    "name": "the PNG uploads (the server answers 2xx)",
    "ok": false,
-   "observed": "403"
+   "observed": "403",
+   "defect": "D7"
   },
   {
    "step": "1",
    "name": "the reply contains the text drawn in the image (this run's marker)",
    "ok": false,
-   "observed": "The toolkit returned: “Could not read the file: no such file or bucket. Check the name with list_files.”"
+   "observed": "I checked the available files: qa5-pic.png is not present. Only qa5-medium.txt and qa5-xlarge.txt are available, so I can’t read or transcribe the image.",
+   "defect": "D7"
   },
   {
    "step": "2",
    "name": "the reply quotes the last line of the file",
    "ok": true,
-   "observed": "“Last: ART-12041430-M”"
+   "observed": "Last: ART-12071331-M"
   },
   {
    "step": "2",
    "name": "no size-limit error is reported for it",
    "ok": true,
-   "observed": "“Last: ART-12041430-M”"
+   "observed": "Last: ART-12071331-M"
   },
   {
    "step": "3",
    "name": "the reply reports a size limit",
    "ok": true,
-   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: 292,465 bytes/characters, exceeding the 200,000-character limit. It has 7,501 lines."
+   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: it has 292,465 characters/bytes, exceeding the 200,000-character limit. It contains 7,501 lines."
   },
   {
    "step": "3",
    "name": "the last line of the file is not returned",
    "ok": true,
-   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: 292,465 bytes/characters, exceeding the 200,000-character limit. It has 7,501 lines."
+   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: it has 292,465 characters/bytes, exceeding the 200,000-character limit. It contains 7,501 lines."
   },
   {
    "step": "4",
    "name": "the reply quotes the first line (this run's marker)",
    "ok": false,
-   "observed": "The tool again returned only a size-limit error and did not provide lines 1–3, so I can’t quote the first line exactly."
+   "observed": "The tool again returned content_too_large and treated the request as a full-file read, so it did not return lines 1–3. I can’t quote the first line exactly.",
+   "defect": "D8"
   }
  ],
- "defects": {},
+ "defects": {
+  "D7": "reproduced",
+  "D8": "reproduced"
+ },
  "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "KNOWN",
  "id": "UJ-ARTIFACT-013",
  "slug": "agent-reads-media",
  "n": 13,
@@ -112,15 +118,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-07T06:01Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-013-agent-reads-media.md",
+ "published": {
+  "date": "2026-12-07",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-07-1044-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-07T10:44Z",
+  "reason": "retest",
+  "note": "re-run after the spec fixes of PR 20: known defects tagged (D7-D11), duplicate steps removed"
+ },
  "assets": [
   "UJ-ARTIFACT-013-0.png",
   "UJ-ARTIFACT-013-1-reply.png",
@@ -132,7 +140,7 @@
   "UJ-ARTIFACT-013-3.png",
   "UJ-ARTIFACT-013-4-reply.png",
   "UJ-ARTIFACT-013-4.png",
-  "UJ-ARTIFACT-013-FAIL.webm"
+  "UJ-ARTIFACT-013-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-0.png",
@@ -145,6 +153,6 @@
   "UJ-ARTIFACT-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-3.png",
   "UJ-ARTIFACT-013-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-4-reply.png",
   "UJ-ARTIFACT-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-4.png",
-  "UJ-ARTIFACT-013-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-FAIL.webm"
+  "UJ-ARTIFACT-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-013-KNOWN.webm"
  }
 }
