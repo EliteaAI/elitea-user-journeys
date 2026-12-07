@@ -1,0 +1,245 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-020-toolkit-form.js",
+ "run": "12071650",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Create an empty bucket (API) and open Toolkits & Indexes",
+   "ok": true,
+   "at": "135046",
+   "shot": "evidence/j20-0.png",
+   "ms": 6033
+  },
+  {
+   "n": "1",
+   "title": "Choose the toolkit type: search \"art\" shows only the Artifact toolkit",
+   "ok": true,
+   "at": "135052",
+   "shot": "evidence/j20-1.png",
+   "ms": 9046
+  },
+  {
+   "n": "2",
+   "title": "Open the Artifact form: name, description, embedding model, bucket and 16 tools",
+   "ok": true,
+   "at": "135101",
+   "shot": "evidence/j20-2.png",
+   "ms": 11249
+  },
+  {
+   "n": "3",
+   "title": "Fill the form and Save: the toolkit opens with its name, an id in the address and the two tabs",
+   "ok": true,
+   "at": "135112",
+   "shot": "evidence/j20-3.png",
+   "ms": 13552
+  },
+  {
+   "n": "4",
+   "title": "Test settings: run List files and get a result for the empty bucket",
+   "ok": true,
+   "at": "135126",
+   "shot": "evidence/j20-4.png",
+   "ms": 8576
+  },
+  {
+   "n": "5",
+   "title": "Cancel in a new form creates nothing",
+   "ok": true,
+   "at": "135134",
+   "shot": "evidence/j20-5.png",
+   "ms": 19417
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the bucket is created",
+   "ok": true,
+   "observed": "200"
+  },
+  {
+   "step": "0",
+   "name": "the Toolkits & Indexes page is open",
+   "ok": true,
+   "observed": "Toolkits & Indexes"
+  },
+  {
+   "step": "1",
+   "name": "the page asks \"Choose the toolkit type\"",
+   "ok": true,
+   "observed": "Choose the toolkit type"
+  },
+  {
+   "step": "1",
+   "name": "the Artifact card is listed",
+   "ok": true,
+   "observed": "Artifact"
+  },
+  {
+   "step": "1",
+   "name": "no other toolkit type is listed (for example Jira)",
+   "ok": true,
+   "observed": "no Jira"
+  },
+  {
+   "step": "2",
+   "name": "the form has a field /Toolkit Name/",
+   "ok": true,
+   "observed": "/Toolkit Name/"
+  },
+  {
+   "step": "2",
+   "name": "the form has a field /Description/",
+   "ok": true,
+   "observed": "/Description/"
+  },
+  {
+   "step": "2",
+   "name": "the form has a field /Bucket/",
+   "ok": true,
+   "observed": "/Bucket/"
+  },
+  {
+   "step": "2",
+   "name": "the form has an Embedding Model field",
+   "ok": true,
+   "observed": "Embedding Model"
+  },
+  {
+   "step": "2",
+   "name": "tool buttons",
+   "ok": true,
+   "info": true,
+   "observed": "P\nProject:\nPrivate | Chats | Previous 7 days\n1 | Archived | Workshop | DS\nDzianis Slava\n, Account menu | Save | Cancel | CONFIGURATION | TOOLS 0/16 | Get file metadata | Grep file | List files | List indexes | Read file | Read multiple files | Search index | Stepback search index | Stepback summary index | Append data | Create file | Create new bucket | Edit file | Index data | Delete file | Remove index"
+  },
+  {
+   "step": "2",
+   "name": "the TOOLS section lists all 16 tools",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "2",
+   "name": "Save and Cancel are offered",
+   "ok": true,
+   "observed": "Save / Cancel"
+  },
+  {
+   "step": "3",
+   "name": "the address holds the toolkit id",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/toolkits/all/61"
+  },
+  {
+   "step": "3",
+   "name": "the header shows the toolkit name",
+   "ok": true,
+   "observed": "qa5-tk-12071650"
+  },
+  {
+   "step": "3",
+   "name": "the Configuration and Indexes tabs are shown",
+   "ok": true,
+   "observed": "tabs"
+  },
+  {
+   "step": "3",
+   "name": "the saved toolkit keeps the bucket name",
+   "ok": true,
+   "observed": "qa5-tkf-12071650"
+  },
+  {
+   "step": "4",
+   "name": "the tool runs and does not report a missing bucket",
+   "ok": true,
+   "observed": "et Name Folder Include 1 [] Recursive Skip 1 [] RUN TOOL The tool ran and returned: { \"bucket\": \"qa5-tkf-12071650\", \"rows\": [], \"total\": 0, \"truncated\": false }"
+  },
+  {
+   "step": "5",
+   "name": "a warning asks whether to cancel the creation",
+   "ok": true,
+   "observed": "Are you sure you want to cancel creation of this toolkit?"
+  },
+  {
+   "step": "5",
+   "name": "the form is closed (the page leaves the form)",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/toolkits/create?query=art"
+  },
+  {
+   "step": "5",
+   "name": "no toolkit with that name was created",
+   "ok": true,
+   "observed": "qa5-cancelled-12071650"
+  },
+  {
+   "step": "5",
+   "name": "no bucket with that name was created",
+   "ok": true,
+   "observed": "qa5-cancelled-12071650"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-ARTIFACT-020",
+ "slug": "toolkit-form",
+ "n": 20,
+ "title": "Create an Artifact toolkit in the UI",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-07T14:00Z"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-020-toolkit-form.md",
+ "assets": [
+  "UJ-ARTIFACT-020-0-list.png",
+  "UJ-ARTIFACT-020-0.png",
+  "UJ-ARTIFACT-020-1-search.png",
+  "UJ-ARTIFACT-020-1.png",
+  "UJ-ARTIFACT-020-2-form.png",
+  "UJ-ARTIFACT-020-2.png",
+  "UJ-ARTIFACT-020-3-saved.png",
+  "UJ-ARTIFACT-020-3.png",
+  "UJ-ARTIFACT-020-4-result.png",
+  "UJ-ARTIFACT-020-4-tool.png",
+  "UJ-ARTIFACT-020-4.png",
+  "UJ-ARTIFACT-020-5-cancelled.png",
+  "UJ-ARTIFACT-020-5-warning.png",
+  "UJ-ARTIFACT-020-5.png",
+  "UJ-ARTIFACT-020-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-020-0-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-0-list.png",
+  "UJ-ARTIFACT-020-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-0.png",
+  "UJ-ARTIFACT-020-1-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-1-search.png",
+  "UJ-ARTIFACT-020-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-1.png",
+  "UJ-ARTIFACT-020-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-2-form.png",
+  "UJ-ARTIFACT-020-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-2.png",
+  "UJ-ARTIFACT-020-3-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-3-saved.png",
+  "UJ-ARTIFACT-020-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-3.png",
+  "UJ-ARTIFACT-020-4-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-4-result.png",
+  "UJ-ARTIFACT-020-4-tool.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-4-tool.png",
+  "UJ-ARTIFACT-020-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-4.png",
+  "UJ-ARTIFACT-020-5-cancelled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5-cancelled.png",
+  "UJ-ARTIFACT-020-5-warning.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5-warning.png",
+  "UJ-ARTIFACT-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5.png",
+  "UJ-ARTIFACT-020-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-PASS.webm"
+ }
+}

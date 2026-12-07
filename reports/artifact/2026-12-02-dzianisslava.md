@@ -33,6 +33,7 @@ Filed: not yet (D1-D11, pending triage)
 | J16 | Send a stored file to Confluence (UJ-ARTIFACT-016) | **PASS** | Yes: the agent attaches a bucket file to a Confluence page and the page lists it as an attachment (confirmed by a separate read-only call); same message as in the old app. | `12041226` · screenshots only (video withheld) |
 | J18 | Resolve upload conflicts (UJ-ARTIFACT-018) | **KNOWN (D12)** | Mostly: Cancel, Skip and Keep both work as in the old app; the "Files already exist" dialog has no close (X) button. | `12071144` |
 | J19 | Take files out and delete them (UJ-ARTIFACT-019) | **KNOWN (D13, D14)** | Mostly: single and ZIP download, delete of a file, selected files, a folder and from the editor work; the editor has no Copy Content and the row delete dialog does not name the file. | `12071413` |
+| J20 | Create an Artifact toolkit in the UI (UJ-ARTIFACT-020) | **PASS** | Yes: the type chooser, the form, saving, the test panel with List files and Cancel work as in the old app (the TMS claim that saving creates the bucket holds in neither app). | `12071650` |
 
 ## Evidence per journey
 

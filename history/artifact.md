@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 14:00 UTC | round | [UJ-ARTIFACT-020](artifact/UJ-ARTIFACT-020.md) | toolkit-form | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071650` | PASS | Corresponds to Old app | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-07 13:27 UTC | rerun (retest) | [UJ-ARTIFACT-007](artifact/UJ-ARTIFACT-007.md) | preview-types | dzianisslava | demo.elitea.ai 35 | ? | `12071625` | PARTIAL | KNOWN | D15, D3, D4 | [report](../reports/artifact/2026-12-07-1327-dzianisslava-rerun.md) |
 | 2026-12-07 13:27 UTC | rerun (retest) | [UJ-ARTIFACT-003](artifact/UJ-ARTIFACT-003.md) | organise-export | dzianisslava | demo.elitea.ai 35 | ? | `12071623` | PASS | Corresponds to Old app | — | [report](../reports/artifact/2026-12-07-1327-dzianisslava-rerun.md) |
 | 2026-12-07 12:59 UTC | round | [UJ-ARTIFACT-019](artifact/UJ-ARTIFACT-019.md) | take-out-delete | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071413` | KNOWN (D13, D14) | KNOWN | D13, D14 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
