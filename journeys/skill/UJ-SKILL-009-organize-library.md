@@ -16,7 +16,7 @@ report: "reports/skill/2026-12-04-maryna-apanasik.md"
 
 # UJ-SKILL-009 — Find and organize a growing skill library
 
-Priority **2** · old app **DIFFERS**
+Priority **2** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|

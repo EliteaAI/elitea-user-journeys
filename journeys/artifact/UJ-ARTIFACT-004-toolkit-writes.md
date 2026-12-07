@@ -16,7 +16,7 @@ report: "reports/artifact/2026-12-02-dzianisslava.md"
 
 # UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them
 
-Priority **1** · old app **DIFFERS**
+Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|

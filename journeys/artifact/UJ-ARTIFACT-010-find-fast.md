@@ -16,7 +16,7 @@ report: "reports/artifact/2026-12-02-dzianisslava.md"
 
 # UJ-ARTIFACT-010 — Find and open things fast in a bucket with many files
 
-Priority **2** · old app **DIFFERS**
+Priority **2** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-005 — Use bucket content in chat: latest run
 
-**PASS** · run `12021632` · published 2026-12-02 13:33 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
+**Corresponds to Old app** · run `12021632` · published 2026-12-02 13:33 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-ARTIFACT-005](../../journeys/artifact/UJ-ARTIFACT-005-chat-reads.md) · spec: [UJ-ARTIFACT-005-chat-reads.js](../../specs/artifact/journeys/UJ-ARTIFACT-005-chat-reads.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-005.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

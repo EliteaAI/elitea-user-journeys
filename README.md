@@ -34,9 +34,9 @@ are kept for every run.
 
 | Column | Values | Source |
 |---|---|---|
-| Old app | WORKS · DIFFERS (works, but not as its docs say) · BROKEN · NOT OBSERVED | the old-app walk (`Old status:` in the journey) |
+| Old app | WORKS · **WORKS. Minor deviations from TMS** (works, but not as its docs/TMS say; stored as `DIFFERS`) · BROKEN · NOT OBSERVED | the old-app walk (`Old status:` in the journey) |
 | NG verdict | PASS · PARTIAL · FAIL | the journey verdict in the round's report |
-| Last run | PASS · KNOWN (only known defects reproduce) · FAIL | the latest published spec run, round or rerun (`evidence/…json`) |
+| NG Last run | **Corresponds to Old app** (every check passed; stored as `PASS`) · KNOWN (only known defects reproduce) · FAIL | the latest published NG spec run, round or rerun (`evidence/…json`) |
 | Published | `YYYY-MM-DD HH:MM UTC · <qa> · round\|rerun` | when that run was published (PR time) |
 
 ## Re-run a journey
