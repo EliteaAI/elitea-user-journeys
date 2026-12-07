@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js",
- "run": "12031357",
+ "run": "12041430",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,41 +9,41 @@
    "n": "0",
    "title": "Seed a bucket with an image and two large text files, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "105750",
+   "at": "113049",
    "shot": "evidence/j13-0.png",
-   "ms": 9412
+   "ms": 9832
   },
   {
    "n": "1",
    "title": "An image is uploaded through the UI and the agent tells the text drawn in it",
    "ok": false,
-   "at": "105759",
+   "at": "113059",
    "shot": "evidence/j13-1.png",
-   "ms": 21702
+   "ms": 35400
   },
   {
    "n": "2",
    "title": "A file of about 80k characters is read in full",
    "ok": true,
-   "at": "105821",
+   "at": "113134",
    "shot": "evidence/j13-2.png",
-   "ms": 16260
+   "ms": 29941
   },
   {
    "n": "3",
    "title": "A file of about 300k characters hits the size limit",
    "ok": true,
-   "at": "105837",
+   "at": "113204",
    "shot": "evidence/j13-3.png",
-   "ms": 13316
+   "ms": 26941
   },
   {
    "n": "4",
    "title": "A line range of the large file is read",
    "ok": false,
-   "at": "105850",
+   "at": "113231",
    "shot": "evidence/j13-4.png",
-   "ms": 11868
+   "ms": 31927
   }
  ],
  "checks": [
@@ -69,31 +69,31 @@
    "step": "2",
    "name": "the reply quotes the last line of the file",
    "ok": true,
-   "observed": "“Last: ART-12031357-M”"
+   "observed": "“Last: ART-12041430-M”"
   },
   {
    "step": "2",
    "name": "no size-limit error is reported for it",
    "ok": true,
-   "observed": "“Last: ART-12031357-M”"
+   "observed": "“Last: ART-12041430-M”"
   },
   {
    "step": "3",
    "name": "the reply reports a size limit",
    "ok": true,
-   "observed": "The tool returned that the file is too large to read in full: content_too_large — qa5-xlarge.txt is 292,465 characters/bytes, exceeding the 200,000-character limit. It has 7,501 lines."
+   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: 292,465 bytes/characters, exceeding the 200,000-character limit. It has 7,501 lines."
   },
   {
    "step": "3",
    "name": "the last line of the file is not returned",
    "ok": true,
-   "observed": "The tool returned that the file is too large to read in full: content_too_large — qa5-xlarge.txt is 292,465 characters/bytes, exceeding the 200,000-character limit. It has 7,501 lines."
+   "observed": "The tool returned that qa5-xlarge.txt is too large for a full read: 292,465 bytes/characters, exceeding the 200,000-character limit. It has 7,501 lines."
   },
   {
    "step": "4",
    "name": "the reply quotes the first line (this run's marker)",
    "ok": false,
-   "observed": "The tool did not return the requested lines. It returned: content_too_large — the full file is 292,465 characters/bytes, above the 200,000-character limit. So I can’t quote its first line from that result."
+   "observed": "The tool again returned only a size-limit error and did not provide lines 1–3, so I can’t quote the first line exactly."
   }
  ],
  "defects": {},
@@ -110,7 +110,7 @@
  "title": "An agent reads an image and big files",
  "priority": "2",
  "area": "artifact",
- "old_status": "DIFFERS",
+ "old_status": "WORKS",
  "report_verdict": "PARTIAL",
  "published": {
   "date": "2026-12-02",
