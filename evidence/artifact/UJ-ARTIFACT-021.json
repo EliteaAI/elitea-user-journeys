@@ -1,0 +1,679 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
+ "run": "12071754",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the bucket with one file of each type and open it",
+   "ok": false,
+   "at": "145451",
+   "shot": "evidence/j21-0.png",
+   "ms": 21420
+  },
+  {
+   "n": "1",
+   "title": "Markdown and README open rendered, with a way to see the source",
+   "ok": false,
+   "at": "145513",
+   "shot": "evidence/j21-1.png",
+   "ms": 22112
+  },
+  {
+   "n": "2",
+   "title": "CSV and TSV open as a table",
+   "ok": true,
+   "at": "145535",
+   "shot": "evidence/j21-2.png",
+   "ms": 22132
+  },
+  {
+   "n": "3",
+   "title": "A Mermaid file opens as a diagram",
+   "ok": false,
+   "at": "145557",
+   "shot": "evidence/j21-3.png",
+   "ms": 11964
+  },
+  {
+   "n": "4",
+   "title": "Text and code files open in the editor",
+   "ok": true,
+   "at": "145609",
+   "shot": "evidence/j21-4.png",
+   "ms": 154780
+  },
+  {
+   "n": "5",
+   "title": "HTML opens rendered",
+   "ok": true,
+   "at": "145844",
+   "shot": "evidence/j21-5.png",
+   "ms": 1850
+  },
+  {
+   "n": "6",
+   "title": "Images open as pictures",
+   "ok": true,
+   "at": "145846",
+   "shot": "evidence/j21-6.png",
+   "ms": 52679
+  },
+  {
+   "n": "7",
+   "title": "A Word document shows its text",
+   "ok": false,
+   "at": "145938",
+   "shot": "evidence/j21-7.png",
+   "ms": 12044
+  },
+  {
+   "n": "8",
+   "title": "PDF, spreadsheet, archive, audio, video and slides have no preview, only Download and Delete",
+   "ok": false,
+   "at": "145950",
+   "shot": "evidence/j21-8.png",
+   "ms": 34743
+  },
+  {
+   "n": "9",
+   "title": "An empty file opens, a file over 2 MB is not previewed",
+   "ok": false,
+   "at": "150025",
+   "shot": "evidence/j21-9.png",
+   "ms": 22141
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the bucket is created",
+   "ok": true,
+   "observed": "200"
+  },
+  {
+   "step": "0",
+   "name": "the server stores a.html",
+   "ok": false,
+   "observed": "a.html:403",
+   "defect": "D7"
+  },
+  {
+   "step": "0",
+   "name": "the server stores a.xml",
+   "ok": false,
+   "observed": "a.xml:403",
+   "defect": "D7"
+  },
+  {
+   "step": "0",
+   "name": "the server stores a.svg",
+   "ok": false,
+   "observed": "a.svg:403",
+   "defect": "D7"
+  },
+  {
+   "step": "1",
+   "name": "a.md observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "a.md: a rendered view with two modes",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "README observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "1",
+   "name": "README: a rendered view with two modes",
+   "ok": false,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}",
+   "defect": "D17"
+  },
+  {
+   "step": "2",
+   "name": "a.csv observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":2,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"apple\"]}"
+  },
+  {
+   "step": "2",
+   "name": "a.csv: a table with the data",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":2,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"apple\"]}"
+  },
+  {
+   "step": "2",
+   "name": "a.tsv observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":2,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"apple\"]}"
+  },
+  {
+   "step": "2",
+   "name": "a.tsv: a table with the data",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":2,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"apple\"]}"
+  },
+  {
+   "step": "3",
+   "name": "a.mmd observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
+  },
+  {
+   "step": "3",
+   "name": "a.mmd: a drawn diagram",
+   "ok": false,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
+   "defect": "D4"
+  },
+  {
+   "step": "4",
+   "name": "a.txt observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.txt: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.json observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.json: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.py observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.py: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.js observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.js: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ts observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ts: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.java observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.java: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.go observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.go: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.sh observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.sh: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.yaml observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.yaml: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.sql observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.sql: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.log observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.log: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.css observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.css: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.toml observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.toml: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ini observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ini: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "Dockerfile observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "Dockerfile: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.xml was refused by the server",
+   "ok": true,
+   "info": true,
+   "observed": "a.xml:403"
+  },
+  {
+   "step": "5",
+   "name": "a.html was refused by the server",
+   "ok": true,
+   "info": true,
+   "observed": "a.html:403"
+  },
+  {
+   "step": "6",
+   "name": "a.png observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.png: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.gif observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.gif: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.jpg observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.jpg: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.webp observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.webp: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.bmp observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.bmp: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.svg was refused by the server",
+   "ok": true,
+   "info": true,
+   "observed": "a.svg:403"
+  },
+  {
+   "step": "7",
+   "name": "a.docx observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "7",
+   "name": "a.docx: the text of the document",
+   "ok": false,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "defect": "D16"
+  },
+  {
+   "step": "8",
+   "name": "a.xlsx: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.xlsx: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.xlsx"
+  },
+  {
+   "step": "8",
+   "name": "a.zip: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.zip: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.zip"
+  },
+  {
+   "step": "8",
+   "name": "a.mp3: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.mp3: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.mp3"
+  },
+  {
+   "step": "8",
+   "name": "a.mp4: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.mp4: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.mp4"
+  },
+  {
+   "step": "8",
+   "name": "a.pptx: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.pptx: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.pptx"
+  },
+  {
+   "step": "8",
+   "name": "a.pdf: the new app opens a paged viewer",
+   "ok": true,
+   "observed": "viewer"
+  },
+  {
+   "step": "9",
+   "name": "the empty file opens without an error",
+   "ok": true,
+   "observed": "e.md"
+  },
+  {
+   "step": "9",
+   "name": "big.txt (over 2 MB) has no preview icon",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  }
+ ],
+ "defects": {
+  "D7": "reproduced",
+  "D17": "reproduced",
+  "D4": "reproduced",
+  "D16": "reproduced",
+  "D15": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-021",
+ "slug": "file-types",
+ "n": 21,
+ "title": "Open every supported kind of file",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D4, D7, D15, D16, D17)",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-07T15:02Z"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
+ "assets": [
+  "UJ-ARTIFACT-021-0-bucket.png",
+  "UJ-ARTIFACT-021-0.png",
+  "UJ-ARTIFACT-021-1.png",
+  "UJ-ARTIFACT-021-2.png",
+  "UJ-ARTIFACT-021-3.png",
+  "UJ-ARTIFACT-021-4.png",
+  "UJ-ARTIFACT-021-5.png",
+  "UJ-ARTIFACT-021-6.png",
+  "UJ-ARTIFACT-021-7.png",
+  "UJ-ARTIFACT-021-8.png",
+  "UJ-ARTIFACT-021-9-big.png",
+  "UJ-ARTIFACT-021-9-empty.png",
+  "UJ-ARTIFACT-021-9.png",
+  "UJ-ARTIFACT-021-KNOWN.webm",
+  "UJ-ARTIFACT-021-g-Dockerfile.png",
+  "UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-a_bmp.png",
+  "UJ-ARTIFACT-021-g-a_css.png",
+  "UJ-ARTIFACT-021-g-a_csv.png",
+  "UJ-ARTIFACT-021-g-a_docx.png",
+  "UJ-ARTIFACT-021-g-a_gif.png",
+  "UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_ini.png",
+  "UJ-ARTIFACT-021-g-a_java.png",
+  "UJ-ARTIFACT-021-g-a_jpg.png",
+  "UJ-ARTIFACT-021-g-a_js.png",
+  "UJ-ARTIFACT-021-g-a_json.png",
+  "UJ-ARTIFACT-021-g-a_log.png",
+  "UJ-ARTIFACT-021-g-a_md.png",
+  "UJ-ARTIFACT-021-g-a_mmd.png",
+  "UJ-ARTIFACT-021-g-a_png.png",
+  "UJ-ARTIFACT-021-g-a_py.png",
+  "UJ-ARTIFACT-021-g-a_sh.png",
+  "UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_toml.png",
+  "UJ-ARTIFACT-021-g-a_ts.png",
+  "UJ-ARTIFACT-021-g-a_tsv.png",
+  "UJ-ARTIFACT-021-g-a_txt.png",
+  "UJ-ARTIFACT-021-g-a_webp.png",
+  "UJ-ARTIFACT-021-g-a_yaml.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-021-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-0-bucket.png",
+  "UJ-ARTIFACT-021-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-0.png",
+  "UJ-ARTIFACT-021-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-1.png",
+  "UJ-ARTIFACT-021-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-2.png",
+  "UJ-ARTIFACT-021-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-3.png",
+  "UJ-ARTIFACT-021-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-4.png",
+  "UJ-ARTIFACT-021-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-5.png",
+  "UJ-ARTIFACT-021-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-6.png",
+  "UJ-ARTIFACT-021-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-7.png",
+  "UJ-ARTIFACT-021-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-8.png",
+  "UJ-ARTIFACT-021-9-big.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-big.png",
+  "UJ-ARTIFACT-021-9-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-empty.png",
+  "UJ-ARTIFACT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9.png",
+  "UJ-ARTIFACT-021-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm",
+  "UJ-ARTIFACT-021-g-Dockerfile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Dockerfile.png",
+  "UJ-ARTIFACT-021-g-README.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-a_bmp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_bmp.png",
+  "UJ-ARTIFACT-021-g-a_css.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_css.png",
+  "UJ-ARTIFACT-021-g-a_csv.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_csv.png",
+  "UJ-ARTIFACT-021-g-a_docx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_docx.png",
+  "UJ-ARTIFACT-021-g-a_gif.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_gif.png",
+  "UJ-ARTIFACT-021-g-a_go.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_ini.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ini.png",
+  "UJ-ARTIFACT-021-g-a_java.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_java.png",
+  "UJ-ARTIFACT-021-g-a_jpg.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_jpg.png",
+  "UJ-ARTIFACT-021-g-a_js.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_js.png",
+  "UJ-ARTIFACT-021-g-a_json.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_json.png",
+  "UJ-ARTIFACT-021-g-a_log.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_log.png",
+  "UJ-ARTIFACT-021-g-a_md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_md.png",
+  "UJ-ARTIFACT-021-g-a_mmd.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_mmd.png",
+  "UJ-ARTIFACT-021-g-a_png.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_png.png",
+  "UJ-ARTIFACT-021-g-a_py.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_py.png",
+  "UJ-ARTIFACT-021-g-a_sh.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sh.png",
+  "UJ-ARTIFACT-021-g-a_sql.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_toml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_toml.png",
+  "UJ-ARTIFACT-021-g-a_ts.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ts.png",
+  "UJ-ARTIFACT-021-g-a_tsv.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_tsv.png",
+  "UJ-ARTIFACT-021-g-a_txt.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_txt.png",
+  "UJ-ARTIFACT-021-g-a_webp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_webp.png",
+  "UJ-ARTIFACT-021-g-a_yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_yaml.png"
+ }
+}
