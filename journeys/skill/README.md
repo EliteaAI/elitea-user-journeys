@@ -9,6 +9,7 @@ One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Status of
 | [UJ-SKILL-003](UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-003-versions.js) | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
 | [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
 | [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
+| [UJ-SKILL-009](UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | DIFFERS | [spec](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 
 ## Why these journeys (round 2026-12-01, aliaksandr-valadzko)
 
