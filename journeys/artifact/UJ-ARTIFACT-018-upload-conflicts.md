@@ -28,14 +28,14 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-ARTIFACT-018 evidence](../../evidence/artifact/UJ-ARTIFACT-018.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — observed | New app — result |
-|---|---|---|---|
-| 0 | Seed bucket `qa5-dup-<run>` with `qa5-a.txt` (API), open it | one file, 27 B | same |
-| 1 | Pick `qa5-new.txt`, Cancel in the upload dialog | dialog closes, nothing uploaded, no success toast | same |
-| 2 | Pick `qa5-a.txt` (colliding) + `qa5-new.txt`, Continue; close the duplicate dialog with X | only `qa5-a.txt` is listed; X closes it, nothing uploaded | dialog lists only `qa5-a.txt`; **no X (D12)**; Escape closes it, nothing uploaded |
-| 3 | Same files, **Cancel** in the duplicate dialog | whole upload stops, `qa5-new.txt` not uploaded | same |
-| 4 | Same files, **Skip** (new app: "Skip duplicates") | toast "Your file(s) have been successfully uploaded!", `qa5-new.txt` added, `qa5-a.txt` unchanged (27 B, same time) | `qa5-new.txt` added, `qa5-a.txt` content still original |
-| 5 | Upload `qa5-a.txt` again, **Keep both** | `qa5-a - Copy.txt` next to the original | `qa5-a - Copy.txt` next to the original |
+**Preconditions.** A project where the user may create and delete artifact buckets; English UI; Chrome. Test data: bucket `qa5-dup-<run>` with one file `qa5-a.txt` (`Ref: ART-<run> original`). Two local files: `qa5-a.txt` (same name, other text) and `qa5-new.txt`. The bucket is created over the API before the steps (not a user step) and deleted afterwards.
 
-Defect D12 (Low): the "Files already exist" dialog has no close (X) button (TMS 1825 part 2 expects one; the old app has it). Escape works. The button label also differs: "Skip duplicates" vs old "Skip".
-Not asserted: the success toast text in the new app. Keep-both name is "<name> - Copy.<ext>" in both apps (TMS 1831 guessed "-copy").
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Open the bucket. Click Upload files and select `qa5-new.txt`. In the upload dialog click Cancel | The dialog closes. `qa5-new.txt` is not in the table. No success message | as expected |
+| 2 | Click Upload files and select `qa5-a.txt` and `qa5-new.txt`. Click Continue (Upload). In the duplicate dialog click the close (X) button | The dialog lists only `qa5-a.txt`. The X closes the dialog. Nothing is uploaded and no success message appears. The table still shows one `qa5-a.txt` | as expected |
+| 3 | Select the same two files again. In the duplicate dialog click Cancel | The whole upload stops. `qa5-new.txt` is not uploaded. The bucket still has one file | as expected |
+| 4 | Select the same two files again. In the duplicate dialog click Skip | Only `qa5-new.txt` is uploaded. `qa5-a.txt` keeps its original text and its original change time | toast "Your file(s) have been successfully uploaded!"; `qa5-a.txt` unchanged (27 B) |
+| 5 | Select `qa5-a.txt` (other text) again. In the duplicate dialog click Keep both | The bucket holds the original `qa5-a.txt` and a copy whose name contains "Copy" | `qa5-a - Copy.txt` next to the original |
+
+Differences in the new app (not part of the expected result): the duplicate dialog is titled "Files already exist", the button is named "Skip duplicates" and the dialog has **no close (X) button (D12)**; Escape closes it. The copy name is `qa5-a - Copy.txt` as in the old app (TMS 1831 guessed "-copy"). The success message text of Skip was not asserted.
