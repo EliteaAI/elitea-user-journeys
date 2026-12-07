@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-008 — Have an agent maintain a file: latest run
 
-**PASS** · run `12030901` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
+**PASS** · run `12030901` · published 2026-12-03 06:08 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
 
-Journey: [UJ-ARTIFACT-008](../../journeys/artifact/UJ-ARTIFACT-008-agent-keeps-file.md) · spec: [UJ-ARTIFACT-008-agent-keeps-file.js](../../specs/artifact/journeys/UJ-ARTIFACT-008-agent-keeps-file.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-008](../../journeys/artifact/UJ-ARTIFACT-008-agent-keeps-file.md) · spec: [UJ-ARTIFACT-008-agent-keeps-file.js](../../specs/artifact/journeys/UJ-ARTIFACT-008-agent-keeps-file.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-008.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Seed a bucket with a notes file, the Artifact toolkit and an agent (API)
 

@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-018 — Resolve upload conflicts (cancel, close, Skip, Keep both): latest run
 
-**KNOWN** · run `12071144` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **?** · old app **WORKS** · priority 1
+**KNOWN** · run `12071144` · published 2026-12-07 08:58 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **?** · old app **WORKS** · priority 1
 
-Journey: [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) · spec: [UJ-ARTIFACT-018-upload-conflicts.js](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) · spec: [UJ-ARTIFACT-018-upload-conflicts.js](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-018.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-018-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 

@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-014 — Chat output becomes an artifact: latest run
 
-**FAIL** · run `12031635` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**FAIL** · run `12031635` · published 2026-12-03 14:43 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.md) · spec: [UJ-ARTIFACT-014-chat-output.js](../../specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.md) · spec: [UJ-ARTIFACT-014-chat-output.js](../../specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-014.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-014-FAIL.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-FAIL.webm) (download; GitHub doesn't play release videos inline)
 

@@ -1,8 +1,8 @@
 # UJ-SKILL-001 — Author & prove a skill: latest run
 
-**KNOWN** · run `12011145` · 2026-12-01 · aliaksandr-valadzko · demo.elitea.ai 15 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12011145` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai 15 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
-Journey: [UJ-SKILL-001](../../journeys/skill/UJ-SKILL-001-author-prove.md) · spec: [j1-author-prove.js](../../specs/skill/j1-author-prove.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-001](../../journeys/skill/UJ-SKILL-001-author-prove.md) · spec: [j1-author-prove.js](../../specs/skill/j1-author-prove.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill/UJ-SKILL-001.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
 🎬 **Video of the whole run:** [UJ-SKILL-001-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-001-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 

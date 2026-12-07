@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-011 — Keep storage tidy with retention: latest run
 
-**PASS** · run `12031227` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 2
+**PASS** · run `12031227` · published 2026-12-03 09:35 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 2
 
-Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-011-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-PASS.webm) (download; GitHub doesn't play release videos inline)
 

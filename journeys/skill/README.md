@@ -1,15 +1,15 @@
 # skill: user journeys
 
-One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Status of each in the old app and Elitea NG: [MAPPING.md](../../MAPPING.md).
+One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Last run = the spec's latest published run (PASS · KNOWN = only known defects reproduce · FAIL); Published = when it was published (UTC), by whom, round or rerun; History = every published run of the journey. All journeys: [MAPPING.md](../../MAPPING.md).
 
-| ID | Journey | Priority | Old app | Spec | Evidence |
-|---|---|---|---|---|---|
-| [UJ-SKILL-001](UJ-SKILL-001-author-prove.md) | Author & prove a skill | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-001-author-prove.js) | [evidence](../../evidence/skill/UJ-SKILL-001.md) |
-| [UJ-SKILL-002](UJ-SKILL-002-reuse-agents.md) | Reuse across agents, single source of truth | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-002-reuse-agents.js) | [evidence](../../evidence/skill/UJ-SKILL-002.md) |
-| [UJ-SKILL-003](UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-003-versions.js) | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
-| [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
-| [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
-| [UJ-SKILL-009](UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | DIFFERS | [spec](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
+| ID | Journey | Priority | Old app | Last run | Published | Spec | Evidence | History |
+|---|---|---|---|---|---|---|---|---|
+| [UJ-SKILL-001](UJ-SKILL-001-author-prove.md) | Author & prove a skill | 1 | WORKS | KNOWN | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-001-author-prove.js) | [evidence](../../evidence/skill/UJ-SKILL-001.md) | [history](../../history/skill/UJ-SKILL-001.md) |
+| [UJ-SKILL-002](UJ-SKILL-002-reuse-agents.md) | Reuse across agents, single source of truth | 1 | WORKS | PASS | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-002-reuse-agents.js) | [evidence](../../evidence/skill/UJ-SKILL-002.md) | [history](../../history/skill/UJ-SKILL-002.md) |
+| [UJ-SKILL-003](UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | WORKS | KNOWN | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-003-versions.js) | [evidence](../../evidence/skill/UJ-SKILL-003.md) | [history](../../history/skill/UJ-SKILL-003.md) |
+| [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | PASS | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) | [history](../../history/skill/UJ-SKILL-004.md) |
+| [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | PASS | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) | [history](../../history/skill/UJ-SKILL-005.md) |
+| [UJ-SKILL-009](UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | DIFFERS | KNOWN | 2026-12-04 08:56 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) | [evidence](../../evidence/skill/UJ-SKILL-009.md) | [history](../../history/skill/UJ-SKILL-009.md) |
 
 ## Why these journeys (round 2026-12-01, aliaksandr-valadzko)
 

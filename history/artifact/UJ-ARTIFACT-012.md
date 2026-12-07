@@ -1,0 +1,9 @@
+# UJ-ARTIFACT-012 — Upload hygiene: published runs
+
+Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = published by a parity round, rerun = the published spec re-run later (regression or retest).
+
+Journey: [UJ-ARTIFACT-012](../../journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md) · latest evidence: [UJ-ARTIFACT-012](../../evidence/artifact/UJ-ARTIFACT-012.md) · spec: [UJ-ARTIFACT-012-upload-hygiene.js](../../specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js) · all artifact runs: [artifact.md](../artifact.md)
+
+| Published (UTC) | Kind | QA | Env | Build | Run | Run verdict | Journey verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 10:36 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031305` | KNOWN | PARTIAL | D6 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

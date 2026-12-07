@@ -1,8 +1,8 @@
 # UJ-SKILL-005 — Share & distribute: latest run
 
-**PASS** · run `12011227` · 2026-12-01 · aliaksandr-valadzko · demo.elitea.ai 15 · journey verdict **PASS** · old app **WORKS** · priority 1
+**PASS** · run `12011227` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai 15 · journey verdict **PASS** · old app **WORKS** · priority 1
 
-Journey: [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) · spec: [j5-share.js](../../specs/skill/j5-share.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) · spec: [j5-share.js](../../specs/skill/j5-share.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill/UJ-SKILL-005.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
 🎬 **Video of the whole run:** [UJ-SKILL-005-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-005-PASS.webm) (download; GitHub doesn't play release videos inline)
 

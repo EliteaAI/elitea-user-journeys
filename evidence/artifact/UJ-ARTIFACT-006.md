@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-006 — Run an HTML mini-app from a bucket safely: latest run
 
-**KNOWN** · run `12021717` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12021717` · published 2026-12-02 14:53 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
-Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md) · spec: [UJ-ARTIFACT-006-html-sandbox.js](../../specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md) · spec: [UJ-ARTIFACT-006-html-sandbox.js](../../specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-006.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 Known defects: **D1** reproduced · **D2** reproduced
 

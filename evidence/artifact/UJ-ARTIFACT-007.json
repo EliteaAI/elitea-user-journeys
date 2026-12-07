@@ -196,7 +196,9 @@
   "date": "2026-12-02",
   "qa": "dzianisslava",
   "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "at": "2026-12-02T14:53Z",
+  "kind": "round"
  },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-007-preview-types.md",
  "assets": [

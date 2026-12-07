@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-001 — Create a bucket and get files into it: latest run
 
-**PASS** · run `12021608` · 2026-12-02 · dzianisslava · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
+**PASS** · run `12021608` · published 2026-12-02 13:28 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 1
 
-Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md) · spec: [UJ-ARTIFACT-001-bucket-upload.js](../../specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md) · spec: [UJ-ARTIFACT-001-bucket-upload.js](../../specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-001.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Open the Artifacts page
 
