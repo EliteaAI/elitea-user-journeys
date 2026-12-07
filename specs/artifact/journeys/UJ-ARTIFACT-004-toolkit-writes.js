@@ -1,4 +1,4 @@
-// UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them · journey doc journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md · run: ./run.sh UJ-ARTIFACT-004
+// UJ-ARTIFACT-004 — Agent creates files in a bucket · journey doc journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md · run: ./run.sh UJ-ARTIFACT-004
 // SPEC j4-toolkit-writes — An agent with the Artifact toolkit produces files; the user sees and takes them
 // Journey:  JOURNEYS.md J4 (UJ-ARTIFACT-004) · feature artifacts · written 2026-12-02 by dzianisslava
 // Repro:    ./run.sh 4            (from the round folder; ./envcheck.sh first: the browser session must be logged in)

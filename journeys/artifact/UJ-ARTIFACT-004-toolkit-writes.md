@@ -1,6 +1,6 @@
 ---
 id: "UJ-ARTIFACT-004"
-title: "Agent or pipeline produces files, user downloads them"
+title: "Agent creates files in a bucket"
 priority: "1"
 area: "artifact"
 feature: "artifacts"
@@ -14,7 +14,7 @@ written: "2026-12-02 dzianisslava"
 report: "reports/artifact/2026-12-02-dzianisslava.md"
 ---
 
-# UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them
+# UJ-ARTIFACT-004 — Agent creates files in a bucket
 
 Priority **1** · old app **WORKS. Minor deviations from TMS**
 
