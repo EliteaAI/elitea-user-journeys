@@ -4,7 +4,7 @@ Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = publish
 
 Journey: [UJ-ARTIFACT-009](../../journeys/artifact/UJ-ARTIFACT-009-pipeline-writes.md) · latest evidence: [UJ-ARTIFACT-009](../../evidence/artifact/UJ-ARTIFACT-009.md) · spec: [UJ-ARTIFACT-009-pipeline-writes.js](../../specs/artifact/journeys/UJ-ARTIFACT-009-pipeline-writes.js) · all artifact runs: [artifact.md](../artifact.md)
 
-| Published (UTC) | Kind | QA | Env | Build | Run | Run verdict | Journey verdict | Defects | Report |
+| Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-07 06:01 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041429` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-03 08:12 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031104` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

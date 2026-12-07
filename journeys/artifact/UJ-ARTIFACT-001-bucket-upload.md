@@ -16,7 +16,7 @@ report: "reports/artifact/2026-12-02-dzianisslava.md"
 
 # UJ-ARTIFACT-001 — Create a bucket and get files into it
 
-Priority **1** · old app **DIFFERS**
+Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|

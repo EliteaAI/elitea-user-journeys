@@ -4,6 +4,6 @@ Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = publish
 
 Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · latest evidence: [UJ-ARTIFACT-011](../../evidence/artifact/UJ-ARTIFACT-011.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · all artifact runs: [artifact.md](../artifact.md)
 
-| Published (UTC) | Kind | QA | Env | Build | Run | Run verdict | Journey verdict | Defects | Report |
+| Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-03 09:35 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031227` | PASS | PASS | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-03 09:35 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031227` | Corresponds to Old app | PASS | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

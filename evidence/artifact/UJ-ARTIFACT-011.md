@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-011 — Keep storage tidy with retention: latest run
 
-**PASS** · run `12031227` · published 2026-12-03 09:35 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **DIFFERS** · priority 2
+**Corresponds to Old app** · run `12031227` · published 2026-12-03 09:35 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

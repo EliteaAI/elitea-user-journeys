@@ -1,6 +1,6 @@
 # UJ-SKILL-002 — Reuse across agents, single source of truth: latest run
 
-**PASS** · run `12011150` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai 15 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12011150` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai 15 · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-002](../../journeys/skill/UJ-SKILL-002-reuse-agents.md) · spec: [j2-reuse-agents.js](../../specs/skill/j2-reuse-agents.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill/UJ-SKILL-002.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

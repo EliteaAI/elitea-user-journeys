@@ -4,6 +4,6 @@ Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = publish
 
 Journey: [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) · latest evidence: [UJ-SKILL-005](../../evidence/skill/UJ-SKILL-005.md) · spec: [j5-share.js](../../specs/skill/j5-share.js) · all skill runs: [skill.md](../skill.md)
 
-| Published (UTC) | Kind | QA | Env | Build | Run | Run verdict | Journey verdict | Defects | Report |
+| Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-01 11:16 UTC | round | aliaksandr-valadzko | demo.elitea.ai 15 | not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30) | `12011227` | PASS | PASS | — | [report](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) |
+| 2026-12-01 11:16 UTC | round | aliaksandr-valadzko | demo.elitea.ai 15 | not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30) | `12011227` | Corresponds to Old app | PASS | — | [report](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) |

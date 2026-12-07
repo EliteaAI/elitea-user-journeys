@@ -1,6 +1,6 @@
 # UJ-SKILL-009 — Find and organize a growing skill library: latest run
 
-**KNOWN** · run `12041235` · published 2026-12-04 08:56 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL** · old app **DIFFERS** · priority 2
+**KNOWN** · run `12041235` · published 2026-12-04 08:56 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) · spec: [UJ-SKILL-009-organize-library.js](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) · report: [2026-12-04-maryna-apanasik.md](../../reports/skill/2026-12-04-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-009.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
