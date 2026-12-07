@@ -1,0 +1,238 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js",
+ "run": "12071144",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the bucket and open it",
+   "ok": true,
+   "at": "084409",
+   "shot": "evidence/j18-0.png",
+   "ms": 7305
+  },
+  {
+   "n": "1",
+   "title": "Cancel in the upload dialog uploads nothing",
+   "ok": true,
+   "at": "084416",
+   "shot": "evidence/j18-1.png",
+   "ms": 9375
+  },
+  {
+   "n": "2",
+   "title": "Closing the duplicate dialog with X uploads nothing",
+   "ok": false,
+   "at": "084425",
+   "shot": "evidence/j18-2.png",
+   "ms": 13054
+  },
+  {
+   "n": "3",
+   "title": "Cancel in the duplicate dialog stops the whole upload",
+   "ok": true,
+   "at": "084438",
+   "shot": "evidence/j18-3.png",
+   "ms": 10245
+  },
+  {
+   "n": "4",
+   "title": "Skip uploads only the new file and leaves the original",
+   "ok": true,
+   "at": "084449",
+   "shot": "evidence/j18-4.png",
+   "ms": 10713
+  },
+  {
+   "n": "5",
+   "title": "Keep both stores a copy next to the original",
+   "ok": true,
+   "at": "084459",
+   "shot": "evidence/j18-5.png",
+   "ms": 13996
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket and qa5-a.txt are created",
+   "ok": true,
+   "observed": "200/201"
+  },
+  {
+   "step": "0",
+   "name": "the bucket shows only qa5-a.txt",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "1",
+   "name": "the dialog is closed",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "1",
+   "name": "qa5-new.txt is not in the table",
+   "ok": true,
+   "observed": "qa5-new.txt"
+  },
+  {
+   "step": "1",
+   "name": "no success message",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "2",
+   "name": "only the colliding file is listed",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "2",
+   "name": "the dialog has a close (X) control",
+   "ok": false,
+   "observed": "no X in the dialog",
+   "defect": "D12"
+  },
+  {
+   "step": "2",
+   "name": "the dialog is closed",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "2",
+   "name": "qa5-new.txt was not uploaded",
+   "ok": true,
+   "observed": "qa5-new.txt"
+  },
+  {
+   "step": "2",
+   "name": "still one qa5-a.txt row",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "3",
+   "name": "the dialog is closed",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "3",
+   "name": "qa5-new.txt was not uploaded",
+   "ok": true,
+   "observed": "qa5-new.txt"
+  },
+  {
+   "step": "3",
+   "name": "the bucket still has one file",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "4",
+   "name": "qa5-new.txt appears",
+   "ok": true,
+   "observed": "qa5-new.txt"
+  },
+  {
+   "step": "4",
+   "name": "exactly two files",
+   "ok": true,
+   "observed": "2"
+  },
+  {
+   "step": "4",
+   "name": "qa5-a.txt still holds the original content",
+   "ok": true,
+   "observed": "original"
+  },
+  {
+   "step": "5",
+   "name": "files after Keep both",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-a - Copy.txt | qa5-new.txt | qa5-a.txt"
+  },
+  {
+   "step": "5",
+   "name": "a copy of qa5-a.txt exists next to the original (name contains \"copy\")",
+   "ok": true,
+   "observed": "3"
+  },
+  {
+   "step": "5",
+   "name": "three files in the bucket",
+   "ok": true,
+   "observed": "3"
+  },
+  {
+   "step": "5",
+   "name": "the original qa5-a.txt is still there",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  }
+ ],
+ "defects": {
+  "D12": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-018",
+ "slug": "upload-conflicts",
+ "n": 18,
+ "title": "Resolve upload conflicts (cancel, close, Skip, Keep both)",
+ "priority": "1",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md",
+ "assets": [
+  "UJ-ARTIFACT-018-0-bucket.png",
+  "UJ-ARTIFACT-018-0.png",
+  "UJ-ARTIFACT-018-1-upload-dialog.png",
+  "UJ-ARTIFACT-018-1.png",
+  "UJ-ARTIFACT-018-2-duplicate-dialog.png",
+  "UJ-ARTIFACT-018-2.png",
+  "UJ-ARTIFACT-018-3-after-cancel.png",
+  "UJ-ARTIFACT-018-3.png",
+  "UJ-ARTIFACT-018-4-after-skip.png",
+  "UJ-ARTIFACT-018-4-original-kept.png",
+  "UJ-ARTIFACT-018-4.png",
+  "UJ-ARTIFACT-018-5-keep-both.png",
+  "UJ-ARTIFACT-018-5.png",
+  "UJ-ARTIFACT-018-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-018-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-0-bucket.png",
+  "UJ-ARTIFACT-018-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-0.png",
+  "UJ-ARTIFACT-018-1-upload-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-1-upload-dialog.png",
+  "UJ-ARTIFACT-018-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-1.png",
+  "UJ-ARTIFACT-018-2-duplicate-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-2-duplicate-dialog.png",
+  "UJ-ARTIFACT-018-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-2.png",
+  "UJ-ARTIFACT-018-3-after-cancel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-3-after-cancel.png",
+  "UJ-ARTIFACT-018-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-3.png",
+  "UJ-ARTIFACT-018-4-after-skip.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-4-after-skip.png",
+  "UJ-ARTIFACT-018-4-original-kept.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-4-original-kept.png",
+  "UJ-ARTIFACT-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-4.png",
+  "UJ-ARTIFACT-018-5-keep-both.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-5-keep-both.png",
+  "UJ-ARTIFACT-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-5.png",
+  "UJ-ARTIFACT-018-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-KNOWN.webm"
+ }
+}
