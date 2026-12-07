@@ -6,4 +6,5 @@ Journey: [UJ-ARTIFACT-004](../../journeys/artifact/UJ-ARTIFACT-004-toolkit-write
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 10:44 UTC | rerun (retest) | dzianisslava | demo.elitea.ai 35 | ? | `12071330` | Corresponds to Old app | PASS | — | [report](../../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
 | 2026-12-02 13:28 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021612` | Corresponds to Old app | PASS | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

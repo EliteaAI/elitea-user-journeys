@@ -4,6 +4,10 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 10:44 UTC | rerun (retest) | [UJ-ARTIFACT-015](artifact/UJ-ARTIFACT-015.md) | agent-tools | dzianisslava | demo.elitea.ai 35 | ? | `12071335` | PARTIAL | KNOWN | D10, D11 | [report](../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
+| 2026-12-07 10:44 UTC | rerun (retest) | [UJ-ARTIFACT-014](artifact/UJ-ARTIFACT-014.md) | chat-output | dzianisslava | demo.elitea.ai 35 | ? | `12071334` | PARTIAL | KNOWN | D9 | [report](../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
+| 2026-12-07 10:44 UTC | rerun (retest) | [UJ-ARTIFACT-013](artifact/UJ-ARTIFACT-013.md) | agent-reads-media | dzianisslava | demo.elitea.ai 35 | ? | `12071331` | PARTIAL | KNOWN | D7, D8 | [report](../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
+| 2026-12-07 10:44 UTC | rerun (retest) | [UJ-ARTIFACT-004](artifact/UJ-ARTIFACT-004.md) | toolkit-writes | dzianisslava | demo.elitea.ai 35 | ? | `12071330` | PASS | Corresponds to Old app | — | [report](../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
 | 2026-12-07 08:58 UTC | round | [UJ-ARTIFACT-018](artifact/UJ-ARTIFACT-018.md) | upload-conflicts | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071144` | ? | KNOWN | D12 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-07 06:01 UTC | round | [UJ-ARTIFACT-013](artifact/UJ-ARTIFACT-013.md) | agent-reads-media | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041430` | PARTIAL | FAIL | — | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-07 06:01 UTC | round | [UJ-ARTIFACT-009](artifact/UJ-ARTIFACT-009.md) | pipeline-writes | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041429` | KNOWN (D5) | KNOWN | D5 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |

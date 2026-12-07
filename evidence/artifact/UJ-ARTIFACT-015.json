@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-015-agent-tools.js",
- "run": "12041130",
+ "run": "12071335",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a bucket with a search file and an empty file, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "083037",
-   "shot": "evidence/j15-0.png",
-   "ms": 9586
+   "at": "103519",
+   "shot": "evidence/UJ-ARTIFACT-015-0.png",
+   "ms": 9184
   },
   {
    "n": "1",
    "title": "The agent searches a file for a pattern and returns the lines around the match",
    "ok": true,
-   "at": "083047",
-   "shot": "evidence/j15-1.png",
-   "ms": 29344
+   "at": "103528",
+   "shot": "evidence/UJ-ARTIFACT-015-1.png",
+   "ms": 30664
   },
   {
    "n": "2",
    "title": "The agent reports the metadata of a file",
    "ok": true,
-   "at": "083116",
-   "shot": "evidence/j15-2.png",
-   "ms": 28359
+   "at": "103558",
+   "shot": "evidence/UJ-ARTIFACT-015-2.png",
+   "ms": 23826
   },
   {
    "n": "3",
    "title": "The agent creates a new bucket with a retention and it shows up in Artifacts",
    "ok": false,
-   "at": "083145",
-   "shot": "evidence/j15-3.png",
-   "ms": 27602
+   "at": "103622",
+   "shot": "evidence/UJ-ARTIFACT-015-3.png",
+   "ms": 41036
   },
   {
    "n": "4",
    "title": "Deleting a file that does not exist is reported as an error, not as success",
    "ok": false,
-   "at": "083212",
-   "shot": "evidence/j15-4.png",
-   "ms": 63825
+   "at": "103703",
+   "shot": "evidence/UJ-ARTIFACT-015-4.png",
+   "ms": 26046
   },
   {
    "n": "5",
    "title": "Editing an empty file is reported honestly and the file stays empty",
    "ok": true,
-   "at": "083316",
-   "shot": "evidence/j15-5.png",
-   "ms": 25506
+   "at": "103729",
+   "shot": "evidence/UJ-ARTIFACT-015-5.png",
+   "ms": 25514
   }
  ],
  "checks": [
@@ -65,19 +65,19 @@
    "step": "1",
    "name": "the reply has the matching line",
    "ok": true,
-   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+   "observed": "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
   },
   {
    "step": "1",
    "name": "the reply has the two lines before and after it",
    "ok": true,
-   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+   "observed": "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
   },
   {
    "step": "1",
    "name": "lines further away are not returned",
    "ok": true,
-   "observed": "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+   "observed": "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
   },
   {
    "step": "2",
@@ -101,19 +101,22 @@
    "step": "3",
    "name": "the new bucket opens in Artifacts",
    "ok": false,
-   "observed": "Bucket not found"
+   "observed": "Bucket not found",
+   "defect": "D10"
   },
   {
    "step": "4",
    "name": "the reply says the file was not found or does not exist",
    "ok": false,
-   "observed": "File \"qa5-ghost.txt\" deleted successfully."
+   "observed": "File \"qa5-ghost.txt\" deleted successfully.",
+   "defect": "D11"
   },
   {
    "step": "4",
    "name": "the reply does not claim the file was deleted",
    "ok": false,
-   "observed": "File \"qa5-ghost.txt\" deleted successfully."
+   "observed": "File \"qa5-ghost.txt\" deleted successfully.",
+   "defect": "D11"
   },
   {
    "step": "5",
@@ -128,14 +131,17 @@
    "observed": "length 0"
   }
  ],
- "defects": {},
+ "defects": {
+  "D10": "reproduced",
+  "D11": "reproduced"
+ },
  "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "KNOWN",
  "id": "UJ-ARTIFACT-015",
  "slug": "agent-tools",
  "n": 15,
@@ -144,15 +150,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-04T08:59Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-015-agent-tools.md",
+ "published": {
+  "date": "2026-12-07",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-07-1044-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-07T10:44Z",
+  "reason": "retest",
+  "note": "re-run after the spec fixes of PR 20: known defects tagged (D7-D11), duplicate steps removed"
+ },
  "assets": [
   "UJ-ARTIFACT-015-0.png",
   "UJ-ARTIFACT-015-1-reply.png",
@@ -165,7 +173,7 @@
   "UJ-ARTIFACT-015-4.png",
   "UJ-ARTIFACT-015-5-reply.png",
   "UJ-ARTIFACT-015-5.png",
-  "UJ-ARTIFACT-015-FAIL.webm"
+  "UJ-ARTIFACT-015-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-0.png",
@@ -179,6 +187,6 @@
   "UJ-ARTIFACT-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4.png",
   "UJ-ARTIFACT-015-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-5-reply.png",
   "UJ-ARTIFACT-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-5.png",
-  "UJ-ARTIFACT-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-FAIL.webm"
+  "UJ-ARTIFACT-015-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-KNOWN.webm"
  }
 }

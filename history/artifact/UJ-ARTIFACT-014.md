@@ -6,4 +6,5 @@ Journey: [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 10:44 UTC | rerun (retest) | dzianisslava | demo.elitea.ai 35 | ? | `12071334` | KNOWN | PARTIAL | D9 | [report](../../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) |
 | 2026-12-03 14:43 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031635` | FAIL | PARTIAL | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

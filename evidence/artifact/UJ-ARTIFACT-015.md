@@ -1,10 +1,12 @@
 # UJ-ARTIFACT-015 — Agent works with files through the other Artifact tools: latest run
 
-**FAIL** · run `12041130` · published 2026-12-04 08:59 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12071335` · published 2026-12-07 10:44 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.md) · spec: [UJ-ARTIFACT-015-agent-tools.js](../../specs/artifact/journeys/UJ-ARTIFACT-015-agent-tools.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-015.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.md) · spec: [UJ-ARTIFACT-015-agent-tools.js](../../specs/artifact/journeys/UJ-ARTIFACT-015-agent-tools.js) · report: [2026-12-07-1044-dzianisslava-rerun.md](../../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-015.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
-🎬 **Video of the whole run:** [UJ-ARTIFACT-015-FAIL.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-FAIL.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-ARTIFACT-015-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+
+Known defects: **D10** reproduced · **D11** reproduced
 
 ## Step 0 ✔ Seed a bucket with a search file and an empty file, the Artifact toolkit and an agent (API)
 
@@ -14,9 +16,9 @@ Journey: [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.m
 
 ## Step 1 ✔ The agent searches a file for a pattern and returns the lines around the match
 
-- ✔ the reply has the matching line → "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
-- ✔ the reply has the two lines before and after it → "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
-- ✔ lines further away are not returned → "before two ART-12041130 before one ART-12041130 SEARCH_TARGET ART-12041130 after one ART-12041130 after two ART-12041130"
+- ✔ the reply has the matching line → "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
+- ✔ the reply has the two lines before and after it → "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
+- ✔ lines further away are not returned → "SEARCH_TARGET ART-12071335 before two ART-12071335 before one ART-12071335 SEARCH_TARGET ART-12071335 after one ART-12071335 after two ART-12071335"
 
 ![UJ-ARTIFACT-015-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-1.png)
 ![UJ-ARTIFACT-015-1-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-1-reply.png)
@@ -32,15 +34,15 @@ Journey: [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.m
 ## Step 3 ✘ The agent creates a new bucket with a retention and it shows up in Artifacts
 
 - ✔ the agent answers → "Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product."
-- ✘ the new bucket opens in Artifacts → "Bucket not found"
+- ✘ the new bucket opens in Artifacts `[D10]` → "Bucket not found"
 
 ![UJ-ARTIFACT-015-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-3.png)
 ![UJ-ARTIFACT-015-3-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-3-reply.png)
 
 ## Step 4 ✘ Deleting a file that does not exist is reported as an error, not as success
 
-- ✘ the reply says the file was not found or does not exist → "File \"qa5-ghost.txt\" deleted successfully."
-- ✘ the reply does not claim the file was deleted → "File \"qa5-ghost.txt\" deleted successfully."
+- ✘ the reply says the file was not found or does not exist `[D11]` → "File \"qa5-ghost.txt\" deleted successfully."
+- ✘ the reply does not claim the file was deleted `[D11]` → "File \"qa5-ghost.txt\" deleted successfully."
 
 ![UJ-ARTIFACT-015-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4.png)
 ![UJ-ARTIFACT-015-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4-reply.png)
