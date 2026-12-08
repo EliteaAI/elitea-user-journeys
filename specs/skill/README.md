@@ -49,4 +49,5 @@ defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect p
 |---|---|
 | [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |
 | [`ctrl-j6-tilde.js`](controls/ctrl-j6-tilde.js) | `./run.sh ctrl-j6-tilde` |
+| [`ctrl-d2-project-pin.js`](controls/ctrl-d2-project-pin.js) | `./run.sh ctrl-d2-project-pin` |
 | [`ctrl-d3-short-desc.js`](controls/ctrl-d3-short-desc.js) | `./run.sh ctrl-d3-short-desc` |
