@@ -1,0 +1,226 @@
+{
+ "spec": "specs/artifact/journeys/UJ-ARTIFACT-017-index-search.js",
+ "run": "12081342",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with three files, the Artifact toolkit with an embedding model and an agent (API)",
+   "ok": true,
+   "at": "104207",
+   "shot": "evidence/j17-0.png",
+   "ms": 8443
+  },
+  {
+   "n": "1",
+   "title": "Open the toolkit, the Indexes tab, create the index idx1: the three files are indexed",
+   "ok": true,
+   "at": "104215",
+   "shot": "evidence/j17-1.png",
+   "ms": 27159
+  },
+  {
+   "n": "2",
+   "title": "Search the index on the index page: the file with the matching text comes first",
+   "ok": true,
+   "at": "104242",
+   "shot": "evidence/j17-2.png",
+   "ms": 11342
+  },
+  {
+   "n": "3",
+   "title": "Upload a new file, Reindex from the Configuration view and confirm: four files in the index",
+   "ok": true,
+   "at": "104254",
+   "shot": "evidence/j17-3.png",
+   "ms": 16550
+  },
+  {
+   "n": "4",
+   "title": "Ask the agent to search the index from a chat: the reply names the file and quotes the Seal",
+   "ok": true,
+   "at": "104310",
+   "shot": "evidence/j17-4.png",
+   "ms": 35307
+  },
+  {
+   "n": "5",
+   "title": "A toolkit with Index data ticked still lets the agent answer a plain question",
+   "ok": false,
+   "at": "104345",
+   "shot": "evidence/j17-5.png",
+   "ms": 187348
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the Indexes tab offers Add index",
+   "ok": true,
+   "observed": "Add index"
+  },
+  {
+   "step": "1",
+   "name": "the index form has Index Name",
+   "ok": true,
+   "observed": "Index Name"
+  },
+  {
+   "step": "1",
+   "name": "the index form has Folder",
+   "ok": true,
+   "observed": "Folder"
+  },
+  {
+   "step": "1",
+   "name": "the index form has Chunking Config",
+   "ok": true,
+   "observed": "Chunking Config"
+  },
+  {
+   "step": "1",
+   "name": "the index row says 3 files indexed (reindexed / total: 0 / 3)",
+   "ok": true,
+   "observed": "0 / 3"
+  },
+  {
+   "step": "2",
+   "name": "the best hit is subfolder/file1.txt",
+   "ok": true,
+   "observed": "subfolder/file1.txt"
+  },
+  {
+   "step": "2",
+   "name": "the hit carries the text of the file",
+   "ok": true,
+   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+  },
+  {
+   "step": "2",
+   "name": "every hit is a file, none is a folder",
+   "ok": true,
+   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+  },
+  {
+   "step": "3",
+   "name": "the new file uploads",
+   "ok": true,
+   "observed": "201"
+  },
+  {
+   "step": "3",
+   "name": "a confirmation dialog opens",
+   "ok": true,
+   "observed": "Reindex confirmation"
+  },
+  {
+   "step": "3",
+   "name": "the index now counts 4 files",
+   "ok": true,
+   "observed": "0 / 4"
+  },
+  {
+   "step": "4",
+   "name": "the agent answers",
+   "ok": true,
+   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+  },
+  {
+   "step": "4",
+   "name": "the reply names file1.txt",
+   "ok": true,
+   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+  },
+  {
+   "step": "4",
+   "name": "the reply quotes the Seal of file1",
+   "ok": true,
+   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+  },
+  {
+   "step": "5",
+   "name": "the agent answers with the file names",
+   "ok": false,
+   "observed": "Request refused by policy",
+   "defect": "D19"
+  },
+  {
+   "step": "5",
+   "name": "the chat does not end with \"Request refused by policy\"",
+   "ok": false,
+   "observed": "Request refused by policy",
+   "defect": "D19"
+  }
+ ],
+ "defects": {
+  "D19": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-ARTIFACT-017",
+ "slug": "index-search",
+ "n": 17,
+ "title": "Index a bucket and search it (Indexes tab, reindex, search from the index page and from a chat)",
+ "priority": "2",
+ "area": "artifact",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D19)",
+ "published": {
+  "date": "2026-12-02",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-08T10:56Z"
+ },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-017-index-search.md",
+ "assets": [
+  "UJ-ARTIFACT-017-0.png",
+  "UJ-ARTIFACT-017-1-form.png",
+  "UJ-ARTIFACT-017-1-indexed.png",
+  "UJ-ARTIFACT-017-1-indexes.png",
+  "UJ-ARTIFACT-017-1.png",
+  "UJ-ARTIFACT-017-2-search.png",
+  "UJ-ARTIFACT-017-2.png",
+  "UJ-ARTIFACT-017-3-confirm.png",
+  "UJ-ARTIFACT-017-3-reindexed.png",
+  "UJ-ARTIFACT-017-3.png",
+  "UJ-ARTIFACT-017-4-reply.png",
+  "UJ-ARTIFACT-017-4.png",
+  "UJ-ARTIFACT-017-5-details.png",
+  "UJ-ARTIFACT-017-5-reply.png",
+  "UJ-ARTIFACT-017-5.png",
+  "UJ-ARTIFACT-017-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-0.png",
+  "UJ-ARTIFACT-017-1-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-1-form.png",
+  "UJ-ARTIFACT-017-1-indexed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-1-indexed.png",
+  "UJ-ARTIFACT-017-1-indexes.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-1-indexes.png",
+  "UJ-ARTIFACT-017-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-1.png",
+  "UJ-ARTIFACT-017-2-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-2-search.png",
+  "UJ-ARTIFACT-017-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-2.png",
+  "UJ-ARTIFACT-017-3-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-3-confirm.png",
+  "UJ-ARTIFACT-017-3-reindexed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-3-reindexed.png",
+  "UJ-ARTIFACT-017-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-3.png",
+  "UJ-ARTIFACT-017-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-4-reply.png",
+  "UJ-ARTIFACT-017-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-4.png",
+  "UJ-ARTIFACT-017-5-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-5-details.png",
+  "UJ-ARTIFACT-017-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-5-reply.png",
+  "UJ-ARTIFACT-017-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-5.png",
+  "UJ-ARTIFACT-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-KNOWN.webm"
+ }
+}
