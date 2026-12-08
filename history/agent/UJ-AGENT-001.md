@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-001](../../journeys/agent/UJ-AGENT-001-build-prove-version.md
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-08 13:23 UTC | rerun (retest) | dzianisslava | demo.elitea.ai 35 | ? | `12081615` | KNOWN | PASS with defect (D1 Low) | D1 | [report](../../reports/agent/2026-12-08-1323-dzianisslava-rerun.md) |
 | 2026-12-08 12:23 UTC | round | aliaksandr-valadzko | demo.elitea.ai 15 | not exposed in the UI (code read at elitea-platform@766b1ed19, main 2026-12-07) | `12081517` | KNOWN | PASS with defect (D1 Low) | D1 | [report](../../reports/agent/2026-12-08-aliaksandr-valadzko.md) |
