@@ -1,89 +1,89 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12071754",
+ "run": "12081006",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
-   "title": "Seed the bucket with one file of each type and open it",
+   "title": "Seed the bucket with the files of every type and open it",
    "ok": false,
-   "at": "145451",
-   "shot": "evidence/j21-0.png",
-   "ms": 21420
+   "at": "070610",
+   "shot": "evidence/UJ-ARTIFACT-021-0.png",
+   "ms": 25513
   },
   {
    "n": "1",
-   "title": "Markdown and README open rendered, with a way to see the source",
+   "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": false,
-   "at": "145513",
-   "shot": "evidence/j21-1.png",
-   "ms": 22112
+   "at": "070636",
+   "shot": "evidence/UJ-ARTIFACT-021-1.png",
+   "ms": 48257
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "145535",
-   "shot": "evidence/j21-2.png",
-   "ms": 22132
+   "at": "070724",
+   "shot": "evidence/UJ-ARTIFACT-021-2.png",
+   "ms": 24998
   },
   {
    "n": "3",
-   "title": "A Mermaid file opens as a diagram",
+   "title": "Mermaid files open as a diagram",
    "ok": false,
-   "at": "145557",
-   "shot": "evidence/j21-3.png",
-   "ms": 11964
+   "at": "070749",
+   "shot": "evidence/UJ-ARTIFACT-021-3.png",
+   "ms": 25070
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
-   "ok": true,
-   "at": "145609",
-   "shot": "evidence/j21-4.png",
-   "ms": 154780
+   "ok": false,
+   "at": "070814",
+   "shot": "evidence/UJ-ARTIFACT-021-4.png",
+   "ms": 279643
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
    "ok": true,
-   "at": "145844",
-   "shot": "evidence/j21-5.png",
-   "ms": 1850
+   "at": "071254",
+   "shot": "evidence/UJ-ARTIFACT-021-5.png",
+   "ms": 1891
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "145846",
-   "shot": "evidence/j21-6.png",
-   "ms": 52679
+   "at": "071256",
+   "shot": "evidence/UJ-ARTIFACT-021-6.png",
+   "ms": 117728
   },
   {
    "n": "7",
-   "title": "A Word document shows its text",
+   "title": "Word documents show their text",
    "ok": false,
-   "at": "145938",
-   "shot": "evidence/j21-7.png",
-   "ms": 12044
+   "at": "071454",
+   "shot": "evidence/UJ-ARTIFACT-021-7.png",
+   "ms": 24991
   },
   {
    "n": "8",
-   "title": "PDF, spreadsheet, archive, audio, video and slides have no preview, only Download and Delete",
+   "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": false,
-   "at": "145950",
-   "shot": "evidence/j21-8.png",
-   "ms": 34743
+   "at": "071519",
+   "shot": "evidence/UJ-ARTIFACT-021-8.png",
+   "ms": 66934
   },
   {
    "n": "9",
-   "title": "An empty file opens, a file over 2 MB is not previewed",
+   "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "150025",
-   "shot": "evidence/j21-9.png",
-   "ms": 22141
+   "at": "071625",
+   "shot": "evidence/UJ-ARTIFACT-021-9.png",
+   "ms": 53489
   }
  ],
  "checks": [
@@ -116,6 +116,12 @@
   },
   {
    "step": "1",
+   "name": "a.md: the Type column says \"Markdown\"",
+   "ok": true,
+   "observed": "Markdown"
+  },
+  {
+   "step": "1",
    "name": "a.md observed",
    "ok": true,
    "info": true,
@@ -126,6 +132,50 @@
    "name": "a.md: a rendered view with two modes",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "a.markdown: the Type column says \"Markdown\"",
+   "ok": true,
+   "observed": "Markdown"
+  },
+  {
+   "step": "1",
+   "name": "a.markdown observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "a.markdown: a rendered view with two modes",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "my.notes.v2.md: the Type column says \"Markdown\"",
+   "ok": true,
+   "observed": "Markdown"
+  },
+  {
+   "step": "1",
+   "name": "my.notes.v2.md observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "my.notes.v2.md: a rendered view with two modes",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"bold\"]}"
+  },
+  {
+   "step": "1",
+   "name": "README: the Type column says \"Unknown\"",
+   "ok": true,
+   "observed": "Unknown"
   },
   {
    "step": "1",
@@ -143,6 +193,12 @@
   },
   {
    "step": "2",
+   "name": "a.csv: the Type column says \"CSV\"",
+   "ok": true,
+   "observed": "CSV"
+  },
+  {
+   "step": "2",
    "name": "a.csv observed",
    "ok": true,
    "info": true,
@@ -153,6 +209,12 @@
    "name": "a.csv: a table with the data",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":2,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[\"apple\"]}"
+  },
+  {
+   "step": "2",
+   "name": "a.tsv: the Type column says \"TSV\"",
+   "ok": true,
+   "observed": "TSV"
   },
   {
    "step": "2",
@@ -169,6 +231,12 @@
   },
   {
    "step": "3",
+   "name": "a.mmd: the Type column says \"Mermaid Diagram\"",
+   "ok": true,
+   "observed": "Mermaid Diagram"
+  },
+  {
+   "step": "3",
    "name": "a.mmd observed",
    "ok": true,
    "info": true,
@@ -180,6 +248,32 @@
    "ok": false,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
    "defect": "D4"
+  },
+  {
+   "step": "3",
+   "name": "a.mermaid: the Type column says \"Mermaid Diagram\"",
+   "ok": true,
+   "observed": "Mermaid Diagram"
+  },
+  {
+   "step": "3",
+   "name": "a.mermaid observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
+  },
+  {
+   "step": "3",
+   "name": "a.mermaid: a drawn diagram",
+   "ok": false,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
+   "defect": "D4"
+  },
+  {
+   "step": "4",
+   "name": "a.txt: the Type column says \"Text\"",
+   "ok": true,
+   "observed": "Text"
   },
   {
    "step": "4",
@@ -196,6 +290,31 @@
   },
   {
    "step": "4",
+   "name": "A.TXT: the Type column says \"Text\"",
+   "ok": true,
+   "observed": "Text"
+  },
+  {
+   "step": "4",
+   "name": "A.TXT observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "A.TXT: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.json: the Type column says \"JSON\"",
+   "ok": true,
+   "observed": "JSON"
+  },
+  {
+   "step": "4",
    "name": "a.json observed",
    "ok": true,
    "info": true,
@@ -206,6 +325,50 @@
    "name": "a.json: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.jsonl: the Type column says \"JSON Lines\"",
+   "ok": true,
+   "observed": "JSON Lines"
+  },
+  {
+   "step": "4",
+   "name": "a.jsonl observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.jsonl: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ndjson: the Type column says \"Newline Delimited JSON\"",
+   "ok": true,
+   "observed": "Newline Delimited JSON"
+  },
+  {
+   "step": "4",
+   "name": "a.ndjson observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ndjson: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.py: the Type column says \"Python\"",
+   "ok": true,
+   "observed": "Python"
   },
   {
    "step": "4",
@@ -222,6 +385,12 @@
   },
   {
    "step": "4",
+   "name": "a.js: the Type column says \"JavaScript\"",
+   "ok": true,
+   "observed": "JavaScript"
+  },
+  {
+   "step": "4",
    "name": "a.js observed",
    "ok": true,
    "info": true,
@@ -232,6 +401,12 @@
    "name": "a.js: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.ts: the Type column says \"TypeScript\"",
+   "ok": true,
+   "observed": "TypeScript"
   },
   {
    "step": "4",
@@ -248,6 +423,12 @@
   },
   {
    "step": "4",
+   "name": "a.java: the Type column says \"Java\"",
+   "ok": true,
+   "observed": "Java"
+  },
+  {
+   "step": "4",
    "name": "a.java observed",
    "ok": true,
    "info": true,
@@ -258,6 +439,12 @@
    "name": "a.java: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.go: the Type column says \"Go\"",
+   "ok": true,
+   "observed": "Go"
   },
   {
    "step": "4",
@@ -274,6 +461,12 @@
   },
   {
    "step": "4",
+   "name": "a.sh: the Type column says \"Shell Script\"",
+   "ok": true,
+   "observed": "Shell Script"
+  },
+  {
+   "step": "4",
    "name": "a.sh observed",
    "ok": true,
    "info": true,
@@ -284,6 +477,12 @@
    "name": "a.sh: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.yaml: the Type column says \"YAML\"",
+   "ok": true,
+   "observed": "YAML"
   },
   {
    "step": "4",
@@ -300,6 +499,12 @@
   },
   {
    "step": "4",
+   "name": "a.sql: the Type column says \"SQL\"",
+   "ok": true,
+   "observed": "SQL"
+  },
+  {
+   "step": "4",
    "name": "a.sql observed",
    "ok": true,
    "info": true,
@@ -310,6 +515,12 @@
    "name": "a.sql: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.log: the Type column says \"Log File\"",
+   "ok": true,
+   "observed": "Log File"
   },
   {
    "step": "4",
@@ -326,6 +537,12 @@
   },
   {
    "step": "4",
+   "name": "a.css: the Type column says \"CSS\"",
+   "ok": true,
+   "observed": "CSS"
+  },
+  {
+   "step": "4",
    "name": "a.css observed",
    "ok": true,
    "info": true,
@@ -336,6 +553,12 @@
    "name": "a.css: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.toml: the Type column says \"TOML\"",
+   "ok": true,
+   "observed": "TOML"
   },
   {
    "step": "4",
@@ -352,6 +575,12 @@
   },
   {
    "step": "4",
+   "name": "a.ini: the Type column says \"INI\"",
+   "ok": true,
+   "observed": "INI"
+  },
+  {
+   "step": "4",
    "name": "a.ini observed",
    "ok": true,
    "info": true,
@@ -365,6 +594,69 @@
   },
   {
    "step": "4",
+   "name": "a.rst: the Type column says \"reStructuredText\"",
+   "ok": true,
+   "observed": "reStructuredText"
+  },
+  {
+   "step": "4",
+   "name": "a.rst observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.rst: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.proto: the Type column says \"Protocol Buffer\"",
+   "ok": true,
+   "observed": "Protocol Buffer"
+  },
+  {
+   "step": "4",
+   "name": "a.proto observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.proto: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.diff: the Type column says \"Diff File\"",
+   "ok": true,
+   "observed": "Diff File"
+  },
+  {
+   "step": "4",
+   "name": "a.diff observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.diff: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "Dockerfile: the Type column says \"Unknown\"",
+   "ok": true,
+   "observed": "Unknown"
+  },
+  {
+   "step": "4",
    "name": "Dockerfile observed",
    "ok": true,
    "info": true,
@@ -373,6 +665,64 @@
   {
    "step": "4",
    "name": "Dockerfile: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "Makefile: the Type column says \"Unknown\"",
+   "ok": true,
+   "observed": "Unknown"
+  },
+  {
+   "step": "4",
+   "name": "Makefile observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "Makefile: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "LICENSE: the Type column says \"Unknown\"",
+   "ok": true,
+   "observed": "Unknown"
+  },
+  {
+   "step": "4",
+   "name": "LICENSE observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "LICENSE: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".gitignore: the Type column says \"Git Ignore\"",
+   "ok": false,
+   "observed": "Unknown",
+   "defect": "D18"
+  },
+  {
+   "step": "4",
+   "name": ".gitignore observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".gitignore: the source in an editor",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
   },
@@ -392,6 +742,12 @@
   },
   {
    "step": "6",
+   "name": "a.png: the Type column says \"PNG Image\"",
+   "ok": true,
+   "observed": "PNG Image"
+  },
+  {
+   "step": "6",
    "name": "a.png observed",
    "ok": true,
    "info": true,
@@ -402,6 +758,31 @@
    "name": "a.png: the picture",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.apng: the Type column says \"APNG\"",
+   "ok": true,
+   "observed": "APNG"
+  },
+  {
+   "step": "6",
+   "name": "a.apng observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.apng: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.gif: the Type column says \"GIF Image\"",
+   "ok": true,
+   "observed": "GIF Image"
   },
   {
    "step": "6",
@@ -418,6 +799,12 @@
   },
   {
    "step": "6",
+   "name": "a.jpg: the Type column says \"JPEG Image\"",
+   "ok": true,
+   "observed": "JPEG Image"
+  },
+  {
+   "step": "6",
    "name": "a.jpg observed",
    "ok": true,
    "info": true,
@@ -428,6 +815,31 @@
    "name": "a.jpg: the picture",
    "ok": true,
    "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.jpeg: the Type column says \"JPEG Image\"",
+   "ok": true,
+   "observed": "JPEG Image"
+  },
+  {
+   "step": "6",
+   "name": "a.jpeg observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.jpeg: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.webp: the Type column says \"WebP Image\"",
+   "ok": true,
+   "observed": "WebP Image"
   },
   {
    "step": "6",
@@ -444,6 +856,12 @@
   },
   {
    "step": "6",
+   "name": "a.bmp: the Type column says \"BMP Image\"",
+   "ok": true,
+   "observed": "BMP Image"
+  },
+  {
+   "step": "6",
    "name": "a.bmp observed",
    "ok": true,
    "info": true,
@@ -457,10 +875,73 @@
   },
   {
    "step": "6",
+   "name": "a.ico: the Type column says \"Icon\"",
+   "ok": true,
+   "observed": "Icon"
+  },
+  {
+   "step": "6",
+   "name": "a.ico observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.ico: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.tiff: the Type column says \"TIFF\"",
+   "ok": true,
+   "observed": "TIFF"
+  },
+  {
+   "step": "6",
+   "name": "a.tiff observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.tiff: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.avif: the Type column says \"AVIF\"",
+   "ok": true,
+   "observed": "AVIF"
+  },
+  {
+   "step": "6",
+   "name": "a.avif observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.avif: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
    "name": "a.svg was refused by the server",
    "ok": true,
    "info": true,
    "observed": "a.svg:403"
+  },
+  {
+   "step": "7",
+   "name": "a.docx: the Type column says \"Word Document\"",
+   "ok": true,
+   "observed": "Word Document"
   },
   {
    "step": "7",
@@ -477,6 +958,32 @@
    "defect": "D16"
   },
   {
+   "step": "7",
+   "name": "a.doc: the Type column says \"Word Document\"",
+   "ok": true,
+   "observed": "Word Document"
+  },
+  {
+   "step": "7",
+   "name": "a.doc observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "7",
+   "name": "a.doc: the text of the document",
+   "ok": false,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "defect": "D16"
+  },
+  {
+   "step": "8",
+   "name": "a.xlsx: the Type column says \"Excel Spreadsheet\"",
+   "ok": true,
+   "observed": "Excel Spreadsheet"
+  },
+  {
    "step": "8",
    "name": "a.xlsx: no preview icon in the row",
    "ok": false,
@@ -488,6 +995,12 @@
    "name": "a.xlsx: the row offers Download and Delete",
    "ok": true,
    "observed": "a.xlsx"
+  },
+  {
+   "step": "8",
+   "name": "a.zip: the Type column says \"ZIP Archive\"",
+   "ok": true,
+   "observed": "ZIP Archive"
   },
   {
    "step": "8",
@@ -504,6 +1017,88 @@
   },
   {
    "step": "8",
+   "name": "a.tar: the Type column says \"TAR Archive\"",
+   "ok": true,
+   "observed": "TAR Archive"
+  },
+  {
+   "step": "8",
+   "name": "a.tar: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.tar: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.tar"
+  },
+  {
+   "step": "8",
+   "name": "a.gz: the Type column says \"Gzip Archive\"",
+   "ok": true,
+   "observed": "Gzip Archive"
+  },
+  {
+   "step": "8",
+   "name": "a.gz: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.gz: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.gz"
+  },
+  {
+   "step": "8",
+   "name": "a.rar: the Type column says \"RAR Archive\"",
+   "ok": true,
+   "observed": "RAR Archive"
+  },
+  {
+   "step": "8",
+   "name": "a.rar: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.rar: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.rar"
+  },
+  {
+   "step": "8",
+   "name": "a.7z: the Type column says \"7-Zip Archive\"",
+   "ok": true,
+   "observed": "7-Zip Archive"
+  },
+  {
+   "step": "8",
+   "name": "a.7z: no preview icon in the row",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "8",
+   "name": "a.7z: the row offers Download and Delete",
+   "ok": true,
+   "observed": "a.7z"
+  },
+  {
+   "step": "8",
+   "name": "a.mp3: the Type column says \"MP3 Audio\"",
+   "ok": true,
+   "observed": "MP3 Audio"
+  },
+  {
+   "step": "8",
    "name": "a.mp3: no preview icon in the row",
    "ok": false,
    "observed": "the row has a preview icon",
@@ -514,6 +1109,12 @@
    "name": "a.mp3: the row offers Download and Delete",
    "ok": true,
    "observed": "a.mp3"
+  },
+  {
+   "step": "8",
+   "name": "a.mp4: the Type column says \"MP4 Video\"",
+   "ok": true,
+   "observed": "MP4 Video"
   },
   {
    "step": "8",
@@ -530,6 +1131,12 @@
   },
   {
    "step": "8",
+   "name": "a.pptx: the Type column says \"PowerPoint\"",
+   "ok": true,
+   "observed": "PowerPoint"
+  },
+  {
+   "step": "8",
    "name": "a.pptx: no preview icon in the row",
    "ok": false,
    "observed": "the row has a preview icon",
@@ -540,6 +1147,12 @@
    "name": "a.pptx: the row offers Download and Delete",
    "ok": true,
    "observed": "a.pptx"
+  },
+  {
+   "step": "8",
+   "name": "a.pdf: the Type column says \"PDF Document\"",
+   "ok": true,
+   "observed": "PDF Document"
   },
   {
    "step": "8",
@@ -555,16 +1168,125 @@
   },
   {
    "step": "9",
-   "name": "big.txt (over 2 MB) has no preview icon",
+   "name": "big.txt: the Type column says \"Text\"",
+   "ok": true,
+   "observed": "Text"
+  },
+  {
+   "step": "9",
+   "name": "big.txt: a file over 2 MB has no preview icon",
    "ok": false,
    "observed": "the row has a preview icon",
    "defect": "D15"
+  },
+  {
+   "step": "9",
+   "name": "big.txt: the row offers Download and Delete",
+   "ok": true,
+   "observed": "big.txt"
+  },
+  {
+   "step": "9",
+   "name": "big.csv: the Type column says \"CSV\"",
+   "ok": true,
+   "observed": "CSV"
+  },
+  {
+   "step": "9",
+   "name": "big.csv: a file over 2 MB has no preview icon",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "9",
+   "name": "big.csv: the row offers Download and Delete",
+   "ok": true,
+   "observed": "big.csv"
+  },
+  {
+   "step": "9",
+   "name": "big.md: the Type column says \"Markdown\"",
+   "ok": true,
+   "observed": "Markdown"
+  },
+  {
+   "step": "9",
+   "name": "big.md: a file over 2 MB has no preview icon",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "9",
+   "name": "big.md: the row offers Download and Delete",
+   "ok": true,
+   "observed": "big.md"
+  },
+  {
+   "step": "9",
+   "name": "big.png: the Type column says \"PNG Image\"",
+   "ok": true,
+   "observed": "PNG Image"
+  },
+  {
+   "step": "9",
+   "name": "big.png: a file over 2 MB has no preview icon",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "9",
+   "name": "big.png: the row offers Download and Delete",
+   "ok": true,
+   "observed": "big.png"
+  },
+  {
+   "step": "9",
+   "name": "big.pdf: the Type column says \"PDF Document\"",
+   "ok": true,
+   "observed": "PDF Document"
+  },
+  {
+   "step": "9",
+   "name": "big.pdf: a file over 2 MB has no preview icon",
+   "ok": false,
+   "observed": "the row has a preview icon",
+   "defect": "D15"
+  },
+  {
+   "step": "9",
+   "name": "big.pdf: the row offers Download and Delete",
+   "ok": true,
+   "observed": "big.pdf"
+  },
+  {
+   "step": "9",
+   "name": "big.docx: the Type column says \"Word Document\"",
+   "ok": true,
+   "observed": "Word Document"
+  },
+  {
+   "step": "9",
+   "name": "big.docx observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "9",
+   "name": "big.docx: a Word document over 2 MB still shows its text (the size limit does not apply)",
+   "ok": false,
+   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "defect": "D16"
   }
  ],
  "defects": {
   "D7": "reproduced",
   "D17": "reproduced",
   "D4": "reproduced",
+  "D18": "reproduced",
   "D16": "reproduced",
   "D15": "reproduced"
  },
@@ -583,15 +1305,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D4, D7, D15, D16, D17)",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-07T15:02Z"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
+ "published": {
+  "date": "2026-12-08",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-08-0717-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-08T07:17Z",
+  "reason": "retest",
+  "note": "J21 extended to 64 files, Type column, big files; D18 added"
+ },
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",
   "UJ-ARTIFACT-021-0.png",
@@ -608,31 +1332,49 @@
   "UJ-ARTIFACT-021-9.png",
   "UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png",
+  "UJ-ARTIFACT-021-g-LICENSE.png",
+  "UJ-ARTIFACT-021-g-Makefile.png",
   "UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-_gitignore.png",
+  "UJ-ARTIFACT-021-g-a_apng.png",
+  "UJ-ARTIFACT-021-g-a_avif.png",
   "UJ-ARTIFACT-021-g-a_bmp.png",
   "UJ-ARTIFACT-021-g-a_css.png",
   "UJ-ARTIFACT-021-g-a_csv.png",
+  "UJ-ARTIFACT-021-g-a_diff.png",
+  "UJ-ARTIFACT-021-g-a_doc.png",
   "UJ-ARTIFACT-021-g-a_docx.png",
   "UJ-ARTIFACT-021-g-a_gif.png",
   "UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_ico.png",
   "UJ-ARTIFACT-021-g-a_ini.png",
   "UJ-ARTIFACT-021-g-a_java.png",
+  "UJ-ARTIFACT-021-g-a_jpeg.png",
   "UJ-ARTIFACT-021-g-a_jpg.png",
   "UJ-ARTIFACT-021-g-a_js.png",
   "UJ-ARTIFACT-021-g-a_json.png",
+  "UJ-ARTIFACT-021-g-a_jsonl.png",
   "UJ-ARTIFACT-021-g-a_log.png",
+  "UJ-ARTIFACT-021-g-a_markdown.png",
   "UJ-ARTIFACT-021-g-a_md.png",
+  "UJ-ARTIFACT-021-g-a_mermaid.png",
   "UJ-ARTIFACT-021-g-a_mmd.png",
+  "UJ-ARTIFACT-021-g-a_ndjson.png",
   "UJ-ARTIFACT-021-g-a_png.png",
+  "UJ-ARTIFACT-021-g-a_proto.png",
   "UJ-ARTIFACT-021-g-a_py.png",
+  "UJ-ARTIFACT-021-g-a_rst.png",
   "UJ-ARTIFACT-021-g-a_sh.png",
   "UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_tiff.png",
   "UJ-ARTIFACT-021-g-a_toml.png",
   "UJ-ARTIFACT-021-g-a_ts.png",
   "UJ-ARTIFACT-021-g-a_tsv.png",
   "UJ-ARTIFACT-021-g-a_txt.png",
   "UJ-ARTIFACT-021-g-a_webp.png",
-  "UJ-ARTIFACT-021-g-a_yaml.png"
+  "UJ-ARTIFACT-021-g-a_yaml.png",
+  "UJ-ARTIFACT-021-g-big_docx.png",
+  "UJ-ARTIFACT-021-g-my_notes_v2_md.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-021-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-0-bucket.png",
@@ -650,30 +1392,48 @@
   "UJ-ARTIFACT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9.png",
   "UJ-ARTIFACT-021-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Dockerfile.png",
+  "UJ-ARTIFACT-021-g-LICENSE.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-LICENSE.png",
+  "UJ-ARTIFACT-021-g-Makefile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Makefile.png",
   "UJ-ARTIFACT-021-g-README.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-_gitignore.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_gitignore.png",
+  "UJ-ARTIFACT-021-g-a_apng.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_apng.png",
+  "UJ-ARTIFACT-021-g-a_avif.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_avif.png",
   "UJ-ARTIFACT-021-g-a_bmp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_bmp.png",
   "UJ-ARTIFACT-021-g-a_css.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_css.png",
   "UJ-ARTIFACT-021-g-a_csv.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_csv.png",
+  "UJ-ARTIFACT-021-g-a_diff.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_diff.png",
+  "UJ-ARTIFACT-021-g-a_doc.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_doc.png",
   "UJ-ARTIFACT-021-g-a_docx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_docx.png",
   "UJ-ARTIFACT-021-g-a_gif.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_gif.png",
   "UJ-ARTIFACT-021-g-a_go.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_ico.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ico.png",
   "UJ-ARTIFACT-021-g-a_ini.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ini.png",
   "UJ-ARTIFACT-021-g-a_java.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_java.png",
+  "UJ-ARTIFACT-021-g-a_jpeg.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_jpeg.png",
   "UJ-ARTIFACT-021-g-a_jpg.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_jpg.png",
   "UJ-ARTIFACT-021-g-a_js.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_js.png",
   "UJ-ARTIFACT-021-g-a_json.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_json.png",
+  "UJ-ARTIFACT-021-g-a_jsonl.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_jsonl.png",
   "UJ-ARTIFACT-021-g-a_log.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_log.png",
+  "UJ-ARTIFACT-021-g-a_markdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_markdown.png",
   "UJ-ARTIFACT-021-g-a_md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_md.png",
+  "UJ-ARTIFACT-021-g-a_mermaid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_mermaid.png",
   "UJ-ARTIFACT-021-g-a_mmd.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_mmd.png",
+  "UJ-ARTIFACT-021-g-a_ndjson.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ndjson.png",
   "UJ-ARTIFACT-021-g-a_png.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_png.png",
+  "UJ-ARTIFACT-021-g-a_proto.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_proto.png",
   "UJ-ARTIFACT-021-g-a_py.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_py.png",
+  "UJ-ARTIFACT-021-g-a_rst.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_rst.png",
   "UJ-ARTIFACT-021-g-a_sh.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sh.png",
   "UJ-ARTIFACT-021-g-a_sql.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_tiff.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_tiff.png",
   "UJ-ARTIFACT-021-g-a_toml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_toml.png",
   "UJ-ARTIFACT-021-g-a_ts.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ts.png",
   "UJ-ARTIFACT-021-g-a_tsv.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_tsv.png",
   "UJ-ARTIFACT-021-g-a_txt.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_txt.png",
   "UJ-ARTIFACT-021-g-a_webp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_webp.png",
-  "UJ-ARTIFACT-021-g-a_yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_yaml.png"
+  "UJ-ARTIFACT-021-g-a_yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_yaml.png",
+  "UJ-ARTIFACT-021-g-big_docx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-big_docx.png",
+  "UJ-ARTIFACT-021-g-my_notes_v2_md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-my_notes_v2_md.png"
  }
 }
