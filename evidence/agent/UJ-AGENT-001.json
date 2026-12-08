@@ -1,0 +1,236 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-001-build-prove-version.js",
+ "run": "12081517",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: nothing (J1 creates in the UI)",
+   "ok": true,
+   "at": "121757",
+   "shot": "evidence/j1-0.png",
+   "ms": 5048
+  },
+  {
+   "n": "1",
+   "title": "Agents → New agent: form opens, Save disabled",
+   "ok": true,
+   "at": "121802",
+   "shot": "evidence/j1-1.png",
+   "ms": 8681
+  },
+  {
+   "n": "2",
+   "title": "Fill Name, Description, Instructions with SCRIBE-1",
+   "ok": true,
+   "at": "121811",
+   "shot": "evidence/j1-2.png",
+   "ms": 7411
+  },
+  {
+   "n": "3",
+   "title": "Save",
+   "ok": true,
+   "at": "121818",
+   "shot": "evidence/j1-3.png",
+   "ms": 6764
+  },
+  {
+   "n": "4",
+   "title": "Test chat: send the release message (expect SCRIBE-1)",
+   "ok": true,
+   "at": "121825",
+   "shot": "evidence/j1-4.png",
+   "ms": 11875
+  },
+  {
+   "n": "5",
+   "title": "Instructions → replace with SCRIBE-2",
+   "ok": true,
+   "at": "121837",
+   "shot": "evidence/j1-5.png",
+   "ms": 8193
+  },
+  {
+   "n": "6",
+   "title": "Save As Version → v2-caps",
+   "ok": true,
+   "at": "121845",
+   "shot": "evidence/j1-6.png",
+   "ms": 6965
+  },
+  {
+   "n": "7",
+   "title": "Test chat on v2-caps: same message (expect SCRIBE-2)",
+   "ok": true,
+   "at": "121852",
+   "shot": "evidence/j1-7.png",
+   "ms": 8592
+  },
+  {
+   "n": "8",
+   "title": "Open version selector: both versions listed, first is default",
+   "ok": false,
+   "at": "121901",
+   "shot": "evidence/j1-8.png",
+   "ms": 5844
+  },
+  {
+   "n": "9",
+   "title": "Select the first version: instructions show SCRIBE-1",
+   "ok": true,
+   "at": "121906",
+   "shot": "evidence/j1-9.png",
+   "ms": 6106
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "create form shows Name and Description",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/agents/create"
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled on the empty form",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "2",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "enabled=true"
+  },
+  {
+   "step": "3",
+   "name": "agent page opens with the name in the header",
+   "ok": true,
+   "observed": "QA5-release-scribe-12081517"
+  },
+  {
+   "step": "3",
+   "name": "version selector shows the first version",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "4",
+   "name": "reply contains this run's SCRIBE-1 marker",
+   "ok": true,
+   "observed": "Ref: SCRIBE1-12081517\n\nWhat changed\nFixed login timeout issues to improve sign-in reliability.\nAdded dark mode support."
+  },
+  {
+   "step": "5",
+   "name": "instructions now carry SCRIBE-2",
+   "ok": true,
+   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE2-12081517. Then give a heading 'WHAT CHANGED' in capitals and one bullet per change."
+  },
+  {
+   "step": "5",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "enabled=true"
+  },
+  {
+   "step": "6",
+   "name": "version selector shows v2-caps",
+   "ok": true,
+   "observed": "v2-caps · https://demo.elitea.ai/app/agents/latest/40/45"
+  },
+  {
+   "step": "7",
+   "name": "reply contains this run's SCRIBE-2 marker",
+   "ok": true,
+   "observed": "Ref: SCRIBE2-12081517\n\nWHAT CHANGED\n\nFixed an issue that could cause login requests to time out.\nAdded dark mode support."
+  },
+  {
+   "step": "8",
+   "name": "both versions are listed",
+   "ok": true,
+   "observed": "v2-caps – 08.12.2026\nAliaksandr Valadzko · Dec 8, 2026, 3:18 PM | base | Set as default | Delete version"
+  },
+  {
+   "step": "8",
+   "name": "the first version carries the default marker",
+   "ok": false,
+   "observed": "(no default marker)",
+   "defect": "D1"
+  },
+  {
+   "step": "9",
+   "name": "instructions show SCRIBE-1, not SCRIBE-2",
+   "ok": true,
+   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE1-12081517. Then give a heading 'What changed' and one bullet per change."
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "agent": {
+   "name": "QA5-release-scribe-12081517",
+   "id": "40",
+   "firstVersion": "base",
+   "v2Url": "https://demo.elitea.ai/app/agents/latest/40/45"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-001",
+ "slug": "build-prove-version",
+ "n": 1,
+ "title": "Build an agent, prove it, evolve it safely",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defect (D1 Low)",
+ "published": {
+  "date": "2026-12-08",
+  "qa": "aliaksandr-valadzko",
+  "build": "not exposed in the UI (code read at elitea-platform@766b1ed19, main 2026-12-07)",
+  "report": "reports/agent/2026-12-08-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-08T12:23Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-001-build-prove-version.md",
+ "assets": [
+  "UJ-AGENT-001-0.png",
+  "UJ-AGENT-001-1.png",
+  "UJ-AGENT-001-1.webm",
+  "UJ-AGENT-001-2.png",
+  "UJ-AGENT-001-3.png",
+  "UJ-AGENT-001-4-reply.png",
+  "UJ-AGENT-001-4.png",
+  "UJ-AGENT-001-5.png",
+  "UJ-AGENT-001-6.png",
+  "UJ-AGENT-001-7-reply.png",
+  "UJ-AGENT-001-7.png",
+  "UJ-AGENT-001-8.png",
+  "UJ-AGENT-001-9.png",
+  "UJ-AGENT-001-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-0.png",
+  "UJ-AGENT-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-1.png",
+  "UJ-AGENT-001-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-1.webm",
+  "UJ-AGENT-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-2.png",
+  "UJ-AGENT-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-3.png",
+  "UJ-AGENT-001-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-4-reply.png",
+  "UJ-AGENT-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-4.png",
+  "UJ-AGENT-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-5.png",
+  "UJ-AGENT-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-6.png",
+  "UJ-AGENT-001-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-7-reply.png",
+  "UJ-AGENT-001-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-7.png",
+  "UJ-AGENT-001-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-8.png",
+  "UJ-AGENT-001-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-9.png",
+  "UJ-AGENT-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-KNOWN.webm"
+ }
+}
