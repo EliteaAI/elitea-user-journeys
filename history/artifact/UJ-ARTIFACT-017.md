@@ -6,4 +6,5 @@ Journey: [UJ-ARTIFACT-017](../../journeys/artifact/UJ-ARTIFACT-017-index-search.
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-08 11:15 UTC | rerun (retest) | dzianisslava | demo.elitea.ai 35 | ? | `12081408` | KNOWN | KNOWN (D19) | D19 | [report](../../reports/artifact/2026-12-08-1115-dzianisslava-rerun.md) |
 | 2026-12-08 10:56 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12081342` | KNOWN | KNOWN (D19) | D19 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

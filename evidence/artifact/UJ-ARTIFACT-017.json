@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-017-index-search.js",
- "run": "12081342",
+ "run": "12081408",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a bucket with three files, the Artifact toolkit with an embedding model and an agent (API)",
    "ok": true,
-   "at": "104207",
-   "shot": "evidence/j17-0.png",
-   "ms": 8443
+   "at": "110812",
+   "shot": "evidence/UJ-ARTIFACT-017-0.png",
+   "ms": 8496
   },
   {
    "n": "1",
    "title": "Open the toolkit, the Indexes tab, create the index idx1: the three files are indexed",
    "ok": true,
-   "at": "104215",
-   "shot": "evidence/j17-1.png",
-   "ms": 27159
+   "at": "110821",
+   "shot": "evidence/UJ-ARTIFACT-017-1.png",
+   "ms": 59312
   },
   {
    "n": "2",
    "title": "Search the index on the index page: the file with the matching text comes first",
    "ok": true,
-   "at": "104242",
-   "shot": "evidence/j17-2.png",
-   "ms": 11342
+   "at": "110920",
+   "shot": "evidence/UJ-ARTIFACT-017-2.png",
+   "ms": 12817
   },
   {
    "n": "3",
    "title": "Upload a new file, Reindex from the Configuration view and confirm: four files in the index",
    "ok": true,
-   "at": "104254",
-   "shot": "evidence/j17-3.png",
-   "ms": 16550
+   "at": "110933",
+   "shot": "evidence/UJ-ARTIFACT-017-3.png",
+   "ms": 16521
   },
   {
    "n": "4",
    "title": "Ask the agent to search the index from a chat: the reply names the file and quotes the Seal",
    "ok": true,
-   "at": "104310",
-   "shot": "evidence/j17-4.png",
-   "ms": 35307
+   "at": "110950",
+   "shot": "evidence/UJ-ARTIFACT-017-4.png",
+   "ms": 38258
   },
   {
    "n": "5",
    "title": "A toolkit with Index data ticked still lets the agent answer a plain question",
    "ok": false,
-   "at": "104345",
-   "shot": "evidence/j17-5.png",
-   "ms": 187348
+   "at": "111028",
+   "shot": "evidence/UJ-ARTIFACT-017-5.png",
+   "ms": 187390
   }
  ],
  "checks": [
@@ -101,13 +101,13 @@
    "step": "2",
    "name": "the hit carries the text of the file",
    "ok": true,
-   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081408\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
   },
   {
    "step": "2",
    "name": "every hit is a file, none is a folder",
    "ok": true,
-   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+   "observed": "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081408\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
   },
   {
    "step": "3",
@@ -131,19 +131,19 @@
    "step": "4",
    "name": "the agent answers",
    "ok": true,
-   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+   "observed": "\"file1.txt\" — Seal: IDX-12081408-A"
   },
   {
    "step": "4",
    "name": "the reply names file1.txt",
    "ok": true,
-   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+   "observed": "\"file1.txt\" — Seal: IDX-12081408-A"
   },
   {
    "step": "4",
    "name": "the reply quotes the Seal of file1",
    "ok": true,
-   "observed": "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+   "observed": "\"file1.txt\" — Seal: IDX-12081408-A"
   },
   {
    "step": "5",
@@ -178,15 +178,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D19)",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-08T10:56Z"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-017-index-search.md",
+ "published": {
+  "date": "2026-12-08",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-08-1115-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-08T11:15Z",
+  "reason": "retest",
+  "note": "J17 first rerun from the clone after the merge of #33"
+ },
  "assets": [
   "UJ-ARTIFACT-017-0.png",
   "UJ-ARTIFACT-017-1-form.png",

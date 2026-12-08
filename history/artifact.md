@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-08 11:15 UTC | rerun (retest) | [UJ-ARTIFACT-017](artifact/UJ-ARTIFACT-017.md) | index-search | dzianisslava | demo.elitea.ai 35 | ? | `12081408` | KNOWN (D19) | KNOWN | D19 | [report](../reports/artifact/2026-12-08-1115-dzianisslava-rerun.md) |
 | 2026-12-08 10:56 UTC | round | [UJ-ARTIFACT-017](artifact/UJ-ARTIFACT-017.md) | index-search | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12081342` | KNOWN (D19) | KNOWN | D19 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-08 07:17 UTC | rerun (retest) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai 35 | ? | `12081006` | KNOWN (D4, D7, D15, D16, D17) | KNOWN | D15, D16, D17, D18, D4, D7 | [report](../reports/artifact/2026-12-08-0717-dzianisslava-rerun.md) |
 | 2026-12-07 15:02 UTC | round | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071754` | KNOWN (D4, D7, D15, D16, D17) | KNOWN | D15, D16, D17, D4, D7 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
