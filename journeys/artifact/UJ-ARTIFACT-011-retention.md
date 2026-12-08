@@ -28,16 +28,17 @@ Priority **2** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-ARTIFACT-011 evidence](../../evidence/artifact/UJ-ARTIFACT-011.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — observed (dev.elitea.ai) | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Seed bucket `qa5-ret-<run>` with a 10 day retention (API) | seeded with a unit and value | bucket exists | [j11-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-0.png) |
-| 1 | Open the bucket, open Bucket info | (not observed) | "Retention Policy: 10 days", "Number of files: 0" | [j11-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-1.png) |
-| 2 | Edit bucket: name, retention 0 | name not editable; Retention policy dropdown + value | name read-only, retention shows 10; 0 → "Retention must be greater than 0." and Save disabled | [j11-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-2.png) |
-| 3 | Change to 5, Cancel, reopen Bucket info | (not observed) | still 10 days | [j11-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-3.png) |
-| 4 | Edit → 20 → Save, reopen Bucket info | saved (stored as unit + value) | "Retention Policy: 20 days" | [j11-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-4.png) |
-| 5 | Create a bucket in the form with Retention (days) = 7 | form asks for a unit and a value (default Years / 1) | Bucket info says 7 days | [j11-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-5.png) |
-| 6 | Create a bucket with the retention left empty | default 1 year | Bucket info says "Retention Policy: No expiration" | [j11-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-6.png) |
-| 7 | Pin the bucket, Edit → 30, Save | (not observed) | still pinned (Unpin offered), 30 days | [j11-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7.png) |
+**Preconditions.** A project where the user may create and delete artifact buckets; English UI; Chrome. Test data: bucket `qa5-ret-<run>` created with a retention of 10 days. Created over the API before the steps (not a user step) and deleted afterwards.
+
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Open the bucket and open Bucket info | The info shows the retention policy (10 days) and the number of files (0) | not observed |
+| 2 | Open Edit bucket. Look at the name. Enter a retention of 0 | The name is read-only and the retention shows 10. A retention of 0 is refused ("Retention must be greater than 0.") and Save is disabled | the retention is a unit (Days / Weeks / Months / Years) plus a value |
+| 3 | Enter 5, click Cancel and open Bucket info again | The retention is still 10 days | not observed |
+| 4 | Edit again, enter 20 and click Save. Open Bucket info | The info shows 20 days | saved as unit and value |
+| 5 | Create a new bucket with a retention of 7 days | Bucket info of the new bucket shows 7 days | the form asks for a unit and a value (default Years / 1) |
+| 6 | Create a bucket and leave the retention empty | Bucket info shows no expiry ("No expiration") | default 1 year |
+| 7 | Pin the bucket. Edit it: retention 30, Save | The bucket stays pinned (Unpin is offered) and the retention is 30 days | not observed |
 
 Observed (new app): every step passes on the first run. The new form takes whole days only; a retention left empty means no expiration, while the old form defaulted to 1 year (parity difference, the new docs say retention is set in days). Deleting an expired bucket is time based and not observable in a run, so only the policy is checked.
 Control run for J11: the API is used only to seed the first bucket; every value that decides a check is read from Bucket info in the UI.

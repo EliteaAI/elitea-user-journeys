@@ -28,16 +28,20 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-ARTIFACT-001 evidence](../../evidence/artifact/UJ-ARTIFACT-001.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — documented (TMS) | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Open `/artifacts` (no fixtures; bucket is created in the UI) | landing page with/without buckets (1805/1806) | Artifacts page with bucket sidebar | [j1-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-0.png) |
-| 1 | Create Bucket, name `qa5-1abc` style invalid: starts with digit / has `_` | name can't start with a number (1811); only letters, digits, hyphen (1814) | the Create bucket button is disabled (no error text, only the helper line) | [j1-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-1.png) |
-| 2 | Create Bucket `qa5-art-<run>`, Save | name stored lowercase (1812); duplicate name refused (1809) | bucket row appears in the sidebar and is selected | [j1-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-2.png) |
-| 3 | Create the same name again | duplicate is not allowed (1809) | error, no second bucket | [j1-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-3.png) |
-| 4 | Upload `qa5-a.txt` (marker `Ref: ART-<run>`) via the upload button | three upload paths (1824) | file row `qa5-a.txt` in the table | [j1-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-4.png) |
-| 5 | Upload two files at once into folder path `docs/sub` | multiple files (1826), nested path | folder `docs` → `sub` shows both files | [j1-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-5.png) |
-| 6 | Upload `qa5-a.txt` again to the same path | duplicate dialog (1828) | resolve dialog appears only after the path collides | [j1-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-6.png) |
-| 7 | Choose **Replace** | replace overwrites (1830) | one `qa5-a.txt`, new size shown | [j1-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-7.png) |
+**Preconditions.** A project where the user may create and delete artifact buckets; English UI; Chrome. No data is seeded: the bucket is created in the UI in step 2 and deleted over the API at the end.
+
+**Test data.** Invalid names `1bad` and `qa5_bad`. Valid name `qa5-art-<run>` (a name with capital letters is also valid and is stored in lowercase). Files: `qa5-a.txt` (`Ref: ART-<run>`), `qa5-b.txt`, `qa5-d.txt`; `qa5-a.txt` again with the text `Ref: ART-<run> v2 replaced`. Folder path `docs/sub`.
+
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 0 | Open Artifacts | The page shows the bucket sidebar (title "Buckets") and a button to create a bucket | landing page with the bucket list |
+| 1 | Click Create bucket. Enter the name `1bad`, then `qa5_bad` | The form does not create a bucket for an invalid name and tells the rule (letters, digits and hyphens; the name starts with a letter). The form is prefilled with `new-bucket` | Save stays enabled; after a click the field is invalid with "Name should start with a letter and contain only letters, numbers, and hyphen". The new app disables the button and shows a helper line |
+| 2 | Enter `qa5-art-<run>` and create the bucket | The bucket appears in the sidebar, is selected, and its name is the heading | as expected; a name with capitals is stored in lowercase |
+| 3 | Click Create bucket again and enter the same name | The bucket is refused with a message that the name already exists. No second bucket appears | toast "Bucket with name … already exists" |
+| 4 | Click Upload files, select `qa5-a.txt`, leave the folder path empty, confirm | The file `qa5-a.txt` is a row of the file table | as expected |
+| 5 | Upload `qa5-b.txt` and `qa5-d.txt` together with the folder path `docs/sub` | A folder `docs` appears; opening `docs` and then `sub` lists both files | as expected |
+| 6 | Upload `qa5-a.txt` (new text) to the bucket root again | A dialog about duplicate files lists `qa5-a.txt` and offers Cancel, Skip, Keep both and Replace. It appears only when the path collides | dialog "Resolve duplicates" |
+| 7 | Click Replace | Both dialogs close. The table has exactly one `qa5-a.txt`; its preview shows the new text | one file, replaced |
 
 Observed in the old app (dev.elitea.ai, run 12021308):
 - Form: Name (placeholder/default `new-bucket`), Retention policy `Years` / `1`, Save, Cancel. Docs promise Save disabled on an invalid name; **observed: Save stays enabled**, and after clicking it the field is `[invalid]` with *"Name should start with a letter and contain only letters, numbers, and hyphen"* (`1bad` and `qa5_bad` both). ⚠ keep the documented expectation for the new app, flag the old behaviour.

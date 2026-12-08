@@ -20,7 +20,7 @@ Priority **2** · old app **WORKS**
 
 | | |
 |---|---|
-| Goal | Chat output becomes an artifact: ask an agent to create a file, see the file as an item under the reply, open it with View/Edit in the canvas (editing and saving in the canvas is covered by UJ-ARTIFACT-002) |
+| Goal | Chat output becomes an artifact: ask an agent to create a file, see the file as an item under the reply, open it with View/Edit in the canvas (editing and saving in the canvas: J2) |
 | Old app path | agent chat with the Artifact toolkit; file item with View/Edit; canvas with Preview/Raw and Save |
 | Old TMS / auto cases | TMS 2709, 3861 (open HTML/MDX generated in chat) |
 | NG app equivalent | same chat; file item `chat-artifact-file-card` |
@@ -28,14 +28,17 @@ Priority **2** · old app **WORKS**
 | Evidence (latest run) | [UJ-ARTIFACT-014 evidence](../../evidence/artifact/UJ-ARTIFACT-014.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Seed an empty bucket, the Artifact toolkit and an agent (API) | seeded the same way | all created | [j14-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-0.png) |
-| 1 | Ask the agent to create `qa5-note.md` with a heading and a marker line | file created (after Authorize); reply names it | the reply names the file and the bucket holds it with the marker | [j14-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1.png) |
-| 2 | Look under the reply | a file item with the name ([j14-2-main-chat.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/old-j14-2-main-chat.png)) | a file item with the file name is shown | [j14-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-2.png) |
-| 3 | Hover the item and click View/Edit | the canvas opens with the file ([j14-4-canvas.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/old-j14-4-canvas.png)) | the canvas opens and shows the file content | [j14-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-3.png) |
+**Preconditions.** A project where the user may create buckets, toolkits and agents; English UI; Chrome; a default chat model that can call tools. Test data: an empty bucket, an Artifact toolkit (create, read, list, edit, append) and an agent. Created over the API before the steps (not a user step) and deleted afterwards.
 
-Note 2026-12-07: the former step 4 (edit the file and save) was removed as a duplicate of UJ-ARTIFACT-002 step 5 (open in canvas, edit, save). Old app: Save in the canvas wrote the new line to the bucket file ([j14-5-saved.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/old-j14-5-saved.png)).
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Ask the agent to create `qa5-note.md` with a heading and the line `Ref: ART-<run>` | The reply names the file and the bucket holds it with the line | the file is created after an Authorize click |
+| 2 | Look under the reply | A file item with the file name is shown | a file item with the name |
+| 3 | Hover the file item and click View/Edit | The canvas opens and shows the file content | the canvas opens with the file |
+
+Differences in the new app (known defect, not part of the expected result): **D9** steps 2 and 3: there is no file item under the reply and no View/Edit action.
 
 New app (observed): D9 the agent creates the file (the reply says "Created qa5-note.md" and the file is in the bucket) but the chat shows no file item and no View/Edit or Open in canvas action: no `chat-artifact-file-card`, no such button anywhere in the conversation (3 runs). The reply menu has "Open as document", which opens the reply text ("Created qa5-note.md.") as a separate chat document, not the bucket file. The web code has the file card with View/Edit and Open in canvas (`NormalAttachment.tsx`), and the team's own e2e note says the card is "unassertable end-to-end" because the server does not store attachment rows (verified 2026-08-08). Editing and saving the file works from the Artifacts page (step 4). TMS ELITEA-2709 and 3861 expect the item and View/Edit.
 Control run for J14: the same prompt was sent by hand in the chat and the file card was looked for after a reload; the bucket was read back over the API and in the UI; the old app was walked with the same prompt.
+
+Note 2026-12-07: the former step 4 (edit and save) was removed as a duplicate of J2 step 5 (open in canvas, edit, save). Old app: Save in the canvas wrote the new line to the bucket file ([j14-5-saved.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/old-j14-5-saved.png)).

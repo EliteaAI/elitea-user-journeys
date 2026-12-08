@@ -28,14 +28,15 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-ARTIFACT-002 evidence](../../evidence/artifact/UJ-ARTIFACT-002.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — documented (TMS) | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Seed bucket `qa5-prev-<run>` with `qa5-note.md` (marker `Ref: ART-<run>`) over the API | — | bucket and file exist | [j2-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-0.png) |
-| 1 | Click the file's view/edit icon | Markdown opens in Preview by default, Save/Discard inactive | rendered Markdown with the marker, Save/Discard disabled | [j2-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-1.png) |
-| 2 | Switch to **Raw** | Raw shows syntax highlighting | source text with the marker | [j2-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-2.png) |
-| 3 | Edit: append `Edited: ART-<run>`; Save | edit and save succeeds; preview refreshes after Raw save | success; Preview shows the new line | [j2-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-3.png) |
-| 4 | Edit again, press Discard; then close the editor with an unsaved change | Discard reverts; close shows a warning | text back to the saved version; warning on close | [j2-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-4.png) |
-| 5 | Reopen via **Open in canvas**, edit, save | (canvas is new) | canvas saves back to the SAME file; table size changes, no duplicate file | [j2-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-002-5.png) |
+**Preconditions.** A project where the user may create and delete artifact buckets; English UI; Chrome. Test data: bucket `qa5-prev-<run>` holding `qa5-note.md` (the line `Ref: ART-<run>`); the text to add is `Edited: ART-<run>`. The bucket is created over the API before the steps (not a user step) and deleted afterwards.
+
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Open the bucket and click the preview icon of `qa5-note.md` | Markdown opens rendered (Preview / Rendered mode) with the marker line. Save and Discard are inactive | Preview is the default mode |
+| 2 | Switch to the source mode (Raw / Code) | The source text with the marker line is shown in an editor | Raw shows syntax highlighting |
+| 3 | Add a line `Edited: ART-<run>` at the end and click Save | Saving succeeds. The rendered view shows the new line | the preview refreshes after a Raw save |
+| 4 | Make another edit and click Discard. Make an unsaved edit again and close the editor | Discard brings back the saved text. Closing with an unsaved edit asks "Discard unsaved changes?" with Keep editing and Discard: Keep editing leaves the editor and the edit; Discard closes without saving, so the stored file never gets the discarded text | Discard and close both ask for confirmation. The new app asks only on close |
+| 5 | Open the file again with Open in canvas, edit and save | The canvas saves into the same file: the table shows the new size and no second file appears | not walked in the old app (the canvas is new there) |
 
 Observed (old app): file row has a **Preview <name>** icon; Preview is the default and renders Markdown (`# QA5 note` as a heading, marker visible); Save and Discard are disabled until an edit. **Raw** shows the source in an editor. After Save the editor returns to Preview with the new line (`Edited: ART-<run>`), Save/Discard disabled again, and the file content is saved (API read). Closing with an unsaved change shows a **Warning** dialog: *"You are editing now. Do you want to discard current changes and continue?"* (Cancel / Confirm); Confirm discards (the file keeps the saved text). Open in canvas does not exist in the old app (step 5 is new-only).
 ⚠ new docs: files over 2 MB cannot be previewed or edited; editing is last-save-wins.
