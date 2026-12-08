@@ -21,6 +21,7 @@ latest evidence and history.
 | `reports/<area>/<date>-<qa>.md` | every round's report: verdicts, defects with root cause, parity differences | all |
 | `reports/<area>/<date-time>-<qa>-rerun.md` | every re-run's short report: previous vs new verdict, reason | all |
 | `evidence/<area>/<ID>.json` | latest run of the journey: steps, checks, defects, verdict, links to its video/screenshots | latest |
+| `bugs/ng-bugs.json`, `bugs/README.md` | NG bugs of [elitea-ng/elitea-platform](https://github.com/elitea-ng/elitea-platform/issues) that name a journey (`Reproduce with journey UJ-…` in their Notes), open and closed; open ones show in the **Related NG Bugs** column | latest snapshot |
 | `history/runs.jsonl`, `history/<area>.md`, `history/<area>/<ID>.md` | every published run of every journey: publish time (UTC), round/rerun, QA, env, build, verdicts, defects | all |
 | Release `evidence-<area>` | videos and screenshots, **latest run only** (`<ID>-<step>.png`, `<ID>-<VERDICT>.webm`, `ctrl-*`, `old-*` = old app) | latest |
 
@@ -38,6 +39,7 @@ are kept for every run.
 | NG verdict | PASS · PARTIAL · FAIL | the journey verdict in the round's report |
 | NG Last run | **Corresponds to Old app** (every check passed; stored as `PASS`) · KNOWN (only known defects reproduce) · FAIL | the latest published NG spec run, round or rerun (`evidence/…json`) |
 | Published | `YYYY-MM-DD HH:MM UTC · <qa> · round\|rerun` | when that run was published (PR time) |
+| Related NG Bugs | open bugs of elitea-ng/elitea-platform, P0 first; hover a link for the title | `bugs/ng-bugs.json`; GitHub is the source of truth, the snapshot is refreshed on every publish |
 
 ## Re-run a journey
 
