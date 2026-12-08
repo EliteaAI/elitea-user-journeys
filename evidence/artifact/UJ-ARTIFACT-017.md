@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-017 — Index a bucket and search it (Indexes tab, reindex, search from the index page and from a chat): latest run
 
-**KNOWN** · run `12081342` · published 2026-12-08 10:56 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (D19)** · old app **WORKS** · priority 2
+**KNOWN** · run `12081408` · published 2026-12-08 11:15 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **KNOWN (D19)** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-017](../../journeys/artifact/UJ-ARTIFACT-017-index-search.md) · spec: [UJ-ARTIFACT-017-index-search.js](../../specs/artifact/journeys/UJ-ARTIFACT-017-index-search.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-017.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-017](../../journeys/artifact/UJ-ARTIFACT-017-index-search.md) · spec: [UJ-ARTIFACT-017-index-search.js](../../specs/artifact/journeys/UJ-ARTIFACT-017-index-search.js) · report: [2026-12-08-1115-dzianisslava-rerun.md](../../reports/artifact/2026-12-08-1115-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-017.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-017-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -30,8 +30,8 @@ Known defects: **D19** reproduced
 ## Step 2 ✔ Search the index on the index page: the file with the matching text comes first
 
 - ✔ the best hit is subfolder/file1.txt → "subfolder/file1.txt"
-- ✔ the hit carries the text of the file → "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
-- ✔ every hit is a file, none is a folder → "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081342\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+- ✔ the hit carries the text of the file → "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081408\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
+- ✔ every hit is a file, none is a folder → "[\n  {\n    \"metadata\": {\n      \"bucket\": \"qa5-idx-12081408\",\n      \"chunk_id\": 1,\n      \"chunk_type\": \"document\",\n      \"headers\": \"\",\n      \"method_name\": \"text"
 
 ![UJ-ARTIFACT-017-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-2.png)
 ![UJ-ARTIFACT-017-2-search.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-2-search.png)
@@ -48,9 +48,9 @@ Known defects: **D19** reproduced
 
 ## Step 4 ✔ Ask the agent to search the index from a chat: the reply names the file and quotes the Seal
 
-- ✔ the agent answers → "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
-- ✔ the reply names file1.txt → "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
-- ✔ the reply quotes the Seal of file1 → "Best hit: \"subfolder/file1.txt\" Seal: IDX-12081342-A"
+- ✔ the agent answers → "\"file1.txt\" — Seal: IDX-12081408-A"
+- ✔ the reply names file1.txt → "\"file1.txt\" — Seal: IDX-12081408-A"
+- ✔ the reply quotes the Seal of file1 → "\"file1.txt\" — Seal: IDX-12081408-A"
 
 ![UJ-ARTIFACT-017-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-4.png)
 ![UJ-ARTIFACT-017-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-017-4-reply.png)
