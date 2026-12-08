@@ -1,4 +1,4 @@
-# UJ-ARTIFACT-004 — Agent creates files in a bucket: latest run
+# UJ-ARTIFACT-004 — Agent or pipeline produces files, user downloads them: latest run
 
 **Corresponds to Old app** · run `12071330` · published 2026-12-07 10:44 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 1
 
