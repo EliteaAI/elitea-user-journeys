@@ -28,14 +28,17 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-ARTIFACT-006 evidence](../../evidence/artifact/UJ-ARTIFACT-006.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — observed (dev.elitea.ai) | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Seed bucket, Artifact toolkit and agent (API) | HTML seeded over the old API (a plain upload works there) | fixtures exist | [j6-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-0.png) |
-| 1 | Chat: ask the agent to create `qa5-app.html` (the prompt describes the page in words, no tags) | (old: seeded by upload) | the agent replies Done; the file is in the bucket | [j6-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1.png) |
-| 2 | Open the file: Rendered/Preview mode | Preview/Raw tabs, Preview renders the page in a sandboxed iframe | a rendered mode exists; the page shows `JS-OK Ref: ART-<run>` and a timer fires; iframe `sandbox` has no `allow-same-origin` | [j6-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-2.png) |
-| 3 | Click the page's button twice, type in its input | counter `2`, `echo:hello` | same | [j6-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-3.png) |
-| 4 | Read the probes the page wrote about itself; submit its form | `FETCH-BLOCKED`, `PARENT-BLOCKED`, `EXT-BLOCKED`; form submit changes nothing | same; the preview state and the app URL stay | [j6-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-4.png) |
-| 5 | Switch to code, edit the script text, Save, switch back | (not walked) | Save succeeds, the preview runs the edited script, the stored file keeps the script | [j6-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png) |
+**Preconditions.** A project where the user may create buckets, toolkits and agents; English UI; Chrome; a default chat model that can call tools. Test data: empty bucket, an Artifact toolkit with create_file and an agent. Created over the API before the steps (not a user step) and deleted afterwards. The demo gateway refuses uploads with HTML tags, so the page is made by the agent from a prompt that describes the page in words, without tags.
+
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Ask the agent in chat to create `qa5-app.html`: a page with a button that counts clicks, a text input that echoes, a timer, a form, and lines that show whether it can reach the network or its parent | The agent answers Done. `qa5-app.html` is in the bucket | the old app was seeded by an upload |
+| 2 | Open the file in the rendered mode | A rendered mode exists. The page shows `JS-OK Ref: ART-<run>` and its timer fires. The frame is sandboxed: `allow-scripts` and no `allow-same-origin` | Preview / Raw tabs; Preview is a sandboxed iframe |
+| 3 | Click the page's button twice and type `hello` in its input | The counter shows `2` and the echo shows `hello` | as expected |
+| 4 | Read the lines the page wrote about itself. Submit its form | The page reports that the network, its parent and external links are blocked (`FETCH-BLOCKED`, `PARENT-BLOCKED`, `EXT-BLOCKED`). The form submit changes nothing: the preview and the app address stay | as expected |
+| 5 | Switch to the code view, edit the script text, click Save and switch back | Saving succeeds. The preview runs the edited script and the stored file keeps it | not walked |
+
+Differences in the new app (known defects, not part of the expected result): **D1** step 2: HTML has no rendered mode, only the code view. **D2** step 5: saving an edited HTML file fails with "Failed to save file" (the gateway answers 403).
 
 Docs vs observed: old TMS ELITEA-2725 says scripts do not run in Preview; the old app and TMS 3145… say they do (the old app wins: they run). ⚠ new docs list the previewable types as "code, Markdown, MDX, CSV/TSV, Mermaid, images, DOCX": HTML is not among them.
 New app (observed): D1 an `.html` file opens in the code editor only, with no Rendered/Preview mode (Open in canvas shows the same Html code editor), so steps 2–4 cannot run; D2 on demo.elitea.ai saving an HTML edit fails with the generic "Failed to save file." (a Cloudflare WAF answers 403 to any request body with HTML tags, and an HTML upload is refused with "The upload was blocked before it reached Elitea (HTTP 403 from a proxy). Ask your administrator."), while the editor does not explain it.

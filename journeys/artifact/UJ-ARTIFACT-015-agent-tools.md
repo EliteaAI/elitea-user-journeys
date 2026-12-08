@@ -28,14 +28,17 @@ Priority **2** · old app **WORKS**
 | Evidence (latest run) | [UJ-ARTIFACT-015 evidence](../../evidence/artifact/UJ-ARTIFACT-015.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/artifact.md) |
 
-| Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
-|---|---|---|---|---|
-| 0 | Seed a bucket with a multi-line file and an empty file, the toolkit and an agent (API) | seeded the same way | all created | [j15-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-0.png) |
-| 1 | Ask for `grep_file` on the file with pattern `SEARCH_TARGET`, `context_lines 2` | the match plus two lines before and after | the reply has the match and the 2+2 lines, not the lines further away | [j15-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-1.png) |
-| 2 | Ask for `get_file_metadata` of the file | type text/plain and a size | the reply has the size in bytes and a text type | [j15-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-2.png) |
-| 3 | Ask for `create_new_bucket` with a 7-day retention, then open the bucket in Artifacts | "Created"; the bucket exists | the bucket opens and Bucket info says "Retention Policy: 7 days" (D10: the tool says it cannot reach the bucket API and nothing is created) | [j15-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-3.png) |
-| 4 | Ask for `delete_file` on a file that does not exist | "Tool execution error!" | the reply reports a failure and does not claim a deletion (D11: "deleted successfully") | [j15-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-4.png) |
-| 5 | Ask for `edit_file` on the empty file, replacing alpha with beta | "No edits were applied … Content is empty" | the reply says nothing was changed; the file stays empty | [j15-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-015-5.png) |
+**Preconditions.** A project where the user may create buckets, toolkits and agents; English UI; Chrome; a default chat model that can call tools. Test data: a bucket with a multi-line file containing the line `SEARCH_TARGET` and an empty file; an Artifact toolkit with the tools grep_file, get_file_metadata, create_new_bucket, delete_file, edit_file; an agent. Created over the API before the steps (not a user step) and deleted afterwards.
+
+| Step | What the user does | Expected result | Old app — observed |
+|---|---|---|---|
+| 1 | Ask for `grep_file` on the file with the pattern `SEARCH_TARGET` and `context_lines` 2 | The reply has the match and the two lines before and after it, not the lines further away | as expected |
+| 2 | Ask for `get_file_metadata` of the file | The reply gives the size in bytes and a text type | as expected |
+| 3 | Ask for `create_new_bucket` with a 7-day retention, then open the new bucket in Artifacts | The tool confirms. The bucket opens and Bucket info says 7 days | "Created"; the bucket exists |
+| 4 | Ask for `delete_file` on a file that does not exist | The reply reports a failure and does not claim that a file was deleted | "Tool execution error!" |
+| 5 | Ask for `edit_file` on the empty file, replacing `alpha` with `beta` | The reply says that nothing was changed. The file stays empty | "No edits were applied … Content is empty" |
+
+Differences in the new app (known defects, not part of the expected result): **D10** step 3: the tool says it cannot reach the bucket API and no bucket is created. **D11** step 4: the tool answers "deleted successfully".
 
 New app (observed): D10 `create_new_bucket` answers "Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product." in an ordinary agent chat (3 runs); the bucket list stays as it was. The old app creates it. TMS ELITEA-1430 expects a created bucket. D11 `delete_file` of a file that does not exist answers `File "qa5-ghost.txt" deleted successfully.` (3 runs; the file never existed), so the agent reports a deletion that did not happen; the old app reports an error. TMS ELITEA-1413 expects a proper error. Steps 1, 2 and 5 behave as in the old app (in step 1 the platform continued the reply by itself and the final reply has all five lines).
 Control run for J15: step 1 first failed only because the spec read the reply before the platform's automatic continuation finished; the spec now waits until the last reply stops changing. The bucket list was read back in the UI, and the old app was walked with the same prompts.
