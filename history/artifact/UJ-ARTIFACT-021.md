@@ -1,0 +1,9 @@
+# UJ-ARTIFACT-021 — Open every supported kind of file: published runs
+
+Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = published by a parity round, rerun = the published spec re-run later (regression or retest).
+
+Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · latest evidence: [UJ-ARTIFACT-021](../../evidence/artifact/UJ-ARTIFACT-021.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · all artifact runs: [artifact.md](../artifact.md)
+
+| Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-07 15:02 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071754` | KNOWN | KNOWN (D4, D7, D15, D16, D17) | D15, D16, D17, D4, D7 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
