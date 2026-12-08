@@ -10,6 +10,7 @@ One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-SKILL-004](UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | WORKS | Corresponds to Old app | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-004-model-chat-skill.js) | [evidence](../../evidence/skill/UJ-SKILL-004.md) | [history](../../history/skill/UJ-SKILL-004.md) |
 | [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | Corresponds to Old app | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) | [history](../../history/skill/UJ-SKILL-005.md) |
 | [UJ-SKILL-009](UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-04 08:56 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) | [evidence](../../evidence/skill/UJ-SKILL-009.md) | [history](../../history/skill/UJ-SKILL-009.md) |
+| [UJ-SKILL-006](UJ-SKILL-006-catalog-run.md) | Run a Catalog skill and keep talking | 1 | WORKS | KNOWN | 2026-12-07 15:20 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-006-catalog-run.js) | [evidence](../../evidence/skill/UJ-SKILL-006.md) | [history](../../history/skill/UJ-SKILL-006.md) |
 
 ## Why these journeys (round 2026-12-01, aliaksandr-valadzko)
 
