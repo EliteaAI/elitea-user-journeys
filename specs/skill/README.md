@@ -41,9 +41,13 @@ defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect p
 | [UJ-SKILL-004](../../journeys/skill/UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | [`UJ-SKILL-004-model-chat-skill.js`](journeys/UJ-SKILL-004-model-chat-skill.js) | `./run.sh UJ-SKILL-004` | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
 | [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) | Share & distribute | 1 | [`UJ-SKILL-005-share.js`](journeys/UJ-SKILL-005-share.js) | `./run.sh UJ-SKILL-005` | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
 | [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
+| [UJ-SKILL-006](../../journeys/skill/UJ-SKILL-006-catalog-run.md) | Run a Catalog skill and keep talking | 1 | [`UJ-SKILL-006-catalog-run.js`](journeys/UJ-SKILL-006-catalog-run.js) | `./run.sh UJ-SKILL-006` | [evidence](../../evidence/skill/UJ-SKILL-006.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
 | [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |
+| [`ctrl-j6-tilde.js`](controls/ctrl-j6-tilde.js) | `./run.sh ctrl-j6-tilde` |
+| [`ctrl-d2-project-pin.js`](controls/ctrl-d2-project-pin.js) | `./run.sh ctrl-d2-project-pin` |
+| [`ctrl-d3-short-desc.js`](controls/ctrl-d3-short-desc.js) | `./run.sh ctrl-d3-short-desc` |
