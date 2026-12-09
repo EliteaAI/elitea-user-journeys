@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12081006",
+ "run": "12091018",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
    "ok": false,
-   "at": "070610",
-   "shot": "evidence/UJ-ARTIFACT-021-0.png",
-   "ms": 25513
+   "at": "071802",
+   "shot": "evidence/j21-0.png",
+   "ms": 25631
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": false,
-   "at": "070636",
-   "shot": "evidence/UJ-ARTIFACT-021-1.png",
-   "ms": 48257
+   "at": "071828",
+   "shot": "evidence/j21-1.png",
+   "ms": 48376
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "070724",
-   "shot": "evidence/UJ-ARTIFACT-021-2.png",
-   "ms": 24998
+   "at": "071916",
+   "shot": "evidence/j21-2.png",
+   "ms": 25004
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
    "ok": false,
-   "at": "070749",
-   "shot": "evidence/UJ-ARTIFACT-021-3.png",
-   "ms": 25070
+   "at": "071941",
+   "shot": "evidence/j21-3.png",
+   "ms": 25026
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
    "ok": false,
-   "at": "070814",
-   "shot": "evidence/UJ-ARTIFACT-021-4.png",
-   "ms": 279643
+   "at": "072006",
+   "shot": "evidence/j21-4.png",
+   "ms": 326781
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
    "ok": true,
-   "at": "071254",
-   "shot": "evidence/UJ-ARTIFACT-021-5.png",
-   "ms": 1891
+   "at": "072533",
+   "shot": "evidence/j21-5.png",
+   "ms": 1859
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "071256",
-   "shot": "evidence/UJ-ARTIFACT-021-6.png",
-   "ms": 117728
+   "at": "072535",
+   "shot": "evidence/j21-6.png",
+   "ms": 117921
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "071454",
-   "shot": "evidence/UJ-ARTIFACT-021-7.png",
-   "ms": 24991
+   "at": "072733",
+   "shot": "evidence/j21-7.png",
+   "ms": 25081
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": false,
-   "at": "071519",
-   "shot": "evidence/UJ-ARTIFACT-021-8.png",
-   "ms": 66934
+   "at": "072758",
+   "shot": "evidence/j21-8.png",
+   "ms": 67075
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "071625",
-   "shot": "evidence/UJ-ARTIFACT-021-9.png",
-   "ms": 53489
+   "at": "072905",
+   "shot": "evidence/j21-9.png",
+   "ms": 53418
   }
  ],
  "checks": [
@@ -728,6 +728,86 @@
   },
   {
    "step": "4",
+   "name": ".env: the Type column says \"Environment\"",
+   "ok": false,
+   "observed": "Unknown",
+   "defect": "D18"
+  },
+  {
+   "step": "4",
+   "name": ".env observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".env: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".dockerignore: the Type column says \"Docker Ignore\"",
+   "ok": false,
+   "observed": "Unknown",
+   "defect": "D18"
+  },
+  {
+   "step": "4",
+   "name": ".dockerignore observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".dockerignore: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".editorconfig: the Type column says \"Editor Config\"",
+   "ok": false,
+   "observed": "Unknown",
+   "defect": "D18"
+  },
+  {
+   "step": "4",
+   "name": ".editorconfig observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".editorconfig: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".npmrc: the Type column says \"NPM Config\"",
+   "ok": false,
+   "observed": "Unknown",
+   "defect": "D18"
+  },
+  {
+   "step": "4",
+   "name": ".npmrc observed",
+   "ok": true,
+   "info": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": ".npmrc: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
    "name": "a.xml was refused by the server",
    "ok": true,
    "info": true,
@@ -1293,7 +1373,18 @@
  "fixtures": {},
  "watched": {},
  "server_errors": [],
- "req_failed": [],
+ "req_failed": [
+  {
+   "at": "072329",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/events/prompt_lib/35"
+  },
+  {
+   "at": "072329",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/notifications/events/prompt_lib/35"
+  }
+ ],
  "page_errors": [],
  "env_suspect": false,
  "verdict": "KNOWN",
@@ -1304,18 +1395,16 @@
  "priority": "2",
  "area": "artifact",
  "old_status": "WORKS",
- "report_verdict": "KNOWN (D4, D7, D15, D16, D17)",
- "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
+ "report_verdict": "KNOWN (D4, D7, D15, D16, D17, D18)",
  "published": {
-  "date": "2026-12-08",
+  "date": "2026-12-02",
   "qa": "dzianisslava",
-  "build": "?",
-  "report": "reports/artifact/2026-12-08-0717-dzianisslava-rerun.md",
-  "kind": "rerun",
-  "at": "2026-12-08T07:17Z",
-  "reason": "retest",
-  "note": "J21 extended to 64 files, Type column, big files; D18 added"
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/artifact/2026-12-02-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-09T07:37Z"
  },
+ "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",
   "UJ-ARTIFACT-021-0.png",
@@ -1335,7 +1424,11 @@
   "UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png",
   "UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-_dockerignore.png",
+  "UJ-ARTIFACT-021-g-_editorconfig.png",
+  "UJ-ARTIFACT-021-g-_env.png",
   "UJ-ARTIFACT-021-g-_gitignore.png",
+  "UJ-ARTIFACT-021-g-_npmrc.png",
   "UJ-ARTIFACT-021-g-a_apng.png",
   "UJ-ARTIFACT-021-g-a_avif.png",
   "UJ-ARTIFACT-021-g-a_bmp.png",
@@ -1395,7 +1488,11 @@
   "UJ-ARTIFACT-021-g-LICENSE.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Makefile.png",
   "UJ-ARTIFACT-021-g-README.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-README.png",
+  "UJ-ARTIFACT-021-g-_dockerignore.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_dockerignore.png",
+  "UJ-ARTIFACT-021-g-_editorconfig.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_editorconfig.png",
+  "UJ-ARTIFACT-021-g-_env.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_env.png",
   "UJ-ARTIFACT-021-g-_gitignore.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_gitignore.png",
+  "UJ-ARTIFACT-021-g-_npmrc.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-_npmrc.png",
   "UJ-ARTIFACT-021-g-a_apng.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_apng.png",
   "UJ-ARTIFACT-021-g-a_avif.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_avif.png",
   "UJ-ARTIFACT-021-g-a_bmp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_bmp.png",
