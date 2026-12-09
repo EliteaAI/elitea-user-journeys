@@ -1,0 +1,229 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-001-authorize-sensitive-tool.js",
+ "run": "12091420",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with two files, the Artifact toolkit with delete_file and an agent (API)",
+   "ok": true,
+   "at": "112012",
+   "shot": "evidence/j1-0.png",
+   "ms": 11471
+  },
+  {
+   "n": "1",
+   "title": "Ask the agent in chat to delete the file",
+   "ok": true,
+   "at": "112024",
+   "shot": "evidence/j1-1.png",
+   "ms": 12717
+  },
+  {
+   "n": "2",
+   "title": "The card names the action, shows its parameters and a policy message, and offers three choices",
+   "ok": true,
+   "at": "112037",
+   "shot": "evidence/j1-2.png",
+   "ms": 10302
+  },
+  {
+   "n": "3",
+   "title": "While the card waits, nothing is deleted and sending is blocked",
+   "ok": true,
+   "at": "112047",
+   "shot": "evidence/j1-3.png",
+   "ms": 31384
+  },
+  {
+   "n": "4",
+   "title": "Authorize: the card closes, the agent resumes and reports the deletion",
+   "ok": true,
+   "at": "112118",
+   "shot": "evidence/j1-4.png",
+   "ms": 11636
+  },
+  {
+   "n": "5",
+   "title": "The file is gone from the bucket, the other file stays, and the chat works again",
+   "ok": true,
+   "at": "112130",
+   "shot": "evidence/j1-5.png",
+   "ms": 20309
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the agent starts and a sensitive-action card appears",
+   "ok": true,
+   "observed": "card visible"
+  },
+  {
+   "step": "2",
+   "name": "the title is \"Sensitive Action Authorization Required\"",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
+  },
+  {
+   "step": "2",
+   "name": "the card says the agent is about to perform delete_file",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+  },
+  {
+   "step": "2",
+   "name": "Parameters are collapsed when the card opens (old docs and TMS ELITEA-1007: expanded by default)",
+   "ok": true,
+   "info": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
+  },
+  {
+   "step": "2",
+   "name": "the parameters name the file the agent wants to delete",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+  },
+  {
+   "step": "2",
+   "name": "a policy message is shown",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+  },
+  {
+   "step": "2",
+   "name": "Authorize, Block and Block with comment are offered",
+   "ok": true,
+   "observed": "buttons"
+  },
+  {
+   "step": "3",
+   "name": "the card is still there after 15 s (no auto-timeout, no auto-approve)",
+   "ok": true,
+   "observed": "card visible"
+  },
+  {
+   "step": "3",
+   "name": "the Send button is disabled while the card is open",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "3",
+   "name": "pressing Enter in the input sends nothing while the card is open",
+   "ok": true,
+   "observed": "messages 2 → 2"
+  },
+  {
+   "step": "3",
+   "name": "the file is still in the bucket (Artifacts, other tab)",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "4",
+   "name": "the card closes after Authorize",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "4",
+   "name": "the agent finishes and says the file was deleted",
+   "ok": true,
+   "observed": "File \"qa5-delete-me-12091420.txt\" deleted successfully."
+  },
+  {
+   "step": "5",
+   "name": "the deleted file is no longer in Artifacts",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "5",
+   "name": "the other file is still there",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "5",
+   "name": "the Send button is enabled again",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "5",
+   "name": "a new message is answered normally",
+   "ok": true,
+   "observed": "PING GRD-12091420"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-GUARDRAIL-001",
+ "slug": "authorize-sensitive-tool",
+ "n": 1,
+ "title": "Authorize a sensitive tool call: the agent asks first and deletes only after Authorize",
+ "priority": "1",
+ "area": "guardrail",
+ "old_status": "WORKS",
+ "report_verdict": "PASS (run 12091420)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-09T13:11Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-001-authorize-sensitive-tool.md",
+ "assets": [
+  "UJ-GUARDRAIL-001-0.png",
+  "UJ-GUARDRAIL-001-1-chat.png",
+  "UJ-GUARDRAIL-001-1.png",
+  "UJ-GUARDRAIL-001-2-card-params.png",
+  "UJ-GUARDRAIL-001-2-card.png",
+  "UJ-GUARDRAIL-001-2.png",
+  "UJ-GUARDRAIL-001-3-bucket.png",
+  "UJ-GUARDRAIL-001-3-send-disabled.png",
+  "UJ-GUARDRAIL-001-3-waiting.png",
+  "UJ-GUARDRAIL-001-3.png",
+  "UJ-GUARDRAIL-001-4-reply.png",
+  "UJ-GUARDRAIL-001-4.png",
+  "UJ-GUARDRAIL-001-5-bucket.png",
+  "UJ-GUARDRAIL-001-5-next.png",
+  "UJ-GUARDRAIL-001-5.png",
+  "UJ-GUARDRAIL-001-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-0.png",
+  "UJ-GUARDRAIL-001-1-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-1-chat.png",
+  "UJ-GUARDRAIL-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-1.png",
+  "UJ-GUARDRAIL-001-2-card-params.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-2-card-params.png",
+  "UJ-GUARDRAIL-001-2-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-2-card.png",
+  "UJ-GUARDRAIL-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-2.png",
+  "UJ-GUARDRAIL-001-3-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-3-bucket.png",
+  "UJ-GUARDRAIL-001-3-send-disabled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-3-send-disabled.png",
+  "UJ-GUARDRAIL-001-3-waiting.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-3-waiting.png",
+  "UJ-GUARDRAIL-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-3.png",
+  "UJ-GUARDRAIL-001-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-4-reply.png",
+  "UJ-GUARDRAIL-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-4.png",
+  "UJ-GUARDRAIL-001-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5-bucket.png",
+  "UJ-GUARDRAIL-001-5-next.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5-next.png",
+  "UJ-GUARDRAIL-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5.png",
+  "UJ-GUARDRAIL-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-PASS.webm"
+ }
+}

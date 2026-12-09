@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-08T14:46Z",
+ "synced_at": "2026-12-09T13:38Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -246,7 +246,7 @@
   },
   {
    "number": 3388,
-   "title": "[BUG] Artifacts: Type column of .gitignore says \"Unknown\"",
+   "title": "[BUG] Artifacts: Type column shows \"Unknown\" for files that start with a dot (.gitignore, .env, .editorconfig)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3388",
    "state": "open",
    "state_reason": "",
