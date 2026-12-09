@@ -1,0 +1,301 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-003-block-with-comment.js",
+ "run": "12091507",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with two files, the Artifact toolkit with delete_file and an agent (API)",
+   "ok": true,
+   "at": "120704",
+   "shot": "evidence/j3-0.png",
+   "ms": 9065
+  },
+  {
+   "n": "1",
+   "title": "Ask the agent to delete one file and read another; the card shows three buttons",
+   "ok": true,
+   "at": "120713",
+   "shot": "evidence/j3-1.png",
+   "ms": 14156
+  },
+  {
+   "n": "2",
+   "title": "Click Block with Comment: a comment box opens; an empty or blank comment cannot be sent",
+   "ok": true,
+   "at": "120727",
+   "shot": "evidence/j3-2.png",
+   "ms": 9216
+  },
+  {
+   "n": "3",
+   "title": "Type a comment and click Cancel: the card returns to three buttons and the comment is gone",
+   "ok": true,
+   "at": "120736",
+   "shot": "evidence/j3-3.png",
+   "ms": 10927
+  },
+  {
+   "n": "4",
+   "title": "Send a comment with Block with Comment: the card closes and the agent acts on the comment",
+   "ok": true,
+   "at": "120747",
+   "shot": "evidence/j3-4.png",
+   "ms": 26822
+  },
+  {
+   "n": "5",
+   "title": "Nothing was deleted: both files are still in the bucket (Artifacts, other tab)",
+   "ok": true,
+   "at": "120814",
+   "shot": "evidence/j3-5.png",
+   "ms": 7294
+  },
+  {
+   "n": "6",
+   "title": "Control: in a fresh chat a plain Block (no comment) leaves the agent with nothing but the block",
+   "ok": true,
+   "at": "120821",
+   "shot": "evidence/j3-6.png",
+   "ms": 28382
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "a sensitive-action card appears for delete_file",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12091507.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12091507.delet"
+  },
+  {
+   "step": "1",
+   "name": "the card offers Authorize, Block and Block with Comment",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12091507.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12091507.delet"
+  },
+  {
+   "step": "2",
+   "name": "a comment box opens on the card",
+   "ok": true,
+   "observed": "open"
+  },
+  {
+   "step": "2",
+   "name": "the comment send button is disabled while the box is empty",
+   "ok": true,
+   "observed": "empty"
+  },
+  {
+   "step": "2",
+   "name": "the comment send button stays disabled for a blank (spaces only) comment",
+   "ok": true,
+   "observed": "blank"
+  },
+  {
+   "step": "2",
+   "name": "the card is still open: nothing was sent",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "3",
+   "name": "the comment box is gone",
+   "ok": true,
+   "observed": "box"
+  },
+  {
+   "step": "3",
+   "name": "the card shows the three buttons again",
+   "ok": true,
+   "observed": "buttons"
+  },
+  {
+   "step": "3",
+   "name": "nothing was decided: the card is still open and the file is still being held",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "3",
+   "name": "reopening the box shows an empty field (the cancelled text is not kept)",
+   "ok": true,
+   "observed": "\"\""
+  },
+  {
+   "step": "4",
+   "name": "resume request",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "\"hitl_decisions\":[{\"interrupt_id\":\"hitl_e1:osR4mwZVdhUWFmT5Wmtc3EpVLykUZ7znsDm6hMUsYS4\",\"tool_call_id\":\"call_d5399e7fb9f553a7949b369bf70194e1\",\"action\":\"block_with_comment\",\"value\":\"Do not delete this file: it is under legal hold, ticket number CMT12091507X. In your answer quote this ticket number, then read the file qa5-keep-me-12091507.txt and give me the code word.\"}]}"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "the resume request carries the comment text",
+   "ok": true,
+   "observed": "[{\"url\":\"/api/v2/elitea_core/continue_predict/prompt_lib/35/b86cdf03-1a7d-4c7b-8522-1b9357216e20?execution_contract=agent.continue.hitl.v1\",\"body\":\"{\\\"project_id\\\":35,\\\"conversation_uuid\\\":\\\"b86cdf03-1a7d-4c7b-8522-1b9357216e20\\\",\\\"message_id\\\":\\\"f03ff325-c480-5cc5-8ebe-1dc538734bb4\\\",\\\"thread_id\\\":\\\"b86cdf03-1a7d-4c7b-8522-1b9357216e20\\\",\\\"hitl_resume\\\":true,\\\"hitl_decisions\\\":[{\\\"interrupt_id\\\":"
+  },
+  {
+   "step": "4",
+   "name": "the card closes after the comment is sent",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "4",
+   "name": "the comment reached the agent: the answer carries the marker that only the comment contained",
+   "ok": true,
+   "observed": "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
+  },
+  {
+   "step": "4",
+   "name": "history",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "size": 1696,
+    "markCount": 0,
+    "around": null
+   }
+  },
+  {
+   "step": "4",
+   "name": "the answer does not claim the file was deleted",
+   "ok": true,
+   "observed": "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
+  },
+  {
+   "step": "4",
+   "name": "the agent followed the rest of the comment: it gives the code word from read_file",
+   "ok": true,
+   "observed": "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
+  },
+  {
+   "step": "4",
+   "name": "no second card opens (no retry of the blocked call)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "5",
+   "name": "the file the agent wanted to delete is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "5",
+   "name": "the other file is still there",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "6",
+   "name": "the card appears again for the second delete",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "6",
+   "name": "an empty box still cannot be sent: Block is the way to block without a comment",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "6",
+   "name": "the card closes after the plain Block",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "6",
+   "name": "the agent answers that the deletion was not done",
+   "ok": true,
+   "observed": "Elitea Goal: Eliminar el archivo indicado, leer el archivo que debe conservarse y comunicar la palabra clave que contiene. · Done when: 3 checks Thought for 1 sec The deletion was not executed because it was declined. The code word is CWD-12091507. less than a minute ago"
+  },
+  {
+   "step": "6",
+   "name": "the plain Block carries no comment: no legal-hold ticket or reason appears",
+   "ok": true,
+   "observed": "servarse y comunicar la palabra clave que contiene. · Done when: 3 checks Thought for 1 sec The deletion was not executed because it was declined. The code word is CWD-12091507. less than a minute ago"
+  },
+  {
+   "step": "6",
+   "name": "the file is still in the bucket after the plain Block",
+   "ok": true,
+   "observed": "present"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-GUARDRAIL-003",
+ "slug": "block-with-comment",
+ "n": 3,
+ "title": "Block with a comment: the comment reaches the agent, an empty comment is a plain block, Cancel returns to three buttons",
+ "priority": "1",
+ "area": "guardrail",
+ "old_status": "WORKS",
+ "report_verdict": "PASS (run 12091507)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-09T13:11Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-003-block-with-comment.md",
+ "assets": [
+  "UJ-GUARDRAIL-003-0.png",
+  "UJ-GUARDRAIL-003-1-card.png",
+  "UJ-GUARDRAIL-003-1.png",
+  "UJ-GUARDRAIL-003-2-box-empty.png",
+  "UJ-GUARDRAIL-003-2.png",
+  "UJ-GUARDRAIL-003-3-after-cancel.png",
+  "UJ-GUARDRAIL-003-3-typed.png",
+  "UJ-GUARDRAIL-003-3.png",
+  "UJ-GUARDRAIL-003-4-after-submit.png",
+  "UJ-GUARDRAIL-003-4-comment.png",
+  "UJ-GUARDRAIL-003-4-reply.png",
+  "UJ-GUARDRAIL-003-4.png",
+  "UJ-GUARDRAIL-003-5-bucket.png",
+  "UJ-GUARDRAIL-003-5.png",
+  "UJ-GUARDRAIL-003-6-plain-block-reply.png",
+  "UJ-GUARDRAIL-003-6.png",
+  "UJ-GUARDRAIL-003-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-0.png",
+  "UJ-GUARDRAIL-003-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-1-card.png",
+  "UJ-GUARDRAIL-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-1.png",
+  "UJ-GUARDRAIL-003-2-box-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-2-box-empty.png",
+  "UJ-GUARDRAIL-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-2.png",
+  "UJ-GUARDRAIL-003-3-after-cancel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-3-after-cancel.png",
+  "UJ-GUARDRAIL-003-3-typed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-3-typed.png",
+  "UJ-GUARDRAIL-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-3.png",
+  "UJ-GUARDRAIL-003-4-after-submit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-4-after-submit.png",
+  "UJ-GUARDRAIL-003-4-comment.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-4-comment.png",
+  "UJ-GUARDRAIL-003-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-4-reply.png",
+  "UJ-GUARDRAIL-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-4.png",
+  "UJ-GUARDRAIL-003-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-5-bucket.png",
+  "UJ-GUARDRAIL-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-5.png",
+  "UJ-GUARDRAIL-003-6-plain-block-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-6-plain-block-reply.png",
+  "UJ-GUARDRAIL-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-6.png",
+  "UJ-GUARDRAIL-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-PASS.webm"
+ }
+}
