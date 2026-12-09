@@ -1,8 +1,8 @@
 # agent: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-08 (aliaksandr-valadzko) on
-https://demo.elitea.ai project 15.
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (AksanaBakovets) on
+https://demo.elitea.ai project 18.
 
 ## Layout
 
@@ -24,7 +24,7 @@ https://demo.elitea.ai project 15.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-001   # → evidence/UJ-AGENT-001-<VERDICT>.webm, UJ-AGENT-001-<step>.png, UJ-AGENT-001.json
+   ./run.sh UJ-AGENT-005   # → evidence/UJ-AGENT-005-<VERDICT>.webm, UJ-AGENT-005-<step>.png, UJ-AGENT-005.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -49,10 +49,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
-| [UJ-AGENT-001](../../journeys/agent/UJ-AGENT-001-build-prove-version.md) | Build an agent, prove it, evolve it safely | 1 | [`UJ-AGENT-001-build-prove-version.js`](journeys/UJ-AGENT-001-build-prove-version.js) | `./run.sh UJ-AGENT-001` | [evidence](../../evidence/agent/UJ-AGENT-001.md) |
+| [UJ-AGENT-005](../../journeys/agent/UJ-AGENT-005-sensitive-approval.md) | Stay in control: authorize or block sensitive actions, including two parallel sub-agents | 1 | [`UJ-AGENT-005-sensitive-approval.js`](journeys/UJ-AGENT-005-sensitive-approval.js) | `./run.sh UJ-AGENT-005` | [evidence](../../evidence/agent/UJ-AGENT-005.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
-| [`ctrl-set-default.js`](controls/ctrl-set-default.js) | `./run.sh ctrl-set-default` |
+| [`ctrl-authorize-single.js`](controls/ctrl-authorize-single.js) | `./run.sh ctrl-authorize-single` |
