@@ -1,8 +1,8 @@
 # skill: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-01 (aliaksandr-valadzko) on
-https://demo.elitea.ai project 15.
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-08 (maryna-apanasik) on
+https://demo.elitea.ai project 33.
 
 ## Layout
 
@@ -24,12 +24,26 @@ https://demo.elitea.ai project 15.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-SKILL-001   # → evidence/UJ-SKILL-001-<VERDICT>.webm, UJ-SKILL-001-<step>.png, UJ-SKILL-001.json
+   ./run.sh UJ-SKILL-007   # → evidence/UJ-SKILL-007-<VERDICT>.webm, UJ-SKILL-007-<step>.png, UJ-SKILL-007.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
 defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
+
+## Publish a re-run
+
+A re-run (regression check, or retest after a fix) can be published by anyone, not only the round's QA. From the
+`elitea-ng` skills folder (`.claude/skills/elitea-ng/`), with `QA_ID` in `~/.config/elitea-ng/env`:
+
+```bash
+python3 _shared/scripts/publish.py --rerun <this folder> [--reason regression|retest] [--note "…"] --dry-run
+python3 _shared/scripts/publish.py --rerun <this folder> [--reason retest]       # after looking at the screenshots
+```
+
+It publishes only the journeys whose `evidence/<ID>.json` has a new run stamp (ENV/LOGIN runs are skipped), through a
+PR: their latest evidence, a history row each (`kind: rerun`), a short report `reports/skill/<date-time>-<qa>-rerun.md`
+and the regenerated indexes. Journey docs and specs are not changed. `evidence/` here is ignored by git.
 
 ## Journeys
 
@@ -40,14 +54,16 @@ defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect p
 | [UJ-SKILL-003](../../journeys/skill/UJ-SKILL-003-versions.md) | Evolve safely with versions | 1 | [`UJ-SKILL-003-versions.js`](journeys/UJ-SKILL-003-versions.js) | `./run.sh UJ-SKILL-003` | [evidence](../../evidence/skill/UJ-SKILL-003.md) |
 | [UJ-SKILL-004](../../journeys/skill/UJ-SKILL-004-model-chat-skill.md) | Use a skill in chat without an agent | 1 | [`UJ-SKILL-004-model-chat-skill.js`](journeys/UJ-SKILL-004-model-chat-skill.js) | `./run.sh UJ-SKILL-004` | [evidence](../../evidence/skill/UJ-SKILL-004.md) |
 | [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) | Share & distribute | 1 | [`UJ-SKILL-005-share.js`](journeys/UJ-SKILL-005-share.js) | `./run.sh UJ-SKILL-005` | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
-| [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 | [UJ-SKILL-006](../../journeys/skill/UJ-SKILL-006-catalog-run.md) | Run a Catalog skill and keep talking | 1 | [`UJ-SKILL-006-catalog-run.js`](journeys/UJ-SKILL-006-catalog-run.js) | `./run.sh UJ-SKILL-006` | [evidence](../../evidence/skill/UJ-SKILL-006.md) |
+| [UJ-SKILL-007](../../journeys/skill/UJ-SKILL-007-look-back.md) | Look back at what a skill did | 1 | [`UJ-SKILL-007-look-back.js`](journeys/UJ-SKILL-007-look-back.js) | `./run.sh UJ-SKILL-007` | [evidence](../../evidence/skill/UJ-SKILL-007.md) |
+| [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
-| [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |
-| [`ctrl-j6-tilde.js`](controls/ctrl-j6-tilde.js) | `./run.sh ctrl-j6-tilde` |
 | [`ctrl-d2-project-pin.js`](controls/ctrl-d2-project-pin.js) | `./run.sh ctrl-d2-project-pin` |
 | [`ctrl-d3-short-desc.js`](controls/ctrl-d3-short-desc.js) | `./run.sh ctrl-d3-short-desc` |
+| [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |
+| [`ctrl-j6-tilde.js`](controls/ctrl-j6-tilde.js) | `./run.sh ctrl-j6-tilde` |
+| [`ctrl-j7-tilde.js`](controls/ctrl-j7-tilde.js) | `./run.sh ctrl-j7-tilde` |

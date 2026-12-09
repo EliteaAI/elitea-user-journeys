@@ -1,0 +1,395 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-007-look-back.js",
+ "run": "12091215",
+ "base": "https://demo.elitea.ai",
+ "project": "33",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the skill (fixture, API)",
+   "ok": true,
+   "at": "081536",
+   "shot": "evidence/j7-0.png",
+   "ms": 8748
+  },
+  {
+   "n": "1",
+   "title": "Look for the skill's Run History (editor header, row menu)",
+   "ok": true,
+   "at": "081544",
+   "shot": "evidence/j7-1.png",
+   "ms": 14656
+  },
+  {
+   "n": "2",
+   "title": "Run the skill (Test skill → Try chat) and ask for qa5Ask1-12091215",
+   "ok": false,
+   "at": "081559",
+   "shot": "evidence/j7-2.png",
+   "ms": 13098
+  },
+  {
+   "n": "3",
+   "title": "Sort and filter the runs",
+   "ok": true,
+   "at": "081612",
+   "shot": "evidence/j7-3.png",
+   "ms": 9510
+  },
+  {
+   "n": "4",
+   "title": "Look back: find the run among past runs",
+   "ok": true,
+   "at": "081622",
+   "shot": "evidence/j7-4.png",
+   "ms": 5615
+  },
+  {
+   "n": "5",
+   "title": "Restore the run's chat",
+   "ok": false,
+   "at": "081627",
+   "shot": "evidence/j7-5.png",
+   "ms": 9576
+  },
+  {
+   "n": "6",
+   "title": "Continue it: which tag did I use?",
+   "ok": false,
+   "at": "081637",
+   "shot": "evidence/j7-6.png",
+   "ms": 6944
+  },
+  {
+   "n": "7",
+   "title": "Open the run's analytics",
+   "ok": true,
+   "at": "081644",
+   "shot": "evidence/j7-7.png",
+   "ms": 7555
+  },
+  {
+   "n": "8",
+   "title": "Export the run's figures",
+   "ok": true,
+   "at": "081651",
+   "shot": "evidence/j7-8.png",
+   "ms": 5570
+  },
+  {
+   "n": "9",
+   "title": "Settings → Analytics → Skills",
+   "ok": true,
+   "at": "081657",
+   "shot": "evidence/j7-9.png",
+   "ms": 8698
+  },
+  {
+   "n": "10",
+   "title": "Open the skill's details in Analytics",
+   "ok": true,
+   "at": "081706",
+   "shot": "evidence/j7-10.png",
+   "ms": 9569
+  },
+  {
+   "n": "11",
+   "title": "Clean up: delete the Try chat from the chat list",
+   "ok": true,
+   "at": "081715",
+   "shot": "evidence/j7-11.png",
+   "ms": 6963
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the skill editor opens with its name",
+   "ok": true,
+   "observed": "qa5-hist-12091215"
+  },
+  {
+   "step": "1",
+   "name": "editor buttons",
+   "ok": true,
+   "info": true,
+   "observed": "P\nProject:\nPrivate | Chats | No chats yet | Archived | Workshop | MA\nMaryna Apanasik\n, Account menu | New version | Discard | Save | Test skill | Publish | Export | Delete | Edit with AI | Icon | qa5 | Preview"
+  },
+  {
+   "step": "1",
+   "name": "NOT PRESENT by design: the editor has no Run History control",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "1",
+   "name": "row actions",
+   "ok": true,
+   "info": true,
+   "observed": "Try qa5-hist-12091215 | Export | Delete | Drag qa5-hist-12091215 to a folder | Pin qa5-hist-12091215 | Move qa5-hist-12091215 to a folder | qa5-hist-12091215"
+  },
+  {
+   "step": "1",
+   "name": "the row offers Try",
+   "ok": true,
+   "observed": "Try qa5-hist-12091215, Export, Delete, Drag qa5-hist-12091215 to a folder, Pin qa5-hist-12091215, Move qa5-hist-12091215 to a folder, qa5-hist-12091215"
+  },
+  {
+   "step": "1",
+   "name": "NOT PRESENT by design: the row has no Run History action",
+   "ok": true,
+   "observed": "Try qa5-hist-12091215, Export, Delete, Drag qa5-hist-12091215 to a folder, Pin qa5-hist-12091215, Move qa5-hist-12091215 to a folder, qa5-hist-12091215"
+  },
+  {
+   "step": "1",
+   "name": "/history route",
+   "ok": true,
+   "info": true,
+   "observed": "P Project: Private Chats No chats yet Archived Applications Artifacts Marketplace Workshop Agents Pipelines Skills Toolkits & Indexes MCPs MA Maryna Apanasik , Account menu Skills Skill Failed to loa"
+  },
+  {
+   "step": "2",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "10"
+  },
+  {
+   "step": "2",
+   "name": "a chat \"Try: qa5-hist-12091215\" opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/10"
+  },
+  {
+   "step": "2",
+   "name": "the reply has the tag",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the reply has the skill seal",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "NOT PRESENT by design: no run list with Status/Version filters or run columns",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "nearest equivalent: chat search finds the Try chat",
+   "ok": true,
+   "observed": "Try: qa5-hist-12091215"
+  },
+  {
+   "step": "4",
+   "name": "the Chats list has \"Try: qa5-hist-12091215\"",
+   "ok": true,
+   "observed": "items: 1"
+  },
+  {
+   "step": "5",
+   "name": "the Try chat opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/10"
+  },
+  {
+   "step": "5",
+   "name": "the question with the tag is shown",
+   "ok": false,
+   "observed": "Chats\nTry: qa5-hist-12091215\n\nHello, Maryna!\n\nWhat can I do for you today?\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the reply with the seal is shown",
+   "ok": false,
+   "observed": "Chats\nTry: qa5-hist-12091215\n\nHello, Maryna!\n\nWhat can I do for you today?\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "6",
+   "name": "the reply names the tag",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "chat menu",
+   "ok": true,
+   "info": true,
+   "observed": "Open | Pin | Rename | Move to folder… | Duplicate | Fork | Save as team… | Export | Playback | Share by link | Copy Link | Archive | Delete…"
+  },
+  {
+   "step": "7",
+   "name": "chat tabs",
+   "ok": true,
+   "info": true,
+   "observed": "Conversation"
+  },
+  {
+   "step": "7",
+   "name": "NOT PRESENT by design: the run has no Analytics action",
+   "ok": true,
+   "observed": "Open, Pin, Rename, Move to folder…, Duplicate, Fork, Save as team…, Export, Playback, Share by link, Copy Link, Archive, Delete…"
+  },
+  {
+   "step": "7",
+   "name": "NOT PRESENT by design: no Costs/Tokens/Health tabs for the run",
+   "ok": true,
+   "observed": "Conversation"
+  },
+  {
+   "step": "8",
+   "name": "NOT PRESENT by design: no per-run Export to Excel",
+   "ok": true,
+   "observed": "buttons: 0"
+  },
+  {
+   "step": "8",
+   "name": "nearest equivalent: project Analytics Export to Excel visible (docs promise it)",
+   "ok": true,
+   "info": true,
+   "observed": "false"
+  },
+  {
+   "step": "9",
+   "name": "analytics tabs",
+   "ok": true,
+   "info": true,
+   "observed": "Overview | Costs | Tokens | Agents | Tools | Users | Health | Guide"
+  },
+  {
+   "step": "9",
+   "name": "control: the Agents tab exists",
+   "ok": true,
+   "observed": "Overview, Costs, Tokens, Agents, Tools, Users, Health, Guide"
+  },
+  {
+   "step": "9",
+   "name": "NOT PRESENT (no decision found): no Skills tab",
+   "ok": true,
+   "observed": "Overview, Costs, Tokens, Agents, Tools, Users, Health, Guide"
+  },
+  {
+   "step": "10",
+   "name": "costs mentions the skill",
+   "ok": true,
+   "info": true,
+   "observed": "false"
+  },
+  {
+   "step": "10",
+   "name": "NOT PRESENT: no per-skill row or details in Analytics",
+   "ok": true,
+   "observed": "qa5-hist-12091215"
+  },
+  {
+   "step": "10",
+   "name": "control: the Costs tab renders (figures or its no-price notice)",
+   "ok": true,
+   "observed": "Settings\nSettings\nPROJECT\nGeneral\nAI Providers\nProject Context\nSecrets\nWebhooks\nAgent workforce\nHTTP actions\nAnalytics\nUsage\nPERSONAL\nProfile\nPreferences\nAI Per"
+  },
+  {
+   "step": "11",
+   "name": "the chat disappears from the list",
+   "ok": true,
+   "observed": "items: 0"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-hist-12091215": {
+   "kind": "skill",
+   "id": "30",
+   "versions": [
+    {
+     "name": "base",
+     "id": "34"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-007",
+ "slug": "look-back",
+ "n": 7,
+ "title": "Look back at what a skill did",
+ "priority": "1",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-08",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-09 (elitea-platform main 027bc175) · round scope: **J7 = UJ-SKILL-007 only**",
+  "report": "reports/skill/2026-12-08-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-09T13:19Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-007-look-back.md",
+ "assets": [
+  "UJ-SKILL-007-0.png",
+  "UJ-SKILL-007-1-history-route.png",
+  "UJ-SKILL-007-1-row-actions.png",
+  "UJ-SKILL-007-1.png",
+  "UJ-SKILL-007-10.png",
+  "UJ-SKILL-007-11.png",
+  "UJ-SKILL-007-2-reply.png",
+  "UJ-SKILL-007-2.png",
+  "UJ-SKILL-007-3-search.png",
+  "UJ-SKILL-007-3.png",
+  "UJ-SKILL-007-4-list.png",
+  "UJ-SKILL-007-4.png",
+  "UJ-SKILL-007-5-reopened.png",
+  "UJ-SKILL-007-5.png",
+  "UJ-SKILL-007-6-reply.png",
+  "UJ-SKILL-007-6.png",
+  "UJ-SKILL-007-7-chat-menu.png",
+  "UJ-SKILL-007-7.png",
+  "UJ-SKILL-007-8-analytics.png",
+  "UJ-SKILL-007-8.png",
+  "UJ-SKILL-007-9-agents-tab.png",
+  "UJ-SKILL-007-9.png",
+  "UJ-SKILL-007-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-0.png",
+  "UJ-SKILL-007-1-history-route.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-1-history-route.png",
+  "UJ-SKILL-007-1-row-actions.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-1-row-actions.png",
+  "UJ-SKILL-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-1.png",
+  "UJ-SKILL-007-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-10.png",
+  "UJ-SKILL-007-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-11.png",
+  "UJ-SKILL-007-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-2-reply.png",
+  "UJ-SKILL-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-2.png",
+  "UJ-SKILL-007-3-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-3-search.png",
+  "UJ-SKILL-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-3.png",
+  "UJ-SKILL-007-4-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-4-list.png",
+  "UJ-SKILL-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-4.png",
+  "UJ-SKILL-007-5-reopened.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-5-reopened.png",
+  "UJ-SKILL-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-5.png",
+  "UJ-SKILL-007-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-6-reply.png",
+  "UJ-SKILL-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-6.png",
+  "UJ-SKILL-007-7-chat-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-7-chat-menu.png",
+  "UJ-SKILL-007-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-7.png",
+  "UJ-SKILL-007-8-analytics.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-8-analytics.png",
+  "UJ-SKILL-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-8.png",
+  "UJ-SKILL-007-9-agents-tab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-9-agents-tab.png",
+  "UJ-SKILL-007-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-9.png",
+  "UJ-SKILL-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-007-KNOWN.webm"
+ }
+}
