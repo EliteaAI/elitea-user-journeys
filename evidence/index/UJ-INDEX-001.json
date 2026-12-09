@@ -1,0 +1,170 @@
+{
+ "spec": "specs/index/journeys/UJ-INDEX-001-create-index.js",
+ "run": "12091613",
+ "base": "https://demo.elitea.ai",
+ "project": "17",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "141349",
+   "shot": "evidence/j1-0.png",
+   "ms": 4440
+  },
+  {
+   "n": "1",
+   "title": "Toolkit → Indexes → Add index",
+   "ok": true,
+   "at": "141353",
+   "shot": "evidence/j1-1.png",
+   "ms": 9782
+  },
+  {
+   "n": "2",
+   "title": "Type name, click Index",
+   "ok": true,
+   "at": "141403",
+   "shot": "evidence/j1-2.png",
+   "ms": 8819
+  },
+  {
+   "n": "3",
+   "title": "Wait for completion",
+   "ok": true,
+   "at": "141412",
+   "shot": "evidence/j1-3.png",
+   "ms": 9263
+  },
+  {
+   "n": "4",
+   "title": "Name length: type 40 chars",
+   "ok": true,
+   "at": "141421",
+   "shot": "evidence/j1-4.png",
+   "ms": 5291
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "upload statuses",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "1",
+   "name": "New Index form is shown",
+   "ok": true,
+   "observed": "heading New Index"
+  },
+  {
+   "step": "1",
+   "name": "Index button disabled until a name is entered",
+   "ok": true,
+   "observed": "Index disabled"
+  },
+  {
+   "step": "2",
+   "name": "Index button enabled after name",
+   "ok": true,
+   "observed": "qa5-j1-12091613"
+  },
+  {
+   "step": "2",
+   "name": "index card appears with its name",
+   "ok": true,
+   "observed": "qa5-j1-12091613"
+  },
+  {
+   "step": "2",
+   "name": "an in-progress state is shown",
+   "ok": true,
+   "observed": "In Progress"
+  },
+  {
+   "step": "3",
+   "name": "run left the In Progress state",
+   "ok": true,
+   "observed": "In Progress nodes: 0"
+  },
+  {
+   "step": "3",
+   "name": "card shows 2 files indexed",
+   "ok": true,
+   "observed": "counter=\"0 / 2\""
+  },
+  {
+   "step": "3",
+   "name": "card shows 1 file skipped",
+   "ok": true,
+   "observed": "skipped=\"1\""
+  },
+  {
+   "step": "3",
+   "name": "page text",
+   "ok": true,
+   "info": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12091613 Configuration Indexes Save Cancel INDEXES qa5-j1-12091613 09.12.2026 0 / 2 1 qa5-j1-12091613 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] Query * Reranker 1 {} Reranking Config 1 {} Search Top Run GPT-5.6-Terra Assistant Welcome! Configure sear"
+  },
+  {
+   "step": "4",
+   "name": "field stops at 32 characters",
+   "ok": true,
+   "observed": "length 32"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-idx-tk-12091613": {
+   "kind": "toolkit",
+   "id": "14",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-INDEX-001",
+ "slug": "create-index",
+ "n": 1,
+ "title": "Create an index and see it complete",
+ "priority": "1",
+ "area": "index",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "Sshchornyi",
+  "build": "not shown in the UI",
+  "report": "reports/index/2026-12-09-Sshchornyi.md",
+  "kind": "round",
+  "at": "2026-12-09T16:09Z"
+ },
+ "journey_doc": "journeys/index/UJ-INDEX-001-create-index.md",
+ "assets": [
+  "UJ-INDEX-001-0.png",
+  "UJ-INDEX-001-1.png",
+  "UJ-INDEX-001-2.png",
+  "UJ-INDEX-001-3.png",
+  "UJ-INDEX-001-4.png",
+  "UJ-INDEX-001-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-INDEX-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-0.png",
+  "UJ-INDEX-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-1.png",
+  "UJ-INDEX-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-2.png",
+  "UJ-INDEX-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-3.png",
+  "UJ-INDEX-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-4.png",
+  "UJ-INDEX-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-001-PASS.webm"
+ }
+}
