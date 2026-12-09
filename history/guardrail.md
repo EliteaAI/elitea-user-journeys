@@ -1,0 +1,9 @@
+# guardrail: run history
+
+Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; one page per journey under [`guardrail/`](guardrail/). Only the latest run's video and screenshots are kept (Release `evidence-guardrail`); older runs keep their verdicts and reports here.
+
+| Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09 13:11 UTC | round | [UJ-GUARDRAIL-003](guardrail/UJ-GUARDRAIL-003.md) | block-with-comment | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12091507` | PASS (run 12091507) | Corresponds to Old app | — | [report](../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-09 13:11 UTC | round | [UJ-GUARDRAIL-001](guardrail/UJ-GUARDRAIL-001.md) | authorize-sensitive-tool | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12091420` | PASS (run 12091420) | Corresponds to Old app | — | [report](../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-09 13:11 UTC | round | [UJ-GUARDRAIL-002](guardrail/UJ-GUARDRAIL-002.md) | block-sensitive-tool | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12091357` | PASS | Corresponds to Old app | — | [report](../reports/guardrail/2026-12-09-dzianisslava.md) |
