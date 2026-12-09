@@ -1,8 +1,8 @@
 # agent: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (AksanaBakovets) on
-https://demo.elitea.ai project 18.
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-08 (aliaksandr-valadzko) on
+https://demo.elitea.ai project 15.
 
 ## Layout
 
@@ -24,7 +24,7 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-002   # → evidence/UJ-AGENT-002-<VERDICT>.webm, UJ-AGENT-002-<step>.png, UJ-AGENT-002.json
+   ./run.sh UJ-AGENT-001   # → evidence/UJ-AGENT-001-<VERDICT>.webm, UJ-AGENT-001-<step>.png, UJ-AGENT-001.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -49,11 +49,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
-| [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) | Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline | 1 | [`UJ-AGENT-002-delegate-subagent.js`](journeys/UJ-AGENT-002-delegate-subagent.js) | `./run.sh UJ-AGENT-002` | [evidence](../../evidence/agent/UJ-AGENT-002.md) |
+| [UJ-AGENT-001](../../journeys/agent/UJ-AGENT-001-build-prove-version.md) | Build an agent, prove it, evolve it safely | 1 | [`UJ-AGENT-001-build-prove-version.js`](journeys/UJ-AGENT-001-build-prove-version.js) | `./run.sh UJ-AGENT-001` | [evidence](../../evidence/agent/UJ-AGENT-001.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
-| [`ctrl-d2-llm-pipeline.js`](controls/ctrl-d2-llm-pipeline.js) | `./run.sh ctrl-d2-llm-pipeline` |
-| [`ctrl-pipeline-direct.js`](controls/ctrl-pipeline-direct.js) | `./run.sh ctrl-pipeline-direct` |
+| [`ctrl-set-default.js`](controls/ctrl-set-default.js) | `./run.sh ctrl-set-default` |
