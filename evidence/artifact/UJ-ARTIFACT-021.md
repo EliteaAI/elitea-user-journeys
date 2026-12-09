@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-021 — Open every supported kind of file: latest run
 
-**KNOWN** · run `12081006` · published 2026-12-08 07:17 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **KNOWN (D4, D7, D15, D16, D17)** · old app **WORKS** · priority 2
+**KNOWN** · run `12091018` · published 2026-12-09 07:37 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-08-0717-dzianisslava-rerun.md](../../reports/artifact/2026-12-08-0717-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-021-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -131,6 +131,18 @@ Known defects: **D15** reproduced · **D16** reproduced · **D17** reproduced ·
 - ✘ .gitignore: the Type column says "Git Ignore" `[D18]` → "Unknown"
 - ℹ .gitignore observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
 - ✔ .gitignore: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✘ .env: the Type column says "Environment" `[D18]` → "Unknown"
+- ℹ .env observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✔ .env: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✘ .dockerignore: the Type column says "Docker Ignore" `[D18]` → "Unknown"
+- ℹ .dockerignore observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✔ .dockerignore: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✘ .editorconfig: the Type column says "Editor Config" `[D18]` → "Unknown"
+- ℹ .editorconfig observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✔ .editorconfig: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✘ .npmrc: the Type column says "NPM Config" `[D18]` → "Unknown"
+- ℹ .npmrc observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✔ .npmrc: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
 - ℹ a.xml was refused by the server → "a.xml:403"
 
 ![UJ-ARTIFACT-021-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-4.png)

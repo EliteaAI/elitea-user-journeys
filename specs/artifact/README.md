@@ -31,6 +31,20 @@ https://demo.elitea.ai project 35.
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
 defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
 
+## Publish a re-run
+
+A re-run (regression check, or retest after a fix) can be published by anyone, not only the round's QA. From the
+`elitea-ng` skills folder (`.claude/skills/elitea-ng/`), with `QA_ID` in `~/.config/elitea-ng/env`:
+
+```bash
+python3 _shared/scripts/publish.py --rerun <this folder> [--reason regression|retest] [--note "…"] --dry-run
+python3 _shared/scripts/publish.py --rerun <this folder> [--reason retest]       # after looking at the screenshots
+```
+
+It publishes only the journeys whose `evidence/<ID>.json` has a new run stamp (ENV/LOGIN runs are skipped), through a
+PR: their latest evidence, a history row each (`kind: rerun`), a short report `reports/artifact/<date-time>-<qa>-rerun.md`
+and the regenerated indexes. Journey docs and specs are not changed. `evidence/` here is ignored by git.
+
 ## Journeys
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
@@ -51,4 +65,8 @@ defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect p
 | [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.md) | Chat output becomes an artifact | 2 | [`UJ-ARTIFACT-014-chat-output.js`](journeys/UJ-ARTIFACT-014-chat-output.js) | `./run.sh UJ-ARTIFACT-014` | [evidence](../../evidence/artifact/UJ-ARTIFACT-014.md) |
 | [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.md) | Agent works with files through the other Artifact tools | 2 | [`UJ-ARTIFACT-015-agent-tools.js`](journeys/UJ-ARTIFACT-015-agent-tools.js) | `./run.sh UJ-ARTIFACT-015` | [evidence](../../evidence/artifact/UJ-ARTIFACT-015.md) |
 | [UJ-ARTIFACT-016](../../journeys/artifact/UJ-ARTIFACT-016-confluence-attach.md) | Send a stored file to Confluence | 3 | [`UJ-ARTIFACT-016-confluence-attach.js`](journeys/UJ-ARTIFACT-016-confluence-attach.js) | `./run.sh UJ-ARTIFACT-016` | [evidence](../../evidence/artifact/UJ-ARTIFACT-016.md) |
+| [UJ-ARTIFACT-017](../../journeys/artifact/UJ-ARTIFACT-017-index-search.md) | Index a bucket and search it (Indexes tab, reindex, search from the index page and from a chat) | 2 | [`UJ-ARTIFACT-017-index-search.js`](journeys/UJ-ARTIFACT-017-index-search.js) | `./run.sh UJ-ARTIFACT-017` | [evidence](../../evidence/artifact/UJ-ARTIFACT-017.md) |
 | [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) | Resolve upload conflicts (cancel, close, Skip, Keep both) | 1 | [`UJ-ARTIFACT-018-upload-conflicts.js`](journeys/UJ-ARTIFACT-018-upload-conflicts.js) | `./run.sh UJ-ARTIFACT-018` | [evidence](../../evidence/artifact/UJ-ARTIFACT-018.md) |
+| [UJ-ARTIFACT-019](../../journeys/artifact/UJ-ARTIFACT-019-take-out-delete.md) | Take files out and delete them (every route) | 1 | [`UJ-ARTIFACT-019-take-out-delete.js`](journeys/UJ-ARTIFACT-019-take-out-delete.js) | `./run.sh UJ-ARTIFACT-019` | [evidence](../../evidence/artifact/UJ-ARTIFACT-019.md) |
+| [UJ-ARTIFACT-020](../../journeys/artifact/UJ-ARTIFACT-020-toolkit-form.md) | Create an Artifact toolkit in the UI | 2 | [`UJ-ARTIFACT-020-toolkit-form.js`](journeys/UJ-ARTIFACT-020-toolkit-form.js) | `./run.sh UJ-ARTIFACT-020` | [evidence](../../evidence/artifact/UJ-ARTIFACT-020.md) |
+| [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) | Open every supported kind of file | 2 | [`UJ-ARTIFACT-021-file-types.js`](journeys/UJ-ARTIFACT-021-file-types.js) | `./run.sh UJ-ARTIFACT-021` | [evidence](../../evidence/artifact/UJ-ARTIFACT-021.md) |

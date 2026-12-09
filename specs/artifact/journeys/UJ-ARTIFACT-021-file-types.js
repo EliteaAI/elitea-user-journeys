@@ -7,11 +7,11 @@
 //           round.env or RUN_BASE / RUN_PID / RUN_SESSION; every name is created at run time (fresh() adds the run stamp) and
 //           deleted at the end. The session must be logged in (./envcheck.sh) as a user who may create things in that project.
 // Needs:    a project where you may create and delete artifact buckets; English UI; personal or team project both work
-// Fixtures: bucket qa5-kinds-<run> with 64 files (small ones, one or two per type, and big ones of about 2.2 MB) (created over the API, deleted at the end)
+// Fixtures: bucket qa5-kinds-<run> with 68 files (small ones, one or two per type, and big ones of about 2.2 MB) (created over the API, deleted at the end)
 // Known:    D7 (step 0): the demo gateway answers 403 to a small HTML, XML or SVG file (tags in the body); the old app stores them.
 //           D4 (step 3): Mermaid Rendered shows only the source. D16 (steps 7, 9): .docx, .doc and a big .docx open as "Preview unavailable" (the old app shows the text).
 //           D15 (steps 8, 9): rows of types that cannot be previewed (xlsx, zip, tar, gz, rar, 7z, mp3, mp4, pptx, a file over 2 MB) still show a preview icon.
-//           D17 (step 1): a file named README opens as code (the old app renders it). D18 (step 4): the Type of .gitignore is "Unknown" (the old app says "Git Ignore").
+//           D17 (step 1): a file named README opens as code (the old app renders it). D18 (step 4): the Type of a file that starts with a dot (.gitignore, .env, .dockerignore, .editorconfig, .npmrc) is "Unknown" (the old app names each: Git Ignore, Environment, Docker Ignore, Editor Config, NPM Config).
 // Evidence: evidence/j21-<VERDICT>.webm · evidence/j21-<step>.png · evidence/j21.json
 
 const BUCKET = fresh('qa5-kinds');
@@ -39,7 +39,7 @@ const FILES = [
   B('a.ico', GIF, 'image/x-icon'), B('a.tiff', GIF, 'image/tiff'), B('a.avif', GIF, 'image/avif'), B('a.apng', PNG, 'image/apng'), B('a.jpeg', JPG, 'image/jpeg'),
   T('a.markdown', '# Title\n\nbold **x**\n', 'text/markdown'), T('a.mermaid', 'graph TD\n  A-->B\n'), B('a.doc', DOCX, 'application/msword'),
   T('a.jsonl', '{"a":1}\n'), T('a.ndjson', '{"a":1}\n'), T('a.rst', 'Title\n=====\n'), T('a.proto', 'syntax = "proto3";\n'), T('a.diff', '--- a\n+++ b\n'),
-  T('A.TXT', 'upper qa5\n'), T('my.notes.v2.md', '# Notes\n\nbold **x**\n', 'text/markdown'), T('Makefile', 'all:\n\techo qa5\n'), T('LICENSE', 'MIT qa5\n'), T('.gitignore', 'node_modules\n'),
+  T('A.TXT', 'upper qa5\n'), T('my.notes.v2.md', '# Notes\n\nbold **x**\n', 'text/markdown'), T('Makefile', 'all:\n\techo qa5\n'), T('LICENSE', 'MIT qa5\n'), T('.gitignore', 'node_modules\n'), T('.env', 'QA5=1\n'), T('.dockerignore', 'node_modules\n'), T('.editorconfig', 'root = true\n'), T('.npmrc', 'save-exact=true\n'),
   T('a.tar', 'qa5 not a tar', 'application/x-tar'), T('a.gz', 'qa5 not a gz', 'application/gzip'), T('a.rar', 'qa5 not a rar', 'application/vnd.rar'), T('a.7z', 'qa5 not a 7z', 'application/x-7z-compressed'),
   T('big.csv', 'name,qty\n' + ('apple,3\n').repeat(300000), 'text/csv'), T('big.md', ('# qa5 big line\n').repeat(150000), 'text/markdown'),
   B('big.png', PNG, 'image/png', 2300000), T('big.pdf', PDF + ' '.repeat(2200000), 'application/pdf'), B('big.docx', DOCX, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 2300000),
@@ -81,7 +81,7 @@ const skipRefused = n => { if (refused.some(r => r.startsWith(n + ':'))) { info(
 const TYPE = {
   'a.md': 'Markdown', 'a.markdown': 'Markdown', 'my.notes.v2.md': 'Markdown', 'e.md': '', README: 'Unknown', 'a.csv': 'CSV', 'a.tsv': 'TSV', 'a.mmd': 'Mermaid Diagram', 'a.mermaid': 'Mermaid Diagram',
   'a.txt': 'Text', 'A.TXT': 'Text', 'a.json': 'JSON', 'a.py': 'Python', 'a.js': 'JavaScript', 'a.ts': 'TypeScript', 'a.java': 'Java', 'a.go': 'Go', 'a.sh': 'Shell Script', 'a.yaml': 'YAML', 'a.sql': 'SQL',
-  'a.log': 'Log File', 'a.css': 'CSS', 'a.toml': 'TOML', 'a.ini': 'INI', Dockerfile: 'Unknown', Makefile: 'Unknown', LICENSE: 'Unknown', '.gitignore': 'Git Ignore', 'a.jsonl': 'JSON Lines', 'a.ndjson': 'Newline Delimited JSON',
+  'a.log': 'Log File', 'a.css': 'CSS', 'a.toml': 'TOML', 'a.ini': 'INI', Dockerfile: 'Unknown', Makefile: 'Unknown', LICENSE: 'Unknown', '.gitignore': 'Git Ignore', '.env': 'Environment', '.dockerignore': 'Docker Ignore', '.editorconfig': 'Editor Config', '.npmrc': 'NPM Config', 'a.jsonl': 'JSON Lines', 'a.ndjson': 'Newline Delimited JSON',
   'a.rst': 'reStructuredText', 'a.proto': 'Protocol Buffer', 'a.diff': 'Diff File', 'a.html': 'HTML', 'a.xml': 'XML', 'a.svg': 'SVG',
   'a.png': 'PNG Image', 'a.gif': 'GIF Image', 'a.jpg': 'JPEG Image', 'a.jpeg': 'JPEG Image', 'a.webp': 'WebP Image', 'a.bmp': 'BMP Image', 'a.ico': 'Icon', 'a.tiff': 'TIFF', 'a.avif': 'AVIF', 'a.apng': 'APNG',
   'a.pdf': 'PDF Document', 'a.docx': 'Word Document', 'a.doc': 'Word Document', 'a.xlsx': 'Excel Spreadsheet', 'a.zip': 'ZIP Archive', 'a.mp3': 'MP3 Audio', 'a.mp4': 'MP4 Video', 'a.pptx': 'PowerPoint',
@@ -89,7 +89,7 @@ const TYPE = {
   'big.txt': 'Text', 'big.csv': 'CSV', 'big.md': 'Markdown', 'big.png': 'PNG Image', 'big.pdf': 'PDF Document', 'big.docx': 'Word Document',
 };
 const typeOf = name => page.evaluate(nm => { const L = document.body.innerText.split('\n').map(x => x.trim()); for (let i = 0; i < L.length - 2; i++) if (L[i] === nm && /^\d+(\.\d+)? ?(B|KB|MB|GB)$/.test(L[i + 2])) return L[i + 1]; return ''; }, name);
-async function checkType(n) { if (n in TYPE) await expect(`${n}: the Type column says "${TYPE[n] || '(empty)'}"`, (await typeOf(n)) === TYPE[n], await typeOf(n), { defect: n === '.gitignore' ? 'D18' : undefined }); }
+async function checkType(n) { if (n in TYPE) await expect(`${n}: the Type column says "${TYPE[n] || '(empty)'}"`, (await typeOf(n)) === TYPE[n], await typeOf(n), { defect: n.startsWith('.') ? 'D18' : undefined }); }
 
 const CHECKS = {
   rendered: d => d.modes.length === 2 && !d.editor || d.modes.some(m => /rendered|preview/i.test(m)),
@@ -149,7 +149,7 @@ try {
   await step(2, 'CSV and TSV open as a table', async () => { await previewGroup('table', ['a.csv', 'a.tsv'], 'a table with the data'); });
   await step(3, 'Mermaid files open as a diagram', async () => { await previewGroup('diagram', ['a.mmd', 'a.mermaid'], 'a drawn diagram', { 'a.mmd': 'D4', 'a.mermaid': 'D4' }); });
   await step(4, 'Text and code files open in the editor', async () => {
-    await previewGroup('code', ['a.txt', 'A.TXT', 'a.json', 'a.jsonl', 'a.ndjson', 'a.py', 'a.js', 'a.ts', 'a.java', 'a.go', 'a.sh', 'a.yaml', 'a.sql', 'a.log', 'a.css', 'a.toml', 'a.ini', 'a.rst', 'a.proto', 'a.diff', 'Dockerfile', 'Makefile', 'LICENSE', '.gitignore', 'a.xml'], 'the source in an editor');
+    await previewGroup('code', ['a.txt', 'A.TXT', 'a.json', 'a.jsonl', 'a.ndjson', 'a.py', 'a.js', 'a.ts', 'a.java', 'a.go', 'a.sh', 'a.yaml', 'a.sql', 'a.log', 'a.css', 'a.toml', 'a.ini', 'a.rst', 'a.proto', 'a.diff', 'Dockerfile', 'Makefile', 'LICENSE', '.gitignore', '.env', '.dockerignore', '.editorconfig', '.npmrc', 'a.xml'], 'the source in an editor');
   });
   await step(5, 'HTML opens rendered', async () => { await previewGroup('rendered', ['a.html'], 'a rendered view with two modes'); });
   await step(6, 'Images open as pictures', async () => { await previewGroup('image', ['a.png', 'a.apng', 'a.gif', 'a.jpg', 'a.jpeg', 'a.webp', 'a.bmp', 'a.ico', 'a.tiff', 'a.avif', 'a.svg'], 'the picture'); });
