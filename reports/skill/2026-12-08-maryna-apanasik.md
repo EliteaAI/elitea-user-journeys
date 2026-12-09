@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Seal: HIST-BASE-<run>`) and a tag in the question (`qa5Ask1-<run>`), so the UI reply proves which text the product applied.
 
 QA: maryna-apanasik · started 2026-12-08 · Build: demo.elitea.ai as of 2026-12-09 (elitea-platform main 027bc175) · round scope: **J7 = UJ-SKILL-007 only**
-Filed: not yet
+Filed: D1 → evidence comment on elitea-ng/elitea-platform#3360 (2026-12-09, https://github.com/elitea-ng/elitea-platform/issues/3360#issuecomment-7553587692); no new issue
 
 ## Verdicts
 
@@ -98,8 +98,10 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Old app (dev.elitea.ai project 824): skill `qa5-hist-12091108` (id 7, base + v2, 4 runs) is kept as Run History
   evidence.
 
-Nothing filed. Tracker: elitea-ng/elitea-platform only. D1 already exists as #3360 → proposed: a comment with J7
-evidence on #3360 (file-ng-bug rule 11), after the user's yes.
+No new issue filed. Tracker: elitea-ng/elitea-platform only. D1 already exists as #3360, so the J7 evidence (control,
+failure, v1 reference, video) was added as a comment on it (file-ng-bug rule 11, 2026-12-09):
+https://github.com/elitea-ng/elitea-platform/issues/3360#issuecomment-7553587692. The tracker links bugs to journeys
+from the issue body only, so the Related NG Bugs column of UJ-SKILL-007 stays empty until #3360's body names the journey.
 
 ## Skill feedback
 
