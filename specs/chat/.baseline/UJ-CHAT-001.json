@@ -1,0 +1,137 @@
+{
+ "spec": "j1-keep-talking-to-a-model.js",
+ "checks": [
+  {
+   "step": null,
+   "name": "an automatic continuation does not show raw <run_brief> prompt markup in a user bubble",
+   "cond": "texts.every(t => !/<\\s*\\/?\\s*run_brief\\s*>/.test(t))",
+   "defect": "D2"
+  },
+  {
+   "step": "1",
+   "name": "composer is empty",
+   "cond": "(await loc('composer').inputValue()) === ''",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "no messages in the new chat",
+   "cond": "(await loc('userMsgs').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "model chip shows the project default model",
+   "cond": "!!shown && shown !== 'None' && (!defaultModel || shown === defaultModel)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a live run is shown while the reply is produced (Stop button)",
+   "cond": "sawStop",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply text appears progressively (streamed)",
+   "cond": "grew",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply ends with this run\\'s marker",
+   "cond": "r.text.includes(MARK)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the chat is saved: URL is /chat/<id>",
+   "cond": "!!convId",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the composer is empty and usable again",
+   "cond": "(await loc('composer').inputValue()) === '' && await loc('composer').isEditable()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the follow-up reply recalls the name from the first reply (conversation context)",
+   "cond": "r.text.includes(CODE)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "both of my messages are in the transcript",
+   "cond": "(await loc('typedMsgs').count()) === 2",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the conversation has a row in the Chats list (Today)",
+   "cond": "await row.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the row has an automatic name (not empty, not \"New Chat\")",
+   "cond": "!!name && name !== 'New Chat'",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the chat is retitled from its first exchange (not left as the cut of the first message)",
+   "cond": "!!titled && titled !== CUT",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "URL still points at the same chat",
+   "cond": "chatId() === convId",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "both of my messages are shown after reload",
+   "cond": "(await loc('typedMsgs').count()) === 2",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the first reply with its marker is shown after reload",
+   "cond": "a.some(t => t.includes(MARK))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the follow-up reply is shown after reload",
+   "cond": "(a[a.length - 1] || '').includes(CODE)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "left the conversation (blank new chat)",
+   "cond": "(await loc('userMsgs').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the row keeps its name",
+   "cond": "!!name && name === nameBefore",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the selected row opens the same chat",
+   "cond": "chatId() === convId",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the history is back: first reply with marker, follow-up with the name",
+   "cond": "a.some(t => t.includes(MARK)) && (a[a.length - 1] || '').includes(CODE)",
+   "defect": null
+  }
+ ]
+}
