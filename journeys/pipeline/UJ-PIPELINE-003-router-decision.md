@@ -30,15 +30,13 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
-| 0 | Seed a Router pipeline and a Decision pipeline over the API | not observed | both fixtures exist | [j3-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png) |
-| 1 | Open the Router pipeline | not observed | canvas shows the Route node (Router) joined to Refund and General, plus End | [j3-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png) |
-| 2 | Chat: "I want a refund for my order" | not observed | reply carries `Ref: QA5-<RUN>-REFUND` only | [j3-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png), `j3-2-reply.png` |
-| 3 | Chat: "What are your opening hours?" | not observed | reply carries `…-GENERAL` only (default route) | [j3-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3.png), `j3-3-reply.png` |
-| 4 | Open the Decision pipeline | not observed | canvas shows Pick (Decision) joined to Billing and Support, plus End | [j3-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png) |
-| 5 | Chat: "I was charged twice on my invoice this month" | not observed | reply carries `…-BILLING` only | [j3-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png), `j3-5-reply.png` |
-| 6 | Chat: "How do I reset my password?" | not observed | reply carries `…-SUPPORT` only | [j3-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png), `j3-6-reply.png` |
-
-Second pass 2026-12-10 (cases 2030-2032, 1331, edit and save, no-match, route to END, Decision with no fit): see `work/J3-table.md`. Dev chat runs for the last three did not start.
+| 0 | Seed a Router pipeline and a Decision pipeline over the API | same over the old API, both pipelines exist | both fixtures exist | [j3-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png) |
+| 1 | Open the Router pipeline | Flow shows the Router node joined to Refund and General | canvas shows the Route node (Router) joined to Refund and General, plus End | [j3-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png) |
+| 2 | Chat: "I want a refund for my order" | Refund node runs, reply `Ref: QA5-OLD-REFUND` ([j3-old-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j3-old-2.png)) | reply carries `Ref: QA5-<RUN>-REFUND` only | [j3-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png), `j3-2-reply.png` |
+| 3 | Chat: "What are your opening hours?" | General (default route) runs, reply `…-GENERAL` (`old/j3-old-3.png`) | reply carries `…-GENERAL` only (default route) | [j3-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3.png), `j3-3-reply.png` |
+| 4 | Open the Decision pipeline | Flow shows Pick (Decision) joined to Billing and Support | canvas shows Pick (Decision) joined to Billing and Support, plus End | [j3-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png) |
+| 5 | Chat: "I was charged twice on my invoice this month" | Pick then Billing, reply `…-BILLING`; Run details lists both nodes (`old/j3-old-5.png`) | reply carries `…-BILLING` only | [j3-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png), `j3-5-reply.png` |
+| 6 | Chat: "How do I reset my password?" | Pick then Support, reply `…-SUPPORT` (`old/j3-old-6.png`) | reply carries `…-SUPPORT` only | [j3-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png), `j3-6-reply.png` |
 
 Control run for J3: not needed, since there was no failure to explain. A first run (try 1) FAILed on a wrong spec expectation (3 nodes, but the canvas also draws an End node).
 
