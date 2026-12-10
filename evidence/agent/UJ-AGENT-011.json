@@ -1,0 +1,217 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-011-viewer-agent.js",
+ "run": "12110012",
+ "base": "https://demo.elitea.ai",
+ "project": "21",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Precondition: an agent with 2 versions visible in Viewer project 21",
+   "ok": true,
+   "at": "211219",
+   "shot": "evidence/j11-0.png",
+   "ms": 11101
+  },
+  {
+   "n": "1",
+   "title": "Open the agent as Viewer: no enabled Save / Save As Version / Discard",
+   "ok": false,
+   "at": "211231",
+   "shot": "evidence/j11-1.png",
+   "ms": 6237
+  },
+  {
+   "n": "2",
+   "title": "Action bar: no Edit with AI, no Delete / Publish; fields read-only",
+   "ok": false,
+   "at": "211237",
+   "shot": "evidence/j11-2.png",
+   "ms": 6244
+  },
+  {
+   "n": "3",
+   "title": "Switch the version dropdown to the other version",
+   "ok": true,
+   "at": "211243",
+   "shot": "evidence/j11-3.png",
+   "ms": 7116
+  },
+  {
+   "n": "4",
+   "title": "Chat with the agent",
+   "ok": true,
+   "at": "211250",
+   "shot": "evidence/j11-4.png",
+   "ms": 13276
+  },
+  {
+   "n": "5",
+   "title": "Try to edit the agent (name field) and save with Ctrl+S; reload shows the original",
+   "ok": false,
+   "at": "211303",
+   "shot": "evidence/j11-5.png",
+   "ms": 24227
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "18",
+    "to": "21"
+   }
+  },
+  {
+   "step": "0",
+   "name": "the project is the Viewer project (QA TEAM)",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/agents/all/53?name=QA+SDLC+Copilot"
+  },
+  {
+   "step": "0",
+   "name": "agent 53 opens for the Viewer",
+   "ok": true,
+   "observed": "QA SDLC Copilot"
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled",
+   "ok": true,
+   "observed": "save disabled"
+  },
+  {
+   "step": "1",
+   "name": "Save As Version is hidden or disabled",
+   "ok": false,
+   "observed": "count 1",
+   "defect": "D13"
+  },
+  {
+   "step": "1",
+   "name": "Cancel/Discard is hidden or disabled",
+   "ok": false,
+   "observed": "count 1",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "no Edit with AI",
+   "ok": false,
+   "observed": "count 1",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "no Delete",
+   "ok": false,
+   "observed": "count 1",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "name field is read-only",
+   "ok": false,
+   "observed": "readOnly/disabled=false",
+   "defect": "D14"
+  },
+  {
+   "step": "3",
+   "name": "the selector now shows V1",
+   "ok": true,
+   "observed": "base -> V1 – 07.12.2026"
+  },
+  {
+   "step": "4",
+   "name": "the agent answers the Viewer",
+   "ok": true,
+   "observed": "Hello—ready to help make quality risks visible and manageable."
+  },
+  {
+   "step": "5",
+   "name": "UI feedback after Save",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Failed to save your changes."
+   ]
+  },
+  {
+   "step": "5",
+   "name": "Save enabled after typing as Viewer",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "5",
+   "name": "the name field is read-only for a Viewer",
+   "ok": false,
+   "observed": "readOnly/disabled=false",
+   "defect": "D14"
+  },
+  {
+   "step": "5",
+   "name": "after reload the name is unchanged (server refused the save)",
+   "ok": true,
+   "observed": "name after reload: \"QA SDLC Copilot\""
+  }
+ ],
+ "defects": {
+  "D13": "reproduced",
+  "D14": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-011",
+ "slug": "viewer-agent",
+ "n": 11,
+ "title": "Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@72116ac62, 2026-12-10)",
+  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-10T21:45Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-011-viewer-agent.md",
+ "assets": [
+  "UJ-AGENT-011-0-agent.png",
+  "UJ-AGENT-011-0.png",
+  "UJ-AGENT-011-1.png",
+  "UJ-AGENT-011-2.png",
+  "UJ-AGENT-011-3-switched.png",
+  "UJ-AGENT-011-3.png",
+  "UJ-AGENT-011-4-reply.png",
+  "UJ-AGENT-011-4.png",
+  "UJ-AGENT-011-5-after-edit.png",
+  "UJ-AGENT-011-5.png",
+  "UJ-AGENT-011-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-011-0-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-0-agent.png",
+  "UJ-AGENT-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-0.png",
+  "UJ-AGENT-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-1.png",
+  "UJ-AGENT-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-2.png",
+  "UJ-AGENT-011-3-switched.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-3-switched.png",
+  "UJ-AGENT-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-3.png",
+  "UJ-AGENT-011-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-4-reply.png",
+  "UJ-AGENT-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-4.png",
+  "UJ-AGENT-011-5-after-edit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-5-after-edit.png",
+  "UJ-AGENT-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-5.png",
+  "UJ-AGENT-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-KNOWN.webm"
+ }
+}
