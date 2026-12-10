@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0205, 0204, 0203, 0198, 0197, 0196, 0201, 0202, 0200, 0199"
 written: "2026-12-10 AksanaBakovets"
-report: "reports/agent/2026-12-10-AksanaBakovets.md"
+report: "reports/agent/2026-12-10-AksanaBakovets-j4.md"
 ---
 
 # UJ-AGENT-004 — Release: publish an agent through validation, find it in the catalog, take it back

@@ -1,76 +1,69 @@
 > Published 2026-12-10 by AksanaBakovets. `evidence/…` and `old/…` below are the round's local files: the latest run of each journey is in [`evidence/agent/`](../../evidence/agent/) (one page per journey ID, screenshots inline), the files themselves in the Release `evidence-agent`.
 
-# agents — UJ-AGENT-004 on demo.elitea.ai (2026-12-09)
+# agents — UJ-AGENT-008 on demo.elitea.ai (2026-12-10)
 
-Scope: can a user publish an agent through the validation gate, find it in the Marketplace, chat with it as a consumer and unpublish it on the new platform (https://demo.elitea.ai, project 18), as TMS 0196–0205 describe? Journey: `JOURNEYS.md` J4 (UJ-AGENT-004). Fixtures over the API; every verdict observed in the UI from a recorded run of `specs/j4-publish-catalog-unpublish.js`.
+Scope: can a user let AI rewrite an agent's instructions, keep only the wanted suggestions, save, and see the test chat, a normal chat and a pipeline follow the saved text on the new platform (https://demo.elitea.ai, project 18), as TMS 2753-2758, 3950, 4722, 4726 describe? Journey: `JOURNEYS.md` J8 (UJ-AGENT-008). Fixtures over the API; every verdict observed in the UI from a recorded run of `specs/j8-edit-with-ai-runtime.js`.
 
-QA: AksanaBakovets · 2026-12-09 · Build: not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)
-Old app: walked up to **Continue** only (`old/j4-1.png`, `old/j4-2.png`); the old validator refused the PAT session, so steps 3–9 are judged against TMS 0196–0205.
-Filed: elitea-ng/elitea-platform #3438 (D9), #3439 (D8), 2026-12-09, type Bug; labels not set (filing account is read-only)
+QA: AksanaBakovets · 2026-12-10 · Build: not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)
+Old app: **not walked** for this journey; expectations come from the old docs, TMS and the old automation digest
+(`elitea-testing-public/test-specs/agents/_surface.md`), cited per step.
+Filed: nothing (no defects)
 
 ## Verdicts
 
 | # | Journey | Verdict | Business value delivered? | Run |
 |---|---|---|---|---|
-| J4 | UJ-AGENT-004 · Release: publish through validation, find it in the catalog, take it back | **PASS with defects** | **Yes.** The validation gate blocks an incomplete agent and lets the fixed one through, the listing appears in the Marketplace, a consumer in Viewer project 21 chats with it and gets the marker, and Unpublish removes it from the Marketplace. Two gaps around unpublishing: the publisher gets no confirmation (D8), and the consumer's old chat isn't marked unpublished and stays writable, so the next message fails with an error (D9, #3438) | `12092322` `KNOWN` |
+| J8 | UJ-AGENT-008 · Improve with AI: AI rewrites the instructions, keep what you want, every runtime follows the saved text | **PASS** | **Yes.** Edit with AI proposes MANGO instructions (Ref line kept) and a new description; restoring the old Description in the form keeps only the Instructions change; Cancel changes nothing; Apply → Save persists MANGO after reload with the Description unchanged; the test chat, a normal chat and the pipeline's agent node all answer "MANGO Hello!…". The old 3-step wizard with per-field ticks is now one editable review form (parity difference). | `12100910` `PASS` (retest; earlier `12100012`) · `evidence/j8-PASS.webm` |
 
 ## Evidence per journey
 
-**UJ-AGENT-004** — spec `specs/j4-publish-catalog-unpublish.js`, run `12091934` → `KNOWN` (D8, D9 reproduced; every untagged check passed); **retest run `12092322` → `KNOWN`** (same result: D8, D9 reproduced, every other check passed; this is the published run), video `evidence/j4-KNOWN.webm`, result `evidence/j4.json`
-- Step 0 → `QA5-pubbot-12091934` (agent 174, empty description, artifact toolkit attached, HTTP 201) and the control `QA5-pubok-12091934` (175, with a description) (`evidence/j4-0.png`).
-- Step 1 → ⋮ → **Publish** opens "Publish version" on **Preparation**. There's no Publish button in the action bar, which matches the old app's ⋮ → VERSION menu (`old/j4-1.png`), not TMS 0205 (`evidence/j4-1.png`).
-- Step 2 → with nothing set, Continue keeps the wizard on Preparation and names the three missing items (version name, category, terms). With all three set, Continue is enabled. Same as the old app (`old/j4-2.png`) (`evidence/j4-2-empty.png`, `j4-2.png`).
-- Step 3 → Validation **FAIL**. Critical issue: "no tags defined — add at least one relevant tag". The missing description is only a **warning** (parity difference below). Clicking Publish keeps the wizard on Validation with "cannot be published until validation passes", and nothing is published (`evidence/j4-3.png`).
-- Step 4 → a description and the tag `qa_parity` are typed in the editor and saved, and the wizard is reopened with a new version name. Validation is **WARN** (no critical issues) and Publish is enabled (`evidence/j4-4.png`).
-- Step 5 → Publish → the dialog closes with no error. The new version `qa5-v2-12091934` (187) is `published`. The published version still lists the artifact toolkit (info: the terms strip only credentials, and this toolkit has none) (`evidence/j4-5.png`).
-- Step 6 → `/marketplace?query=QA5-pubbot-12091934` shows the listing card (`evidence/j4-6.png`).
-- Step 7 → in Viewer project 21 (QA TEAM): card → **Try in chat** → "Who are you?" → the reply ends with `Ref: PUB-OK-12091934` (chat 220) (`evidence/j4-7.png`).
-- Step 8 → ⋮ offers **Unpublish**. After it, the Marketplace search no longer finds the agent (`evidence/j4-8.png`). **No notice** "This version is no longer published." appears (D8, `evidence/j4-8-notice.png`). Control in the same step: ⋮ → **Share version link** shows its notice "The link has been copied to the clipboard." (`evidence/j4-8-ctrl.png`), so the notice area works and the unpublish path loses it.
-- Step 9 → the Viewer chat reopens with both earlier messages and the marker. It has **no** unpublished notice and no participant warning, and the **composer is enabled** (D9, `evidence/j4-9.png`). A new message gets "This agent turn requires the current execution path." with "Details for support" (`evidence/j4-9-after.png`).
-- Step 10 (control) → `QA5-pubok-12091934` with a description: validation raises no description finding. Its only critical issue is the same "no tags defined", and Publish is enabled (`evidence/j4-10.png`). This confirms that step 3's block came from the **tags** and not from a validator that blocks everything.
-- Same user throughout (decision D-B): the Viewer project stands in for TMS 0199's User B.
-- Attempts: 8 (7 archived in `evidence/attempts/j4-try*`). Tries 1–3: spec fixes (Publish is clickable on FAIL, tags are the critical finding, the "Block Agent Publishing" guardrail was on and then turned off). Try 4: Unpublish appears only on the published version (the spec now selects it). Tries 5–6: D8/D9 reproduced before they were tagged. Try 7 `12091926`: **ENV**, the page reloaded itself during the step 4 save (blank screenshot, `envcheck` OK right after, nothing saved). The final run `12091934` was run with the user's FORCE=1 go-ahead.
+**UJ-AGENT-008** — spec `specs/j8-edit-with-ai-runtime.js`, **retest run `12100910` → `PASS`** (2026-12-10 09:1x, session `demo`; every check passed, the evidence files are from this run). Earlier: `12100852` PASS (video lost: another run.sh was active on the session), `12100012` PASS, `12091431` PASS, `12091424` FAIL (step 8: pipeline mapped chat_history too → "The execution input is invalid."; spec bug, mapping fixed).
+- Step 0 → agent `QA5-aiedit-12100910` (PINEAPPLE, `Ref: AIE-1-12100910`) and pipeline `qa5-aiedit-pipe-12100910` with one agent node calling it; relation HTTP 201 (`evidence/j8-0.png`).
+- Step 1 → Instructions show PINEAPPLE + Ref line; **Edit with AI** button shown (`evidence/j8-1.png`).
+- Step 2 → Generate draft is disabled until a request is typed; ~12 s later "Proposed changes": Instructions "Always start your answer with the word MANGO. Ref: AIE-1-12100910" (MANGO highlighted in the diff), new Description "QA5 agent for AI-assisted editing." (`evidence/j8-2.png`).
+- Step 3 → Description restored to "QA5 agent for Edit with AI" in the form; Instructions still MANGO (`evidence/j8-3.png`).
+- Step 4 → **Cancel** closes the dialog; editor still PINEAPPLE; Save stays disabled (`evidence/j8-4.png`).
+- Step 5 → second draft → Apply writes MANGO into the editor → Save → reload: MANGO + Ref kept, Description unchanged (`evidence/j8-5.png`).
+- Step 6 → test chat "Hello" → "MANGO Hello! …" (`evidence/j8-6.png`).
+- Step 7 → new chat with the agent (chat 95) → "MANGO Hello! …" (`evidence/j8-7.png`, `j8-7-reply.png`).
+- Step 8 → pipeline test chat "Hello" → agent node output "MANGO Hello! How can I help you today?" (`evidence/j8-8.png`, `j8-8-reply.png`).
+- Control (hand edit to KIWI) not run: no FAIL/PARTIAL, so no control needed (verdict-rules §control).
+- Attempts on 2026-12-10: run `12100004` FAILed at step 5 (Apply click timeout) because a parallel `./run.sh 7` drove the same `demo` browser session and opened the Compare versions modal over the page (`evidence/attempts/j8-try3-FAIL*`); re-run alone → PASS. Not a product defect.
+Fixtures (run `12100910`): agent 222 (version 239), pipeline 223 (version 240), chat 95. Run `12100852`: agent 216 (233), pipeline 217 (234), chat 89. Run `12100012`: agent 208 (223), pipeline 209 (224), chat 83.
 
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D9 | **Medium** · [#3438](https://github.com/elitea-ng/elitea-platform/issues/3438) | **After Unpublish, a consumer's existing chat isn't marked unpublished and stays writable. The next message fails with "This agent turn requires the current execution path."** Both reruns of the unpublish case reproduced it (runs 12091615, 12091934). History stays readable, as TMS 0199 expects. TMS 0199 also expects an "unpublished" notice and a disabled input. Root cause (corrected after a second code read, origin/main `f44045288`): the #972 fix sets `meta.version_withdrawn` on the participant server-side, but `enrichAgentParticipantPublication` looks the version up in the **conversation's** schema (`services/elitea-main/internal/infra/db/repos/conversations.go:201,300,437`), while a Marketplace participant points to the public project (`project_id: "1"`, `version_id: "10"`). The API returns `version_withdrawn: false` for chat 220. Unpublish also deletes the public copy (`eliteacore/catalog_mirror.go:177`). Regression of the closed #972 for Marketplace agents. (The client-side `isPubP` / build-time `PUBLIC_PROJECT_ID` path named first is only the fallback.) The error message names no cause either. Workaround: none for the consumer. They have to start a new chat with something else. | `./run.sh 4` step 9 (D9); `evidence/j4-9.png`, `evidence/j4-9-after.png` |
-| D8 | **Low** · [#3439](https://github.com/elitea-ng/elitea-platform/issues/3439) | **Unpublish shows no confirmation.** The version is unpublished (it's gone from the Marketplace), but "This version is no longer published." never appears. Both reruns reproduced it (runs 12091615, 12091934). Control: **Share version link** in the same menu shows its notice. Root cause: unpublish's `onSuccess: invalidate` (`features/agent-lifecycle/model/useEntityLifecycle.ts:151-154`) refetches the agent. While `isFetching` is true, `pages/agents/EditApplication.tsx:317` unmounts `EditApplicationActions`, so `EntityLifecycleControls` and its `notice` state (`EntityLifecycleControls.tsx:73,146`) are discarded before they render. The version is also renamed to `<name>-withdrawn-1`, and the user isn't told about that either. Publish probably loses its "published to the Catalog" notice the same way (not checked). | `./run.sh 4` step 8 (D8); `evidence/j4-8-notice.png`, control `evidence/j4-8-ctrl.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
 
 ## Repro
 
-`./run.sh 4` from this folder (log in to the `demo` browser session first; another env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`).
+`./run.sh 2` / `./run.sh 3` / `./run.sh 4` / `./run.sh 6` from this folder (log in to the `demo` browser session first; another env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`).
 How to re-run and read the result: `specs/README.md`. Verdicts: PASS · KNOWN (only defect-tagged checks failed) · FAIL · ENV · LOGIN.
 
 | N | Spec | Steps | Needs in the project | Known defects asserted | Last run |
 |---|---|---|---|---|---|
-| 4 | `specs/j4-publish-catalog-unpublish.js` | 0–10 (step 10 = control) | a default chat model; an artifact toolkit; Viewer project 21; admin guardrail "Block Agent Publishing" off | D8 (step 8), D9 (step 9) | `12092322` `KNOWN` |
+| 8 | `specs/j8-edit-with-ai-runtime.js` | 0–8 | a default chat model | — | `12100910` `PASS` |
 
 ## Parity differences (by design / docs, not defects)
 
-- **Publish validation rules** (J4): TMS 0197 makes a missing description a **critical** finding and disables Publish. The
-  new validator makes **missing tags** critical (`services/elitea-main/.../handler.go:2044`) and a short or missing
-  description a **warning** (`handler.go:1947-1953`). Publish stays clickable on FAIL and says why on screen (#2025).
-  The old walk couldn't observe validation (F10), so this is compared against TMS only.
-- **Publishing keeps toolkit links** (J4): the published copy keeps the artifact toolkit. Publish copies the toolkit
-  mappings by design (`handler.go:1394`), and the terms promise to strip credentials only. TMS 0202 ("excludes external
-  toolkits") isn't what the new terms say. Recorded as info.
-- **Unpublish renames the version** to `<name>-withdrawn-1` (J4). The old app kept the name.
+
+- **Edit with AI review** (J8): the old 3-step wizard (1. General / 2. Instructions / 3. Summary, a per-field "Apply
+  changes" tick, Save / Save as Version on Summary) is now one "Edit instructions with AI" form. It has editable proposed
+  Name / Description / Instructions (with an inline diff) / Welcome message / Starters, plus **Refine prompt / Cancel / Apply**.
+  "Keep only some suggestions" = edit a field back before Apply. Apply only fills the editor; the editor's **Save** persists
+  it (old: `old/j8-2.png`, `old/j8-3.png`; new: `evidence/j8-2.png`).
 
 ## Corrected along the way
 
-- J4 steps 3–4: "critical finding about the description; Publish disabled" → "critical finding (tags); Publish refused on
-  click with a reason". The step 4 fix adds a tag too. The control (step 10) now checks that the description raises no
-  critical finding, because its own block is also the tag.
-- J4 step 9: the "same chat" is chat 220 from step 7 in Viewer project 21 (decision D-B, same user).
 
 ## Test data left on https://demo.elitea.ai project 18
 
-- J4 (runs 12091453–12092322): per run, a `QA5-pubbot-<run>` and a `QA5-pubok-<run>` agent (run 12091934: 174, 175; retest run 12092322: 197, 198). Each pubbot was published and then unpublished, so no QA5 listing is left in the Marketplace. Viewer project 21 has the consumer chats 219, 220 and 221 (created by Try in chat).
 
-Filed: D9 → elitea-ng/elitea-platform#3438, D8 → #3439.
+- J8 (runs 12091424, 12091431, 12100004, 12100012, 12100852, 12100910): per run a `QA5-aiedit-<run>` agent + `qa5-aiedit-pipe-<run>` pipeline (12100910: 222, 223; 12100852: 216, 217; 12100012: 208, 209; 12091431: 58, 59); chats 23, 83, 89, 95.
+
+Nothing filed. Tracker for elitea-ng defects: *ask the user*.
 

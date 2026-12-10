@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-004](../../journeys/agent/UJ-AGENT-004-publish-catalog-unpubl
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 07:12 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092322` | KNOWN | PASS with defects | D8, D9 | [report](../../reports/agent/2026-12-10-AksanaBakovets.md) |
+| 2026-12-10 07:12 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092322` | KNOWN | PASS with defects | D8, D9 | [report](../../reports/agent/2026-12-10-AksanaBakovets-j4.md) |
