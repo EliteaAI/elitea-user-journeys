@@ -12,7 +12,7 @@ One file per journey (`UJ-PIPELINE-NNN-<slug>.md`). Priority 1 = highest. Old ap
 
 ## Why these journeys (round 2026-12-09, bhargavipatel22)
 
-Env: old app https://dev.elitea.ai (project 375, source of truth), new app https://demo.elitea.ai (Private project 20, because the QA account gets 403 on project 15). 2026-12-09 to 2026-12-10. QA bhargavipatel22.
+Env: old app https://dev.elitea.ai (source of truth), new app https://demo.elitea.ai. 2026-12-09 to 2026-12-10. QA bhargavipatel22.
 
 Business value of pipelines: *a user builds a multi-step workflow visually (model calls, branching, human approval, other agents), saves it and runs it from chat, so a repeatable process runs the same way each time.*
 

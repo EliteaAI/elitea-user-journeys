@@ -28,8 +28,6 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-PIPELINE-003 evidence](../../evidence/pipeline/UJ-PIPELINE-003.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
-Env note: run in the QA user's **Private project (id 20)** on demo.elitea.ai, because the account gets 403 on project 15. Model: Claude Haiku 5.5 (published in project 1).
-
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
 | 0 | Seed a Router pipeline and a Decision pipeline over the API | not observed | both fixtures exist | [j3-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png) |
@@ -66,19 +64,3 @@ Control run for J3: not needed, since there was no failure to explain. A first r
 - Cosmetic: new node ids are `Router_1` / `LLM_1` in NG, `Router 1` / `LLM 1` in dev.
 - Router, Decision and LLM node cards show only name and type when the Flow opens at the default zoom in NG; dev shows the condition, route count and prompt text on the card. The text appears after zooming in. Design difference, not filed.
 - Delete-edge dialog text differs (dev shows an empty node name, NG says "delete the selected edge"). Cosmetic.
-
-#### J3 fixtures (last recorded run, project 20)
-| Fixture | Kind | Marker | Id |
-|---|---|---|---|
-| `QA5-pj3-router-12091625` | pipeline | `Ref: QA5-12091625-REFUND` / `-GENERAL` | 4 |
-| `QA5-pj3-decision-12091625` | pipeline | `Ref: QA5-12091625-BILLING` / `-SUPPORT` | 5 |
-
-#### J3 old-app fixtures (dev project 375; created by the walk, left in place)
-| Fixture | Id |
-|---|---|
-| `QA5-pj3-router-old-12091635` / `decision-old-` | 41 / 42 |
-| `QA5-pj3-router-old2-12091644` / `decision-old2-` | 43 / 44 |
-| `QA5-pj3-router-old3-12091647` / `decision-old3-` | 45 / 46 |
-| `QA5-pj3-router-old4-12091650` / `decision-old4-` | 47 / 48 |
-
-| `QA5-pj3-old-router` / `QA5-pj3-old-decision` (QA's own, used for the final old-app comparison) | 49 / 51 |

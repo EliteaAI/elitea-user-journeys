@@ -28,7 +28,6 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-PIPELINE-005 evidence](../../evidence/pipeline/UJ-PIPELINE-005.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
-Env note: NG ran in the QA user's Private project (id 20) because the account gets 403 on project 15. Model Claude Haiku 5.5 on both envs.
 How the spec works: the Agent node's picker on NG only offers tools already attached under TOOLS (known gap, covered in another journey; recorded as D1). So the spec attaches under TOOLS first (`+ Agent` / `+ Pipeline`) and carries on, so D1 does not block the other checks. TMS cases are unchanged.
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
@@ -62,19 +61,3 @@ Docs vs observed: EliteaSkills shows `chat_history: {type: fixed, value: []}` on
 #### J5 — Extra features in NG and notes (not defects)
 - The thinking steps of a delegated Agent node show the child step and its text in NG; dev adds per-step timing and a model-call row. Minor, not filed.
 - A Swarm Mode agent is not listed (greyed with a tooltip) in the Agent node picker in NG; the Agents form has a closed issue for the same area (#3425). To be looked at again later; not filed from this round.
-
-#### J5 fixtures (last recorded run 12101148, NG project 20)
-| Fixture | Kind | Id |
-|---|---|---|
-| `QA5-pj5-subagent-` / `subpipe-` / `swarm-12101148` | agent / pipeline / agent Swarm | 65 / 66 / 67 |
-| `QA5-pj5-ng-T4-` / `T3-` / `T2-` / `T1-12101148` | agent chain (T1 = 4 tiers) | 68 / 69 / 70 / 71 |
-| `QA5-pj5-parent-a-` / `parent-b-` / `chathist-12101148` | pipelines | 72 / 73 / 75 |
-Earlier sets of the same journey (12091953/56, 12092229/31, 12101059, 12101107, 12101135) and probes 6, 7, 11 are also still in project 20.
-
-#### J5 old-app fixtures (dev project 375, left in place)
-| Fixture | Id |
-|---|---|
-| `QA5-pj5-old-subagent-12091959` / `subpipe-` | 55 / 56 |
-| `QA5-pj5-old-parent-a-` / `parent-b-` | 57 / 58 |
-| `QA5-pj5-old-swarm-` / `chathist-12091959` | 59 / 60 |
-| nesting chain T1 / T2 / T3 / T4 (4 / 3 / 2 / 1 tiers) | 61 / 62 / 63 / 64 |

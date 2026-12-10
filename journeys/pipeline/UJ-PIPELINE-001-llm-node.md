@@ -28,8 +28,6 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-PIPELINE-001 evidence](../../evidence/pipeline/UJ-PIPELINE-001.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
-Env note: NG run in the QA user's **Private project (id 20)** on demo.elitea.ai (project 15 gives 403). Model on both sides: Claude Haiku 5.5 (project 1).
-
 | Step | Action (UI) | Old app — observed (dev) | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
 | 0 | Open Pipelines, start New pipeline (no seeding: the journey is the build) | `/pipelines/create` shows a Flow canvas with Node and a disabled Test Pipeline; Save creates the pipeline ([j1-1-old-built.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j1-1-old-built.png)) | Pipelines list and the New pipeline button are there | [j1-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-0.png) |
@@ -80,9 +78,3 @@ Env note: NG run in the QA user's **Private project (id 20)** on demo.elitea.ai 
 - Build with AI / Edit with AI: NG's node button reads "Coming soon" and the toolbar has no Edit with AI. Judged not a defect (feature not released yet).
 - Node id with a space (`LLM 1`) cannot be saved in NG. Already tracked as #2930 (closed, still reproduces). Minor.
 - TMS 0913, 0914, 0916, 0917 and 0929 have no case file in the TMS repository; their rows follow the case titles.
-
-#### J1 fixtures (last recorded run)
-| Fixture | Env | Id |
-|---|---|---|
-| `QA5-pj1-llm-12101111` (marker `Ref: QA5-12101111-SYS`) | NG project 20 | 50 |
-| `QA5-pj1-old-llm-12101058` (marker `Ref: QA5-12101058-SYS`) | dev project 375 | 65 |

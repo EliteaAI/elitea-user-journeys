@@ -28,9 +28,6 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-PIPELINE-002 evidence](../../evidence/pipeline/UJ-PIPELINE-002.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
-Controls: `specs/ctrl-j2-state-reset.js`, `ctrl-j2-clean-printer.js`, `ctrl-j2-filters.js`, `ctrl-j2-run-details.js` (cap reached, see REPORT)
-Env note: NG ran in the QA user's Private project (id 20); the account gets 403 on project 15. Model Claude Haiku 5.5 on both.
-
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
 | 0 | Seed state pipeline (API) | seeded over old API ([j2-old-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j2-old-1.png)) | fixture exists | [j2-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-0.png) |
@@ -43,7 +40,6 @@ Env note: NG ran in the QA user's Private project (id 20); the account gets 403 
 | 7 | Chat run 1 | `Topic=QA5 HELLO WORLD Count=2` + "How to proceed? … type anything" ([j2-old-6-run1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j2-old-6-run1.png)) | topic upper-cased/trimmed, counter 3, Note=3, no literal braces, pause message | [j2-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-7.png), `j2-7-printer.png` |
 | 8 | Resume | LLM reply with topic and count ([j2-old-7-resume.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j2-old-7-resume.png)) | LLM marker + `topic=QA5 HELLO WORLD count=3` | [j2-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-8.png), `j2-8-llm.png` |
 | 9 | Run 2 in the same chat | Count=3 (**carried over**, 4 on run 3) ([j2-old-8-run2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j2-old-8-run2.png), `j2-old-10-third.png`) | counter back to 3 (state reset) | [j2-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-9.png), `j2-9-printer2.png` |
-
 
 #### J2 — TMS cases checked (dev = source of truth)
 16 cases run in this round: 12 same, 3 differ, 1 blocked by an existing issue.
@@ -73,11 +69,3 @@ Env note: NG ran in the QA user's Private project (id 20); the account gets 403 
 - TMS 0847 expects each run to start with clean state. NG does (state resets on every run). Dev carries state over inside one chat (counter 2, 3, 4), so dev does not meet its own case. Not an NG bug.
 - `split_by_words` result printed through an f-string shows as JSON in NG and as a Python list on dev. Minor, not filed.
 - TMS 2443 (subgraph state sharing) is blocked on NG by the open issue #2020 ("requires the current execution path").
-
-#### J2 fixtures (NG project 20; old project 375, left in place)
-| Fixture | Kind | Id |
-|---|---|---|
-| `QA5-pj2-state-12101235` (final run) | NG pipeline | 78 |
-| `QA5-pj2-state-12101240` / `clean-12101244` / `filters-12101249` / `rd-12101305` | NG controls | 79 / 80 / 82 / 85 |
-| `QA5-pj2-old-state-12101153` | old pipeline | 66 |
-| `QA5-pj2-old-clean-12101300` / `old-filters-12101320` / `filtersstr-12101330` / `filtersdef-12101335` | old controls | 67 / 69 / 70 / 71 |

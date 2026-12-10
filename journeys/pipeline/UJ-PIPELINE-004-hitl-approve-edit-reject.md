@@ -28,7 +28,6 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-PIPELINE-004 evidence](../../evidence/pipeline/UJ-PIPELINE-004.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
-Env note: NG run in the QA user's **Private project (id 20)** on demo.elitea.ai, because the account gets 403 on project 15. Model: Claude Haiku 5.5.
 Old-app quirk: the first message sent from the test panel showed no chat text (the HITL card only appeared after I reloaded the page and sent again). Seen once, not isolated.
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
@@ -74,10 +73,3 @@ Control run for J4: not needed, no failure to explain. Two earlier NG runs FAILe
 - A "Goal / Done when" strip sits above the HITL card in the chat.
 - The HITL node panel has one info (i) tooltip in NG and nine on dev (Trigger, Input, User message, Type, Approve, Edit, Edit state key, Reject). Minor, not filed.
 - Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue #2020.
-
-#### J4 fixtures
-| Fixture | Kind | Marker | Id |
-|---|---|---|---|
-| `QA5-pj4-hitl-12091949` (NG, project 20, last run) | pipeline | `Ref: QA5-12091949-APPROVE/-EDIT/-REJECT` | 10 |
-| `QA5-pj4-hitl-12091942` (NG, project 20, failed run 1, left in place) | pipeline | — | 8 |
-| `QA5-pj4-old-hitl-12091951` (dev, project 375) | pipeline | `Ref: QA5-12091951-APPROVE/-EDIT/-REJECT` | 54 |
