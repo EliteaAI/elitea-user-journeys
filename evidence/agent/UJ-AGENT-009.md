@@ -2,7 +2,7 @@
 
 **Corresponds to Old app** · run `12102326` · published 2026-12-10 20:45 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 1
 
-Journey: [UJ-AGENT-009](../../journeys/agent/UJ-AGENT-009-published-version-in-chat.md) · spec: [UJ-AGENT-009-published-version-in-chat.js](../../specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js) · report: [2026-12-10-AksanaBakovets.md](../../reports/agent/2026-12-10-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-009.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
+Journey: [UJ-AGENT-009](../../journeys/agent/UJ-AGENT-009-published-version-in-chat.md) · spec: [UJ-AGENT-009-published-version-in-chat.js](../../specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js) · report: [2026-12-10-AksanaBakovets-j9.md](../../reports/agent/2026-12-10-AksanaBakovets-j9.md) · [history](../../history/agent/UJ-AGENT-009.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
 🎬 **Video of the whole run:** [UJ-AGENT-009-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-PASS.webm) (download; GitHub doesn't play release videos inline)
 

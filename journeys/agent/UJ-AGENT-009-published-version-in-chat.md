@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0162, 0161, 0153, 0154"
 written: "2026-12-10 AksanaBakovets"
-report: "reports/agent/2026-12-10-AksanaBakovets.md"
+report: "reports/agent/2026-12-10-AksanaBakovets-j9.md"
 ---
 
 # UJ-AGENT-009 — Use a published agent in chat: choose its version, and keep working when versions are unpublished
