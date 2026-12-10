@@ -9,21 +9,23 @@ One file per journey (`UJ-AGENT-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-AGENT-003](UJ-AGENT-003-evaluate-analytics.md) | Prove quality: evaluate the agent and read the run's analytics | 1 | NOT OBSERVED | KNOWN | 2026-12-09 20:40 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-003-evaluate-analytics.js) | [evidence](../../evidence/agent/UJ-AGENT-003.md) | [history](../../history/agent/UJ-AGENT-003.md) | — |
 | [UJ-AGENT-004](UJ-AGENT-004-publish-catalog-unpublish.md) | Release: publish an agent through validation, find it in the catalog, take it back | 1 | NOT OBSERVED | KNOWN | 2026-12-10 07:12 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-004-publish-catalog-unpublish.js) | [evidence](../../evidence/agent/UJ-AGENT-004.md) | [history](../../history/agent/UJ-AGENT-004.md) | — |
 | [UJ-AGENT-005](UJ-AGENT-005-sensitive-approval.md) | Stay in control: authorize or block sensitive actions, including two parallel sub-agents | 1 | WORKS. Minor deviations from TMS | Corresponds to Old app | 2026-12-09 21:05 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-005-sensitive-approval.js) | [evidence](../../evidence/agent/UJ-AGENT-005.md) | [history](../../history/agent/UJ-AGENT-005.md) | — |
+| [UJ-AGENT-006](UJ-AGENT-006-export-import-fork.md) | Reuse elsewhere: export an agent, import it into a project, fork a published one | 1 | WORKS | KNOWN | 2026-12-10 09:55 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-006-export-import-fork.js) | [evidence](../../evidence/agent/UJ-AGENT-006.md) | [history](../../history/agent/UJ-AGENT-006.md) | — |
 | [UJ-AGENT-008](UJ-AGENT-008-edit-with-ai-runtime.md) | Improve with AI: let AI rewrite the instructions, keep what you want, see every runtime follow the saved text | 1 | WORKS | Corresponds to Old app | 2026-12-10 06:23 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-008-edit-with-ai-runtime.js) | [evidence](../../evidence/agent/UJ-AGENT-008.md) | [history](../../history/agent/UJ-AGENT-008.md) | — |
 
-## Why these journeys (round 2026-12-09, AksanaBakovets)
+## Why these journeys (round 2026-12-10, AksanaBakovets)
 
 Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-09.
-Scope: UJ-AGENT-002 (plan `JOURNEYS-PLAN.md` J2) and UJ-AGENT-003 (J3); UJ-AGENT-001 is published; the other journeys of the round are published separately.
+Scope: UJ-AGENT-006 (plan `JOURNEYS-PLAN-TOP5.md` J6, user decisions D-A…D-D of 2026-12-09).
+Old walk: dev.elitea.ai project 761 (owner) and 282 (Viewer), 2026-12-09, build 2.0.8 ("What's New in ELITEA 2.0.8").
 
 Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can
 make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
 
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
-| J2 | **Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline** — "I attach a specialist agent and a pipeline to my agent, reference them, and the agent hands work to them and gives me their result" | agent → Tools → **+ Agent / + Pipeline** → Instructions `/` → Save → Test Agent chat → Thoughts chips | ELITEA-0046, 0066, 0069, 0080–0089, 0035 · auto 4793, 1887, 1951 | agent → Configuration → Tools → **Agent / Pipeline** quick-add → approval window → test chat |
-| J3 | **Prove quality: evaluate the agent and read the run's analytics** — "Before I share my agent I run an evaluation against a dataset, see a verdict per case, and open that run's analytics" | agent → Evaluation → Run → Results History → row menu → **Analytics** (Costs / Tokens / Tools / Health) | ELITEA-3642–3649 | agent → **Evaluation** tab → Datasets / Runs → **Scorecard** with Consumption, Efficiency and comparison cards |
+| J6 | **Reuse elsewhere: export, import into a project, fork a published agent** | agent ⋮ → Export (ZIP) · Agents → **Add → Import from file** → Import parameters · Discover → agent ⋮ → **Fork** → Fork parameters | ELITEA-0656, 0658, 4307, 4311, 3760, 4235 | `ExportApplicationButton`, `…-import-dialog`, `fork-entity-dialog` |
 
-Selection rationale: after "build and version" (UJ-AGENT-001), orchestration through sub-agents and sub-pipelines (J2) is the
-cluster with the most remaining critical TMS cases (≈19) and crosses pipelines, toolkits and chat. For J3: measuring whether an agent is good enough is the quality gate
-before reuse or publishing; evaluation has ≈24 remaining critical TMS cases (`JOURNEYS-PLAN.md` §Ranking).
+Selection rationale for J4–J8: `JOURNEYS-PLAN-TOP5.md` §Ranking (92 remaining critical cases; Compare versions replaced the
+model-override journey, user 2026-12-09). For J2: after "build and version" (UJ-AGENT-001), orchestration through sub-agents and sub-pipelines is the
+cluster with the most remaining critical TMS cases (≈19) and crosses pipelines, toolkits and chat. Left out this round:
+evaluation (UJ-AGENT-003, next), Edit with AI, export/fork, chat starters, modules.
