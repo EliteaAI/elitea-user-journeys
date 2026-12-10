@@ -1,0 +1,22 @@
+# chat: user journeys
+
+One file per journey (`UJ-CHAT-NNN-<slug>.md`). Priority 1 = highest. Old app = the journey in the old ELITEA app (WORKS · WORKS. Minor deviations from TMS = works, but not as its docs/TMS say · BROKEN · NOT OBSERVED). NG Last run = the spec's latest published run in Elitea NG (Corresponds to Old app = every check passed · KNOWN = only known defects reproduce · FAIL); Published = when it was published (UTC), by whom, round or rerun; History = every published run of the journey; Related NG Bugs = open bugs of elitea-ng/elitea-platform that name the journey ([all, incl. closed](../../bugs/README.md)). All journeys: [MAPPING.md](../../MAPPING.md).
+
+| ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
+|---|---|---|---|---|---|---|---|---|---|
+| [UJ-CHAT-001](UJ-CHAT-001-keep-talking-to-a-model.md) | Ask a model and keep talking | 1 | WORKS | KNOWN | 2026-12-10 12:34 UTC · marara-h · round | [spec](../../specs/chat/journeys/UJ-CHAT-001-keep-talking-to-a-model.js) | [evidence](../../evidence/chat/UJ-CHAT-001.md) | [history](../../history/chat/UJ-CHAT-001.md) | — |
+
+## Why these journeys (round 2026-12-09, marara-h)
+
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 19, 2026-12-09.
+
+Business value of chat: *…one sentence from FEATURE.md §1…*
+
+| # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
+|---|---|---|---|---|
+| J1 | **Ask a model and keep talking**: start a chat, get a streamed answer from the default model, ask a follow-up that relies on the first answer, find the chat by its name in the list after a reload, reopen it with the whole history | Chats → **New chat** → composer (Enter) → Today row | ELITEA-2090, ELITEA-2181; `test_chat_streaming_response`, `test_chat_private_project_new_conversation_default_llm` | sidebar Chats **+** (`shell-chats-new`) → `/app/chat` → `chat-message-input`; row `[data-conversation-id]` |
+| J3 | | | | |
+| J4 | | | | |
+| J5 | | | | |
+
+Selection rationale (why these 5, what was left out and why): …
