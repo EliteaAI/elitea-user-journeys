@@ -39,8 +39,6 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 4 | New run, click Edit, type feedback, Submit Edit | `(Edited)` runs, `…-EDIT` + typed text ([j4-5-edit.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j4-5-edit.png)) | reply carries `…-EDIT` and the typed text | [j4-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4.png), `j4-4-reply.png` |
 | 5 | New run, click Reject | `(Rejected)` runs, `…-REJECT` ([j4-6-reject.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j4-6-reject.png)) | reply carries `…-REJECT` only | [j4-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5.png), `j4-5-reply.png` |
 
-Control run for J4: not needed, no failure to explain. Two earlier NG runs FAILed with no product result (see REPORT §Corrected along the way).
-
 #### J4 — TMS cases checked (dev = source of truth)
 20 cases run in this round: 16 same, 3 differ, 1 blocked by an existing issue.
 

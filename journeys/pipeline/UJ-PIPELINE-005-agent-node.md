@@ -42,7 +42,6 @@ How the spec works: the Agent node's picker on NG only offers tools already atta
 | 7 | Open a pipeline whose Agent node has `chat_history` in `input_mapping` | not flagged; node only says "Agent not found" while the tool is unbound ([j5-chathist-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j5-chathist-1.png)) | info: NG editor reports it | [j5-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-7.png) |
 
 Control for J5: `specs/ctrl-j5-tools-list.js` → PASS: the TOOLS "+ Agent" menu on the same pipeline lists the same agent ([ctrl-j5-tools-list-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/ctrl-j5-tools-list-1.png)), so the data exists and only the node picker is empty.
-Corrected along the way: my first draft rewrote the step 5 expectation to match NG. That was wrong; the TMS and old-app expectation was restored. Not an expectation change.
 Docs vs observed: EliteaSkills shows `chat_history: {type: fixed, value: []}` on an `agent` node. NG flags it ("chat_history is not an allowed child variable name") and blocks Save; the old app did not flag it (not saved or run there). Open question, see REPORT P2.
 
 #### J5 — TMS cases checked (dev = source of truth)
