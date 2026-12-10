@@ -55,7 +55,7 @@ await step(2, 'Click Stop', async () => {
   // new app asks "Are you sure to stop the indexing process?" (Cancel / Discard)
   const dlg = page.getByRole('dialog', { name: 'Warning' });
   await expect('stop confirmation shown', await dlg.getByText(/sure to stop the indexing/i).isVisible({ timeout: 10000 }).catch(() => false), 'dialog');
-  await note('stop-confirm', 'dialog', 500);
+  await shot('2-dialog');
   const labels = await dlg.getByRole('button').allInnerTexts();
   // D2: both footer buttons are negative ("Cancel" / "Discard"); no button says Stop / Yes / Confirm
   await expect('dialog has an affirmative button (Stop/Yes/Confirm)', labels.some(l => /^\s*(stop|yes|confirm|ok)\s*$/i.test(l)), `buttons: ${labels.join(' | ')}`, { defect: 'D2' });
@@ -66,8 +66,13 @@ await step(2, 'Click Stop', async () => {
   const txt = (await main.innerText()).replace(/\s+/g, ' ');
   await expect('status Stopped shown, In Progress gone', !!stopped, txt.slice(0, 200), { defect: 'D1' });
   await expect('Reindex available', await page.getByRole('button', { name: /reindex/i }).first().isVisible().catch(() => false), txt.slice(0, 200), { defect: 'D1' });
+  await shot('2-after-discard');
   await page.reload();
   await page.getByRole('tab', { name: 'Indexes' }).click();
+  // wait for the index card to render, or the check below would read an empty list
+  await page.getByText(IDX, { exact: false }).first().waitFor({ timeout: 30000 });
+  await wait(3000);
   const after = (await main.innerText()).replace(/\s+/g, ' ');
+  await expect('index card present after reload', after.includes(IDX), after.slice(0, 200));
   await expect('after reload the run is not still In Progress', !/In Progress/.test(after), after.slice(0, 200), { defect: 'D1' });
 });
