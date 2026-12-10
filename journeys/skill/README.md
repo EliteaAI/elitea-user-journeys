@@ -11,26 +11,26 @@ One file per journey (`UJ-SKILL-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-SKILL-005](UJ-SKILL-005-share.md) | Share & distribute | 1 | WORKS | Corresponds to Old app | 2026-12-01 11:16 UTC · aliaksandr-valadzko · round | [spec](../../specs/skill/journeys/UJ-SKILL-005-share.js) | [evidence](../../evidence/skill/UJ-SKILL-005.md) | [history](../../history/skill/UJ-SKILL-005.md) | — |
 | [UJ-SKILL-006](UJ-SKILL-006-catalog-run.md) | Run a Catalog skill and keep talking | 1 | WORKS | KNOWN | 2026-12-08 06:50 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-006-catalog-run.js) | [evidence](../../evidence/skill/UJ-SKILL-006.md) | [history](../../history/skill/UJ-SKILL-006.md) | — |
 | [UJ-SKILL-007](UJ-SKILL-007-look-back.md) | Look back at what a skill did | 1 | WORKS | KNOWN | 2026-12-09 13:19 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-007-look-back.js) | [evidence](../../evidence/skill/UJ-SKILL-007.md) | [history](../../history/skill/UJ-SKILL-007.md) | — |
+| [UJ-SKILL-010](UJ-SKILL-010-skill-files.md) | Give a skill supporting files and a script | 1 | WORKS | KNOWN | 2026-12-10 11:01 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-010-skill-files.js) | [evidence](../../evidence/skill/UJ-SKILL-010.md) | [history](../../history/skill/UJ-SKILL-010.md) | — |
 | [UJ-SKILL-009](UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-04 08:56 UTC · maryna-apanasik · round | [spec](../../specs/skill/journeys/UJ-SKILL-009-organize-library.js) | [evidence](../../evidence/skill/UJ-SKILL-009.md) | [history](../../history/skill/UJ-SKILL-009.md) | — |
 
-## Why these journeys (round 2026-12-01, aliaksandr-valadzko)
+## Why these journeys (round 2026-12-09, maryna-apanasik)
 
-Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 15, 2026-12-01.
-Old app walked on dev.elitea.ai project 564 (build 2.0.8, headless PAT session), same markers as the new app.
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project passed as `RUN_PID`, 2026-12-09.
+**This round documents one journey, J10 = UJ-SKILL-010.** It runs in parallel with the rounds for 007 (`skills-j5/`,
+sessions demo/old) and 008 (`skills-j8/`, demo8/old8), so it uses its own browser sessions `demo10`/`old10`.
+UJ-SKILL-001…006 and 009 are published. The gap analysis that picked this journey is `../skills-gap/GAP.md`.
 
-Business value of skills: *write a focused instruction set once, version it, and reuse it across many agents and chats,
-so one edit improves every consumer.*
+Business value: *a user packs the knowledge a skill needs (reference files) and the work it can do (a Python script)
+into the skill itself, so any agent that uses the skill follows those files and runs the script, and the package
+travels whole: export, import and new versions keep every file.*
 
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
-| J1 | **Author & prove a skill**: write it with valid name rules and prove it works before giving it to anyone | Skills → Add → New Skill; Test skill panel | ELITEA-2430, 4275, 4635; `test_skill_editor_test_button_execution.py` | `/skills/create`; **Test skill** → `Try:` chat |
-| J2 | **Reuse across agents, single source of truth**: attach one skill to two agents, use it, edit once → both change | Agent → Skills `+ Skill`; Test Agent; `~` mention; skill editor Save | ELITEA-1735, 1736, 1791, 4155; `test_agent_instructions_tilde_mention.py` | Agent → Skills `+ Skill`; agent chat; `~` picker |
-| J3 | **Evolve safely with versions**: make v2, compare, keep agent A on v2 while agent B stays on base | Save As Version; card `base ⌄` → Versions → v2 | ELITEA-3289–3352, 2437, 1789; `test_skill_agent_version_selector.py`, `test_skill_version_set_default.py` | version dropdown, New version, Compare, Set default; card version switch (promised by ng docs) |
-| J4 | **Use a skill in chat without an agent** | Chat → `+` → Skills → participant chip (Switch Skill, version selector) | ELITEA-4263–4273; `test_chat_add_skill_participant_plus_menu.py`, `test_chat_tilde_mention_skill_without_agent.py` | model chat → pin skill / `~` picker |
-| J5 | **Share & distribute**: export → import elsewhere; publish → Marketplace → attach in another agent → unpublish | ⋮ Export; Add → Import from file; ⋮ Publish | ELITEA-2438, 3749, 2602, 4194; `test_skill_export_import.py` | ⋮ Export; List tab Import; Publish → `/marketplace`; Fork |
+| J10 | **Give a skill supporting files and a script**: import a skill ZIP with a reference file and a Python script, see the files on the skill, have an agent's reply follow the file and run the script (output file in the chat), export the package, keep the files in a new version | Skills → **Add** → **Import from file** (ZIP) → skill page **Files – N** tab / Files card; agent with the skill → chat; ⋮ → **Export**; **Save As Version** | ELITEA-4922, 4923, 4894 (regression), 4916–4920 (skill-packages), 4889, 4890; `test_skill_zip_package`, `test_skill_files_in_chat` | Skills → side panel **Import** (`.md,.zip,.skill`) → **Import skill** dialog "Included package files: N"; skill editor tab **Files (N)** (`skill-editor-tab-files`, rows `skill-file-row`, **View <path>**); agent chat; **Export**; **New version** — all from elitea-platform PR #3212 |
 
-Selection rationale: J1–J5 cover the value sentence (write → prove → reuse → version → distribute) and the heaviest
-critical/high TMS areas (versions 17+, attach/limits 15, chat participant 6, run/test). Left out: Run History and per-run
-analytics (no equivalent by design — new "Try" chat, FEATURE §6), Generate/Edit with AI (LLM-draft quality is hard to
-assert; touched only as a control presence), folders + folder permissions and the Trusted Publishers admin setting
-(need a second user / admin, shared settings), icons, chat templates.
+Selection rationale: GAP.md ranks 010 priority 1. Skill packages (EliteaAI/elitea_issues#7185, r-2.0.9) are the newest
+large skill capability: 4 critical regression cases and 2 automated UI tests, and no published journey touches them.
+The journey crosses skills, import/export, agents and chat, the script runtime and versions. Left out: fork to another
+project and `.agent.zip` export/import (ELITEA-4924; needs a second project), publish/Discover (4918), the invalid-ZIP
+refusal and size limits (4916), file editing menus and SKILL.md links (4894 steps 4–8), `.sh` and network blocking (4923 steps 5–6).
