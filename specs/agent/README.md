@@ -24,7 +24,7 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-006   # → evidence/UJ-AGENT-006-<VERDICT>.webm, UJ-AGENT-006-<step>.png, UJ-AGENT-006.json
+   ./run.sh UJ-AGENT-007   # → evidence/UJ-AGENT-007-<VERDICT>.webm, UJ-AGENT-007-<step>.png, UJ-AGENT-007.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -49,4 +49,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
-| [UJ-AGENT-006](../../journeys/agent/UJ-AGENT-006-export-import-fork.md) | Reuse elsewhere: export an agent, import it into a project, fork a published one | 1 | [`UJ-AGENT-006-export-import-fork.js`](journeys/UJ-AGENT-006-export-import-fork.js) | `./run.sh UJ-AGENT-006` | [evidence](../../evidence/agent/UJ-AGENT-006.md) |
+| [UJ-AGENT-007](../../journeys/agent/UJ-AGENT-007-compare-versions.md) | Review changes: compare versions side by side, fix one in place, check a fork against its public original | 1 | [`UJ-AGENT-007-compare-versions.js`](journeys/UJ-AGENT-007-compare-versions.js) | `./run.sh UJ-AGENT-007` | [evidence](../../evidence/agent/UJ-AGENT-007.md) |
