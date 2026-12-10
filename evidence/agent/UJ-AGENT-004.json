@@ -1,0 +1,458 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-004-publish-catalog-unpublish.js",
+ "run": "12092322",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent without a description + a control with one (API)",
+   "ok": true,
+   "at": "202302",
+   "shot": "evidence/j4-0.png",
+   "ms": 9157
+  },
+  {
+   "n": "1",
+   "title": "Open the agent → ⋮ → Publish → the wizard opens on Preparation",
+   "ok": true,
+   "at": "202311",
+   "shot": "evidence/j4-1.png",
+   "ms": 11696
+  },
+  {
+   "n": "2",
+   "title": "Continue stays blocked until name + category + terms are set",
+   "ok": true,
+   "at": "202323",
+   "shot": "evidence/j4-2.png",
+   "ms": 13213
+  },
+  {
+   "n": "3",
+   "title": "Continue → Validation shows critical findings; Publish is refused",
+   "ok": true,
+   "at": "202336",
+   "shot": "evidence/j4-3.png",
+   "ms": 13750
+  },
+  {
+   "n": "4",
+   "title": "Close, fix the critical issues (description + a tag), reopen with a new version name → validation passes",
+   "ok": true,
+   "at": "202350",
+   "shot": "evidence/j4-4.png",
+   "ms": 31735
+  },
+  {
+   "n": "5",
+   "title": "Publish → success; the published version does not carry the artifact toolkit",
+   "ok": true,
+   "at": "202421",
+   "shot": "evidence/j4-5.png",
+   "ms": 40249
+  },
+  {
+   "n": "6",
+   "title": "Marketplace → search the agent → its card is shown",
+   "ok": true,
+   "at": "202502",
+   "shot": "evidence/j4-6.png",
+   "ms": 9494
+  },
+  {
+   "n": "7",
+   "title": "Viewer project → open the card → Try in chat → reply with the marker",
+   "ok": true,
+   "at": "202511",
+   "shot": "evidence/j4-7.png",
+   "ms": 19061
+  },
+  {
+   "n": "8",
+   "title": "Back on the agent → ⋮ → Unpublish → gone from the Marketplace",
+   "ok": false,
+   "at": "202530",
+   "shot": "evidence/j4-8.png",
+   "ms": 57045
+  },
+  {
+   "n": "9",
+   "title": "Reopen the Viewer chat → history intact; it says the agent is unpublished; the composer is disabled",
+   "ok": false,
+   "at": "202627",
+   "shot": "evidence/j4-9.png",
+   "ms": 104699
+  },
+  {
+   "n": "10",
+   "title": "Control: the agent WITH a description passes validation on the first try",
+   "ok": true,
+   "at": "202812",
+   "shot": "evidence/j4-10.png",
+   "ms": 22183
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "pubbot + artifact toolkit",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "0",
+   "name": "pubbot description stored",
+   "ok": true,
+   "info": true,
+   "observed": "\"\""
+  },
+  {
+   "step": "1",
+   "name": "the publish dialog opens on Preparation",
+   "ok": true,
+   "observed": "Preparation"
+  },
+  {
+   "step": "1",
+   "name": "Publish button in the action bar (TMS 0205)",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "2",
+   "name": "with nothing set the wizard stays on Preparation",
+   "ok": true,
+   "observed": "Preparation"
+  },
+  {
+   "step": "2",
+   "name": "it names each missing condition (name, category, terms)",
+   "ok": true,
+   "observed": {
+    "name": 1,
+    "category": 1,
+    "terms": 1
+   }
+  },
+  {
+   "step": "2",
+   "name": "Continue is enabled once all three are set",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "validation (no description, no tags)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 209\nCritical issues\nno tags defined — add at least one relevant tag\nWarnings\nagent description is too short for meaningful discovery\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v1-12092322'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish"
+  },
+  {
+   "step": "3",
+   "name": "the wizard is on Validation",
+   "ok": true,
+   "observed": "Validation"
+  },
+  {
+   "step": "3",
+   "name": "validation FAILs with at least one critical issue",
+   "ok": true,
+   "observed": "no tags defined — add at least one relevant tag"
+  },
+  {
+   "step": "3",
+   "name": "TMS 0197 vs new: description finding is critical",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "3",
+   "name": "TMS 0197 vs new: description finding is a warning",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "3",
+   "name": "Publish is refused: the wizard stays on Validation and says why",
+   "ok": true,
+   "observed": " know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v1-12092322'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nno tags defined — add at least one relevant tag\nCancel\nPublish"
+  },
+  {
+   "step": "3",
+   "name": "nothing was published",
+   "ok": true,
+   "observed": "draft"
+  },
+  {
+   "step": "4",
+   "name": "saved (API read)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "description": "QA5 agent that answers with its publish marker.",
+    "tags": [
+     "qa_parity"
+    ]
+   }
+  },
+  {
+   "step": "4",
+   "name": "validation (fixed)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 209\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12092322'\nCancel\nPublish"
+  },
+  {
+   "step": "4",
+   "name": "validation passes (no critical issues)",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 209\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12092322'\nCancel\nPublish"
+  },
+  {
+   "step": "4",
+   "name": "Publish is enabled",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 209\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like"
+  },
+  {
+   "step": "5",
+   "name": "publish succeeds (the dialog closes, no error)",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "5",
+   "name": "versions (API read)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "id": "209",
+     "name": "base",
+     "status": "draft"
+    },
+    {
+     "id": "215",
+     "name": "qa5-v2-12092322",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "step": "5",
+   "name": "published version tools (API read)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "artifact"
+   ]
+  },
+  {
+   "step": "5",
+   "name": "published version keeps the artifact toolkit (no credential to strip)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "6",
+   "name": "the listing card is shown in the Marketplace",
+   "ok": true,
+   "observed": "QA5-pubbot-12092322"
+  },
+  {
+   "step": "7",
+   "name": "viewer chat",
+   "ok": true,
+   "info": true,
+   "observed": "/app/chat/221"
+  },
+  {
+   "step": "7",
+   "name": "the reply contains the marker",
+   "ok": true,
+   "observed": "I’m the publish parity agent, an AI assistant that helps with publishing-related tasks. Ref: PUB-OK-12092322"
+  },
+  {
+   "step": "8",
+   "name": "control D8: Share version link → lifecycle notice",
+   "ok": true,
+   "info": true,
+   "observed": "The link has been copied to the clipboard."
+  },
+  {
+   "step": "8",
+   "name": "the ⋮ menu offers Unpublish",
+   "ok": true,
+   "observed": "VERSION\nShare version link\nCompare versions\nFork\nUnpublish\nENTITY\nShare agent link\nRelease history\nGovernance"
+  },
+  {
+   "step": "8",
+   "name": "the notice \"This version is no longer published.\" is shown",
+   "ok": false,
+   "observed": "notice",
+   "defect": "D8"
+  },
+  {
+   "step": "8",
+   "name": "the Marketplace search no longer finds it",
+   "ok": true,
+   "observed": "QA5-pubbot-12092322"
+  },
+  {
+   "step": "9",
+   "name": "earlier messages are still visible",
+   "ok": true,
+   "observed": "messages 2"
+  },
+  {
+   "step": "9",
+   "name": "participant warning (ParticipantWarning.tsx:63-74)",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "9",
+   "name": "the chat says the agent/version is no longer published",
+   "ok": false,
+   "observed": "no notice element; body checked",
+   "defect": "D9"
+  },
+  {
+   "step": "9",
+   "name": "the composer is disabled",
+   "ok": false,
+   "observed": "disabled false",
+   "defect": "D9"
+  },
+  {
+   "step": "9",
+   "name": "reply after unpublish",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago"
+  },
+  {
+   "step": "10",
+   "name": "control validation",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 210\nCritical issues\nno tags defined — add at least one relevant tag\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-c1-12092322'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish"
+  },
+  {
+   "step": "10",
+   "name": "control: the description raises no critical finding",
+   "ok": true,
+   "observed": "no tags defined — add at least one relevant tag"
+  },
+  {
+   "step": "10",
+   "name": "control critical issues",
+   "ok": true,
+   "info": true,
+   "observed": "no tags defined — add at least one relevant tag"
+  },
+  {
+   "step": "10",
+   "name": "control: Publish is enabled",
+   "ok": true,
+   "observed": "enabled"
+  }
+ ],
+ "defects": {
+  "D8": "reproduced",
+  "D9": "reproduced"
+ },
+ "fixtures": {
+  "QA5-pubbot-12092322": {
+   "kind": "agent",
+   "id": "197",
+   "versions": [
+    {
+     "name": "base",
+     "id": "209"
+    },
+    {
+     "name": "qa5-v2-12092322",
+     "id": "215"
+    }
+   ]
+  },
+  "QA5-pubok-12092322": {
+   "kind": "agent",
+   "id": "198",
+   "versions": [
+    {
+     "name": "base",
+     "id": "210"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-004",
+ "slug": "publish-catalog-unpublish",
+ "n": 4,
+ "title": "Release: publish an agent through validation, find it in the catalog, take it back",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-10T05:40Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-004-publish-catalog-unpublish.md",
+ "assets": [
+  "UJ-AGENT-004-0.png",
+  "UJ-AGENT-004-1.png",
+  "UJ-AGENT-004-10.png",
+  "UJ-AGENT-004-2-empty.png",
+  "UJ-AGENT-004-2.png",
+  "UJ-AGENT-004-3.png",
+  "UJ-AGENT-004-4.png",
+  "UJ-AGENT-004-5.png",
+  "UJ-AGENT-004-6.png",
+  "UJ-AGENT-004-7.png",
+  "UJ-AGENT-004-8-ctrl.png",
+  "UJ-AGENT-004-8-notice.png",
+  "UJ-AGENT-004-8.png",
+  "UJ-AGENT-004-9-after.png",
+  "UJ-AGENT-004-9.png",
+  "UJ-AGENT-004-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-0.png",
+  "UJ-AGENT-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-1.png",
+  "UJ-AGENT-004-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-10.png",
+  "UJ-AGENT-004-2-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-2-empty.png",
+  "UJ-AGENT-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-2.png",
+  "UJ-AGENT-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-3.png",
+  "UJ-AGENT-004-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-4.png",
+  "UJ-AGENT-004-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-5.png",
+  "UJ-AGENT-004-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-6.png",
+  "UJ-AGENT-004-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-7.png",
+  "UJ-AGENT-004-8-ctrl.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-8-ctrl.png",
+  "UJ-AGENT-004-8-notice.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-8-notice.png",
+  "UJ-AGENT-004-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-8.png",
+  "UJ-AGENT-004-9-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-9-after.png",
+  "UJ-AGENT-004-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-9.png",
+  "UJ-AGENT-004-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-KNOWN.webm"
+ }
+}
