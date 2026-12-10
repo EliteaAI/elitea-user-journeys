@@ -343,7 +343,7 @@
   "date": "2026-12-09",
   "qa": "AksanaBakovets",
   "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "report": "reports/agent/2026-12-09-AksanaBakovets-j2.md",
   "kind": "round",
   "at": "2026-12-10T05:45Z"
  },
