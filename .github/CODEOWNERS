@@ -1,0 +1,15 @@
+# Area owners: review journey, spec and heal pull requests of their area and approve changed check baselines.
+# One line per area; hand an area over by changing its owner.
+/journeys/agent/      @breilian
+/journeys/artifact/   @breilian
+/journeys/chat/       @breilian
+/journeys/guardrail/  @breilian
+/journeys/index/      @breilian
+/journeys/skill/      @breilian
+/specs/agent/         @breilian
+/specs/artifact/      @breilian
+/specs/chat/          @breilian
+/specs/guardrail/     @breilian
+/specs/index/         @breilian
+/specs/skill/         @breilian
+/.github/             @breilian
