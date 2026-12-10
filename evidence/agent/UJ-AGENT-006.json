@@ -1,0 +1,359 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-006-export-import-fork.js",
+ "run": "12101210",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent and its sub-pipeline (API)",
+   "ok": true,
+   "at": "091030",
+   "shot": "evidence/j6-0.png",
+   "ms": 10064
+  },
+  {
+   "n": "1",
+   "title": "Export the agent → a file downloads with the agent and the pipeline",
+   "ok": false,
+   "at": "091040",
+   "shot": "evidence/j6-1.png",
+   "ms": 7368
+  },
+  {
+   "n": "2",
+   "title": "Agents → Import → choose the file → the dialog lists the agent and the pipeline",
+   "ok": false,
+   "at": "091048",
+   "shot": "evidence/j6-2.png",
+   "ms": 11088
+  },
+  {
+   "n": "3",
+   "title": "Import → success state",
+   "ok": true,
+   "at": "091059",
+   "shot": "evidence/j6-3.png",
+   "ms": 8533
+  },
+  {
+   "n": "4",
+   "title": "Open the copy → the pipeline is attached → the reply carries the original marker",
+   "ok": false,
+   "at": "091107",
+   "shot": "evidence/j6-4.png",
+   "ms": 27866
+  },
+  {
+   "n": "5",
+   "title": "Marketplace → a published agent → Hire ▾ → Fork → the wizard",
+   "ok": true,
+   "at": "091135",
+   "shot": "evidence/j6-5.png",
+   "ms": 9000
+  },
+  {
+   "n": "6",
+   "title": "Walk the wizard with Fork → Hire → the forked agent opens and shows it was forked",
+   "ok": true,
+   "at": "091144",
+   "shot": "evidence/j6-6.png",
+   "ms": 16667
+  },
+  {
+   "n": "7",
+   "title": "Chat with the fork → a reply without error",
+   "ok": true,
+   "at": "091201",
+   "shot": "evidence/j6-7.png",
+   "ms": 9163
+  },
+  {
+   "n": "8",
+   "title": "Viewer project → Agents: no Import entry, or it is disabled",
+   "ok": false,
+   "at": "091210",
+   "shot": "evidence/j6-8.png",
+   "ms": 6365
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "porter ← pipeline relation",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "0",
+   "name": "the agent shows the pipeline under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-porter-pipe-12101210\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+  },
+  {
+   "step": "1",
+   "name": "the export icon is shown",
+   "ok": true,
+   "observed": "export agent"
+  },
+  {
+   "step": "1",
+   "name": "downloaded",
+   "ok": true,
+   "info": true,
+   "observed": "evidence/j6-qa5-porter-12101210.agent.md"
+  },
+  {
+   "step": "1",
+   "name": "a file downloads (.md / .zip / .json)",
+   "ok": true,
+   "observed": "evidence/j6-qa5-porter-12101210.agent.md"
+  },
+  {
+   "step": "1",
+   "name": "the export carries the nested pipeline (a .zip with both, as the old app)",
+   "ok": false,
+   "observed": "evidence/j6-qa5-porter-12101210.agent.md",
+   "defect": "D6"
+  },
+  {
+   "step": "2",
+   "name": "import preview",
+   "ok": true,
+   "info": true,
+   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
+  },
+  {
+   "step": "2",
+   "name": "the dialog lists the agent",
+   "ok": true,
+   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
+  },
+  {
+   "step": "2",
+   "name": "the dialog lists the nested pipeline",
+   "ok": false,
+   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport",
+   "defect": "D6"
+  },
+  {
+   "step": "2",
+   "name": "no refusal is shown",
+   "ok": true,
+   "observed": "agents-import-refusal"
+  },
+  {
+   "step": "3",
+   "name": "the import finishes with the done view",
+   "ok": true,
+   "observed": "Import\nImported: QA5-porter-12101210\nQA5-porter-12101210: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
+  },
+  {
+   "step": "3",
+   "name": "no \"The import failed\" message",
+   "ok": true,
+   "observed": "Import\nImported: QA5-porter-12101210\nQA5-porter-12101210: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
+  },
+  {
+   "step": "3",
+   "name": "new rows after import",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "id": "226",
+     "name": "QA5-porter-12101210"
+    }
+   ]
+  },
+  {
+   "step": "3",
+   "name": "a new copy of the agent exists",
+   "ok": true,
+   "observed": "QA5-porter-12101210"
+  },
+  {
+   "step": "4",
+   "name": "the copy shows the pipeline under Tools",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all",
+   "defect": "D6"
+  },
+  {
+   "step": "4",
+   "name": "the copy answers with the original marker",
+   "ok": true,
+   "observed": "I’m the porter agent, here to assist with your requests. Ref: MOV-ORIG-12101210"
+  },
+  {
+   "step": "5",
+   "name": "listing",
+   "ok": true,
+   "info": true,
+   "observed": "Test Case Generator1"
+  },
+  {
+   "step": "5",
+   "name": "the hire wizard opens",
+   "ok": true,
+   "observed": "Hire Test Case Generator1\nStep 1 of 4: Version\nChoose a version\nv1 (current)\nCancel\nNext"
+  },
+  {
+   "step": "6",
+   "name": "wizard steps",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Step 1 of 4: Version",
+    "Step 2 of 4: Mode",
+    "Step 3 of 4: Bindings",
+    "Step 4 of 4: Review"
+   ]
+  },
+  {
+   "step": "6",
+   "name": "the review says Fork",
+   "ok": true,
+   "observed": "Hire Test Case Generator1\nStep 4 of 4: Review\nReview the hire\nFork version v1. Risk tier: low.\nThis agent has no tools.\nCancel\nBack\nHire"
+  },
+  {
+   "step": "6",
+   "name": "the fork completes",
+   "ok": true,
+   "observed": "Hired. The agent is in your Workshop."
+  },
+  {
+   "step": "6",
+   "name": "fork meta (API read)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "name": "Test Case Generator1",
+    "meta": "{\"default_version_id\":\"\"}"
+   }
+  },
+  {
+   "step": "6",
+   "name": "the forked agent shows it was forked",
+   "ok": true,
+   "observed": "Forked from Test Case Generator1 v1. Open the listing Edit bindi"
+  },
+  {
+   "step": "7",
+   "name": "the fork replies without an error",
+   "ok": true,
+   "observed": "I’m Test Case Generator, your QA partner for turning requirements into clear, prioritized, actionable test cases."
+  },
+  {
+   "step": "8",
+   "name": "viewer holds import / create permission",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "import": [
+     "models.applications.export_import.export"
+    ],
+    "create": false
+   }
+  },
+  {
+   "step": "8",
+   "name": "a Viewer has no usable Import",
+   "ok": false,
+   "observed": "import button shown true, enabled true",
+   "defect": "D7"
+  }
+ ],
+ "defects": {
+  "D6": "reproduced",
+  "D7": "reproduced"
+ },
+ "fixtures": {
+  "QA5-porter-12101210": {
+   "kind": "agent",
+   "id": "224",
+   "versions": [
+    {
+     "name": "base",
+     "id": "241"
+    }
+   ]
+  },
+  "qa5-porter-pipe-12101210": {
+   "kind": "pipeline",
+   "id": "225",
+   "versions": [
+    {
+     "name": "base",
+     "id": "242"
+    }
+   ]
+  },
+  "exported": {
+   "kind": "file",
+   "id": "evidence/j6-qa5-porter-12101210.agent.md"
+  },
+  "imported QA5-porter-12101210": {
+   "kind": "agent",
+   "id": "226"
+  },
+  "fork (marketplace)": {
+   "kind": "agent",
+   "id": "227",
+   "from": "Test Case Generator1"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-006",
+ "slug": "export-import-fork",
+ "n": 6,
+ "title": "Reuse elsewhere: export an agent, import it into a project, fork a published one",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-10",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-10-AksanaBakovets-j6.md",
+  "kind": "round",
+  "at": "2026-12-10T09:55Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-006-export-import-fork.md",
+ "assets": [
+  "UJ-AGENT-006-0.png",
+  "UJ-AGENT-006-1.png",
+  "UJ-AGENT-006-2.png",
+  "UJ-AGENT-006-3.png",
+  "UJ-AGENT-006-4.png",
+  "UJ-AGENT-006-5-listing.png",
+  "UJ-AGENT-006-5.png",
+  "UJ-AGENT-006-6-review.png",
+  "UJ-AGENT-006-6.png",
+  "UJ-AGENT-006-7.png",
+  "UJ-AGENT-006-8.png",
+  "UJ-AGENT-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-0.png",
+  "UJ-AGENT-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-1.png",
+  "UJ-AGENT-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-2.png",
+  "UJ-AGENT-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-3.png",
+  "UJ-AGENT-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-4.png",
+  "UJ-AGENT-006-5-listing.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-5-listing.png",
+  "UJ-AGENT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-5.png",
+  "UJ-AGENT-006-6-review.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-6-review.png",
+  "UJ-AGENT-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-6.png",
+  "UJ-AGENT-006-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-7.png",
+  "UJ-AGENT-006-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-8.png",
+  "UJ-AGENT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-KNOWN.webm"
+ }
+}
