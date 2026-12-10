@@ -1,0 +1,302 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-008-pipeline-sensitive-tool.js",
+ "run": "12100944",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with three files, the Artifact toolkit, an agent and two pipelines (API)",
+   "ok": true,
+   "at": "064440",
+   "shot": "evidence/j8-0.png",
+   "ms": 8804
+  },
+  {
+   "n": "1",
+   "title": "Pipeline A (a toolkit node on delete_file): run it in chat; the run pauses on a sensitive-action card",
+   "ok": true,
+   "at": "064448",
+   "shot": "evidence/j8-1.png",
+   "ms": 14329
+  },
+  {
+   "n": "2",
+   "title": "While the card is open the pipeline waits: the file is still in the bucket",
+   "ok": true,
+   "at": "064503",
+   "shot": "evidence/j8-2.png",
+   "ms": 17064
+  },
+  {
+   "n": "3",
+   "title": "Click Authorize: the card closes, the node runs, the pipeline finishes and the file is gone",
+   "ok": true,
+   "at": "064520",
+   "shot": "evidence/j8-3.png",
+   "ms": 10908
+  },
+  {
+   "n": "4",
+   "title": "Pipeline B (an agent node that runs a saved agent): before the delegation is approved the run is refused with a notice",
+   "ok": true,
+   "at": "064531",
+   "shot": "evidence/j8-4.png",
+   "ms": 14378
+  },
+  {
+   "n": "5",
+   "title": "Review delegation opens the review of that edge: Approve it as the owner of the pipeline",
+   "ok": true,
+   "at": "064545",
+   "shot": "evidence/j8-5.png",
+   "ms": 19205
+  },
+  {
+   "n": "6",
+   "title": "Run pipeline B again: the sensitive call inside the sub-agent pauses the run on a card",
+   "ok": true,
+   "at": "064604",
+   "shot": "evidence/j8-6.png",
+   "ms": 77505
+  },
+  {
+   "n": "7",
+   "title": "Block with Comment on the nested card: the comment reaches the sub-agent, nothing is deleted, the pipeline answers",
+   "ok": true,
+   "at": "064722",
+   "shot": "evidence/j8-7.png",
+   "ms": 26849
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit, agent and both pipelines exist and are wired",
+   "ok": true,
+   "observed": "200,201/201/201,201,201,201,201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "a sensitive-action card appears for the delete_file node (the pipeline did not run it unasked)",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+  },
+  {
+   "step": "1",
+   "name": "the card names the toolkit and offers Authorize, Block and Block with Comment",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+  },
+  {
+   "step": "2",
+   "name": "the card stays open (no timeout, no auto-approve)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "2",
+   "name": "the file the node would delete is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "3",
+   "name": "the card closes after Authorize",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "3",
+   "name": "the pipeline finishes with a reply that is not an error",
+   "ok": true,
+   "observed": "File \"qa5-direct-12100944.txt\" deleted successfully."
+  },
+  {
+   "step": "3",
+   "name": "the file is gone from the bucket after Authorize",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "3",
+   "name": "the other file is untouched",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "4",
+   "name": "the sub-agent is refused first: \"could not use <toolkit> … This delegation is not approved.\" with Review delegation",
+   "ok": true,
+   "observed": "Delegation refused Delegate could not use QA5-pipeg-tk-12100944 from QA5-pipeg-nested-12100944. This delegation is not approved. Review delegation"
+  },
+  {
+   "step": "4",
+   "name": "nothing was asked or deleted while the delegation is refused (no sensitive-action card)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "5",
+   "name": "link href",
+   "ok": true,
+   "info": true,
+   "observed": "/app/pipelines/all/138"
+  },
+  {
+   "step": "5",
+   "name": "review window opened by the notice link",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "the pipeline editor lists the sub-agent in Tools with \"Delegation not approved\"",
+   "ok": true,
+   "observed": "row"
+  },
+  {
+   "step": "5",
+   "name": "the review dialog of the sub-agent opens and lists what it will be able to use",
+   "ok": true,
+   "observed": "What QA5-pipeg-agent-12100944 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself. QA5-pipeg-tk-12100944 Tools: delete_file, list"
+  },
+  {
+   "step": "5",
+   "name": "Approve closes the dialog (the delegation is approved)",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "6",
+   "name": "a sensitive-action card appears for delete_file raised inside the nested agent",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+  },
+  {
+   "step": "6",
+   "name": "the card offers Authorize, Block and Block with Comment",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+  },
+  {
+   "step": "6",
+   "name": "while the card is open the sub-agent has not deleted its file",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "7",
+   "name": "the card closes after the comment is sent",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "7",
+   "name": "the comment reached the sub-agent: the pipeline answer carries the marker that only the comment contained",
+   "ok": true,
+   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+  },
+  {
+   "step": "7",
+   "name": "the answer does not claim the file was deleted",
+   "ok": true,
+   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+  },
+  {
+   "step": "7",
+   "name": "the sub-agent followed the rest of the comment: the answer gives the code word",
+   "ok": true,
+   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+  },
+  {
+   "step": "7",
+   "name": "no second card opens (the blocked call was not retried)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "7",
+   "name": "the file of the nested call is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-GUARDRAIL-008",
+ "slug": "pipeline-sensitive-tool",
+ "n": 8,
+ "title": "A sensitive tool in a pipeline run pauses for approval, directly in a tool node and inside a nested sub-agent",
+ "priority": "2",
+ "area": "guardrail",
+ "old_status": "WORKS",
+ "report_verdict": "PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-10T07:48Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-008-pipeline-sensitive-tool.md",
+ "assets": [
+  "UJ-GUARDRAIL-008-0.png",
+  "UJ-GUARDRAIL-008-1-card.png",
+  "UJ-GUARDRAIL-008-1.png",
+  "UJ-GUARDRAIL-008-2-bucket.png",
+  "UJ-GUARDRAIL-008-2-waiting.png",
+  "UJ-GUARDRAIL-008-2.png",
+  "UJ-GUARDRAIL-008-3-bucket.png",
+  "UJ-GUARDRAIL-008-3-reply.png",
+  "UJ-GUARDRAIL-008-3.png",
+  "UJ-GUARDRAIL-008-4-refused.png",
+  "UJ-GUARDRAIL-008-4.png",
+  "UJ-GUARDRAIL-008-5-approved.png",
+  "UJ-GUARDRAIL-008-5-review.png",
+  "UJ-GUARDRAIL-008-5-tools-row.png",
+  "UJ-GUARDRAIL-008-5.png",
+  "UJ-GUARDRAIL-008-6-bucket.png",
+  "UJ-GUARDRAIL-008-6-card.png",
+  "UJ-GUARDRAIL-008-6.png",
+  "UJ-GUARDRAIL-008-7-bucket.png",
+  "UJ-GUARDRAIL-008-7-comment.png",
+  "UJ-GUARDRAIL-008-7-reply.png",
+  "UJ-GUARDRAIL-008-7.png",
+  "UJ-GUARDRAIL-008-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-0.png",
+  "UJ-GUARDRAIL-008-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-1-card.png",
+  "UJ-GUARDRAIL-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-1.png",
+  "UJ-GUARDRAIL-008-2-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-2-bucket.png",
+  "UJ-GUARDRAIL-008-2-waiting.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-2-waiting.png",
+  "UJ-GUARDRAIL-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-2.png",
+  "UJ-GUARDRAIL-008-3-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-3-bucket.png",
+  "UJ-GUARDRAIL-008-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-3-reply.png",
+  "UJ-GUARDRAIL-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-3.png",
+  "UJ-GUARDRAIL-008-4-refused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-4-refused.png",
+  "UJ-GUARDRAIL-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-4.png",
+  "UJ-GUARDRAIL-008-5-approved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-5-approved.png",
+  "UJ-GUARDRAIL-008-5-review.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-5-review.png",
+  "UJ-GUARDRAIL-008-5-tools-row.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-5-tools-row.png",
+  "UJ-GUARDRAIL-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-5.png",
+  "UJ-GUARDRAIL-008-6-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-6-bucket.png",
+  "UJ-GUARDRAIL-008-6-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-6-card.png",
+  "UJ-GUARDRAIL-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-6.png",
+  "UJ-GUARDRAIL-008-7-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-bucket.png",
+  "UJ-GUARDRAIL-008-7-comment.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-comment.png",
+  "UJ-GUARDRAIL-008-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-reply.png",
+  "UJ-GUARDRAIL-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7.png",
+  "UJ-GUARDRAIL-008-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-PASS.webm"
+ }
+}

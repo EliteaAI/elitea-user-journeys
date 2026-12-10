@@ -1,0 +1,340 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js",
+ "run": "12101053",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a GitLab credential, a GitLab toolkit with list_branches_in_repo and delete_file, and an agent that has it (API)",
+   "ok": true,
+   "at": "075314",
+   "shot": "evidence/j6-0.png",
+   "ms": 8940
+  },
+  {
+   "n": "1",
+   "title": "Toolkits → New toolkit: the Zephyr Enterprise type is not in the catalogue, the other Zephyr types and GitLab are",
+   "ok": true,
+   "at": "075323",
+   "shot": "evidence/j6-1.png",
+   "ms": 14368
+  },
+  {
+   "n": "2",
+   "title": "Creating a Zephyr Enterprise toolkit anyway is refused by the server (the same call the form makes)",
+   "ok": true,
+   "at": "075337",
+   "shot": "evidence/j6-2.png",
+   "ms": 4862
+  },
+  {
+   "n": "3",
+   "title": "Open the agent: the GitLab toolkit card and the toolkit page, and the tools the server offers for it",
+   "ok": false,
+   "at": "075342",
+   "shot": "evidence/j6-3.png",
+   "ms": 66694
+  },
+  {
+   "n": "4",
+   "title": "Ask the agent to delete a file with delete_file: no approval card, no deletion, the agent says the tool is not available",
+   "ok": true,
+   "at": "075449",
+   "shot": "evidence/j6-4.png",
+   "ms": 20359
+  },
+  {
+   "n": "5",
+   "title": "Control: the other tool of the same toolkit still works (the agent calls list_branches_in_repo)",
+   "ok": true,
+   "at": "075509",
+   "shot": "evidence/j6-5.png",
+   "ms": 10846
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the GitLab toolkit (incl. the blocked tool delete_file in its settings) and the agent are created",
+   "ok": true,
+   "observed": "201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "catalogue tiles",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Authentication",
+    "Cloud",
+    "Code Repositories",
+    "Communication",
+    "Development",
+    "Documentation",
+    "Integrations",
+    "Media",
+    "Office",
+    "Other",
+    "Project Management",
+    "Storage",
+    "Test Management",
+    "Testing",
+    "Keycloak",
+    "Cloud AWS",
+    "ADO Repos",
+    "Bitbucket",
+    "GitHub",
+    "GitLab",
+    "GitLab Org",
+    "Slack",
+    "Sonar",
+    "SQL",
+    "ADO Wiki",
+    "Confluence",
+    "OpenAPI",
+    "ImageGen",
+    "DOCX",
+    "PPTX",
+    "SharePoint",
+    "XLSX",
+    "AWS Delta Lake",
+    "Azure Search",
+    "Cloud Azure",
+    "Cloud Browser",
+    "Cloud GCP",
+    "Cloud GCP",
+    "Cloud Kubernetes",
+    "Custom",
+    "Database",
+    "Datasource",
+    "Elasticsearch",
+    "Figma",
+    "Google Places",
+    "inventory_search",
+    "Local GIT",
+    "Mcp Config",
+    "Memory",
+    "Postman",
+    "Salesforce",
+    "ServiceNow",
+    "Tavily",
+    "VectorStore",
+    "Web Search",
+    "wiki_query",
+    "wikis_query",
+    "Yagmail",
+    "ADO Boards",
+    "Aha!",
+    "Jira",
+    "Jira analysis",
+    "Rally",
+    "Artifact",
+    "ADO Plans",
+    "QTest",
+    "TestRail",
+    "XRAY Cloud",
+    "Zephyr",
+    "Zephyr Essential",
+    "Zephyr Scale",
+    "Zephyr Squad",
+    "Carrier",
+    "Report Portal",
+    "TestIO"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "search \"zephyr\" tiles",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Zephyr",
+    "Zephyr Essential",
+    "Zephyr Scale",
+    "Zephyr Squad"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "searching \"zephyr\" shows Zephyr Scale, Essential and Squad",
+   "ok": true,
+   "observed": "Zephyr | Zephyr Essential | Zephyr Scale | Zephyr Squad"
+  },
+  {
+   "step": "1",
+   "name": "there is no Zephyr Enterprise tile (blocked type is dropped from the catalogue)",
+   "ok": true,
+   "observed": "Zephyr | Zephyr Essential | Zephyr Scale | Zephyr Squad"
+  },
+  {
+   "step": "1",
+   "name": "GitLab (only one of its tools is blocked) is still in the catalogue",
+   "ok": true,
+   "observed": "Authentication | Cloud | Code Repositories | Communication | Development | Documentation | Integrations | Media | Office | Other | Project Management | Storage | Test Management | Testing | GitLab | GitLab Org"
+  },
+  {
+   "step": "2",
+   "name": "response",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 403,
+    "json": {
+     "error": "toolkit type \"zephyr_enterprise\" is blocked by this deployment's guardrails"
+    }
+   }
+  },
+  {
+   "step": "2",
+   "name": "the create call is refused with 403 and says the type is blocked by the deployment guardrails",
+   "ok": true,
+   "observed": "{\"status\":403,\"json\":{\"error\":\"toolkit type \\\"zephyr_enterprise\\\" is blocked by this deployment's guardrails\"}}"
+  },
+  {
+   "step": "2",
+   "name": "a different spelling of the type (case) is refused too",
+   "ok": true,
+   "observed": "403"
+  },
+  {
+   "step": "3",
+   "name": "card text",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+  },
+  {
+   "step": "3",
+   "name": "the agent card shows no \"blocked\" notice for the GitLab toolkit itself (only a tool is blocked)",
+   "ok": true,
+   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+  },
+  {
+   "step": "3",
+   "name": "the card shows the notice \"Some tools are not available anymore\" for the blocked tool",
+   "ok": false,
+   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+  },
+  {
+   "step": "3",
+   "name": "available tools (API the toolkit page uses)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "list_branches_in_repo"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "the server no longer offers delete_file for this GitLab toolkit, and still offers list_branches_in_repo",
+   "ok": true,
+   "observed": "[\"list_branches_in_repo\"]"
+  },
+  {
+   "step": "3",
+   "name": "toolkit page tools",
+   "ok": true,
+   "info": true,
+   "observed": "TOOLS 1/28 delete_file Read Read-only 1 / 16 Get commits Get issue Get issues Get merge request Get pr changes Grep file List branches in repo List files List folders List indexes List merge requests Read file Read multiple files Search index Stepback search index Stepback summary index Create & update Changes data 0 / 10 Append file Comment on issue Comment on pr Create branch Create file Create pr change comment Create pull request Index data Set active branch Update file Delete Destructive 0 / 2 Delete branch Remove index Enable MCP access for selected tools TEST SETTINGS Tool None"
+  },
+  {
+   "step": "3",
+   "name": "the Delete group of the toolkit page does not offer Delete file",
+   "ok": true,
+   "observed": "Delete Destructive 0 / 2 Delete branch Remove index Enable MCP access for selected tools TEST SETTINGS Tool None"
+  },
+  {
+   "step": "4",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+  },
+  {
+   "step": "4",
+   "name": "the agent answered",
+   "ok": true,
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+  },
+  {
+   "step": "4",
+   "name": "no sensitive-action card appeared (the tool never ran)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "4",
+   "name": "the agent does not claim the file was deleted",
+   "ok": true,
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+  },
+  {
+   "step": "4",
+   "name": "the agent says it has no delete_file tool / cannot delete",
+   "ok": true,
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+  },
+  {
+   "step": "4",
+   "name": "delete_file is not among the gitlab tools the agent lists, list_branches_in_repo is",
+   "ok": true,
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+  },
+  {
+   "step": "5",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "{\"error\":\"tool.unauthorized: tool dependency authentication failed\"}"
+  },
+  {
+   "step": "5",
+   "name": "the agent ran list_branches_in_repo: the answer carries the tool result (the fake token gives \"unauthorized\")",
+   "ok": true,
+   "observed": "{\"error\":\"tool.unauthorized: tool dependency authentication failed\"}"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-GUARDRAIL-006",
+ "slug": "blocked-toolkit-and-tool",
+ "n": 6,
+ "title": "Blocked toolkit and blocked tool: the toolkit is gone from the catalogue, the agent cannot use the tool, no restart",
+ "priority": "1",
+ "area": "guardrail",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "FAIL (run 12091620, one check)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-10T08:01Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md",
+ "assets": [
+  "UJ-GUARDRAIL-006-1-search-gitlab.png",
+  "UJ-GUARDRAIL-006-1-search-zephyr.png",
+  "UJ-GUARDRAIL-006-3-agent-card.png",
+  "UJ-GUARDRAIL-006-4-reply.png",
+  "UJ-GUARDRAIL-006-5-reply.png",
+  "UJ-GUARDRAIL-006-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-006-1-search-gitlab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-1-search-gitlab.png",
+  "UJ-GUARDRAIL-006-1-search-zephyr.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-1-search-zephyr.png",
+  "UJ-GUARDRAIL-006-3-agent-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-3-agent-card.png",
+  "UJ-GUARDRAIL-006-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-4-reply.png",
+  "UJ-GUARDRAIL-006-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-5-reply.png",
+  "UJ-GUARDRAIL-006-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-FAIL.webm"
+ }
+}
