@@ -200,7 +200,7 @@ await step(9, 'Test the base version: reply carries the fixed marker', async () 
   await chat.getByTestId('chat-message-input').first().waitFor({ timeout: 20000 });
   const box = chat.getByTestId('chat-message-input').first();
   await box.click(); await box.fill('Who are you?'); await box.press('Enter');
-  const r = await waitReply(new RegExp(FIX_REF.replace(/-/g, '\\-')), 150000);
+  const r = await waitReply(new RegExp(FIX_REF.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')), 150000);
   await expect('the reply ends with the fixed Ref marker', (r?.text || '').includes(FIX_REF), (r?.text || '').slice(-300));
 });
 

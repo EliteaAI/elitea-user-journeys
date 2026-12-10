@@ -51,3 +51,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 |---|---|---|---|---|---|
 | [UJ-INDEX-001](../../journeys/index/UJ-INDEX-001-create-index.md) | Create an index and see it complete | 1 | [`UJ-INDEX-001-create-index.js`](journeys/UJ-INDEX-001-create-index.js) | `./run.sh UJ-INDEX-001` | [evidence](../../evidence/index/UJ-INDEX-001.md) |
 | [UJ-INDEX-002](../../journeys/index/UJ-INDEX-002-stop-run.md) | Watch progress and stop a run | 1 | [`UJ-INDEX-002-stop-run.js`](journeys/UJ-INDEX-002-stop-run.js) | `./run.sh UJ-INDEX-002` | [evidence](../../evidence/index/UJ-INDEX-002.md) |
+| [UJ-INDEX-003](../../journeys/index/UJ-INDEX-003-search-index.md) | Search an index | 1 | [`UJ-INDEX-003-search-index.js`](journeys/UJ-INDEX-003-search-index.js) | `./run.sh UJ-INDEX-003` | [evidence](../../evidence/index/UJ-INDEX-003.md) |
+
+## Controls
+
+| Spec | Run |
+|---|---|
+| [`ctrl-j2-finish.js`](controls/ctrl-j2-finish.js) | `./run.sh ctrl-j2-finish` |
