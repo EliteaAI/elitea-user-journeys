@@ -7,7 +7,7 @@ Fixtures were created over the API; **every verdict was observed in the UI** and
 
 QA: dzianisslava · started 2026-12-09 · Build: not shown in the UI
 Filed: not yet
-Round status: **J1, J2, J3, J8 done; J6 run (FAIL, one divergence); J4, J5, J7, J9, J10 not run** (one journey per fresh session).
+Round status: **J1, J2, J3, J8, J9 done; J6 run (FAIL, one divergence); J4, J5, J7, J10 not run** (one journey per fresh session).
 
 ## Verdicts
 
@@ -18,6 +18,7 @@ Round status: **J1, J2, J3, J8 done; J6 run (FAIL, one divergence); J4, J5, J7, 
 | J3 | Block with a comment (UJ-GUARDRAIL-003) | **PASS** (run 12091507) | Yes. The comment goes to the agent (`block_with_comment` with the text) and the agent acts on it; an empty or blank comment cannot be sent (plain Block is the way), Cancel returns to the three buttons, nothing is deleted. | `PASS` · `evidence/j3-PASS.webm` |
 | J6 | Blocked toolkit and blocked tool (UJ-GUARDRAIL-006) | **FAIL** (run 12091620, one check) | Mostly. The blocked toolkit type is gone from the catalogue and cannot be created (403); the blocked tool is not offered by the server and the agent says it has no such tool, while the other tool of the toolkit runs. Gap: the agent's toolkit card does not show 'Some tools are not available anymore' and still lists the blocked tool as selected. | `FAIL` · `evidence/j6-FAIL.webm` · `evidence/j6.json` |
 | J8 | A sensitive tool in a pipeline run pauses for approval, and in a nested sub-agent (UJ-GUARDRAIL-008) | **PASS** (run 12100944; gate `ctrl-pipeline-gate` PASS, run 12100912) | Yes. A pipeline toolkit node on `delete_file` stops on the sensitive-action card, nothing is deleted while it waits and the file goes only after Authorize. Inside a nested sub-agent the same card appears and Block with Comment delivers the comment to the sub-agent (its ticket number and the code word come back in the pipeline's answer), nothing is deleted. New-only step: the pipeline owner must first approve the delegation to the sub-agent (see below). | `PASS` · `evidence/j8-PASS.webm` |
+| J9 | Several sensitive calls in one turn, one card at a time, input locked (UJ-GUARDRAIL-009) | **KNOWN** (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason) | Yes. `create_new_bucket` and `delete_file` in one message open two cards one after the other; the first call waits for its Authorize, the second is not asked early; Send is disabled and Enter sends nothing while either card is open; the same tool twice in one turn asks twice (as v1); chat works afterwards. The only red check is the known D10: after Authorize `create_new_bucket` answers that the runtime has no bucket API. | `KNOWN` · `evidence/j9-KNOWN.webm` · `evidence/j9.json` |
 
 ## Evidence per journey
 
@@ -78,10 +79,22 @@ Round status: **J1, J2, J3, J8 done; J6 run (FAIL, one divergence); J4, J5, J7, 
 - Attempts: 7 runs of J8 and 5 of the gate in all, all FAIL before the last ones for spec reasons: (1) the pipeline editor opens an API-seeded pipeline as "changed", so leaving it raises a native `beforeunload` dialog (a full `goto`) and a Confirm dialog (the Chat button); an open dialog ends `run-code` at once, which looked like "step 1 failed with no output"; (2) step 4 was first written as "card appears", but the first run of a sub-agent on a pipeline is refused until its delegation is approved (new-app precondition found in the run, spec and journey corrected); (3) the frames showed the user's name above the bubble (the mask read the wrong sidebar element). The retry cap was passed with `FORCE=1` (spec bugs only, the product was unchanged).
 - Screenshots are cropped to the chat area (no sidebar, name, avatar or project), the bucket frames show the files table only (no other buckets); the video still shows the whole window. Server errors / page errors during the run: none. Fixtures deleted (checked: no `QA5-*` toolkit, pipeline or agent, no `qa5-pipeg*` bucket, no leftover chat on demo; none on dev, only the pre-existing agent and chat).
 
+### J9 — Several sensitive calls in one turn (UJ-GUARDRAIL-009)
+- Spec `specs/j9-several-sensitive-tools.js`, run 12101221 → `KNOWN` (video `evidence/j9-KNOWN.webm`, result `evidence/j9.json`). Policy on demo (set by an administrator): `artifact → create_new_bucket` and `→ delete_file`; the QA did not read or change it.
+- Step 0 fixtures: bucket with four files, Artifact toolkit (`list_files`, `read_file`, `delete_file`, `create_new_bucket`), agent (`evidence/j9-0.png`).
+- Step 1: one message asks for `create_new_bucket` and then `delete_file` → the first card is for `<toolkit>.create_new_bucket` (Parameters: `bucket_name`, `expiration_measure: days`, `expiration_value: 7`); `delete_file` is not asked yet (`evidence/j9-1.png`, `j9-1-card.png`).
+- Step 2: with the card open, typed text is accepted, Send is disabled, Enter sends nothing, the card stays (`evidence/j9-2-lock.png`).
+- Step 3: Authorize → the first card closes and a second card opens for `<toolkit>.delete_file`, `filename: qa5-seq-<run>.txt`; the file is still in the bucket; the input is locked again (`evidence/j9-3-second-card.png`, `j9-3-bucket.png`, `j9-3-lock.png`).
+- Step 4: Authorize → no third card; the answer lists both calls (`create_new_bucket` returned "Could not create the bucket: this runtime has no access to the platform's bucket API …", `delete_file` returned "File … deleted successfully."); the file is gone, the others stay; Send is enabled (`evidence/j9-4-reply.png`, `j9-4-bucket.png`). **Known D10 reproduced**: the bucket is not created (Artifacts round, 3 of 3 there; here 2 of 2 runs).
+- Step 5: new message "delete two files, one call each" → a card for the first file; after Authorize a **second card for the second file**; after the second Authorize no third card, both files gone, keep file stays (`evidence/j9-5-first-card.png`, `j9-5-second-card.png`, `j9-5-reply.png`, `j9-5-bucket.png`). Same in both runs.
+- Step 6: Send enabled, the new message is answered `PING MUL-<run>` (`evidence/j9-6-next.png`).
+- Old app (reference, dev.elitea.ai project 827, walked once, headed, fixtures deleted): `create_new_bucket` is **not** on dev's sensitive list (it ran with no card and created the bucket); the card is for `delete_file` only; Send disabled and Enter sends nothing while it is open; the same tool twice in one turn asks twice, each card with its own file name (`old/j9-1-card.png`, `old/j9-1-composer.png`, `old/j9-2-card-params.png`, `old/j9-2-second-card.png`, `old/j9-3-second-card-params.png`, `old/j9-4-reply.png`). Two different sensitive tools could not be walked on dev: a GitHub toolkit with a fake token is refused there ("Authentication failed: Invalid credentials", Send stays disabled) and the QA cannot edit the policy. The old walk had n = 1.
+- Attempts: 2 runs. Try 1 FAIL for a spec reason: step 4 expected the new bucket's name in the answer, but the tool failed (D10) and the model did not repeat the name; the check now looks for `create_new_bucket` and `delete_file` with the file name, and a separate D10-tagged check asserts the creation. Try 1 is in `evidence/attempts/`.
+- Screenshots are cropped to the chat area (no sidebar, name, avatar or project), the bucket frames show the files table only; the video still shows the whole window. Server errors / page errors: none. Fixtures deleted (checked: no `qa5-multi*` / `qa5-made*` bucket, no `QA5-multi*` agent or toolkit on demo; none on dev either).
 
 ## Defects / quality findings
 
-No defects found in J1, J2, J3 and J8. J6: candidate C1; J8: candidate C2 (both below, not filed).
+No new defects found in J1, J2, J3, J8 and J9 (J9 re-shows the known D10). J6: candidate C1; J8: candidate C2 (both below, not filed).
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
@@ -100,9 +113,13 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 | 2 | `specs/j2-block-sensitive-tool.js` | 0–5 | as J1 | none | `12091357` `PASS` |
 | ctrl | `specs/ctrl-input-lock.js` | 0–1 | as J1 | none | `12091422` `PASS` |
 | 8 | `specs/j8-pipeline-sensitive-tool.js` | 0–7 | as J1, plus: a pipeline with a toolkit node runs (`ctrl-pipeline-gate`); the user owns the pipeline (approves the delegation in step 5) | none (C2 is an info) | `12100944` `PASS` |
+| 9 | `specs/j9-several-sensitive-tools.js` | 0–6 | as J1, plus a policy entry `artifact → create_new_bucket`; permission to create buckets | D10 (`create_new_bucket` cannot create a bucket in an agent chat) | `12101221` `KNOWN` |
 | ctrl | `specs/ctrl-pipeline-gate.js` | 0–2 | permission to create buckets, toolkits and pipelines; no chat model | none | `12100912` `PASS` |
 
 ## Parity differences (by design / docs, not defects)
+
+- J9: TMS ELITEA-1002 (same tool twice in one turn: second call auto-approved) is out of date. Old and new both ask for each call, with its own parameters; the docs say so too. The TMS case should be corrected.
+- J9: the demo policy has `artifact → create_new_bucket` as sensitive; dev.elitea.ai does not (the tool runs without a card there). Policy difference between the stands, not a product difference.
 
 - Docs drift: old docs (`action-auth.mdx`) and TMS ELITEA-1007 say the Parameters list is expanded when the card opens (`Parameters ▾`). Both the old app and the new app open it collapsed (`Parameters ▸`). Docs and TMS are out of date, the apps agree.
 - Input while the card is open: TMS ELITEA-1006 expects an inactive-looking input. In both apps the input looks normal and takes text, Send is disabled and Enter sends nothing (the TMS allows this).
@@ -111,12 +128,15 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 ## Corrected along the way
 
+- J9: the plan said "the same tool repeated in one turn is approved once" (TMS ELITEA-1002, FEATURE.md note). v1 asks for every call (walked on dev, docs `action-auth.mdx` "Multi-step agents" agree), so J9 expects one card per call. Old → new → why: TMS auto-approve → one card per call → source of truth is v1.
+
 - Step 3 first expected "the chat input is locked" (composer disabled). Observed: the composer is editable; Send is disabled and Enter does nothing. Expectation changed to "Send is disabled and Enter sends nothing" (TMS 1006 step 3 allows it).
 
 ## Not covered / limits
 
 - J1 was walked once in the old app (dev.elitea.ai, project 827), with its own fixtures, later deleted. The QA has no admin role there, so the old policy itself was not read: the card appearing shows `artifact → delete_file` is on its sensitive list. In the old walk the file's presence before and after Authorize was read over the API listing, not in the UI.
-- Only one tool (`artifact.delete_file`). Repeated tools and schedules are J9–J10.
+- J1–J8 use one tool (`artifact.delete_file`). J9 adds `create_new_bucket`. Schedules are J10.
+- J9: two different sensitive tools could not be walked on dev (`create_new_bucket` is not sensitive there; a fake-token GitHub toolkit is refused by the old UI; no admin role). The old walk of the repeated tool had n = 1. Not run: Block on the first of two cards, Block with Comment between two cards, a non-sensitive tool between two sensitive ones, parallel tool calls in one model message, three or more sensitive calls.
 - J8: Authorize inside the sub-agent and a plain Block in a pipeline were not run (TMS has more cases); later LLM nodes of a pipeline, a pipeline node that runs a saved pipeline, several sub-agents asking at once and Code nodes were not tried. The step 5 approval is a new-app control (delegation grants, ADR-0044) with no old counterpart; the QA approved it as the pipeline's owner in the editor and did not touch the admin Delegation settings (mode `enforce` is only inferred from the refusal). The old walk used the editor's Test Pipeline panel, not a chat.
 - J2: the old app was not walked either (same reason as J1). The order "non-sensitive tool first, then the sensitive one" (TMS 1001) was not run; J2 asks for the sensitive call first, which also proves a tool runs after a block.
 - The long wait (TMS 1010 asks for 30 s) was 15 s.
@@ -142,3 +162,4 @@ Nothing filed. Tracker for elitea-ng defects: *ask the user* (no defect to file 
 | F6 | verify-ng step 2 (spec) | A pipeline `agent` node over a saved agent that holds a toolkit is refused on its first run ("Delegation refused … This delegation is not approved") until the pipeline's owner approves the delegation (Tools panel → Review delegation → Approve; API `POST /elitea_core/delegation_grant/prompt_lib/{pid}/{caller}/{grant}/approve`). Attach with `PATCH /elitea_core/application_relation/prompt_lib/{pid}/{childApp}/{childVersion}` `{application_id, version_id, has_relation:true}` | 2 runs | payload | → `_shared/references/ng-api.md` | open |
 | F7 | verify-ng step 3 (frames) | The old privacy mask hid the wrong name (the first leaf at the sidebar bottom is a menu item, not the user). `cleanShots()` in `specs/lib/_ng.js` reads the name from the account-menu element, hides it above the bubbles, hides the video overlays and clips to the area right of the sidebar; for bucket frames shoot the table element only | 2 runs | tool | port `cleanShots()` to `_shared/harness/lib/_ng.js` | open |
 | F8 | document-user-journeys §3 (old app) | Old pipelines: from a direct `goto` the page stays on "Could not load your projects."; navigate by the sidebar instead (Artifacts → Explore → Pipelines → card), run in the editor's **Test Pipeline** panel (`getByPlaceholder('Type your message...')`, not `textarea.first()`, which is the Description field). A sub-agent is wrapped as an `application` toolkit (`POST /tools`, `type:'application'`) linked to the pipeline with `PATCH /tool/...`; the agent node's `tool` is the agent's name | 8 calls | gotcha | → `_shared/references/old-app-exploration.md` | open |
+| F9 | verify-ng step 2 (old walk) | In the old chat, after picking `#<agent>` with `./opw type` the popup entry must be clicked by its snapshot ref (`text=Agent` is not unique); `keyboard.insertText` into the composer does not open the picker, and retyping after the pick doubles the `#name` text and leaves Send disabled. The old UI refuses an agent with a toolkit whose credentials fail ("Authentication failed: Invalid credentials"), so a fake-token toolkit cannot be a second sensitive tool on dev | 12 calls | gotcha | → `_shared/references/old-app-exploration.md` §Guardrails | open |
