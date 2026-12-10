@@ -1,0 +1,393 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-002-delegate-subagent.js",
+ "run": "12092324",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "202415",
+   "shot": "evidence/j2-0.png",
+   "ms": 12590
+  },
+  {
+   "n": "1",
+   "title": "Open the parent → Tools: the quick-add row is visible",
+   "ok": true,
+   "at": "202427",
+   "shot": "evidence/j2-1.png",
+   "ms": 13260
+  },
+  {
+   "n": "2",
+   "title": "Click Agent → search the planner → pick it → Approve and attach",
+   "ok": true,
+   "at": "202440",
+   "shot": "evidence/j2-2.png",
+   "ms": 17833
+  },
+  {
+   "n": "2b",
+   "title": "Click Pipeline → search the summarizer → pick it",
+   "ok": true,
+   "at": "202458",
+   "shot": "evidence/j2-2b.png",
+   "ms": 14227
+  },
+  {
+   "n": "3",
+   "title": "In Instructions type / → both are listed",
+   "ok": false,
+   "at": "202512",
+   "shot": "evidence/j2-3.png",
+   "ms": 19712
+  },
+  {
+   "n": "4",
+   "title": "Pick the planner, add the delegation line, Save → reload keeps it",
+   "ok": true,
+   "at": "202532",
+   "shot": "evidence/j2-4.png",
+   "ms": 15776
+  },
+  {
+   "n": "5",
+   "title": "Test chat: ask for a plan → the planner answers through the parent",
+   "ok": true,
+   "at": "202548",
+   "shot": "evidence/j2-5.png",
+   "ms": 18085
+  },
+  {
+   "n": "6",
+   "title": "Open the sub-agent transcript → only the delegated task, no chat history",
+   "ok": true,
+   "at": "202606",
+   "shot": "evidence/j2-6.png",
+   "ms": 5878
+  },
+  {
+   "n": "7",
+   "title": "Test chat: ask for a summary → the pipeline answers through the parent",
+   "ok": false,
+   "at": "202612",
+   "shot": "evidence/j2-7.png",
+   "ms": 186259
+  },
+  {
+   "n": "8",
+   "title": "Click Agent → search the Swarm Mode agent → it is listed but not selectable",
+   "ok": false,
+   "at": "202918",
+   "shot": "evidence/j2-8.png",
+   "ms": 23726
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the project has a toolkit for the sub-agent",
+   "ok": true,
+   "observed": "github toolkit id 10"
+  },
+  {
+   "step": "0",
+   "name": "planner toolkit relation",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "the Tools section is visible",
+   "ok": true,
+   "observed": "agent-toolkits-section"
+  },
+  {
+   "step": "1",
+   "name": "\"Toolkit\" quick-add button is shown and enabled",
+   "ok": true,
+   "observed": "Toolkit: count 1, enabled true"
+  },
+  {
+   "step": "1",
+   "name": "\"MCP\" quick-add button is shown and enabled",
+   "ok": true,
+   "observed": "MCP: count 1, enabled true"
+  },
+  {
+   "step": "1",
+   "name": "\"Agent\" quick-add button is shown and enabled",
+   "ok": true,
+   "observed": "Agent: count 1, enabled true"
+  },
+  {
+   "step": "1",
+   "name": "\"Pipeline\" quick-add button is shown and enabled",
+   "ok": true,
+   "observed": "Pipeline: count 1, enabled true"
+  },
+  {
+   "step": "2",
+   "name": "the planner is listed in the Agent dropdown",
+   "ok": true,
+   "observed": "QA5-planner-12092324"
+  },
+  {
+   "step": "2",
+   "name": "the delegation approval window opens (sub-agent brings a toolkit)",
+   "ok": true,
+   "observed": "What QA5-planner-12092324 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
+  },
+  {
+   "step": "2",
+   "name": "dropdown still open after attach",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "2",
+   "name": "a card for the planner is shown in Tools",
+   "ok": true,
+   "observed": "QA5-planner-12092324"
+  },
+  {
+   "step": "2",
+   "name": "the row says \"Delegation approved\"",
+   "ok": true,
+   "observed": "Delegation approved"
+  },
+  {
+   "step": "2b",
+   "name": "the summarizer is listed in the Pipeline dropdown",
+   "ok": true,
+   "observed": "qa5-summarizer-12092324"
+  },
+  {
+   "step": "2b",
+   "name": "dropdown still open after attach",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "2b",
+   "name": "a card for the summarizer is shown in Tools",
+   "ok": true,
+   "observed": "qa5-summarizer-12092324"
+  },
+  {
+   "step": "3",
+   "name": "the / list opens",
+   "ok": false,
+   "observed": "no \"Mention toolkit, mcp, agent or pipeline\" list after typing /",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the / list has the planner",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the / list has the summarizer",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "mention typed by name (D1)",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-planner-12092324"
+  },
+  {
+   "step": "4",
+   "name": "after reload the instructions keep the planner mention",
+   "ok": true,
+   "observed": "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n\n\nFor any planning request, call QA5-planner-12092324. For summaries, call qa5-summarizer-12092324."
+  },
+  {
+   "step": "4",
+   "name": "after reload both tool cards remain",
+   "ok": true,
+   "observed": "cards"
+  },
+  {
+   "step": "5",
+   "name": "the reply carries this run's planner marker",
+   "ok": true,
+   "observed": "repare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuild demand: Announce to early audiences, run targeted marketing, brief partners/media, and collect pre-launch sign-ups.  \nLaunch and optimize: Release across channels, monitor sales and feedback daily, resolve issues quickly, and iterate campaigns based on results.\n\nRef: DLG-PLAN-12092324"
+  },
+  {
+   "step": "5",
+   "name": "a sub-agent chip / transcript pill is shown",
+   "ok": true,
+   "observed": "1 delegation elements"
+  },
+  {
+   "step": "6",
+   "name": "no transcript pill: the delegation is read from the expanded thoughts",
+   "ok": true,
+   "info": true,
+   "observed": 1
+  },
+  {
+   "step": "6",
+   "name": "the expanded thoughts name the planner call",
+   "ok": true,
+   "observed": "CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nPlan a 3-step product launch. Use the planner.\nless than a minute ago\nQA5-orch-12092324\nThought for 3 secs\nQA5-planner-12092324\nPrepare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuild demand: Announce to early audiences, run targeted marketing, brief partners/media, and collect pre-launch sign-ups.  \nLaunch and optimize: Release across channels, monitor sales and feedback daily, resolve issues quickly, and iterate campaigns based on results.\n\nRef: DLG-PLAN-12092324\n\nless than a minute ag"
+  },
+  {
+   "step": "7",
+   "name": "the reply carries this run's pipeline marker",
+   "ok": false,
+   "observed": "{\"error\":\"agent.unavailable: the nested agent execution failed\"}",
+   "defect": "D2"
+  },
+  {
+   "step": "8",
+   "name": "the Swarm Mode agent is listed",
+   "ok": true,
+   "observed": "QA5-swarm-12092324"
+  },
+  {
+   "step": "8",
+   "name": "the Swarm Mode agent cannot be selected (disabled, with a reason)",
+   "ok": false,
+   "observed": "aria-disabled=null title=\"\"",
+   "defect": "D3"
+  },
+  {
+   "step": "8",
+   "name": "the click is refused with a reason",
+   "ok": true,
+   "observed": "\"QA5-swarm-12092324\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
+  },
+  {
+   "step": "8",
+   "name": "no card for the Swarm Mode agent appears",
+   "ok": true,
+   "observed": "not attached"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "QA5-planner-12092324": {
+   "kind": "agent",
+   "id": "199",
+   "versions": [
+    {
+     "name": "base",
+     "id": "211"
+    }
+   ]
+  },
+  "qa5-summarizer-12092324": {
+   "kind": "pipeline",
+   "id": "200",
+   "versions": [
+    {
+     "name": "base",
+     "id": "212"
+    }
+   ]
+  },
+  "QA5-orch-12092324": {
+   "kind": "agent",
+   "id": "201",
+   "versions": [
+    {
+     "name": "base",
+     "id": "213"
+    }
+   ]
+  },
+  "QA5-swarm-12092324": {
+   "kind": "agent",
+   "id": "202",
+   "versions": [
+    {
+     "name": "base",
+     "id": "214"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-002",
+ "slug": "delegate-subagent",
+ "n": 2,
+ "title": "Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets-j2.md",
+  "kind": "round",
+  "at": "2026-12-10T05:45Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-002-delegate-subagent.md",
+ "assets": [
+  "UJ-AGENT-002-0.png",
+  "UJ-AGENT-002-1-tools.png",
+  "UJ-AGENT-002-1.png",
+  "UJ-AGENT-002-2-dialog.png",
+  "UJ-AGENT-002-2-menu.png",
+  "UJ-AGENT-002-2.png",
+  "UJ-AGENT-002-2b.png",
+  "UJ-AGENT-002-3.png",
+  "UJ-AGENT-002-4.png",
+  "UJ-AGENT-002-5-reply.png",
+  "UJ-AGENT-002-5.png",
+  "UJ-AGENT-002-6-thoughts.png",
+  "UJ-AGENT-002-6.png",
+  "UJ-AGENT-002-7-reply.png",
+  "UJ-AGENT-002-7.png",
+  "UJ-AGENT-002-8-attached.png",
+  "UJ-AGENT-002-8-menu.png",
+  "UJ-AGENT-002-8.png",
+  "UJ-AGENT-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-0.png",
+  "UJ-AGENT-002-1-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-1-tools.png",
+  "UJ-AGENT-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-1.png",
+  "UJ-AGENT-002-2-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2-dialog.png",
+  "UJ-AGENT-002-2-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2-menu.png",
+  "UJ-AGENT-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2.png",
+  "UJ-AGENT-002-2b.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2b.png",
+  "UJ-AGENT-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-3.png",
+  "UJ-AGENT-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-4.png",
+  "UJ-AGENT-002-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-5-reply.png",
+  "UJ-AGENT-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-5.png",
+  "UJ-AGENT-002-6-thoughts.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-6-thoughts.png",
+  "UJ-AGENT-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-6.png",
+  "UJ-AGENT-002-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-7-reply.png",
+  "UJ-AGENT-002-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-7.png",
+  "UJ-AGENT-002-8-attached.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-8-attached.png",
+  "UJ-AGENT-002-8-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-8-menu.png",
+  "UJ-AGENT-002-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-8.png",
+  "UJ-AGENT-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-KNOWN.webm"
+ }
+}
