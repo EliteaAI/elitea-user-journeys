@@ -13,16 +13,21 @@ One file per journey (`UJ-AGENT-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-AGENT-007](UJ-AGENT-007-compare-versions.md) | Review changes: compare versions side by side, fix one in place, check a fork against its public original | 1 | WORKS | KNOWN | 2026-12-10 10:40 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-007-compare-versions.js) | [evidence](../../evidence/agent/UJ-AGENT-007.md) | [history](../../history/agent/UJ-AGENT-007.md) | — |
 | [UJ-AGENT-008](UJ-AGENT-008-edit-with-ai-runtime.md) | Improve with AI: let AI rewrite the instructions, keep what you want, see every runtime follow the saved text | 1 | WORKS | Corresponds to Old app | 2026-12-10 06:23 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-008-edit-with-ai-runtime.js) | [evidence](../../evidence/agent/UJ-AGENT-008.md) | [history](../../history/agent/UJ-AGENT-008.md) | — |
 | [UJ-AGENT-009](UJ-AGENT-009-published-version-in-chat.md) | Use a published agent in chat: choose its version, and keep working when versions are unpublished | 1 | WORKS. Minor deviations from TMS | Corresponds to Old app | 2026-12-10 20:45 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js) | [evidence](../../evidence/agent/UJ-AGENT-009.md) | [history](../../history/agent/UJ-AGENT-009.md) | — |
+| [UJ-AGENT-010](UJ-AGENT-010-attachments.md) | Let the agent work on my files: switch attachments on, get an answer about the file, regenerate, switch off | 1 | WORKS | KNOWN | 2026-12-10 21:40 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-010-attachments.js) | [evidence](../../evidence/agent/UJ-AGENT-010.md) | [history](../../history/agent/UJ-AGENT-010.md) | — |
 
-## Why these journeys (round 2026-12-10, AksanaBakovets)
+## Why these journeys (round 2026-12-11, AksanaBakovets)
 
-Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-10.
-Scope: UJ-AGENT-009 (plan `JOURNEYS-PLAN-NEXT5.md` J9), retest 2026-12-10.
-Old walk: dev.elitea.ai project 761 (owner), 2026-12-10.
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-09.
+Scope: UJ-AGENT-010 (plan `JOURNEYS-PLAN-TOP5.md` J10, user decisions D-A…D-D of 2026-12-09).
+Old walk: dev.elitea.ai project 761 (owner) and 282 (Viewer), 2026-12-09, build 2.0.8 ("What's New in ELITEA 2.0.8").
 
 Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can
 make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
 
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
-| J9 | **Use a published agent in chat: choose its version, keep working when versions are unpublished** | Chat → composer **+** → Agents → agent → version selector → send · owner ⋮ → Unpublish | ELITEA-0162, 0161, 0153, 0154 | chat → plus → Agents → version selector menu; lifecycle menu Unpublish |
+
+Selection rationale for J4–J8: `JOURNEYS-PLAN-TOP5.md` §Ranking (92 remaining critical cases; Compare versions replaced the
+model-override journey, user 2026-12-09). For J2: after "build and version" (UJ-AGENT-001), orchestration through sub-agents and sub-pipelines is the
+cluster with the most remaining critical TMS cases (≈19) and crosses pipelines, toolkits and chat. Left out this round:
+evaluation (UJ-AGENT-003, next), Edit with AI, export/fork, chat starters, modules.

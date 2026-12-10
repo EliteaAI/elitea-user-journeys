@@ -1,0 +1,232 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-010-attachments.js",
+ "run": "12110007",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed agent QA5-files with attachments off (API)",
+   "ok": true,
+   "at": "210752",
+   "shot": "evidence/j10-0.png",
+   "ms": 7863
+  },
+  {
+   "n": "1",
+   "title": "Agent chat with attachments off: the attach control is disabled",
+   "ok": false,
+   "at": "210800",
+   "shot": "evidence/j10-1.png",
+   "ms": 7426
+  },
+  {
+   "n": "2",
+   "title": "Switch Attachments ON → Save → reload: the switch is still ON",
+   "ok": true,
+   "at": "210807",
+   "shot": "evidence/j10-2.png",
+   "ms": 12074
+  },
+  {
+   "n": "3",
+   "title": "In agent chat attach qa5_target.py: a file chip appears, no error",
+   "ok": true,
+   "at": "210819",
+   "shot": "evidence/j10-3.png",
+   "ms": 7159
+  },
+  {
+   "n": "4",
+   "title": "Ask to summarize the code, name its class and function → reply names both",
+   "ok": true,
+   "at": "210826",
+   "shot": "evidence/j10-4.png",
+   "ms": 13723
+  },
+  {
+   "n": "5",
+   "title": "Regenerate the reply: the new reply still names the class from the file",
+   "ok": true,
+   "at": "210840",
+   "shot": "evidence/j10-5.png",
+   "ms": 17056
+  },
+  {
+   "n": "6",
+   "title": "Attachments OFF → Save → chat: the file cannot be attached",
+   "ok": false,
+   "at": "210857",
+   "shot": "evidence/j10-6.png",
+   "ms": 17295
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixture agent exists",
+   "ok": true,
+   "observed": "QA5-files-12110007"
+  },
+  {
+   "step": "1",
+   "name": "the Attachments switch is off",
+   "ok": true,
+   "observed": "unchecked"
+  },
+  {
+   "step": "1",
+   "name": "the attach control is disabled or absent",
+   "ok": false,
+   "observed": "attach button disabled=false",
+   "defect": "D15"
+  },
+  {
+   "step": "2",
+   "name": "the Attachments switch is still ON after reload",
+   "ok": true,
+   "observed": "checked"
+  },
+  {
+   "step": "3",
+   "name": "the attach control is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "the file chip shows qa5_target.py",
+   "ok": true,
+   "observed": "qa5_target.py"
+  },
+  {
+   "step": "3",
+   "name": "no error text is shown",
+   "ok": true,
+   "observed": "no error text"
+  },
+  {
+   "step": "4",
+   "name": "reply names the class Qa5MarkerParser",
+   "ok": true,
+   "observed": "a checksum helper.\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a provided log line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt sums all byte values in data and returns the result modulo 256, producing an 8-bit checksum."
+  },
+  {
+   "step": "4",
+   "name": "reply names the function qa5_checksum",
+   "ok": true,
+   "observed": "a checksum helper.\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a provided log line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt sums all byte values in data and returns the result modulo 256, producing an 8-bit checksum."
+  },
+  {
+   "step": "5",
+   "name": "regenerate control found in message",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "5",
+   "name": "the regenerated reply still names the class",
+   "ok": true,
+   "observed": " code defines:\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a log-marker line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt computes a simple checksum by summing all byte values in data and returning the result modulo 256."
+  },
+  {
+   "step": "5",
+   "name": "reply changed by regenerate",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "6",
+   "name": "the Attachments switch is off after reload",
+   "ok": true,
+   "observed": "unchecked"
+  },
+  {
+   "step": "6",
+   "name": "the attach control is disabled",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "D15"
+  },
+  {
+   "step": "6",
+   "name": "the dropped file is not attached",
+   "ok": false,
+   "observed": "chip shown=true",
+   "defect": "D15"
+  }
+ ],
+ "defects": {
+  "D15": "reproduced"
+ },
+ "fixtures": {
+  "QA5-files-12110007": {
+   "kind": "agent",
+   "id": "269",
+   "versions": [
+    {
+     "name": "base",
+     "id": "317"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-010",
+ "slug": "attachments",
+ "n": 10,
+ "title": "Let the agent work on my files: switch attachments on, get an answer about the file, regenerate, switch off",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@b20ad1527, 2026-12-10)",
+  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-10T21:40Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-010-attachments.md",
+ "assets": [
+  "UJ-AGENT-010-0.png",
+  "UJ-AGENT-010-1-attach.png",
+  "UJ-AGENT-010-1.png",
+  "UJ-AGENT-010-2-switch-on.png",
+  "UJ-AGENT-010-2.png",
+  "UJ-AGENT-010-3-chip.png",
+  "UJ-AGENT-010-3.png",
+  "UJ-AGENT-010-4-reply.png",
+  "UJ-AGENT-010-4.png",
+  "UJ-AGENT-010-5-regenerated.png",
+  "UJ-AGENT-010-5.png",
+  "UJ-AGENT-010-6-off.png",
+  "UJ-AGENT-010-6.png",
+  "UJ-AGENT-010-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-0.png",
+  "UJ-AGENT-010-1-attach.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-1-attach.png",
+  "UJ-AGENT-010-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-1.png",
+  "UJ-AGENT-010-2-switch-on.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-2-switch-on.png",
+  "UJ-AGENT-010-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-2.png",
+  "UJ-AGENT-010-3-chip.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-3-chip.png",
+  "UJ-AGENT-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-3.png",
+  "UJ-AGENT-010-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-4-reply.png",
+  "UJ-AGENT-010-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-4.png",
+  "UJ-AGENT-010-5-regenerated.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-5-regenerated.png",
+  "UJ-AGENT-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-5.png",
+  "UJ-AGENT-010-6-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-6-off.png",
+  "UJ-AGENT-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-6.png",
+  "UJ-AGENT-010-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-KNOWN.webm"
+ }
+}
