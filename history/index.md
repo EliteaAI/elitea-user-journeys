@@ -4,4 +4,6 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10 10:19 UTC | round | [UJ-INDEX-003](index/UJ-INDEX-003.md) | search-index | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12101116` | PASS | Corresponds to Old app | — | [report](../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-10 10:19 UTC | round | [UJ-INDEX-002](index/UJ-INDEX-002.md) | stop-run | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12101042` | FAIL (known D1, D2) | KNOWN | D1, D2 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
 | 2026-12-09 16:09 UTC | round | [UJ-INDEX-001](index/UJ-INDEX-001.md) | create-index | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12091613` | PASS | Corresponds to Old app | — | [report](../reports/index/2026-12-09-Sshchornyi.md) |

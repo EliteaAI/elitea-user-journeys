@@ -1,22 +1,22 @@
 > Published 2026-12-09 by Sshchornyi. `evidence/…` and `old/…` below are the round's local files: the latest run of each journey is in [`evidence/index/`](../../evidence/index/) (one page per journey ID, screenshots inline), the files themselves in the Release `evidence-index`.
 
-# indexes — J1 verified on demo.elitea.ai (2026-12-09)
+# indexes — J1, J2 verified on demo.elitea.ai (2026-12-09 / 2026-12-10)
 
-Scope: does the new platform (https://demo.elitea.ai, project 17) deliver J1 of the old ELITEA indexes feature (dev.elitea.ai)? Only **J1** was tested in this pass; J2–J6 are not run. Journeys and sources: `JOURNEYS.md`, `FEATURE.md`, `SOURCES.md`.
+Scope: does the new platform (https://demo.elitea.ai, project 17) deliver J1 of the old ELITEA indexes feature (dev.elitea.ai)? **J1, J2 and J3** were tested in this pass; J4–J6 are not run. Journeys and sources: `JOURNEYS.md`, `FEATURE.md`, `SOURCES.md`.
 Fixtures were created over the API; **every verdict below was observed in the UI** and comes from a recorded run of the
 journey's repro spec (`specs/j1-create-index.js`: video, a screenshot per step and a JSON result in `evidence/`).
 Fixtures carry a unique marker line (`Ref: IDX-…`).
 
 QA: Sshchornyi · started 2026-12-09 · Build: not shown in the UI
-Filed: not yet
+Filed: elitea-ng/elitea-platform #3428 (D1, D2; filed by the user)
 
 ## Verdicts
 
 | # | Journey | Verdict | Business value delivered? | Run |
 |---|---|---|---|---|
 | J1 | Create an index and see it complete | **PASS** | Yes. An index is created from an Artifact toolkit, runs, and ends with 2 files indexed and 1 skipped, as in the old app. Completion is shown only as card counters (parity difference P1). | `PASS` · `evidence/j1-PASS.webm` (run 12091613) |
-| J2 | Watch progress, stop a run | not run | | |
-| J3 | Search an index | not run | | |
+| J2 | Watch progress, stop a run | **FAIL (known D1, D2)** | **No.** The run can be watched (In Progress + Stop), but Stop does not stop it: after confirming, the run is still In Progress, also after a page reload. | `KNOWN` · `evidence/j2-KNOWN.webm` (run 12101042) |
+| J3 | Search an index | **PASS** | Yes. After indexing, the index page has a Run tab (Search Index, Cut Off 0.1, Search Top 10, Filter, Query) and a chat pane. The query `IDX-1002 beta vector search` returns the `qa5-beta.md` chunk with `Ref: IDX-1002` as the top hit. | `PASS` · `evidence/j3-PASS.webm` (run 12101116) |
 | J4 | Reindex safely | not run | | |
 | J5 | Save vs Save & Reindex | not run | | |
 | J6 | Indexing summary and history | not run | | |
@@ -32,13 +32,30 @@ Filed: not yet
 - Control: the control run (index data run directly from the toolkit test tool, and the "Indexing is not available" gate) was **not walked**. No defect is claimed, so none was needed.
 - Attempts: 3 FAILs, then PASS. Try 1 and try 2 were spec bugs: the spec expected the old app's "Index is ready" banner and a stale `Index` button locator. Both were fixed in the spec. Run 12091602 passed, and run 12091613 re-recorded it with video (FFmpeg had been missing). Earlier runs are archived in `evidence/attempts/`.
 
-## Defects / quality findings
+**J2. Watch progress, stop a run** — spec `specs/j2-stop-run.js`, run `12101042` → `KNOWN`, video `evidence/j2-KNOWN.webm`, result `evidence/j2.json`; control `specs/ctrl-j2-finish.js`, run `12101045` → `FAIL`, `evidence/ctrl-j2-finish-FAIL.webm`
+- Step 0 → bucket `qa5-big-12101042` with 240 files (uploaded 240/240) and an Artifact toolkit with the index tools (`evidence/j2-0.png`).
+- Step 1 → index `qa5-j2b-12101042` shows **In Progress**, a spinner and a red **Stop** button (`evidence/j2-1.png`). Old app also showed live log text; the new card shows only the spinner and `0 / 0`.
+- Step 2 → Stop opens a "Warning" dialog "Are you sure to stop the indexing process?" with **Cancel** and **Discard** (`evidence/j2-2-dialog.png`). The dialog itself is expected (old app confirms too); the button labels are D2.
+- After Discard the card is still **In Progress** with Stop, History stays disabled, no "Stopped" status and no Reindex button (`evidence/j2-2-after-discard.png`, `evidence/j2-2.png`). After a page reload it is still In Progress (D1).
+- Control: the same 240-file index with no Stop is also still In Progress after 4 min (`evidence/ctrl-j2-finish-2.png`). So large runs are slow or stuck on this server. That does not explain D1: cancel must set the state to cancelled at once.
+- Server view (not a verdict, root-cause aid): `DELETE /elitea_core/index_cancel/prompt_lib/17/{toolkit}/{index}/{task}` answers **204**, and `index_meta` still reports `in_progress` with the same `task_id` several minutes later. A repeated cancel by hand gave the same result.
+- Attempts: 6 runs. Spec bugs fixed along the way: unanswered confirm dialog (run 1), a "Cancel" text match on the disabled form button giving a false pass, and a reload check that read the page before the card rendered. Earlier runs were deleted on request.
 
-None for J1.
+**J3. Search an index** — spec `specs/j3-search-index.js`, run `12101116` → `PASS`, video `evidence/j3-PASS.webm`, result `evidence/j3.json`
+- Step 0 → bucket `qa5-srch-12101116` (3 files, 201 ×3), toolkit `QA5-idx-tk-12101116` (id 21), index `qa5-j3-12101116` built through the form; the card shows `0 / 2` and 1 skipped (`evidence/j3-0.png`).
+- Step 1 → clicking the index card opens the Run tab with a **Query** field and a chat pane: "Welcome! Configure search parameters and start searching the index" (`evidence/j3-1.png`).
+- Step 2 → Tool is preselected to **Search Index** (`search_index`); Cut Off 0.1, Search Top 10, Filter, Extended Search and Output Fields are present, equivalent to the old app's fields (`evidence/j3-2.png`).
+- Step 3 → Run with `IDX-1002 beta vector search`: the chat shows the tool result with `qa5-beta.md`, `page_content "# QA5 beta\nRef: IDX-1002\nBeta document about vector search."`, score 0.68, ahead of `qa5-alpha.txt` at 0.45 (`evidence/j3-3.png`).
+- Step 4 (control) → query `IDX-1003 broken` (marker of the skipped `qa5-broken.bin`): the result has only the alpha and beta chunks, no `IDX-1003` (`evidence/j3-4.png`).
+- Not verified: whether the Tool dropdown offers **Stepback Search Index** and **Stepback Summary Index**. The spec read the dropdown only in its closed state (0 labels found), so J3 covers Search Index only. Search Top and Cut Off were not varied. The first search took ~70 s in the run (not measured separately from the answer wait). Result is shown as the raw tool JSON in chat, as in the old app (`page_content`, `key`).
+- Attempts: 1 (PASS first run). A diag run (`./run.sh diag j3`) found the Query/Run locators.
+
+## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| — | — | no defect found in J1 | `./run.sh 1` |
+| D1 | High | **Stop does not stop the run.** After confirming, the index stays In Progress with a Stop button, also after a reload; the server still reports `in_progress` and the same `task_id`. No Stopped status, no Reindex. Old app: banner "Stopped … Click Reindex" (`old/j2-5.png`). Repro 4/4 runs. Code: `elitea_core/api/v2/index_cancel.py:66` should set the row to `cancelled` (`application_tools.py:2405`) and answers `{"ok":true,"cancelled":…}` with 200. The server answers an empty 204, so the deployed build differs from this checkout or the request is handled elsewhere. Not confirmed. UI side: `indexesApi.ts:129` sends the DELETE and only invalidates the query. | `evidence/j2-2-after-discard.png`, `evidence/j2-KNOWN.webm`, `evidence/ctrl-j2-finish-2.png` |
+| D2 | Low | **Stop confirmation has two negative buttons.** The dialog "Are you sure to stop the indexing process?" offers **Cancel** and **Discard**. Neither says Stop or Yes, and "Cancel" next to a "Stop" action is ambiguous: users cannot tell which one stops the run. | `evidence/j2-2-dialog.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -52,6 +69,9 @@ env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`). How to re-run and read the res
 | N | Spec | Steps | Needs in the project | Known defects asserted | Last run |
 |---|---|---|---|---|---|
 | 1 | `specs/j1-create-index.js` | 0–4 | embedding model `text-embedding-3-small`, PgVector | none | `12091613` `PASS` |
+| 2 | `specs/j2-stop-run.js` | 0–2 | same | D1, D2 | `12101042` `KNOWN` |
+| 3 | `specs/j3-search-index.js` | 0–4 | same | none | `12101116` `PASS` |
+| ctrl | `specs/ctrl-j2-finish.js` | 0–2 | same | none | `12101045` `FAIL` (run never finishes in 4 min) |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -66,9 +86,10 @@ env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`). How to re-run and read the res
 ## Test data left on https://demo.elitea.ai project 17
 
 - Toolkit `QA5-idx-tk-12091602` (id 12) and `QA5-idx-tk-12091613`, each with index `qa5-j1-<stamp>`; buckets `qa5-idx-12091602` and `qa5-idx-12091613`. Earlier attempts also left `QA5-idx-tk-12091555` and `QA5-idx-tk-12091559` with their buckets.
-- A J2 attempt (`evidence/j2.json`, run 12091603, FAIL) and its fixtures came from a spec not written in this pass; they are not judged here.
+- J2: toolkit `QA5-idx-tk-12101042` (id 19, index still In Progress) with bucket `qa5-big-12101042`; control toolkit `QA5-idx-tk-12101045` (id 20) with bucket `qa5-ctl-12101045`. Kept as evidence; delete with `DELETE /elitea_core/tool/prompt_lib/17/{id}` and `DELETE /artifacts/buckets/17/{bucket}`. Earlier J2 fixtures were deleted.
+- J3: toolkit `QA5-idx-tk-12101116` (id 21) with index `qa5-j3-12101116` and bucket `qa5-srch-12101116`.
 
-Nothing filed. Tracker for elitea-ng defects: *ask the user* (none needed for J1).
+Filed by the user as #3428 (D1, D2). Nothing filed by Claude.
 
 ## Skill feedback
 
@@ -76,7 +97,8 @@ Nothing filed. Tracker for elitea-ng defects: *ask the user* (none needed for J1
 |---|---|---|---|---|---|---|
 | F1 | verify-ng · fixtures | Index fixtures had no payload in `ng-api.md`. Found by trial: `POST /artifacts/buckets/{pid} {name}`; upload `POST /artifacts/objects/{pid}/{bucket}?overwrite=true` multipart field `file`; toolkit `POST /elitea_core/tools/prompt_lib/{pid} {name,type:'artifact',settings:{bucket,embedding_model,selected_tools:[…]}}` → 201. Delete: `DELETE /elitea_core/tool/prompt_lib/{pid}/{id}`, `DELETE /artifacts/buckets/{pid}/{bucket}` → 204. | 5 calls | payload | `_shared/references/ng-api.md` | applied |
 | F2 | run.sh on Windows | The summary printer crashed on `✔` under Python cp1252; the run itself and the JSON were fine. Fix: `PYTHONUTF8=1 ./run.sh N`. | 1 call, 1 wasted run | gotcha | `_shared/references/ui-gotchas.md` | applied |
-| F3 | run.sh on Windows | `OUT="$PWD"` is a Git Bash style path (drive letter as a folder); the node process wrote the screenshots to a doubled `c` folder next to the drive root instead of `evidence/`. The JSON and the video are fine. Workaround: copy `jN-*.png` back from that doubled folder. Proper fix: use `pwd -W` in `run.sh` on Windows. | 4 calls | tool | `_shared/harness/run.sh` | open |
+| F3 | run.sh on Windows | (fixed 2026-12-10: `OUT="$(pwd -W)"` in `run.sh`) `OUT="$PWD"` is a Git Bash style path (drive letter as a folder); the node process wrote the screenshots to a doubled `c` folder next to the drive root instead of `evidence/`. The JSON and the video are fine. Workaround: copy `jN-*.png` back from that doubled folder. Proper fix: use `pwd -W` in `run.sh` on Windows. | 4 calls | tool | `_shared/harness/run.sh` | applied in the round copy; port to `_shared` open |
 | F4 | run.sh video | `video-start` failed silently because FFmpeg was not installed (the runner discards its output), so the run had no video. Fix: `npx @playwright/cli install-browser ffmpeg`. The runner should check that the video file exists and print a warning. | 5 calls, 1 extra run with FORCE=1 | gotcha | `_shared/references/ui-gotchas.md`; `_shared/harness/run.sh` | applied (gotcha) / open (tool) |
 | F5 | spec writing | The old app's wording ("Index is ready", banner) was assumed in the first spec; the new UI shows card counters (`aria-label` "reindexed / total indexed", "total skipped during indexing"). Two spec fixes before a PASS used up the retry cap, so the video re-run needed `FORCE=1`. | 2 failed runs | fact | `_shared/references/ui-gotchas.md` | applied |
 | F6 | JOURNEYS.md | Header note says "J1 control: index_data in unavailable_tools for toolkits 1, 4, 5", which suggests J1 might be blocked; it isn't when `index_data` is in the toolkit's selected tools. | 0 | fact | `JOURNEYS.md` | applied |
+| F7 | spec writing | Stop opens a confirm dialog (Cancel / Discard) that J2 in JOURNEYS.md did not list. A text match on `/cancel/` hits the form's disabled Cancel button and gives a false pass: match on `In Progress` gone and the Reindex button instead. After `page.reload()` wait for the index card before reading status. | 3 failed runs | gotcha | `_shared/references/ui-gotchas.md` | open |
