@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-3317–3321, 3323, 5142, 5145, 5152, 5153"
 written: "2026-12-10 AksanaBakovets"
-report: "reports/agent/2026-12-10-AksanaBakovets.md"
+report: "reports/agent/2026-12-10-AksanaBakovets-j7.md"
 ---
 
 # UJ-AGENT-007 — Review changes: compare versions side by side, fix one in place, check a fork against its public original
