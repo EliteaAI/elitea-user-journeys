@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10 05:45 UTC | round | [UJ-AGENT-002](agent/UJ-AGENT-002.md) | delegate-subagent | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092324` | PASS with defects | KNOWN | D1, D2, D3 | [report](../reports/agent/2026-12-09-AksanaBakovets-j2.md) |
 | 2026-12-09 21:05 UTC | round | [UJ-AGENT-005](agent/UJ-AGENT-005.md) | sensitive-approval | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092243` | PASS | Corresponds to Old app | — | [report](../reports/agent/2026-12-09-AksanaBakovets-j5.md) |
 | 2026-12-09 20:40 UTC | round | [UJ-AGENT-003](agent/UJ-AGENT-003.md) | evaluate-analytics | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092219` | PASS with defects | KNOWN | D5 | [report](../reports/agent/2026-12-09-AksanaBakovets.md) |
 | 2026-12-08 13:23 UTC | rerun (retest) | [UJ-AGENT-001](agent/UJ-AGENT-001.md) | build-prove-version | dzianisslava | demo.elitea.ai 35 | ? | `12081615` | PASS with defect (D1 Low) | KNOWN | D1 | [report](../reports/agent/2026-12-08-1323-dzianisslava-rerun.md) |

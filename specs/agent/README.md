@@ -49,6 +49,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
+| [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) | Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline | 1 | [`UJ-AGENT-002-delegate-subagent.js`](journeys/UJ-AGENT-002-delegate-subagent.js) | `./run.sh UJ-AGENT-002` | [evidence](../../evidence/agent/UJ-AGENT-002.md) |
 | [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md) | Prove quality: evaluate the agent and read the run's analytics | 1 | [`UJ-AGENT-003-evaluate-analytics.js`](journeys/UJ-AGENT-003-evaluate-analytics.js) | `./run.sh UJ-AGENT-003` | [evidence](../../evidence/agent/UJ-AGENT-003.md) |
 | [UJ-AGENT-005](../../journeys/agent/UJ-AGENT-005-sensitive-approval.md) | Stay in control: authorize or block sensitive actions, including two parallel sub-agents | 1 | [`UJ-AGENT-005-sensitive-approval.js`](journeys/UJ-AGENT-005-sensitive-approval.js) | `./run.sh UJ-AGENT-005` | [evidence](../../evidence/agent/UJ-AGENT-005.md) |
 
@@ -57,3 +58,6 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | Spec | Run |
 |---|---|
 | [`ctrl-authorize-single.js`](controls/ctrl-authorize-single.js) | `./run.sh ctrl-authorize-single` |
+| [`ctrl-d2-llm-pipeline.js`](controls/ctrl-d2-llm-pipeline.js) | `./run.sh ctrl-d2-llm-pipeline` |
+| [`ctrl-pipeline-direct.js`](controls/ctrl-pipeline-direct.js) | `./run.sh ctrl-pipeline-direct` |
+| [`ctrl-set-default.js`](controls/ctrl-set-default.js) | `./run.sh ctrl-set-default` |
