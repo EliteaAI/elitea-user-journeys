@@ -50,3 +50,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md) | Prove quality: evaluate the agent and read the run's analytics | 1 | [`UJ-AGENT-003-evaluate-analytics.js`](journeys/UJ-AGENT-003-evaluate-analytics.js) | `./run.sh UJ-AGENT-003` | [evidence](../../evidence/agent/UJ-AGENT-003.md) |
+| [UJ-AGENT-005](../../journeys/agent/UJ-AGENT-005-sensitive-approval.md) | Stay in control: authorize or block sensitive actions, including two parallel sub-agents | 1 | [`UJ-AGENT-005-sensitive-approval.js`](journeys/UJ-AGENT-005-sensitive-approval.js) | `./run.sh UJ-AGENT-005` | [evidence](../../evidence/agent/UJ-AGENT-005.md) |
+
+## Controls
+
+| Spec | Run |
+|---|---|
+| [`ctrl-authorize-single.js`](controls/ctrl-authorize-single.js) | `./run.sh ctrl-authorize-single` |
