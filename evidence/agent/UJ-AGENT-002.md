@@ -1,8 +1,8 @@
 # UJ-AGENT-002 — Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline: latest run
 
-**KNOWN** · run `12091747` · published 2026-12-09 15:13 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
+**KNOWN** · run `12092324` · published 2026-12-10 05:45 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
 
-Journey: [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) · spec: [UJ-AGENT-002-delegate-subagent.js](../../specs/agent/journeys/UJ-AGENT-002-delegate-subagent.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-002.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
+Journey: [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) · spec: [UJ-AGENT-002-delegate-subagent.js](../../specs/agent/journeys/UJ-AGENT-002-delegate-subagent.js) · report: [2026-12-09-AksanaBakovets-j2.md](../../reports/agent/2026-12-09-AksanaBakovets-j2.md) · [history](../../history/agent/UJ-AGENT-002.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
 🎬 **Video of the whole run:** [UJ-AGENT-002-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -17,6 +17,7 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 ## Step 1 ✔ Open the parent → Tools: the quick-add row is visible
 
+- ✔ the Tools section is visible → "agent-toolkits-section"
 - ✔ "Toolkit" quick-add button is shown and enabled → "Toolkit: count 1, enabled true"
 - ✔ "MCP" quick-add button is shown and enabled → "MCP: count 1, enabled true"
 - ✔ "Agent" quick-add button is shown and enabled → "Agent: count 1, enabled true"
@@ -27,10 +28,10 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 ## Step 2 ✔ Click Agent → search the planner → pick it → Approve and attach
 
-- ✔ the planner is listed in the Agent dropdown → "QA5-planner-12091747"
-- ✔ the delegation approval window opens (sub-agent brings a toolkit) → "What QA5-planner-12091747 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
+- ✔ the planner is listed in the Agent dropdown → "QA5-planner-12092324"
+- ✔ the delegation approval window opens (sub-agent brings a toolkit) → "What QA5-planner-12092324 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
 - ℹ dropdown still open after attach → false
-- ✔ a card for the planner is shown in Tools → "QA5-planner-12091747"
+- ✔ a card for the planner is shown in Tools → "QA5-planner-12092324"
 - ✔ the row says "Delegation approved" → "Delegation approved"
 
 ![UJ-AGENT-002-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2.png)
@@ -39,9 +40,9 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 ## Step 2b ✔ Click Pipeline → search the summarizer → pick it
 
-- ✔ the summarizer is listed in the Pipeline dropdown → "qa5-summarizer-12091747"
+- ✔ the summarizer is listed in the Pipeline dropdown → "qa5-summarizer-12092324"
 - ℹ dropdown still open after attach → true
-- ✔ a card for the summarizer is shown in Tools → "qa5-summarizer-12091747"
+- ✔ a card for the summarizer is shown in Tools → "qa5-summarizer-12092324"
 
 ![UJ-AGENT-002-2b.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-2b.png)
 
@@ -55,15 +56,15 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 ## Step 4 ✔ Pick the planner, add the delegation line, Save → reload keeps it
 
-- ℹ mention typed by name (D1) → "QA5-planner-12091747"
-- ✔ after reload the instructions keep the planner mention → "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n\n\nFor any planning request, call QA5-planner-12091747. For summaries, call qa5-summarizer-12091747."
+- ℹ mention typed by name (D1) → "QA5-planner-12092324"
+- ✔ after reload the instructions keep the planner mention → "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n\n\nFor any planning request, call QA5-planner-12092324. For summaries, call qa5-summarizer-12092324."
 - ✔ after reload both tool cards remain → "cards"
 
 ![UJ-AGENT-002-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-4.png)
 
 ## Step 5 ✔ Test chat: ask for a plan → the planner answers through the parent
 
-- ✔ the reply carries this run's planner marker → "trials; first-week activation rate.\n\nMeasure, optimize, and scale  \n\nObjective: Turn early feedback into sustained growth.  \nKey actions: Review funnel and customer feedback daily, fix top friction points, prioritize winning channels, and share launch results.  \nSuccess metrics: Weekly active
+- ✔ the reply carries this run's planner marker → "repare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuild demand: Announce to early audiences, run targeted marketing, brief partners/media, and collect pre-launch sign-ups.  \nLaunch and optimize: Release across channels, monitor sales and 
 - ✔ a sub-agent chip / transcript pill is shown → "1 delegation elements"
 
 ![UJ-AGENT-002-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-5.png)
@@ -72,7 +73,7 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 ## Step 6 ✔ Open the sub-agent transcript → only the delegated task, no chat history
 
 - ℹ no transcript pill: the delegation is read from the expanded thoughts → 1
-- ✔ the expanded thoughts name the planner call → "CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nPlan a 3-step product launch. Use the planner.\n1 minute ago\nQA5-orch-12091747\nThought for 4 secs\nQA5-planner-12091747\n\nValidate launch readiness  \n\nObjective: Confirm the product, audience, and messaging are ready.  \nKey actions: Finalize 
+- ✔ the expanded thoughts name the planner call → "CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nPlan a 3-step product launch. Use the planner.\nless than a minute ago\nQA5-orch-12092324\nThought for 3 secs\nQA5-planner-12092324\nPrepare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuil
 
 ![UJ-AGENT-002-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-6.png)
 ![UJ-AGENT-002-6-thoughts.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-6-thoughts.png)
@@ -86,9 +87,9 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 ## Step 8 ✘ Click Agent → search the Swarm Mode agent → it is listed but not selectable
 
-- ✔ the Swarm Mode agent is listed → "QA5-swarm-12091747"
+- ✔ the Swarm Mode agent is listed → "QA5-swarm-12092324"
 - ✘ the Swarm Mode agent cannot be selected (disabled, with a reason) `[D3]` → "aria-disabled=null title=\"\""
-- ✔ the click is refused with a reason → "\"QA5-swarm-12091747\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
+- ✔ the click is refused with a reason → "\"QA5-swarm-12092324\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
 - ✔ no card for the Swarm Mode agent appears → "not attached"
 
 ![UJ-AGENT-002-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-002-8.png)

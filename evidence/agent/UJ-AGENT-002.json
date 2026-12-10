@@ -1,6 +1,6 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-002-delegate-subagent.js",
- "run": "12091747",
+ "run": "12092324",
  "base": "https://demo.elitea.ai",
  "project": "18",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "144808",
+   "at": "202415",
    "shot": "evidence/j2-0.png",
-   "ms": 7928
+   "ms": 12590
   },
   {
    "n": "1",
    "title": "Open the parent → Tools: the quick-add row is visible",
    "ok": true,
-   "at": "144816",
+   "at": "202427",
    "shot": "evidence/j2-1.png",
-   "ms": 10242
+   "ms": 13260
   },
   {
    "n": "2",
    "title": "Click Agent → search the planner → pick it → Approve and attach",
    "ok": true,
-   "at": "144826",
+   "at": "202440",
    "shot": "evidence/j2-2.png",
-   "ms": 17432
+   "ms": 17833
   },
   {
    "n": "2b",
    "title": "Click Pipeline → search the summarizer → pick it",
    "ok": true,
-   "at": "144843",
+   "at": "202458",
    "shot": "evidence/j2-2b.png",
-   "ms": 14248
+   "ms": 14227
   },
   {
    "n": "3",
    "title": "In Instructions type / → both are listed",
    "ok": false,
-   "at": "144857",
+   "at": "202512",
    "shot": "evidence/j2-3.png",
-   "ms": 19705
+   "ms": 19712
   },
   {
    "n": "4",
    "title": "Pick the planner, add the delegation line, Save → reload keeps it",
    "ok": true,
-   "at": "144917",
+   "at": "202532",
    "shot": "evidence/j2-4.png",
-   "ms": 14985
+   "ms": 15776
   },
   {
    "n": "5",
    "title": "Test chat: ask for a plan → the planner answers through the parent",
    "ok": true,
-   "at": "144932",
+   "at": "202548",
    "shot": "evidence/j2-5.png",
-   "ms": 30679
+   "ms": 18085
   },
   {
    "n": "6",
    "title": "Open the sub-agent transcript → only the delegated task, no chat history",
    "ok": true,
-   "at": "145003",
+   "at": "202606",
    "shot": "evidence/j2-6.png",
-   "ms": 5870
+   "ms": 5878
   },
   {
    "n": "7",
    "title": "Test chat: ask for a summary → the pipeline answers through the parent",
    "ok": false,
-   "at": "145009",
+   "at": "202612",
    "shot": "evidence/j2-7.png",
-   "ms": 186325
+   "ms": 186259
   },
   {
    "n": "8",
    "title": "Click Agent → search the Swarm Mode agent → it is listed but not selectable",
    "ok": false,
-   "at": "145315",
+   "at": "202918",
    "shot": "evidence/j2-8.png",
-   "ms": 22760
+   "ms": 23726
   }
  ],
  "checks": [
@@ -99,6 +99,12 @@
    "ok": true,
    "info": true,
    "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "the Tools section is visible",
+   "ok": true,
+   "observed": "agent-toolkits-section"
   },
   {
    "step": "1",
@@ -128,13 +134,13 @@
    "step": "2",
    "name": "the planner is listed in the Agent dropdown",
    "ok": true,
-   "observed": "QA5-planner-12091747"
+   "observed": "QA5-planner-12092324"
   },
   {
    "step": "2",
    "name": "the delegation approval window opens (sub-agent brings a toolkit)",
    "ok": true,
-   "observed": "What QA5-planner-12091747 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
+   "observed": "What QA5-planner-12092324 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
   },
   {
    "step": "2",
@@ -147,7 +153,7 @@
    "step": "2",
    "name": "a card for the planner is shown in Tools",
    "ok": true,
-   "observed": "QA5-planner-12091747"
+   "observed": "QA5-planner-12092324"
   },
   {
    "step": "2",
@@ -159,7 +165,7 @@
    "step": "2b",
    "name": "the summarizer is listed in the Pipeline dropdown",
    "ok": true,
-   "observed": "qa5-summarizer-12091747"
+   "observed": "qa5-summarizer-12092324"
   },
   {
    "step": "2b",
@@ -172,7 +178,7 @@
    "step": "2b",
    "name": "a card for the summarizer is shown in Tools",
    "ok": true,
-   "observed": "qa5-summarizer-12091747"
+   "observed": "qa5-summarizer-12092324"
   },
   {
    "step": "3",
@@ -200,13 +206,13 @@
    "name": "mention typed by name (D1)",
    "ok": true,
    "info": true,
-   "observed": "QA5-planner-12091747"
+   "observed": "QA5-planner-12092324"
   },
   {
    "step": "4",
    "name": "after reload the instructions keep the planner mention",
    "ok": true,
-   "observed": "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n\n\nFor any planning request, call QA5-planner-12091747. For summaries, call qa5-summarizer-12091747."
+   "observed": "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n\n\nFor any planning request, call QA5-planner-12092324. For summaries, call qa5-summarizer-12092324."
   },
   {
    "step": "4",
@@ -218,7 +224,7 @@
    "step": "5",
    "name": "the reply carries this run's planner marker",
    "ok": true,
-   "observed": "trials; first-week activation rate.\n\nMeasure, optimize, and scale  \n\nObjective: Turn early feedback into sustained growth.  \nKey actions: Review funnel and customer feedback daily, fix top friction points, prioritize winning channels, and share launch results.  \nSuccess metrics: Weekly active users, retention after 7/30 days, customer satisfaction, and cost per acquisition.\n\nRef: DLG-PLAN-12091747"
+   "observed": "repare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuild demand: Announce to early audiences, run targeted marketing, brief partners/media, and collect pre-launch sign-ups.  \nLaunch and optimize: Release across channels, monitor sales and feedback daily, resolve issues quickly, and iterate campaigns based on results.\n\nRef: DLG-PLAN-12092324"
   },
   {
    "step": "5",
@@ -237,7 +243,7 @@
    "step": "6",
    "name": "the expanded thoughts name the planner call",
    "ok": true,
-   "observed": "CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nPlan a 3-step product launch. Use the planner.\n1 minute ago\nQA5-orch-12091747\nThought for 4 secs\nQA5-planner-12091747\n\nValidate launch readiness  \n\nObjective: Confirm the product, audience, and messaging are ready.  \nKey actions: Finalize core value proposition, test onboarding with target users, prepare support and launch assets.  \nSuccess metrics: ≥90% critical issues resolved; 5–10 target users complete onboarding successfully.\n\nLaunch and activate demand  \n\nObjective: Generate awareness and initial customer adoption.  \nKey actions: Announce v"
+   "observed": "CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nPlan a 3-step product launch. Use the planner.\nless than a minute ago\nQA5-orch-12092324\nThought for 3 secs\nQA5-planner-12092324\nPrepare: Finalize the product, pricing, positioning, launch assets, support readiness, and success metrics.  \nBuild demand: Announce to early audiences, run targeted marketing, brief partners/media, and collect pre-launch sign-ups.  \nLaunch and optimize: Release across channels, monitor sales and feedback daily, resolve issues quickly, and iterate campaigns based on results.\n\nRef: DLG-PLAN-12092324\n\nless than a minute ag"
   },
   {
    "step": "7",
@@ -250,7 +256,7 @@
    "step": "8",
    "name": "the Swarm Mode agent is listed",
    "ok": true,
-   "observed": "QA5-swarm-12091747"
+   "observed": "QA5-swarm-12092324"
   },
   {
    "step": "8",
@@ -263,7 +269,7 @@
    "step": "8",
    "name": "the click is refused with a reason",
    "ok": true,
-   "observed": "\"QA5-swarm-12091747\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
+   "observed": "\"QA5-swarm-12092324\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
   },
   {
    "step": "8",
@@ -278,43 +284,43 @@
   "D3": "reproduced"
  },
  "fixtures": {
-  "QA5-planner-12091747": {
+  "QA5-planner-12092324": {
    "kind": "agent",
-   "id": "143",
+   "id": "199",
    "versions": [
     {
      "name": "base",
-     "id": "154"
+     "id": "211"
     }
    ]
   },
-  "qa5-summarizer-12091747": {
+  "qa5-summarizer-12092324": {
    "kind": "pipeline",
-   "id": "144",
+   "id": "200",
    "versions": [
     {
      "name": "base",
-     "id": "155"
+     "id": "212"
     }
    ]
   },
-  "QA5-orch-12091747": {
+  "QA5-orch-12092324": {
    "kind": "agent",
-   "id": "145",
+   "id": "201",
    "versions": [
     {
      "name": "base",
-     "id": "156"
+     "id": "213"
     }
    ]
   },
-  "QA5-swarm-12091747": {
+  "QA5-swarm-12092324": {
    "kind": "agent",
-   "id": "146",
+   "id": "202",
    "versions": [
     {
      "name": "base",
-     "id": "157"
+     "id": "214"
     }
    ]
   }
@@ -337,9 +343,9 @@
   "date": "2026-12-09",
   "qa": "AksanaBakovets",
   "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "report": "reports/agent/2026-12-09-AksanaBakovets-j2.md",
   "kind": "round",
-  "at": "2026-12-09T15:13Z"
+  "at": "2026-12-10T05:45Z"
  },
  "journey_doc": "journeys/agent/UJ-AGENT-002-delegate-subagent.md",
  "assets": [

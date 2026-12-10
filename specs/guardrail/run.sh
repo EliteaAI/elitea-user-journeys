@@ -6,32 +6,42 @@
 #   ./run.sh UJ-SKILL-001       published layout (elitea-user-journeys specs/<area>/): journeys/<ID>-*.js → evidence/<ID>…
 # Layouts: round folder = specs/jN-*.js, specs/ctrl-*.js, specs/lib/, tools next to run.sh;
 #          published     = journeys/<ID>-*.js, controls/ctrl-*.js, harness/lib/, tools in harness/ (detected by journeys/).
-#   ./run.sh diag <name>        run specs/diag-<name>.js without video → notes/diag-<name>.json (locator hunting; not a retry)
+#   ./run.sh diag <name>        run specs/diag-<name>.js (published: controls/diag-<name>.js) without video →
+#                               notes/diag-<name>.json (locator hunting, heal-journey-spec H2; not a retry)
 #   ./run.sh list               specs with their last verdict
+#   ./run.sh heal-dump N <step> [scope]   replay spec N up to <step>, dump that screen → notes/heal-<label>-<step>.json
+#                               (heal-journey-spec H2: candidates for a moved control; no video, no evidence, not a retry)
+#   ./run.sh approve N…         save the checks of spec N as approved (the AREA OWNER's call) → <specs>/.baseline/<label>.json
+#   ./run.sh guard N            compare spec N with its approved checks (exit 1 + diff = UNAPPROVED; 2 = no baseline)
 #   ./run.sh export <dir>       copy the portable repro bundle to <dir>/<feature>/ (specs, runner, journeys, report, evidence)
 # Target env: round.env (BASE, PID, PW_SESSION); override per run with RUN_BASE / RUN_PID / RUN_SESSION, e.g.
 #   RUN_BASE=https://stage.example RUN_PID=7 RUN_SESSION=stage ./run.sh 2   (that session must be logged in there).
-# Verdicts: PASS · KNOWN (only checks tagged with a known defect failed: the defect still reproduces) · FAIL · ENV
-# (outage: stop) · LOGIN (ask the user to log in). Earlier attempts move to evidence/attempts/. A spec that FAILed
-# 3 times (1 run + 2 retries) is refused unless FORCE=1 (the user's call).
+# Verdicts: PASS · KNOWN (only checks tagged with a known defect failed: the defect still reproduces) · DRIFT (a step
+# could not find its control/page before any of its checks ran: heal it, references/repair-rules.md) · FAIL · ENV
+# (outage: stop) · LOGIN (ask the user to log in) · UNAPPROVED (the spec's checks differ from the approved baseline:
+# not run; the area owner reviews, then ./run.sh approve N). Earlier attempts move to evidence/attempts/. A spec that
+# FAILed 3 times (1 run + 2 retries) is refused unless FORCE=1 (the user's call); DRIFT repairs have their own budget,
+# MAX_HEALS=3 per spec, refused beyond it unless FORCE=1.
 cd "$(dirname "$0")"
 [ -f round.env ] && . ./round.env
 if [ -d journeys ]; then SPECS=journeys; CTRL=controls; LIB=harness/lib; TOOLS=harness; else SPECS=specs; CTRL=specs; LIB=specs/lib; TOOLS=.; fi
 BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; SES="${RUN_SESSION:-${PW_SESSION:-demo}}"
 export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.sh / pw honour them too
-OUT="$PWD"; MAX_FAILS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
+OUT="$PWD"; MAX_FAILS=3; MAX_HEALS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
 shopt -s nullglob
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
+VERDICT="$TOOLS/verdict.py"; [ -f "$VERDICT" ] || VERDICT="$(dirname "$0")/verdict.py"
+BASELINE="$(dirname "$SPECS")/.baseline"; [ "$SPECS" = specs ] && BASELINE=specs/.baseline   # approved check fingerprints
 spec_of() {   # N → specs/jN-*.js · <ID> → journeys/<ID>-*.js · ctrl-<x> → <controls>/ctrl-<x>.js
   case "$1" in ctrl-*) [ -f "$CTRL/$1.js" ] && echo "$CTRL/$1.js"; return ;; esac
   local f; if [[ "$1" =~ ^[0-9]+$ ]]; then f=("$SPECS"/j"$1"-*.js); else f=("$SPECS"/"$1"-*.js); fi
   [ ${#f[@]} -eq 1 ] && echo "${f[0]}"; }
 label_of() { case "$1" in ctrl-*|UJ-*) echo "$1" ;; *) echo "j$1" ;; esac; }   # evidence/<label>.json, <label>-<step>.png
 
-build() {  # build <spec> <label> <out.js>
+build() {  # build <spec> <label> <out.js> [upto-step] [scope]   (upto = heal-dump: stop before that step)
   { echo 'async page => {'
-    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)' };"
+    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)'${4:+, UPTO: $4, SCOPE: '${5:-body}'} };"
     cat "$LIB/_helpers.js" "$LIB/_ng.js"
     echo 'try {'; cat "$1"; echo; echo 'return finish();'; echo '} catch (e) { return crash(e); }'
     echo '}'; } > "$3"
@@ -39,59 +49,18 @@ build() {  # build <spec> <label> <out.js>
 syntax() { { echo '('; cat "$1"; echo ');'; } > "$1.chk.js"; node --check "$1.chk.js" 2>&1 | head -8; local rc=${PIPESTATUS[0]}; rm -f "$1.chk.js"; return $rc; }
 
 summarize() {  # summarize <raw-output> <json-out> <label> → verdict lines; the verdict alone on the last line
-  python3 - "$@" <<'PY'
-import json, re, sys
-raw_f, out_f, label = sys.argv[1:4]
-raw = open(raw_f).read()
-m = re.search(r'### Result\n(".*")\n', raw)
-try:
-    res = json.loads(json.loads(m.group(1))) if m else None
-except Exception:
-    res = None
-if not isinstance(res, dict):
-    res = {"ok": False, "error": raw[-3000:]}
-OUTAGE = r'ENV_OUTAGE|net::ERR_|ECONNREFUSED|ECONNRESET|socket hang up|Bad Gateway|[Mm]aintenance|browser has been closed|Target page, context or browser|Session .* not found|is not open'
-err = res.get("error", "")
-bad = [c for c in res.get("checks", []) if not c.get("ok")]
-if err and re.search(r'NEEDS_LOGIN', err): verdict = "LOGIN"
-elif err and re.search(OUTAGE, err): verdict = "ENV"
-elif res.get("ok"): verdict = "PASS"
-elif bad and not err and all(c.get("defect") for c in bad): verdict = "KNOWN"
-elif res.get("env_suspect"): verdict = "ENV?"
-else: verdict = "FAIL"
-res["verdict"] = verdict
-json.dump(res, open(out_f, "w"), indent=1, ensure_ascii=False)
-print(f"{label}: {verdict}" + (f"  run {res.get('run')} on {res.get('base','')} project {res.get('project','')}" if res.get('run') else ""))
-for s in res.get("steps", []):
-    mine = [c for c in res.get("checks", []) if c.get("step") == s["n"]]
-    print(f"  {'✔' if s['ok'] else '✘'} {s['n']}. {s['title']}  ({s.get('shot','')}, {round(s.get('ms',0)/1000)} s)")
-    for c in mine:
-        if c.get("info"): print(f"      ℹ {c['name']}  → " + json.dumps(c.get("observed"), ensure_ascii=False)[:160]); continue
-        tag = f" [{c['defect']}]" if c.get("defect") else ""
-        tail = "" if c["ok"] else "  → " + json.dumps(c.get("observed"), ensure_ascii=False)[:300]
-        print(f"      {'✔' if c['ok'] else '✘'} {c['name']}{tag}{tail}")
-    if s.get("error"): print(f"      error: {s['error'][:300]}")
-for c in res.get("checks", []):
-    if c.get("step") is None: print(f"  {'✔' if c['ok'] else '✘'} {c['name']}  → " + json.dumps(c.get("observed"), ensure_ascii=False)[:300])
-for d, st in (res.get("defects") or {}).items(): print(f"  known {d}: {st}")
-for k in ("server_errors", "page_errors"):
-    if res.get(k): print(f"  ! {k}: " + json.dumps(res[k], ensure_ascii=False)[:400])
-if err and not res.get("steps"):
-    lines = [l for l in err.splitlines() if l.strip() and "coreBundle" not in l and "node_modules" not in l]
-    print("  error: " + "\n    ".join(lines[:4])[:600])
-print(verdict)
-PY
+  python3 "$VERDICT" summarize "$@"
 }
 
 case "$1" in
   check) rc=0; S=("$SPECS"/*.js); [ "$SPECS" = specs ] && S=(specs/j*.js)
-         for f in "${S[@]}" "$CTRL"/ctrl-*.js specs/diag-*.js; do build "$f" jX "$TMP/chk.js"; syntax "$TMP/chk.js" || { echo "✘ $f"; rc=1; }; done
+         for f in "${S[@]}" "$CTRL"/ctrl-*.js specs/diag-*.js "$CTRL"/diag-*.js; do build "$f" jX "$TMP/chk.js"; syntax "$TMP/chk.js" || { echo "✘ $f"; rc=1; }; done
          [ $rc -eq 0 ] && echo "syntax OK (${#S[@]} journey specs)"; exit $rc ;;
   list)  S=("$SPECS"/*.js); [ "$SPECS" = specs ] && S=(specs/j*.js)
          for f in "${S[@]}"; do n=$(basename "$f" .js); if [ "$SPECS" = specs ]; then j=${n%%-*}; else j=$(echo "$n" | grep -oE '^UJ-[A-Z0-9]+-[0-9]+'); fi
            v=$(python3 -c "import json;d=json.load(open('evidence/$j.json'));print(d.get('verdict'),d.get('run',''))" 2>/dev/null || echo "not run")
            echo "$n: $v"; done; exit ;;
-  diag)  f="specs/diag-$2.js"; [ -f "$f" ] || { echo "no $f"; exit 2; }
+  diag)  f="$CTRL/diag-$2.js"; [ "$SPECS" = specs ] && f="specs/diag-$2.js"; [ -f "$f" ] || { echo "no $f"; exit 2; }
          build "$f" "diag-$2" "$TMP/diag.js"; syntax "$TMP/diag.js" || exit 2
          P run-code --filename="$TMP/diag.js" > "$TMP/diag.out" 2>&1
          summarize "$TMP/diag.out" "notes/diag-$2.json" "diag-$2" | sed '$d'
@@ -104,13 +73,44 @@ case "$1" in
          for f in evidence/j*.webm evidence/j*.png evidence/j*.json evidence/ctrl-*.png; do cp "$f" "$D/evidence/"; done
          { echo "FEATURE=${FEATURE:-}"; echo "BASE=$BASE"; echo "PID=$PID"; echo "PW_SESSION=demo"; } > "$D/round.env"
          echo "exported to $D ($(find "$D" -type f | wc -l | tr -d ' ') files, $(du -sh "$D" | cut -f1)); attempts/ and notes/ stay local"; exit ;;
-  ""|-h|--help) sed -n 2,12p "$0"; exit ;;
+  heal-dump) f=$(spec_of "$2"); [ -n "$f" ] && [ -n "$3" ] || { echo "usage: ./run.sh heal-dump <N|UJ-ID> <step> [scope-selector]"; exit 2; }
+         L=$(label_of "$2"); o="notes/heal-$L-$3.json"
+         "$TOOLS/envcheck.sh" | tail -1; rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || exit "$rc"
+         build "$f" "heal-$L" "$TMP/heal.js" "$3" "${4:-body}"; syntax "$TMP/heal.js" || exit 2
+         P run-code --filename="$TMP/heal.js" > "$TMP/heal.out" 2>&1
+         summarize "$TMP/heal.out" "$o" "heal-dump $L before step $3" | sed '$d' | grep -v 'HEAL_STOP'
+         python3 -c "import json,sys;d=json.load(open('$o'));h=[c for c in d.get('checks',[]) if c.get('name','').startswith('heal dump')]
+print('  dump: '+(str(len(h[0]['observed']))+' controls at '+h[0].get('url','') if h else 'NONE (the spec failed before step $3: read its steps above)'))"
+         echo "  full dump: $o (jq -r '.checks[]|select(.info)|.observed[]' $o | grep -i <control>) — no evidence written, not a retry"; exit ;;
+  approve) shift; mkdir -p "$BASELINE"; rc=0
+         for n in "$@"; do f=$(spec_of "$n"); [ -n "$f" ] || { echo "$(label_of "$n"): no single spec"; rc=1; continue; }
+           python3 "$VERDICT" approve "$f" "$BASELINE/$(label_of "$n").json"; done; exit $rc ;;
+  guard) f=$(spec_of "$2"); [ -n "$f" ] || { echo "no single spec for $2"; exit 2; }
+         python3 "$VERDICT" guard "$f" "$BASELINE/$(label_of "$2").json"; exit ;;
+  ""|-h|--help) sed -n 2,17p "$0"; exit ;;
 esac
 
 "$TOOLS/envcheck.sh" | tail -1; rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || exit "$rc"
 strikes=0
 for n in "$@"; do
   L=$(label_of "$n"); f=$(spec_of "$n"); [ -n "$f" ] || { echo "$L: no single spec for $n in $SPECS/"; continue; }
+  if [ -f "$BASELINE/$L.json" ]; then   # the checks must be the approved ones, whoever edited the spec
+    if ! d=$(python3 "$VERDICT" guard "$f" "$BASELINE/$L.json"); then
+      echo "$L: UNAPPROVED — the spec's checks differ from $BASELINE/$L.json (not run):"; echo "$d"
+      echo "  the area owner reviews the change, then: ./run.sh approve $n"
+      python3 -c "import json,sys;json.dump({'spec':'$L','verdict':'UNAPPROVED','diff':sys.argv[1].splitlines()},open('evidence/$L.unapproved.json','w'),indent=1)" "$d"
+      continue
+    fi
+  fi
+  # DRIFT budget: the first DRIFT run + MAX_HEALS repair runs. Counted while the spec is still drifting (the last
+  # result is DRIFT); once a repaired run passes, the chain is over and old DRIFT attempts no longer count.
+  heals=(evidence/attempts/$L-try*-DRIFT.json); drifts=${#heals[@]}
+  if [ -f "evidence/$L.json" ] && grep -q '"verdict": "DRIFT"' "evidence/$L.json"; then drifts=$((drifts + 1))
+  else drifts=0; fi
+  if [ $drifts -gt $MAX_HEALS ] && [ -z "$FORCE" ]; then
+    echo "$L: REFUSED, still DRIFT after $MAX_HEALS repairs ($drifts drift runs). Verdict BLOCKED (drift): ask the area owner; only the user can allow FORCE=1."
+    continue
+  fi
   prev=(evidence/attempts/$L-try*-FAIL.json); fails=${#prev[@]}
   [ -f "evidence/$L.json" ] && grep -q '"verdict": "FAIL"' "evidence/$L.json" && fails=$((fails + 1))
   if [ $fails -ge $MAX_FAILS ] && [ -z "$FORCE" ]; then

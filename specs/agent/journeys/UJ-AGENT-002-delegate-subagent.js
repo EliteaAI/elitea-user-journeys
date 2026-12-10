@@ -44,7 +44,8 @@ async function save() {
 }
 
 await step(0, 'Seed fixtures (API)', async () => {
-  const tk = await api('GET', `/elitea_core/tools/prompt_lib/${PID}?limit=50`);
+  // Filter by type: an unfiltered page of 50 misses the toolkit once the project holds more (run 12092303).
+  const tk = await api('GET', `/elitea_core/tools/prompt_lib/${PID}?limit=50&type=github`);
   toolkitId = (tk.json?.rows || []).find(r => r.type === 'github')?.id;
   await expect('the project has a toolkit for the sub-agent', !!toolkitId, `github toolkit id ${toolkitId}`);
   const mk = (name, instructions, extra = {}) => fixture('agent', { list: `/elitea_core/applications/prompt_lib/${PID}?limit=100`,
@@ -65,6 +66,10 @@ await step(0, 'Seed fixtures (API)', async () => {
 
 await step(1, 'Open the parent → Tools: the quick-add row is visible', async () => {
   await openApp(`agents/all/${orch.id}`, tools());
+  // The page reopens on the last-used tab (Evaluation after a J3 run, run 12091915): go to Configuration like a user.
+  const cfg = page.getByTestId('edit-application-tab-configuration');
+  if (await cfg.count()) { await cfg.first().click(); await tools().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {}); }
+  await expect('the Tools section is visible', await tools().isVisible().catch(() => false), 'agent-toolkits-section');
   for (const l of ['Toolkit', 'MCP', 'Agent', 'Pipeline']) {
     const b = addBtn(l);
     // The buttons enable once the saved version has loaded: wait for that, like a user would.
