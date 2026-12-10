@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0656, 0658, 4307, 4311, 3760, 4235"
 written: "2026-12-10 AksanaBakovets"
-report: "reports/agent/2026-12-10-AksanaBakovets.md"
+report: "reports/agent/2026-12-10-AksanaBakovets-j6.md"
 ---
 
 # UJ-AGENT-006 — Reuse elsewhere: export an agent, import it into a project, fork a published one
