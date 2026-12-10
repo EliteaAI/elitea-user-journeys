@@ -1,0 +1,210 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-010-skill-files.js",
+ "run": "12091737",
+ "base": "https://demo.elitea.ai",
+ "project": "33",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent (API) and build the skill ZIP",
+   "ok": true,
+   "at": "133759",
+   "shot": "evidence/j10-0.png",
+   "ms": 5084
+  },
+  {
+   "n": "1",
+   "title": "Skills → Import → choose the ZIP",
+   "ok": false,
+   "at": "133804",
+   "shot": "evidence/j10-1.png",
+   "ms": 16427
+  },
+  {
+   "n": "2",
+   "title": "Import; open the skill: Files (2)",
+   "ok": false,
+   "at": "133821",
+   "shot": "evidence/j10-2.png",
+   "ms": 3311
+  },
+  {
+   "n": "3",
+   "title": "Open references/rules.md",
+   "ok": false,
+   "at": "133824",
+   "shot": "evidence/j10-3.png",
+   "ms": 3289
+  },
+  {
+   "n": "4",
+   "title": "Attach the skill to the agent (agent editor → Skills)",
+   "ok": false,
+   "at": "133827",
+   "shot": "evidence/j10-4.png",
+   "ms": 3288
+  },
+  {
+   "n": "5",
+   "title": "Chat with the agent: add 2 and 3 with the script",
+   "ok": false,
+   "at": "133831",
+   "shot": "evidence/j10-5.png",
+   "ms": 3289
+  },
+  {
+   "n": "6",
+   "title": "Look under the answer: result.txt",
+   "ok": false,
+   "at": "133834",
+   "shot": "evidence/j10-6.png",
+   "ms": 3275
+  },
+  {
+   "n": "7",
+   "title": "Export the skill",
+   "ok": false,
+   "at": "133837",
+   "shot": "evidence/j10-7.png",
+   "ms": 3310
+  },
+  {
+   "n": "8",
+   "title": "Create version v2: Files (2)",
+   "ok": false,
+   "at": "133841",
+   "shot": "evidence/j10-8.png",
+   "ms": 3301
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "skill ZIP",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-files-12091737.zip · 1179 bytes · qa5-files-12091737/SKILL.md, qa5-files-12091737/references/rules.md, qa5-files-12091737/scripts/calc.py"
+  },
+  {
+   "step": "1",
+   "name": "the Import skill dialog opens for the ZIP",
+   "ok": false,
+   "observed": "no dialog; message: \"Only .md files can be imported.\"",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the skill page shows the tab Files (2) with both files",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "references/rules.md shows -- FILES-RULE-1010 --",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the agent shows the skill on its Skills card",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the reply has CALC-1010 SUM=5 and -- FILES-RULE-1010 --",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "6",
+   "name": "the reply shows the output file result.txt",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "Export downloads a .zip with SKILL.md, references/rules.md, scripts/calc.py",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "version v2 opens with the tab Files (2)",
+   "ok": false,
+   "observed": "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "QA5-Files-Agent-12091737": {
+   "kind": "agent",
+   "id": "3",
+   "versions": [
+    {
+     "name": "base",
+     "id": "3"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-010",
+ "slug": "skill-files",
+ "n": 10,
+ "title": "Give a skill supporting files and a script",
+ "priority": "1",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-09 (web bundle `index-C1X9R6tQ.js`; predates elitea-platform `e18cf81e` / PR #3212) · round scope: **J10 = UJ-SKILL-010 only**, run in parallel with rounds 007 (`skills-j5/`) and 008 (`skills-j8/`) on separate browser sessions `demo10`/`old10`",
+  "report": "reports/skill/2026-12-09-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-10T11:01Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-010-skill-files.md",
+ "assets": [
+  "UJ-SKILL-010-0.png",
+  "UJ-SKILL-010-1-import.png",
+  "UJ-SKILL-010-1.png",
+  "UJ-SKILL-010-2.png",
+  "UJ-SKILL-010-3.png",
+  "UJ-SKILL-010-4.png",
+  "UJ-SKILL-010-5.png",
+  "UJ-SKILL-010-6.png",
+  "UJ-SKILL-010-7.png",
+  "UJ-SKILL-010-8.png",
+  "UJ-SKILL-010-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-0.png",
+  "UJ-SKILL-010-1-import.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-1-import.png",
+  "UJ-SKILL-010-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-1.png",
+  "UJ-SKILL-010-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-2.png",
+  "UJ-SKILL-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-3.png",
+  "UJ-SKILL-010-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-4.png",
+  "UJ-SKILL-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-5.png",
+  "UJ-SKILL-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-6.png",
+  "UJ-SKILL-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-7.png",
+  "UJ-SKILL-010-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-8.png",
+  "UJ-SKILL-010-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-KNOWN.webm"
+ }
+}

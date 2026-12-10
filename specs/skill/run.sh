@@ -19,8 +19,7 @@ cd "$(dirname "$0")"
 if [ -d journeys ]; then SPECS=journeys; CTRL=controls; LIB=harness/lib; TOOLS=harness; else SPECS=specs; CTRL=specs; LIB=specs/lib; TOOLS=.; fi
 BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; SES="${RUN_SESSION:-${PW_SESSION:-demo}}"
 export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.sh / pw honour them too
-OUT="$(pwd -W 2>/dev/null || pwd)"; MAX_FAILS=3;  # Windows: a /c/… path makes the browser write screenshots to C:\c\…
- TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
+OUT="$PWD"; MAX_FAILS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
 shopt -s nullglob
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
