@@ -83,6 +83,22 @@ async function chatWithAgent(agentId) {
   await poll(() => page.url(), u => /\/chat\/\d+/.test(u), 30000);
   await composer().waitFor({ timeout: 30000 });
 }
+// Pipeline editor → "Chat" opens a new conversation with that pipeline (URL /chat/<id>). Mirrors chatWithAgent:
+// both agents and pipelines are `application` entities, only the route and testid differ.
+// The pipeline editor raises a beforeunload dialog on a full page load, and an open dialog ends run-code at once
+// (✔ 2026-12-10 dzianisslava): when the editor is already open, click Chat there instead of reloading it.
+async function chatWithPipeline(pipelineId) {
+  const chatBtn = page.getByTestId('chat-with-pipeline-button');
+  if (!page.url().includes(`/pipelines/all/${pipelineId}`) || !(await chatBtn.isVisible().catch(() => false))) {
+    await openApp(`pipelines/all/${pipelineId}`, chatBtn);
+  }
+  await chatBtn.click();
+  // an API-seeded pipeline opens as "changed" in the editor: Chat then asks to confirm leaving it
+  const leave = page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true });
+  if (await leave.waitFor({ timeout: 3000 }).then(() => true).catch(() => false)) await leave.click();
+  await poll(() => page.url(), u => /\/chat\/\d+/.test(u), 30000);
+  await composer().waitFor({ timeout: 30000 });
+}
 // Create an agent fixture; returns { id, versionId } (version id = attach target).
 async function agentFixture(name, instructions = 'You are a concise assistant. Use your skills when they fit the request.') {
   const a = await fixture('agent', { list: `/elitea_core/applications/prompt_lib/${PID}?limit=100`, create: `/elitea_core/applications/prompt_lib/${PID}`,
@@ -91,3 +107,31 @@ async function agentFixture(name, instructions = 'You are a concise assistant. U
 }
 const skillFixture = (name, description, instructions) => fixture('skill', { list: `/elitea_core/skills/prompt_lib/${PID}?limit=100`,
   create: `/elitea_core/skills/prompt_lib/${PID}`, body: { name, description, versions: [{ name: 'base', instructions, tags: ['qa5'] }] } });
+
+// ---- privacy-safe frames (added 2026-12-10, guardrails J8) ----------------------------------------
+// The frames go to a public repo. After cleanShots() every full-page shot() is clipped to the area right of the sidebar (no avatar,
+// name, project, chat list) with the user's name label above chat bubbles hidden and the video overlays (caption, toast, note) off.
+// Pass an element locator (never body) for tighter frames, e.g. the files table, so other buckets stay out.
+function cleanShots(sidebar = 248) {
+  const _raw = shot;
+  const mask = () => page.evaluate(side => {
+    const acct = [...document.querySelectorAll('*')].find(e => !e.children.length && /Account menu/i.test(e.textContent));
+    const leaves = acct ? [...acct.parentElement.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(t => t && !/Account menu/i.test(t)) : [];
+    const name = leaves.sort((a, b) => b.length - a.length)[0] || '';
+    if (name) for (const e of document.querySelectorAll('body *')) if (!e.children.length && e.textContent.trim() === name && e.getBoundingClientRect().x >= side) e.style.visibility = 'hidden';
+    for (const id of ['qa-caption', 'qa-note']) { const d = document.getElementById(id); if (d) d.style.display = 'none'; }
+    for (const d of document.querySelectorAll('.qa-toast')) d.style.display = 'none';
+  }, sidebar).catch(() => {});
+  const unmask = () => page.evaluate(() => {
+    for (const id of ['qa-caption', 'qa-note']) { const d = document.getElementById(id); if (d) d.style.display = ''; }
+    for (const d of document.querySelectorAll('.qa-toast')) d.style.display = '';
+  }).catch(() => {});
+  shot = async (name, locator) => {
+    await mask();
+    const path = `${OUT}/evidence/${J}-${name}.png`;
+    if (locator) await locator.screenshot({ path, timeout: 10000 }).catch(() => {});
+    else { const vp = await page.evaluate(() => ({ w: innerWidth, h: innerHeight })); await page.screenshot({ path, clip: { x: sidebar, y: 0, width: vp.w - sidebar, height: vp.h }, timeout: 15000 }).catch(() => {}); }
+    await unmask();
+    return `evidence/${J}-${name}.png`;
+  };
+}
