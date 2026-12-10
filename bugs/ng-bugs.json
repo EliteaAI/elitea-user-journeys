@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-09T20:40Z",
+ "synced_at": "2026-12-10T07:13Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -50,12 +50,12 @@
    "number": 3374,
    "title": "[BUG] Artifact toolkit: read_file with a line range fails on a large file",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3374",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "dzianisslava",
    "created_at": "2026-12-08T08:11:33Z",
-   "closed_at": "",
+   "closed_at": "2026-12-09T21:04:56Z",
    "journeys": [
     "UJ-ARTIFACT-013"
    ]
@@ -64,12 +64,12 @@
    "number": 3375,
    "title": "[BUG] Artifact toolkit: create_new_bucket cannot create a bucket in an agent chat",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3375",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "dzianisslava",
    "created_at": "2026-12-08T08:11:35Z",
-   "closed_at": "",
+   "closed_at": "2026-12-09T21:04:57Z",
    "journeys": [
     "UJ-ARTIFACT-015"
    ]
@@ -78,12 +78,12 @@
    "number": 3376,
    "title": "[BUG] Chat: a file created by an agent has no file item and no View/Edit action",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3376",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "dzianisslava",
    "created_at": "2026-12-08T08:11:37Z",
-   "closed_at": "",
+   "closed_at": "2026-12-09T21:04:58Z",
    "journeys": [
     "UJ-ARTIFACT-014"
    ]
@@ -149,12 +149,12 @@
    "number": 3381,
    "title": "[BUG] Artifact toolkit: delete_file reports success for a file that does not exist",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3381",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "dzianisslava",
    "created_at": "2026-12-08T08:23:49Z",
-   "closed_at": "",
+   "closed_at": "2026-12-09T21:04:58Z",
    "journeys": [
     "UJ-ARTIFACT-015"
    ]
@@ -262,12 +262,12 @@
    "number": 3393,
    "title": "[BUG] Artifact toolkit: ticking Index data makes every chat of the agent fail with \"Request refused by policy\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3393",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "dzianisslava",
    "created_at": "2026-12-08T11:28:40Z",
-   "closed_at": "",
+   "closed_at": "2026-12-10T04:34:55Z",
    "journeys": [
     "UJ-ARTIFACT-017"
    ]
@@ -298,6 +298,34 @@
    "closed_at": "2026-12-09T17:36:34Z",
    "journeys": [
     "UJ-SKILL-009"
+   ]
+  },
+  {
+   "number": 3438,
+   "title": "[BUG] Chat: a chat with an unpublished Marketplace agent shows no notice and keeps the composer enabled",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3438",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T19:40:08Z",
+   "closed_at": "2026-12-10T01:53:51Z",
+   "journeys": [
+    "UJ-AGENT-004"
+   ]
+  },
+  {
+   "number": 3439,
+   "title": "[BUG] Agents: Unpublish shows no confirmation, the notice \"This version is no longer published.\" never appears",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3439",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T19:40:14Z",
+   "closed_at": "2026-12-10T01:53:51Z",
+   "journeys": [
+    "UJ-AGENT-004"
    ]
   }
  ]
