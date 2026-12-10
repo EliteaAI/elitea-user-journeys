@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10 07:12 UTC | round | [UJ-AGENT-004](agent/UJ-AGENT-004.md) | publish-catalog-unpublish | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092322` | PASS with defects | KNOWN | D8, D9 | [report](../reports/agent/2026-12-10-AksanaBakovets-j4.md) |
 | 2026-12-10 06:23 UTC | round | [UJ-AGENT-008](agent/UJ-AGENT-008.md) | edit-with-ai-runtime | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12100910` | PASS | Corresponds to Old app | — | [report](../reports/agent/2026-12-10-AksanaBakovets.md) |
 | 2026-12-10 05:45 UTC | round | [UJ-AGENT-002](agent/UJ-AGENT-002.md) | delegate-subagent | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092324` | PASS with defects | KNOWN | D1, D2, D3 | [report](../reports/agent/2026-12-09-AksanaBakovets-j2.md) |
 | 2026-12-09 21:05 UTC | round | [UJ-AGENT-005](agent/UJ-AGENT-005.md) | sensitive-approval | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092243` | PASS | Corresponds to Old app | — | [report](../reports/agent/2026-12-09-AksanaBakovets-j5.md) |
