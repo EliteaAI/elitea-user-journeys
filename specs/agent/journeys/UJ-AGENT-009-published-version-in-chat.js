@@ -30,7 +30,7 @@ const chooseInEditor = async (label) => {
   const trig = page.getByTestId('version-selector-trigger');
   if ((await trig.innerText().catch(() => '')).trim() === label) return;
   await trig.click();
-  await page.getByRole('option').or(page.getByRole('menuitem')).filter({ hasText: new RegExp(`^\\s*${label.replace(/[-]/g, '\\-')}\\b`) }).first().click({ timeout: 15000 });
+  await page.getByRole('option').or(page.getByRole('menuitem')).filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')}\\b`) }).first().click({ timeout: 15000 });
   await wait(2000);
   const now = (await trig.innerText().catch(() => '')).trim();
   if (!now.startsWith(label)) throw new Error(`editor version picker shows "${now}", expected "${label}"`);
