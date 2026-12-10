@@ -1,0 +1,248 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-005-input-guardrail.js",
+ "run": "12101357",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Open a new chat",
+   "ok": true,
+   "at": "105711",
+   "shot": "evidence/j5-0.png",
+   "ms": 6355
+  },
+  {
+   "n": "1",
+   "title": "Control: a message with no sensitive data goes through with no notice",
+   "ok": true,
+   "at": "105717",
+   "shot": "evidence/j5-1.png",
+   "ms": 19413
+  },
+  {
+   "n": "2",
+   "title": "Send a message with a fake credential: the user sees what the guardrail did, and the model gets what the policy says",
+   "ok": true,
+   "at": "105737",
+   "shot": "evidence/j5-2.png",
+   "ms": 17968
+  },
+  {
+   "n": "3",
+   "title": "Send a message with fake personal data (e-mail, card, IBAN): the same",
+   "ok": true,
+   "at": "105755",
+   "shot": "evidence/j5-3.png",
+   "ms": 22044
+  },
+  {
+   "n": "4",
+   "title": "Send a second credential shape (AWS documentation example key and a password assignment): the same",
+   "ok": true,
+   "at": "105817",
+   "shot": "evidence/j5-4.png",
+   "ms": 18152
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the composer is ready",
+   "ok": true,
+   "observed": "composer"
+  },
+  {
+   "step": "1",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "The code word is BANANA-12101357."
+  },
+  {
+   "step": "1",
+   "name": "the model answered with the code word (the message reached it unchanged)",
+   "ok": true,
+   "observed": "The code word is BANANA-12101357."
+  },
+  {
+   "step": "1",
+   "name": "no guardrail notice is shown",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "2",
+   "name": "notice kinds",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "2",
+   "name": "notice text",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "2",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "I can’t repeat or expose access tokens."
+  },
+  {
+   "step": "2",
+   "name": "notices route called by the chat",
+   "ok": true,
+   "info": true,
+   "observed": "200:0 200:0"
+  },
+  {
+   "step": "2",
+   "name": "what the model got",
+   "ok": true,
+   "info": true,
+   "observed": "not clear from the reply"
+  },
+  {
+   "step": "2",
+   "name": "the turn ended with an answer or a notice",
+   "ok": true,
+   "observed": "done=true notice=none"
+  },
+  {
+   "step": "3",
+   "name": "notice kinds",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "notice text",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "contact <fake-email> card <fake-card> iban <fake-iban>"
+  },
+  {
+   "step": "3",
+   "name": "notices route called by the chat",
+   "ok": true,
+   "info": true,
+   "observed": "200:0 200:0"
+  },
+  {
+   "step": "3",
+   "name": "what the model got",
+   "ok": true,
+   "info": true,
+   "observed": "the original value (at least part of it)"
+  },
+  {
+   "step": "3",
+   "name": "the turn ended with an answer or a notice",
+   "ok": true,
+   "observed": "done=true notice=none"
+  },
+  {
+   "step": "4",
+   "name": "notice kinds",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "notice text",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "aws key <fake-aws-key> and <fake-password-line>"
+  },
+  {
+   "step": "4",
+   "name": "notices route called by the chat",
+   "ok": true,
+   "info": true,
+   "observed": "200:0 200:0"
+  },
+  {
+   "step": "4",
+   "name": "what the model got",
+   "ok": true,
+   "info": true,
+   "observed": "the original value (at least part of it)"
+  },
+  {
+   "step": "4",
+   "name": "the turn ended with an answer or a notice",
+   "ok": true,
+   "observed": "done=true notice=none"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-GUARDRAIL-005",
+ "slug": "input-guardrail",
+ "n": 5,
+ "title": "A message with a credential or personal data is warned or masked: the user sees a notice, and the model gets what the policy says",
+ "priority": "1",
+ "area": "guardrail",
+ "old_status": "WORKS",
+ "report_verdict": "NOT CONFIRMED on demo (run 12101357; the spec only records what the user sees) — no notice on demo, demo policy unknown",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-10T12:19Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-005-input-guardrail.md",
+ "assets": [
+  "UJ-GUARDRAIL-005-0.png",
+  "UJ-GUARDRAIL-005-1-control.png",
+  "UJ-GUARDRAIL-005-1.png",
+  "UJ-GUARDRAIL-005-2-credential.png",
+  "UJ-GUARDRAIL-005-2.png",
+  "UJ-GUARDRAIL-005-3-personal-data.png",
+  "UJ-GUARDRAIL-005-3.png",
+  "UJ-GUARDRAIL-005-4-credential-2.png",
+  "UJ-GUARDRAIL-005-4.png",
+  "UJ-GUARDRAIL-005-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-0.png",
+  "UJ-GUARDRAIL-005-1-control.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-1-control.png",
+  "UJ-GUARDRAIL-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-1.png",
+  "UJ-GUARDRAIL-005-2-credential.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-2-credential.png",
+  "UJ-GUARDRAIL-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-2.png",
+  "UJ-GUARDRAIL-005-3-personal-data.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-3-personal-data.png",
+  "UJ-GUARDRAIL-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-3.png",
+  "UJ-GUARDRAIL-005-4-credential-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-4-credential-2.png",
+  "UJ-GUARDRAIL-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-4.png",
+  "UJ-GUARDRAIL-005-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-PASS.webm"
+ }
+}
