@@ -52,6 +52,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) | Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline | 1 | [`UJ-AGENT-002-delegate-subagent.js`](journeys/UJ-AGENT-002-delegate-subagent.js) | `./run.sh UJ-AGENT-002` | [evidence](../../evidence/agent/UJ-AGENT-002.md) |
 | [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md) | Prove quality: evaluate the agent and read the run's analytics | 1 | [`UJ-AGENT-003-evaluate-analytics.js`](journeys/UJ-AGENT-003-evaluate-analytics.js) | `./run.sh UJ-AGENT-003` | [evidence](../../evidence/agent/UJ-AGENT-003.md) |
 | [UJ-AGENT-005](../../journeys/agent/UJ-AGENT-005-sensitive-approval.md) | Stay in control: authorize or block sensitive actions, including two parallel sub-agents | 1 | [`UJ-AGENT-005-sensitive-approval.js`](journeys/UJ-AGENT-005-sensitive-approval.js) | `./run.sh UJ-AGENT-005` | [evidence](../../evidence/agent/UJ-AGENT-005.md) |
+| [UJ-AGENT-008](../../journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.md) | Improve with AI: let AI rewrite the instructions, keep what you want, see every runtime follow the saved text | 1 | [`UJ-AGENT-008-edit-with-ai-runtime.js`](journeys/UJ-AGENT-008-edit-with-ai-runtime.js) | `./run.sh UJ-AGENT-008` | [evidence](../../evidence/agent/UJ-AGENT-008.md) |
 
 ## Controls
 
