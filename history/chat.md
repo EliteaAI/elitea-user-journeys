@@ -4,6 +4,6 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 10:11 UTC | round | [UJ-CHAT-002](chat/UJ-CHAT-002.md) | team-of-participants | marara-h | demo.elitea.ai 19 | … | `12111323` | FAIL | FAIL | D3, D4, D5, D6 | [report](../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-11 10:11 UTC | round | [UJ-CHAT-002](chat/UJ-CHAT-002.md) | team-of-participants | marara-h | demo.elitea.ai 19 | … | `12111323` | FAIL | FAIL | [D3 #3535](https://github.com/elitea-ng/elitea-platform/issues/3535), [D4 #3537](https://github.com/elitea-ng/elitea-platform/issues/3537), [D5 #3538](https://github.com/elitea-ng/elitea-platform/issues/3538), [D6 #3536](https://github.com/elitea-ng/elitea-platform/issues/3536) | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-11 09:57 UTC | round | [UJ-CHAT-004](chat/UJ-CHAT-004.md) | control-a-running-reply | marara-h | demo.elitea.ai 19 | … | `12111342` | PASS with defects | KNOWN | D8 | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-10 12:34 UTC | round | [UJ-CHAT-001](chat/UJ-CHAT-001.md) | keep-talking-to-a-model | marara-h | demo.elitea.ai 19 | … | `12101617` | PASS with defects | KNOWN | D1 | [report](../reports/chat/2026-12-09-marara-h.md) |
