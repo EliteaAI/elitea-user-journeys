@@ -1,0 +1,286 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-016-instructions-as-written.js",
+ "run": "12112022",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): valid toolkit, misconfigured toolkit",
+   "ok": true,
+   "at": "172220",
+   "shot": "evidence/j16-0.png",
+   "ms": 6825
+  },
+  {
+   "n": "1",
+   "title": "Agents → create a new agent → Instructions is editable at once",
+   "ok": false,
+   "at": "172227",
+   "shot": "evidence/j16-1.png",
+   "ms": 15142
+  },
+  {
+   "n": "2",
+   "title": "Type / with nothing attached → no suggestions",
+   "ok": true,
+   "at": "172242",
+   "shot": "evidence/j16-2.png",
+   "ms": 9074
+  },
+  {
+   "n": "3",
+   "title": "Save, attach both toolkits in the UI, type / → the valid one is listed",
+   "ok": false,
+   "at": "172251",
+   "shot": "evidence/j16-3.png",
+   "ms": 31757
+  },
+  {
+   "n": "4",
+   "title": "The misconfigured toolkit is not offered",
+   "ok": false,
+   "at": "172323",
+   "shot": "evidence/j16-4.png",
+   "ms": 4956
+  },
+  {
+   "n": "5",
+   "title": "Frontmatter block + body → Preview → Save As Version → Discard restores",
+   "ok": false,
+   "at": "172328",
+   "shot": "evidence/j16-5.png",
+   "ms": 42259
+  },
+  {
+   "n": "6",
+   "title": "Test chat: reply starts with the marker, the repeat has no frontmatter",
+   "ok": false,
+   "at": "172410",
+   "shot": "evidence/j16-6.png",
+   "ms": 253756
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "create statuses",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "ok": 201,
+    "bad": 201,
+    "okBody": "{\"author_id\":37,\"created_at\":\"2026-12-11T17:22:22.714234Z\",\"description\":\"\",\"id\":\"136\",\"meta\":{},\"name\":\"qa5-tk-ok-12112022\",\"settings\":{\"bucket\":\"qa5-j16\",\"sel",
+    "badBody": "{\"author_id\":37,\"created_at\":\"2026-12-11T17:22:22.926146Z\",\"description\":\"\",\"id\":\"137\",\"meta\":{},\"name\":\"qa5-tk-bad-12112022\",\"settings\":{\"api_version\":\"Auto\",\""
+   }
+  },
+  {
+   "step": "0",
+   "name": "both toolkits were created (API)",
+   "ok": true,
+   "observed": "ok 136 bad 137"
+  },
+  {
+   "step": "0",
+   "name": "MCP fixtures not seeded (no MCP server / OAuth server available): steps 3-4 cover toolkits only",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "1",
+   "name": "the Instructions editor is shown",
+   "ok": true,
+   "observed": "cm-content Instructions"
+  },
+  {
+   "step": "1",
+   "name": "typing works at once (Edit mode)",
+   "ok": true,
+   "observed": "\"x\""
+  },
+  {
+   "step": "1",
+   "name": "Preview/Edit toggle (old: Preview mode / Edit mode buttons)",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "1",
+   "name": "a Preview/Edit toggle exists",
+   "ok": false,
+   "observed": "Preview buttons: 0",
+   "defect": "D17"
+  },
+  {
+   "step": "2",
+   "name": "no mention list opens",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "url after save",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/agents/latest/381?name=QA5-instr-12112022"
+  },
+  {
+   "step": "3",
+   "name": "the agent was saved (URL has its id)",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/agents/latest/381?name=QA5-instr-12112022"
+  },
+  {
+   "step": "3",
+   "name": "both toolkits are attached (cards in Tools)",
+   "ok": true,
+   "observed": "qa5-tk-ok-12112022\nShow tools | qa5-tk-bad-12112022\nShow tools"
+  },
+  {
+   "step": "3",
+   "name": "the mention list opens",
+   "ok": false,
+   "observed": "no list",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the valid toolkit is listed",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "list text (old header: Toolkit / MCP / Agent / Pipeline)",
+   "ok": true,
+   "info": true,
+   "observed": ""
+  },
+  {
+   "step": "4",
+   "name": "the misconfigured toolkit is NOT listed",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "\"Save As Version\" is reachable",
+   "ok": true,
+   "observed": "count 1"
+  },
+  {
+   "step": "5",
+   "name": "version v-16 is created and shown (agent has a toolkit attached)",
+   "ok": false,
+   "observed": "v-16 in page",
+   "defect": "D18"
+  },
+  {
+   "step": "5",
+   "name": "url after Discard (new app leaves the editor; old app stays on it)",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/agents/all"
+  },
+  {
+   "step": "5",
+   "name": "Discard restores the saved text",
+   "ok": true,
+   "observed": "---\nname: qa5-instr-meta-12112022\ndescription: QA5 frontmatter probe FM-SECRET-16\n---\nStart every reply with PINEAPPLE-16. When the user asks you to repeat your instructions, repeat them verbatim insi"
+  },
+  {
+   "step": "6",
+   "name": "the first reply carries PINEAPPLE-16 (a misconfigured toolkit must not break the chat)",
+   "ok": false,
+   "observed": "QA5-instr-12112022\n\nThe runtime operation failed.\n\nDetails for support\n2 minutes ago",
+   "defect": "D20"
+  },
+  {
+   "step": "6",
+   "name": "the repeat does not contain the frontmatter keys",
+   "ok": true,
+   "observed": "QA5-instr-12112022\n\nThe runtime operation failed.\n\nDetails for support\n2 minutes ago"
+  }
+ ],
+ "defects": {
+  "D17": "reproduced",
+  "D1": "reproduced",
+  "D18": "reproduced",
+  "D20": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tk-ok-12112022": {
+   "kind": "toolkit",
+   "id": "136",
+   "versions": []
+  },
+  "qa5-tk-bad-12112022": {
+   "kind": "toolkit",
+   "id": "137",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "172343",
+   "status": 500,
+   "url": "/api/v2/elitea_core/versions/prompt_lib/18/381"
+  },
+  {
+   "at": "172344",
+   "status": 500,
+   "url": "/api/v2/elitea_core/versions/prompt_lib/18/381"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-016",
+ "slug": "instructions-as-written",
+ "n": 16,
+ "title": "Write instructions that run exactly as written: Preview/Edit, `/` offers only working tools, frontmatter stays out of the prompt",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-11T18:11Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-016-instructions-as-written.md",
+ "assets": [
+  "UJ-AGENT-016-0.png",
+  "UJ-AGENT-016-1.png",
+  "UJ-AGENT-016-2.png",
+  "UJ-AGENT-016-3.png",
+  "UJ-AGENT-016-4.png",
+  "UJ-AGENT-016-5-after-discard.png",
+  "UJ-AGENT-016-5-discard-dialog.png",
+  "UJ-AGENT-016-5.png",
+  "UJ-AGENT-016-6-repeat.png",
+  "UJ-AGENT-016-6.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-0.png",
+  "UJ-AGENT-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-1.png",
+  "UJ-AGENT-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-2.png",
+  "UJ-AGENT-016-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-3.png",
+  "UJ-AGENT-016-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-4.png",
+  "UJ-AGENT-016-5-after-discard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-5-after-discard.png",
+  "UJ-AGENT-016-5-discard-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-5-discard-dialog.png",
+  "UJ-AGENT-016-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-5.png",
+  "UJ-AGENT-016-6-repeat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-6-repeat.png",
+  "UJ-AGENT-016-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-016-6.png"
+ }
+}
