@@ -52,6 +52,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-CHAT-001](../../journeys/chat/UJ-CHAT-001-keep-talking-to-a-model.md) | Ask a model and keep talking | 1 | [`UJ-CHAT-001-keep-talking-to-a-model.js`](journeys/UJ-CHAT-001-keep-talking-to-a-model.js) | `./run.sh UJ-CHAT-001` | [evidence](../../evidence/chat/UJ-CHAT-001.md) |
+| [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.md) | Stay in control of a running reply | 1 | [`UJ-CHAT-004-control-a-running-reply.js`](journeys/UJ-CHAT-004-control-a-running-reply.js) | `./run.sh UJ-CHAT-004` | [evidence](../../evidence/chat/UJ-CHAT-004.md) |
 
 ## Controls
 
