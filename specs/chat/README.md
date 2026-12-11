@@ -61,8 +61,6 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | Spec | Run |
 |---|---|
-| [`ctrl-attach-doc.js`](controls/ctrl-attach-doc.js) | `./run.sh ctrl-attach-doc` |
-| [`ctrl-attach-followup.js`](controls/ctrl-attach-followup.js) | `./run.sh ctrl-attach-followup` |
 | [`ctrl-autoname.js`](controls/ctrl-autoname.js) | `./run.sh ctrl-autoname` |
 | [`ctrl-create-in-chat.js`](controls/ctrl-create-in-chat.js) | `./run.sh ctrl-create-in-chat` |
 | [`ctrl-esc-stop.js`](controls/ctrl-esc-stop.js) | `./run.sh ctrl-esc-stop` |
@@ -72,3 +70,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-skill-in-chat.js`](controls/ctrl-skill-in-chat.js) | `./run.sh ctrl-skill-in-chat` |
 | [`ctrl-subagent-no-toolkit.js`](controls/ctrl-subagent-no-toolkit.js) | `./run.sh ctrl-subagent-no-toolkit` |
 | [`ctrl-toolkit-blocks-agents.js`](controls/ctrl-toolkit-blocks-agents.js) | `./run.sh ctrl-toolkit-blocks-agents` |
+| [`ctrl-attach-doc.js`](controls/ctrl-attach-doc.js) | `./run.sh ctrl-attach-doc` |

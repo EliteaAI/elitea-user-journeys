@@ -6,7 +6,9 @@ Journey: [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md
 
 🎬 **Video of the whole run:** [UJ-CHAT-005-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D11** reproduced · **D12** reproduced
+Known defects: **[D11 #3561](https://github.com/elitea-ng/elitea-platform/issues/3561)** reproduced · **[D12 #3560](https://github.com/elitea-ng/elitea-platform/issues/3560)** reproduced
+
+NG bugs (elitea-ng/elitea-platform): [#3560](https://github.com/elitea-ng/elitea-platform/issues/3560) [BUG] Chat: a PDF attached before an image is never read; the model answers "I can't access the PDF text" · [#3561](https://github.com/elitea-ng/elitea-platform/issues/3561) [BUG] Chat: a refused attachment (wrong type or too large) shows no message
 
 ## Step 0 ✔ Setup: build the files in memory (PDF with this run's marker, small red PNG, .exe, 6 MB PNG)
 
