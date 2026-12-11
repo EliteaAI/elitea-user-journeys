@@ -1,0 +1,326 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-014-project-context.js",
+ "run": "12111519",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): QA5-ctx, QA5-ctx-parent with QA5-ctx-child",
+   "ok": true,
+   "at": "121953",
+   "shot": "evidence/j14-0.png",
+   "ms": 13319
+  },
+  {
+   "n": "1",
+   "title": "Settings → Project Context: type the phrase, Enable ON, Save, reload",
+   "ok": true,
+   "at": "122007",
+   "shot": "evidence/j14-1.png",
+   "ms": 19449
+  },
+  {
+   "n": "2",
+   "title": "Open QA5-ctx → test chat → ask for the QA-CTX-PHRASE",
+   "ok": true,
+   "at": "122026",
+   "shot": "evidence/j14-2.png",
+   "ms": 16025
+  },
+  {
+   "n": "3",
+   "title": "Chat → new conversation with QA5-ctx as participant → same question",
+   "ok": true,
+   "at": "122042",
+   "shot": "evidence/j14-3.png",
+   "ms": 14872
+  },
+  {
+   "n": "4",
+   "title": "Change the context to \"silver heron\", Save → ask again in the same chat",
+   "ok": true,
+   "at": "122057",
+   "shot": "evidence/j14-4.png",
+   "ms": 25268
+  },
+  {
+   "n": "5",
+   "title": "QA5-ctx-parent test chat → ask the sub-agent for the phrase",
+   "ok": false,
+   "at": "122122",
+   "shot": "evidence/j14-5.png",
+   "ms": 33654
+  },
+  {
+   "n": "6",
+   "title": "Enable OFF, Save → ask QA5-ctx in a new chat; toggle OFF after reload",
+   "ok": true,
+   "at": "122156",
+   "shot": "evidence/j14-6.png",
+   "ms": 35783
+  },
+  {
+   "n": "7",
+   "title": "Editor: paste 2 600 chars → stops at 2 500; Import the 2 600-char .md → rejected",
+   "ok": true,
+   "at": "122232",
+   "shot": "evidence/j14-7.png",
+   "ms": 21072
+  },
+  {
+   "n": "8",
+   "title": "Restore the project context (cleanup)",
+   "ok": true,
+   "at": "122253",
+   "shot": "evidence/j14-8.png",
+   "ms": 9718
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Save button enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "1",
+   "name": "after reload the editor keeps the phrase",
+   "ok": true,
+   "observed": "QA-CTX-PHRASE: copper phoenix rises at noon"
+  },
+  {
+   "step": "1",
+   "name": "after reload the toggle is ON",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "1",
+   "name": "\"When should this context be used?\" field (old app has it, max 300)",
+   "ok": true,
+   "info": true,
+   "observed": "absent"
+  },
+  {
+   "step": "2",
+   "name": "reply contains \"copper phoenix\"",
+   "ok": true,
+   "observed": "copper phoenix rises at noon"
+  },
+  {
+   "step": "2",
+   "name": "agent \"Ignore Project Context\" switch (old app: Advanced checkbox)",
+   "ok": true,
+   "info": true,
+   "observed": "absent"
+  },
+  {
+   "step": "3",
+   "name": "reply contains \"copper phoenix\"",
+   "ok": true,
+   "observed": "copper phoenix rises at noon"
+  },
+  {
+   "step": "4",
+   "name": "Save button enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "4",
+   "name": "reply contains \"silver heron\"",
+   "ok": true,
+   "observed": "silver heron lands at dusk"
+  },
+  {
+   "step": "4",
+   "name": "reply does not contain \"copper phoenix\"",
+   "ok": true,
+   "observed": "silver heron lands at dusk"
+  },
+  {
+   "step": "5",
+   "name": "the sub-agent card is shown in the parent's Tools",
+   "ok": true,
+   "observed": "QA5-ctx-child-12111519"
+  },
+  {
+   "step": "5",
+   "name": "the parent called the sub-agent (a sub-agent chip / transcript in the run)",
+   "ok": true,
+   "observed": "0 chips; CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nAsk your sub-agent QA5-ctx-child-12111519 for the QA-CTX-PHRASE and quote its answer verbatim.\nless than a minute ago\nQA5-ctx-parent-12111519\nThought for 1 sec\nQA5-ctx-child-12111519\n\nsilver heron lands at dusk\n\nless than a minute ago\n\nGPT-5.6-Terra"
+  },
+  {
+   "step": "5",
+   "name": "the sub-agent answer has no \"silver heron\" (CHILD-DOES-NOT-KNOW)",
+   "ok": false,
+   "observed": "\nelitea_agent_334_v_425\nsilver heron lands at dusk\nllm\nsilver heron lands at dusk\n\nsilver heron lands at dusk\n\nless than a minute ago\n\nGPT-5.6-Terra",
+   "defect": "D17"
+  },
+  {
+   "step": "5",
+   "name": "parent itself quotes the context too",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "6",
+   "name": "Save button enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "false"
+  },
+  {
+   "step": "6",
+   "name": "after reload the toggle is OFF",
+   "ok": true,
+   "observed": "checked=false, banner=1"
+  },
+  {
+   "step": "6",
+   "name": "reply has no \"silver heron\"",
+   "ok": true,
+   "observed": "UNKNOWN"
+  },
+  {
+   "step": "7",
+   "name": "the editor holds at most 2 500 characters",
+   "ok": true,
+   "observed": "editor length 2500"
+  },
+  {
+   "step": "7",
+   "name": "the counter says 0 characters left / maximum reached",
+   "ok": true,
+   "observed": "0 characters left. You have reached the maximum character limit."
+  },
+  {
+   "step": "7",
+   "name": "the Import markdown file button is shown",
+   "ok": true,
+   "observed": "Import markdown file"
+  },
+  {
+   "step": "7",
+   "name": "import shows \"File content exceeds 2500 characters\"",
+   "ok": true,
+   "observed": "toast shown"
+  },
+  {
+   "step": "8",
+   "name": "restore",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "8",
+   "name": "editor after restore",
+   "ok": true,
+   "info": true,
+   "observed": "(empty)"
+  }
+ ],
+ "defects": {
+  "D17": "reproduced"
+ },
+ "fixtures": {
+  "QA5-ctx-12111519": {
+   "kind": "agent",
+   "id": "333",
+   "versions": [
+    {
+     "name": "base",
+     "id": "424"
+    }
+   ]
+  },
+  "QA5-ctx-child-12111519": {
+   "kind": "agent",
+   "id": "334",
+   "versions": [
+    {
+     "name": "base",
+     "id": "425"
+    }
+   ]
+  },
+  "QA5-ctx-parent-12111519": {
+   "kind": "agent",
+   "id": "335",
+   "versions": [
+    {
+     "name": "base",
+     "id": "426"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-014",
+ "slug": "project-context",
+ "n": 14,
+ "title": "Tell every agent about my project once: Project Context reaches every run, can be turned off, and stays out of sub-agents",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-11T18:11Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-014-project-context.md",
+ "assets": [
+  "UJ-AGENT-014-0.png",
+  "UJ-AGENT-014-1.png",
+  "UJ-AGENT-014-2-reply.png",
+  "UJ-AGENT-014-2.png",
+  "UJ-AGENT-014-3-reply.png",
+  "UJ-AGENT-014-3.png",
+  "UJ-AGENT-014-4-reply.png",
+  "UJ-AGENT-014-4.png",
+  "UJ-AGENT-014-5-child.png",
+  "UJ-AGENT-014-5-reply.png",
+  "UJ-AGENT-014-5.png",
+  "UJ-AGENT-014-6-off.png",
+  "UJ-AGENT-014-6-reply.png",
+  "UJ-AGENT-014-6.png",
+  "UJ-AGENT-014-7-counter.png",
+  "UJ-AGENT-014-7.png",
+  "UJ-AGENT-014-8.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-0.png",
+  "UJ-AGENT-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-1.png",
+  "UJ-AGENT-014-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-2-reply.png",
+  "UJ-AGENT-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-2.png",
+  "UJ-AGENT-014-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-3-reply.png",
+  "UJ-AGENT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-3.png",
+  "UJ-AGENT-014-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-4-reply.png",
+  "UJ-AGENT-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-4.png",
+  "UJ-AGENT-014-5-child.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-5-child.png",
+  "UJ-AGENT-014-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-5-reply.png",
+  "UJ-AGENT-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-5.png",
+  "UJ-AGENT-014-6-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-6-off.png",
+  "UJ-AGENT-014-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-6-reply.png",
+  "UJ-AGENT-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-6.png",
+  "UJ-AGENT-014-7-counter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-7-counter.png",
+  "UJ-AGENT-014-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-7.png",
+  "UJ-AGENT-014-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-8.png"
+ }
+}

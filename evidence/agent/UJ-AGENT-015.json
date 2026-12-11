@@ -1,0 +1,250 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-015-published-model-override.js",
+ "run": "12111953",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed agent QA5-ovr on model A (API), then publish it through the UI wizard",
+   "ok": true,
+   "at": "165321",
+   "shot": "evidence/j15-0.png",
+   "ms": 23255
+  },
+  {
+   "n": "1",
+   "title": "Catalog → the published agent → Try in chat → agent panel → model settings",
+   "ok": false,
+   "at": "165344",
+   "shot": "evidence/j15-1.png",
+   "ms": 14877
+  },
+  {
+   "n": "2",
+   "title": "Open the model dropdown, pick model B (GPT-6-Luna)",
+   "ok": true,
+   "at": "165359",
+   "shot": "evidence/j15-2.png",
+   "ms": 6363
+  },
+  {
+   "n": "3",
+   "title": "Type a question and send; the reply carries OVR-1 and there is no error",
+   "ok": false,
+   "at": "165405",
+   "shot": "evidence/j15-3.png",
+   "ms": 15036
+  },
+  {
+   "n": "4",
+   "title": "New chat from the catalog → click the starter (model B picked again) → reply carries OVR-1",
+   "ok": false,
+   "at": "165420",
+   "shot": "evidence/j15-4.png",
+   "ms": 26060
+  },
+  {
+   "n": "5",
+   "title": "Repeat steps 2–3 in the team project",
+   "ok": false,
+   "at": "165446",
+   "shot": "evidence/j15-5.png",
+   "ms": 24399
+  },
+  {
+   "n": "6",
+   "title": "Owner opens the QA5-ovr configuration: the model is still Claude Haiku 5.5",
+   "ok": true,
+   "at": "165511",
+   "shot": "evidence/j15-6.png",
+   "ms": 6144
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent has a published version (API read after the UI publish)",
+   "ok": true,
+   "observed": "base:draft,qa5-ovr-12111953:published"
+  },
+  {
+   "step": "1",
+   "name": "model-related controls in the chat",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "shell-conversation-more|More for Which AI model and which company made you? Answer ",
+    "shell-conversation-more|More for Which AI model and which company made you? Answer ",
+    "model-selector-name|",
+    "|model settings menu",
+    "chat-voice-settings-button|Voice settings",
+    "chat-run-to-completion-open|Run to completion settings"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the chat names the published agent",
+   "ok": true,
+   "observed": "QA5-ovr-12111953"
+  },
+  {
+   "step": "1",
+   "name": "the model chip shows the owner model A",
+   "ok": false,
+   "observed": "GPT-5.6-Terra",
+   "defect": "D20"
+  },
+  {
+   "step": "2",
+   "name": "the model chip shows GPT-6-Luna at once",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "3",
+   "name": "the reply contains OVR-1",
+   "ok": true,
+   "observed": "OVR-1 I am Claude, a model made by Anthropic. The capital of France is Paris."
+  },
+  {
+   "step": "3",
+   "name": "no override error on screen",
+   "ok": true,
+   "observed": "error-like elements: 0"
+  },
+  {
+   "step": "3",
+   "name": "the reply comes from the picked model (GPT-6-Luna says OpenAI/ChatGPT, not Claude/Anthropic; ctrl-j15-model-identity)",
+   "ok": false,
+   "observed": "OVR-1 I am Claude, a model made by Anthropic. The capital of France is Paris.",
+   "defect": "D19"
+  },
+  {
+   "step": "4",
+   "name": "the starter is offered in the new chat",
+   "ok": false,
+   "observed": "Which model are you? 12111953",
+   "defect": "D16"
+  },
+  {
+   "step": "4",
+   "name": "the reply contains OVR-1",
+   "ok": true,
+   "observed": "OVR-1 I am Claude, a model made by Anthropic."
+  },
+  {
+   "step": "4",
+   "name": "no override error on screen",
+   "ok": true,
+   "observed": "error-like elements: 0"
+  },
+  {
+   "step": "4",
+   "name": "step 4 reply names the model? (the starter answer is evasive, so D19 is judged at steps 3 and 5 only)",
+   "ok": true,
+   "info": true,
+   "observed": "OVR-1 I am Claude, a model made by Anthropic."
+  },
+  {
+   "step": "5",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "23",
+    "to": "18"
+   }
+  },
+  {
+   "step": "5",
+   "name": "the reply in the team project contains OVR-1",
+   "ok": true,
+   "observed": "OVR-1 I am Claude, an AI model made by Anthropic. The capital of Spain is Madrid."
+  },
+  {
+   "step": "5",
+   "name": "the team-project reply comes from the picked model, not Claude",
+   "ok": false,
+   "observed": "OVR-1 I am Claude, an AI model made by Anthropic. The capital of Spain is Madrid.",
+   "defect": "D19"
+  },
+  {
+   "step": "6",
+   "name": "the owner agent still uses model A",
+   "ok": true,
+   "observed": "Claude Haiku 5.5"
+  }
+ ],
+ "defects": {
+  "D20": "reproduced",
+  "D19": "reproduced",
+  "D16": "reproduced"
+ },
+ "fixtures": {
+  "QA5-ovr-12111953": {
+   "kind": "agent",
+   "id": "374",
+   "versions": [
+    {
+     "name": "base",
+     "id": "475"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-015",
+ "slug": "published-model-override",
+ "n": 15,
+ "title": "Run a published agent on my own model without changing it for anyone else",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-11T18:11Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-015-published-model-override.md",
+ "assets": [
+  "UJ-AGENT-015-0.png",
+  "UJ-AGENT-015-1-chat.png",
+  "UJ-AGENT-015-1.png",
+  "UJ-AGENT-015-2-picked.png",
+  "UJ-AGENT-015-2.png",
+  "UJ-AGENT-015-3-reply.png",
+  "UJ-AGENT-015-3.png",
+  "UJ-AGENT-015-4-reply.png",
+  "UJ-AGENT-015-4-starter.png",
+  "UJ-AGENT-015-4.png",
+  "UJ-AGENT-015-5-reply.png",
+  "UJ-AGENT-015-5.png",
+  "UJ-AGENT-015-6.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-0.png",
+  "UJ-AGENT-015-1-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-1-chat.png",
+  "UJ-AGENT-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-1.png",
+  "UJ-AGENT-015-2-picked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-2-picked.png",
+  "UJ-AGENT-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-2.png",
+  "UJ-AGENT-015-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-3-reply.png",
+  "UJ-AGENT-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-3.png",
+  "UJ-AGENT-015-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-4-reply.png",
+  "UJ-AGENT-015-4-starter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-4-starter.png",
+  "UJ-AGENT-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-4.png",
+  "UJ-AGENT-015-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-5-reply.png",
+  "UJ-AGENT-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-5.png",
+  "UJ-AGENT-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-015-6.png"
+ }
+}
