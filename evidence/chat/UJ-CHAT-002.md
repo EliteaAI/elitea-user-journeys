@@ -6,9 +6,7 @@ Journey: [UJ-CHAT-002](../../journeys/chat/UJ-CHAT-002-team-of-participants.md) 
 
 🎬 **Video of the whole run:** [UJ-CHAT-002-FAIL.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-FAIL.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **[D3 #3535](https://github.com/elitea-ng/elitea-platform/issues/3535)** reproduced · **[D4 #3537](https://github.com/elitea-ng/elitea-platform/issues/3537)** reproduced · **[D5 #3538](https://github.com/elitea-ng/elitea-platform/issues/3538)** reproduced · **[D6 #3536](https://github.com/elitea-ng/elitea-platform/issues/3536)** reproduced
-
-NG bugs (elitea-ng/elitea-platform): [#3535](https://github.com/elitea-ng/elitea-platform/issues/3535) [BUG] Chat: a toolkit or MCP participant makes every agent and pipeline turn of the chat fail · [#3536](https://github.com/elitea-ng/elitea-platform/issues/3536) [BUG] Chat: creating an MCP from + crashes the chat page, and the chat crashes again on every open · [#3537](https://github.com/elitea-ng/elitea-platform/issues/3537) [BUG] Chat: an agent made with + â†’ Create Agent does not become active when another agent is active · [#3538](https://github.com/elitea-ng/elitea-platform/issues/3538) [BUG] Chat: the Create MCP form opened from + never enables Load Tools, so the new MCP has no tools · [#3539](https://github.com/elitea-ng/elitea-platform/issues/3539) [BUG] Chat: + â†’ Skills applies the skill to one message only; it does not add the skill to the chat as in v1
+Known defects: **D3** reproduced · **D4** reproduced · **D5** reproduced · **D6** reproduced
 
 ## Step 0 ✔ Setup: agents, sub-agent link, pipeline, toolkit and MCP with run markers
 

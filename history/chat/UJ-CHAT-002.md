@@ -6,4 +6,4 @@ Journey: [UJ-CHAT-002](../../journeys/chat/UJ-CHAT-002-team-of-participants.md) 
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 10:11 UTC | round | marara-h | demo.elitea.ai 19 | … | `12111323` | FAIL | FAIL | [D3 #3535](https://github.com/elitea-ng/elitea-platform/issues/3535), [D4 #3537](https://github.com/elitea-ng/elitea-platform/issues/3537), [D5 #3538](https://github.com/elitea-ng/elitea-platform/issues/3538), [D6 #3536](https://github.com/elitea-ng/elitea-platform/issues/3536) | [report](../../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-11 10:11 UTC | round | marara-h | demo.elitea.ai 19 | … | `12111323` | FAIL | FAIL | D3, D4, D5, D6 | [report](../../reports/chat/2026-12-09-marara-h.md) |
