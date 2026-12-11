@@ -1,0 +1,301 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-017-edit-agent-with-history.js",
+ "run": "12111652",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: agent QA5-hist (Ref HIST1) + 3 test-chat messages",
+   "ok": true,
+   "at": "135237",
+   "shot": "evidence/j17-0.png",
+   "ms": 57366
+  },
+  {
+   "n": "1",
+   "title": "Model selector → pick the Shared model GPT-6-Luna, Save, reload",
+   "ok": true,
+   "at": "135334",
+   "shot": "evidence/j17-1.png",
+   "ms": 28354
+  },
+  {
+   "n": "2",
+   "title": "Change the instructions to Ref HIST2, Save — no override error",
+   "ok": true,
+   "at": "135403",
+   "shot": "evidence/j17-2.png",
+   "ms": 19206
+  },
+  {
+   "n": "3",
+   "title": "Save As Version v2 (Ref HISTV2) — no override error",
+   "ok": true,
+   "at": "135422",
+   "shot": "evidence/j17-3.png",
+   "ms": 13243
+  },
+  {
+   "n": "4",
+   "title": "Switch to base, then to v2 — selected version marked, each answers with its own Ref",
+   "ok": false,
+   "at": "135435",
+   "shot": "evidence/j17-4.png",
+   "ms": 239231
+  },
+  {
+   "n": "5",
+   "title": "Set v2 as default — default marker on v2",
+   "ok": true,
+   "at": "135834",
+   "shot": "evidence/j17-5.png",
+   "ms": 28778
+  },
+  {
+   "n": "6",
+   "title": "Open Model settings for v2 — modal opens, Apply closes it, model kept",
+   "ok": true,
+   "at": "135903",
+   "shot": "evidence/j17-6.png",
+   "ms": 22767
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the test chat holds the 3 seeded exchanges",
+   "ok": true,
+   "observed": "6 messages"
+  },
+  {
+   "step": "1",
+   "name": "the option GPT-6-Luna carries the Shared (globe) icon",
+   "ok": true,
+   "observed": "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 1"
+  },
+  {
+   "step": "1",
+   "name": "the toolbar shows the picked model at once",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "1",
+   "name": "after reload the model is still GPT-6-Luna",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "1",
+   "name": "after reload the Shared indicator (globe icon) is still shown",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "2",
+   "name": "Save raises no error / LLM-override toast",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "2",
+   "name": "the Save button is disabled again (nothing unsaved)",
+   "ok": true,
+   "observed": "disabled=true"
+  },
+  {
+   "step": "2",
+   "name": "the test chat (with history) answers with HIST2",
+   "ok": true,
+   "observed": "Hi!\nRef: HIST2-12111652"
+  },
+  {
+   "step": "3",
+   "name": "Save As Version raises no error / LLM-override toast",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "the version selector shows v2",
+   "ok": true,
+   "observed": "v2 – 11.12.2026"
+  },
+  {
+   "step": "3",
+   "name": "v2 keeps the model GPT-6-Luna",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "4",
+   "name": "switching to base raises no error",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "the selector shows base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "4",
+   "name": "base answers with HIST2",
+   "ok": true,
+   "observed": "Hi again!\nRef: HIST2-12111652"
+  },
+  {
+   "step": "4",
+   "name": "switching to v2 raises no error",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "the version list marks v2 as selected (check mark)",
+   "ok": true,
+   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM"
+  },
+  {
+   "step": "4",
+   "name": "v2 answers with HISTV2",
+   "ok": false,
+   "observed": "",
+   "defect": "D18"
+  },
+  {
+   "step": "5",
+   "name": "the version menu offers \"Set as default\"",
+   "ok": true,
+   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM · base · Set as default · Delete version"
+  },
+  {
+   "step": "5",
+   "name": "the \"Set as default?\" dialog names v2",
+   "ok": true,
+   "observed": "v2"
+  },
+  {
+   "step": "5",
+   "name": "Set as default raises no error",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "5",
+   "name": "after reload the Default marker is on v2",
+   "ok": true,
+   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM\nDEFAULT"
+  },
+  {
+   "step": "5",
+   "name": "only one version carries the Default marker",
+   "ok": true,
+   "observed": "1 marked"
+  },
+  {
+   "step": "6",
+   "name": "the Model settings modal opens with Cancel and Apply",
+   "ok": true,
+   "observed": "Model settings\n\nReasoning effort\n\nMedium\n\nLow\nMedium\nHigh\n\nMax tokens\n\nMax: 128000\nAuto\nCustom\n​\nVision\nReasoning\nCancel\nApply"
+  },
+  {
+   "step": "6",
+   "name": "settings shown",
+   "ok": true,
+   "info": true,
+   "observed": "Model settings Reasoning effort Medium Low Medium High Max tokens Max: 128000 Auto Custom ​ Vision Reasoning Cancel Apply"
+  },
+  {
+   "step": "6",
+   "name": "Apply closes the modal",
+   "ok": true,
+   "observed": "hidden"
+  },
+  {
+   "step": "6",
+   "name": "Apply / Save raise no error",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "6",
+   "name": "after reload v2 still runs on GPT-6-Luna",
+   "ok": true,
+   "observed": "v2 · GPT-6-Luna"
+  }
+ ],
+ "defects": {
+  "D18": "reproduced"
+ },
+ "fixtures": {
+  "QA5-hist-12111652": {
+   "kind": "agent",
+   "id": "346",
+   "versions": [
+    {
+     "name": "base",
+     "id": "443"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-017",
+ "slug": "edit-agent-with-history",
+ "n": 17,
+ "title": "Keep improving an agent people already chat with: save, version and switch without errors, keep its model",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@152a0a25e, 2026-12-10)",
+  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-11T14:27Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-017-edit-agent-with-history.md",
+ "assets": [
+  "UJ-AGENT-017-0.png",
+  "UJ-AGENT-017-1-menu.png",
+  "UJ-AGENT-017-1.png",
+  "UJ-AGENT-017-2-reply.png",
+  "UJ-AGENT-017-2.png",
+  "UJ-AGENT-017-3.png",
+  "UJ-AGENT-017-4-base-reply.png",
+  "UJ-AGENT-017-4-menu.png",
+  "UJ-AGENT-017-4.png",
+  "UJ-AGENT-017-5-menu.png",
+  "UJ-AGENT-017-5.png",
+  "UJ-AGENT-017-6-modal.png",
+  "UJ-AGENT-017-6.png",
+  "UJ-AGENT-017-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-0.png",
+  "UJ-AGENT-017-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-1-menu.png",
+  "UJ-AGENT-017-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-1.png",
+  "UJ-AGENT-017-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-2-reply.png",
+  "UJ-AGENT-017-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-2.png",
+  "UJ-AGENT-017-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-3.png",
+  "UJ-AGENT-017-4-base-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4-base-reply.png",
+  "UJ-AGENT-017-4-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4-menu.png",
+  "UJ-AGENT-017-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4.png",
+  "UJ-AGENT-017-5-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5-menu.png",
+  "UJ-AGENT-017-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5.png",
+  "UJ-AGENT-017-6-modal.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6-modal.png",
+  "UJ-AGENT-017-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6.png",
+  "UJ-AGENT-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-KNOWN.webm"
+ }
+}
