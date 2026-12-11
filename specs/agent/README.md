@@ -24,7 +24,7 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-012   # → evidence/UJ-AGENT-012-<VERDICT>.webm, UJ-AGENT-012-<step>.png, UJ-AGENT-012.json
+   ./run.sh UJ-AGENT-013   # → evidence/UJ-AGENT-013-<VERDICT>.webm, UJ-AGENT-013-<step>.png, UJ-AGENT-013.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -49,10 +49,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
-| [UJ-AGENT-012](../../journeys/agent/UJ-AGENT-012-safe-publish.md) | Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog | 1 | [`UJ-AGENT-012-safe-publish.js`](journeys/UJ-AGENT-012-safe-publish.js) | `./run.sh UJ-AGENT-012` | [evidence](../../evidence/agent/UJ-AGENT-012.md) |
-
-## Controls
-
-| Spec | Run |
-|---|---|
-| [`ctrl-j12-validator-instructions.js`](controls/ctrl-j12-validator-instructions.js) | `./run.sh ctrl-j12-validator-instructions` |
+| [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) | Welcome first-time users: a welcome message and chat starters lead them into a working conversation | 1 | [`UJ-AGENT-013-welcome-starters.js`](journeys/UJ-AGENT-013-welcome-starters.js) | `./run.sh UJ-AGENT-013` | [evidence](../../evidence/agent/UJ-AGENT-013.md) |

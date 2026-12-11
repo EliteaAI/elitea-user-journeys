@@ -16,18 +16,15 @@ One file per journey (`UJ-AGENT-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-AGENT-010](UJ-AGENT-010-attachments.md) | Let the agent work on my files: switch attachments on, get an answer about the file, regenerate, switch off | 1 | WORKS | KNOWN | 2026-12-10 21:40 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-010-attachments.js) | [evidence](../../evidence/agent/UJ-AGENT-010.md) | [history](../../history/agent/UJ-AGENT-010.md) | — |
 | [UJ-AGENT-011](UJ-AGENT-011-viewer-agent.md) | Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it | 1 | WORKS | KNOWN | 2026-12-10 21:45 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-011-viewer-agent.js) | [evidence](../../evidence/agent/UJ-AGENT-011.md) | [history](../../history/agent/UJ-AGENT-011.md) | — |
 | [UJ-AGENT-012](UJ-AGENT-012-safe-publish.md) | Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-11 08:22 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-012-safe-publish.js) | [evidence](../../evidence/agent/UJ-AGENT-012.md) | [history](../../history/agent/UJ-AGENT-012.md) | — |
+| [UJ-AGENT-013](UJ-AGENT-013-welcome-starters.md) | Welcome first-time users: a welcome message and chat starters lead them into a working conversation | 1 | NOT OBSERVED | KNOWN | 2026-12-11 08:50 UTC · AksanaBakovets · round | [spec](../../specs/agent/journeys/UJ-AGENT-013-welcome-starters.js) | [evidence](../../evidence/agent/UJ-AGENT-013.md) | [history](../../history/agent/UJ-AGENT-013.md) | — |
 
 ## Why these journeys (round 2026-12-11, AksanaBakovets)
 
-Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-11.
-Scope: UJ-AGENT-012 (plan `JOURNEYS-PLAN-NEXT5.md` J12).
-Old walk: dev.elitea.ai project 761, 2026-12-10, build 2.0.8.
+Env: https://demo.elitea.ai, project 18, 2026-12-11. Scope: UJ-AGENT-013 only (plan `JOURNEYS-PLAN-NEXT5.md` J13).
+Old walk: not done.
 
-Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can
-make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
+Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
 
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
-| J12 | **Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog** | Agent → ⋮ → Publish → Preparation → Validation: critical findings name the skill; Publish disabled while the admin block is on | ELITEA-3806, 3804, 3814, 0160, 0149, 0163, 0146 · guardrails 0019, 0020 | agent lifecycle menu → Publish → `publish-version-dialog` |
-
-Selection rationale for J12: `JOURNEYS-PLAN-NEXT5.md` (guardrails on the release path).
+| J13 | **Welcome first-time users: a welcome message and chat starters lead them into a working conversation** | not observed | ELITEA-0060, 4844, 4848, 4849, 4851, 0219, 0092 | agent editor Welcome message + Chat starters; new chat with the agent |

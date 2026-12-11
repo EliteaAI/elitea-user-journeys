@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-11T08:22Z",
+ "synced_at": "2026-12-11T08:50Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -382,6 +382,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-008"
+   ]
+  },
+  {
+   "number": 3552,
+   "title": "[BUG] Pipelines: schedule card says \"The last run started.\" after the run stopped at an approval step",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3552",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-11T08:26:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GUARDRAIL-010"
    ]
   }
  ]
