@@ -13,6 +13,7 @@
 // Known:    D7 (step 1): the demo WAF answers 403 to a real PNG upload (about 1 KB and up); the old app takes it (200).
 //           D8 (step 4): read_file with start_line/end_line on a >200k-char file still returns content_too_large
 // Evidence: evidence/j13-<VERDICT>.webm · evidence/j13-<step>.png · evidence/j13.json
+cleanShots(248);   // frames go to a public repo: clip right of the sidebar
 
 const BUCKET = fresh('qa5-media');
 const TK = fresh('QA5-media-tk');
@@ -74,7 +75,7 @@ try {
     const resp = page.waitForResponse(r => /\/artifacts\/objects\//.test(r.url()) && r.request().method() === 'POST', { timeout: 20000 }).catch(() => null);
     await dlg.getByRole('button', { name: 'Continue', exact: true }).click();
     const up = await resp; await wait(2000);
-    await shot('1-upload', page);
+    await shot('1-upload');
     await expect('the PNG uploads (the server answers 2xx)', !!up && up.status() < 300, String(up ? up.status() : 'no response'), { defect: 'D7' });
     await chatWithAgent(agent.id); chat = chatId();
     const r = await ask(`Use the ${TK} toolkit read_file tool to read the image qa5-pic.png. Tell me exactly what text is written in the image.`);

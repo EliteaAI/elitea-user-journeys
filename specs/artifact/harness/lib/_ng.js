@@ -99,3 +99,37 @@ async function agentFixture(name, instructions = 'You are a concise assistant. U
 }
 const skillFixture = (name, description, instructions) => fixture('skill', { list: `/elitea_core/skills/prompt_lib/${PID}?limit=100`,
   create: `/elitea_core/skills/prompt_lib/${PID}`, body: { name, description, versions: [{ name: 'base', instructions, tags: ['qa5'] }] } });
+
+// ---- privacy-safe frames (added 2026-12-10, guardrails J8) ----------------------------------------
+// The frames go to a public repo. After cleanShots() every full-page shot() is clipped to the area right of the sidebar (no avatar,
+// name, project, chat list) with the user's name label above chat bubbles hidden and the video overlays (caption, toast, note) off.
+// Pass an element locator (never body) for tighter frames, e.g. the files table, so other buckets stay out.
+function cleanShots(sidebar = 248) {
+  const _raw = shot;
+  const mask = () => page.evaluate(side => {
+    const acct = [...document.querySelectorAll('*')].find(e => !e.children.length && /Account menu/i.test(e.textContent));
+    const leaves = acct ? [...acct.parentElement.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(t => t && !/Account menu/i.test(t)) : [];
+    const name = leaves.sort((a, b) => b.length - a.length)[0] || '';
+    if (name) for (const e of document.querySelectorAll('body *')) if (!e.children.length && e.textContent.trim() === name && e.getBoundingClientRect().x >= side) e.style.visibility = 'hidden';
+    for (const e of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span')) if (!e.children.length && /^Hello, /.test(e.textContent.trim())) e.style.visibility = 'hidden';
+    for (const id of ['qa-caption', 'qa-note']) { const d = document.getElementById(id); if (d) d.style.display = 'none'; }
+    for (const d of document.querySelectorAll('.qa-toast')) d.style.display = 'none';
+  }, sidebar).catch(() => {});
+  const unmask = () => page.evaluate(() => {
+    for (const id of ['qa-caption', 'qa-note']) { const d = document.getElementById(id); if (d) d.style.display = ''; }
+    for (const d of document.querySelectorAll('.qa-toast')) d.style.display = '';
+  }).catch(() => {});
+  shot = async (name, locator) => {
+    await mask();
+    const path = `${OUT}/evidence/${J}-${name}.png`;
+    if (locator) await locator.screenshot({ path, timeout: 10000 }).catch(() => {});
+    else {
+      // the Artifacts page has a bucket list right of the sidebar (other buckets): clip to its right edge too
+      const side = /\/artifacts/.test(page.url()) ? Math.max(sidebar, 548) : sidebar;
+      const vp = await page.evaluate(() => ({ w: innerWidth, h: innerHeight }));
+      await page.screenshot({ path, clip: { x: side, y: 0, width: vp.w - side, height: vp.h }, timeout: 15000 }).catch(() => {});
+    }
+    await unmask();
+    return `evidence/${J}-${name}.png`;
+  };
+}
