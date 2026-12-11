@@ -1,0 +1,466 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-003-fix-a-reply.js",
+ "run": "12111405",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: none (the chat is the journey, created in the UI)",
+   "ok": true,
+   "at": "100517",
+   "shot": "evidence/j3-0.png",
+   "ms": 4947
+  },
+  {
+   "n": "1",
+   "title": "New chat; turn 1 (sea) then turn 2 (moon), both with markers",
+   "ok": true,
+   "at": "100522",
+   "loc": [
+    "autoTurns"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 23528
+  },
+  {
+   "n": "2",
+   "title": "While turn 2 streams: no Edit and no Regenerate",
+   "ok": true,
+   "at": "100546",
+   "loc": [
+    "userItems",
+    "edit",
+    "regen"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 8261
+  },
+  {
+   "n": "3",
+   "title": "Settled: Edit only on my last message; Regenerate and Delete only on the last reply",
+   "ok": true,
+   "at": "100554",
+   "loc": [
+    "userItems",
+    "edit",
+    "regen",
+    "more",
+    "replyItems",
+    "menuDelete",
+    "userDelete"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 21900
+  },
+  {
+   "n": "4",
+   "title": "Edit my last message → Save and apply: new answer, old turn replaced",
+   "ok": true,
+   "at": "100616",
+   "loc": [
+    "userItems",
+    "edit",
+    "editBox",
+    "saveApply",
+    "replyItems"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 17558
+  },
+  {
+   "n": "5",
+   "title": "Regenerate the last reply: a new reply to the same question, no extra turn",
+   "ok": true,
+   "at": "100634",
+   "loc": [
+    "replyItems",
+    "regen",
+    "userItems"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 10112
+  },
+  {
+   "n": "6",
+   "title": "Copy the last reply: clipboard holds its text",
+   "ok": true,
+   "at": "100644",
+   "loc": [
+    "replyItems",
+    "copy"
+   ],
+   "shot": "evidence/j3-6.png",
+   "ms": 5918
+  },
+  {
+   "n": "7",
+   "title": "NG only: ⋯ › Fork from here on the first reply opens a new chat with \"Forked from\"",
+   "ok": true,
+   "at": "100650",
+   "loc": [
+    "row",
+    "replyItems",
+    "more",
+    "menuFork",
+    "forkedFrom",
+    "userItems"
+   ],
+   "shot": "evidence/j3-7.png",
+   "ms": 9830
+  },
+  {
+   "n": "8",
+   "title": "NG only: the Chats list has the fork row \"<source> (fork)\"",
+   "ok": true,
+   "at": "100659",
+   "loc": [
+    "row"
+   ],
+   "shot": "evidence/j3-8.png",
+   "ms": 3496
+  },
+  {
+   "n": "9",
+   "title": "NG only: continue in the fork, the reply uses the copied history",
+   "ok": true,
+   "at": "100703",
+   "shot": "evidence/j3-9.png",
+   "ms": 8235
+  },
+  {
+   "n": "10",
+   "title": "NG only: \"Forked from\" opens the source, unchanged",
+   "ok": true,
+   "at": "100711",
+   "loc": [
+    "forkedFrom",
+    "replyItems",
+    "userItems"
+   ],
+   "shot": "evidence/j3-10.png",
+   "ms": 22463
+  },
+  {
+   "n": "11",
+   "title": "Delete the last reply → confirm: the reply and its question are gone",
+   "ok": true,
+   "at": "100734",
+   "loc": [
+    "replyItems",
+    "more",
+    "menuDelete",
+    "delDialog",
+    "userItems"
+   ],
+   "shot": "evidence/j3-11.png",
+   "ms": 11081
+  },
+  {
+   "n": "12",
+   "title": "Reload the source: still 1 turn",
+   "ok": true,
+   "at": "100745",
+   "loc": [
+    "replyItems",
+    "userItems"
+   ],
+   "shot": "evidence/j3-12.png",
+   "ms": 6836
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "turn 1 reply ends with its marker",
+   "ok": true,
+   "observed": "Silver waves whisper over moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+  },
+  {
+   "step": "1",
+   "name": "automatic continuation turns after turn 1",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "2",
+   "name": "turn 2 still streaming when sampled",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "2",
+   "name": "no Edit button on any message while a reply streams",
+   "ok": true,
+   "observed": "edit buttons: 0"
+  },
+  {
+   "step": "2",
+   "name": "no Regenerate button while a reply streams",
+   "ok": true,
+   "observed": "regenerate buttons: 0"
+  },
+  {
+   "step": "2",
+   "name": "turn 2 reply ends with its marker",
+   "ok": true,
+   "observed": "flame,\nEach one a spark without a name.\nTides lift to its hidden tune,\nHearts turn softly toward the moon.\nBy dawn, it fades from waking skies,\nYet lingers where our wonder lies.\nRef: QA5-C3B-12111405"
+  },
+  {
+   "step": "3",
+   "name": "my older message has no Edit",
+   "ok": true,
+   "observed": "{\"edit\":false,\"regen\":false,\"more\":false}"
+  },
+  {
+   "step": "3",
+   "name": "my last message has Edit",
+   "ok": true,
+   "observed": "{\"edit\":true,\"regen\":true,\"more\":false}"
+  },
+  {
+   "step": "3",
+   "name": "the older reply has no Regenerate",
+   "ok": true,
+   "observed": "{\"edit\":false,\"regen\":false,\"more\":true}"
+  },
+  {
+   "step": "3",
+   "name": "the last reply has Regenerate",
+   "ok": true,
+   "observed": "{\"edit\":false,\"regen\":true,\"more\":true}"
+  },
+  {
+   "step": "3",
+   "name": "the older reply has no Delete under ⋯",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "3",
+   "name": "the last reply has Delete under ⋯",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "3",
+   "name": "Delete on my own message (docs: Copy, Edit, Fork and Delete)",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "4",
+   "name": "the new reply answers the edited message (marker C3E)",
+   "ok": true,
+   "observed": "Stars bloom softly in the velvet night,\nEach one a lantern, trembling with light.\nRef: QA5-C3E-12111405"
+  },
+  {
+   "step": "4",
+   "name": "my last message now shows the edited text",
+   "ok": true,
+   "observed": "Now write a short poem about the stars: two poem lines, then a third line that is exactly: Ref: QA5-C3E-12111405"
+  },
+  {
+   "step": "4",
+   "name": "still 2 turns: the edit replaced the turn",
+   "ok": true,
+   "observed": "{\"user\":2,\"reply\":2}"
+  },
+  {
+   "step": "4",
+   "name": "the moon question and its reply are gone",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "5",
+   "name": "still 2 turns after regenerate",
+   "ok": true,
+   "observed": "{\"user\":2,\"reply\":2}"
+  },
+  {
+   "step": "5",
+   "name": "the regenerated reply still answers the same question (marker C3E)",
+   "ok": true,
+   "observed": "Stars scatter silver across the night,\nDreams drift softly in their distant light.\nRef: QA5-C3E-12111405"
+  },
+  {
+   "step": "5",
+   "name": "reply text changed",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "changed": true,
+    "before": "Stars bloom softly in the velvet night,\nEach one a lantern, trembling with light.\nRef: QA5-C3E-12111405",
+    "after": "Stars scatter silver across the night,\nDreams drift softly in their distant light.\nRef: QA5-C3E-12111405"
+   }
+  },
+  {
+   "step": "6",
+   "name": "the clipboard holds the reply with its marker",
+   "ok": true,
+   "observed": "Stars scatter silver across the night,  \r\nDreams drift softly in their distant light.  \r\nRef: QA5-C3E-12111405"
+  },
+  {
+   "step": "7",
+   "name": "a new chat opens (different URL)",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/83"
+  },
+  {
+   "step": "7",
+   "name": "the fork shows \"Forked from <source>\"",
+   "ok": true,
+   "observed": "Forked from Write a short poem about the sea: two poem lines,"
+  },
+  {
+   "step": "7",
+   "name": "the fork holds only turn 1 (up to the forked reply)",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1} ·  moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+  },
+  {
+   "step": "8",
+   "name": "the fork row is named \"<source name> (fork)\"",
+   "ok": true,
+   "observed": "source \"Write a short poem about the sea: two poem lines,\" · fork \"Write a short poem about the sea: two poem lines, (fork)\""
+  },
+  {
+   "step": "9",
+   "name": "the fork answers from the copied turn 1 (marker C3A)",
+   "ok": true,
+   "observed": "Ref: QA5-C3A-12111405"
+  },
+  {
+   "step": "10",
+   "name": "the source opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/82"
+  },
+  {
+   "step": "10",
+   "name": "the source still has its 2 turns",
+   "ok": true,
+   "observed": "{\"user\":2,\"reply\":2}",
+   "defect": "D13"
+  },
+  {
+   "step": "10",
+   "name": "the fork's follow-up is not in the source",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "10",
+   "name": "no reply from the fork shows up in the source",
+   "ok": true,
+   "observed": "{\"user\":2,\"reply\":2}",
+   "defect": "D13"
+  },
+  {
+   "step": "10",
+   "name": "after reload the source has its 2 turns",
+   "ok": true,
+   "observed": "{\"user\":2,\"reply\":2}"
+  },
+  {
+   "step": "11",
+   "name": "the confirmation is titled \"Delete message\"",
+   "ok": true,
+   "observed": "Delete message This also removes the question it answers, and neither can be restored. Are you sure you want to delete this message? Cancel Delete"
+  },
+  {
+   "step": "11",
+   "name": "the deleted reply is gone",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "11",
+   "name": "its question is gone too (ELITEA-0418, as in the old app)",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1}"
+  },
+  {
+   "step": "12",
+   "name": "after reload: 1 turn, the first reply with its marker",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1} ·  moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+  }
+ ],
+ "defects": {
+  "D13": "not reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-CHAT-003",
+ "slug": "fix-a-reply",
+ "n": 3,
+ "title": "Fix a reply I don't like",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-11T10:25Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-003-fix-a-reply.md",
+ "assets": [
+  "UJ-CHAT-003-0.png",
+  "UJ-CHAT-003-1.png",
+  "UJ-CHAT-003-10.png",
+  "UJ-CHAT-003-11-dialog.png",
+  "UJ-CHAT-003-11.png",
+  "UJ-CHAT-003-12.png",
+  "UJ-CHAT-003-2.png",
+  "UJ-CHAT-003-3-last-turn.png",
+  "UJ-CHAT-003-3.png",
+  "UJ-CHAT-003-4-reply.png",
+  "UJ-CHAT-003-4.png",
+  "UJ-CHAT-003-5-reply.png",
+  "UJ-CHAT-003-5.png",
+  "UJ-CHAT-003-6.png",
+  "UJ-CHAT-003-7.png",
+  "UJ-CHAT-003-8-row.png",
+  "UJ-CHAT-003-8.png",
+  "UJ-CHAT-003-9-reply.png",
+  "UJ-CHAT-003-9.png",
+  "UJ-CHAT-003-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-0.png",
+  "UJ-CHAT-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-1.png",
+  "UJ-CHAT-003-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-10.png",
+  "UJ-CHAT-003-11-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-11-dialog.png",
+  "UJ-CHAT-003-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-11.png",
+  "UJ-CHAT-003-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-12.png",
+  "UJ-CHAT-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-2.png",
+  "UJ-CHAT-003-3-last-turn.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-3-last-turn.png",
+  "UJ-CHAT-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-3.png",
+  "UJ-CHAT-003-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-4-reply.png",
+  "UJ-CHAT-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-4.png",
+  "UJ-CHAT-003-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-5-reply.png",
+  "UJ-CHAT-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-5.png",
+  "UJ-CHAT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-6.png",
+  "UJ-CHAT-003-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-7.png",
+  "UJ-CHAT-003-8-row.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-8-row.png",
+  "UJ-CHAT-003-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-8.png",
+  "UJ-CHAT-003-9-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-9-reply.png",
+  "UJ-CHAT-003-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-9.png",
+  "UJ-CHAT-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-003-PASS.webm"
+ }
+}

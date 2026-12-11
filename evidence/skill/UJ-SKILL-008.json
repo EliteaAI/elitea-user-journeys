@@ -1,0 +1,330 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-008-build-with-ai.js",
+ "run": "12101450",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed an agent with no skills (API)",
+   "ok": true,
+   "at": "105024",
+   "shot": "evidence/j8-0.png",
+   "ms": 5438
+  },
+  {
+   "n": "1",
+   "title": "Open New Skill and the AI generator",
+   "ok": true,
+   "at": "105030",
+   "shot": "evidence/j8-1.png",
+   "ms": 6951
+  },
+  {
+   "n": "2",
+   "title": "Try to generate with an empty description",
+   "ok": true,
+   "at": "105037",
+   "shot": "evidence/j8-2.png",
+   "ms": 6650
+  },
+  {
+   "n": "3",
+   "title": "Describe the skill and Generate while the draft service fails (503, mocked)",
+   "ok": true,
+   "at": "105043",
+   "shot": "evidence/j8-3.png",
+   "ms": 7945
+  },
+  {
+   "n": "4",
+   "title": "Generate again (service back)",
+   "ok": false,
+   "at": "105051",
+   "shot": "evidence/j8-4.png",
+   "ms": 17631
+  },
+  {
+   "n": "5",
+   "title": "Change the draft Description and take the draft",
+   "ok": true,
+   "at": "105109",
+   "shot": "evidence/j8-5.png",
+   "ms": 6735
+  },
+  {
+   "n": "6",
+   "title": "Save the new skill",
+   "ok": true,
+   "at": "105116",
+   "shot": "evidence/j8-6.png",
+   "ms": 6499
+  },
+  {
+   "n": "7",
+   "title": "Edit with AI: describe the change and generate",
+   "ok": true,
+   "at": "105122",
+   "shot": "evidence/j8-7.png",
+   "ms": 9011
+  },
+  {
+   "n": "8",
+   "title": "Apply and Save, then reload the skill",
+   "ok": true,
+   "at": "105131",
+   "shot": "evidence/j8-8.png",
+   "ms": 9077
+  },
+  {
+   "n": "9",
+   "title": "Agent > Skills + Skill > Create new",
+   "ok": false,
+   "at": "105140",
+   "shot": "evidence/j8-9.png",
+   "ms": 11825
+  },
+  {
+   "n": "10",
+   "title": "Build the skill there with AI and save it",
+   "ok": false,
+   "at": "105152",
+   "shot": "evidence/j8-10.png",
+   "ms": 15698
+  },
+  {
+   "n": "11",
+   "title": "Reopen the agent",
+   "ok": false,
+   "at": "105208",
+   "shot": "evidence/j8-11.png",
+   "ms": 5954
+  },
+  {
+   "n": "12",
+   "title": "Control: attach the same skill by hand from the picker",
+   "ok": true,
+   "at": "105214",
+   "shot": "evidence/j8-12.png",
+   "ms": 10581
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "dialog \"Generate skill with AI\" with a description field, Cancel and Generate",
+   "ok": true,
+   "observed": "Generate skill with AI\nCancel\nGenerate"
+  },
+  {
+   "step": "2",
+   "name": "generation does not start: a message asks to describe the skill (or Generate is disabled)",
+   "ok": true,
+   "observed": "Describe the skill you want to create."
+  },
+  {
+   "step": "2",
+   "name": "no draft is shown",
+   "ok": true,
+   "observed": "input step"
+  },
+  {
+   "step": "3",
+   "name": "an error is shown in the dialog",
+   "ok": true,
+   "observed": "Failed to generate a skill draft."
+  },
+  {
+   "step": "3",
+   "name": "the prompt is kept",
+   "ok": true,
+   "observed": "Create a skill named qa5-j8-gen-12101450 that reviews release notes for clarity and lists unclear sentences. Every reply must end with the exact line: Seal: J8-GEN-12101450"
+  },
+  {
+   "step": "3",
+   "name": "Generate can be pressed again",
+   "ok": true,
+   "observed": "Generate enabled"
+  },
+  {
+   "step": "4",
+   "name": "the draft Name is the one asked for",
+   "ok": true,
+   "observed": "qa5-j8-gen-12101450"
+  },
+  {
+   "step": "4",
+   "name": "the draft Description is filled",
+   "ok": true,
+   "observed": "Review release notes for clarity and identify sentences that are unclear, ambiguous, incomplete, or difficult to understand. Provide a concise list of the unclear sentences with brief explanations."
+  },
+  {
+   "step": "4",
+   "name": "the draft Instructions carry the Seal line",
+   "ok": true,
+   "observed": "clear sentences.\n7. If no sentences are unclear, state that clearly.\n\nUse a concise, readable format with a heading and bullet points.\n\nEvery reply must end with this exact line:\nSeal: J8-GEN-12101450"
+  },
+  {
+   "step": "4",
+   "name": "no error from the failed try is still shown",
+   "ok": false,
+   "observed": "Failed to generate a skill draft.",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the New Skill form holds the draft name",
+   "ok": true,
+   "observed": "qa5-j8-gen-12101450"
+  },
+  {
+   "step": "5",
+   "name": "the New Skill form holds the edited Description",
+   "ok": true,
+   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12101450"
+  },
+  {
+   "step": "6",
+   "name": "the skill page opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/skills/all/35"
+  },
+  {
+   "step": "6",
+   "name": "it shows the name and the edited Description",
+   "ok": true,
+   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12101450"
+  },
+  {
+   "step": "7",
+   "name": "the review proposes the new rule and the marker, with Apply",
+   "ok": true,
+   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\n# Release Notes Clarity Review\n\nReview the provided release notes for clarity.\n\n1. When the user sends an empty message, reply exactly: Nothing to review.\n2. Read all release-note text carefully.\n3. Identify sentences that are unclear, ambiguous, overly vague, incomplete, grammatically confusing, or missing context ne"
+  },
+  {
+   "step": "8",
+   "name": "the editor holds the applied instructions",
+   "ok": true,
+   "observed": " sentences are unclear, state that clearly.\n\nUse a concise, readable format with a heading and bullet points.\n\nEvery reply must end with this exact line:\nSeal: J8-GEN-12101450\n\nRef: J8-AIEDIT-12101450"
+  },
+  {
+   "step": "8",
+   "name": "after reload the Instructions keep the AI edit",
+   "ok": true,
+   "observed": "sked. Focus on listing unclear sentences.\n8. If no sentences are unclear, state that clearly.\n\nUse a concise, readable format with a heading and bullet points.\n\nEvery reply must end with this exact line:\nSeal: J8-GEN-12101450\n\nRef: J8-AIEDIT-12101450"
+  },
+  {
+   "step": "9",
+   "name": "the skill form opens in this tab and remembers the agent to return to",
+   "ok": false,
+   "observed": "NEW TAB https://demo.elitea.ai/app/skills/create",
+   "defect": "D1"
+  },
+  {
+   "step": "10",
+   "name": "back in the agent editor with the new skill attached",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/skills/all/36",
+   "defect": "D1"
+  },
+  {
+   "step": "11",
+   "name": "the new skill is still attached after reopen",
+   "ok": false,
+   "observed": "0/50 skills added.",
+   "defect": "D1"
+  },
+  {
+   "step": "12",
+   "name": "the skill from step 10 exists",
+   "ok": true,
+   "observed": "36"
+  },
+  {
+   "step": "12",
+   "name": "picked by hand, the agent shows it attached",
+   "ok": true,
+   "observed": "1/50 skills added."
+  }
+ ],
+ "defects": {
+  "D2": "reproduced",
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-j8-agent-12101450": {
+   "kind": "agent",
+   "id": "6",
+   "versions": [
+    {
+     "name": "base",
+     "id": "6"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "105047",
+   "status": 503,
+   "url": "/api/v2/elitea_core/generate_skill_draft/prompt_lib/33"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": true,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-008",
+ "slug": "build-with-ai",
+ "n": 8,
+ "title": "Build a skill with AI and improve it with Edit with AI",
+ "priority": "1",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "maryna-apanasik",
+  "build": "elitea-platform origin/main 027bc175 (code read). Old app: dev.elitea.ai 2.0.8, project 824",
+  "report": "reports/skill/2026-12-09-maryna-apanasik-UJ-SKILL-008.md",
+  "kind": "round",
+  "at": "2026-12-11T11:01Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-008-build-with-ai.md",
+ "assets": [
+  "UJ-SKILL-008-0.png",
+  "UJ-SKILL-008-1.png",
+  "UJ-SKILL-008-1.webm",
+  "UJ-SKILL-008-10.png",
+  "UJ-SKILL-008-11.png",
+  "UJ-SKILL-008-12.png",
+  "UJ-SKILL-008-2.png",
+  "UJ-SKILL-008-3.png",
+  "UJ-SKILL-008-4.png",
+  "UJ-SKILL-008-5.png",
+  "UJ-SKILL-008-6.png",
+  "UJ-SKILL-008-7.png",
+  "UJ-SKILL-008-8.png",
+  "UJ-SKILL-008-9.png",
+  "UJ-SKILL-008-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-0.png",
+  "UJ-SKILL-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-1.png",
+  "UJ-SKILL-008-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-1.webm",
+  "UJ-SKILL-008-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-10.png",
+  "UJ-SKILL-008-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-11.png",
+  "UJ-SKILL-008-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-12.png",
+  "UJ-SKILL-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-2.png",
+  "UJ-SKILL-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-3.png",
+  "UJ-SKILL-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-4.png",
+  "UJ-SKILL-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-5.png",
+  "UJ-SKILL-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-6.png",
+  "UJ-SKILL-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-7.png",
+  "UJ-SKILL-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-8.png",
+  "UJ-SKILL-008-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-9.png",
+  "UJ-SKILL-008-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-KNOWN.webm"
+ }
+}

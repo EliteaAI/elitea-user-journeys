@@ -1,0 +1,73 @@
+name: Regression — run journeys
+description: Run published journeys on one environment, repair specs if the UI moved, and publish the results.
+title: "[Regression] "
+labels: ["type:regression"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pick the journeys by ID, by a filter (area and/or priority) or all of them. They run on **one** environment;
+        a second environment is a second issue. See `MAPPING.md` for the journey IDs.
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - DEMO
+        - DEV
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: journeys
+    attributes:
+      label: Journeys
+      description: "Journey IDs, one per line or comma-separated (e.g. UJ-SKILL-002, UJ-AGENT-001). Leave empty to use the filter below."
+      render: text
+  - type: dropdown
+    id: areas
+    attributes:
+      label: Areas
+      description: Used when no journey IDs are given.
+      multiple: true
+      options:
+        - all
+        - agent
+        - artifact
+        - chat
+        - guardrail
+        - index
+        - skill
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: "Used when no journey IDs are given. 1 = core business value, 2 = important, 3 = edge."
+      options:
+        - any
+        - "1"
+        - "1-2"
+      default: 0
+  - type: dropdown
+    id: heal
+    attributes:
+      label: Repair specs after UI drift
+      description: A repair changes only locators, routes and waits, never what a journey checks. Each repair is a pull request for the area owner.
+      options:
+        - "yes"
+        - "no"
+      default: 0
+  - type: dropdown
+    id: publish
+    attributes:
+      label: Publish the results
+      description: '"no" runs the journeys and reports here without opening a publish pull request.'
+      options:
+        - "yes"
+        - "no"
+      default: 0
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Why this run (release, retest after a fix, …). Goes into the run's history.

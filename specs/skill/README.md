@@ -24,6 +24,7 @@ https://demo.elitea.ai project 33.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
+   ./run.sh UJ-SKILL-011   # → evidence/UJ-SKILL-011-<VERDICT>.webm, UJ-SKILL-011-<step>.png, UJ-SKILL-011.json
    ./run.sh UJ-SKILL-010   # → evidence/UJ-SKILL-010-<VERDICT>.webm, UJ-SKILL-010-<step>.png, UJ-SKILL-010.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -56,8 +57,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-SKILL-005](../../journeys/skill/UJ-SKILL-005-share.md) | Share & distribute | 1 | [`UJ-SKILL-005-share.js`](journeys/UJ-SKILL-005-share.js) | `./run.sh UJ-SKILL-005` | [evidence](../../evidence/skill/UJ-SKILL-005.md) |
 | [UJ-SKILL-006](../../journeys/skill/UJ-SKILL-006-catalog-run.md) | Run a Catalog skill and keep talking | 1 | [`UJ-SKILL-006-catalog-run.js`](journeys/UJ-SKILL-006-catalog-run.js) | `./run.sh UJ-SKILL-006` | [evidence](../../evidence/skill/UJ-SKILL-006.md) |
 | [UJ-SKILL-007](../../journeys/skill/UJ-SKILL-007-look-back.md) | Look back at what a skill did | 1 | [`UJ-SKILL-007-look-back.js`](journeys/UJ-SKILL-007-look-back.js) | `./run.sh UJ-SKILL-007` | [evidence](../../evidence/skill/UJ-SKILL-007.md) |
+| [UJ-SKILL-008](../../journeys/skill/UJ-SKILL-008-build-with-ai.md) | Build a skill with AI and improve it with Edit with AI | 1 | [`UJ-SKILL-008-build-with-ai.js`](journeys/UJ-SKILL-008-build-with-ai.js) | `./run.sh UJ-SKILL-008` | [evidence](../../evidence/skill/UJ-SKILL-008.md) |
 | [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 | [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) | Give a skill supporting files and a script | 1 | [`UJ-SKILL-010-skill-files.js`](journeys/UJ-SKILL-010-skill-files.js) | `./run.sh UJ-SKILL-010` | [evidence](../../evidence/skill/UJ-SKILL-010.md) |
+| [UJ-SKILL-011](../../journeys/skill/UJ-SKILL-011-run-settings.md) | Tune how a skill runs | 1 | [`UJ-SKILL-011-run-settings.js`](journeys/UJ-SKILL-011-run-settings.js) | `./run.sh UJ-SKILL-011` | [evidence](../../evidence/skill/UJ-SKILL-011.md) |
 
 ## Controls
 
