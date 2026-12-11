@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) �
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 08:50 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not recorded · 2026-12-11 | `12111132` | KNOWN | PARTIAL | D1 | [report](../../reports/agent/2026-12-11-AksanaBakovets.md) |
+| 2026-12-11 08:50 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not recorded · 2026-12-11 | `12111132` | KNOWN | PARTIAL | D1 | [report](../../reports/agent/2026-12-11-AksanaBakovets-j13.md) |

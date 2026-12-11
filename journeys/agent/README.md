@@ -20,11 +20,15 @@ One file per journey (`UJ-AGENT-NNN-<slug>.md`). Priority 1 = highest. Old app =
 
 ## Why these journeys (round 2026-12-11, AksanaBakovets)
 
-Env: https://demo.elitea.ai, project 18, 2026-12-11. Scope: UJ-AGENT-013 only (plan `JOURNEYS-PLAN-NEXT5.md` J13).
-Old walk: not done.
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-11.
+Scope: UJ-AGENT-012 (plan `JOURNEYS-PLAN-NEXT5.md` J12).
+Old walk: dev.elitea.ai project 761, 2026-12-10, build 2.0.8.
 
-Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
+Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can
+make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
 
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
-| J13 | **Welcome first-time users: a welcome message and chat starters lead them into a working conversation** | not observed | ELITEA-0060, 4844, 4848, 4849, 4851, 0219, 0092 | agent editor Welcome message + Chat starters; new chat with the agent |
+| J12 | **Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog** | Agent → ⋮ → Publish → Preparation → Validation: critical findings name the skill; Publish disabled while the admin block is on | ELITEA-3806, 3804, 3814, 0160, 0149, 0163, 0146 · guardrails 0019, 0020 | agent lifecycle menu → Publish → `publish-version-dialog` |
+
+Selection rationale for J12: `JOURNEYS-PLAN-NEXT5.md` (guardrails on the release path).

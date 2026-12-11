@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0060, 4844, 4848, 4849, 4851, 0219, 0092"
 written: "2026-12-11 AksanaBakovets"
-report: "reports/agent/2026-12-11-AksanaBakovets.md"
+report: "reports/agent/2026-12-11-AksanaBakovets-j13.md"
 ---
 
 # UJ-AGENT-013 — Welcome first-time users: a welcome message and chat starters lead them into a working conversation

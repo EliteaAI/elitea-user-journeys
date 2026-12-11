@@ -2,7 +2,7 @@
 
 **KNOWN** · run `12111132` · published 2026-12-11 08:50 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PARTIAL** · old app **NOT OBSERVED** · priority 1
 
-Journey: [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) · spec: [UJ-AGENT-013-welcome-starters.js](../../specs/agent/journeys/UJ-AGENT-013-welcome-starters.js) · report: [2026-12-11-AksanaBakovets.md](../../reports/agent/2026-12-11-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-013.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
+Journey: [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) · spec: [UJ-AGENT-013-welcome-starters.js](../../specs/agent/journeys/UJ-AGENT-013-welcome-starters.js) · report: [2026-12-11-AksanaBakovets.md](../../reports/agent/2026-12-11-AksanaBakovets-j13.md) · [history](../../history/agent/UJ-AGENT-013.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
 🎬 **Video of the whole run:** [UJ-AGENT-013-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
