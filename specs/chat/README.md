@@ -55,6 +55,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-002](../../journeys/chat/UJ-CHAT-002-team-of-participants.md) | Bring a team of AI participants into one chat | 1 | [`UJ-CHAT-002-team-of-participants.js`](journeys/UJ-CHAT-002-team-of-participants.js) | `./run.sh UJ-CHAT-002` | [evidence](../../evidence/chat/UJ-CHAT-002.md) |
 | [UJ-CHAT-003](../../journeys/chat/UJ-CHAT-003-fix-a-reply.md) | Fix a reply I don't like | 1 | [`UJ-CHAT-003-fix-a-reply.js`](journeys/UJ-CHAT-003-fix-a-reply.js) | `./run.sh UJ-CHAT-003` | [evidence](../../evidence/chat/UJ-CHAT-003.md) |
 | [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.md) | Stay in control of a running reply | 1 | [`UJ-CHAT-004-control-a-running-reply.js`](journeys/UJ-CHAT-004-control-a-running-reply.js) | `./run.sh UJ-CHAT-004` | [evidence](../../evidence/chat/UJ-CHAT-004.md) |
+| [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md) | Ground an answer in my files | 1 | [`UJ-CHAT-005-ground-answer-in-files.js`](journeys/UJ-CHAT-005-ground-answer-in-files.js) | `./run.sh UJ-CHAT-005` | [evidence](../../evidence/chat/UJ-CHAT-005.md) |
 
 ## Controls
 
@@ -69,3 +70,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-skill-in-chat.js`](controls/ctrl-skill-in-chat.js) | `./run.sh ctrl-skill-in-chat` |
 | [`ctrl-subagent-no-toolkit.js`](controls/ctrl-subagent-no-toolkit.js) | `./run.sh ctrl-subagent-no-toolkit` |
 | [`ctrl-toolkit-blocks-agents.js`](controls/ctrl-toolkit-blocks-agents.js) | `./run.sh ctrl-toolkit-blocks-agents` |
+| [`ctrl-attach-doc.js`](controls/ctrl-attach-doc.js) | `./run.sh ctrl-attach-doc` |
