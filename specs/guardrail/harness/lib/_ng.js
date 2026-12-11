@@ -100,9 +100,9 @@ async function chatWithPipeline(pipelineId) {
   await composer().waitFor({ timeout: 30000 });
 }
 // Create an agent fixture; returns { id, versionId } (version id = attach target).
-async function agentFixture(name, instructions = 'You are a concise assistant. Use your skills when they fit the request.') {
+async function agentFixture(name, instructions = 'You are a concise assistant. Use your skills when they fit the request.', tags) {
   const a = await fixture('agent', { list: `/elitea_core/applications/prompt_lib/${PID}?limit=100`, create: `/elitea_core/applications/prompt_lib/${PID}`,
-    body: { name, description: 'QA5 skills parity agent', type: 'agent', versions: [{ name: 'base', agent_type: 'openai', instructions }] } });
+    body: { name, description: 'QA5 skills parity agent', type: 'agent', versions: [{ name: 'base', agent_type: 'openai', instructions, ...(tags ? { tags } : {}) }] } });
   return { id: String(a.id), versionId: String(fixtures[name].versions[0]?.id) };
 }
 const skillFixture = (name, description, instructions) => fixture('skill', { list: `/elitea_core/skills/prompt_lib/${PID}?limit=100`,

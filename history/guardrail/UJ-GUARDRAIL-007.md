@@ -6,4 +6,5 @@ Journey: [UJ-GUARDRAIL-007](../../journeys/guardrail/UJ-GUARDRAIL-007-block-agen
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 09:43 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12111236` | Corresponds to Old app | PASS on demo (run 12111236; re-run 2026-12-11 after the admin console was read: Admin › Features › Agent Publishing has Block Agent Publishing ON, allowed projects empty) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
 | 2026-12-10 14:09 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12101622` | Corresponds to Old app | NOT CONFIRMED on demo (run 12101622; the spec only records what the user sees) — demo is not blocked for project 35, demo policy unknown (not called a defect); dev walked in both states with the setting switched by the user | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
