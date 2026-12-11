@@ -1,227 +1,227 @@
-{
- "spec": "j4-control-a-running-reply.js",
- "checks": [
-  {
-   "step": "1",
-   "name": "Stop generating is shown while the reply runs",
-   "cond": "live",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "the message box stays editable during the run",
-   "cond": "await composer().isEditable()",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the Queued list holds Q1, Q2, Q3 in that order",
-   "cond": "t.length === 3 && order(t.join('|'), [`Q1-${RUN}`, `Q2-${RUN}`, `Q3-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the list is captioned \"Queued\"",
-   "cond": "/^Queued/.test((await loc('queue').innerText().catch(() => '')).trim())",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "each row has Send now, Edit and Remove",
-   "cond": "(await loc('sendNow', r).count()) === 1 && (await loc('edit', r).count()) === 1 && (await loc('remove', r).count()) === 1",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the message box is empty again",
-   "cond": "(await composer().inputValue()) === ''",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "nothing queued reached the transcript yet",
-   "cond": "uNow.length === usersBefore && !lNow.includes(`Q1-${RUN}`)",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "Edit puts Q2 back into the message box",
-   "cond": "val.includes(`Q2-${RUN}`)",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "Q2 leaves the list",
-   "cond": "!(await qTexts()).some(t => t.includes(`Q2-${RUN}`))",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "after the send the list reads Q1, Q3, Q2E",
-   "cond": "t.length === 3 && order(t.join('|'), [`Q1-${RUN}`, `Q3-${RUN}`, `Q2E-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "the list reads Q1, Q2E",
-   "cond": "t.length === 2 && order(t.join('|'), [`Q1-${RUN}`, `Q2E-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "5",
-   "name": "Attach Files is disabled while the reply runs",
-   "cond": "dis === 'true'",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "the first reply ends with its marker",
-   "cond": "r1.includes(`QA5-C4A-${RUN}`)",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "the Queued list is empty",
-   "cond": "(await qCount()) === 0",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "Q1 then Q2E reach the transcript, in that order",
-   "cond": "order(all, [`QA5-C4A-${RUN}`, `Q1-${RUN}`, `Q2E-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "the removed Q3 and the edited-away Q2 text never appear",
-   "cond": "!all.includes(`Q3-${RUN}`) && !all.includes(`Q2-${RUN} also name one bird`)",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "the delivered messages get an answer",
-   "cond": "!last.user && last.done && last.text.trim().length > 0",
-   "defect": null
-  },
-  {
-   "step": "7",
-   "name": "the reply runs",
-   "cond": "live",
-   "defect": null
-  },
-  {
-   "step": "7",
-   "name": "Stop ends the reply (Stop generating gone)",
-   "cond": "stopped",
-   "defect": null
-  },
-  {
-   "step": "7",
-   "name": "the app asks before sending the waiting messages",
-   "cond": "/Send them as the next message\\?/.test(ot)",
-   "defect": null
-  },
-  {
-   "step": "7",
-   "name": "the offer lists S1 and S2",
-   "cond": "ot.includes(`S1-${RUN}`) && ot.includes(`S2-${RUN}`)",
-   "defect": null
-  },
-  {
-   "step": "7",
-   "name": "nothing was sent by itself",
-   "cond": "!(await userTexts()).some(t => t.includes(`S1-${RUN}`))",
-   "defect": null
-  },
-  {
-   "step": "8",
-   "name": "S1 then S2 are in the transcript after the stopped reply",
-   "cond": "order(all, [`QA5-C4S-${RUN}`, `S1-${RUN}`, `S2-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "8",
-   "name": "the offer is gone",
-   "cond": "(await loc('offer').count()) === 0",
-   "defect": null
-  },
-  {
-   "step": "8",
-   "name": "they get an answer",
-   "cond": "!last.user && last.done && last.text.trim().length > 0",
-   "defect": null
-  },
-  {
-   "step": "9",
-   "name": "the reply runs",
-   "cond": "live",
-   "defect": null
-  },
-  {
-   "step": "9",
-   "name": "still on the same chat (Esc Esc did not navigate)",
-   "cond": "chatId() === at",
-   "defect": null
-  },
-  {
-   "step": "9",
-   "name": "Esc Esc ends the reply (Stop generating gone)",
-   "cond": "stopped",
-   "defect": "D8"
-  },
-  {
-   "step": "9",
-   "name": "the reply stops growing",
-   "cond": "!(await growing(4000))",
-   "defect": "D8"
-  },
-  {
-   "step": "10",
-   "name": "the reply runs",
-   "cond": "live",
-   "defect": null
-  },
-  {
-   "step": "10",
-   "name": "N1 is sent as the next message",
-   "cond": "(await userTexts()).some(t => t.includes(`N1-${RUN}`))",
-   "defect": null
-  },
-  {
-   "step": "10",
-   "name": "the ocean reply was cut short (its marker only in the prompt, not in a reply before N1)",
-   "cond": "before.split(`QA5-C4N-${RUN}`).length - 1 === 1",
-   "defect": null
-  },
-  {
-   "step": "10",
-   "name": "N1 gets an answer",
-   "cond": "!last.user && last.done && last.text.trim().length > 0",
-   "defect": null
-  },
-  {
-   "step": "10",
-   "name": "the queue is empty",
-   "cond": "(await qCount()) === 0",
-   "defect": null
-  },
-  {
-   "step": "11",
-   "name": "C4A, Q1, Q2E are there in order after reload",
-   "cond": "order(all, [`QA5-C4A-${RUN}`, `Q1-${RUN}`, `Q2E-${RUN}`])",
-   "defect": null
-  },
-  {
-   "step": "11",
-   "name": "each typed message appears once (user messages)",
-   "cond": "n(`QA5-C4A-${RUN}`) === 1 && n(`Q1-${RUN}`) === 1 && n(`Q2E-${RUN}`) === 1",
-   "defect": null
-  },
-  {
-   "step": "11",
-   "name": "Q3 and the original Q2 are absent",
-   "cond": "!all.includes(`Q3-${RUN}`) && !all.includes(`Q2-${RUN} also`)",
-   "defect": null
-  }
- ]
+{
+ "spec": "j4-control-a-running-reply.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "Stop generating is shown while the reply runs",
+   "cond": "live",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the message box stays editable during the run",
+   "cond": "await composer().isEditable()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the Queued list holds Q1, Q2, Q3 in that order",
+   "cond": "t.length === 3 && order(t.join('|'), [`Q1-${RUN}`, `Q2-${RUN}`, `Q3-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the list is captioned \"Queued\"",
+   "cond": "/^Queued/.test((await loc('queue').innerText().catch(() => '')).trim())",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "each row has Send now, Edit and Remove",
+   "cond": "(await loc('sendNow', r).count()) === 1 && (await loc('edit', r).count()) === 1 && (await loc('remove', r).count()) === 1",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the message box is empty again",
+   "cond": "(await composer().inputValue()) === ''",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "nothing queued reached the transcript yet",
+   "cond": "uNow.length === usersBefore && !lNow.includes(`Q1-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Edit puts Q2 back into the message box",
+   "cond": "val.includes(`Q2-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Q2 leaves the list",
+   "cond": "!(await qTexts()).some(t => t.includes(`Q2-${RUN}`))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "after the send the list reads Q1, Q3, Q2E",
+   "cond": "t.length === 3 && order(t.join('|'), [`Q1-${RUN}`, `Q3-${RUN}`, `Q2E-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the list reads Q1, Q2E",
+   "cond": "t.length === 2 && order(t.join('|'), [`Q1-${RUN}`, `Q2E-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Attach Files is disabled while the reply runs",
+   "cond": "dis === 'true'",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the first reply ends with its marker",
+   "cond": "r1.includes(`QA5-C4A-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the Queued list is empty",
+   "cond": "(await qCount()) === 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Q1 then Q2E reach the transcript, in that order",
+   "cond": "order(all, [`QA5-C4A-${RUN}`, `Q1-${RUN}`, `Q2E-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the removed Q3 and the edited-away Q2 text never appear",
+   "cond": "!all.includes(`Q3-${RUN}`) && !all.includes(`Q2-${RUN} also name one bird`)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the delivered messages get an answer",
+   "cond": "!last.user && last.done && last.text.trim().length > 0",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply runs",
+   "cond": "live",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Stop ends the reply (Stop generating gone)",
+   "cond": "stopped",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the app asks before sending the waiting messages",
+   "cond": "/Send them as the next message\\?/.test(ot)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the offer lists S1 and S2",
+   "cond": "ot.includes(`S1-${RUN}`) && ot.includes(`S2-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "nothing was sent by itself",
+   "cond": "!(await userTexts()).some(t => t.includes(`S1-${RUN}`))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "S1 then S2 are in the transcript after the stopped reply",
+   "cond": "order(all, [`QA5-C4S-${RUN}`, `S1-${RUN}`, `S2-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the offer is gone",
+   "cond": "(await loc('offer').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "they get an answer",
+   "cond": "!last.user && last.done && last.text.trim().length > 0",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the reply runs",
+   "cond": "live",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "still on the same chat (Esc Esc did not navigate)",
+   "cond": "chatId() === at",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "Esc Esc ends the reply (Stop generating gone)",
+   "cond": "stopped",
+   "defect": "D8"
+  },
+  {
+   "step": "9",
+   "name": "the reply stops growing",
+   "cond": "!(await growing(4000))",
+   "defect": "D8"
+  },
+  {
+   "step": "10",
+   "name": "the reply runs",
+   "cond": "live",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "N1 is sent as the next message",
+   "cond": "(await userTexts()).some(t => t.includes(`N1-${RUN}`))",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the ocean reply was cut short (its marker only in the prompt, not in a reply before N1)",
+   "cond": "before.split(`QA5-C4N-${RUN}`).length - 1 === 1",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "N1 gets an answer",
+   "cond": "!last.user && last.done && last.text.trim().length > 0",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the queue is empty",
+   "cond": "(await qCount()) === 0",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "C4A, Q1, Q2E are there in order after reload",
+   "cond": "order(all, [`QA5-C4A-${RUN}`, `Q1-${RUN}`, `Q2E-${RUN}`])",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "each typed message appears once (user messages)",
+   "cond": "n(`QA5-C4A-${RUN}`) === 1 && n(`Q1-${RUN}`) === 1 && n(`Q2E-${RUN}`) === 1",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "Q3 and the original Q2 are absent",
+   "cond": "!all.includes(`Q3-${RUN}`) && !all.includes(`Q2-${RUN} also`)",
+   "defect": null
+  }
+ ]
 }
