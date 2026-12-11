@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-10T21:41Z",
+ "synced_at": "2026-12-11T07:31Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -382,6 +382,147 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-008"
+   ]
+  },
+  {
+   "number": 3540,
+   "title": "[BUG] Pipelines: the Decision node panel has no Default output field",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3540",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:22:06Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-003"
+   ]
+  },
+  {
+   "number": 3541,
+   "title": "[BUG] Pipelines: the LLM node and Agent node pickers list only tools already attached under Tools",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3541",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:22:54Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-001",
+    "UJ-PIPELINE-005"
+   ]
+  },
+  {
+   "number": 3542,
+   "title": "[BUG] Pipelines: the Agent node picker offers a 4-tier agent as a normal row, with no nesting tooltip",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3542",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:22:57Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-005"
+   ]
+  },
+  {
+   "number": 3543,
+   "title": "[BUG] Pipelines: Run details leaves out the Printer step and shows empty \"Before\" values for a State modifier step",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3543",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:00Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-002"
+   ]
+  },
+  {
+   "number": 3544,
+   "title": "[BUG] Pipelines: no run details, \"In progress\" status or Stop button while a HITL node waits",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3544",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:04Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-004"
+   ]
+  },
+  {
+   "number": 3545,
+   "title": "[BUG] Pipelines: clearing the toolkit on an LLM node leaves it in the Tools section after Save",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3545",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-001"
+   ]
+  },
+  {
+   "number": 3547,
+   "title": "[BUG] Pipelines: the pipeline editor has no Editor notes field",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3547",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-001"
+   ]
+  },
+  {
+   "number": 3548,
+   "title": "[BUG] Pipelines: the New pipeline form needs a Description before Save works",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3548",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:15Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-001"
+   ]
+  },
+  {
+   "number": 3549,
+   "title": "[BUG] Pipelines: a state variable of type json blocks Save",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3549",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:19Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-001"
+   ]
+  },
+  {
+   "number": 3550,
+   "title": "[BUG] Pipelines: an Agent node with chat_history in its input mapping blocks Save",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3550",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-11T07:23:22Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-005"
    ]
   }
  ]
