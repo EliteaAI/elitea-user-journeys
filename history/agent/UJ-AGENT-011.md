@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-011](../../journeys/agent/UJ-AGENT-011-viewer-agent.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 21:45 UTC | round | AksanaBakovets | demo.elitea.ai 21 | not exposed (code read at elitea-platform@72116ac62, 2026-12-10) | `12110012` | KNOWN | PARTIAL | D13, D14 | [report](../../reports/agent/2026-12-11-AksanaBakovets.md) |
+| 2026-12-10 21:45 UTC | round | AksanaBakovets | demo.elitea.ai 21 | not exposed (code read at elitea-platform@72116ac62, 2026-12-10) | `12110012` | KNOWN | PARTIAL | D13, D14 | [report](../../reports/agent/2026-12-11-AksanaBakovets-j11.md) |

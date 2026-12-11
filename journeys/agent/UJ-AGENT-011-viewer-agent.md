@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "4374, 4379, 4380, 4373, 2754"
 written: "2026-12-11 AksanaBakovets"
-report: "reports/agent/2026-12-11-AksanaBakovets.md"
+report: "reports/agent/2026-12-11-AksanaBakovets-j11.md"
 ---
 
 # UJ-AGENT-011 — Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it

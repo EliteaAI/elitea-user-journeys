@@ -1,47 +1,66 @@
 > Published 2026-12-11 by AksanaBakovets. `evidence/…` and `old/…` below are the round's local files: the latest run of each journey is in [`evidence/agent/`](../../evidence/agent/) (one page per journey ID, screenshots inline), the files themselves in the Release `evidence-agent`.
 
-# agents — UJ-AGENT-011 on demo.elitea.ai (2026-12-11, retest)
+# agents — UJ-AGENT-010 on demo.elitea.ai (2026-12-11)
 
-Scope: can a Viewer open a teammate's agent, read its setup, switch versions and chat with it, while nothing on the page lets them change it and the server refuses a save, on the new platform (https://demo.elitea.ai, Viewer project 21), as TMS 4374, 4379, 4380, 4373, 2754 describe? Journey: `JOURNEYS.md` J11 (UJ-AGENT-011). No fixtures; every verdict observed in the UI from a recorded run of `specs/j11-viewer-agent.js`.
+Scope: can an agent owner switch Attachments on, get an answer about an attached code file, regenerate it, and stop attachments again on the new platform (https://demo.elitea.ai, project 18), as TMS 4788, 0128, 0117, 0118 describe? Journey: `JOURNEYS.md` J10 (UJ-AGENT-010). Fixtures over the API; every verdict observed in the UI from a recorded run of `specs/j10-attachments.js`.
 
-QA: AksanaBakovets · 2026-12-11 · Build: not exposed (code read at elitea-platform@72116ac62, 2026-12-10)
-Old app: walked 2026-12-10 on dev.elitea.ai Viewer project 282 (`old/j11-*.png`).
-Filed: elitea-ng/elitea-platform #3509 (D13, D14) 2026-12-10, type Bug, no labels (read-only account)
+QA: AksanaBakovets · 2026-12-11 · Build: not exposed (code read at elitea-platform@b20ad1527, 2026-12-10)
+Old app: walked 2026-12-10 on dev.elitea.ai project 761 for steps 1, 2 and 6 (`old/j10-*.png`); steps 3–5 follow TMS 0128, 0117.
+Filed: elitea-ng/elitea-platform #3506 (D15) 2026-12-10, type Bug, no labels (read-only account)
 
 ## Verdicts
 
 | # | Journey | Verdict | Business value delivered? | Run |
 |---|---|---|---|---|
-| J11 | UJ-AGENT-011 · Use a teammate's agent as a Viewer: read, switch versions, chat, never change it | **PARTIAL** | **Mostly.** The Viewer can open agent 53, switch to V1 and chat with it, and the server refuses a save ("Failed to save your changes.", name unchanged). But the page does not look read-only: Save As Version, Cancel, Edit with AI and Delete are enabled, the fields are editable and Save turns enabled once the Viewer types (D13, D14). | `RUN_PID=21 ./run.sh 11` → `KNOWN` (retest `12110012`, 2026-12-11) |
+| J10 | UJ-AGENT-010 · Let the agent work on my files: switch Attachments on, get an answer about the file, regenerate, switch off | **FAIL** | **Only with Attachments on.** With the switch ON, a `.py` file attaches as a chip, the reply names its class `Qa5MarkerParser` and function `qa5_checksum`, and Regenerate still names the class. With the switch OFF the attach button stays enabled and a dropped file still becomes a chip, so the owner can't stop attachments (D15). The old app disables the button (`old/j10-3-testpanel-off.png`). The switch now sits in the Tools panel instead of the + Modules menu (parity difference). | `12110007` `KNOWN` (retest 2026-12-11; earlier `12101957` / `12101723` KNOWN, `12101615` / `12101550` FAIL) · `evidence/j10-KNOWN.webm` |
 
 ## Evidence per journey
 
-**UJ-AGENT-011** — spec `specs/j11-viewer-agent.js`, **retest run `12110012` → `KNOWN`** (2026-12-11 00:1x, own browser session `demo-j11`, `FORCE=1`; D13, D14 reproduce, every untagged check passed; the evidence files are from this run; bug [#3509](https://github.com/elitea-ng/elitea-platform/issues/3509)). Earlier: `12101815` KNOWN. Control `ctrl-viewer-owner` run `12110037` → PASS (same session). Video `evidence/j11-KNOWN.webm` · result `evidence/j11.json` · repro `RUN_PID=21 ./run.sh 11`.
-Fixture: none created. Read-only use of existing agent `QA SDLC Copilot` (53) in Viewer project 21 (QA TEAM; versions base draft 108, V1 published 109). Question Q2 was answered by finding it; no `Ref: VIEW-n` markers exist, so step 3 checks the selector text, step 4 checks that a reply arrives.
-Old app: walked 2026-12-10 (dev.elitea.ai Viewer project 282, agent 13 Reflexion, `old/j11-*.png`). The old Viewer has no Save / Save As Version / Discard, no Edit with AI, no Delete or Publish, read-only instructions; it can switch versions and chat. Name and description are typeable but unsavable.
+### J10 — UJ-AGENT-010 · Attachments on an agent (verdict KNOWN → FAIL)
 
-- Step 0 → agent 53 opens for the Viewer in QA TEAM (`evidence/j11-0.png`).
-- Step 1 → Save is disabled, but **Save As Version and Cancel are enabled** (D13, `evidence/j11-1.png`).
-- Step 2 → **Edit with AI and the delete button are shown**, and the name field is editable (D13, D14, `evidence/j11-2.png`).
-- Step 3 → the version selector switches to V1 (`evidence/j11-3.png`).
-- Step 4 → the agent answers the Viewer's message, no error (`evidence/j11-4.png`).
-- Step 5 → typing in the name field turns Save on. Ctrl+S and a Save click both show "Failed to save your changes."; after leaving and reopening the name is still "QA SDLC Copilot" (`evidence/j11-5-after-edit.png`, `evidence/j11-5.png`). The server refuses, which satisfies 4373, but the UI never said the agent is read-only.
-- Control: the same editor as owner in project 18 enables Save and saves (`specs/ctrl-viewer-owner.js`, `evidence/ctrl-viewer-owner-1.png`). The Viewer's permission list lacks `models.applications.application.update` and `.delete` (77 permissions against 155 for the owner), so the missing read-only state is role-driven.
-- Spec lessons: the dirty form raises a beforeunload prompt that blocks the runner, so step 5 leaves through the app's own Agents link and its "Confirm" modal. The project is set with `RUN_PID=21`.
+Spec `specs/j10-attachments.js` · video `evidence/j10-KNOWN.webm` · result `evidence/j10.json` · repro `./run.sh 10`.
+Fixture (run `12110007`): agent `QA5-files-12110007` 269 / version 317; the file `qa5_target.py` is attached from a buffer in the spec.
+Old app: walked 2026-12-10 (dev.elitea.ai 761, agent `QA5-files-old` 74 / 80). Attachments off → `attach files` disabled; on and saved → enabled; off and saved → disabled again (`old/j10-3-testpanel-off.png`, `old/j10-8-on-chat.png`, `old/j10-11-off-chat.png`). Steps 3–5 were not walked in the old app.
+
+- Step 0 → the agent exists with no `attachments` tool (`evidence/j10-0.png`).
+- Step 1 → the switch is off, but **the attach button is enabled** (D15, `evidence/j10-1.png`).
+- Step 2 → the switch stays ON after Save and reload (`evidence/j10-2.png`).
+- Step 3 → `qa5_target.py` shows as a chip, no error (`evidence/j10-3.png`).
+- Step 4 → the reply names `Qa5MarkerParser` and `qa5_checksum` (`evidence/j10-4.png`).
+- Step 5 → Regenerate produces a new reply that still names the class (`evidence/j10-5.png`).
+- Step 6 → the switch is off after reload, but **the attach button is enabled and a dropped file becomes a chip** (D15, `evidence/j10-6.png`).
+- Control: `specs/diag-attach-control.js` — a fresh agent with no `attachments` tool (saved state read back) shows the same enabled button, and its click opens no file chooser. So the gate is missing, not stale after the journey's edit.
+- Spec lessons: a dirty editor raises a beforeunload prompt that blocked run 2, so `openEditor()` clears `window.onbeforeunload` first. Step 6 first wrote into the hidden file input inside `.catch(() => {})`, which hid failures; it now drops the file on the composer. 4 runs before the retest; the retest needed `FORCE=1` (user's call).
+- Retest 2026-12-11: run `12110000` was spoiled. A control spec (`ctrl-viewer-owner`) drove the same browser session at the same time, so the step 5 frame shows another agent. It is kept in `evidence/attempts/j10-12110000/` and is not evidence. Clean run `12110007` reads KNOWN: D15 reproduces at steps 1 and 6, steps 2–5 pass.
 
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D13 | **Medium** · [#3509](https://github.com/elitea-ng/elitea-platform/issues/3509) | **A Viewer sees the owner's editor.** On agent 53 in Viewer project 21 the toolbar offers **Save As Version, Cancel, Edit with AI and delete**, all enabled, and the name, description and instructions are editable. The plan expects no enabled Save / Save As Version / Discard, no Edit with AI, no Delete and read-only fields (TMS 4374, 2754). 3/3 runs. Control: as owner in project 18 the editor works, and the Viewer lacks `models.applications.application.update`. Root cause (code read, not run): `AgentEditor.tsx:260-269` derives `canEditIt` from that permission, but the edit page `pages/agents/EditApplication.tsx:190` sets `isReadOnlyView = isPublicAgentsProject(projectId)`, so only the public project gets a read-only form and a project Viewer gets a full one. Impact: misleading. The server refuses the save, so no data is lost. | `RUN_PID=21 ./run.sh 11` steps 1-2; `evidence/j11-1.png`, `evidence/j11-2.png` |
-| D14 | **Medium** · [#3509](https://github.com/elitea-ng/elitea-platform/issues/3509) (same issue as D13) | **A Viewer can type into the fields and Save turns enabled, then the save fails with a generic "Failed to save your changes."** (name field `readOnly=false, disabled=false`; the message does not say the user has no edit rights). Old app: name/description are typeable too, but no Save exists, so the edit can never be sent; read-only instructions (`old/j11-5.png`). Same cause as D13. The server does refuse: name unchanged after reopening, via the UI and via Ctrl+S and the Save button. 3/3 runs. | `RUN_PID=21 ./run.sh 11` step 5; `evidence/j11-5-after-edit.png` |
+| D15 | **Medium** | **With Attachments off, the agent test chat still accepts files.** The attach button (`aria-label="attach files"`) stays enabled, and a file dropped on the composer becomes a chip. 5/5 valid runs (`12101550`, `12101615`, `12101723`, `12101957`, `12110007`). Old app: the button is disabled while Attachments is off (`old/j10-3-testpanel-off.png`, `old/j10-11-off-chat.png`). Probable cause (code read, not run): the editor computes `disableAttachments` from `version_details.meta.internal_tools` (`features/agents/lib/useAgentAttachments.ts`) and returns it from `useApplicationChat` (`features/agents/lib/hooks/useApplicationChat.hooks.ts:299`), but nothing on the test-chat path reads it, and the main-chat gate stands down on the agent page (`widgets/chat-box/ui/hooks/useChatBoxAttachmentsGate.ts`, `isAgentsPage`). Related closed bug #905 (the same gate on the main Chat page). Not checked: whether the chip's file actually reaches the model with the switch off. Filed: elitea-ng/elitea-platform #3506 (2026-12-10, type Bug, no labels: read-only account). | `./run.sh 10` steps 1 and 6 (D15); `evidence/j10-1.png`, `evidence/j10-6.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
 
 ## Repro
 
-`RUN_PID=21 ./run.sh UJ-AGENT-011` from `specs/agent` (runs in the Viewer project; log in to the browser session first; another env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`). Control: `./run.sh ctrl-viewer-owner` (owner project). Verdicts: PASS · KNOWN (only defect-tagged checks failed) · FAIL · ENV · LOGIN.
+`./run.sh 10` from this folder (log in to the `demo` browser session first; another env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`).
+How to re-run and read the result: `specs/README.md`. Verdicts: PASS · KNOWN (only defect-tagged checks failed) · FAIL · ENV · LOGIN.
 
-Test data: none created (read-only use of agent 53 in project 21; the control seeds `qa5-viewctl-<run>` in project 18).
+| N | Spec | Steps | Needs in the project | Known defects asserted | Last run |
+|---|---|---|---|---|---|
+| 10 | `specs/j10-attachments.js` | 0–6 | a chat model (GPT-5.6-Terra); the owner may edit agent tools | D15 (steps 1, 6) | `12110007` KNOWN |
+
+## Parity differences (by design / docs, not defects)
+
+- Attachments is a switch in the agent Tools panel (Internal tools). The old app keeps it in the **+ Modules** menu.
+
+
+## Corrected along the way
+
+
+## Test data left on https://demo.elitea.ai project 18
+
+- Agent `QA5-files-12110007` (269, version 317) and the agents of earlier runs (`QA5-files-<run>`).
+
 
