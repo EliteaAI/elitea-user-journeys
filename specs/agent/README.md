@@ -1,7 +1,7 @@
 # agent: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-10 (AksanaBakovets) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-11 (AksanaBakovets) on
 https://demo.elitea.ai project 18.
 
 ## Layout
@@ -24,7 +24,7 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-007   # → evidence/UJ-AGENT-007-<VERDICT>.webm, UJ-AGENT-007-<step>.png, UJ-AGENT-007.json
+   ./run.sh UJ-AGENT-012   # → evidence/UJ-AGENT-012-<VERDICT>.webm, UJ-AGENT-012-<step>.png, UJ-AGENT-012.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -49,4 +49,11 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
-| [UJ-AGENT-007](../../journeys/agent/UJ-AGENT-007-compare-versions.md) | Review changes: compare versions side by side, fix one in place, check a fork against its public original | 1 | [`UJ-AGENT-007-compare-versions.js`](journeys/UJ-AGENT-007-compare-versions.js) | `./run.sh UJ-AGENT-007` | [evidence](../../evidence/agent/UJ-AGENT-007.md) |
+| [UJ-AGENT-012](../../journeys/agent/UJ-AGENT-012-safe-publish.md) | Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog | 1 | [`UJ-AGENT-012-safe-publish.js`](journeys/UJ-AGENT-012-safe-publish.js) | `./run.sh UJ-AGENT-012` | [evidence](../../evidence/agent/UJ-AGENT-012.md) |
+| [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) | Welcome first-time users: a welcome message and chat starters lead them into a working conversation | 1 | [`UJ-AGENT-013-welcome-starters.js`](journeys/UJ-AGENT-013-welcome-starters.js) | `./run.sh UJ-AGENT-013` | [evidence](../../evidence/agent/UJ-AGENT-013.md) |
+
+## Controls
+
+| Spec | Run |
+|---|---|
+| [`ctrl-j12-validator-instructions.js`](controls/ctrl-j12-validator-instructions.js) | `./run.sh ctrl-j12-validator-instructions` |

@@ -1,0 +1,237 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-003-router-decision.js",
+ "run": "12091625",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "105522",
+   "shot": "evidence/j3-0.png",
+   "ms": 6646
+  },
+  {
+   "n": "1",
+   "title": "Open the Router pipeline: the canvas shows the router and both branches",
+   "ok": true,
+   "at": "105529",
+   "shot": "evidence/j3-1.png",
+   "ms": 11534
+  },
+  {
+   "n": "2",
+   "title": "Router: input containing \"refund\" takes only the Refund branch",
+   "ok": true,
+   "at": "105540",
+   "shot": "evidence/j3-2.png",
+   "ms": 15627
+  },
+  {
+   "n": "3",
+   "title": "Router: any other input takes the default General branch",
+   "ok": true,
+   "at": "105556",
+   "shot": "evidence/j3-3.png",
+   "ms": 18493
+  },
+  {
+   "n": "4",
+   "title": "Open the Decision pipeline: the canvas shows the decision and both branches",
+   "ok": true,
+   "at": "105614",
+   "shot": "evidence/j3-4.png",
+   "ms": 11410
+  },
+  {
+   "n": "5",
+   "title": "Decision: a billing question is routed to Billing",
+   "ok": true,
+   "at": "105626",
+   "shot": "evidence/j3-5.png",
+   "ms": 16918
+  },
+  {
+   "n": "6",
+   "title": "Decision: any other question is routed to Support",
+   "ok": true,
+   "at": "105643",
+   "shot": "evidence/j3-6.png",
+   "ms": 17780
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "canvas shows Route, Refund, General plus the End node",
+   "ok": true,
+   "observed": [
+    "End",
+    "Route\nRouter\nEntrypoint",
+    "Refund\nLLM",
+    "General\nLLM"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the Route node is a Router",
+   "ok": true,
+   "observed": "Route\nRouter\nEntrypoint"
+  },
+  {
+   "step": "1",
+   "name": "Route is connected to both branches (>=2 edges)",
+   "ok": true,
+   "observed": 5
+  },
+  {
+   "step": "2",
+   "name": "reply carries the Refund marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-REFUND"
+  },
+  {
+   "step": "2",
+   "name": "reply does not carry the General marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-REFUND"
+  },
+  {
+   "step": "3",
+   "name": "reply carries the General marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-GENERAL"
+  },
+  {
+   "step": "3",
+   "name": "reply does not carry the Refund marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-GENERAL"
+  },
+  {
+   "step": "4",
+   "name": "canvas shows Pick, Billing, Support plus the End node",
+   "ok": true,
+   "observed": [
+    "End",
+    "Pick\nDecision",
+    "Billing\nLLM",
+    "Support\nLLM"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "the Pick node is a Decision",
+   "ok": true,
+   "observed": "Pick\nDecision"
+  },
+  {
+   "step": "4",
+   "name": "Pick is connected to both branches (>=2 edges)",
+   "ok": true,
+   "observed": 5
+  },
+  {
+   "step": "5",
+   "name": "reply carries the Billing marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-BILLING"
+  },
+  {
+   "step": "5",
+   "name": "reply does not carry the Support marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-BILLING"
+  },
+  {
+   "step": "6",
+   "name": "reply carries the Support marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-SUPPORT"
+  },
+  {
+   "step": "6",
+   "name": "reply does not carry the Billing marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091625-SUPPORT"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-pj3-router-12091625": {
+   "kind": "pipeline",
+   "id": "4",
+   "versions": [
+    {
+     "name": "base",
+     "id": "4"
+    }
+   ]
+  },
+  "QA5-pj3-decision-12091625": {
+   "kind": "pipeline",
+   "id": "5",
+   "versions": [
+    {
+     "name": "base",
+     "id": "5"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-PIPELINE-003",
+ "slug": "router-decision",
+ "n": 3,
+ "title": "Branch the flow with Router and Decision nodes",
+ "priority": "1",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL (PASS with 1 defect)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-10T15:10Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-003-router-decision.md",
+ "assets": [
+  "UJ-PIPELINE-003-0.png",
+  "UJ-PIPELINE-003-1.png",
+  "UJ-PIPELINE-003-2-reply.png",
+  "UJ-PIPELINE-003-2.png",
+  "UJ-PIPELINE-003-3-reply.png",
+  "UJ-PIPELINE-003-3.png",
+  "UJ-PIPELINE-003-4.png",
+  "UJ-PIPELINE-003-5-reply.png",
+  "UJ-PIPELINE-003-5.png",
+  "UJ-PIPELINE-003-6-exec-details.png",
+  "UJ-PIPELINE-003-6-reply.png",
+  "UJ-PIPELINE-003-6.png",
+  "UJ-PIPELINE-003-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png",
+  "UJ-PIPELINE-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png",
+  "UJ-PIPELINE-003-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2-reply.png",
+  "UJ-PIPELINE-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png",
+  "UJ-PIPELINE-003-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3-reply.png",
+  "UJ-PIPELINE-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3.png",
+  "UJ-PIPELINE-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png",
+  "UJ-PIPELINE-003-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5-reply.png",
+  "UJ-PIPELINE-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png",
+  "UJ-PIPELINE-003-6-exec-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6-exec-details.png",
+  "UJ-PIPELINE-003-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6-reply.png",
+  "UJ-PIPELINE-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png",
+  "UJ-PIPELINE-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-PASS.webm"
+ }
+}

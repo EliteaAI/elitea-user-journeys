@@ -59,6 +59,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | Spec | Run |
 |---|---|
 | [`ctrl-autoname.js`](controls/ctrl-autoname.js) | `./run.sh ctrl-autoname` |
-| [`ctrl-esc-stop.js`](controls/ctrl-esc-stop.js) | `./run.sh ctrl-esc-stop` |
-| [`ctrl-queue-target.js`](controls/ctrl-queue-target.js) | `./run.sh ctrl-queue-target` |
 | [`ctrl-run-brief.js`](controls/ctrl-run-brief.js) | `./run.sh ctrl-run-brief` |

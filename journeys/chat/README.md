@@ -16,6 +16,8 @@ Business value of chat: *…one sentence from FEATURE.md §1…*
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
 | J1 | **Ask a model and keep talking**: start a chat, get a streamed answer from the default model, ask a follow-up that relies on the first answer, find the chat by its name in the list after a reload, reopen it with the whole history | Chats → **New chat** → composer (Enter) → Today row | ELITEA-2090, ELITEA-2181; `test_chat_streaming_response`, `test_chat_private_project_new_conversation_default_llm` | sidebar Chats **+** (`shell-chats-new`) → `/app/chat` → `chat-message-input`; row `[data-conversation-id]` |
+| J3 | | | | |
 | J4 | **Stay in control of a running reply**: keep typing while a reply runs, fix or drop what waits, stop the reply (button or Esc Esc), decide what happens to the waiting messages, and find the history intact | composer during a run → "Waiting messages – N" (interjection queue) → "sent while running" / "You interjected" chips; Stop in the composer | ELITEA-2182, 2875–2878; `test_chat_interjection_*` (4), `test_chat_stop_button_cancels_generation`, `test_chat_two_runs_stop_one` | **Queued** list at the top of the composer (`chat-queued-messages`, rows `chat-steering-item` with `queued-send-now` / `queued-edit` / `queued-remove`), **Stop generating**, Esc Esc (`useDoubleEscape`), offer `chat-steering-offer` (Send / Dismiss), + → `plus-menu-attachments` |
+| J5 | | | | |
 
 Selection rationale (why these 5, what was left out and why): …

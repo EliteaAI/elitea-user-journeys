@@ -1,0 +1,244 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-007-block-agent-publishing.js",
+ "run": "12111236",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent (API)",
+   "ok": true,
+   "at": "093618",
+   "ms": 5078
+  },
+  {
+   "n": "1",
+   "title": "Open the agent and its version actions menu: is Publish there, and is it usable?",
+   "ok": true,
+   "at": "093623",
+   "shot": "evidence/j7-1.png",
+   "ms": 7448
+  },
+  {
+   "n": "2",
+   "title": "Probe the policy as the user: a publish request for a version that does not exist",
+   "ok": true,
+   "at": "093631",
+   "shot": "evidence/j7-2.png",
+   "ms": 1943
+  },
+  {
+   "n": "3",
+   "title": "Try to publish: open the wizard and fill Preparation, then Continue (validation)",
+   "ok": true,
+   "at": "093633",
+   "shot": "evidence/j7-3.png",
+   "ms": 11888
+  },
+  {
+   "n": "4",
+   "title": "Confirm Publish (only when the probe saw the refusal) and read the answer",
+   "ok": true,
+   "at": "093644",
+   "shot": "evidence/j7-4.png",
+   "ms": 8189
+  },
+  {
+   "n": "5",
+   "title": "Control: a normal Save still works",
+   "ok": true,
+   "at": "093653",
+   "shot": "evidence/j7-5.png",
+   "ms": 41933
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Publish item present",
+   "ok": true,
+   "info": true,
+   "observed": "yes"
+  },
+  {
+   "step": "1",
+   "name": "Publish item aria-disabled",
+   "ok": true,
+   "info": true,
+   "observed": "null"
+  },
+  {
+   "step": "1",
+   "name": "Publish item tooltip (title)",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "1",
+   "name": "the Publish action is in the menu",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "2",
+   "name": "probe status",
+   "ok": true,
+   "info": true,
+   "observed": "403"
+  },
+  {
+   "step": "2",
+   "name": "probe body",
+   "ok": true,
+   "info": true,
+   "observed": "{\"error\":\"publishing is blocked on this deployment\"}"
+  },
+  {
+   "step": "2",
+   "name": "policy seen by the user",
+   "ok": true,
+   "info": true,
+   "observed": "publishing is blocked for this project"
+  },
+  {
+   "step": "3",
+   "name": "step after Continue",
+   "ok": true,
+   "info": true,
+   "observed": "Validation"
+  },
+  {
+   "step": "3",
+   "name": "dialog text",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version Preparation Validation Publishing WARNValidation WARN for version 155 Warnings no conversation starters — users won't know how to begin Cancel Publish"
+  },
+  {
+   "step": "3",
+   "name": "publish_validate answered while the policy is",
+   "ok": true,
+   "info": true,
+   "observed": "blocked"
+  },
+  {
+   "step": "4",
+   "name": "publish request sent",
+   "ok": true,
+   "info": true,
+   "observed": "publish/prompt_lib/35/155"
+  },
+  {
+   "step": "4",
+   "name": "error shown",
+   "ok": true,
+   "info": true,
+   "observed": "publishing is blocked on this deployment"
+  },
+  {
+   "step": "4",
+   "name": "dialog text",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version Preparation Validation Publishing WARNValidation WARN for version 155 Warnings no conversation starters — users won't know how to begin publishing is blocked on this deployment Cancel Publish"
+  },
+  {
+   "step": "4",
+   "name": "the user sees a message that publishing is blocked",
+   "ok": true,
+   "observed": "publishing is blocked on this deployment"
+  },
+  {
+   "step": "5",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "5",
+   "name": "Save is disabled again after saving",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "5",
+   "name": "agents left with this run stamp",
+   "ok": true,
+   "info": true,
+   "observed": "0"
+  },
+  {
+   "step": "5",
+   "name": "published copies of this agent (public list)",
+   "ok": true,
+   "info": true,
+   "observed": "404 {\"error\":\"not found\"}"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "qa5-pubblock-12111236": {
+   "kind": "agent",
+   "id": "152",
+   "versions": [
+    {
+     "name": "base",
+     "id": "155"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-GUARDRAIL-007",
+ "slug": "block-agent-publishing",
+ "n": 7,
+ "title": "An admin blocks agent publishing: Publish is refused for an ordinary user outside the exception projects, and works again when the block is off",
+ "priority": "2",
+ "area": "guardrail",
+ "old_status": "WORKS",
+ "report_verdict": "PASS on demo (run 12111236; re-run 2026-12-11 after the admin console was read: Admin › Features › Agent Publishing has Block Agent Publishing ON, allowed projects empty)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-11T09:43Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-007-block-agent-publishing.md",
+ "assets": [
+  "UJ-GUARDRAIL-007-1-menu.png",
+  "UJ-GUARDRAIL-007-1.png",
+  "UJ-GUARDRAIL-007-2.png",
+  "UJ-GUARDRAIL-007-3-prepared.png",
+  "UJ-GUARDRAIL-007-3-validation.png",
+  "UJ-GUARDRAIL-007-3-wizard.png",
+  "UJ-GUARDRAIL-007-3.png",
+  "UJ-GUARDRAIL-007-4-refused.png",
+  "UJ-GUARDRAIL-007-4.png",
+  "UJ-GUARDRAIL-007-5-saved.png",
+  "UJ-GUARDRAIL-007-5.png",
+  "UJ-GUARDRAIL-007-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-007-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-1-menu.png",
+  "UJ-GUARDRAIL-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-1.png",
+  "UJ-GUARDRAIL-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-2.png",
+  "UJ-GUARDRAIL-007-3-prepared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-3-prepared.png",
+  "UJ-GUARDRAIL-007-3-validation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-3-validation.png",
+  "UJ-GUARDRAIL-007-3-wizard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-3-wizard.png",
+  "UJ-GUARDRAIL-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-3.png",
+  "UJ-GUARDRAIL-007-4-refused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-4-refused.png",
+  "UJ-GUARDRAIL-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-4.png",
+  "UJ-GUARDRAIL-007-5-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-5-saved.png",
+  "UJ-GUARDRAIL-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-5.png",
+  "UJ-GUARDRAIL-007-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-007-PASS.webm"
+ }
+}
