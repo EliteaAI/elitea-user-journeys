@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: ""
 written: "2026-12-11 AksanaBakovets"
-report: "reports/agent/2026-12-11-AksanaBakovets.md"
+report: "reports/agent/2026-12-11-AksanaBakovets-j17.md"
 ---
 
 # UJ-AGENT-017 — Keep improving an agent people already chat with: save, version and switch without errors, keep its model
