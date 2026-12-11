@@ -52,15 +52,13 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-CHAT-001](../../journeys/chat/UJ-CHAT-001-keep-talking-to-a-model.md) | Ask a model and keep talking | 1 | [`UJ-CHAT-001-keep-talking-to-a-model.js`](journeys/UJ-CHAT-001-keep-talking-to-a-model.js) | `./run.sh UJ-CHAT-001` | [evidence](../../evidence/chat/UJ-CHAT-001.md) |
-| [UJ-CHAT-002](../../journeys/chat/UJ-CHAT-002-team-of-participants.md) | Bring a team of AI participants into one chat | 1 | [`UJ-CHAT-002-team-of-participants.js`](journeys/UJ-CHAT-002-team-of-participants.js) | `./run.sh UJ-CHAT-002` | [evidence](../../evidence/chat/UJ-CHAT-002.md) |
+| [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.md) | Stay in control of a running reply | 1 | [`UJ-CHAT-004-control-a-running-reply.js`](journeys/UJ-CHAT-004-control-a-running-reply.js) | `./run.sh UJ-CHAT-004` | [evidence](../../evidence/chat/UJ-CHAT-004.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
 | [`ctrl-autoname.js`](controls/ctrl-autoname.js) | `./run.sh ctrl-autoname` |
-| [`ctrl-create-in-chat.js`](controls/ctrl-create-in-chat.js) | `./run.sh ctrl-create-in-chat` |
+| [`ctrl-esc-stop.js`](controls/ctrl-esc-stop.js) | `./run.sh ctrl-esc-stop` |
+| [`ctrl-queue-target.js`](controls/ctrl-queue-target.js) | `./run.sh ctrl-queue-target` |
 | [`ctrl-run-brief.js`](controls/ctrl-run-brief.js) | `./run.sh ctrl-run-brief` |
-| [`ctrl-skill-in-chat.js`](controls/ctrl-skill-in-chat.js) | `./run.sh ctrl-skill-in-chat` |
-| [`ctrl-subagent-no-toolkit.js`](controls/ctrl-subagent-no-toolkit.js) | `./run.sh ctrl-subagent-no-toolkit` |
-| [`ctrl-toolkit-blocks-agents.js`](controls/ctrl-toolkit-blocks-agents.js) | `./run.sh ctrl-toolkit-blocks-agents` |
