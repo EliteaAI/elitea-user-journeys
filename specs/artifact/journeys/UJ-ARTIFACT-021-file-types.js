@@ -8,11 +8,13 @@
 //           deleted at the end. The session must be logged in (./envcheck.sh) as a user who may create things in that project.
 // Needs:    a project where you may create and delete artifact buckets; English UI; personal or team project both work
 // Fixtures: bucket qa5-kinds-<run> with 68 files (small ones, one or two per type, and big ones of about 2.2 MB) (created over the API, deleted at the end)
-// Known:    D7 (step 0): the demo gateway answers 403 to a small HTML, XML or SVG file (tags in the body); the old app stores them.
+// Known:    D1 (step 5): an .html file opens in the code editor with no Rendered mode (the old app renders it in a sandboxed frame).
+//           D7 (step 0): the demo gateway answered 403 to a small HTML, XML or SVG file (tags in the body); fixed in Cloudflare on 2026-12-11 (not reproduced since).
 //           D4 (step 3): Mermaid Rendered shows only the source. D16 (steps 7, 9): .docx, .doc and a big .docx open as "Preview unavailable" (the old app shows the text).
 //           D15 (steps 8, 9): rows of types that cannot be previewed (xlsx, zip, tar, gz, rar, 7z, mp3, mp4, pptx, a file over 2 MB) still show a preview icon.
 //           D17 (step 1): a file named README opens as code (the old app renders it). D18 (step 4): the Type of a file that starts with a dot (.gitignore, .env, .dockerignore, .editorconfig, .npmrc) is "Unknown" (the old app names each: Git Ignore, Environment, Docker Ignore, Editor Config, NPM Config).
 // Evidence: evidence/j21-<VERDICT>.webm · evidence/j21-<step>.png · evidence/j21.json
+cleanShots(548);   // frames go to a public repo: clip right of the sidebar and the bucket list
 
 const BUCKET = fresh('qa5-kinds');
 const vis = async l => l.isVisible().catch(() => false);
@@ -110,7 +112,7 @@ async function previewGroup(kind, names, label, defects = {}) {
     const d = await describe();
     await info(`${n} observed`, JSON.stringify(d));
     await expect(`${n}: ${label}`, !!CHECKS[kind](d), JSON.stringify(d).slice(0, 220), { defect: defects[n] });
-    await shot(`g-${n.replace(/[^a-z0-9]/gi, '_')}`, page.locator('body'));
+    await shot(`g-${n.replace(/[^a-z0-9]/gi, '_')}`, page.locator('main'));
     await closePreview();
   }
 }
@@ -151,7 +153,7 @@ try {
   await step(4, 'Text and code files open in the editor', async () => {
     await previewGroup('code', ['a.txt', 'A.TXT', 'a.json', 'a.jsonl', 'a.ndjson', 'a.py', 'a.js', 'a.ts', 'a.java', 'a.go', 'a.sh', 'a.yaml', 'a.sql', 'a.log', 'a.css', 'a.toml', 'a.ini', 'a.rst', 'a.proto', 'a.diff', 'Dockerfile', 'Makefile', 'LICENSE', '.gitignore', '.env', '.dockerignore', '.editorconfig', '.npmrc', 'a.xml'], 'the source in an editor');
   });
-  await step(5, 'HTML opens rendered', async () => { await previewGroup('rendered', ['a.html'], 'a rendered view with two modes'); });
+  await step(5, 'HTML opens rendered', async () => { await previewGroup('rendered', ['a.html'], 'a rendered view with two modes', { 'a.html': 'D1' }); });
   await step(6, 'Images open as pictures', async () => { await previewGroup('image', ['a.png', 'a.apng', 'a.gif', 'a.jpg', 'a.jpeg', 'a.webp', 'a.bmp', 'a.ico', 'a.tiff', 'a.avif', 'a.svg'], 'the picture'); });
   await step(7, 'Word documents show their text', async () => { await previewGroup('docx', ['a.docx', 'a.doc'], 'the text of the document', { 'a.docx': 'D16', 'a.doc': 'D16' }); });
   await step(8, 'PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete', async () => {
@@ -166,7 +168,7 @@ try {
   });
   await step(9, 'An empty file opens; files over 2 MB are not previewed, except a Word document', async () => {
     await openPreview('e.md');
-    await shot('9-empty', page.locator('body'));
+    await shot('9-empty', page.locator('main'));
     await expect('the empty file opens without an error', !(await waitText(/error|failed|could not/i, 1500)), 'e.md');
     await closePreview();
     await rowOnly(['big.txt', 'big.csv', 'big.md', 'big.png', 'big.pdf'], 'a file over 2 MB has no preview icon', 'D15');
