@@ -7,6 +7,7 @@ One file per journey (`UJ-INDEX-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-INDEX-001](UJ-INDEX-001-create-index.md) | Create an index and see it complete | 1 | WORKS | Corresponds to Old app | 2026-12-09 16:09 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-001-create-index.js) | [evidence](../../evidence/index/UJ-INDEX-001.md) | [history](../../history/index/UJ-INDEX-001.md) | — |
 | [UJ-INDEX-002](UJ-INDEX-002-stop-run.md) | Watch progress and stop a run | 1 | WORKS | KNOWN | 2026-12-10 10:19 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-002-stop-run.js) | [evidence](../../evidence/index/UJ-INDEX-002.md) | [history](../../history/index/UJ-INDEX-002.md) | — |
 | [UJ-INDEX-003](UJ-INDEX-003-search-index.md) | Search an index | 1 | WORKS | Corresponds to Old app | 2026-12-10 10:19 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-003-search-index.js) | [evidence](../../evidence/index/UJ-INDEX-003.md) | [history](../../history/index/UJ-INDEX-003.md) | — |
+| [UJ-INDEX-004](UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | NOT OBSERVED | KNOWN | 2026-12-11 10:39 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-004-safe-reindex.js) | [evidence](../../evidence/index/UJ-INDEX-004.md) | [history](../../history/index/UJ-INDEX-004.md) | — |
 
 ## Why these journeys (round 2026-12-09, Sshchornyi)
 

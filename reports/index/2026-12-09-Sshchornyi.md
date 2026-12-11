@@ -2,7 +2,7 @@
 
 # indexes — J1, J2 verified on demo.elitea.ai (2026-12-09 / 2026-12-10)
 
-Scope: does the new platform (https://demo.elitea.ai, project 17) deliver J1 of the old ELITEA indexes feature (dev.elitea.ai)? **J1, J2 and J3** were tested in this pass; J4–J6 are not run. Journeys and sources: `JOURNEYS.md`, `FEATURE.md`, `SOURCES.md`.
+Scope: does the new platform (https://demo.elitea.ai, project 17) deliver J1 of the old ELITEA indexes feature (dev.elitea.ai)? **J1–J4** were tested in this pass; J5–J6 are not run. Journeys and sources: `JOURNEYS.md`, `FEATURE.md`, `SOURCES.md`.
 Fixtures were created over the API; **every verdict below was observed in the UI** and comes from a recorded run of the
 journey's repro spec (`specs/j1-create-index.js`: video, a screenshot per step and a JSON result in `evidence/`).
 Fixtures carry a unique marker line (`Ref: IDX-…`).
@@ -17,7 +17,7 @@ Filed: elitea-ng/elitea-platform #3428 (D1, D2; filed by the user)
 | J1 | Create an index and see it complete | **PASS** | Yes. An index is created from an Artifact toolkit, runs, and ends with 2 files indexed and 1 skipped, as in the old app. Completion is shown only as card counters (parity difference P1). | `PASS` · `evidence/j1-PASS.webm` (run 12091613) |
 | J2 | Watch progress, stop a run | **FAIL (known D1, D2)** | **No.** The run can be watched (In Progress + Stop), but Stop does not stop it: after confirming, the run is still In Progress, also after a page reload. | `KNOWN` · `evidence/j2-KNOWN.webm` (run 12101042) |
 | J3 | Search an index | **PASS** | Yes. After indexing, the index page has a Run tab (Search Index, Cut Off 0.1, Search Top 10, Filter, Query) and a chat pane. The query `IDX-1002 beta vector search` returns the `qa5-beta.md` chunk with `Ref: IDX-1002` as the top hit. | `PASS` · `evidence/j3-PASS.webm` (run 12101116) |
-| J4 | Reindex safely | not run | | |
+| J4 | Reindex safely | **PARTIAL (known D3)** | Mostly. A normal reindex works: new run, same counters, the marker `IDX-1002` is still found after it. A **failed** reindex is shown clearly (Failed + reason), but the index page then disables the Run/search tab, so nothing in the index can be searched until a reindex succeeds. | `KNOWN` · `evidence/j4-KNOWN.webm` (run 12111130) |
 | J5 | Save vs Save & Reindex | not run | | |
 | J6 | Indexing summary and history | not run | | |
 
@@ -50,12 +50,22 @@ Filed: elitea-ng/elitea-platform #3428 (D1, D2; filed by the user)
 - Not verified: whether the Tool dropdown offers **Stepback Search Index** and **Stepback Summary Index**. The spec read the dropdown only in its closed state (0 labels found), so J3 covers Search Index only. Search Top and Cut Off were not varied. The first search took ~70 s in the run (not measured separately from the answer wait). Result is shown as the raw tool JSON in chat, as in the old app (`page_content`, `key`).
 - Attempts: 1 (PASS first run). A diag run (`./run.sh diag j3`) found the Query/Run locators.
 
+**J4. Reindex safely** — spec `specs/j4-safe-reindex.js`, run `12111130` → `KNOWN`, video `evidence/j4-KNOWN.webm`, result `evidence/j4.json`
+- Step 0 → bucket `qa5-rei-12111130` (3 files, 201 ×3), toolkit `QA5-idx-tk-12111130` (id 24), index built through the form: `0 / 2`, 1 skipped. Control search before the reindex finds `IDX-1002` (`evidence/j4-0.png`).
+- Step 1 → Reindex lives on the index's **Configuration** view (disabled on Run/History). It opens "Reindex confirmation — Are you sure to reindex the … index? This will replace all current index data and can't be undone once started." with Cancel / Reindex (`evidence/j4-dialog.png`). After confirming, the run finishes and the card shows `0 / 2` again, no Failed text, Reindex available (`evidence/j4-1.png`). Same dialog as the old app.
+- Step 2 → Run tab, query `IDX-1002 beta vector search`: the chat returns the `qa5-beta.md` chunk with `Ref: IDX-1002` (score 0.68) (`evidence/j4-2.png`).
+- Step 3 → source broken by deleting the bucket (API, fixture of this run only), then Reindex + confirm: status **Failed**, chat message "Indexing failed (2 s) … the bucket '…' was not found or is not readable" (`evidence/j4-3-failed.png`). **The Run tab is disabled**; tooltip "Not valid index state for running tools" (`evidence/j4-3.png`). The old content therefore cannot be searched from the UI (D3).
+- Control: step 0's search before the reindex, and step 2 after a successful one, both work. A disabled Run tab after a failed run is not an environment effect: it only appears in the Failed state.
+- Not verified: whether the old vectors still exist after the failed run (the UI gives no way to search). The old app never showed a failed reindex, so parity for step 3 is judged against the journey expectation ("old content still searchable"). Server view: `index_meta` reports `state: failed`, history `created, completed, completed, failed`.
+- Attempts: run 1 failed on a wrong tab locator (the index page uses a Run/Configuration/History button group, not tabs), run 2 passed steps 0–2 and showed the Run tab disabled in step 3; run 3 tags D3 → `KNOWN`.
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
 | D1 | High | **Stop does not stop the run.** After confirming, the index stays In Progress with a Stop button, also after a reload; the server still reports `in_progress` and the same `task_id`. No Stopped status, no Reindex. Old app: banner "Stopped … Click Reindex" (`old/j2-5.png`). Repro 4/4 runs. Code: `elitea_core/api/v2/index_cancel.py:66` should set the row to `cancelled` (`application_tools.py:2405`) and answers `{"ok":true,"cancelled":…}` with 200. The server answers an empty 204, so the deployed build differs from this checkout or the request is handled elsewhere. Not confirmed. UI side: `indexesApi.ts:129` sends the DELETE and only invalidates the query. | `evidence/j2-2-after-discard.png`, `evidence/j2-KNOWN.webm`, `evidence/ctrl-j2-finish-2.png` |
 | D2 | Low | **Stop confirmation has two negative buttons.** The dialog "Are you sure to stop the indexing process?" offers **Cancel** and **Discard**. Neither says Stop or Yes, and "Cancel" next to a "Stop" action is ambiguous: users cannot tell which one stops the run. | `evidence/j2-2-dialog.png` |
+| D3 | Medium | **After a failed reindex the index cannot be searched.** The index state becomes `failed`, and the Run tab is disabled ("Not valid index state for running tools"), so a user whose source broke loses search on content that was indexed before. Journey expectation: failed reindex, old content still searchable. Repro 3/3 runs. Code: `computeDisableRunTabReason` (`IndexDetails.helpers.ts:14`) allows Run only for `RUNNABLE_INDEX_STATUSES` = completed/partly_indexed (`indexDetails.constants.ts:59`). Whether the vectors survive a failed run is not verified. | `evidence/j4-3.png`, `evidence/j4-3-failed.png`, `evidence/j4-KNOWN.webm` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -71,6 +81,7 @@ env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`). How to re-run and read the res
 | 1 | `specs/j1-create-index.js` | 0–4 | embedding model `text-embedding-3-small`, PgVector | none | `12091613` `PASS` |
 | 2 | `specs/j2-stop-run.js` | 0–2 | same | D1, D2 | `12101042` `KNOWN` |
 | 3 | `specs/j3-search-index.js` | 0–4 | same | none | `12101116` `PASS` |
+| 4 | `specs/j4-safe-reindex.js` | 0–3 | same | D3 | `12111130` `KNOWN` |
 | ctrl | `specs/ctrl-j2-finish.js` | 0–2 | same | none | `12101045` `FAIL` (run never finishes in 4 min) |
 
 ## Parity differences (by design / docs, not defects)
@@ -88,6 +99,7 @@ env: `RUN_BASE=… RUN_PID=… RUN_SESSION=…`). How to re-run and read the res
 - Toolkit `QA5-idx-tk-12091602` (id 12) and `QA5-idx-tk-12091613`, each with index `qa5-j1-<stamp>`; buckets `qa5-idx-12091602` and `qa5-idx-12091613`. Earlier attempts also left `QA5-idx-tk-12091555` and `QA5-idx-tk-12091559` with their buckets.
 - J2: toolkit `QA5-idx-tk-12101042` (id 19, index still In Progress) with bucket `qa5-big-12101042`; control toolkit `QA5-idx-tk-12101045` (id 20) with bucket `qa5-ctl-12101045`. Kept as evidence; delete with `DELETE /elitea_core/tool/prompt_lib/17/{id}` and `DELETE /artifacts/buckets/17/{bucket}`. Earlier J2 fixtures were deleted.
 - J3: toolkit `QA5-idx-tk-12101116` (id 21) with index `qa5-j3-12101116` and bucket `qa5-srch-12101116`.
+- J4: toolkit `QA5-idx-tk-12111130` (id 24) with index `qa5-j4-12111130` (state failed); bucket `qa5-rei-12111130` was deleted by the spec. Earlier J4 attempts left toolkits 22, 23 and their indexes.
 
 Filed by the user as #3428 (D1, D2). Nothing filed by Claude.
 
