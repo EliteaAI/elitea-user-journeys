@@ -1,19 +1,19 @@
 # UJ-ARTIFACT-021 — Open every supported kind of file: latest run
 
-**KNOWN** · run `12091018` · published 2026-12-09 07:37 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
+**KNOWN** · run `12111722` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-11-1442-dzianisslava-rerun.md](../../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-021-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D15** reproduced · **D16** reproduced · **D17** reproduced · **D18** reproduced · **D4** reproduced · **D7** reproduced
+Known defects: **D1** reproduced · **D15** reproduced · **D16** reproduced · **D17** reproduced · **D18** reproduced · **D4** reproduced · **D7** not reproduced
 
-## Step 0 ✘ Seed the bucket with the files of every type and open it
+## Step 0 ✔ Seed the bucket with the files of every type and open it
 
 - ✔ the bucket is created → "200"
-- ✘ the server stores a.html `[D7]` → "a.html:403"
-- ✘ the server stores a.xml `[D7]` → "a.xml:403"
-- ✘ the server stores a.svg `[D7]` → "a.svg:403"
+- ✔ the server stores a.html `[D7]` → "stored"
+- ✔ the server stores a.xml `[D7]` → "stored"
+- ✔ the server stores a.svg `[D7]` → "stored"
 
 ![UJ-ARTIFACT-021-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-0.png)
 ![UJ-ARTIFACT-021-0-bucket.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-0-bucket.png)
@@ -143,13 +143,17 @@ Known defects: **D15** reproduced · **D16** reproduced · **D17** reproduced ·
 - ✘ .npmrc: the Type column says "NPM Config" `[D18]` → "Unknown"
 - ℹ .npmrc observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
 - ✔ .npmrc: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
-- ℹ a.xml was refused by the server → "a.xml:403"
+- ✔ a.xml: the Type column says "XML" → "XML"
+- ℹ a.xml observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✔ a.xml: the source in an editor → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
 
 ![UJ-ARTIFACT-021-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-4.png)
 
-## Step 5 ✔ HTML opens rendered
+## Step 5 ✘ HTML opens rendered
 
-- ℹ a.html was refused by the server → "a.html:403"
+- ✔ a.html: the Type column says "HTML" → "HTML"
+- ℹ a.html observed → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+- ✘ a.html: a rendered view with two modes `[D1]` → "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
 
 ![UJ-ARTIFACT-021-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-5.png)
 
@@ -185,7 +189,9 @@ Known defects: **D15** reproduced · **D16** reproduced · **D17** reproduced ·
 - ✔ a.avif: the Type column says "AVIF" → "AVIF"
 - ℹ a.avif observed → "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
 - ✔ a.avif: the picture → "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
-- ℹ a.svg was refused by the server → "a.svg:403"
+- ✔ a.svg: the Type column says "SVG" → "SVG"
+- ℹ a.svg observed → "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+- ✔ a.svg: the picture → "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
 
 ![UJ-ARTIFACT-021-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-6.png)
 

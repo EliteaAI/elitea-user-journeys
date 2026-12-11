@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-11T10:39Z",
+ "synced_at": "2026-12-11T14:42Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -396,76 +396,6 @@
    "closed_at": "",
    "journeys": [
     "UJ-GUARDRAIL-010"
-   ]
-  },
-  {
-   "number": 3535,
-   "title": "[BUG] Chat: a toolkit or MCP participant makes every agent and pipeline turn of the chat fail",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3535",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P1",
-   "author": "marara-h",
-   "created_at": "2026-12-11T00:00:00Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-CHAT-002"
-   ]
-  },
-  {
-   "number": 3536,
-   "title": "[BUG] Chat: creating an MCP from + crashes the chat page, and the chat crashes again on every open",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3536",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P1",
-   "author": "marara-h",
-   "created_at": "2026-12-11T00:00:00Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-CHAT-002"
-   ]
-  },
-  {
-   "number": 3537,
-   "title": "[BUG] Chat: an agent made with + â†’ Create Agent does not become active when another agent is active",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3537",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "marara-h",
-   "created_at": "2026-12-11T00:00:00Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-CHAT-002"
-   ]
-  },
-  {
-   "number": 3538,
-   "title": "[BUG] Chat: the Create MCP form opened from + never enables Load Tools, so the new MCP has no tools",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3538",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "marara-h",
-   "created_at": "2026-12-11T00:00:00Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-CHAT-002"
-   ]
-  },
-  {
-   "number": 3539,
-   "title": "[BUG] Chat: + â†’ Skills applies the skill to one message only; it does not add the skill to the chat as in v1",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3539",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P3",
-   "author": "marara-h",
-   "created_at": "2026-12-11T00:00:00Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-CHAT-002"
    ]
   }
  ]
