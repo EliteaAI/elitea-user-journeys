@@ -1,0 +1,479 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-005-agent-node.js",
+ "run": "12101148",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "061840",
+   "shot": "evidence/j5-0.png",
+   "ms": 15334
+  },
+  {
+   "n": "1",
+   "title": "Parent A: the node picker before and after attaching the sub-agent under TOOLS (D1 known gap)",
+   "ok": false,
+   "at": "061855",
+   "shot": "evidence/j5-1.png",
+   "ms": 39640
+  },
+  {
+   "n": "2",
+   "title": "Run parent A: the sub-agent answers with its marker, the task reaches it, and the thinking steps show the delegation",
+   "ok": true,
+   "at": "061935",
+   "shot": "evidence/j5-2.png",
+   "ms": 24813
+  },
+  {
+   "n": "3",
+   "title": "Parent B: attach the sub-pipeline under TOOLS; the node picker lists it and the node is valid",
+   "ok": true,
+   "at": "062000",
+   "shot": "evidence/j5-3.png",
+   "ms": 30288
+  },
+  {
+   "n": "4",
+   "title": "Run parent B: the sub-pipeline answers with its marker, the task reaches it, and the thinking steps show the delegation",
+   "ok": true,
+   "at": "062030",
+   "shot": "evidence/j5-4.png",
+   "ms": 25863
+  },
+  {
+   "n": "5",
+   "title": "Swarm agent: attaching it under TOOLS is refused with the swarm message and the node picker does not offer it",
+   "ok": true,
+   "at": "062056",
+   "shot": "evidence/j5-5.png",
+   "ms": 26581
+  },
+  {
+   "n": "6",
+   "title": "Nesting depth: a 3-tier agent attaches; a 4-tier agent is disabled with the nesting tooltip (dev) — what NG does",
+   "ok": false,
+   "at": "062122",
+   "shot": "evidence/j5-6.png",
+   "ms": 70598
+  },
+  {
+   "n": "7",
+   "title": "A task input_mapping with chat_history on an Agent node: the editor reports it (EliteaSkills documents it)",
+   "ok": true,
+   "at": "062233",
+   "shot": "evidence/j5-7.png",
+   "ms": 12642
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "D1 (known gap, other journey): the node picker offers the unattached sub-agent, as on dev",
+   "ok": false,
+   "observed": "Create new agent\nCreate new pipeline\nNo agents or pipelines in this project yet",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "the sub-agent is listed under TOOLS",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-pj5-subagent-12101148\nINTERNAL TOOLS\nAttachments"
+  },
+  {
+   "step": "1",
+   "name": "no alert after attaching a normal agent",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "1",
+   "name": "after attaching, the node picker lists the sub-agent",
+   "ok": true,
+   "observed": "Create new agent\nCreate new pipeline\nQA5-pj5-subagent-12101148\nIn use"
+  },
+  {
+   "step": "1",
+   "name": "the AskAgent node has no validation error",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "2",
+   "name": "reply carries the sub-agent marker",
+   "ok": true,
+   "observed": "Ref: QA5-12101148-AGENT\nsay hello code QA5T12101148"
+  },
+  {
+   "step": "2",
+   "name": "the delegated task reached the sub-agent (code echoed)",
+   "ok": true,
+   "observed": "Ref: QA5-12101148-AGENT\nsay hello code QA5T12101148"
+  },
+  {
+   "step": "2",
+   "name": "chat turns after the run (user + replies; NG may append \"Continue from where you stopped\" turns)",
+   "ok": true,
+   "info": true,
+   "observed": 4
+  },
+  {
+   "step": "2",
+   "name": "the thinking steps name the sub-agent step",
+   "ok": true,
+   "observed": "Elitea\nGoal: Say hello and include the code QA5T12101148. · Done when: 1 check\nThought for 3 secs\nQA5-pj5-subagent-12101148\nelitea_agent_65_v_65\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\nllm\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\n\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\n\nNot done yet: The agent includes the exact code but says \"say hello\" rather than providing a greeting such as \"hello\".\nless than a minute ago"
+  },
+  {
+   "step": "2",
+   "name": "no chat_history is passed to the sub-agent",
+   "ok": true,
+   "observed": "Elitea\nGoal: Say hello and include the code QA5T12101148. · Done when: 1 check\nThought for 3 secs\nQA5-pj5-subagent-12101148\nelitea_agent_65_v_65\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\nllm\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\n\nRef: QA5-12101148-AGENT\nsay hello code QA5T12101148\n\nNot done yet: The agent includes the exact code but says \"say hello\" rather than providing a greeting such as \"hello\".\nless than a minute ago"
+  },
+  {
+   "step": "3",
+   "name": "the sub-pipeline is listed under TOOLS",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-pj5-subpipe-12101148\nINTERNAL TOOLS\nAttachments"
+  },
+  {
+   "step": "3",
+   "name": "no alert after attaching a normal pipeline",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "3",
+   "name": "the node picker lists the sub-pipeline",
+   "ok": true,
+   "observed": "Create new agent\nCreate new pipeline\nQA5-pj5-subpipe-12101148\nIn use"
+  },
+  {
+   "step": "3",
+   "name": "the AskPipe node has no validation error",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "4",
+   "name": "reply carries the sub-pipeline marker",
+   "ok": true,
+   "observed": "Ref: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148"
+  },
+  {
+   "step": "4",
+   "name": "the delegated task reached the sub-pipeline (code echoed)",
+   "ok": true,
+   "observed": "Ref: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148"
+  },
+  {
+   "step": "4",
+   "name": "chat turns after the run (user + replies; NG may append \"Continue from where you stopped\" turns)",
+   "ok": true,
+   "info": true,
+   "observed": 2
+  },
+  {
+   "step": "4",
+   "name": "the thinking steps name the sub-pipeline step",
+   "ok": true,
+   "observed": "Elitea\nGoal: Say hello and include the code QA5T12101148. · Done when: 1 check\nThought for 3 secs\nQA5-pj5-subpipe-12101148\nQA5-pj5-subpipe-12101148\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\nSay\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\n\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\n\nNot done yet: The agent repeated the request and a reference string but did not send a greeting containing the exact code QA"
+  },
+  {
+   "step": "4",
+   "name": "no chat_history is passed to the sub-pipeline",
+   "ok": true,
+   "observed": "Elitea\nGoal: Say hello and include the code QA5T12101148. · Done when: 1 check\nThought for 3 secs\nQA5-pj5-subpipe-12101148\nQA5-pj5-subpipe-12101148\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\nSay\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\n\nRef: QA5-12101148-PIPE\nReply to this request: say hello code QA5T12101148\n\nNot done yet: The agent repeated the request and a reference string but did not send a greeting containing the exact code QA"
+  },
+  {
+   "step": "5",
+   "name": "an alert says the Swarm agent cannot be added as a tool (swarm / direct chat wording)",
+   "ok": true,
+   "observed": [
+    "\"QA5-pj5-swarm-12101148\" has Swarm Mode enabled and cannot be added as a tool. Swarm agents are only supported in direct chat."
+   ]
+  },
+  {
+   "step": "5",
+   "name": "the node picker does not offer the Swarm agent as selectable",
+   "ok": true,
+   "observed": "Create new agent\nCreate new pipeline\nQA5-pj5-subagent-12101148\nIn use"
+  },
+  {
+   "step": "5",
+   "name": "observed on NG vs dev",
+   "ok": true,
+   "info": true,
+   "observed": "dev greys the Swarm row out in the node picker with the tooltip \"The <name> agent has Swarm Mode enabled and can't be added as a tool. Swarm agents are only supported in direct chat.\"; NG shows an alert in TOOLS with \"cannot\" and does not list the row"
+  },
+  {
+   "step": "6",
+   "name": "the 3-tier agent T2 attaches with no alert",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "6",
+   "name": "alerts after attaching the 4-tier agent T1",
+   "ok": true,
+   "info": true,
+   "observed": []
+  },
+  {
+   "step": "6",
+   "name": "D2 (suspected): the 4-tier agent T1 is greyed out in the node picker with the exact nesting tooltip, as on dev",
+   "ok": false,
+   "observed": {
+    "listed": true,
+    "tooltip": [],
+    "alerts": []
+   },
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "agent editor of T1 on open: nesting warning text (the 3-level refusal only shows when a link is saved, see diag-j5-t1save)",
+   "ok": true,
+   "info": true,
+   "observed": "(none)"
+  },
+  {
+   "step": "7",
+   "name": "info: the editor flags chat_history on an Agent node",
+   "ok": true,
+   "observed": [
+    "This node stops the pipeline from running\ninput_mapping: \"chat_history\" is not an allowed child variable name."
+   ]
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "QA5-pj5-subagent-12101148": {
+   "kind": "agent",
+   "id": "65",
+   "versions": [
+    {
+     "name": "base",
+     "id": "65"
+    }
+   ]
+  },
+  "QA5-pj5-subpipe-12101148": {
+   "kind": "pipeline",
+   "id": "66",
+   "versions": [
+    {
+     "name": "base",
+     "id": "66"
+    }
+   ]
+  },
+  "QA5-pj5-swarm-12101148": {
+   "kind": "agent",
+   "id": "67",
+   "versions": [
+    {
+     "name": "base",
+     "id": "67"
+    }
+   ]
+  },
+  "QA5-pj5-ng-T4-12101148": {
+   "kind": "agent",
+   "id": "68",
+   "versions": [
+    {
+     "name": "base",
+     "id": "68"
+    }
+   ]
+  },
+  "QA5-pj5-ng-T3-12101148": {
+   "kind": "agent",
+   "id": "69",
+   "versions": [
+    {
+     "name": "base",
+     "id": "69"
+    }
+   ]
+  },
+  "QA5-pj5-ng-T2-12101148": {
+   "kind": "agent",
+   "id": "70",
+   "versions": [
+    {
+     "name": "base",
+     "id": "70"
+    }
+   ]
+  },
+  "QA5-pj5-ng-T1-12101148": {
+   "kind": "agent",
+   "id": "71",
+   "versions": [
+    {
+     "name": "base",
+     "id": "71"
+    }
+   ]
+  },
+  "QA5-pj5-parent-a-12101148": {
+   "kind": "pipeline",
+   "id": "72",
+   "versions": [
+    {
+     "name": "base",
+     "id": "72"
+    }
+   ]
+  },
+  "QA5-pj5-parent-b-12101148": {
+   "kind": "pipeline",
+   "id": "73",
+   "versions": [
+    {
+     "name": "base",
+     "id": "73"
+    }
+   ]
+  },
+  "QA5-pj5-chathist-12101148": {
+   "kind": "pipeline",
+   "id": "75",
+   "versions": [
+    {
+     "name": "base",
+     "id": "75"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "061919",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "061939",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062014",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/33"
+  },
+  {
+   "at": "062021",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/33"
+  },
+  {
+   "at": "062034",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/33"
+  },
+  {
+   "at": "062100",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062116",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062127",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062137",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062146",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  },
+  {
+   "at": "062150",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/32"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": true,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-005",
+ "slug": "agent-node",
+ "n": 5,
+ "title": "Call a sub-agent or sub-pipeline (Agent node)",
+ "priority": "1",
+ "area": "pipeline",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-10T15:10Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-005-agent-node.md",
+ "assets": [
+  "UJ-PIPELINE-005-0.png",
+  "UJ-PIPELINE-005-1-picker-after.png",
+  "UJ-PIPELINE-005-1-picker-before.png",
+  "UJ-PIPELINE-005-1.png",
+  "UJ-PIPELINE-005-2-thinking.png",
+  "UJ-PIPELINE-005-2.png",
+  "UJ-PIPELINE-005-3-picker.png",
+  "UJ-PIPELINE-005-3.png",
+  "UJ-PIPELINE-005-4-thinking.png",
+  "UJ-PIPELINE-005-4.png",
+  "UJ-PIPELINE-005-5-picker.png",
+  "UJ-PIPELINE-005-5-swarm-alert.png",
+  "UJ-PIPELINE-005-5.png",
+  "UJ-PIPELINE-005-6-attach-t1.png",
+  "UJ-PIPELINE-005-6-editor.png",
+  "UJ-PIPELINE-005-6-picker.png",
+  "UJ-PIPELINE-005-6.png",
+  "UJ-PIPELINE-005-7.png",
+  "UJ-PIPELINE-005-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-0.png",
+  "UJ-PIPELINE-005-1-picker-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-1-picker-after.png",
+  "UJ-PIPELINE-005-1-picker-before.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-1-picker-before.png",
+  "UJ-PIPELINE-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-1.png",
+  "UJ-PIPELINE-005-2-thinking.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-2-thinking.png",
+  "UJ-PIPELINE-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-2.png",
+  "UJ-PIPELINE-005-3-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-3-picker.png",
+  "UJ-PIPELINE-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-3.png",
+  "UJ-PIPELINE-005-4-thinking.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-4-thinking.png",
+  "UJ-PIPELINE-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-4.png",
+  "UJ-PIPELINE-005-5-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-5-picker.png",
+  "UJ-PIPELINE-005-5-swarm-alert.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-5-swarm-alert.png",
+  "UJ-PIPELINE-005-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-5.png",
+  "UJ-PIPELINE-005-6-attach-t1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-6-attach-t1.png",
+  "UJ-PIPELINE-005-6-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-6-editor.png",
+  "UJ-PIPELINE-005-6-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-6-picker.png",
+  "UJ-PIPELINE-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-6.png",
+  "UJ-PIPELINE-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-7.png",
+  "UJ-PIPELINE-005-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-KNOWN.webm"
+ }
+}

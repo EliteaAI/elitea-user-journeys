@@ -1,0 +1,197 @@
+{
+ "spec": "specs/index/journeys/UJ-INDEX-003-search-index.js",
+ "run": "12101116",
+ "base": "https://demo.elitea.ai",
+ "project": "17",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures and build the index",
+   "ok": true,
+   "at": "091703",
+   "shot": "evidence/j3-0.png",
+   "ms": 24379
+  },
+  {
+   "n": "1",
+   "title": "Open index → Search",
+   "ok": true,
+   "at": "091727",
+   "shot": "evidence/j3-1.png",
+   "ms": 5578
+  },
+  {
+   "n": "2",
+   "title": "Pick Search Index, enter the query",
+   "ok": true,
+   "at": "091733",
+   "shot": "evidence/j3-2.png",
+   "ms": 8796
+  },
+  {
+   "n": "3",
+   "title": "Run the search",
+   "ok": true,
+   "at": "091741",
+   "shot": "evidence/j3-3.png",
+   "ms": 71599
+  },
+  {
+   "n": "4",
+   "title": "Control: marker of a never-indexed file",
+   "ok": true,
+   "at": "091853",
+   "shot": "evidence/j3-4.png",
+   "ms": 18548
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "upload statuses",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "0",
+   "name": "index built: 2 files indexed",
+   "ok": true,
+   "observed": "counter=\"0 / 2\""
+  },
+  {
+   "step": "1",
+   "name": "Run tab with a Query field is shown",
+   "ok": true,
+   "observed": "Query"
+  },
+  {
+   "step": "1",
+   "name": "search chat pane is shown",
+   "ok": true,
+   "observed": "Assistant Welcome! Configure search parameters and start searching the index less than a minute ago"
+  },
+  {
+   "step": "2",
+   "name": "tool input value",
+   "ok": true,
+   "info": true,
+   "observed": "search_index"
+  },
+  {
+   "step": "2",
+   "name": "tool Search Index is selected",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12101116 Configuration Indexes Save Cancel INDEXES qa5-j3-12101116 10.12.2026 0 / 2 1 qa5-j3-12101116 Schedule Reindex Delete Run "
+  },
+  {
+   "step": "2",
+   "name": "Cut Off 0.1 present",
+   "ok": true,
+   "observed": "Cut Off"
+  },
+  {
+   "step": "2",
+   "name": "Search Top 10 present",
+   "ok": true,
+   "observed": "Search Top"
+  },
+  {
+   "step": "2",
+   "name": "Filter parameter present",
+   "ok": true,
+   "observed": "Filter"
+  },
+  {
+   "step": "2",
+   "name": "stepback labels visible",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "3",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.6838822960853577 }, { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-"
+  },
+  {
+   "step": "3",
+   "name": "result contains Ref: IDX-1002",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+  },
+  {
+   "step": "3",
+   "name": "result names qa5-beta.md",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+  },
+  {
+   "step": "4",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.30059927701950073 } ] less than a minute ago"
+  },
+  {
+   "step": "4",
+   "name": "no hit for the file that was skipped (Ref: IDX-1003)",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-idx-tk-12101116": {
+   "kind": "toolkit",
+   "id": "21",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-INDEX-003",
+ "slug": "search-index",
+ "n": 3,
+ "title": "Search an index",
+ "priority": "1",
+ "area": "index",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "Sshchornyi",
+  "build": "not shown in the UI",
+  "report": "reports/index/2026-12-09-Sshchornyi.md",
+  "kind": "round",
+  "at": "2026-12-10T10:19Z"
+ },
+ "journey_doc": "journeys/index/UJ-INDEX-003-search-index.md",
+ "assets": [
+  "UJ-INDEX-003-0.png",
+  "UJ-INDEX-003-1.png",
+  "UJ-INDEX-003-2.png",
+  "UJ-INDEX-003-3.png",
+  "UJ-INDEX-003-4.png",
+  "UJ-INDEX-003-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-INDEX-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-0.png",
+  "UJ-INDEX-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-1.png",
+  "UJ-INDEX-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-2.png",
+  "UJ-INDEX-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-3.png",
+  "UJ-INDEX-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-4.png",
+  "UJ-INDEX-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-PASS.webm"
+ }
+}

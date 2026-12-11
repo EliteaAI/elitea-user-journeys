@@ -1,0 +1,137 @@
+{
+ "spec": "j8-build-with-ai.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "dialog \"Generate skill with AI\" with a description field, Cancel and Generate",
+   "cond": "await field('What should this skill do?', d).isVisible() && await d.getByRole('button', { name: 'Cancel', exact: true }).isVisible() && await d.getByRole('button', { name: 'Generate', exact: true }).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "generation does not start: a message asks to describe the skill (or Generate is disabled)",
+   "cond": "disabled || /describe/i.test(alert)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "no draft is shown",
+   "cond": "!(await textBtn('Use draft', d).isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "an error is shown in the dialog",
+   "cond": "/fail|error|unavailable/i.test(alert)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the prompt is kept",
+   "cond": "(await val(field('What should this skill do?', d))).includes(SEAL)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Generate can be pressed again",
+   "cond": "await d.getByRole('button', { name: 'Generate', exact: true }).isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the draft Name is the one asked for",
+   "cond": "name === GEN",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the draft Description is filled",
+   "cond": "desc.trim().length > 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the draft Instructions carry the Seal line",
+   "cond": "instr.includes(SEAL)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "no error from the failed try is still shown",
+   "cond": "!stale",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the New Skill form holds the draft name",
+   "cond": "name === GEN",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the New Skill form holds the edited Description",
+   "cond": "desc.includes(EDIT)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the skill page opens",
+   "cond": "!!skillId",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "it shows the name and the edited Description",
+   "cond": "(await val(field('Name'))) === GEN && (await val(field('Description'))).includes(EDIT)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the review proposes the new rule and the marker, with Apply",
+   "cond": "/Nothing to review/.test(t) && t.includes(AIEDIT) && await textBtn('Apply', d).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the editor holds the applied instructions",
+   "cond": "(await val(field('Instructions'))).includes(AIEDIT)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "after reload the Instructions keep the AI edit",
+   "cond": "instr.includes(AIEDIT) && /Nothing to review/.test(instr)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the skill form opens in this tab and remembers the agent to return to",
+   "cond": "!popup && /skills\\/create/.test(url) && /return_url|source_application|agent/i.test(url)",
+   "defect": "D1"
+  },
+  {
+   "step": "10",
+   "name": "back in the agent editor with the new skill attached",
+   "cond": "back && await page.getByText(AGENTGEN).first().isVisible().catch(() => false)",
+   "defect": "D1"
+  },
+  {
+   "step": "11",
+   "name": "the new skill is still attached after reopen",
+   "cond": "/^1\\//.test(counter.trim()) && await page.getByText(AGENTGEN).first().isVisible().catch(() => false)",
+   "defect": "D1"
+  },
+  {
+   "step": "12",
+   "name": "the skill from step 10 exists",
+   "cond": "!!agentSkillId",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "picked by hand, the agent shows it attached",
+   "cond": "/^1\\//.test(counter.trim()) && await page.getByText(AGENTGEN).first().isVisible()",
+   "defect": null
+  }
+ ]
+}

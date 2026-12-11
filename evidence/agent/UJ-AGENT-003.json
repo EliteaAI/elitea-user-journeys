@@ -1,0 +1,348 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-003-evaluate-analytics.js",
+ "run": "12092219",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent, dataset with 3 cases, pass/fail dimension",
+   "ok": true,
+   "at": "191948",
+   "shot": "evidence/j3-0.png",
+   "ms": 13319
+  },
+  {
+   "n": "1",
+   "title": "Open the agent → Evaluation tab → Datasets: the dataset is listed",
+   "ok": true,
+   "at": "192001",
+   "shot": "evidence/j3-1.png",
+   "ms": 8795
+  },
+  {
+   "n": "2",
+   "title": "Runs → pick the dataset and the dimension → Run evaluation: the run appears",
+   "ok": false,
+   "at": "192010",
+   "shot": "evidence/j3-2.png",
+   "ms": 56172
+  },
+  {
+   "n": "3",
+   "title": "Wait for completion: finished, 3 of 3 cases, a score",
+   "ok": true,
+   "at": "192106",
+   "shot": "evidence/j3-3.png",
+   "ms": 6287
+  },
+  {
+   "n": "4",
+   "title": "Open the run: the scorecard shows \"Overall … / 100\" and 3 per-case results",
+   "ok": true,
+   "at": "192113",
+   "shot": "evidence/j3-4.png",
+   "ms": 8813
+  },
+  {
+   "n": "5",
+   "title": "Look at the insight cards: Consumption (agent vs judge) and Efficiency (latency p50/p95)",
+   "ok": true,
+   "at": "192122",
+   "shot": "evidence/j3-5.png",
+   "ms": 6360
+  },
+  {
+   "n": "6",
+   "title": "The numbers are run-scoped: tokens > 0 and plausible for 3 short cases",
+   "ok": true,
+   "at": "192128",
+   "shot": "evidence/j3-6.png",
+   "ms": 6547
+  },
+  {
+   "n": "7",
+   "title": "Control run: case 3 now expects EVL-NOPE-9 → run again → lower score, compared with run 1",
+   "ok": true,
+   "at": "192134",
+   "shot": "evidence/j3-7.png",
+   "ms": 59306
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "20",
+    "21",
+    "22"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the dataset is listed with 3 cases",
+   "ok": true,
+   "observed": "qa5-eval-ds-12092219\n3 case(s)"
+  },
+  {
+   "step": "2",
+   "name": "the agent-only dimension is offered under \"Score against\"",
+   "ok": true,
+   "observed": "run-dimension-14"
+  },
+  {
+   "step": "2",
+   "name": "a run scored against an agent-only dimension starts",
+   "ok": false,
+   "observed": "dimension 14 is not in this project's library",
+   "defect": "D5"
+  },
+  {
+   "step": "2",
+   "name": "\"Run evaluation\" is enabled with a dataset and a dimension chosen",
+   "ok": true,
+   "observed": "runs\n\nHow a case runs\nScore against\nqa5-marker-12091528\nqa5-marker-12091535\nqa5-marker-12091828\nqa5-marker-12091914\nqa5-marker-12091927\nqa5-marker-12092219\nqa5-marker-agentonly-12092219\nRun evaluation"
+  },
+  {
+   "step": "2",
+   "name": "a new run row appears in Runs",
+   "ok": true,
+   "observed": "rows before 0, new 9; "
+  },
+  {
+   "step": "2",
+   "name": "the new run shows a status and progress",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "3",
+   "name": "the run finished",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "3",
+   "name": "3 of 3 cases done",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "3",
+   "name": "the row shows a score of 100",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "4",
+   "name": "the scorecard headline reads \"Overall 100 / 100\"",
+   "ok": true,
+   "observed": "Scorecard\n3 of 3 case(s)Overall 100 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used.\nConsumption\nAgent\n170 tokens\nnot priced\n3 call(s)\nJudge\n657 tokens\nnot priced\n3 call(s)\nTotal\n827 tokens\nnot priced\n6 call(s)\nMoney is an estimate at the cata"
+  },
+  {
+   "step": "4",
+   "name": "3 per-case results, each 100 / 100",
+   "ok": true,
+   "observed": "Case 20\n100 / 100\nThe agent's answer exactly matches the expected output text. | Case 21\n100 / 100\nThe agent's answer exactly matches the expected output text. | Case 22\n100 / 100\nThe agent's answer exactly matches the expected output text."
+  },
+  {
+   "step": "5",
+   "name": "no Analytics page with Costs/Tokens/Tools/Health tabs (parity difference, user decision)",
+   "ok": true,
+   "info": true,
+   "observed": "insight cards instead"
+  },
+  {
+   "step": "5",
+   "name": "the Consumption card is shown",
+   "ok": true,
+   "observed": "Consumption\nAgent\n170 tokens\nnot priced\n3 call(s)\nJudge\n657 tokens\nnot priced\n3 call(s)\nTotal\n827 tokens\nnot priced\n6 call(s)\nMoney is an estimate at the catalogue rate."
+  },
+  {
+   "step": "5",
+   "name": "Consumption shows Agent and Judge rows (not a gap message)",
+   "ok": true,
+   "observed": "Consumption\nAgent\n170 tokens\nnot priced\n3 call(s)\nJudge\n657 tokens\nnot priced\n3 call(s)\nTotal\n827 tokens\nnot priced\n6 call(s)\nMoney is an estimate at the catalogue rate."
+  },
+  {
+   "step": "5",
+   "name": "the Efficiency card is shown with Latency p50 and p95",
+   "ok": true,
+   "observed": "Efficiency\nLatency p50\n1.4 s\nLatency p95\n1.7 s\nTimeouts\n0\nTokens per case\n276\nCost per case\nnot priced"
+  },
+  {
+   "step": "6",
+   "name": "consumption total row",
+   "ok": true,
+   "info": true,
+   "observed": "Total\n827 tokens\nnot priced\n6 call(s)"
+  },
+  {
+   "step": "6",
+   "name": "consumption agent row",
+   "ok": true,
+   "info": true,
+   "observed": "Agent\n170 tokens\nnot priced\n3 call(s)"
+  },
+  {
+   "step": "6",
+   "name": "the total row has a token count above 0",
+   "ok": true,
+   "observed": "Total\n827 tokens\nnot priced\n6 call(s)"
+  },
+  {
+   "step": "6",
+   "name": "the token count fits a 3-case run (< 100,000), not a project-wide sum",
+   "ok": true,
+   "observed": "Total\n827 tokens\nnot priced\n6 call(s)"
+  },
+  {
+   "step": "7",
+   "name": "case 3 expectation changed (fixture data)",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "7",
+   "name": "\"Run evaluation\" is enabled with a dataset and a dimension chosen",
+   "ok": true,
+   "observed": "runs\n\nHow a case runs\nScore against\nqa5-marker-12091528\nqa5-marker-12091535\nqa5-marker-12091828\nqa5-marker-12091914\nqa5-marker-12091927\nqa5-marker-12092219\nqa5-marker-agentonly-12092219\nRun evaluation"
+  },
+  {
+   "step": "7",
+   "name": "a new run row appears in Runs",
+   "ok": true,
+   "observed": "rows before 1, new 10; "
+  },
+  {
+   "step": "7",
+   "name": "the control run finished 3 of 3",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "7",
+   "name": "the control run scores below 100 (the judge reads the reply)",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "7",
+   "name": "2 cases pass and 1 fails",
+   "ok": true,
+   "observed": "Case 20\n100 / 100\nThe agent's answer exactly matches the expected output text. | Case 21\n100 / 100\nThe agent's answer exactly matches the expected output text. | Case 22\n0 / 100\nThe agent's answer does not exactly match the expected output text."
+  },
+  {
+   "step": "7",
+   "name": "\"Compared with the previous run\" names run 1",
+   "ok": true,
+   "observed": "Compared with the previous run\nAgainst run 9 (one call per case, version 200, 2026-12-09)\nOverall score\n-33.3\nLatency p50\n-243 ms\nCost per case\nn/a\nqa5-marker-12092219: -33.3"
+  },
+  {
+   "step": "7",
+   "name": "the comparison shows a negative Overall score change",
+   "ok": true,
+   "observed": "Compared with the previous run\nAgainst run 9 (one call per case, version 200, 2026-12-09)\nOverall score\n-33.3\nLatency p50\n-243 ms\nCost per case\nn/a\nqa5-marker-12092219: -33.3"
+  }
+ ],
+ "defects": {
+  "D5": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evalbot-12092219": {
+   "kind": "agent",
+   "id": "188",
+   "versions": [
+    {
+     "name": "base",
+     "id": "200"
+    }
+   ]
+  },
+  "qa5-eval-ds-12092219": {
+   "kind": "dataset",
+   "id": "8",
+   "versions": []
+  },
+  "qa5-marker-12092219": {
+   "kind": "dimension",
+   "id": "13",
+   "versions": []
+  },
+  "qa5-marker-agentonly-12092219": {
+   "kind": "dimension",
+   "id": "14",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-003",
+ "slug": "evaluate-analytics",
+ "n": 3,
+ "title": "Prove quality: evaluate the agent and read the run's analytics",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@027bc175b, 2026-12-08)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-09T20:40Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-003-evaluate-analytics.md",
+ "assets": [
+  "UJ-AGENT-003-0.png",
+  "UJ-AGENT-003-1-datasets.png",
+  "UJ-AGENT-003-1.png",
+  "UJ-AGENT-003-2-agentonly.png",
+  "UJ-AGENT-003-2-form.png",
+  "UJ-AGENT-003-2-run.png",
+  "UJ-AGENT-003-2.png",
+  "UJ-AGENT-003-3-done.png",
+  "UJ-AGENT-003-3.png",
+  "UJ-AGENT-003-4-scorecard.png",
+  "UJ-AGENT-003-4.png",
+  "UJ-AGENT-003-5-insights.png",
+  "UJ-AGENT-003-5.png",
+  "UJ-AGENT-003-6-consumption.png",
+  "UJ-AGENT-003-6.png",
+  "UJ-AGENT-003-7-comparison.png",
+  "UJ-AGENT-003-7-form.png",
+  "UJ-AGENT-003-7.png",
+  "UJ-AGENT-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-0.png",
+  "UJ-AGENT-003-1-datasets.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-1-datasets.png",
+  "UJ-AGENT-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-1.png",
+  "UJ-AGENT-003-2-agentonly.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-2-agentonly.png",
+  "UJ-AGENT-003-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-2-form.png",
+  "UJ-AGENT-003-2-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-2-run.png",
+  "UJ-AGENT-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-2.png",
+  "UJ-AGENT-003-3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-3-done.png",
+  "UJ-AGENT-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-3.png",
+  "UJ-AGENT-003-4-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-4-scorecard.png",
+  "UJ-AGENT-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-4.png",
+  "UJ-AGENT-003-5-insights.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-5-insights.png",
+  "UJ-AGENT-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-5.png",
+  "UJ-AGENT-003-6-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-6-consumption.png",
+  "UJ-AGENT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-6.png",
+  "UJ-AGENT-003-7-comparison.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-7-comparison.png",
+  "UJ-AGENT-003-7-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-7-form.png",
+  "UJ-AGENT-003-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-7.png",
+  "UJ-AGENT-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-003-KNOWN.webm"
+ }
+}

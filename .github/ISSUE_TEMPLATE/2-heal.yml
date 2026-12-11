@@ -1,0 +1,27 @@
+name: Heal — repair one spec
+description: The UI moved and a journey's spec no longer finds a control. Repair the spec without changing what it checks.
+title: "[Heal] "
+labels: ["type:heal"]
+body:
+  - type: input
+    id: journey
+    attributes:
+      label: Journey
+      placeholder: UJ-SKILL-003
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - DEMO
+        - DEV
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What changed in the UI
+      description: Optional. A renamed button, a new dialog, a link to the run that broke.

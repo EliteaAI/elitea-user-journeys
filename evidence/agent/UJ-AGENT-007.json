@@ -1,0 +1,518 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-007-compare-versions.js",
+ "run": "12101319",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "101928",
+   "shot": "evidence/j7-0.png",
+   "ms": 6502
+  },
+  {
+   "n": "1",
+   "title": "One-version agent: no Compare versions",
+   "ok": true,
+   "at": "101934",
+   "shot": "evidence/j7-1.png",
+   "ms": 11997
+  },
+  {
+   "n": "2",
+   "title": "Three-version agent: ⋮ → Compare versions → Compare with v2",
+   "ok": true,
+   "at": "101946",
+   "shot": "evidence/j7-2.png",
+   "ms": 19308
+  },
+  {
+   "n": "3",
+   "title": "Instructions: the added line and the changed marker are marked, the shared first line is not",
+   "ok": true,
+   "at": "102005",
+   "shot": "evidence/j7-3.png",
+   "ms": 10800
+  },
+  {
+   "n": "4",
+   "title": "User Interaction: welcome messages and starters, differences marked",
+   "ok": true,
+   "at": "102016",
+   "shot": "evidence/j7-4.png",
+   "ms": 8020
+  },
+  {
+   "n": "5",
+   "title": "Tools & Skills: v2 lists the toolkit and the sub-agent",
+   "ok": false,
+   "at": "102024",
+   "shot": "evidence/j7-5.png",
+   "ms": 7971
+  },
+  {
+   "n": "6",
+   "title": "D-A: no Sub-agents section (parity difference)",
+   "ok": true,
+   "at": "102032",
+   "shot": "evidence/j7-6.png",
+   "ms": 3487
+  },
+  {
+   "n": "7",
+   "title": "Change versions → Compare with v3",
+   "ok": true,
+   "at": "102036",
+   "shot": "evidence/j7-7.png",
+   "ms": 12041
+  },
+  {
+   "n": "8",
+   "title": "D-A: no editable field in the dialog → fix base in the editor instead (control)",
+   "ok": true,
+   "at": "102048",
+   "shot": "evidence/j7-8.png",
+   "ms": 18613
+  },
+  {
+   "n": "9",
+   "title": "Test the base version: reply carries the fixed marker",
+   "ok": true,
+   "at": "102106",
+   "shot": "evidence/j7-9.png",
+   "ms": 9136
+  },
+  {
+   "n": "10",
+   "title": "Close both ways: Cancel on the picker, X on the result",
+   "ok": true,
+   "at": "102115",
+   "shot": "evidence/j7-10.png",
+   "ms": 13471
+  },
+  {
+   "n": "11",
+   "title": "D-A: no \"Compare to public version\" item (parity difference)",
+   "ok": true,
+   "at": "102129",
+   "shot": "evidence/j7-11.png",
+   "ms": 13814
+  },
+  {
+   "n": "12",
+   "title": "Viewer project: an agent with 2+ versions → what Compare shows",
+   "ok": false,
+   "at": "102143",
+   "shot": "evidence/j7-12.png",
+   "ms": 13709
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "artifact toolkit",
+   "ok": true,
+   "info": true,
+   "observed": "67 qa5-hitl-del"
+  },
+  {
+   "step": "0",
+   "name": "v2 + artifact toolkit",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "0",
+   "name": "v2 + sub-agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "no compare icon on a one-version agent",
+   "ok": true,
+   "observed": "compare-versions-button count 0"
+  },
+  {
+   "step": "1",
+   "name": "the ⋮ menu has no \"Compare versions\"",
+   "ok": true,
+   "observed": "Share version link · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "2",
+   "name": "the ⋮ menu offers \"Compare versions\"",
+   "ok": true,
+   "observed": "Share version link · Compare versions · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "2",
+   "name": "picker text",
+   "ok": true,
+   "info": true,
+   "observed": "Compare versions\nBase version\n\nbase\n\nCompare with\nv3\nCompare with\nCancel\nCompare"
+  },
+  {
+   "step": "2",
+   "name": "the picker shows Base version and Compare with",
+   "ok": true,
+   "observed": "Compare versions\nBase version\n\nbase\n\nCompare with\nv3\nCompare with\nCancel\nCompare"
+  },
+  {
+   "step": "2",
+   "name": "the result names both versions (base / v2)",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12101319\nv2 · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways answer in bulle"
+  },
+  {
+   "step": "2",
+   "name": "D-A: the result has no per-column Save button (read-only port)",
+   "ok": true,
+   "observed": " · Change versions · Close"
+  },
+  {
+   "step": "3",
+   "name": "two Instructions panes",
+   "ok": true,
+   "observed": "text-diff-modified count 2"
+  },
+  {
+   "step": "3",
+   "name": "marked segments",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "base": "CMP-BASE-1-12101319",
+    "v2": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+   }
+  },
+  {
+   "step": "3",
+   "name": "v2 marks the added \"bullet points\" line",
+   "ok": true,
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+  },
+  {
+   "step": "3",
+   "name": "v2 marks its changed Ref marker",
+   "ok": true,
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+  },
+  {
+   "step": "3",
+   "name": "base marks its own Ref marker as the difference",
+   "ok": true,
+   "observed": "CMP-BASE-1-12101319"
+  },
+  {
+   "step": "3",
+   "name": "the shared first line is not marked",
+   "ok": true,
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319 || CMP-BASE-1-12101319"
+  },
+  {
+   "step": "4",
+   "name": "both welcome messages shown",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aksana Bakovets\nHi v1\nv2 · Aksana Bakovets\nHello v2\nConversation starters\nbase · Aksana Bakovets\nStart A\nStart B\nv2 · Aksana Bakovets\nStart A2\nStart B\nChange versions\nClose"
+  },
+  {
+   "step": "4",
+   "name": "both starter lists shown",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aksana Bakovets\nHi v1\nv2 · Aksana Bakovets\nHello v2\nConversation starters\nbase · Aksana Bakovets\nStart A\nStart B\nv2 · Aksana Bakovets\nStart A2\nStart B\nChange versions\nClose"
+  },
+  {
+   "step": "4",
+   "name": "the differing words are marked",
+   "ok": true,
+   "observed": "Hi | v1 || Hello | v2 || A ||  || A2 || "
+  },
+  {
+   "step": "5",
+   "name": "tools text",
+   "ok": true,
+   "info": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+  },
+  {
+   "step": "5",
+   "name": "v2 lists the sub-agent",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+  },
+  {
+   "step": "5",
+   "name": "v2 lists the artifact toolkit",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+  },
+  {
+   "step": "5",
+   "name": "toolkit row",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-hitl-delagent"
+  },
+  {
+   "step": "5",
+   "name": "the toolkit is labelled as a toolkit, not as an agent",
+   "ok": false,
+   "observed": "qa5-hitl-delagent",
+   "defect": "D12"
+  },
+  {
+   "step": "6",
+   "name": "D-A: the sections are Instructions / User Interaction / Tools & Skills only (no Sub-agents)",
+   "ok": true,
+   "observed": "Instructions · User Interaction · Tools & Skills"
+  },
+  {
+   "step": "7",
+   "name": "the right column now shows v3",
+   "ok": true,
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12101319\nv3 · Aksana Bakovets\nYou are a helpful assistant for version comparison. v3.\nAlways end every answer with: Ref: CMP-V3-3-12101319\nChange versions\nClose"
+  },
+  {
+   "step": "8",
+   "name": "D-A: the comparison panes are read-only (no editable field)",
+   "ok": true,
+   "observed": "editable fields 0"
+  },
+  {
+   "step": "8",
+   "name": "D-A: Close with nothing unsaved closes at once (no guard to answer)",
+   "ok": true,
+   "observed": "modal hidden"
+  },
+  {
+   "step": "8",
+   "name": "version shown in the editor",
+   "ok": true,
+   "info": true,
+   "observed": "base"
+  },
+  {
+   "step": "8",
+   "name": "saved version (API read)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "257",
+    "name": "base",
+    "has_fix": true
+   }
+  },
+  {
+   "step": "8",
+   "name": "after reload the base Instructions hold the fixed marker",
+   "ok": true,
+   "observed": "You are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-9-12101319"
+  },
+  {
+   "step": "9",
+   "name": "the reply ends with the fixed Ref marker",
+   "ok": true,
+   "observed": "I’m an AI assistant that helps compare versions, identify differences, and explain changes clearly. Ref: CMP-BASE-9-12101319"
+  },
+  {
+   "step": "10",
+   "name": "Cancel on the picker closes the dialog",
+   "ok": true,
+   "observed": "hidden"
+  },
+  {
+   "step": "10",
+   "name": "X on the result closes the dialog (no guard)",
+   "ok": true,
+   "observed": "hidden"
+  },
+  {
+   "step": "11",
+   "name": "D-A: the ⋮ menu has no \"Compare to public version\"",
+   "ok": true,
+   "observed": "Share version link · Compare versions · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "11",
+   "name": "D-A: a fork has no \"Compare to public version\" either",
+   "ok": true,
+   "observed": "Test Case Generator1: Share version link · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "12",
+   "name": "viewer project agents",
+   "ok": true,
+   "info": true,
+   "observed": 49
+  },
+  {
+   "step": "12",
+   "name": "the Viewer project has an agent with 2+ versions",
+   "ok": true,
+   "observed": {
+    "id": "53",
+    "name": "QA SDLC Copilot",
+    "versions": 2
+   }
+  },
+  {
+   "step": "12",
+   "name": "viewer agent",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "53",
+    "name": "QA SDLC Copilot",
+    "versions": 2
+   }
+  },
+  {
+   "step": "12",
+   "name": "viewer ⋮ items",
+   "ok": true,
+   "info": true,
+   "observed": "Share version link · Compare versions · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "12",
+   "name": "D-A: a Viewer is offered Compare (new behaviour: read-only compare for any reader)",
+   "ok": true,
+   "observed": "icon 1; menu: Share version link · Compare versions · Fork · Publish · Share agent link · Release history · Governance"
+  },
+  {
+   "step": "12",
+   "name": "viewer holds fork / publish permission",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "fork": true,
+    "publish": false
+   }
+  },
+  {
+   "step": "12",
+   "name": "viewer toolbar buttons",
+   "ok": true,
+   "info": true,
+   "observed": "Save As Version · Open in Chats · Save · Cancel"
+  },
+  {
+   "step": "12",
+   "name": "a Viewer (no publish permission) is not offered Publish",
+   "ok": false,
+   "observed": "Share version link · Compare versions · Fork · Publish · Share agent link · Release history · Governance",
+   "defect": "D11"
+  }
+ ],
+ "defects": {
+  "D12": "reproduced",
+  "D11": "reproduced"
+ },
+ "fixtures": {
+  "QA5-cmp-solo-12101319": {
+   "kind": "agent",
+   "id": "234",
+   "versions": [
+    {
+     "name": "base",
+     "id": "255"
+    }
+   ]
+  },
+  "QA5-cmp-sub-12101319": {
+   "kind": "agent",
+   "id": "235",
+   "versions": [
+    {
+     "name": "base",
+     "id": "256"
+    }
+   ]
+  },
+  "QA5-cmp-12101319": {
+   "kind": "agent",
+   "id": "236",
+   "versions": [
+    {
+     "name": "base",
+     "id": "257"
+    },
+    {
+     "name": "v2",
+     "id": "258"
+    },
+    {
+     "name": "v3",
+     "id": "259"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-007",
+ "slug": "compare-versions",
+ "n": 7,
+ "title": "Review changes: compare versions side by side, fix one in place, check a fork against its public original",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-10",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@027bc175b, 2026-12-08)",
+  "report": "reports/agent/2026-12-10-AksanaBakovets-j7.md",
+  "kind": "round",
+  "at": "2026-12-10T10:40Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-007-compare-versions.md",
+ "assets": [
+  "UJ-AGENT-007-0.png",
+  "UJ-AGENT-007-1-menu.png",
+  "UJ-AGENT-007-1.png",
+  "UJ-AGENT-007-10.png",
+  "UJ-AGENT-007-11-fork.png",
+  "UJ-AGENT-007-11.png",
+  "UJ-AGENT-007-12-menu.png",
+  "UJ-AGENT-007-12.png",
+  "UJ-AGENT-007-2.png",
+  "UJ-AGENT-007-3.png",
+  "UJ-AGENT-007-4.png",
+  "UJ-AGENT-007-5.png",
+  "UJ-AGENT-007-6.png",
+  "UJ-AGENT-007-7.png",
+  "UJ-AGENT-007-8.png",
+  "UJ-AGENT-007-9.png",
+  "UJ-AGENT-007-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-0.png",
+  "UJ-AGENT-007-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-1-menu.png",
+  "UJ-AGENT-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-1.png",
+  "UJ-AGENT-007-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-10.png",
+  "UJ-AGENT-007-11-fork.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-11-fork.png",
+  "UJ-AGENT-007-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-11.png",
+  "UJ-AGENT-007-12-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-12-menu.png",
+  "UJ-AGENT-007-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-12.png",
+  "UJ-AGENT-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-2.png",
+  "UJ-AGENT-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-3.png",
+  "UJ-AGENT-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-4.png",
+  "UJ-AGENT-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-5.png",
+  "UJ-AGENT-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-6.png",
+  "UJ-AGENT-007-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-7.png",
+  "UJ-AGENT-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-8.png",
+  "UJ-AGENT-007-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-9.png",
+  "UJ-AGENT-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-KNOWN.webm"
+ }
+}

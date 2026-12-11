@@ -258,12 +258,12 @@
  "old_status": "DIFFERS",
  "report_verdict": "PASS with defects",
  "published": {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "build": "not exposed (code read at elitea-platform@152a0a25e, 2026-12-10)",
+  "report": "reports/agent/2026-12-11-AksanaBakovets-j17.md",
   "kind": "round",
-  "at": "2026-12-11T18:11Z"
+  "at": "2026-12-11T14:27Z"
  },
  "journey_doc": "journeys/agent/UJ-AGENT-017-edit-agent-with-history.md",
  "assets": [
@@ -279,7 +279,8 @@
   "UJ-AGENT-017-5-menu.png",
   "UJ-AGENT-017-5.png",
   "UJ-AGENT-017-6-modal.png",
-  "UJ-AGENT-017-6.png"
+  "UJ-AGENT-017-6.png",
+  "UJ-AGENT-017-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-0.png",
@@ -294,6 +295,7 @@
   "UJ-AGENT-017-5-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5-menu.png",
   "UJ-AGENT-017-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5.png",
   "UJ-AGENT-017-6-modal.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6-modal.png",
-  "UJ-AGENT-017-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6.png"
+  "UJ-AGENT-017-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6.png",
+  "UJ-AGENT-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-KNOWN.webm"
  }
 }

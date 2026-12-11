@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0046, 0066, 0069, 0080–0089, 0035 · auto 4793, 1887, 1951"
 written: "2026-12-09 AksanaBakovets"
-report: "reports/agent/2026-12-09-AksanaBakovets.md"
+report: "reports/agent/2026-12-09-AksanaBakovets-j2.md"
 ---
 
 # UJ-AGENT-002 — Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline

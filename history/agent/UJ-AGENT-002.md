@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) 
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-09 15:13 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12091747` | KNOWN | PASS with defects | D1, D2, D3 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
+| 2026-12-10 05:45 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092324` | KNOWN | PASS with defects | D1, D2, D3 | [report](../../reports/agent/2026-12-09-AksanaBakovets-j2.md) |

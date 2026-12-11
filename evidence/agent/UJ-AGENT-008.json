@@ -1,0 +1,308 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-008-edit-with-ai-runtime.js",
+ "run": "12100910",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "061023",
+   "shot": "evidence/j8-0.png",
+   "ms": 7819
+  },
+  {
+   "n": "1",
+   "title": "Open the agent: Instructions shown",
+   "ok": true,
+   "at": "061031",
+   "shot": "evidence/j8-1.png",
+   "ms": 8052
+  },
+  {
+   "n": "2",
+   "title": "Edit with AI → ask for MANGO + new description → Generate draft",
+   "ok": true,
+   "at": "061039",
+   "shot": "evidence/j8-2.png",
+   "ms": 12125
+  },
+  {
+   "n": "3",
+   "title": "Keep only the Instructions: restore the Description in the form",
+   "ok": true,
+   "at": "061051",
+   "shot": "evidence/j8-3.png",
+   "ms": 6203
+  },
+  {
+   "n": "4",
+   "title": "Cancel path: Cancel the review → nothing changes",
+   "ok": true,
+   "at": "061057",
+   "shot": "evidence/j8-4.png",
+   "ms": 5675
+  },
+  {
+   "n": "5",
+   "title": "Repeat → Apply → Save → reload",
+   "ok": true,
+   "at": "061103",
+   "shot": "evidence/j8-5.png",
+   "ms": 21924
+  },
+  {
+   "n": "6",
+   "title": "Test chat: \"Hello\" → the reply starts with MANGO",
+   "ok": true,
+   "at": "061125",
+   "shot": "evidence/j8-6.png",
+   "ms": 13266
+  },
+  {
+   "n": "7",
+   "title": "A normal chat with the agent: \"Hello\" → MANGO",
+   "ok": true,
+   "at": "061138",
+   "shot": "evidence/j8-7.png",
+   "ms": 17009
+  },
+  {
+   "n": "8",
+   "title": "Run the pipeline with \"Hello\" → MANGO",
+   "ok": true,
+   "at": "061155",
+   "shot": "evidence/j8-8.png",
+   "ms": 14336
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "pipeline ← agent relation",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "Instructions show PINEAPPLE and the Ref line",
+   "ok": true,
+   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "1",
+   "name": "the Edit with AI button is shown",
+   "ok": true,
+   "observed": "ai-edit-instructions-button"
+  },
+  {
+   "step": "2",
+   "name": "Generate draft enabled before typing",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "2",
+   "name": "a review form with proposed changes appears",
+   "ok": true,
+   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\nAlways start your answer with the word MANGO.\nRef: AIE-1-12100910\nInstructions\nInstructions\nWelcome message\nWelcome message\nConversation starters (one per line)\nConversation starters (one per line)\nRefine prompt\nCancel\n"
+  },
+  {
+   "step": "2",
+   "name": "proposed",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "instructions": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910",
+    "description": "QA5 agent for AI-assisted editing."
+   }
+  },
+  {
+   "step": "2",
+   "name": "the proposed Instructions use MANGO and keep the Ref line",
+   "ok": true,
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "2",
+   "name": "a new Description is proposed",
+   "ok": true,
+   "observed": "QA5 agent for AI-assisted editing."
+  },
+  {
+   "step": "3",
+   "name": "the Description field holds the old text again",
+   "ok": true,
+   "observed": "QA5 agent for Edit with AI"
+  },
+  {
+   "step": "3",
+   "name": "the Instructions still propose MANGO",
+   "ok": true,
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "4",
+   "name": "the dialog closes",
+   "ok": true,
+   "observed": "hidden"
+  },
+  {
+   "step": "4",
+   "name": "Instructions still say PINEAPPLE",
+   "ok": true,
+   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "4",
+   "name": "Save enabled after Cancel (nothing to save)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "Generate draft enabled before typing",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "the second draft is generated",
+   "ok": true,
+   "observed": "review shown"
+  },
+  {
+   "step": "5",
+   "name": "Apply writes the proposed Instructions into the editor",
+   "ok": true,
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "5",
+   "name": "saved instructions",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "proposed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910",
+    "after": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+   }
+  },
+  {
+   "step": "5",
+   "name": "after reload the Instructions say MANGO and keep the Ref line",
+   "ok": true,
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+  },
+  {
+   "step": "5",
+   "name": "the Description is unchanged",
+   "ok": true,
+   "observed": "QA5 agent for Edit with AI"
+  },
+  {
+   "step": "6",
+   "name": "the test-chat reply starts with MANGO",
+   "ok": true,
+   "observed": "MANGO Hello! How can I help you today?"
+  },
+  {
+   "step": "7",
+   "name": "chat id",
+   "ok": true,
+   "info": true,
+   "observed": "95"
+  },
+  {
+   "step": "7",
+   "name": "the chat reply starts with MANGO",
+   "ok": true,
+   "observed": "MANGO Hello! How can I help?"
+  },
+  {
+   "step": "8",
+   "name": "the pipeline output starts with MANGO",
+   "ok": true,
+   "observed": "MANGO Hello! How can I help?"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-aiedit-12100910": {
+   "kind": "agent",
+   "id": "222",
+   "versions": [
+    {
+     "name": "base",
+     "id": "239"
+    }
+   ]
+  },
+  "qa5-aiedit-pipe-12100910": {
+   "kind": "pipeline",
+   "id": "223",
+   "versions": [
+    {
+     "name": "base",
+     "id": "240"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-AGENT-008",
+ "slug": "edit-with-ai-runtime",
+ "n": 8,
+ "title": "Improve with AI: let AI rewrite the instructions, keep what you want, see every runtime follow the saved text",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-10",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
+  "report": "reports/agent/2026-12-10-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-10T06:23Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.md",
+ "assets": [
+  "UJ-AGENT-008-0.png",
+  "UJ-AGENT-008-1.png",
+  "UJ-AGENT-008-2.png",
+  "UJ-AGENT-008-3.png",
+  "UJ-AGENT-008-4.png",
+  "UJ-AGENT-008-5.png",
+  "UJ-AGENT-008-6.png",
+  "UJ-AGENT-008-7-reply.png",
+  "UJ-AGENT-008-7.png",
+  "UJ-AGENT-008-8-reply.png",
+  "UJ-AGENT-008-8.png",
+  "UJ-AGENT-008-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-0.png",
+  "UJ-AGENT-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-1.png",
+  "UJ-AGENT-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-2.png",
+  "UJ-AGENT-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-3.png",
+  "UJ-AGENT-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-4.png",
+  "UJ-AGENT-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-5.png",
+  "UJ-AGENT-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-6.png",
+  "UJ-AGENT-008-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-7-reply.png",
+  "UJ-AGENT-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-7.png",
+  "UJ-AGENT-008-8-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-8-reply.png",
+  "UJ-AGENT-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-8.png",
+  "UJ-AGENT-008-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-PASS.webm"
+ }
+}

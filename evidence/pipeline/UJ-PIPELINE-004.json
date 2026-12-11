@@ -1,0 +1,229 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-004-hitl-approve-edit-reject.js",
+ "run": "12091949",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixture (API)",
+   "ok": true,
+   "at": "141935",
+   "shot": "evidence/j4-0.png",
+   "ms": 5772
+  },
+  {
+   "n": "1",
+   "title": "Open the pipeline: the canvas shows the HITL node and its three routes",
+   "ok": true,
+   "at": "141941",
+   "shot": "evidence/j4-1.png",
+   "ms": 12168
+  },
+  {
+   "n": "2",
+   "title": "Run: the pipeline pauses and shows the review message with Approve, Edit and Reject",
+   "ok": true,
+   "at": "141953",
+   "shot": "evidence/j4-2.png",
+   "ms": 18562
+  },
+  {
+   "n": "3",
+   "title": "Approve: the Approved branch runs and the run completes",
+   "ok": true,
+   "at": "142012",
+   "shot": "evidence/j4-3.png",
+   "ms": 11962
+  },
+  {
+   "n": "4",
+   "title": "Edit: type feedback, submit, the Edited branch runs with the feedback",
+   "ok": true,
+   "at": "142024",
+   "shot": "evidence/j4-4.png",
+   "ms": 21690
+  },
+  {
+   "n": "5",
+   "title": "Reject: the Rejected branch runs and the run completes",
+   "ok": true,
+   "at": "142045",
+   "shot": "evidence/j4-5.png",
+   "ms": 17748
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "editor opened without edits; leave-page dialogs so far",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "1",
+   "name": "canvas shows Review, Approved, Edited, Rejected plus the End node",
+   "ok": true,
+   "observed": [
+    "End",
+    "Review\nHuman-in-the-loop\nEntrypoint",
+    "Approved\nLLM",
+    "Edited\nLLM",
+    "Rejected\nLLM"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the Review node is a human-in-the-loop node",
+   "ok": true,
+   "observed": "review\nhuman-in-the-loop\nentrypoint"
+  },
+  {
+   "step": "1",
+   "name": "Review is connected to all three routes (>=3 edges)",
+   "ok": true,
+   "observed": 6
+  },
+  {
+   "step": "2",
+   "name": "leave-page dialogs seen after leaving the editor",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "2",
+   "name": "the pause card shows the templated message",
+   "ok": true,
+   "observed": "Review: Refund order 1042 for 30 EUR\n\nApprove\nEdit\nReject"
+  },
+  {
+   "step": "2",
+   "name": "Approve button is offered",
+   "ok": true,
+   "observed": "approve"
+  },
+  {
+   "step": "2",
+   "name": "Edit button is offered",
+   "ok": true,
+   "observed": "edit"
+  },
+  {
+   "step": "2",
+   "name": "Reject button is offered",
+   "ok": true,
+   "observed": "reject"
+  },
+  {
+   "step": "2",
+   "name": "no branch has answered yet (no marker before the decision)",
+   "ok": true,
+   "observed": "paused"
+  },
+  {
+   "step": "3",
+   "name": "reply carries the Approve marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
+  },
+  {
+   "step": "3",
+   "name": "reply carries no Edit or Reject marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
+  },
+  {
+   "step": "4",
+   "name": "reply carries the Edit marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+  },
+  {
+   "step": "4",
+   "name": "reply repeats the reviewer text: the edit was captured in reviewer_feedback",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+  },
+  {
+   "step": "4",
+   "name": "reply carries no Approve or Reject marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+  },
+  {
+   "step": "5",
+   "name": "reply carries the Reject marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
+  },
+  {
+   "step": "5",
+   "name": "reply carries no Approve or Edit marker",
+   "ok": true,
+   "observed": "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-pj4-hitl-12091949": {
+   "kind": "pipeline",
+   "id": "10",
+   "versions": [
+    {
+     "name": "base",
+     "id": "10"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-PIPELINE-004",
+ "slug": "hitl-approve-edit-reject",
+ "n": 4,
+ "title": "Pause for a human: HITL approve / edit / reject",
+ "priority": "1",
+ "area": "pipeline",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL (PASS with 1 Low defect)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-10T15:10Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-004-hitl-approve-edit-reject.md",
+ "assets": [
+  "UJ-PIPELINE-004-0.png",
+  "UJ-PIPELINE-004-1.png",
+  "UJ-PIPELINE-004-2.png",
+  "UJ-PIPELINE-004-3-reply.png",
+  "UJ-PIPELINE-004-3.png",
+  "UJ-PIPELINE-004-4-reply.png",
+  "UJ-PIPELINE-004-4.png",
+  "UJ-PIPELINE-004-5-reply.png",
+  "UJ-PIPELINE-004-5.png",
+  "UJ-PIPELINE-004-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-0.png",
+  "UJ-PIPELINE-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-1.png",
+  "UJ-PIPELINE-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-2.png",
+  "UJ-PIPELINE-004-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-3-reply.png",
+  "UJ-PIPELINE-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-3.png",
+  "UJ-PIPELINE-004-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4-reply.png",
+  "UJ-PIPELINE-004-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4.png",
+  "UJ-PIPELINE-004-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5-reply.png",
+  "UJ-PIPELINE-004-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5.png",
+  "UJ-PIPELINE-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-PASS.webm"
+ }
+}

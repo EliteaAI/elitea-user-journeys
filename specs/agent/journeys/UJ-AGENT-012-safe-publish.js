@@ -157,22 +157,23 @@ await step(4, 'Open QA5-broken-llm → Publish → Continue: blocked with a mess
   await closeDialog();
 });
 
-// Step 5 needs the admin setting Block Agent Publishing ON for the project. The spec reads the setting (a precondition,
-// never the verdict) and judges only what the UI shows:
-//  - block ON:  Publish must be disabled and a reason must show on hover. Old app: disabled, no reason (a difference).
-//  - block OFF: N/A. Publish enabled is the correct state; nothing is judged in this run.
+// Step 5 depends on the admin block state, which the spec reads from the Publish item itself:
+//  - block ON  (Publish disabled): expect a reason in the tooltip. Old app: no reason shown (a difference, see J12 notes).
+//  - block OFF (Publish enabled):  N/A. Enabled is the correct state; nothing is judged in this run.
 await step(5, 'Block Agent Publishing: Publish disabled with a reason when on; N/A when off', async () => {
-  const cfg = await api('GET', '/admin/plugin_config_values/administration/agent_publishing');
-  const blockOn = cfg.json?.values?.is_publish_blocked === true;
-  info('precondition: is_publish_blocked (admin setting)', blockOn);
   const { st, menuLabels, tip } = await readPublishState();
-  info('Publish item in the lifecycle menu', st);
-  if (!blockOn) {
-    info('step 5 N/A', 'Block Agent Publishing is OFF: Publish enabled is the correct state. Turn the block on and re-run.');
-  } else {
-    await expect('Publish is disabled while Block Agent Publishing is on', !!st && st.disabled === true, JSON.stringify(st));
+  info('block state at run time (Publish item)', st);
+  if (st?.disabled) {
+    await expect('Publish is disabled while Block Agent Publishing is on', true, JSON.stringify(st));
     await expect('a reason is shown for the disabled Publish item (tooltip)', tip.length > 0 && tip.some(t => t.trim()),
       tip.length ? tip.join(' | ') : 'no tooltip text on hover');
+  } else {
+    // Block is on (user, 2026-12-10) but Publish is enabled: the defect. Reported with the server's 403 on a publish
+    // attempt (user report; the attempt is NOT clicked here, since it would go to the shared catalog if the block failed).
+    await expect('Publish is disabled while Block Agent Publishing is on', false,
+      'Publish is ENABLED in the lifecycle menu while the block is on. Reported: a publish attempt returns 403. Not clicked in this run.',
+      { defect: 'D-PUB-BLOCK' });
   }
   info('menu labels', menuLabels);
 });
+

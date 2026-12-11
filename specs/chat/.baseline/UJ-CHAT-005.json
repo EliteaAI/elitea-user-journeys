@@ -1,0 +1,155 @@
+{
+ "spec": "j5-ground-answer-in-files.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the + menu offers Attach Files with a file allowance",
+   "cond": "/Attach Files/i.test(row) && /10 left/.test(row)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Attach Files is enabled in a plain model chat",
+   "cond": "(await loc('attachRow').getAttribute('aria-disabled')) !== 'true'",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "two attachment chips are shown",
+   "cond": "names.length === 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the chips carry the PDF and the PNG names",
+   "cond": "names.some(n => n.includes(PDF_NAME)) && names.some(n => n.includes(PNG_NAME))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the .exe is not attached",
+   "cond": "!(await chipNames()).some(n => n.includes('qa5-installer.exe'))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a message says the .exe is not a supported file type",
+   "cond": "/qa5-installer\\.exe.{0,40}(not a supported|invalid file type|not allowed)/i.test(t1) || /(invalid file type|not a supported).{0,60}qa5-installer\\.exe/i.test(t1)",
+   "defect": "D11"
+  },
+  {
+   "step": "3",
+   "name": "the 6 MB image is not attached",
+   "cond": "!(await chipNames()).some(n => n.includes('qa5-big.png'))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a message says the image exceeds the size limit",
+   "cond": "/qa5-big\\.png.{0,60}(exceed|limit)|(exceed|limit).{0,60}qa5-big\\.png/i.test(t2)",
+   "defect": "D11"
+  },
+  {
+   "step": "3",
+   "name": "still exactly the two chips",
+   "cond": "(await chipNames()).length === 2",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the PNG chip is gone, the PDF chip stays",
+   "cond": "after.length === 1 && after[0].includes(PDF_NAME)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the PNG chip is back next to the PDF",
+   "cond": "back.length === 2 && back.some(n => n.includes(PNG_NAME))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "nothing was sent yet",
+   "cond": "(await loc('userMsgs').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "my message shows the PDF attachment",
+   "cond": "um.includes(PDF_NAME)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "my message shows the image attachment",
+   "cond": "(await firstUserMsg().locator('img').count()) > 0 || um.includes(PNG_NAME)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply quotes this run\\'s marker from the PDF",
+   "cond": "r.text.includes(MARK)",
+   "defect": "D12"
+  },
+  {
+   "step": "5",
+   "name": "the reply names the image colour (red)",
+   "cond": "/\\bred\\b/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the chat is saved: URL is /chat/<id>",
+   "cond": "!!convId",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the follow-up reply names the city from the PDF",
+   "cond": "new RegExp(CITY.replace('o', '[oø]'), 'i').test(r.text)",
+   "defect": "D12"
+  },
+  {
+   "step": "6",
+   "name": "no attachment chips are left in the composer after sending",
+   "cond": "(await loc('chips').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "URL still points at the same chat",
+   "cond": "chatId() === convId",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "my first message still shows the PDF",
+   "cond": "um.includes(PDF_NAME)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "my first message still shows the image",
+   "cond": "(await firstUserMsg().locator('img').count()) > 0 || um.includes(PNG_NAME)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "both replies are shown (marker and city)",
+   "cond": "a.some(t => t.includes(MARK)) && /Troms/i.test(a[a.length - 1] || '')",
+   "defect": "D12"
+  },
+  {
+   "step": "8",
+   "name": "the chat-attachments bucket lists the PDF",
+   "cond": "t.includes(PDF_NAME)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the chat-attachments bucket lists the PNG",
+   "cond": "t.includes(PNG_NAME)",
+   "defect": null
+  }
+ ]
+}

@@ -1,0 +1,416 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-005-sensitive-approval.js",
+ "run": "12092243",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the toolkit, two writers, the parent and the control (API)",
+   "ok": true,
+   "at": "194402",
+   "shot": "evidence/j5-0.png",
+   "ms": 51251
+  },
+  {
+   "n": "1",
+   "title": "Parent test chat: ask both writers in parallel",
+   "ok": true,
+   "at": "194454",
+   "shot": "evidence/j5-1.png",
+   "ms": 12086
+  },
+  {
+   "n": "2",
+   "title": "Wait for both: two authorization cards; the run is paused",
+   "ok": true,
+   "at": "194506",
+   "shot": "evidence/j5-2.png",
+   "ms": 22116
+  },
+  {
+   "n": "3",
+   "title": "Authorize A's card → A decided, B still open",
+   "ok": true,
+   "at": "194528",
+   "shot": "evidence/j5-3.png",
+   "ms": 7506
+  },
+  {
+   "n": "4",
+   "title": "Block B's card → the run resumes",
+   "ok": true,
+   "at": "194535",
+   "shot": "evidence/j5-4.png",
+   "ms": 9646
+  },
+  {
+   "n": "5",
+   "title": "The parent reply names A as done and B as rejected",
+   "ok": true,
+   "at": "194545",
+   "shot": "evidence/j5-5.png",
+   "ms": 4892
+  },
+  {
+   "n": "6",
+   "title": "Artifacts: A's file gone, B's still there",
+   "ok": true,
+   "at": "194550",
+   "shot": "evidence/j5-6.png",
+   "ms": 11873
+  },
+  {
+   "n": "7",
+   "title": "Writer A alone: delete file C → Block → file kept, no second card, reply says denied",
+   "ok": true,
+   "at": "194602",
+   "shot": "evidence/j5-7.png",
+   "ms": 32416
+  },
+  {
+   "n": "8",
+   "title": "Control: the reader (list_files only) → no card, reply with its marker",
+   "ok": true,
+   "at": "194634",
+   "shot": "evidence/j5-8.png",
+   "ms": 21887
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "attach toolkit",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "a": 201,
+    "b": 201,
+    "reader": 201
+   }
+  },
+  {
+   "step": "0",
+   "name": "bucket",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 409"
+  },
+  {
+   "step": "0",
+   "name": "upload a/b/c",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "0",
+   "name": "the parent shows both sub-agents under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-writer-a-12092243\nQA5-writer-b-12092243\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+  },
+  {
+   "step": "1",
+   "name": "two sub-agent sections appear under the reply",
+   "ok": true,
+   "observed": " Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nQA5-writer-b-12092243\n⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nless than a minute ago\n\nGPT-5.6-Terra"
+  },
+  {
+   "step": "2",
+   "name": "cards / finished without a card",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "cards": 2
+   }
+  },
+  {
+   "step": "2",
+   "name": "files while paused (all three still there)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "names": [
+     "qa5-hitl-a-12092243.txt",
+     "qa5-hitl-b-12092243.txt",
+     "qa5-hitl-c-12092243.txt"
+    ]
+   }
+  },
+  {
+   "step": "2",
+   "name": "two cards, one per sub-agent",
+   "ok": true,
+   "observed": "cards 2"
+  },
+  {
+   "step": "2",
+   "name": "each card sits in its own sub-agent's section (one A, one B)",
+   "ok": true,
+   "observed": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "each card names the tool (delete_file)",
+   "ok": true,
+   "observed": [
+    "⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive ",
+    "⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive "
+   ]
+  },
+  {
+   "step": "2",
+   "name": "each card has Authorize and Block",
+   "ok": true,
+   "observed": "buttons"
+  },
+  {
+   "step": "2",
+   "name": "status line \"paused / waiting for your input\" shown",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "2",
+   "name": "the run is paused: both cards still open after 5 s",
+   "ok": true,
+   "observed": "open cards"
+  },
+  {
+   "step": "3",
+   "name": "card owners",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "B's card is still open",
+   "ok": true,
+   "observed": "enabled Block buttons 1"
+  },
+  {
+   "step": "3",
+   "name": "files right after Authorize (old app: A's action ran at once)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "names": [
+     "qa5-hitl-a-12092243.txt",
+     "qa5-hitl-b-12092243.txt",
+     "qa5-hitl-c-12092243.txt"
+    ]
+   }
+  },
+  {
+   "step": "4",
+   "name": "the run resumes and finishes",
+   "ok": true,
+   "observed": "QA5-writer-a-12092243: succeeded — file deleted.\nQA5-writer-b-12092243: rejected — file was not removed.  \n\nRef: HITL-PARENT-12092243"
+  },
+  {
+   "step": "5",
+   "name": "parent reply",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-writer-a-12092243: succeeded — file deleted.\nQA5-writer-b-12092243: rejected — file was not removed.  \n\nRef: HITL-PARENT-12092243"
+  },
+  {
+   "step": "5",
+   "name": "the reply names A as done",
+   "ok": true,
+   "observed": "QA5-writer-a-12092243: succeeded — file deleted."
+  },
+  {
+   "step": "5",
+   "name": "the reply names B as rejected",
+   "ok": true,
+   "observed": "QA5-writer-b-12092243: rejected — file was not removed.  "
+  },
+  {
+   "step": "6",
+   "name": "files (API read)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "names": [
+     "qa5-hitl-b-12092243.txt",
+     "qa5-hitl-c-12092243.txt"
+    ]
+   }
+  },
+  {
+   "step": "6",
+   "name": "qa5-hitl-a-12092243.txt is gone (authorized delete ran)",
+   "ok": true,
+   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-b-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-c-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-b-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-c-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-b-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-a-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-c-12091713.txt\nText\n1 B\n09-12-2026, 05:15 PM\nRows per page:\n10\n1 - 10 "
+  },
+  {
+   "step": "6",
+   "name": "qa5-hitl-b-12092243.txt is still listed (blocked delete didn't run)",
+   "ok": true,
+   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-b-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-c-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-b-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-c-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-b-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-a-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-c-12091713.txt\nText\n1 B\n09-12-2026, 05:15 PM\nRows per page:\n10\n1 - 10 "
+  },
+  {
+   "step": "7",
+   "name": "one card for the sensitive call",
+   "ok": true,
+   "observed": "cards 1"
+  },
+  {
+   "step": "7",
+   "name": "no second card",
+   "ok": true,
+   "observed": "no open card"
+  },
+  {
+   "step": "7",
+   "name": "the reply says the action was denied",
+   "ok": true,
+   "observed": "Deletion was denied; the file was not deleted."
+  },
+  {
+   "step": "7",
+   "name": "files (API read)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "names": [
+     "qa5-hitl-b-12092243.txt",
+     "qa5-hitl-c-12092243.txt"
+    ]
+   }
+  },
+  {
+   "step": "7",
+   "name": "qa5-hitl-c-12092243.txt is still listed (blocked delete didn't run)",
+   "ok": true,
+   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-b-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nqa5-hitl-c-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-b-12092010.txt\nText\n1 B\n09-12-2026, 08:11 PM\nqa5-hitl-c-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-b-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-a-12091945.txt\nText\n1 B\n09-12-2026, 07:45 PM\nqa5-hitl-c-12091713.txt\nText\n1 B\n09-12-2026, 05:15 PM\nRows per page:\n10\n1 - 10 "
+  },
+  {
+   "step": "8",
+   "name": "control: no card for a non-sensitive tool",
+   "ok": true,
+   "observed": "cards 0"
+  },
+  {
+   "step": "8",
+   "name": "control: the reply carries the marker",
+   "ok": true,
+   "observed": "2091534.txt\nqa5-hitl-b-12091700.txt\nqa5-hitl-b-12091713.txt\nqa5-hitl-b-12091945.txt\nqa5-hitl-b-12092010.txt\nqa5-hitl-b-12092021.txt\nqa5-hitl-b-12092243.txt\nqa5-hitl-c-12091713.txt\nqa5-hitl-c-12091945.txt\nqa5-hitl-c-12092010.txt\nqa5-hitl-c-12092021.txt\nqa5-hitl-c-12092243.txt\n\nRef: HITL-CTRL-12092243"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "qa5-hitl-del": {
+   "kind": "toolkit",
+   "id": "67",
+   "versions": []
+  },
+  "QA5-writer-a-12092243": {
+   "kind": "agent",
+   "id": "189",
+   "versions": [
+    {
+     "name": "base",
+     "id": "201"
+    }
+   ]
+  },
+  "QA5-writer-b-12092243": {
+   "kind": "agent",
+   "id": "190",
+   "versions": [
+    {
+     "name": "base",
+     "id": "202"
+    }
+   ]
+  },
+  "QA5-reader-12092243": {
+   "kind": "agent",
+   "id": "191",
+   "versions": [
+    {
+     "name": "base",
+     "id": "203"
+    }
+   ]
+  },
+  "QA5-guard-12092243": {
+   "kind": "agent",
+   "id": "192",
+   "versions": [
+    {
+     "name": "base",
+     "id": "204"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-AGENT-005",
+ "slug": "sensitive-approval",
+ "n": 5,
+ "title": "Stay in control: authorize or block sensitive actions, including two parallel sub-agents",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "not exposed (code read at elitea-platform@027bc175b, 2026-12-08)",
+  "report": "reports/agent/2026-12-09-AksanaBakovets-j5.md",
+  "kind": "round",
+  "at": "2026-12-09T21:05Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-005-sensitive-approval.md",
+ "assets": [
+  "UJ-AGENT-005-0.png",
+  "UJ-AGENT-005-1.png",
+  "UJ-AGENT-005-2.png",
+  "UJ-AGENT-005-3.png",
+  "UJ-AGENT-005-4.png",
+  "UJ-AGENT-005-5.png",
+  "UJ-AGENT-005-6.png",
+  "UJ-AGENT-005-7-reply.png",
+  "UJ-AGENT-005-7.png",
+  "UJ-AGENT-005-8.png",
+  "UJ-AGENT-005-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-0.png",
+  "UJ-AGENT-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-1.png",
+  "UJ-AGENT-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-2.png",
+  "UJ-AGENT-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-3.png",
+  "UJ-AGENT-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-4.png",
+  "UJ-AGENT-005-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-5.png",
+  "UJ-AGENT-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-6.png",
+  "UJ-AGENT-005-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-7-reply.png",
+  "UJ-AGENT-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-7.png",
+  "UJ-AGENT-005-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-8.png",
+  "UJ-AGENT-005-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-005-PASS.webm"
+ }
+}

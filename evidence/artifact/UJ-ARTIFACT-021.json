@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12091018",
+ "run": "12111722",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -8,82 +8,82 @@
   {
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
-   "ok": false,
-   "at": "071802",
-   "shot": "evidence/j21-0.png",
-   "ms": 25631
+   "ok": true,
+   "at": "142250",
+   "shot": "evidence/UJ-ARTIFACT-021-0.png",
+   "ms": 24637
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": false,
-   "at": "071828",
-   "shot": "evidence/j21-1.png",
-   "ms": 48376
+   "at": "142315",
+   "shot": "evidence/UJ-ARTIFACT-021-1.png",
+   "ms": 48312
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "071916",
-   "shot": "evidence/j21-2.png",
-   "ms": 25004
+   "at": "142403",
+   "shot": "evidence/UJ-ARTIFACT-021-2.png",
+   "ms": 25050
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
    "ok": false,
-   "at": "071941",
-   "shot": "evidence/j21-3.png",
-   "ms": 25026
+   "at": "142428",
+   "shot": "evidence/UJ-ARTIFACT-021-3.png",
+   "ms": 25049
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
    "ok": false,
-   "at": "072006",
-   "shot": "evidence/j21-4.png",
-   "ms": 326781
+   "at": "142453",
+   "shot": "evidence/UJ-ARTIFACT-021-4.png",
+   "ms": 338052
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
-   "ok": true,
-   "at": "072533",
-   "shot": "evidence/j21-5.png",
-   "ms": 1859
+   "ok": false,
+   "at": "143031",
+   "shot": "evidence/UJ-ARTIFACT-021-5.png",
+   "ms": 13451
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "072535",
-   "shot": "evidence/j21-6.png",
-   "ms": 117921
+   "at": "143045",
+   "shot": "evidence/UJ-ARTIFACT-021-6.png",
+   "ms": 129600
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "072733",
-   "shot": "evidence/j21-7.png",
-   "ms": 25081
+   "at": "143254",
+   "shot": "evidence/UJ-ARTIFACT-021-7.png",
+   "ms": 25099
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": false,
-   "at": "072758",
-   "shot": "evidence/j21-8.png",
-   "ms": 67075
+   "at": "143319",
+   "shot": "evidence/UJ-ARTIFACT-021-8.png",
+   "ms": 67025
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "072905",
-   "shot": "evidence/j21-9.png",
-   "ms": 53418
+   "at": "143426",
+   "shot": "evidence/UJ-ARTIFACT-021-9.png",
+   "ms": 53481
   }
  ],
  "checks": [
@@ -96,22 +96,22 @@
   {
    "step": "0",
    "name": "the server stores a.html",
-   "ok": false,
-   "observed": "a.html:403",
+   "ok": true,
+   "observed": "stored",
    "defect": "D7"
   },
   {
    "step": "0",
    "name": "the server stores a.xml",
-   "ok": false,
-   "observed": "a.xml:403",
+   "ok": true,
+   "observed": "stored",
    "defect": "D7"
   },
   {
    "step": "0",
    "name": "the server stores a.svg",
-   "ok": false,
-   "observed": "a.svg:403",
+   "ok": true,
+   "observed": "stored",
    "defect": "D7"
   },
   {
@@ -808,17 +808,42 @@
   },
   {
    "step": "4",
-   "name": "a.xml was refused by the server",
+   "name": "a.xml: the Type column says \"XML\"",
+   "ok": true,
+   "observed": "XML"
+  },
+  {
+   "step": "4",
+   "name": "a.xml observed",
    "ok": true,
    "info": true,
-   "observed": "a.xml:403"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "4",
+   "name": "a.xml: the source in an editor",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
   },
   {
    "step": "5",
-   "name": "a.html was refused by the server",
+   "name": "a.html: the Type column says \"HTML\"",
+   "ok": true,
+   "observed": "HTML"
+  },
+  {
+   "step": "5",
+   "name": "a.html observed",
    "ok": true,
    "info": true,
-   "observed": "a.html:403"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "5",
+   "name": "a.html: a rendered view with two modes",
+   "ok": false,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}",
+   "defect": "D1"
   },
   {
    "step": "6",
@@ -1012,10 +1037,22 @@
   },
   {
    "step": "6",
-   "name": "a.svg was refused by the server",
+   "name": "a.svg: the Type column says \"SVG\"",
+   "ok": true,
+   "observed": "SVG"
+  },
+  {
+   "step": "6",
+   "name": "a.svg observed",
    "ok": true,
    "info": true,
-   "observed": "a.svg:403"
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+  },
+  {
+   "step": "6",
+   "name": "a.svg: the picture",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":1,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
   },
   {
    "step": "7",
@@ -1363,28 +1400,18 @@
   }
  ],
  "defects": {
-  "D7": "reproduced",
+  "D7": "not reproduced",
   "D17": "reproduced",
   "D4": "reproduced",
   "D18": "reproduced",
+  "D1": "reproduced",
   "D16": "reproduced",
   "D15": "reproduced"
  },
  "fixtures": {},
  "watched": {},
  "server_errors": [],
- "req_failed": [
-  {
-   "at": "072329",
-   "err": "net::ERR_NETWORK_CHANGED",
-   "url": "/api/v2/events/prompt_lib/35"
-  },
-  {
-   "at": "072329",
-   "err": "net::ERR_NETWORK_CHANGED",
-   "url": "/api/v2/notifications/events/prompt_lib/35"
-  }
- ],
+ "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
  "verdict": "KNOWN",
@@ -1396,15 +1423,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D4, D7, D15, D16, D17, D18)",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-09T07:37Z"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-11-1442-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-11T14:42Z",
+  "reason": "regression",
+  "note": "Cloudflare WAF no longer refuses HTML tags and PNGs on demo (2026-12-11); HTML with a script is still refused. a.html still has no rendered mode (D1). Frames are clipped: no sidebar, name, project or other buckets."
+ },
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",
   "UJ-ARTIFACT-021-0.png",
@@ -1439,6 +1468,7 @@
   "UJ-ARTIFACT-021-g-a_docx.png",
   "UJ-ARTIFACT-021-g-a_gif.png",
   "UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_html.png",
   "UJ-ARTIFACT-021-g-a_ico.png",
   "UJ-ARTIFACT-021-g-a_ini.png",
   "UJ-ARTIFACT-021-g-a_java.png",
@@ -1459,12 +1489,14 @@
   "UJ-ARTIFACT-021-g-a_rst.png",
   "UJ-ARTIFACT-021-g-a_sh.png",
   "UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_svg.png",
   "UJ-ARTIFACT-021-g-a_tiff.png",
   "UJ-ARTIFACT-021-g-a_toml.png",
   "UJ-ARTIFACT-021-g-a_ts.png",
   "UJ-ARTIFACT-021-g-a_tsv.png",
   "UJ-ARTIFACT-021-g-a_txt.png",
   "UJ-ARTIFACT-021-g-a_webp.png",
+  "UJ-ARTIFACT-021-g-a_xml.png",
   "UJ-ARTIFACT-021-g-a_yaml.png",
   "UJ-ARTIFACT-021-g-big_docx.png",
   "UJ-ARTIFACT-021-g-my_notes_v2_md.png"
@@ -1503,6 +1535,7 @@
   "UJ-ARTIFACT-021-g-a_docx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_docx.png",
   "UJ-ARTIFACT-021-g-a_gif.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_gif.png",
   "UJ-ARTIFACT-021-g-a_go.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_go.png",
+  "UJ-ARTIFACT-021-g-a_html.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_html.png",
   "UJ-ARTIFACT-021-g-a_ico.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ico.png",
   "UJ-ARTIFACT-021-g-a_ini.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ini.png",
   "UJ-ARTIFACT-021-g-a_java.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_java.png",
@@ -1523,12 +1556,14 @@
   "UJ-ARTIFACT-021-g-a_rst.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_rst.png",
   "UJ-ARTIFACT-021-g-a_sh.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sh.png",
   "UJ-ARTIFACT-021-g-a_sql.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_sql.png",
+  "UJ-ARTIFACT-021-g-a_svg.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_svg.png",
   "UJ-ARTIFACT-021-g-a_tiff.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_tiff.png",
   "UJ-ARTIFACT-021-g-a_toml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_toml.png",
   "UJ-ARTIFACT-021-g-a_ts.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_ts.png",
   "UJ-ARTIFACT-021-g-a_tsv.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_tsv.png",
   "UJ-ARTIFACT-021-g-a_txt.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_txt.png",
   "UJ-ARTIFACT-021-g-a_webp.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_webp.png",
+  "UJ-ARTIFACT-021-g-a_xml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_xml.png",
   "UJ-ARTIFACT-021-g-a_yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-a_yaml.png",
   "UJ-ARTIFACT-021-g-big_docx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-big_docx.png",
   "UJ-ARTIFACT-021-g-my_notes_v2_md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-my_notes_v2_md.png"

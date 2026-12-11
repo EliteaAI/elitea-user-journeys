@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-017](../../journeys/agent/UJ-AGENT-017-edit-agent-with-histor
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 18:11 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12111652` | KNOWN | PASS with defects | D18 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
+| 2026-12-11 14:27 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@152a0a25e, 2026-12-10) | `12111652` | KNOWN | PASS with defects | D18 | [report](../../reports/agent/2026-12-11-AksanaBakovets-j17.md) |

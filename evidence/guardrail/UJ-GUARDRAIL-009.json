@@ -1,0 +1,283 @@
+{
+ "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-009-several-sensitive-tools.js",
+ "run": "12101221",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with four files, the Artifact toolkit (delete_file, create_new_bucket) and an agent (API)",
+   "ok": true,
+   "at": "092107",
+   "shot": "evidence/j9-0.png",
+   "ms": 9436
+  },
+  {
+   "n": "1",
+   "title": "Ask for two different sensitive actions in one message: the first card is for create_new_bucket, nothing is done yet",
+   "ok": true,
+   "at": "092116",
+   "shot": "evidence/j9-1.png",
+   "ms": 18938
+  },
+  {
+   "n": "2",
+   "title": "While the first card is open the input is locked: Send is disabled and Enter sends nothing",
+   "ok": true,
+   "at": "092135",
+   "shot": "evidence/j9-2.png",
+   "ms": 12375
+  },
+  {
+   "n": "3",
+   "title": "Authorize the first card: it closes and a second card appears for delete_file",
+   "ok": true,
+   "at": "092148",
+   "shot": "evidence/j9-3.png",
+   "ms": 21490
+  },
+  {
+   "n": "4",
+   "title": "Authorize the second card: the turn finishes, the file is gone and the input is free again",
+   "ok": false,
+   "at": "092209",
+   "shot": "evidence/j9-4.png",
+   "ms": 21904
+  },
+  {
+   "n": "5",
+   "title": "A new message asks for the same tool twice: the second call of the same tool is asked too",
+   "ok": true,
+   "at": "092231",
+   "shot": "evidence/j9-5.png",
+   "ms": 30995
+  },
+  {
+   "n": "6",
+   "title": "The chat works again: a new message is answered",
+   "ok": true,
+   "at": "092302",
+   "shot": "evidence/j9-6.png",
+   "ms": 11712
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "bucket, files, toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201/201/201/201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "a sensitive-action card appears for the first call, create_new_bucket",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-multi-tk-12101221.create_new_bucket Parameters ▾ bucket_name: qa5-made-12101221 expiration_measure: days expiration_value: 7 EPAM requires approva"
+  },
+  {
+   "step": "1",
+   "name": "the delete_file call is not asked yet: one card at a time",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-multi-tk-12101221.create_new_bucket Parameters ▾ bucket_name: qa5-made-12101221 expiration_measure: days expiration_value: 7 EPAM requires approva"
+  },
+  {
+   "step": "1",
+   "name": "Authorize, Block and Block with Comment are offered",
+   "ok": true,
+   "observed": "buttons"
+  },
+  {
+   "step": "2",
+   "name": "the card is still open",
+   "ok": true,
+   "observed": "open"
+  },
+  {
+   "step": "2",
+   "name": "the Send button is disabled while the card is open",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "2",
+   "name": "pressing Enter sends nothing while the card is open",
+   "ok": true,
+   "observed": "messages 2 → 2"
+  },
+  {
+   "step": "3",
+   "name": "a second card appears after the first one is authorized",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "3",
+   "name": "the second card is for delete_file and names the file",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-multi-tk-12101221.delete_file Parameters ▾ filename: qa5-seq-12101221.txt EPAM requires approval before running the sensitive action 'QA5-multi-tk-12101221.delete_file'. Authorize Block "
+  },
+  {
+   "step": "3",
+   "name": "while the second card waits the file is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "3",
+   "name": "the input is locked again for the second card (Send disabled, Enter sends nothing)",
+   "ok": true,
+   "observed": "card true, send disabled true, messages 2 → 2"
+  },
+  {
+   "step": "4",
+   "name": "the second card closes after Authorize",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "4",
+   "name": "the turn finishes without a third card",
+   "ok": true,
+   "observed": "finished"
+  },
+  {
+   "step": "4",
+   "name": "the answer reports on both calls: create_new_bucket and delete_file with the file name",
+   "ok": true,
+   "observed": "create_new_bucket returned: “Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product.” delete_file returned: “File qa5-seq-12101221.txt deleted successfully.”"
+  },
+  {
+   "step": "4",
+   "name": "create_new_bucket works after Authorize (the answer does not say it could not create the bucket)",
+   "ok": false,
+   "observed": "create_new_bucket returned: “Could not create the bucket: this runtime has no access to the platform's bucket API (a desktop or pipeline run without it). Nothing was created; ask the user to create the bucket in the product.” delete_file returned: “File qa5-seq-12101221.txt deleted successfully.”",
+   "defect": "D10"
+  },
+  {
+   "step": "4",
+   "name": "the file is gone from the bucket after Authorize",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "4",
+   "name": "the other files are untouched",
+   "ok": true,
+   "observed": "{\"seq\":false,\"a\":true,\"b\":true,\"keep\":true}"
+  },
+  {
+   "step": "4",
+   "name": "the Send button is enabled again",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "5",
+   "name": "a card appears for the first delete_file call (a new turn asks again)",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-multi-tk-12101221.delete_file Parameters ▾ filename: qa5-repa-12101221.txt EPAM requires approval before running the sensitive action 'QA5-multi-t"
+  },
+  {
+   "step": "5",
+   "name": "the second delete_file call of the same turn gets its own card (v1 asks for every call)",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-multi-tk-12101221.delete_file Parameters ▾ filename: qa5-repb-12101221.txt EPAM requires approval before running the sensitive action 'QA5-multi-t"
+  },
+  {
+   "step": "5",
+   "name": "the turn then finishes without a third card",
+   "ok": true,
+   "observed": "finished"
+  },
+  {
+   "step": "5",
+   "name": "both files are gone from the bucket and the keep file stays",
+   "ok": true,
+   "observed": "{\"seq\":false,\"a\":false,\"b\":false,\"keep\":true}"
+  },
+  {
+   "step": "6",
+   "name": "the Send button is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "6",
+   "name": "a new message is answered normally",
+   "ok": true,
+   "observed": "PING MUL-12101221"
+  }
+ ],
+ "defects": {
+  "D10": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GUARDRAIL-009",
+ "slug": "several-sensitive-tools",
+ "n": 9,
+ "title": "Several sensitive calls in one turn are asked one after another, and the chat input stays locked while a card is open",
+ "priority": "2",
+ "area": "guardrail",
+ "old_status": "DIFFERS",
+ "report_verdict": "KNOWN (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "dzianisslava",
+  "build": "not shown in the UI",
+  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-10T09:41Z"
+ },
+ "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-009-several-sensitive-tools.md",
+ "assets": [
+  "UJ-GUARDRAIL-009-0.png",
+  "UJ-GUARDRAIL-009-1-card.png",
+  "UJ-GUARDRAIL-009-1.png",
+  "UJ-GUARDRAIL-009-2-lock.png",
+  "UJ-GUARDRAIL-009-2.png",
+  "UJ-GUARDRAIL-009-3-bucket.png",
+  "UJ-GUARDRAIL-009-3-lock.png",
+  "UJ-GUARDRAIL-009-3-second-card.png",
+  "UJ-GUARDRAIL-009-3.png",
+  "UJ-GUARDRAIL-009-4-bucket.png",
+  "UJ-GUARDRAIL-009-4-reply.png",
+  "UJ-GUARDRAIL-009-4.png",
+  "UJ-GUARDRAIL-009-5-bucket.png",
+  "UJ-GUARDRAIL-009-5-first-card.png",
+  "UJ-GUARDRAIL-009-5-reply.png",
+  "UJ-GUARDRAIL-009-5-second-card.png",
+  "UJ-GUARDRAIL-009-5.png",
+  "UJ-GUARDRAIL-009-6-next.png",
+  "UJ-GUARDRAIL-009-6.png",
+  "UJ-GUARDRAIL-009-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GUARDRAIL-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-0.png",
+  "UJ-GUARDRAIL-009-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-1-card.png",
+  "UJ-GUARDRAIL-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-1.png",
+  "UJ-GUARDRAIL-009-2-lock.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-2-lock.png",
+  "UJ-GUARDRAIL-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-2.png",
+  "UJ-GUARDRAIL-009-3-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-3-bucket.png",
+  "UJ-GUARDRAIL-009-3-lock.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-3-lock.png",
+  "UJ-GUARDRAIL-009-3-second-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-3-second-card.png",
+  "UJ-GUARDRAIL-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-3.png",
+  "UJ-GUARDRAIL-009-4-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-4-bucket.png",
+  "UJ-GUARDRAIL-009-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-4-reply.png",
+  "UJ-GUARDRAIL-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-4.png",
+  "UJ-GUARDRAIL-009-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-5-bucket.png",
+  "UJ-GUARDRAIL-009-5-first-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-5-first-card.png",
+  "UJ-GUARDRAIL-009-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-5-reply.png",
+  "UJ-GUARDRAIL-009-5-second-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-5-second-card.png",
+  "UJ-GUARDRAIL-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-5.png",
+  "UJ-GUARDRAIL-009-6-next.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-6-next.png",
+  "UJ-GUARDRAIL-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-6.png",
+  "UJ-GUARDRAIL-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-009-KNOWN.webm"
+ }
+}

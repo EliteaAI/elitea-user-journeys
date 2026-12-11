@@ -10,8 +10,8 @@ old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "4374, 4379, 4380, 4373, 2754"
-written: "2026-12-09 AksanaBakovets"
-report: "reports/agent/2026-12-09-AksanaBakovets.md"
+written: "2026-12-11 AksanaBakovets"
+report: "reports/agent/2026-12-11-AksanaBakovets-j11.md"
 ---
 
 # UJ-AGENT-011 — Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it
@@ -35,12 +35,12 @@ New app entry: `/app/agents/all/<id>` in Viewer project 21; the editor should be
 
 | Step | Action (UI) | Old app — observed | New app — expected (in UI) | Evidence |
 |---|---|---|---|---|
-| 0 | Precondition: an agent with 2 versions visible in Viewer project 21. Nothing can be seeded as a Viewer, so the spec uses the existing agent 53 `QA SDLC Copilot` (base draft, V1 published) | Reflexion (13) in 282, versions v1 / base | agent opens for the Viewer in QA TEAM | `evidence/j11-0.png` |
-| 1 | Open the agent as Viewer | **no** Save / Save As Version / Discard buttons at all ([j11-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-1.png)) | no enabled Save, Save As Version or Cancel/Discard | `evidence/j11-1.png` |
-| 2 | Look at the action bar and fields | no Edit with AI, no Delete or Publish; only Test Agent, VERSION dropdown and ⋮ (Set as default / Export / Share + Evaluate / Share / Pin / Run History); instructions read-only ([j11-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-2.png)) | no Edit with AI, no Delete; name field read-only | `evidence/j11-2.png` |
-| 3 | Switch the version dropdown to the other version | lists v1 and base with date and author; v1 changes the URL to `/13/14` ([j11-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-3.png)) | the selector shows V1 | `evidence/j11-3.png` |
-| 4 | Chat with the agent | Test Agent chat works, reply "no" from Bedrock-GPT-6-Luna ([j11-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-4.png)) | the agent answers, no error | `evidence/j11-4.png` |
-| 5 | Type into the name field, press Ctrl+S and click Save; leave and reopen | name accepts typing (`Reflexion QA5X`) but no Save/Discard appears; API still reads `Reflexion` ([j11-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-5.png)) | name field read-only; the server refuses the save and the name is unchanged after reopening | `evidence/j11-5.png` |
+| 0 | Precondition: an agent with 2 versions visible in Viewer project 21. Nothing can be seeded as a Viewer, so the spec uses the existing agent 53 `QA SDLC Copilot` (base draft, V1 published) | Reflexion (13) in 282, versions v1 / base | agent opens for the Viewer in QA TEAM | [j11-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-0.png) |
+| 1 | Open the agent as Viewer | **no** Save / Save As Version / Discard buttons at all ([j11-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-1.png)) | no enabled Save, Save As Version or Cancel/Discard | [j11-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-1.png) |
+| 2 | Look at the action bar and fields | no Edit with AI, no Delete or Publish; only Test Agent, VERSION dropdown and ⋮ (Set as default / Export / Share + Evaluate / Share / Pin / Run History); instructions read-only ([j11-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-2.png)) | no Edit with AI, no Delete; name field read-only | [j11-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-2.png) |
+| 3 | Switch the version dropdown to the other version | lists v1 and base with date and author; v1 changes the URL to `/13/14` ([j11-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-3.png)) | the selector shows V1 | [j11-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-3.png) |
+| 4 | Chat with the agent | Test Agent chat works, reply "no" from Bedrock-GPT-6-Luna ([j11-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-4.png)) | the agent answers, no error | [j11-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-4.png) |
+| 5 | Type into the name field, press Ctrl+S and click Save; leave and reopen | name accepts typing (`Reflexion QA5X`) but no Save/Discard appears; API still reads `Reflexion` ([j11-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j11-5.png)) | name field read-only; the server refuses the save and the name is unchanged after reopening | [j11-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-5.png) |
 
 Control run: the same editor as owner in project 18 — Save is enabled and saving works (`specs/ctrl-viewer-owner.js`), so a missing control for the Viewer is role-driven, not a broken editor.
 Result: verdict `KNOWN` → journey PARTIAL. D13 (Viewer sees Save As Version, Cancel, Edit with AI, Delete) and D14 (fields editable, Save turns enabled, save fails with a generic message) reproduce; REPORT.md has both.

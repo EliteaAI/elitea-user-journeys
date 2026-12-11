@@ -9,9 +9,9 @@ spec: "specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js"
 old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
-tms_cases: ""
-written: "2026-12-09 AksanaBakovets"
-report: "reports/agent/2026-12-09-AksanaBakovets.md"
+tms_cases: "ELITEA-0162, 0161, 0153, 0154"
+written: "2026-12-10 AksanaBakovets"
+report: "reports/agent/2026-12-10-AksanaBakovets-j9.md"
 ---
 
 # UJ-AGENT-009 — Use a published agent in chat: choose its version, and keep working when versions are unpublished
@@ -20,6 +20,10 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|
+| Goal | Use a published agent in chat: choose its version, keep working when versions are unpublished |
+| Old app path | Chat → composer **+** → Agents → agent → version selector → send · owner ⋮ → Unpublish |
+| Old TMS / auto cases | ELITEA-0162, 0161, 0153, 0154 |
+| NG app equivalent | chat → plus → Agents → version selector menu; lifecycle menu Unpublish |
 | Spec | [`UJ-AGENT-009-published-version-in-chat.js`](../../specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js) · `./run.sh UJ-AGENT-009` from `specs/agent/` |
 | Evidence (latest run) | [UJ-AGENT-009 evidence](../../evidence/agent/UJ-AGENT-009.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/agent.md) |
@@ -31,13 +35,13 @@ New app entry: chat → participants → agent card version selector (`Participa
 
 | Step | Action (UI) | Old app — observed | New app — expected (in UI) | Evidence |
 |---|---|---|---|---|
-| 0 | Seed over API: agent `QA5-ver-pub-old` with 3 versions; each ends with its own marker `Ref: VPUB-1` / `VPUB-2` / `VPUB-3` (v3 in lowercase `ref:`); a chat with one prior message | fixture exists (agent 73; versions 76 base, 77 v2, 79 v3, then published as 87, 86, 85) | fixtures exist | `evidence/j9-0.png` |
-| 1 | Open the chat, add `QA5-ver-pub-old` as participant | added via composer **+** → Agents. Selector opens on **`base`** and lists 6 options: base, v2, v3 (draft), qa5-vpub-3, qa5-vpub-2, qa5-vpub-1 ([j9-chat-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j9-chat-5.png)). Doc expectation was the latest published (V3) → **old app differs** | agent card shows the latest version | `evidence/j9-1.png` |
-| 2 | Switch the version to V2, then V1 | switching to `qa5-vpub-2` sticks on reopen (`old/j9-chat-9.yml`). V1 not switched to in the walk | selector shows V1 | `evidence/j9-2.png` |
-| 3 | Send "Who are you?" | reply on V2: "I'm ChatGPT, version two. Ref: VPUB-2"; selector stays on `qa5-vpub-2` (`old/j9-chat-11.yml`). V1 reply not observed | reply contains `Ref: VPUB-1`; selector still V1 | `evidence/j9-3.png` |
-| 4 | New chat → add the agent → pick V2 → send → send a 2nd message | both replies carry `Ref: VPUB-2` ("I'm ChatGPT, an AI assistant. Ref: VPUB-2", "Hi again! Ref: VPUB-2"); selector stays V2 (`old/j9-s4-8.yml`). Old bug 0161 (revert to latest after the first request) **not reproduced** in this run | both replies contain `Ref: VPUB-2`; selector stays V2 | `evidence/j9-4.png` |
-| 5 | Owner unpublishes V1; reopen the chat | Unpublish dialog: "Are you sure you want to unpublish QA5-ver-pub-old (version: qa5-vpub-1)? The agent will be removed from ELITEA Catalog immediately. Existing conversations using this agent version may be affected." (`old/j9-s5-5.yml`). Reopening the chat with V1 not observed as a separate state | notice that the version is unpublished; V1 not offered | `evidence/j9-5.png` |
-| 6 | Unpublish V2 and V3; reopen the chat; try to add the agent again | all three unpublished (API: `draft`). Existing chat keeps its history (both `Ref: VPUB-2` replies, selector `qa5-vpub-2`). New chat's Agents list no longer offers `QA5-ver-pub-old` (`old/j9-s6-5.yml`). Sending to the removed agent **not tested** | history visible; agent can't be picked; sending to it doesn't invoke it | `evidence/j9-6.png` |
+| 0 | Seed over API: agent `QA5-ver-pub-old` with 3 versions; each ends with its own marker `Ref: VPUB-1` / `VPUB-2` / `VPUB-3` (v3 in lowercase `ref:`); a chat with one prior message | fixture exists (agent 73; versions 76 base, 77 v2, 79 v3, then published as 87, 86, 85) | fixtures exist | [j9-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-0.png) |
+| 1 | Open the chat, add `QA5-ver-pub-old` as participant | added via composer **+** → Agents. Selector opens on **`base`** and lists 6 options: base, v2, v3 (draft), qa5-vpub-3, qa5-vpub-2, qa5-vpub-1 ([j9-chat-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/old-j9-chat-5.png)). Doc expectation was the latest published (V3) → **old app differs** | agent card shows the latest version | [j9-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-1.png) |
+| 2 | Switch the version to V2, then V1 | switching to `qa5-vpub-2` sticks on reopen (`old/j9-chat-9.yml`). V1 not switched to in the walk | selector shows V1 | [j9-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-2.png) |
+| 3 | Send "Who are you?" | reply on V2: "I'm ChatGPT, version two. Ref: VPUB-2"; selector stays on `qa5-vpub-2` (`old/j9-chat-11.yml`). V1 reply not observed | reply contains `Ref: VPUB-1`; selector still V1 | [j9-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-3.png) |
+| 4 | New chat → add the agent → pick V2 → send → send a 2nd message | both replies carry `Ref: VPUB-2` ("I'm ChatGPT, an AI assistant. Ref: VPUB-2", "Hi again! Ref: VPUB-2"); selector stays V2 (`old/j9-s4-8.yml`). Old bug 0161 (revert to latest after the first request) **not reproduced** in this run | both replies contain `Ref: VPUB-2`; selector stays V2 | [j9-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-4.png) |
+| 5 | Owner unpublishes V1; reopen the chat | Unpublish dialog: "Are you sure you want to unpublish QA5-ver-pub-old (version: qa5-vpub-1)? The agent will be removed from ELITEA Catalog immediately. Existing conversations using this agent version may be affected." (`old/j9-s5-5.yml`). Reopening the chat with V1 not observed as a separate state | notice that the version is unpublished; V1 not offered | [j9-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-5.png) |
+| 6 | Unpublish V2 and V3; reopen the chat; try to add the agent again | all three unpublished (API: `draft`). Existing chat keeps its history (both `Ref: VPUB-2` replies, selector `qa5-vpub-2`). New chat's Agents list no longer offers `QA5-ver-pub-old` (`old/j9-s6-5.yml`). Sending to the removed agent **not tested** | history visible; agent can't be picked; sending to it doesn't invoke it | [j9-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-6.png) |
 
 Control run: the same three versions in the owner's **own** agent test chat (no publishing) — markers per version prove the version selector itself works, so a failure in step 3/4 is specific to published participants. Not run in the old walk.
 Corrected along the way: the plan's step 1 expectation (latest version shown) is **not** what the old app does; the selector defaults to `base`. Step 4's old bug 0161 did not reproduce on dev.elitea.ai 12-10. Step 6's "sending doesn't invoke it" was not checked.

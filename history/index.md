@@ -1,0 +1,10 @@
+# index: run history
+
+Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; one page per journey under [`index/`](index/). Only the latest run's video and screenshots are kept (Release `evidence-index`); older runs keep their verdicts and reports here.
+
+| Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 10:39 UTC | round | [UJ-INDEX-004](index/UJ-INDEX-004.md) | safe-reindex | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12111130` | PARTIAL (known D3) | KNOWN | D3 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-10 10:19 UTC | round | [UJ-INDEX-003](index/UJ-INDEX-003.md) | search-index | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12101116` | PASS | Corresponds to Old app | — | [report](../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-10 10:19 UTC | round | [UJ-INDEX-002](index/UJ-INDEX-002.md) | stop-run | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12101042` | FAIL (known D1, D2) | KNOWN | D1, D2 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-09 16:09 UTC | round | [UJ-INDEX-001](index/UJ-INDEX-001.md) | create-index | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12091613` | PASS | Corresponds to Old app | — | [report](../reports/index/2026-12-09-Sshchornyi.md) |

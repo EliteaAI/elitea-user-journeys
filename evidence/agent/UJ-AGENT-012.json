@@ -1,0 +1,286 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-012-safe-publish.js",
+ "run": "12111051",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent, broken-LLM agent, skill with TODO + fake key, attach the skill",
+   "ok": true,
+   "at": "075150",
+   "shot": "evidence/j12-0.png",
+   "ms": 7032
+  },
+  {
+   "n": "1",
+   "title": "Attach the skill is set; the agent shows it; the lifecycle menu offers Publish",
+   "ok": true,
+   "at": "075157",
+   "shot": "evidence/j12-1.png",
+   "ms": 14539
+  },
+  {
+   "n": "2",
+   "title": "Publish → Preparation → Continue: validation findings name the skill",
+   "ok": false,
+   "at": "075211",
+   "shot": "evidence/j12-2.png",
+   "ms": 56285
+  },
+  {
+   "n": "3",
+   "title": "Fix the skill (no TODO, no key) → re-open Publish → Continue → PASS",
+   "ok": true,
+   "at": "075308",
+   "shot": "evidence/j12-3.png",
+   "ms": 53802
+  },
+  {
+   "n": "4",
+   "title": "Open QA5-broken-llm → Publish → Continue: blocked with a message about the model",
+   "ok": true,
+   "at": "075402",
+   "shot": "evidence/j12-4.png",
+   "ms": 50674
+  },
+  {
+   "n": "5",
+   "title": "Block Agent Publishing: Publish disabled with a reason when on; N/A when off",
+   "ok": false,
+   "at": "075452",
+   "shot": "evidence/j12-5.png",
+   "ms": 8932
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the skill attaches to QA5-safe (API)",
+   "ok": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "the agent page lists the attached skill",
+   "ok": true,
+   "observed": "qa5-bad-skill-12111051"
+  },
+  {
+   "step": "1",
+   "name": "Publish is offered in the lifecycle menu",
+   "ok": true,
+   "observed": "[\"Share version link\",\"Fork\",\"Publish\",\"Share agent link\",\"Release history\",\"Governance\"]"
+  },
+  {
+   "step": "1",
+   "name": "Publish is enabled while the admin block is off",
+   "ok": true,
+   "observed": "{\"text\":\"Publish\",\"disabled\":false}"
+  },
+  {
+   "step": "2",
+   "name": "validation report text",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 338\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nCancel\nPublish"
+  },
+  {
+   "step": "2",
+   "name": "validation status is FAIL",
+   "ok": false,
+   "observed": "status=\"WARN\" err=\"\"",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "a finding names the skill",
+   "ok": false,
+   "observed": "qa5-bad-skill-12111051",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "a placeholder finding is shown",
+   "ok": false,
+   "observed": "placeholder/TODO in the report",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "an API-key finding is shown",
+   "ok": false,
+   "observed": "key/secret in the report",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "no finding about a sub-pipeline (none seeded in the new app)",
+   "ok": true,
+   "observed": "no \"pipeline\" in the report"
+  },
+  {
+   "step": "2",
+   "name": "the wizard says the version cannot be published until validation passes",
+   "ok": false,
+   "observed": "blocked message",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "3",
+   "name": "the skill fix is saved (fixture edit over the API)",
+   "ok": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "3",
+   "name": "validation report text (after the fix)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 338\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nCancel\nPublish"
+  },
+  {
+   "step": "3",
+   "name": "validation status is PASS or WARN after the fix",
+   "ok": true,
+   "observed": "status=\"WARN\" err=\"\""
+  },
+  {
+   "step": "3",
+   "name": "no finding mentions the old TODO or key",
+   "ok": true,
+   "observed": "no TODO / key text"
+  },
+  {
+   "step": "3",
+   "name": "the wizard no longer blocks Publish",
+   "ok": true,
+   "observed": "no blocked message"
+  },
+  {
+   "step": "4",
+   "name": "validation report text (broken llm)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 339\nCritical issues\nLLM model settings are incomplete (missing model_project_id) — re-select the LLM model in the agent editor before publishing\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish\n"
+  },
+  {
+   "step": "4",
+   "name": "publish is blocked (FAIL or an error)",
+   "ok": true,
+   "observed": "status=\"FAIL\" err=\"\""
+  },
+  {
+   "step": "4",
+   "name": "the message is about the model settings",
+   "ok": true,
+   "observed": "looking for \"model\" in the report or error"
+  },
+  {
+   "step": "5",
+   "name": "block state at run time (Publish item)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "text": "Publish",
+    "disabled": false
+   }
+  },
+  {
+   "step": "5",
+   "name": "Publish is disabled while Block Agent Publishing is on",
+   "ok": false,
+   "observed": "Publish is ENABLED in the lifecycle menu while the block is on. Reported: a publish attempt returns 403. Not clicked in this run.",
+   "defect": "D-PUB-BLOCK"
+  },
+  {
+   "step": "5",
+   "name": "menu labels",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Share version link",
+    "Fork",
+    "Publish",
+    "Share agent link",
+    "Release history",
+    "Governance"
+   ]
+  }
+ ],
+ "defects": {
+  "D-VAL-SCAN": "reproduced",
+  "D-PUB-BLOCK": "reproduced"
+ },
+ "fixtures": {
+  "QA5-safe-12111051": {
+   "kind": "agent",
+   "id": "290",
+   "versions": [
+    {
+     "name": "base",
+     "id": "338"
+    }
+   ]
+  },
+  "QA5-broken-llm-12111051": {
+   "kind": "agent",
+   "id": "291",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-012",
+ "slug": "safe-publish",
+ "n": 12,
+ "title": "Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "AksanaBakovets",
+  "build": "not exposed",
+  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-11T08:22Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-012-safe-publish.md",
+ "assets": [
+  "UJ-AGENT-012-0.png",
+  "UJ-AGENT-012-1.png",
+  "UJ-AGENT-012-2-preparation.png",
+  "UJ-AGENT-012-2-report.png",
+  "UJ-AGENT-012-2.png",
+  "UJ-AGENT-012-3-preparation.png",
+  "UJ-AGENT-012-3-report.png",
+  "UJ-AGENT-012-3.png",
+  "UJ-AGENT-012-4-preparation.png",
+  "UJ-AGENT-012-4-report.png",
+  "UJ-AGENT-012-4.png",
+  "UJ-AGENT-012-5.png",
+  "UJ-AGENT-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-0.png",
+  "UJ-AGENT-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-1.png",
+  "UJ-AGENT-012-2-preparation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-2-preparation.png",
+  "UJ-AGENT-012-2-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-2-report.png",
+  "UJ-AGENT-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-2.png",
+  "UJ-AGENT-012-3-preparation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-3-preparation.png",
+  "UJ-AGENT-012-3-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-3-report.png",
+  "UJ-AGENT-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-3.png",
+  "UJ-AGENT-012-4-preparation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-4-preparation.png",
+  "UJ-AGENT-012-4-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-4-report.png",
+  "UJ-AGENT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-4.png",
+  "UJ-AGENT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-5.png",
+  "UJ-AGENT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-KNOWN.webm"
+ }
+}
