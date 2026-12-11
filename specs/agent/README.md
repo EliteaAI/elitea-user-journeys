@@ -51,9 +51,14 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 |---|---|---|---|---|---|
 | [UJ-AGENT-012](../../journeys/agent/UJ-AGENT-012-safe-publish.md) | Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog | 1 | [`UJ-AGENT-012-safe-publish.js`](journeys/UJ-AGENT-012-safe-publish.js) | `./run.sh UJ-AGENT-012` | [evidence](../../evidence/agent/UJ-AGENT-012.md) |
 | [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) | Welcome first-time users: a welcome message and chat starters lead them into a working conversation | 1 | [`UJ-AGENT-013-welcome-starters.js`](journeys/UJ-AGENT-013-welcome-starters.js) | `./run.sh UJ-AGENT-013` | [evidence](../../evidence/agent/UJ-AGENT-013.md) |
+| [UJ-AGENT-017](../../journeys/agent/UJ-AGENT-017-edit-agent-with-history.md) | Keep improving an agent people already chat with: save, version and switch without errors, keep its model | 1 | [`UJ-AGENT-017-edit-agent-with-history.js`](journeys/UJ-AGENT-017-edit-agent-with-history.js) | `./run.sh UJ-AGENT-017` | [evidence](../../evidence/agent/UJ-AGENT-017.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
 | [`ctrl-j12-validator-instructions.js`](controls/ctrl-j12-validator-instructions.js) | `./run.sh ctrl-j12-validator-instructions` |
+| [`ctrl-j17-first-send.js`](controls/ctrl-j17-first-send.js) | `./run.sh ctrl-j17-first-send` |
+| [`ctrl-j17-model-switch-send.js`](controls/ctrl-j17-model-switch-send.js) | `./run.sh ctrl-j17-model-switch-send` |
+| [`ctrl-j17-slow-create.js`](controls/ctrl-j17-slow-create.js) | `./run.sh ctrl-j17-slow-create` |
+| [`ctrl-j17-switch-send.js`](controls/ctrl-j17-switch-send.js) | `./run.sh ctrl-j17-switch-send` |
