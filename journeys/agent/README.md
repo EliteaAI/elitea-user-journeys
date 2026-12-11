@@ -21,5 +21,15 @@ One file per journey (`UJ-AGENT-NNN-<slug>.md`). Priority 1 = highest. Old app =
 
 ## Why these journeys (round 2026-12-11, AksanaBakovets)
 
-Published alone from the R3 plan (`JOURNEYS-PLAN-R3.md`): J14–J18 are verified one by one. UJ-AGENT-017 covers
-TMS 0148, 0095, 0096, 3260, 3261, 4230, 4231, 0729: an agent stays editable once people chat with it.
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 18, 2026-12-11.
+Scope: UJ-AGENT-012 (plan `JOURNEYS-PLAN-NEXT5.md` J12).
+Old walk: dev.elitea.ai project 761, 2026-12-10, build 2.0.8.
+
+Business value of agents: *an agent packages instructions, a model and tools into a reusable assistant that a user can
+make act through other agents, pipelines and toolkits, and whose quality they can measure before reusing it.*
+
+| # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
+|---|---|---|---|---|
+| J12 | **Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog** | Agent → ⋮ → Publish → Preparation → Validation: critical findings name the skill; Publish disabled while the admin block is on | ELITEA-3806, 3804, 3814, 0160, 0149, 0163, 0146 · guardrails 0019, 0020 | agent lifecycle menu → Publish → `publish-version-dialog` |
+
+Selection rationale for J12: `JOURNEYS-PLAN-NEXT5.md` (guardrails on the release path).
