@@ -1,0 +1,208 @@
+{
+ "spec": "specs/index/journeys/UJ-INDEX-004-safe-reindex.js",
+ "run": "12111130",
+ "base": "https://demo.elitea.ai",
+ "project": "17",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures, build the index, control search before reindex",
+   "ok": true,
+   "at": "093024",
+   "shot": "evidence/j4-0.png",
+   "ms": 104639
+  },
+  {
+   "n": "1",
+   "title": "Reindex the existing index",
+   "ok": true,
+   "at": "093208",
+   "shot": "evidence/j4-1.png",
+   "ms": 14720
+  },
+  {
+   "n": "2",
+   "title": "Search after reindex",
+   "ok": true,
+   "at": "093223",
+   "shot": "evidence/j4-2.png",
+   "ms": 72407
+  },
+  {
+   "n": "3",
+   "title": "Failed reindex keeps the old content searchable",
+   "ok": false,
+   "at": "093335",
+   "shot": "evidence/j4-3.png",
+   "ms": 18223
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "upload statuses",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "0",
+   "name": "index built: 2 files indexed",
+   "ok": true,
+   "observed": "counter=\"0 / 2\""
+  },
+  {
+   "step": "0",
+   "name": "control: marker IDX-1002 found before reindex",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-rei-12111130\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document "
+  },
+  {
+   "step": "1",
+   "name": "counter after reindex",
+   "ok": true,
+   "info": true,
+   "observed": "0 / 2"
+  },
+  {
+   "step": "1",
+   "name": "run finished, no In Progress / Failed text",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12111130 Configuration Indexes Save Cancel INDEXES qa5-j4-12111130 11.12.2026 0 / 2 1 qa5-j4-12111130 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 "
+  },
+  {
+   "step": "1",
+   "name": "index again shows 2 indexed",
+   "ok": true,
+   "observed": "counter=\"0 / 2\""
+  },
+  {
+   "step": "1",
+   "name": "Reindex button available again",
+   "ok": true,
+   "observed": "Reindex"
+  },
+  {
+   "step": "2",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "eta document about vector search.\", \"score\": 0.6835834383964539 }, { \"metadata\": { \"bucket\": \"qa5-rei-12111130\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"# QA5 alpha\\nRef: IDX-1001\\nAlpha document about indexing.\", \"score\": 0.4492109417915344 } ] 1 minute ago"
+  },
+  {
+   "step": "2",
+   "name": "marker IDX-1002 still found after reindex",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-rei-12111130\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document "
+  },
+  {
+   "step": "2",
+   "name": "result names qa5-beta.md",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-rei-12111130\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document "
+  },
+  {
+   "step": "3",
+   "name": "bucket delete",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 204,
+    "json": ""
+   }
+  },
+  {
+   "step": "3",
+   "name": "main after failed reindex",
+   "ok": true,
+   "info": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12111130 Configuration Indexes Save Cancel INDEXES qa5-j4-12111130 11.12.2026 0 / 2 qa5-j4-12111130 Failed Schedule Reindex Delete Run Configuration History Chunking Config 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 { \".asm\": { \"max_tokens\": 512 }, \".bash\": { \"max_tokens\": 512 }, \".bat\": { \"max_tokens\": 512 }, \".bmp\": { \"max_tokens\": 512, \"prompt\": \"\", \"use_default_prompt\": true, \"use_llm\": true }, \".c"
+  },
+  {
+   "step": "3",
+   "name": "failed reindex is visible (Failed / error status)",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12111130 Configuration Indexes Save Cancel INDEXES qa5-j4-12111130 11.12.2026 0 / 2 qa5-j4-12111130 Failed Schedule Reindex Delete Run Configuration History Chunking Config 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 3"
+  },
+  {
+   "step": "3",
+   "name": "failure reason names the missing bucket",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12111130 Configuration Indexes Save Cancel INDEXES qa5-j4-12111130 11.12.2026 0 / 2 qa5-j4-12111130 Failed Schedule Reindex Delete Run Configuration History Chunking Conf"
+  },
+  {
+   "step": "3",
+   "name": "Run (search) stays available after a failed reindex",
+   "ok": false,
+   "observed": "Run tab disabled",
+   "defect": "D3"
+  },
+  {
+   "step": "3",
+   "name": "Run tooltip",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Not valid index state for running tools"
+   ]
+  }
+ ],
+ "defects": {
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "QA5-idx-tk-12111130": {
+   "kind": "toolkit",
+   "id": "24",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-INDEX-004",
+ "slug": "safe-reindex",
+ "n": 4,
+ "title": "Reindex safely",
+ "priority": "1",
+ "area": "index",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "PARTIAL (known D3)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "Sshchornyi",
+  "build": "not shown in the UI",
+  "report": "reports/index/2026-12-09-Sshchornyi.md",
+  "kind": "round",
+  "at": "2026-12-11T10:39Z"
+ },
+ "journey_doc": "journeys/index/UJ-INDEX-004-safe-reindex.md",
+ "assets": [
+  "UJ-INDEX-004-0.png",
+  "UJ-INDEX-004-1.png",
+  "UJ-INDEX-004-2.png",
+  "UJ-INDEX-004-3-failed.png",
+  "UJ-INDEX-004-3-run-disabled.png",
+  "UJ-INDEX-004-3.png",
+  "UJ-INDEX-004-dialog.png",
+  "UJ-INDEX-004-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-INDEX-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-0.png",
+  "UJ-INDEX-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-1.png",
+  "UJ-INDEX-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-2.png",
+  "UJ-INDEX-004-3-failed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-3-failed.png",
+  "UJ-INDEX-004-3-run-disabled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-3-run-disabled.png",
+  "UJ-INDEX-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-3.png",
+  "UJ-INDEX-004-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-dialog.png",
+  "UJ-INDEX-004-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-KNOWN.webm"
+ }
+}

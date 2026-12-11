@@ -1,0 +1,48 @@
+name: Design — new journeys for a feature
+description: Investigate a feature, propose journeys, then document them on the old app and verify them on Elitea NG.
+title: "[Design] "
+labels: ["type:design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This runs in two steps. First the journeys are proposed in a comment here; nothing is built until someone
+        approves or edits that proposal in this thread. Then the journeys are walked on the old app, verified on NG,
+        and published as a pull request for the area owner.
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      description: The product feature, as the docs name it.
+      placeholder: agents
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      description: The journeys folder, existing or new (lowercase, one word).
+      placeholder: agent
+    validations:
+      required: true
+  - type: dropdown
+    id: count
+    attributes:
+      label: Journeys wanted
+      options:
+        - "5"
+        - "3"
+        - "8"
+      default: 0
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What matters most, what to leave out, user roles to cover.
+    validations:
+      required: true
+  - type: textarea
+    id: tms
+    attributes:
+      label: Test cases or tickets to cover
+      description: Optional. OneTest case IDs (ELITEA-1234) or issue links.
