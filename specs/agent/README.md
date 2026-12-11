@@ -24,7 +24,7 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-010   # → evidence/UJ-AGENT-010-<VERDICT>.webm, UJ-AGENT-010-<step>.png, UJ-AGENT-010.json
+   ./run.sh <ID>   # → evidence/<ID>-<VERDICT>.webm, <ID>-<step>.png, <ID>.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -50,3 +50,10 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-AGENT-010](../../journeys/agent/UJ-AGENT-010-attachments.md) | Let the agent work on my files: switch attachments on, get an answer about the file, regenerate, switch off | 1 | [`UJ-AGENT-010-attachments.js`](journeys/UJ-AGENT-010-attachments.js) | `./run.sh UJ-AGENT-010` | [evidence](../../evidence/agent/UJ-AGENT-010.md) |
+| [UJ-AGENT-011](../../journeys/agent/UJ-AGENT-011-viewer-agent.md) | Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it | 1 | [`UJ-AGENT-011-viewer-agent.js`](journeys/UJ-AGENT-011-viewer-agent.js) | `./run.sh UJ-AGENT-011` | [evidence](../../evidence/agent/UJ-AGENT-011.md) |
+
+## Controls
+
+| Spec | Run |
+|---|---|
+| [`ctrl-viewer-owner.js`](controls/ctrl-viewer-owner.js) | `./run.sh ctrl-viewer-owner` |
