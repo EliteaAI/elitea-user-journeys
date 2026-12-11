@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Journey board
+    url: https://github.com/orgs/EliteaAI/projects/35
+    about: Every task on these journeys is a card here. A new issue lands in Backlog; work starts when the card is moved to Approved.
+  - name: NG product bug
+    url: https://github.com/elitea-ng/elitea-platform/issues
+    about: A bug in Elitea NG itself is filed in elitea-platform. Use the "NG bugs" form here to file one from a journey run.

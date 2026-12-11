@@ -1,0 +1,26 @@
+name: NG bugs — file or sync
+description: File an Elitea NG bug from a failing journey, or refresh the bugs snapshot in bugs/.
+title: "[Bugs] "
+labels: ["type:bugs"]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options:
+        - file from a journey run
+        - sync the bugs snapshot
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: journey
+    attributes:
+      label: Journey
+      description: Needed to file a bug. Its latest published run is the evidence.
+      placeholder: UJ-AGENT-001
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Which check failed, or anything the bug must mention.
