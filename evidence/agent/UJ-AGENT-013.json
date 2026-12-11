@@ -1,0 +1,278 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-013-welcome-starters.js",
+ "run": "12111132",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): QA5-greeter (no starters) and QA5-greeter-legacy (non-string starter)",
+   "ok": true,
+   "at": "083228",
+   "shot": "evidence/j13-0.png",
+   "ms": 6745
+  },
+  {
+   "n": "1",
+   "title": "Write the welcome message and add starters until the limit",
+   "ok": true,
+   "at": "083235",
+   "shot": "evidence/j13-1.png",
+   "ms": 20322
+  },
+  {
+   "n": "2",
+   "title": "Save → reload: welcome and all starters are kept",
+   "ok": true,
+   "at": "083255",
+   "shot": "evidence/j13-2.png",
+   "ms": 11381
+  },
+  {
+   "n": "3",
+   "title": "Chat with the agent in a new chat: welcome text and starters are visible",
+   "ok": false,
+   "at": "083307",
+   "shot": "evidence/j13-3.png",
+   "ms": 12138
+  },
+  {
+   "n": "4",
+   "title": "Click a starter: it is sent and the reply carries the marker",
+   "ok": false,
+   "at": "083319",
+   "shot": "evidence/j13-4.png",
+   "ms": 9918
+  },
+  {
+   "n": "5",
+   "title": "Add the agent as a participant in an existing chat: starters are offered",
+   "ok": false,
+   "at": "083329",
+   "shot": "evidence/j13-5.png",
+   "ms": 27014
+  },
+  {
+   "n": "6",
+   "title": "Open QA5-greeter-legacy: the editor opens, no error page (non-string starters are rejected by the new API)",
+   "ok": true,
+   "at": "083356",
+   "shot": "evidence/j13-6.png",
+   "ms": 11313
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "new API on a non-string starter (old app accepted it, bug 0092)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 400,
+    "body": "{\"error\":\"conversation_starters[1] must be a string\"}"
+   }
+  },
+  {
+   "step": "0",
+   "name": "both fixtures were created (API)",
+   "ok": true,
+   "observed": "{\"g\":\"293\",\"l\":\"294\"}"
+  },
+  {
+   "step": "1",
+   "name": "four starter rows exist",
+   "ok": true,
+   "observed": "rows: 4"
+  },
+  {
+   "step": "1",
+   "name": "\"+ Starter\" is disabled at the limit",
+   "ok": true,
+   "observed": "disabled=true"
+  },
+  {
+   "step": "1",
+   "name": "visible counter text (old: \"4/5 starters added.\")",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "1",
+   "name": "parity: old app shows a \"4/5 starters added.\" counter; new app shows it",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "1",
+   "name": "a tooltip explains the limit on the disabled add control",
+   "ok": true,
+   "observed": "You have reached the limit of chat starters"
+  },
+  {
+   "step": "2",
+   "name": "the welcome message is kept",
+   "ok": true,
+   "observed": "Hi from qa5 greeter 12111132"
+  },
+  {
+   "step": "2",
+   "name": "all four starters are kept, in order",
+   "ok": true,
+   "observed": "[\"Say hello 12111132\",\"Tell me a fact 12111132\",\"Give me a tip 12111132\",\"Summarise yourself 12111132\"]"
+  },
+  {
+   "step": "3",
+   "name": "the welcome message is shown",
+   "ok": false,
+   "observed": "Hi from qa5 greeter 12111132",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the starters are shown",
+   "ok": false,
+   "observed": "seen 0/4",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "a starter tile can be clicked",
+   "ok": false,
+   "observed": "no starter tile in the chat",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the starter text was sent as the user message",
+   "ok": true,
+   "observed": "Aksana Bakovets\nSay hello 12111132\nless than a minute ago"
+  },
+  {
+   "step": "4",
+   "name": "the reply contains the marker (no LLM override error)",
+   "ok": true,
+   "observed": "Hello 12111132! Ref: GREET-12111132"
+  },
+  {
+   "step": "5",
+   "name": "Share history dialog shown on adding a participant to a chat with messages",
+   "ok": true,
+   "info": true
+  },
+  {
+   "step": "5",
+   "name": "starters visible after adding the participant",
+   "ok": true,
+   "info": true,
+   "observed": []
+  },
+  {
+   "step": "5",
+   "name": "starters of the agent are offered in the participant chat",
+   "ok": false,
+   "observed": "seen 0/4",
+   "defect": "D1"
+  },
+  {
+   "step": "6",
+   "name": "starter rows shown",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "plain starter",
+    "second starter"
+   ]
+  },
+  {
+   "step": "6",
+   "name": "the editor opens (Save button present)",
+   "ok": true,
+   "observed": "editor visible"
+  },
+  {
+   "step": "6",
+   "name": "no error boundary / error page",
+   "ok": true,
+   "observed": "no error text"
+  },
+  {
+   "step": "6",
+   "name": "the plain starter is shown",
+   "ok": true,
+   "observed": "[\"plain starter\",\"second starter\"]"
+  },
+  {
+   "step": "6",
+   "name": "no uncaught page errors",
+   "ok": true,
+   "observed": "none"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "QA5-greeter-12111132": {
+   "kind": "agent",
+   "id": "293",
+   "versions": []
+  },
+  "QA5-greeter-legacy-12111132": {
+   "kind": "agent",
+   "id": "294",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-013",
+ "slug": "welcome-starters",
+ "n": 13,
+ "title": "Welcome first-time users: a welcome message and chat starters lead them into a working conversation",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "AksanaBakovets",
+  "build": "not recorded · 2026-12-11",
+  "report": "reports/agent/2026-12-11-AksanaBakovets-j13.md",
+  "kind": "round",
+  "at": "2026-12-11T08:50Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-013-welcome-starters.md",
+ "assets": [
+  "UJ-AGENT-013-0.png",
+  "UJ-AGENT-013-1-starters.png",
+  "UJ-AGENT-013-1.png",
+  "UJ-AGENT-013-2.png",
+  "UJ-AGENT-013-3.png",
+  "UJ-AGENT-013-4-reply.png",
+  "UJ-AGENT-013-4.png",
+  "UJ-AGENT-013-5-after-add.png",
+  "UJ-AGENT-013-5.png",
+  "UJ-AGENT-013-6.png",
+  "UJ-AGENT-013-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-0.png",
+  "UJ-AGENT-013-1-starters.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-1-starters.png",
+  "UJ-AGENT-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-1.png",
+  "UJ-AGENT-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-2.png",
+  "UJ-AGENT-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-3.png",
+  "UJ-AGENT-013-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-4-reply.png",
+  "UJ-AGENT-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-4.png",
+  "UJ-AGENT-013-5-after-add.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-5-after-add.png",
+  "UJ-AGENT-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-5.png",
+  "UJ-AGENT-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-6.png",
+  "UJ-AGENT-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-KNOWN.webm"
+ }
+}
