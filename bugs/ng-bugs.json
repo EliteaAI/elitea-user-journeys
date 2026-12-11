@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-10T12:34Z",
+ "synced_at": "2026-12-11T09:57Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -340,6 +340,62 @@
    "closed_at": "",
    "journeys": [
     "UJ-GUARDRAIL-006"
+   ]
+  },
+  {
+   "number": 3477,
+   "title": "[BUG] Skills: demo has no skill packages, ZIP import is refused and there is no Files tab",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3477",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-10T13:28:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-010"
+   ]
+  },
+  {
+   "number": 3480,
+   "title": "[BUG] Skills: Create new in the agent Skills picker opens a blank form and does not attach the new skill",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3480",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-10T13:57:07Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-008"
+   ]
+  },
+  {
+   "number": 3481,
+   "title": "[BUG] Skills: Generate with AI keeps the old error below a successful draft",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3481",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-10T13:57:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-008"
+   ]
+  },
+  {
+   "number": 3552,
+   "title": "[BUG] Pipelines: schedule card says \"The last run started.\" after the run stopped at an approval step",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3552",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-11T08:26:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GUARDRAIL-010"
    ]
   }
  ]
