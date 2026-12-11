@@ -1,0 +1,243 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-011-run-settings.js",
+ "run": "12111531",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the skill and an agent (API)",
+   "ok": true,
+   "at": "113115",
+   "shot": "evidence/j11-0.png",
+   "ms": 5394
+  },
+  {
+   "n": "1",
+   "title": "Open the skill, expand the run settings",
+   "ok": false,
+   "at": "113120",
+   "shot": "evidence/j11-1.png",
+   "ms": 5648
+  },
+  {
+   "n": "2",
+   "title": "Look for the skill's model",
+   "ok": true,
+   "at": "113126",
+   "shot": "evidence/j11-2.png",
+   "ms": 3377
+  },
+  {
+   "n": "3",
+   "title": "Turn the project context off, Save",
+   "ok": false,
+   "at": "113129",
+   "shot": "evidence/j11-3.png",
+   "ms": 3328
+  },
+  {
+   "n": "4",
+   "title": "Reload the page",
+   "ok": false,
+   "at": "113132",
+   "shot": "evidence/j11-4.png",
+   "ms": 3331
+  },
+  {
+   "n": "5",
+   "title": "Test the skill",
+   "ok": false,
+   "at": "113136",
+   "shot": "evidence/j11-5.png",
+   "ms": 132396
+  },
+  {
+   "n": "6",
+   "title": "Create version v2",
+   "ok": false,
+   "at": "113348",
+   "shot": "evidence/j11-6.png",
+   "ms": 10708
+  },
+  {
+   "n": "7",
+   "title": "Chat with an agent that has the skill",
+   "ok": true,
+   "at": "113359",
+   "shot": "evidence/j11-7.png",
+   "ms": 22196
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the accordion \"Agent Skills spec & run settings\" is on the skill page",
+   "ok": false,
+   "observed": "the skill page has no run-settings section (testids: skill-test-button, skill-icon-button, skill-name-input, skill-description-input, skill-tags-input, skill-instructions-input)",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the skill page has no model / reasoning / max-tokens control (Test skill uses the project default model)",
+   "ok": true,
+   "observed": "model-selector-button: 0, Model/Reasoning/Max tokens labels: 0"
+  },
+  {
+   "step": "2",
+   "name": "old app",
+   "ok": true,
+   "info": true,
+   "observed": "Test panel model chip + ⚙ Model settings (Reasoning Low/Medium/High, Max Completion Tokens), saved to the version"
+  },
+  {
+   "step": "3",
+   "name": "Ignore project context on → Save succeeds",
+   "ok": false,
+   "observed": "not reachable: the skill page has no run-settings section (testids: skill-test-button, skill-icon-button, skill-name-input, skill-description-input, skill-tags-input, skill-instructions-input)",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "after a reload the switch \"Ignore project context\" is still on",
+   "ok": false,
+   "observed": "not reachable: the skill page has no run-settings section (testids: skill-test-button, skill-icon-button, skill-name-input, skill-description-input, skill-tags-input, skill-instructions-input)",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "Test skill chat model (project default)",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-5.6-Terra"
+  },
+  {
+   "step": "5",
+   "name": "Test skill opens the chat \"Try: qa5-tune-12111531\"",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/14"
+  },
+  {
+   "step": "5",
+   "name": "the reply ends with TUNE-1011",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n2 minutes ago",
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "version v2 is created and open",
+   "ok": true,
+   "observed": "v2 – 11.12.2026"
+  },
+  {
+   "step": "6",
+   "name": "v2 shows \"Ignore project context\" on (copied from base)",
+   "ok": false,
+   "observed": "not reachable: the skill page has no run-settings section (testids: skill-test-button, skill-icon-button, skill-name-input, skill-description-input, skill-tags-input, skill-instructions-input)",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "agent chat model (the agent's own)",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-5.6-Terra"
+  },
+  {
+   "step": "7",
+   "name": "the agent's reply follows the skill (ends with TUNE-1011)",
+   "ok": true,
+   "observed": "Hello!\nTUNE-1011"
+  },
+  {
+   "step": "7",
+   "name": "skill settings vs agent",
+   "ok": true,
+   "info": true,
+   "observed": "the skill has no run settings in this build, so nothing can override the agent"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tune-12111531": {
+   "kind": "skill",
+   "id": "39",
+   "versions": [
+    {
+     "name": "base",
+     "id": "44"
+    }
+   ]
+  },
+  "QA5-Tune-Agent-12111531": {
+   "kind": "agent",
+   "id": "8",
+   "versions": [
+    {
+     "name": "base",
+     "id": "8"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-011",
+ "slug": "run-settings",
+ "n": 11,
+ "title": "Tune how a skill runs",
+ "priority": "1",
+ "area": "skill",
+ "old_status": "DIFFERS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-11 (web bundle `index-C1X9R6tQ.js`, the same as 2026-12-09; predates elitea-platform `e18cf81e` / PR #3212). Code read at elitea-platform origin/main 33b880f1. Old app: dev.elitea.ai 2.0.8, project 824 · round scope: **J11 = UJ-SKILL-011 only**, browser sessions `demo10` (the `demo11` profile never got a login) / `old11`",
+  "report": "reports/skill/2026-12-11-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-11T11:36Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-011-run-settings.md",
+ "assets": [
+  "UJ-SKILL-011-0.png",
+  "UJ-SKILL-011-1-run-settings.png",
+  "UJ-SKILL-011-1.png",
+  "UJ-SKILL-011-2-no-model.png",
+  "UJ-SKILL-011-2.png",
+  "UJ-SKILL-011-3.png",
+  "UJ-SKILL-011-4.png",
+  "UJ-SKILL-011-5-try-reply.png",
+  "UJ-SKILL-011-5.png",
+  "UJ-SKILL-011-6-v2.png",
+  "UJ-SKILL-011-6.png",
+  "UJ-SKILL-011-7-agent-reply.png",
+  "UJ-SKILL-011-7.png",
+  "UJ-SKILL-011-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-0.png",
+  "UJ-SKILL-011-1-run-settings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-1-run-settings.png",
+  "UJ-SKILL-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-1.png",
+  "UJ-SKILL-011-2-no-model.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-2-no-model.png",
+  "UJ-SKILL-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-2.png",
+  "UJ-SKILL-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-3.png",
+  "UJ-SKILL-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-4.png",
+  "UJ-SKILL-011-5-try-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-5-try-reply.png",
+  "UJ-SKILL-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-5.png",
+  "UJ-SKILL-011-6-v2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-6-v2.png",
+  "UJ-SKILL-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-6.png",
+  "UJ-SKILL-011-7-agent-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-7-agent-reply.png",
+  "UJ-SKILL-011-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-7.png",
+  "UJ-SKILL-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-011-KNOWN.webm"
+ }
+}
