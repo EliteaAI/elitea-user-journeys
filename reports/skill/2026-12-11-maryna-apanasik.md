@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry the marker line `TUNE-1011` so the UI reply proves the skill's text was applied.
 
 QA: maryna-apanasik · started 2026-12-11 · Build: demo.elitea.ai as of 2026-12-11 (web bundle `index-C1X9R6tQ.js`, the same as 2026-12-09; predates elitea-platform `e18cf81e` / PR #3212). Code read at elitea-platform origin/main 33b880f1. Old app: dev.elitea.ai 2.0.8, project 824 · round scope: **J11 = UJ-SKILL-011 only**, browser sessions `demo10` (the `demo11` profile never got a login) / `old11`
-Filed: not yet
+Filed: D1 added to elitea-ng/elitea-platform#3477 (same cause, comment 2026-12-11) · D2 is known #3360 · Published: https://github.com/EliteaAI/elitea-user-journeys/pull/92
 
 ## Verdicts
 
@@ -81,7 +81,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Left: Try chats "Try: qa5-probe-tune", "Try: qa5-tune-12111525", "Try: qa5-tune-12111531" and the two agent chats `QA5-Tune-Agent-1211152x`.
 - Old app (dev.elitea.ai 824): skill `qa5-tune-12111501` (id 12, versions 15/16), agent `qa5-tune-agent-12111501` (id 3), 2 chats.
 
-Nothing filed. Tracker for elitea-ng defects: elitea-ng/elitea-platform.
+D1 → comment on elitea-ng/elitea-platform#3477 (same root cause). D2 → known #3360. Nothing new filed.
 
 ## Skill feedback
 
