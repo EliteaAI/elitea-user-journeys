@@ -1,0 +1,191 @@
+{
+ "spec": "j3-fix-a-reply.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "turn 1 reply ends with its marker",
+   "cond": "r1.text.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "no Edit button on any message while a reply streams",
+   "cond": "anyEdit === 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "no Regenerate button while a reply streams",
+   "cond": "anyRegen === 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "turn 2 reply ends with its marker",
+   "cond": "r2.text.includes(B)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "my older message has no Edit",
+   "cond": "!u0.edit",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "my last message has Edit",
+   "cond": "u1.edit",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the older reply has no Regenerate",
+   "cond": "!r0.regen",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the last reply has Regenerate",
+   "cond": "r1.regen",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the older reply has no Delete under ⋯",
+   "cond": "!(await menuHas(loc('replyItems').nth(0), 'menuDelete'))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the last reply has Delete under ⋯",
+   "cond": "await menuHas(loc('replyItems').nth(1), 'menuDelete')",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the new reply answers the edited message (marker C3E)",
+   "cond": "r.text.includes(E)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "my last message now shows the edited text",
+   "cond": "(await userText(1)).includes('stars')",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "still 2 turns: the edit replaced the turn",
+   "cond": "c.user === 2 && c.reply === 2",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the moon question and its reply are gone",
+   "cond": "!all.includes(B)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "still 2 turns after regenerate",
+   "cond": "c.user === 2 && c.reply === 2",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the regenerated reply still answers the same question (marker C3E)",
+   "cond": "nr.text.includes(E)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the clipboard holds the reply with its marker",
+   "cond": "String(clip).includes(E)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "a new chat opens (different URL)",
+   "cond": "!!forkId && forkId !== srcId",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the fork shows \"Forked from <source>\"",
+   "cond": "/^Forked from\\s+\\S/.test(ff)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the fork holds only turn 1 (up to the forked reply)",
+   "cond": "c.user === 1 && c.reply === 1 && t.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the fork row is named \"<source name> (fork)\"",
+   "cond": "!!name && name.endsWith('(fork)') && (!srcName || name.startsWith(srcName.slice(0, 15)))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the fork answers from the copied turn 1 (marker C3A)",
+   "cond": "r.text.includes(`QA5-C3A-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the source opens",
+   "cond": "chatId() === srcId",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the source still has its 2 turns",
+   "cond": "c.user === 2 && c.reply === 2",
+   "defect": "D13"
+  },
+  {
+   "step": "10",
+   "name": "the fork\\'s follow-up is not in the source",
+   "cond": "!all.includes('exact last line')",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "no reply from the fork shows up in the source",
+   "cond": "c.reply === c.user",
+   "defect": "D13"
+  },
+  {
+   "step": "10",
+   "name": "after reload the source has its 2 turns",
+   "cond": "c2.user === 2 && c2.reply === 2",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the confirmation is titled \"Delete message\"",
+   "cond": "/Delete message/.test(dt)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the deleted reply is gone",
+   "cond": "!all.includes(E)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "its question is gone too (ELITEA-0418, as in the old app)",
+   "cond": "c.user === 1 && !all.includes('about the stars')",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "after reload: 1 turn, the first reply with its marker",
+   "cond": "c.user === 1 && c.reply === 1 && t.includes(A)",
+   "defect": null
+  }
+ ]
+}
