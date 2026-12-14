@@ -61,6 +61,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 | [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) | Give a skill supporting files and a script | 1 | [`UJ-SKILL-010-skill-files.js`](journeys/UJ-SKILL-010-skill-files.js) | `./run.sh UJ-SKILL-010` | [evidence](../../evidence/skill/UJ-SKILL-010.md) |
 | [UJ-SKILL-011](../../journeys/skill/UJ-SKILL-011-run-settings.md) | Tune how a skill runs | 1 | [`UJ-SKILL-011-run-settings.js`](journeys/UJ-SKILL-011-run-settings.js) | `./run.sh UJ-SKILL-011` | [evidence](../../evidence/skill/UJ-SKILL-011.md) |
+| [UJ-SKILL-012](../../journeys/skill/UJ-SKILL-012-invocation-keys.md) | Decide who may invoke a skill | 2 | [`UJ-SKILL-012-invocation-keys.js`](journeys/UJ-SKILL-012-invocation-keys.js) | `./run.sh UJ-SKILL-012` | [evidence](../../evidence/skill/UJ-SKILL-012.md) |
 
 ## Controls
 
