@@ -1184,6 +1184,20 @@
    ]
   },
   {
+   "number": 3714,
+   "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:54:23Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-015"
+   ]
+  },
+  {
    "number": 3701,
    "title": "[BUG] Chat: a pinned chat folder loses its pin after a page reload",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3701",
