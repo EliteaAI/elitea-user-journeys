@@ -1,0 +1,605 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-006-choose-who-answers.js",
+ "run": "12141429",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: read the model catalogue (reference only; the agent is made in the UI in steps 1-2)",
+   "ok": true,
+   "at": "102932",
+   "shot": "evidence/j6-0.png",
+   "ms": 5186
+  },
+  {
+   "n": "1",
+   "title": "Agents → Create: name, description, base instructions with the base seal → Save",
+   "ok": true,
+   "at": "102937",
+   "loc": [
+    "createAgent",
+    "agentName",
+    "agentDesc",
+    "instructions",
+    "agentSave",
+    "editorVersion"
+   ],
+   "shot": "evidence/j6-1.png",
+   "ms": 18525
+  },
+  {
+   "n": "2",
+   "title": "Change the instructions to the v2 text → Save As Version \"v2\"",
+   "ok": true,
+   "at": "102956",
+   "loc": [
+    "editMode",
+    "instructions",
+    "saveAsVersion",
+    "versionNameInput",
+    "versionDialogSave",
+    "editorVersion"
+   ],
+   "shot": "evidence/j6-2.png",
+   "ms": 18915
+  },
+  {
+   "n": "3",
+   "title": "New chat → open the model chip: the menu lists the models",
+   "ok": true,
+   "at": "103015",
+   "loc": [
+    "composer",
+    "newChat",
+    "chip",
+    "modelOption",
+    "modelOptions"
+   ],
+   "shot": "evidence/j6-3.png",
+   "ms": 8024
+  },
+  {
+   "n": "4",
+   "title": "Pick model B and send \"Say hello\": the chip and the reply name model B",
+   "ok": true,
+   "at": "103023",
+   "loc": [
+    "modelOption",
+    "chip",
+    "stop"
+   ],
+   "shot": "evidence/j6-4.png",
+   "ms": 16677
+  },
+  {
+   "n": "5",
+   "title": "Open the gear: \"Model settings\" opens with Reasoning",
+   "ok": true,
+   "at": "103039",
+   "loc": [
+    "gear",
+    "dialog",
+    "apply",
+    "slider"
+   ],
+   "shot": "evidence/j6-5.png",
+   "ms": 4683
+  },
+  {
+   "n": "6",
+   "title": "Move Reasoning to High and Apply: the dialog closes, no error",
+   "ok": true,
+   "at": "103044",
+   "loc": [
+    "slider",
+    "dialog",
+    "apply",
+    "alerts"
+   ],
+   "shot": "evidence/j6-6.png",
+   "ms": 42104
+  },
+  {
+   "n": "7",
+   "title": "Reload, reopen the chat and the gear: model B and Reasoning High are kept",
+   "ok": false,
+   "at": "103126",
+   "loc": [
+    "composer",
+    "chip",
+    "gear",
+    "dialog",
+    "slider",
+    "cancel"
+   ],
+   "shot": "evidence/j6-7.png",
+   "ms": 9911
+  },
+  {
+   "n": "8",
+   "title": "+ → Agents → add the agent, send \"Say your seal\": selector shows base, the reply has the base seal",
+   "ok": true,
+   "at": "103136",
+   "loc": [
+    "plus",
+    "category",
+    "submenuSearch",
+    "submenuItem",
+    "shareStart",
+    "agentsSection",
+    "llmBtn",
+    "versionBtn",
+    "stop"
+   ],
+   "shot": "evidence/j6-8.png",
+   "ms": 25343
+  },
+  {
+   "n": "9",
+   "title": "Switch the version to v2 (ELITEA-0387): selected, no error toast, no page reload",
+   "ok": false,
+   "at": "103201",
+   "loc": [
+    "versionBtn",
+    "versionItem",
+    "alerts"
+   ],
+   "shot": "evidence/j6-9.png",
+   "ms": 14330
+  },
+  {
+   "n": "10",
+   "title": "Send \"Say your seal\": the reply has the v2 seal",
+   "ok": true,
+   "at": "103216",
+   "loc": [
+    "stop"
+   ],
+   "shot": "evidence/j6-10.png",
+   "ms": 17910
+  },
+  {
+   "n": "11",
+   "title": "Without reload: agent LLM settings → change a setting → save, then send (ELITEA-0386)",
+   "ok": false,
+   "at": "103234",
+   "loc": [
+    "agentsSection",
+    "llmBtn",
+    "dialog",
+    "slider",
+    "apply",
+    "alerts",
+    "stop"
+   ],
+   "shot": "evidence/j6-11.png",
+   "ms": 157651
+  },
+  {
+   "n": "12",
+   "title": "Switch back to base, change its LLM setting (temperature up), save: no false error",
+   "ok": true,
+   "at": "103511",
+   "loc": [
+    "agentsSection",
+    "llmBtn",
+    "versionBtn",
+    "versionItem",
+    "alerts",
+    "dialog",
+    "slider",
+    "apply"
+   ],
+   "shot": "evidence/j6-12.png",
+   "ms": 27723
+  },
+  {
+   "n": "13",
+   "title": "Reload, open the agent LLM settings: base is selected, the changed setting is kept",
+   "ok": true,
+   "at": "103539",
+   "loc": [
+    "composer",
+    "agentsSection",
+    "llmBtn",
+    "versionBtn",
+    "dialog",
+    "slider",
+    "cancel"
+   ],
+   "shot": "evidence/j6-13.png",
+   "ms": 11679
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the saved agent opens in its editor on version base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "1",
+   "name": "the instructions carry the base seal",
+   "ok": true,
+   "observed": "You are the base version. Answer in one short sentence and always end your reply with the line: Seal: VER-BASE-6001"
+  },
+  {
+   "step": "2",
+   "name": "the editor now shows version v2",
+   "ok": true,
+   "observed": "v2 – 14.12.2026"
+  },
+  {
+   "step": "2",
+   "name": "v2 holds the v2 instructions",
+   "ok": true,
+   "observed": "you are version two. answer in one short sentence, all in lowercase, and always end your reply with the line: seal: VER-"
+  },
+  {
+   "step": "2",
+   "name": "the version list offers base and v2",
+   "ok": true,
+   "observed": "v2 – 14.12.2026 | base | Set as default | Delete version"
+  },
+  {
+   "step": "2",
+   "name": "agent versions (must all be draft, else step 11 passes for the wrong reason)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "base:draft",
+    "v2:draft"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "chip in a new chat (CHAT-001 checks it is the default; old app shows \"Auto\")",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-5.6-Terra"
+  },
+  {
+   "step": "3",
+   "name": "the menu lists the catalogue models (A and B among them)",
+   "ok": true,
+   "observed": "Claude Haiku 5.5 | GPT-5.6-Terra | GPT-6-Luna | GPT-6.1-Sol"
+  },
+  {
+   "step": "4",
+   "name": "the chip shows model B",
+   "ok": true,
+   "observed": "Claude Haiku 5.5"
+  },
+  {
+   "step": "4",
+   "name": "a reply arrives",
+   "ok": true,
+   "observed": "Anthropic"
+  },
+  {
+   "step": "4",
+   "name": "the reply comes from model B (names Anthropic)",
+   "ok": true,
+   "observed": "Anthropic"
+  },
+  {
+   "step": "4",
+   "name": "model name visible on the reply without expanding (old app: \"Anthropic Claude Haiku 5.5 · 2.3s\" chip on every reply)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "labels in the dialog (old: REASONING / MAX COMPLETION TOKENS / STEPS LIMIT / CAPABILITIES)",
+   "ok": true,
+   "info": true,
+   "observed": "Model settings Reasoning effort Medium Low Medium High Max tokens Max: 128000 Auto Custom ​ Steps limit ​ Vision Reasoning Cancel Apply"
+  },
+  {
+   "step": "5",
+   "name": "Apply enabled before any change (old: disabled until a change)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "5",
+   "name": "reasoning slider value before",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "vt": null,
+    "vn": "1"
+   }
+  },
+  {
+   "step": "5",
+   "name": "the dialog has a Reasoning control",
+   "ok": true,
+   "observed": "Model settings Reasoning effort Medium Low Medium High Max tokens Max: 128000 Auto Custom ​ Steps limit ​ Vision Reasoni"
+  },
+  {
+   "step": "6",
+   "name": "the dialog shows High before Apply",
+   "ok": true,
+   "observed": "{\"vt\":null,\"vn\":\"2\"}"
+  },
+  {
+   "step": "6",
+   "name": "the dialog closes after Apply",
+   "ok": true,
+   "observed": "dialog still open"
+  },
+  {
+   "step": "6",
+   "name": "no error appears",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "6",
+   "name": "a toast after Apply? (save failures are only console-logged: useChatModelSettings.ts onSetSettings)",
+   "ok": true,
+   "info": true,
+   "observed": []
+  },
+  {
+   "step": "7",
+   "name": "same chat after reload",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/100"
+  },
+  {
+   "step": "7",
+   "name": "the chip still shows model B",
+   "ok": true,
+   "observed": "Claude Haiku 5.5"
+  },
+  {
+   "step": "7",
+   "name": "Reasoning is still High",
+   "ok": false,
+   "observed": "{\"vt\":null,\"vn\":\"1\"} (after Apply: {\"vt\":null,\"vn\":\"2\"})",
+   "defect": "D14"
+  },
+  {
+   "step": "8",
+   "name": "\"Share history from\" dialog on add (old app: none)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "8",
+   "name": "the agent is in the Participants panel",
+   "ok": true,
+   "observed": "Agents · 1\n\nQA5-chat-versioned-12141429"
+  },
+  {
+   "step": "8",
+   "name": "its version selector shows base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "8",
+   "name": "the reply contains the base seal",
+   "ok": true,
+   "observed": "OpenAI\nSeal: VER-BASE-6001"
+  },
+  {
+   "step": "9",
+   "name": "the selector shows v2",
+   "ok": true,
+   "observed": "v2"
+  },
+  {
+   "step": "9",
+   "name": "no error toast appears",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "9",
+   "name": "the page is not reloaded (same URL, no navigation)",
+   "ok": true,
+   "observed": "url same: true, navigations: 0"
+  },
+  {
+   "step": "9",
+   "name": "the chat history stays visible after the switch",
+   "ok": false,
+   "observed": "messages 4 → 2",
+   "defect": "D15"
+  },
+  {
+   "step": "10",
+   "name": "the reply contains the v2 seal",
+   "ok": true,
+   "observed": "seal: VER-V2-6002"
+  },
+  {
+   "step": "10",
+   "name": "the reply does not carry the base seal",
+   "ok": true,
+   "observed": "seal: VER-V2-6002"
+  },
+  {
+   "step": "11",
+   "name": "the agent offers an LLM settings button",
+   "ok": true,
+   "observed": "chat-agent-editor-llm-settings-button not visible"
+  },
+  {
+   "step": "11",
+   "name": "agent LLM dialog content (old app: an inline agent editor with its own model chip + gear)",
+   "ok": true,
+   "info": true,
+   "observed": "Model settings Temperature 0.60 Max tokens Auto Custom ​ Cancel Apply"
+  },
+  {
+   "step": "11",
+   "name": "field changed in the agent dialog",
+   "ok": true,
+   "info": true,
+   "observed": "temperature -> 0.8000000000000002"
+  },
+  {
+   "step": "11",
+   "name": "the dialog closes after Apply",
+   "ok": true,
+   "observed": "dialog still open"
+  },
+  {
+   "step": "11",
+   "name": "no \"LLM settings override is only allowed for published agents\" error",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "11",
+   "name": "no other error appears",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "11",
+   "name": "alerts after save (old app: \"The agent has been updated\")",
+   "ok": true,
+   "info": true,
+   "observed": []
+  },
+  {
+   "step": "11",
+   "name": "the reply still carries the v2 seal",
+   "ok": false,
+   "observed": "QA5-chat-versioned-12141429\n\nA required runtime dependency is unavailable.\n\nDetails for support\n2 minutes ago",
+   "defect": "D16"
+  },
+  {
+   "step": "12",
+   "name": "the selector shows base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "12",
+   "name": "no error toast on the switch back",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "12",
+   "name": "the dialog closes after Apply",
+   "ok": true,
+   "observed": "dialog still open"
+  },
+  {
+   "step": "12",
+   "name": "no \"override only allowed for published agents\" error",
+   "ok": true,
+   "observed": "(no alerts)"
+  },
+  {
+   "step": "13",
+   "name": "same chat after reload",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/100"
+  },
+  {
+   "step": "13",
+   "name": "the selector shows base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "13",
+   "name": "base keeps the changed setting",
+   "ok": true,
+   "observed": "{\"vt\":null,\"vn\":\"0.7000000000000001\"} (after Apply: {\"vt\":null,\"vn\":\"0.7000000000000001\"})"
+  }
+ ],
+ "defects": {
+  "D14": "reproduced",
+  "D15": "reproduced",
+  "D16": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-006",
+ "slug": "choose-who-answers",
+ "n": 6,
+ "title": "Choose who answers and how",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-14T10:44Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-006-choose-who-answers.md",
+ "assets": [
+  "UJ-CHAT-006-0.png",
+  "UJ-CHAT-006-1.png",
+  "UJ-CHAT-006-10.png",
+  "UJ-CHAT-006-11-open.png",
+  "UJ-CHAT-006-11-saved.png",
+  "UJ-CHAT-006-11.png",
+  "UJ-CHAT-006-12-high.png",
+  "UJ-CHAT-006-12.png",
+  "UJ-CHAT-006-13.png",
+  "UJ-CHAT-006-2-dialog.png",
+  "UJ-CHAT-006-2.png",
+  "UJ-CHAT-006-3-menu.png",
+  "UJ-CHAT-006-3.png",
+  "UJ-CHAT-006-4-reply.png",
+  "UJ-CHAT-006-4.png",
+  "UJ-CHAT-006-5.png",
+  "UJ-CHAT-006-6-high.png",
+  "UJ-CHAT-006-6.png",
+  "UJ-CHAT-006-7.png",
+  "UJ-CHAT-006-8-added.png",
+  "UJ-CHAT-006-8.png",
+  "UJ-CHAT-006-9.png",
+  "UJ-CHAT-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-0.png",
+  "UJ-CHAT-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-1.png",
+  "UJ-CHAT-006-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-10.png",
+  "UJ-CHAT-006-11-open.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-11-open.png",
+  "UJ-CHAT-006-11-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-11-saved.png",
+  "UJ-CHAT-006-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-11.png",
+  "UJ-CHAT-006-12-high.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-12-high.png",
+  "UJ-CHAT-006-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-12.png",
+  "UJ-CHAT-006-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-13.png",
+  "UJ-CHAT-006-2-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-2-dialog.png",
+  "UJ-CHAT-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-2.png",
+  "UJ-CHAT-006-3-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-3-menu.png",
+  "UJ-CHAT-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-3.png",
+  "UJ-CHAT-006-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-4-reply.png",
+  "UJ-CHAT-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-4.png",
+  "UJ-CHAT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-5.png",
+  "UJ-CHAT-006-6-high.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-6-high.png",
+  "UJ-CHAT-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-6.png",
+  "UJ-CHAT-006-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-7.png",
+  "UJ-CHAT-006-8-added.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-8-added.png",
+  "UJ-CHAT-006-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-8.png",
+  "UJ-CHAT-006-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-9.png",
+  "UJ-CHAT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-KNOWN.webm"
+ }
+}

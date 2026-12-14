@@ -1,0 +1,227 @@
+{
+ "spec": "j6-choose-who-answers.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the saved agent opens in its editor on version base",
+   "cond": "/^base/.test(ver)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the instructions carry the base seal",
+   "cond": "txt.includes(SEAL_BASE)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the editor now shows version v2",
+   "cond": "/^v2/.test(ver)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "v2 holds the v2 instructions",
+   "cond": "txt.includes(SEAL_V2)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the version list offers base and v2",
+   "cond": "opts.some(o => /^base/.test(o)) && opts.some(o => /^v2/.test(o))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the menu lists the catalogue models (A and B among them)",
+   "cond": "opts.some(o => o.includes(model.A)) && opts.some(o => o.includes(model.B))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the chip shows model B",
+   "cond": "(await chipText()).includes(model.B)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "a reply arrives",
+   "cond": "!!(r && r.text.trim())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the reply comes from model B (names Anthropic)",
+   "cond": "/anthropic/i.test(r ? r.text : '')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the dialog has a Reasoning control",
+   "cond": "/Reasoning/i.test(t) && (await loc('slider').count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the dialog shows High before Apply",
+   "cond": "/high/i.test((await loc('dialog').innerText().catch(() => '')) || '') || afterHigh.vn === '2' || /high/i.test(afterHigh.vt || '')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the dialog closes after Apply",
+   "cond": "!(await loc('dialog').isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "no error appears",
+   "cond": "!seen.some(s => /error|fail|not allowed|invalid/i.test(s))",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "same chat after reload",
+   "cond": "chatId() === convId",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the chip still shows model B",
+   "cond": "(await chipText()).includes(model.B)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Reasoning is still High",
+   "cond": "JSON.stringify(now) === JSON.stringify(afterHigh)",
+   "defect": "D14"
+  },
+  {
+   "step": "8",
+   "name": "the agent is in the Participants panel",
+   "cond": "(await loc('agentsSection').innerText().catch(() => '')).includes(NAME)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "its version selector shows base",
+   "cond": "(await versionText()).includes('base')",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the reply contains the base seal",
+   "cond": "!!r && r.text.includes(SEAL_BASE)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the selector shows v2",
+   "cond": "(await versionText()).includes('v2')",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "no error toast appears",
+   "cond": "!seen.some(s => /error|fail|not allowed|invalid|only allowed/i.test(s))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the page is not reloaded (same URL, no navigation)",
+   "cond": "page.url() === url0 && navs === 0",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the chat history stays visible after the switch",
+   "cond": "msgs1 === msgs0",
+   "defect": "D15"
+  },
+  {
+   "step": "10",
+   "name": "the reply contains the v2 seal",
+   "cond": "!!r && r.text.includes(SEAL_V2)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the reply does not carry the base seal",
+   "cond": "!!r && !r.text.includes(SEAL_BASE)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the agent offers an LLM settings button",
+   "cond": "await loc('llmBtn').isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the dialog closes after Apply",
+   "cond": "!(await loc('dialog').isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "no \"LLM settings override is only allowed for published agents\" error",
+   "cond": "!seen.some(s => OVERRIDE_ERR.test(s))",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "no other error appears",
+   "cond": "!seen.some(s => /error|fail|invalid/i.test(s))",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the reply still carries the v2 seal",
+   "cond": "!!r && r.text.includes(SEAL_V2)",
+   "defect": "D16"
+  },
+  {
+   "step": "12",
+   "name": "the selector shows base",
+   "cond": "(await versionText()).includes('base')",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "no error toast on the switch back",
+   "cond": "!seenSwitch.some(s => /error|fail|only allowed/i.test(s))",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "the dialog closes after Apply",
+   "cond": "!(await loc('dialog').isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "no \"override only allowed for published agents\" error",
+   "cond": "!seen.some(s => OVERRIDE_ERR.test(s))",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "same chat after reload",
+   "cond": "chatId() === convId",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the selector shows base",
+   "cond": "(await versionText()).includes('base')",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "base keeps the changed setting",
+   "cond": "JSON.stringify(now) === JSON.stringify(baseAfter)",
+   "defect": null
+  }
+ ]
+}
