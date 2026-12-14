@@ -30,10 +30,10 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | Step | Action (UI) | Old app — observed | New app — expected | Evidence |
 |---|---|---|---|---|
-| 1 | Open Configuration tab (form clean) | only **Reindex** button | only Reindex | [j5-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-005-1.png) |
-| 2 | Change Progress Step 10 → 20 | **Save** and **Save & Reindex** appear ([j5-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/old-j5-2.png)) | Save + Save & Reindex appear | [j5-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-005-2.png) |
-| 3 | Click Save | API `progress_step` 20; history unchanged (no run) | saved, no run started | [j5-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-005-3.png) |
-| 4 | Change to 30, Save & Reindex, confirm | `progress_step` 30; history 2 → 4 (new run, completed) | saved first, then run; value 30 on the run | [j5-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-005-4.png) |
+| 1 | Open Configuration tab (form clean) | only **Reindex** button | only Reindex | `evidence/j5-1.png` |
+| 2 | Change Progress Step 10 → 20 | **Save** and **Save & Reindex** appear ([j5-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/old-j5-2.png)) | Save + Save & Reindex appear | `evidence/j5-2.png` |
+| 3 | Click Save | API `progress_step` 20; history unchanged (no run) | saved, no run started | `evidence/j5-3.png` |
+| 4 | Change to 30, Save & Reindex, confirm | `progress_step` 30; history 2 → 4 (new run, completed) | saved first, then run; value 30 on the run | `evidence/j5-4.png` |
 
 Docs vs observed: TMS has no confirm dialog; old app has one. New app: compare.
 Control run: reload the page after Save; the value persists.

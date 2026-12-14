@@ -54,9 +54,11 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-INDEX-003](../../journeys/index/UJ-INDEX-003-search-index.md) | Search an index | 1 | [`UJ-INDEX-003-search-index.js`](journeys/UJ-INDEX-003-search-index.js) | `./run.sh UJ-INDEX-003` | [evidence](../../evidence/index/UJ-INDEX-003.md) |
 | [UJ-INDEX-004](../../journeys/index/UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | [`UJ-INDEX-004-safe-reindex.js`](journeys/UJ-INDEX-004-safe-reindex.js) | `./run.sh UJ-INDEX-004` | [evidence](../../evidence/index/UJ-INDEX-004.md) |
 | [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | [`UJ-INDEX-005-save-reindex.js`](journeys/UJ-INDEX-005-save-reindex.js) | `./run.sh UJ-INDEX-005` | [evidence](../../evidence/index/UJ-INDEX-005.md) |
+| [UJ-INDEX-006](../../journeys/index/UJ-INDEX-006-summary-history.md) | Read the indexing summary and history | 1 | [`UJ-INDEX-006-summary-history.js`](journeys/UJ-INDEX-006-summary-history.js) | `./run.sh UJ-INDEX-006` | [evidence](../../evidence/index/UJ-INDEX-006.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
 | [`ctrl-j2-finish.js`](controls/ctrl-j2-finish.js) | `./run.sh ctrl-j2-finish` |
+| [`ctrl-j6-renamed.js`](controls/ctrl-j6-renamed.js) | `./run.sh ctrl-j6-renamed` |

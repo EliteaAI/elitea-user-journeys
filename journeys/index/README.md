@@ -9,6 +9,7 @@ One file per journey (`UJ-INDEX-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-INDEX-003](UJ-INDEX-003-search-index.md) | Search an index | 1 | WORKS | Corresponds to Old app | 2026-12-10 10:19 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-003-search-index.js) | [evidence](../../evidence/index/UJ-INDEX-003.md) | [history](../../history/index/UJ-INDEX-003.md) | — |
 | [UJ-INDEX-004](UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | NOT OBSERVED | KNOWN | 2026-12-11 10:39 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-004-safe-reindex.js) | [evidence](../../evidence/index/UJ-INDEX-004.md) | [history](../../history/index/UJ-INDEX-004.md) | — |
 | [UJ-INDEX-005](UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-14 08:47 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-005-save-reindex.js) | [evidence](../../evidence/index/UJ-INDEX-005.md) | [history](../../history/index/UJ-INDEX-005.md) | — |
+| [UJ-INDEX-006](UJ-INDEX-006-summary-history.md) | Read the indexing summary and history | 1 | WORKS | KNOWN | 2026-12-14 10:40 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-006-summary-history.js) | [evidence](../../evidence/index/UJ-INDEX-006.md) | [history](../../history/index/UJ-INDEX-006.md) | — |
 
 ## Why these journeys (round 2026-12-09, Sshchornyi)
 
