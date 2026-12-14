@@ -24,7 +24,7 @@ https://demo.elitea.ai project 19.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-001   # → evidence/UJ-CHAT-001-<VERDICT>.webm, UJ-CHAT-001-<step>.png, UJ-CHAT-001.json
+   ./run.sh UJ-CHAT-006   # → evidence/UJ-CHAT-006-<VERDICT>.webm, UJ-CHAT-006-<step>.png, UJ-CHAT-006.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -56,18 +56,24 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-003](../../journeys/chat/UJ-CHAT-003-fix-a-reply.md) | Fix a reply I don't like | 1 | [`UJ-CHAT-003-fix-a-reply.js`](journeys/UJ-CHAT-003-fix-a-reply.js) | `./run.sh UJ-CHAT-003` | [evidence](../../evidence/chat/UJ-CHAT-003.md) |
 | [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.md) | Stay in control of a running reply | 1 | [`UJ-CHAT-004-control-a-running-reply.js`](journeys/UJ-CHAT-004-control-a-running-reply.js) | `./run.sh UJ-CHAT-004` | [evidence](../../evidence/chat/UJ-CHAT-004.md) |
 | [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md) | Ground an answer in my files | 1 | [`UJ-CHAT-005-ground-answer-in-files.js`](journeys/UJ-CHAT-005-ground-answer-in-files.js) | `./run.sh UJ-CHAT-005` | [evidence](../../evidence/chat/UJ-CHAT-005.md) |
+| [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) | Choose who answers and how | 1 | [`UJ-CHAT-006-choose-who-answers.js`](journeys/UJ-CHAT-006-choose-who-answers.js) | `./run.sh UJ-CHAT-006` | [evidence](../../evidence/chat/UJ-CHAT-006.md) |
 
 ## Controls
 
 | Spec | Run |
 |---|---|
+| [`ctrl-attach-doc.js`](controls/ctrl-attach-doc.js) | `./run.sh ctrl-attach-doc` |
 | [`ctrl-autoname.js`](controls/ctrl-autoname.js) | `./run.sh ctrl-autoname` |
 | [`ctrl-create-in-chat.js`](controls/ctrl-create-in-chat.js) | `./run.sh ctrl-create-in-chat` |
 | [`ctrl-esc-stop.js`](controls/ctrl-esc-stop.js) | `./run.sh ctrl-esc-stop` |
 | [`ctrl-fork-return.js`](controls/ctrl-fork-return.js) | `./run.sh ctrl-fork-return` |
+| [`ctrl-j6-agent-llm.js`](controls/ctrl-j6-agent-llm.js) | `./run.sh ctrl-j6-agent-llm` |
+| [`ctrl-j6-dep.js`](controls/ctrl-j6-dep.js) | `./run.sh ctrl-j6-dep` |
+| [`ctrl-j6-reasoning-save.js`](controls/ctrl-j6-reasoning-save.js) | `./run.sh ctrl-j6-reasoning-save` |
+| [`ctrl-j6-v2-history.js`](controls/ctrl-j6-v2-history.js) | `./run.sh ctrl-j6-v2-history` |
+| [`ctrl-j6-v2-temp.js`](controls/ctrl-j6-v2-temp.js) | `./run.sh ctrl-j6-v2-temp` |
 | [`ctrl-queue-target.js`](controls/ctrl-queue-target.js) | `./run.sh ctrl-queue-target` |
 | [`ctrl-run-brief.js`](controls/ctrl-run-brief.js) | `./run.sh ctrl-run-brief` |
 | [`ctrl-skill-in-chat.js`](controls/ctrl-skill-in-chat.js) | `./run.sh ctrl-skill-in-chat` |
 | [`ctrl-subagent-no-toolkit.js`](controls/ctrl-subagent-no-toolkit.js) | `./run.sh ctrl-subagent-no-toolkit` |
 | [`ctrl-toolkit-blocks-agents.js`](controls/ctrl-toolkit-blocks-agents.js) | `./run.sh ctrl-toolkit-blocks-agents` |
-| [`ctrl-attach-doc.js`](controls/ctrl-attach-doc.js) | `./run.sh ctrl-attach-doc` |
