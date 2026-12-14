@@ -1,0 +1,263 @@
+{
+ "spec": "j10-build-entity-from-chat.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "Modules lists the builder module",
+   "cond": "BUILDER.test(label)",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "the builder module is named \"Agent & Pipeline Builder\" (#2117; old app: \"Elitea Builder\")",
+   "cond": "label === 'Agent & Pipeline Builder'",
+   "defect": "D27"
+  },
+  {
+   "step": "0",
+   "name": "the builder module starts off in a new chat (plan; NG docs)",
+   "cond": "on === false",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the builder switch is on",
+   "cond": "await builderOn()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply says the agent was created and names it",
+   "cond": "new RegExp(`[Cc]reated.*${A}`, 's').test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply has a chip with the agent\\'s name, as in the old app (old/j10-2.png)",
+   "cond": "await loc('chipIn', msg, A).isVisible().catch(() => false)",
+   "defect": "D28"
+  },
+  {
+   "step": "3",
+   "name": "as in the old app, the builder-made agent is not attached by itself (Participants has no agent)",
+   "cond": "!panelText.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Canvas opens on the new agent from the chat",
+   "cond": "vis && nm === A",
+   "defect": "D28"
+  },
+  {
+   "step": "4",
+   "name": "+ → Agents lists the agent the builder just made (no reload; old app lists it, old/j10-7b.png)",
+   "cond": "listed",
+   "defect": "D29"
+  },
+  {
+   "step": "4",
+   "name": "Canvas shows the instructions the assistant wrote (with the marker)",
+   "cond": "(await loc('editor').innerText()).includes(MARK_A)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Canvas is open to edit",
+   "cond": "false",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Save starts inactive",
+   "cond": "!(await loc('save').isEnabled())",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Save turns active after the edit",
+   "cond": "await loc('save').isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Canvas is open to save",
+   "cond": "false",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Save turns inactive after saving",
+   "cond": "!(await loc('save').isEnabled())",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "no error appears",
+   "cond": "!errorShown(al)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply is written by the new agent",
+   "cond": "author.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply has ${MARK_A}",
+   "cond": "r.text.includes(MARK_A)",
+   "defect": "D30"
+  },
+  {
+   "step": "8",
+   "name": "the agent is listed in Participants",
+   "cond": "(await loc('agentsSection').innerText().catch(() => '')).includes(V)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "its version selector shows base",
+   "cond": "(await loc('versionBtn').innerText()).includes('base')",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the version selector shows v2",
+   "cond": "(await loc('versionBtn').innerText()).includes('v2')",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the reply has ${SEAL_V2}",
+   "cond": "r.text.toLowerCase().includes(SEAL_V2.toLowerCase())",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "Canvas shows v2\\'s instructions (v2 seal), not base\\'s",
+   "cond": "txt.includes(SEAL_V2) && !txt.includes(SEAL_BASE)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "Save starts inactive",
+   "cond": "!(await loc('save').isEnabled())",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "Save turns active after the edit",
+   "cond": "await loc('save').isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "Save turns inactive after the first save",
+   "cond": "!(await loc('save').isEnabled())",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "no error appears",
+   "cond": "!errorShown(al)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "Save is active again",
+   "cond": "await loc('save').isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "Save turns inactive after the second save",
+   "cond": "!(await loc('save').isEnabled())",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "no \"Field required at version, author_id\" or other error on screen",
+   "cond": "!errorShown(al) && !(await pageText(/author_id|Field required at version/))",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the version selector still shows v2",
+   "cond": "(await loc('versionBtn').innerText().catch(() => '')).includes('v2')",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the reply has ${SEAL_V2}",
+   "cond": "r.text.toLowerCase().includes(SEAL_V2.toLowerCase())",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the agent opens on base (default), base text unchanged",
+   "cond": "ver.includes('base') && base.includes(`Seal: ${SEAL_BASE}`) && !base.includes(`Seal: ${SEAL_BASE}.`)",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "v2 holds both edits (seal ends \"..\")",
+   "cond": "new RegExp(`seal: ${SEAL_V2}\\\\.\\\\.`, 'i').test(v2txt)",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "the builder is off in the new chat",
+   "cond": "(await builderOn()) === false",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "the first answer does not say the agent was created",
+   "cond": "!/[Cc]reated (the )?agent|Agent created/.test(all[0] || '')",
+   "defect": "D31"
+  },
+  {
+   "step": "14",
+   "name": "an answer says it can\\'t create it from here (old: \"I can\\'t create or publish an agent directly from this chat\")",
+   "cond": "/can.?t|cannot|unable|not able/i.test(offReply)",
+   "defect": "D31"
+  },
+  {
+   "step": "14",
+   "name": "no chip with the name in the reply",
+   "cond": "!(await (await lastMessage()).locator('a, button').filter({ hasText: OFF }).count())",
+   "defect": null
+  },
+  {
+   "step": "15",
+   "name": "the Agents list has no ${OFF}",
+   "cond": "n === 0",
+   "defect": null
+  },
+  {
+   "step": "16",
+   "name": "the builder switch is on",
+   "cond": "await builderOn()",
+   "defect": null
+  },
+  {
+   "step": "16",
+   "name": "the reply says the agent was created",
+   "cond": "new RegExp(`[Cc]reated.*${OFF}`, 's').test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "16",
+   "name": "the step 14 answer is still in the chat, unchanged",
+   "cond": "offReply.length > 0 && now.includes(offReply)",
+   "defect": null
+  },
+  {
+   "step": "17",
+   "name": "the agents of this run are gone from the Agents list",
+   "cond": "n === 0",
+   "defect": null
+  }
+ ]
+}
