@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T08:47Z",
+ "synced_at": "2026-12-14T09:34Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -915,6 +915,34 @@
    "closed_at": "2026-12-12T01:20:41Z",
    "journeys": [
     "UJ-AGENT-018"
+   ]
+  },
+  {
+   "number": 3695,
+   "title": "[BUG] Chat: Skills Builder link to the new skill opens the Skills list, not the skill",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3695",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T09:32:22Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-013"
+   ]
+  },
+  {
+   "number": 3696,
+   "title": "[BUG] Chat: run check marks a skill made by Skills Builder \"Blocked\" after the skill is saved",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3696",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T09:32:26Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-013"
    ]
   }
  ]
