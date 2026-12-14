@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T10:40Z",
+ "synced_at": "2026-12-14T09:34Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -943,62 +943,6 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-013"
-   ]
-  },
-  {
-   "number": 3697,
-   "title": "[BUG] Skills: Instructions has no SKILL.md header, so Name and Description do not sync with it",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3697",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "MarynaApanasik",
-   "created_at": "2026-12-14T09:38:24Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-SKILL-014"
-   ]
-  },
-  {
-   "number": 3698,
-   "title": "[BUG] Skills: a SKILL.md pasted into Instructions does not fill Name and Description",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3698",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "MarynaApanasik",
-   "created_at": "2026-12-14T09:39:33Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-SKILL-014"
-   ]
-  },
-  {
-   "number": 3699,
-   "title": "[BUG] Skills: Preview of Instructions shows the SKILL.md header as text",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3699",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P3",
-   "author": "MarynaApanasik",
-   "created_at": "2026-12-14T09:39:39Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-SKILL-014"
-   ]
-  },
-  {
-   "number": 3700,
-   "title": "[BUG] Skills: Export writes a second header when the Instructions start with one",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3700",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "MarynaApanasik",
-   "created_at": "2026-12-14T09:39:43Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-SKILL-014"
    ]
   }
  ]
