@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: …`) so the UI reply proves which text the product applied.
 
 QA: SamvelSimonyan · started 2026-12-11 · Build: …
-Filed: not yet
+Filed: D1 → elitea-ng/elitea-platform#3680 (2026-12-14; labels bug + P3 not applied: the QA account has no label permission, owners to set them)
 
 ## Verdicts
 
@@ -17,6 +17,7 @@ Filed: not yet
 |---|---|---|---|---|
 | J1 | UJ-TOOLKIT-001 Connect a system once | **PASS** | yes: a GitHub toolkit with a credential created from inside the form (token from a project secret), 2 tools, saved, reopened unchanged, Raw JSON agrees, Cancel reverts, and the Test pane reads the repo marker | `PASS` · `evidence/j1-PASS.webm` |
 | J2 | UJ-TOOLKIT-002 Prove a tool works before anyone relies on it | **KNOWN** (D1) | mostly: both tools run from the Test pane and return the real data (marker file, `main` branch). The result can't be copied (no copy control, D1), and Test runs are not kept in Run history (documented, see parity) | `KNOWN` · `evidence/j2-KNOWN.webm` |
+| J3 | UJ-TOOLKIT-003 Give an agent the toolkit and get real data in chat | **KNOWN** (D2) | yes for the main value: an existing toolkit attaches from the agent's Tools, stays after reload, and the agent reads the repo and shows the `read_file` call. **Create new** does not return to the agent and does not attach the new toolkit (D2); the user must go back and pick it by hand | `KNOWN` · `evidence/j3-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -42,11 +43,22 @@ Filed: not yet
 - Cleanup: toolkit and credential deleted (204/204).
 - Attempts: 3 runs. Try 1 FAIL (spec bug: the tool menu stays open after Escape, so the second click hit the open menu). Try 2 KNOWN (the screenshots cut off the result). Try 3 KNOWN with the result in view. Not a product issue.
 
+**J3. UJ-TOOLKIT-003 Give an agent the toolkit and get real data in chat** — spec `specs/j3-agent-chat.js`, run `12141153` → `KNOWN` (9/11 checks; both failed ones tagged D2), video `evidence/j3-KNOWN.webm`, result `evidence/j3.json`
+- Step 0 → seeded: credential, toolkit `qa5-tk-j3-<run>` (Read file + List branches), agent `qa5-tk-j3-ag-<run>` without tools (`evidence/j3-0.png`).
+- Step 1 → + Toolkit menu: **Create new** above the project toolkits; picking the seeded one → its card in Tools (`evidence/j3-1-menu.png`, `evidence/j3-1.png`).
+- Step 2 → after a reload the card is still there (`evidence/j3-2-reloaded.png`).
+- Step 3 → chat: the reply is "Marker: QA5-TK-4101" and the expanded Thought shows `read_file` with the file content (`evidence/j3-3-reply.png`, `evidence/j3-3-tool-call.png`). A "Goal … Done when: 1 check" header and "Done · 1 of 1 checks · model-reviewed" are shown too (new behaviour, info). In the diag run the Goal line came out **in Spanish** for an English prompt (`Leer qa5-tk/marker.md del repositorio…`); in run 12141153 it was English. Not stable, recorded as info.
+- Step 4 → Create new opens `/toolkits/create?source_application_id=…&return_url=/agents/all/<id>…`; GitHub, name, the seeded credential, repository, Read file → Save → saved (`evidence/j3-4-after-save.png`).
+- Step 5 → **D2**: after Save the app stays on the new toolkit's page `/toolkits/all/<id>`; the agent has only the first toolkit (`evidence/j3-5.png`). Old: back to the agent with the new toolkit attached (`old/j3-5-returned.png`). Code: `pages/toolkits/CreateToolkit.tsx:124-127` "NOT YET PORTED … the `ReturnUrl`/`SourceApplicationId` round-trip" (origin/main `b1a8f5a0a`).
+- Cleanup: agent, both toolkits, credential deleted (204 ×4).
+- Attempts: 2 runs. Try 1 FAIL (spec bug: the create form preselects the newest credential, so the credential combobox locator no longer matched). Try 2 KNOWN.
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 | Low | J2 · The Test pane result of a toolkit tool has **no copy control**. The old app has Copy markdown and Copy text with a "Text copied to clipboard." toast (TMS ELITEA-4758, critical). Workaround: select the text by hand. | `evidence/j2-3.png`, `old/j2-3-result.png`, `old/j2-4-copy.png`, step 3 of `evidence/j2.json` |
+| D1 ([#3680](https://github.com/elitea-ng/elitea-platform/issues/3680)) | Low | J2 · The Test pane result of a toolkit tool has **no copy control**. The old app has Copy markdown and Copy text with a "Text copied to clipboard." toast (TMS ELITEA-4758, critical). Workaround: select the text by hand. | `evidence/j2-3.png`, `old/j2-3-result.png`, `old/j2-4-copy.png`, step 3 of `evidence/j2.json` |
+| D2 | Medium | J3 · **Create new** in the agent's + Toolkit menu does not return to the agent and does not attach the new toolkit. The menu sends `return_url`/`source_application_id`, but the create page ignores them (`CreateToolkit.tsx:124-127`, "NOT YET PORTED"). Old app: back on the agent with the toolkit attached. Workaround: go back to the agent and pick the toolkit from the menu. Same pattern as Skills #3480 (closed). | `evidence/j3-5.png`, `evidence/j3-4-after-save.png`, `old/j3-5-returned.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -61,6 +73,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 |---|---|---|---|---|---|
 | 1 | `specs/j1-connect-once.js` | 0–8 | secret `qa5_tk_github_token`, `SPEC_VARS` repo + marker file | — | `12141106` `PASS` |
 | 2 | `specs/j2-prove-tool.js` | 0–5 | same as J1 | D1 (step 3) | `12141129` `KNOWN` |
+| 3 | `specs/j3-agent-chat.js` | 0–5 | same as J1 + a chat model | D2 (step 5) | `12141153` `KNOWN` |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -78,11 +91,11 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 - Project secret `qa5_tk_github_token` (GitHub token from the QA's `.env`; the precondition for J1 and the later journeys).
 - GitHub `SPEC_VARS.REPO` (private), file `qa5-tk/marker.md` on `main` (`Marker: QA5-TK-4101`).
-- J1 and J2 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
+- J1, J2 and J3 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
 
-- dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552).
+- dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552), agent `qa5-tk-j3-old` (id 484, with toolkit 552). Toolkit `qa5-tk-j3-new-old` (553) deleted.
 
-Nothing filed. Tracker for elitea-ng defects: *ask the user*.
+Filed in elitea-ng/elitea-platform: #3680 (D1).
 
 ## Skill feedback
 
@@ -98,6 +111,7 @@ here. At round close, `feedback.py collect` copies them to the team's `FEEDBACK.
 | F5 | verify §2 (spec template) | `templates/spec.js` declares `const L`; run.sh wraps the spec in `try {}`, so `loc()` throws "not in the spec's L map", which reads as DRIFT. Published specs already use `var L` | 1 run | tool | `_shared/harness/templates/spec.js`: `var L` | applied |
 | F6 | verify §2 (spec inputs) | A spec needs per-QA, non-secret inputs (a private repo name, a secret's name); there was no way to pass them | 2 calls | tool | `run.sh`: `SPEC_VARS` in round.env → `ENV.VARS` → `_shared/harness/run.sh` | applied |
 | F7 | verify §2 (credentials) | A spec can't type a token. Pattern: put the token in a **project secret** once (API, outside the spec, value never printed), then pick it in the credential form with the **Secret** toggle | 3 calls | gotcha | `_shared/references/ui-gotchas.md` | applied |
+| F9 | file-ng-bug (labels) | `gh issue create --label` silently drops labels when the account lacks triage rights; `check_issue.py` caught it, `gh issue edit --add-label` is refused | 2 calls | gotcha | `file-ng-bug/SKILL.md`: check label rights first, else ask an owner to label | open |
 | F8 | verify §2 (Test pane) | The Test pane's Tool menu does not close on Escape; a spec that closes it and then clicks the combobox again times out | 1 run | gotcha | `_shared/references/ui-gotchas.md` | applied |
 
 - **Write a row for:** a step that cost ≥3 extra calls, a retry, a wrong expectation, a missing source or tool, a payload

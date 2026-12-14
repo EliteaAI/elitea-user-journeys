@@ -4,5 +4,6 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 07:56 UTC | round | [UJ-TOOLKIT-003](toolkit/UJ-TOOLKIT-003.md) | agent-chat | SamvelSimonyan | demo.elitea.ai 16 | … | `12141153` | KNOWN (D2) | KNOWN | D2 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 07:33 UTC | round | [UJ-TOOLKIT-002](toolkit/UJ-TOOLKIT-002.md) | prove-tool | SamvelSimonyan | demo.elitea.ai 16 | … | `12141129` | KNOWN (D1) | KNOWN | D1 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 07:11 UTC | round | [UJ-TOOLKIT-001](toolkit/UJ-TOOLKIT-001.md) | connect-once | SamvelSimonyan | demo.elitea.ai 16 | … | `12141106` | PASS | Corresponds to Old app | — | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
