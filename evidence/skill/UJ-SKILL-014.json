@@ -1,0 +1,312 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-014-author-skill-md.js",
+ "run": "12141204",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Pick a unique name and check it is free",
+   "ok": true,
+   "at": "080426",
+   "shot": "evidence/j14-0.png",
+   "ms": 8664
+  },
+  {
+   "n": "1",
+   "title": "New skill: look at Instructions",
+   "ok": false,
+   "at": "080435",
+   "shot": "evidence/j14-1.png",
+   "ms": 8054
+  },
+  {
+   "n": "2",
+   "title": "Fill the header, add a body, Save",
+   "ok": false,
+   "at": "080443",
+   "shot": "evidence/j14-2.png",
+   "ms": 22659
+  },
+  {
+   "n": "3",
+   "title": "Edit the Name and Description fields: the header follows",
+   "ok": false,
+   "at": "080505",
+   "shot": "evidence/j14-3.png",
+   "ms": 12290
+  },
+  {
+   "n": "4",
+   "title": "Break the header: the fields keep their last values",
+   "ok": true,
+   "at": "080518",
+   "shot": "evidence/j14-4.png",
+   "ms": 9413
+  },
+  {
+   "n": "5",
+   "title": "Paste a whole SKILL.md over Instructions",
+   "ok": false,
+   "at": "080527",
+   "shot": "evidence/j14-5.png",
+   "ms": 19720
+  },
+  {
+   "n": "6",
+   "title": "Preview hides the header; the draft survives the switch",
+   "ok": false,
+   "at": "080547",
+   "shot": "evidence/j14-6.png",
+   "ms": 12498
+  },
+  {
+   "n": "7",
+   "title": "Export the skill",
+   "ok": false,
+   "at": "080559",
+   "shot": "evidence/j14-7.png",
+   "ms": 14034
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "no skill qa5-fm-080428 in the Skills list yet",
+   "ok": true,
+   "observed": "matches: 0"
+  },
+  {
+   "step": "1",
+   "name": "instructions on a new skill",
+   "ok": true,
+   "info": true,
+   "observed": "\"\""
+  },
+  {
+   "step": "1",
+   "name": "the Instructions editor shows an empty header (`---`, `name:`, `description:`, `---`)",
+   "ok": false,
+   "observed": "\"\" (empty editor, no header)",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "no validation error is shown before typing",
+   "ok": true,
+   "observed": "errors: 0"
+  },
+  {
+   "step": "2",
+   "name": "the Name field shows the name typed into the header",
+   "ok": false,
+   "observed": "Name field: \"\"",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the Description field shows the description typed into the header",
+   "ok": false,
+   "observed": "Description field: \"\"",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the new skill is in the Skills list with its name and description",
+   "ok": true,
+   "observed": "rows named qa5-fm-080428: 1"
+  },
+  {
+   "step": "2",
+   "name": "the saved Instructions hold only the body (no header block)",
+   "ok": false,
+   "observed": "\"---\\nname: qa5-fm-080428\\ndescription: Header walk 080428\\n---\\n\\n# Walk body\\n- one\"",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the `name:` line of the header shows the new name",
+   "ok": false,
+   "observed": "\"---\\nname: qa5-fm-080428\\ndescription: Header walk 080428\\n---\\n\\n# Walk body\\n- one\"",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the `description:` line of the header shows the new description",
+   "ok": false,
+   "observed": "\"---\\nname: qa5-fm-080428\\ndescription: Header walk 080428\\n---\\n\\n# Walk body\\n- one\"",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the body below the header is unchanged",
+   "ok": true,
+   "observed": "body present: true"
+  },
+  {
+   "step": "4",
+   "name": "the Name field keeps its last value while the header is broken",
+   "ok": true,
+   "observed": "Name: \"qa5-fm-080428-b\" (before: \"qa5-fm-080428-b\")"
+  },
+  {
+   "step": "4",
+   "name": "editing the Description field leaves the broken editor text untouched",
+   "ok": true,
+   "observed": "\"---\\nname: \\\"oops\\ndescription: broken\\n---\\n\\n# Walk body\\n- one\""
+  },
+  {
+   "step": "5",
+   "name": "the Name field is filled from the pasted header",
+   "ok": false,
+   "observed": "Name field: \"qa5-fm-080428-b\"",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the Description field is filled from the pasted header",
+   "ok": false,
+   "observed": "Description field: \"Header walk 080428: a \"q\" #1 ZZ\"",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "no warning about the extra keys (license, version) is shown",
+   "ok": true,
+   "observed": "warnings: 0"
+  },
+  {
+   "step": "5",
+   "name": "the saved Instructions hold only the pasted body",
+   "ok": false,
+   "observed": "\"---\\nname: qa5-fm-pasted-080428\\ndescription: Skill pasted from a full SKILL.md fi\"",
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "Preview shows the body",
+   "ok": true,
+   "observed": "\"name: qa5-fm-pasted-080428\\ndescription: Skill pasted from a full SKILL.md file\\nl\""
+  },
+  {
+   "step": "6",
+   "name": "Preview shows no header text (`name:`, `description:`, `license:`)",
+   "ok": false,
+   "observed": "\"name: qa5-fm-pasted-080428\\ndescription: Skill pasted from a full SKILL.md file\\nlicense: MIT\\nversion: 1.0.0\\nPasted body\\none\\ntwo\\nunsaved-marker\"",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "the unsaved edit is still in the editor after Preview → Edit",
+   "ok": true,
+   "observed": "\"Pasted body\\n- one\\n- two\\n- unsaved-marker\""
+  },
+  {
+   "step": "6",
+   "name": "Save is still enabled (nothing was saved by switching)",
+   "ok": true,
+   "observed": "Save enabled: true"
+  },
+  {
+   "step": "7",
+   "name": "exported file",
+   "ok": true,
+   "info": true,
+   "observed": "evidence/j14-qa5-fm-080428.md"
+  },
+  {
+   "step": "7",
+   "name": "the file starts with a header that names the skill",
+   "ok": true,
+   "observed": "\"---\\nname: qa5-fm-080428\\ndescription: Header walk 080428\\n---\\n---\\nname: qa5-fm-pas\""
+  },
+  {
+   "step": "7",
+   "name": "the file has exactly one header block (two `---` lines)",
+   "ok": false,
+   "observed": "lines that are `---`: 4",
+   "defect": "D4"
+  },
+  {
+   "step": "7",
+   "name": "the body appears once",
+   "ok": true,
+   "observed": "occurrences: 1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced",
+  "D4": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-014",
+ "slug": "author-skill-md",
+ "n": 14,
+ "title": "Author a skill as a SKILL.md",
+ "priority": "2",
+ "area": "skill",
+ "old_status": "DIFFERS",
+ "report_verdict": "FAIL (D1–D4)",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-14 (web bundle not exposed; `SkillForm.tsx` at 5d280bc8)",
+  "report": "reports/skill/2026-12-14-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-14T09:40Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-014-author-skill-md.md",
+ "assets": [
+  "UJ-SKILL-014-0-skills-list.png",
+  "UJ-SKILL-014-0.png",
+  "UJ-SKILL-014-1-create.png",
+  "UJ-SKILL-014-1.png",
+  "UJ-SKILL-014-1.webm",
+  "UJ-SKILL-014-2-header-typed.png",
+  "UJ-SKILL-014-2-saved.png",
+  "UJ-SKILL-014-2.png",
+  "UJ-SKILL-014-2.webm",
+  "UJ-SKILL-014-3-fields-edited.png",
+  "UJ-SKILL-014-3.png",
+  "UJ-SKILL-014-3.webm",
+  "UJ-SKILL-014-4-broken-header.png",
+  "UJ-SKILL-014-4.png",
+  "UJ-SKILL-014-5-pasted.png",
+  "UJ-SKILL-014-5.png",
+  "UJ-SKILL-014-6-preview.png",
+  "UJ-SKILL-014-6.png",
+  "UJ-SKILL-014-7.png",
+  "UJ-SKILL-014-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-014-0-skills-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-0-skills-list.png",
+  "UJ-SKILL-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-0.png",
+  "UJ-SKILL-014-1-create.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-1-create.png",
+  "UJ-SKILL-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-1.png",
+  "UJ-SKILL-014-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-1.webm",
+  "UJ-SKILL-014-2-header-typed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-2-header-typed.png",
+  "UJ-SKILL-014-2-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-2-saved.png",
+  "UJ-SKILL-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-2.png",
+  "UJ-SKILL-014-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-2.webm",
+  "UJ-SKILL-014-3-fields-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-3-fields-edited.png",
+  "UJ-SKILL-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-3.png",
+  "UJ-SKILL-014-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-3.webm",
+  "UJ-SKILL-014-4-broken-header.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-4-broken-header.png",
+  "UJ-SKILL-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-4.png",
+  "UJ-SKILL-014-5-pasted.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-5-pasted.png",
+  "UJ-SKILL-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-5.png",
+  "UJ-SKILL-014-6-preview.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-6-preview.png",
+  "UJ-SKILL-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-6.png",
+  "UJ-SKILL-014-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-7.png",
+  "UJ-SKILL-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-014-KNOWN.webm"
+ }
+}
