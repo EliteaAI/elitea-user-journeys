@@ -59,6 +59,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) | Choose who answers and how | 1 | [`UJ-CHAT-006-choose-who-answers.js`](journeys/UJ-CHAT-006-choose-who-answers.js) | `./run.sh UJ-CHAT-006` | [evidence](../../evidence/chat/UJ-CHAT-006.md) |
 | [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) | Keep many chats organised and find one fast | 1 | [`UJ-CHAT-007-organise-chats.js`](journeys/UJ-CHAT-007-organise-chats.js) | `./run.sh UJ-CHAT-007` | [evidence](../../evidence/chat/UJ-CHAT-007.md) |
 | [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) | Work on a chat with teammates | 1 | [`UJ-CHAT-008-chat-with-teammates.js`](journeys/UJ-CHAT-008-chat-with-teammates.js) | `./run.sh UJ-CHAT-008` | [evidence](../../evidence/chat/UJ-CHAT-008.md) |
+| [UJ-CHAT-009](../../journeys/chat/UJ-CHAT-009-answer-clarifying-questions.md) | Answer the model's clarifying questions | 1 | [`UJ-CHAT-009-answer-clarifying-questions.js`](journeys/UJ-CHAT-009-answer-clarifying-questions.js) | `./run.sh UJ-CHAT-009` | [evidence](../../evidence/chat/UJ-CHAT-009.md) |
 
 ## Controls
 

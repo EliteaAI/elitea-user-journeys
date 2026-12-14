@@ -1,0 +1,215 @@
+{
+ "spec": "j9-answer-clarifying-questions.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "Settings › General has a Default Modules section with an Ask User row (Chats / Agents switches), as in the old app",
+   "cond": "/DEFAULT MODULES/i.test(text) && /Ask User/.test(text)",
+   "defect": "D23"
+  },
+  {
+   "step": "2",
+   "name": "after a reload the Ask User (Chats) default is still on",
+   "cond": "/Ask User/.test(text)",
+   "defect": "D23"
+  },
+  {
+   "step": "3",
+   "name": "a new chat starts with Ask User on (inherited from the project default)",
+   "cond": "on",
+   "defect": "D24"
+  },
+  {
+   "step": "3",
+   "name": "+ → Modules → Ask User can be switched on for the chat",
+   "cond": "await askUserOn()",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the run pauses and a question card appears under the reply",
+   "cond": "n > 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the card shows \"Question 1 of 3\"",
+   "cond": "/Question 1 of 3/.test(prog)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the options are Oslo / Tromso / Bergen",
+   "cond": "['Oslo', 'Tromso', 'Bergen'].every(o => q.includes(o))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "no Back on the first question",
+   "cond": "!(await loc('back').isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Next is disabled until the required question is answered",
+   "cond": "await loc('next').isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Tromso picked → Next enabled",
+   "cond": "a === '010' && nextA",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "a second click on Tromso clears it → Next disabled again",
+   "cond": "b === '000' && nextB",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Bergen picked: only one option at a time, Next enabled",
+   "cond": "c === '001' && !(await loc('next').isDisabled())",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the card shows \"Question 2 of 3\"",
+   "cond": "/Question 2 of 3/.test(prog)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Food and Hiking end up ticked (multi-select keeps both, untick/tick works)",
+   "cond": "p === '101'",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "Back keeps Bergen on question 1",
+   "cond": "q1 === '001'",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "Next keeps Food and Hiking on question 2",
+   "cond": "q2 === '101'",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the card shows \"Question 3 of 3\"",
+   "cond": "/Question 3 of 3/.test(prog)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "question 3 is marked \"(optional)\"",
+   "cond": "opt",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "Send answer is offered only on the last step (no Next)",
+   "cond": "await loc('submit').isVisible() && !(await loc('next').isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "with the optional note empty, Send answer is enabled",
+   "cond": "!(await loc('submit').isDisabled())",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the card is gone after Send answer",
+   "cond": "!(await loc('submit').isVisible().catch(() => false)) && (await loc('anyCard').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the answers summary (each question with its answer) shows under the reply without a reload",
+   "cond": "sum > 0",
+   "defect": "D25"
+  },
+  {
+   "step": "10",
+   "name": "the reply uses the exact answers (city=Bergen, topics=Food,Hiking, note)",
+   "cond": "/city=Bergen/.test(r.text) && /topics=Food",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the reply ends with this run's marker",
+   "cond": "r.text.includes(MARK)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the answers summary is there after the reload",
+   "cond": "await loc('summary').isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the card does not come back",
+   "cond": "(await loc('anyCard').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the reply and its marker are kept",
+   "cond": "r.text.includes(MARK) && /city=Bergen/.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "the follow-up is answered with Bergen (the chat still works after the resume)",
+   "cond": "/Bergen/.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "no new question card",
+   "cond": "(await loc('anyCard').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "while it waits, the chat row shows the \"needs you\" mark",
+   "cond": "kind === 'needs_you'",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "on return the card can still be answered",
+   "cond": "(await loc('anyCard').count()) > 0 && !(await loc('option', 0, 0).isDisabled())",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "answering produces the reply with the marker (city=Oslo)",
+   "cond": "/city=Oslo/.test(r.text) && r.text.includes(MARKW)",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "+ → Modules shows Ask User off",
+   "cond": "s === false",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "no question card without Ask User",
+   "cond": "(await loc('anyCard').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "the model answers in plain text and the chat does not hang",
+   "cond": "!r.card && r.done && (r.text || '').trim().length > 0",
+   "defect": null
+  }
+ ]
+}
