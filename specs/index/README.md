@@ -53,6 +53,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-INDEX-002](../../journeys/index/UJ-INDEX-002-stop-run.md) | Watch progress and stop a run | 1 | [`UJ-INDEX-002-stop-run.js`](journeys/UJ-INDEX-002-stop-run.js) | `./run.sh UJ-INDEX-002` | [evidence](../../evidence/index/UJ-INDEX-002.md) |
 | [UJ-INDEX-003](../../journeys/index/UJ-INDEX-003-search-index.md) | Search an index | 1 | [`UJ-INDEX-003-search-index.js`](journeys/UJ-INDEX-003-search-index.js) | `./run.sh UJ-INDEX-003` | [evidence](../../evidence/index/UJ-INDEX-003.md) |
 | [UJ-INDEX-004](../../journeys/index/UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | [`UJ-INDEX-004-safe-reindex.js`](journeys/UJ-INDEX-004-safe-reindex.js) | `./run.sh UJ-INDEX-004` | [evidence](../../evidence/index/UJ-INDEX-004.md) |
+| [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | [`UJ-INDEX-005-save-reindex.js`](journeys/UJ-INDEX-005-save-reindex.js) | `./run.sh UJ-INDEX-005` | [evidence](../../evidence/index/UJ-INDEX-005.md) |
 
 ## Controls
 
