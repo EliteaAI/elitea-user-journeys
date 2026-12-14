@@ -1,7 +1,7 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T12:13Z",
- "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
+ "synced_at": "2026-12-14T12:41Z",
+ "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
    "number": 3348,
@@ -301,6 +301,76 @@
    ]
   },
   {
+   "number": 3422,
+   "title": "[BUG] Agents: a \"This agent only\" evaluation dimension is refused when a run starts",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3422",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T15:44:40Z",
+   "closed_at": "2026-12-10T00:59:16Z",
+   "journeys": [
+    "UJ-AGENT-003"
+   ]
+  },
+  {
+   "number": 3423,
+   "title": "[BUG] Agents: typing / in the agent instructions opens no mention list",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3423",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T15:44:45Z",
+   "closed_at": "2026-12-10T02:56:49Z",
+   "journeys": [
+    "UJ-AGENT-002"
+   ]
+  },
+  {
+   "number": 3424,
+   "title": "[BUG] Agents: a sub-pipeline that waits for a reply fails with \"the nested agent execution failed\" and no reason",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3424",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T15:44:50Z",
+   "closed_at": "2026-12-10T02:30:57Z",
+   "journeys": [
+    "UJ-AGENT-002"
+   ]
+  },
+  {
+   "number": 3425,
+   "title": "[BUG] Agents: a Swarm Mode agent is selectable in the + Agent list and refused only after the click",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3425",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T15:44:59Z",
+   "closed_at": "2026-12-10T02:56:50Z",
+   "journeys": [
+    "UJ-AGENT-002"
+   ]
+  },
+  {
+   "number": 3426,
+   "title": "[BUG] Agents: the + Pipeline list stays open after a pipeline is attached",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3426",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-09T15:45:07Z",
+   "closed_at": "2026-12-10T02:56:50Z",
+   "journeys": [
+    "UJ-AGENT-002"
+   ]
+  },
+  {
    "number": 3438,
    "title": "[BUG] Chat: a chat with an unpublished Marketplace agent shows no notice and keeps the composer enabled",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3438",
@@ -576,6 +646,20 @@
    "author": "marara-h",
    "created_at": "2026-12-11T07:09:53Z",
    "closed_at": "2026-12-12T02:03:57Z",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 3539,
+   "title": "[BUG] Chat: + → Skills applies the skill to one message only; it does not add the skill to the chat as in v1",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3539",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-11T07:09:56Z",
+   "closed_at": "",
    "journeys": [
     "UJ-CHAT-002"
    ]
@@ -918,6 +1002,104 @@
    ]
   },
   {
+   "number": 3680,
+   "title": "[BUG] Toolkits: the Test settings result has no copy action",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3680",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T07:36:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-002"
+   ]
+  },
+  {
+   "number": 3684,
+   "title": "[BUG] Toolkits: Create new from the agent Tools does not return to the agent or attach the new toolkit",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3684",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T08:00:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-003"
+   ]
+  },
+  {
+   "number": 3689,
+   "title": "[BUG] Indexes: Save & Reindex starts the reindex without the confirmation dialog",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3689",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-14T08:48:47Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-005"
+   ]
+  },
+  {
+   "number": 3690,
+   "title": "[BUG] Chat: Reasoning effort set in Model settings is lost after a reload, with no error shown",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3690",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-14T09:05:04Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-006"
+   ]
+  },
+  {
+   "number": 3691,
+   "title": "[BUG] Chat: switching an agent's version hides the earlier messages until a reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3691",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-14T09:05:09Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-006"
+   ]
+  },
+  {
+   "number": 3692,
+   "title": "[BUG] Chat: an agent added after a model reply fails from its 2nd turn: \"A required runtime dependency is unavailable\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3692",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-14T09:05:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-006"
+   ]
+  },
+  {
+   "number": 3694,
+   "title": "[BUG] Agents: two toolkits with the same tool name make every chat fail with Request refused by policy",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3694",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T09:24:33Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-006"
+   ]
+  },
+  {
    "number": 3695,
    "title": "[BUG] Chat: Skills Builder link to the new skill opens the Skills list, not the skill",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3695",
@@ -999,6 +1181,62 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-014"
+   ]
+  },
+  {
+   "number": 3701,
+   "title": "[BUG] Chat: a pinned chat folder loses its pin after a page reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3701",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-14T10:06:01Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-007"
+   ]
+  },
+  {
+   "number": 3702,
+   "title": "[BUG] Chat: deleting a chat folder that holds a chat fails with 500, and the folder stays",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3702",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-14T10:06:05Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-007"
+   ]
+  },
+  {
+   "number": 3703,
+   "title": "[BUG] Toolkits: the index History of a manual Reindex says \"by schedule\" and \"indexed\": undefined",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3703",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T10:18:47Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-007"
+   ]
+  },
+  {
+   "number": 3704,
+   "title": "[BUG] Chat: Create Toolkit from + has no credential field and Create does nothing",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3704",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T11:22:55Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-004"
    ]
   }
  ]
