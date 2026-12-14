@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: …`) so the UI reply proves which text the product applied.
 
 QA: SamvelSimonyan · started 2026-12-11 · Build: …
-Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #3694 (P1), D4 → #3703 (P3) (2026-12-14; labels not applied: the QA account has no label permission, owners to set them)
+Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #3694 (P1), D4 → #3703 (P3), D5 → #3704 (P1) (2026-12-14; labels not applied: the QA account has no label permission, owners to set them)
 
 ## Verdicts
 
@@ -19,6 +19,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | J2 | UJ-TOOLKIT-002 Prove a tool works before anyone relies on it | **KNOWN** (D1) | mostly: both tools run from the Test pane and return the real data (marker file, `main` branch). The result can't be copied (no copy control, D1), and Test runs are not kept in Run history (documented, see parity) | `KNOWN` · `evidence/j2-KNOWN.webm` |
 | J3 | UJ-TOOLKIT-003 Give an agent the toolkit and get real data in chat | **KNOWN** (D2) | yes for the main value: an existing toolkit attaches from the agent's Tools, stays after reload, and the agent reads the repo and shows the `read_file` call. **Create new** does not return to the agent and does not attach the new toolkit (D2); the user must go back and pick it by hand | `KNOWN` · `evidence/j3-KNOWN.webm` |
 | J4 | UJ-TOOLKIT-004 Use a toolkit in chat without an agent | **KNOWN** (D5) | partly: a toolkit switched on from the chat's + → Toolkits list joins the chat, the reply calls `read_file` and quotes the marker, and it survives a reload. **But** + → Toolkits → **Create Toolkit** can't create one: the side editor has no credential field and **Create does nothing** (no request, no error, the editor stays open) (D5) | `KNOWN` · `evidence/j4-KNOWN.webm` |
+| J5 | UJ-TOOLKIT-005 Give least privilege | **PASS** | yes: 4 tool groups with counts, the Read header selects all 27, a search keeps the selection, Save + reload keep it (28 tools, `delete_file` in, `create_file` out); the agent says "I don't have a create_file tool" and lists only its tools, no call | `PASS` · `evidence/j5-PASS.webm` |
 | J6 | UJ-TOOLKIT-006 Write tools ask before they change a real system | **KNOWN** (D3) | yes: the non-sensitive Confluence update runs without a card; Confluence `delete_page`, GitHub `delete_file` and Artifact `delete_file` all stop at a card naming `<toolkit>.<tool>`, its parameters and the EPAM policy; only the authorized delete happens; the Test pane refuses the sensitive tool. **But** two toolkits that share a tool name (GitHub + Artifact `read_file`/`delete_file`) on one agent break every chat (D3), so the planned single 3-vendor agent is impossible and the journey uses two agents | `KNOWN` · `evidence/j6-KNOWN.webm` |
 | J7 | UJ-TOOLKIT-007 Turn a toolkit's data into an index and keep it fresh | **KNOWN** (D4) | yes: two indexes with different whitelists count 3 and 2 documents; the summary is formatted; after alpha.md changed on GitHub, Reindex re-processes only that file (`1 / 3`, "2 documents already indexed (unchanged)", same as the old app) and a search returns the v2 marker. **But** the History message of the manual reindex says "Successfully reindexed by schedule" with `"indexed": undefined` (D4, cosmetic/misleading) | `KNOWN` · `evidence/j7-KNOWN.webm` |
 
@@ -65,6 +66,15 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 - Info: the + menu does not close on Escape (a click outside closes it). Discarding a dirty side editor asks "You are editing now. Do you want to discard current changes and continue?". A dirty editor left open makes the next navigation stop at a browser "leave page?" dialog (it blocked 4 runs of the harness).
 - Attempts: 9 runs (12141453–12141517). All failures were spec/harness: the leave-page dialog from an editor left open by my diag, the Toolkits submenu not open yet, a too-broad credential locator, the toolkit list loaded before the API create, the + menu not closing on Escape. Run 3 needed `FORCE=1` (granted by Samvel).
 
+**J5. UJ-TOOLKIT-005 Give least privilege** — spec `specs/j5-least-privilege.js`, run `12141535` → `PASS` (12/12 checks), video `evidence/j5-PASS.webm`, result `evidence/j5.json`
+- Step 1 → groups Read `1 / 27`, Create & update `0 / 13`, Delete `0 / 3`, Execute `0 / 2`, TOOLS `1/45`, as in the old app (`evidence/j5-1-groups.png`, `old/j5-1-groups.png`).
+- Step 2 → the Read header checkbox → `27 / 27`; others 0 (`evidence/j5-2-read-all.png`).
+- Step 3 → search "delete" → Delete file → clear → Read still `27 / 27`, Delete `1 / 3` (`evidence/j5-3-after-search.png`).
+- Step 4 → Save → reload → same counts; saved `selected_tools` has 28 tools with `delete_file`, without `create_file` (`evidence/j5-4-reload.png`).
+- Step 5 → "I don't have a create_file tool, so I can't create qa5-tk/j5-new.md" + the list of its GitHub tools; no tool call (`evidence/j5-5-reply.png`). Old app: same answer (`old/j5-4-agent.png`).
+- Step 6 → the toolkit card is on the agent (`evidence/j5-6-card.png`). #3468 (no "tools not available" notice for a *blocked* tool) is closed; not part of this run.
+- Attempts: 2 runs. 12141533 FAIL (spec: my check did not accept the curly apostrophe in "don’t"). 12141535 PASS.
+
 **J6. UJ-TOOLKIT-006 Write tools ask before they change a real system** — spec `specs/j6-sensitive-writes.js`, wrapper `specs/j6.sh`, run `12141312` → `KNOWN` (18/19 checks; the failed one is tagged D3), video `evidence/j6-KNOWN.webm`, result `evidence/j6.json`, wrapper log `evidence/j6-wrapper.log`
 - Step 0 → j6.sh made `qa5-tk/j6-<stamp>.md` on GitHub and two pages in Confluence space SD. The spec seeded the credential, bucket file and toolkits: GitHub (`delete_file`, `list_branches_in_repo`), Confluence (`read_page_by_id`, `update_page_by_id`, `delete_page`), Artifact (`list_files`, `delete_file`). Agent 1 has GitHub + Confluence; agent 2 has Artifact (`evidence/j6-0.png`).
 - Step 1 → `update_page_by_id` runs with **no card**; the reply links the page, version 2; read-back has the v2 marker (`evidence/j6-1-reply.png`).
@@ -93,7 +103,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | D2 ([#3684](https://github.com/elitea-ng/elitea-platform/issues/3684)) | Medium | J3 · **Create new** in the agent's + Toolkit menu does not return to the agent and does not attach the new toolkit. The menu sends `return_url`/`source_application_id`, but the create page ignores them (`CreateToolkit.tsx:124-127`, "NOT YET PORTED"). Old app: back on the agent with the toolkit attached. Workaround: go back to the agent and pick the toolkit from the menu. Same pattern as Skills #3480 (closed). | `evidence/j3-5.png`, `evidence/j3-4-after-save.png`, `old/j3-5-returned.png` |
 | D3 ([#3694](https://github.com/elitea-ng/elitea-platform/issues/3694)) | High | J6 · Two toolkits on one agent that share a tool name (GitHub + Artifact both have `read_file`, `delete_file`) make **every** chat of the agent fail: "Request refused by policy" `MODEL_REQUEST_REJECTED`, even for "say hello". The old app answers and calls the right toolkit. Common in real setups (GitHub/GitLab/Bitbucket/ADO Repos/Artifact share file tool names). Workaround: don't combine such toolkits, or deselect the shared tool in one. Related: #983 (same for MCP, closed). | `evidence/j6-6-overlap.png`, `old/j6-0-overlap.png`, `notes/diag-policy.json` |
 | D4 ([#3703](https://github.com/elitea-ng/elitea-platform/issues/3703)) | Low | J7 · The index History message of a **manual** Reindex says "Successfully reindexed by schedule" and shows `{ "reindexed": 1, "indexed": undefined }`. Schedule is off. The history entry of a finished run has `total`, not `indexed`, and the text is hard-coded (`useIndexHistory.hooks.ts:136-138`, origin/main `b1a8f5a0a`). Misleading: the user reads it as a scheduled run and a broken count. The notifications text already drops "by schedule" for manual runs (`notifications/lib/legacyText.ts:84`). | `evidence/j7-5-history.png`, `bugs/d4-body.md` |
-| D5 (draft) | High | J4 · Chat + → Toolkits → **Create Toolkit**: the side editor has no credential field (GitHub: no Github Configuration) and **Create does nothing**: no request, no message, the editor stays open. Creating a toolkit from the chat is impossible; the old app creates it and adds it to the chat. Cause: `ToolkitEditorParts.tsx:211` renders `ToolkitForm` without `slots.renderCredentialPicker`. | `evidence/j4-2-fields.png`, `evidence/j4-2-created.png`, `old/j4-4-form.png`, `old/j4-5-created.png` |
+| D5 ([#3704](https://github.com/elitea-ng/elitea-platform/issues/3704)) | High | J4 · Chat + → Toolkits → **Create Toolkit**: the side editor has no credential field (GitHub: no Github Configuration) and **Create does nothing**: no request, no message, the editor stays open. Creating a toolkit from the chat is impossible; the old app creates it and adds it to the chat. Cause: `ToolkitEditorParts.tsx:211` renders `ToolkitForm` without `slots.renderCredentialPicker`. | `evidence/j4-2-fields.png`, `evidence/j4-2-created.png`, `old/j4-4-form.png`, `old/j4-5-created.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -110,6 +120,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 2 | `specs/j2-prove-tool.js` | 0–5 | same as J1 | D1 (step 3) | `12141129` `KNOWN` |
 | 3 | `specs/j3-agent-chat.js` | 0–5 | same as J1 + a chat model | D2 (step 5) | `12141153` `KNOWN` |
 | 4 | `specs/j4-chat-toolkit.js` | 0–5 | same as J1 + a chat model | D5 (step 2) | `12141517` `KNOWN` |
+| 5 | `specs/j5-least-privilege.js` | 0–6 | same as J1 + a chat model | — | `12141535` `PASS` |
 | 6 | `specs/j6-sensitive-writes.js` via `specs/j6.sh` | 0–6 | J1 vars + Confluence credential `CONF_CRED` (project secret `qa5_tk_atlassian_key`), Guardrails policy as above, the QA's `.env` for the wrapper | D3 (step 6) | `12141312` `KNOWN` |
 | 7 | `specs/j7-index-reindex.js` | 0–5 | J1 vars, GitHub branch `qa5-tk-j7` with `qa5-tk-idx/` (alpha.md, beta.md, gamma.txt), an embedding model | D4 (step 5) | `12141403` `KNOWN` |
 
@@ -137,8 +148,9 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 - dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552), agent `qa5-tk-j3-old` (id 484, with toolkits 552 and `qa5-tk-j6-art-old` 554 over bucket `qa5-tk-j6-old`). Toolkit `qa5-tk-j3-new-old` (553) deleted.
 - dev.elitea.ai project 13: toolkit `qa5-tk-j7-old` (id 555, GitHub + `elitea-pgvector`) with index `qa5oldall` (J7 walk).
+- dev.elitea.ai project 13: toolkit `qa5-tk-j4-old` (made from the chat), toolkit `qa5-tk-j5-old` (557) and agent `qa5-tk-j5-old-ag` (485).
 
-Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3), #3703 (D4, P3 intended; type Bug and labels for the owners).
+Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3), #3703 (D4), #3704 (D5); type Bug and labels for the owners.
 
 ## Skill feedback
 
