@@ -7,4 +7,4 @@ BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}
 M=$1; P=$2; B=${3:-}
 if [ -n "$B" ]; then BODY=", headers:{'Content-Type':'application/json'}, body: JSON.stringify($B)"; else BODY=""; fi
 npx @playwright/cli -s="${PW_SESSION:-demo}" eval "async () => { const r = await fetch('/api/v2$P', {method:'$M'$BODY}); return r.status + ' ' + (await r.text()); }" 2>&1 \
-  | awk "/^### Result/{getline; print; exit}" | python3 -c 'import sys,json; s=sys.stdin.read().strip(); print(json.loads(s) if s.startswith("\"") else s)'
+  | sed -n 2p | python3 -c 'import sys,json; s=sys.stdin.read().strip(); print(json.loads(s) if s.startswith("\"") else s)'
