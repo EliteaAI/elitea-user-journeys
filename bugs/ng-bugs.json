@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T20:43Z",
+ "synced_at": "2026-12-14T21:25Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1355,12 +1355,12 @@
    "number": 3714,
    "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P1",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T13:54:23Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T21:12:05Z",
    "journeys": [
     "UJ-SKILL-015"
    ]
@@ -1369,12 +1369,12 @@
    "number": 3716,
    "title": "[BUG] Chat: Settings › General has no Default Modules section, so Ask User can't be on by default for chats or agents",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3716",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T14:17:38Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:46:20Z",
    "journeys": [
     "UJ-CHAT-009"
    ]
@@ -1383,12 +1383,12 @@
    "number": 3717,
    "title": "[BUG] Chat: a new chat always starts with Ask User off; there is no project default to inherit",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3717",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-14T14:17:39Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:46:21Z",
    "journeys": [
     "UJ-CHAT-009"
    ]
@@ -1601,6 +1601,90 @@
    "closed_at": "",
    "journeys": [
     "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 3753,
+   "title": "[BUG] Agents: Publish succeeds after a skill is attached since the validation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3753",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:33Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3754,
+   "title": "[BUG] Agents: the export file has no Editor notes",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3754",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3755,
+   "title": "[BUG] Agents: the Publish check does not name the model or the sub-agent",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3755",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3756,
+   "title": "[BUG] Agents: Fork parameters do not show the Editor notes",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3756",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:49Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3757,
+   "title": "[BUG] Agents: an agent with 3 skills answers \"incomplete or invalid response\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3757",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:52Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3758,
+   "title": "[BUG] Chat: an image from another site loads in an answer instead of showing as a link",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3758",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T21:08:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-012"
    ]
   }
  ]
