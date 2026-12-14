@@ -9,7 +9,7 @@ journey's repro spec (`specs/jN-*.js`: video, a screenshot per step and a JSON r
 Fixtures carry a unique marker line (`Ref: …`) so the UI reply proves which text the product applied.
 
 QA: SamvelSimonyan · started 2026-12-11 · Build: …
-Filed: D1 → elitea-ng/elitea-platform#3680 (2026-12-14; labels bug + P3 not applied: the QA account has no label permission, owners to set them)
+Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2) (2026-12-14; labels not applied: the QA account has no label permission, owners to set them)
 
 ## Verdicts
 
@@ -58,7 +58,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (2026-12-14; labels bug + P3 not ap
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
 | D1 ([#3680](https://github.com/elitea-ng/elitea-platform/issues/3680)) | Low | J2 · The Test pane result of a toolkit tool has **no copy control**. The old app has Copy markdown and Copy text with a "Text copied to clipboard." toast (TMS ELITEA-4758, critical). Workaround: select the text by hand. | `evidence/j2-3.png`, `old/j2-3-result.png`, `old/j2-4-copy.png`, step 3 of `evidence/j2.json` |
-| D2 | Medium | J3 · **Create new** in the agent's + Toolkit menu does not return to the agent and does not attach the new toolkit. The menu sends `return_url`/`source_application_id`, but the create page ignores them (`CreateToolkit.tsx:124-127`, "NOT YET PORTED"). Old app: back on the agent with the toolkit attached. Workaround: go back to the agent and pick the toolkit from the menu. Same pattern as Skills #3480 (closed). | `evidence/j3-5.png`, `evidence/j3-4-after-save.png`, `old/j3-5-returned.png` |
+| D2 ([#3684](https://github.com/elitea-ng/elitea-platform/issues/3684)) | Medium | J3 · **Create new** in the agent's + Toolkit menu does not return to the agent and does not attach the new toolkit. The menu sends `return_url`/`source_application_id`, but the create page ignores them (`CreateToolkit.tsx:124-127`, "NOT YET PORTED"). Old app: back on the agent with the toolkit attached. Workaround: go back to the agent and pick the toolkit from the menu. Same pattern as Skills #3480 (closed). | `evidence/j3-5.png`, `evidence/j3-4-after-save.png`, `old/j3-5-returned.png` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -95,7 +95,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 - dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552), agent `qa5-tk-j3-old` (id 484, with toolkit 552). Toolkit `qa5-tk-j3-new-old` (553) deleted.
 
-Filed in elitea-ng/elitea-platform: #3680 (D1).
+Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2).
 
 ## Skill feedback
 
