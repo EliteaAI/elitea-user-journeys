@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T13:45Z",
+ "synced_at": "2026-12-14T15:48Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1293,6 +1293,132 @@
    "closed_at": "",
    "journeys": [
     "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3710,
+   "title": "[BUG] Skills: \"Use this skill in an agent\" attaches a 51st skill to an agent that already has 50",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3710",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3711,
+   "title": "[BUG] Chat: a message with 6 ~skill mentions gets no limit error, and an unpredictable subset of skills runs",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3711",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3712,
+   "title": "[BUG] Agents: no search box for attached skills; with 50 skills the only way to find one is to scroll",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3712",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3713,
+   "title": "[BUG] Agents: the disabled \"+ Skill\" button at 50/50 gives no reason",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3713",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:45Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3714,
+   "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:54:23Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-015"
+   ]
+  },
+  {
+   "number": 3716,
+   "title": "[BUG] Chat: Settings › General has no Default Modules section, so Ask User can't be on by default for chats or agents",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3716",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3717,
+   "title": "[BUG] Chat: a new chat always starts with Ask User off; there is no project default to inherit",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3717",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3718,
+   "title": "[BUG] Chat: after Send answer, the Ask User answers summary appears only after a page reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3718",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3721,
+   "title": "[BUG] Agents: the toolkit card shows no warning when the toolkit's credential fails",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3721",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T14:34:28Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-009"
    ]
   }
  ]
