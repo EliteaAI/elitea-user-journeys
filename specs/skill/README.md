@@ -24,6 +24,7 @@ https://demo.elitea.ai project 33.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
+   ./run.sh UJ-SKILL-013   # → evidence/UJ-SKILL-013-<VERDICT>.webm, UJ-SKILL-013-<step>.png, UJ-SKILL-013.json
    ./run.sh UJ-SKILL-011   # → evidence/UJ-SKILL-011-<VERDICT>.webm, UJ-SKILL-011-<step>.png, UJ-SKILL-011.json
    ./run.sh UJ-SKILL-010   # → evidence/UJ-SKILL-010-<VERDICT>.webm, UJ-SKILL-010-<step>.png, UJ-SKILL-010.json
    ```
