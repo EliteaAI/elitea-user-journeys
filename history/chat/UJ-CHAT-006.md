@@ -6,4 +6,5 @@ Journey: [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) ·
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 10:44 UTC | round | marara-h | demo.elitea.ai 19 | … | `12141429` | KNOWN | PASS with defects | D14, D15, D16 | [report](../../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-14 10:13 UTC | round | marara-h | demo.elitea.ai 19 | … | `12141356` | KNOWN | PASS with defects | D14, D15, D16 | [report](../../reports/chat/2026-12-09-marara-h.md) |

@@ -1,6 +1,6 @@
 # UJ-CHAT-006 — Choose who answers and how: latest run
 
-**KNOWN** · run `12141356` · published 2026-12-14 10:13 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**KNOWN** · run `12141429` · published 2026-12-14 10:44 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) · spec: [UJ-CHAT-006-choose-who-answers.js](../../specs/chat/journeys/UJ-CHAT-006-choose-who-answers.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-006.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 
@@ -69,7 +69,7 @@ Known defects: **D14** reproduced · **D15** reproduced · **D16** reproduced
 
 ## Step 7 ✘ Reload, reopen the chat and the gear: model B and Reasoning High are kept
 
-- ✔ same chat after reload → "https://demo.elitea.ai/app/chat/99"
+- ✔ same chat after reload → "https://demo.elitea.ai/app/chat/100"
 - ✔ the chip still shows model B → "Claude Haiku 5.5"
 - ✘ Reasoning is still High `[D14]` → "{\"vt\":null,\"vn\":\"1\"} (after Apply: {\"vt\":null,\"vn\":\"2\"})"
 
@@ -78,9 +78,9 @@ Known defects: **D14** reproduced · **D15** reproduced · **D16** reproduced
 ## Step 8 ✔ + → Agents → add the agent, send "Say your seal": selector shows base, the reply has the base seal
 
 - ℹ "Share history from" dialog on add (old app: none) → true
-- ✔ the agent is in the Participants panel → "Agents · 1\n\nQA5-chat-versioned-12141356"
+- ✔ the agent is in the Participants panel → "Agents · 1\n\nQA5-chat-versioned-12141429"
 - ✔ its version selector shows base → "base"
-- ✔ the reply contains the base seal → "Seal: VER-BASE-6001"
+- ✔ the reply contains the base seal → "OpenAI\nSeal: VER-BASE-6001"
 
 ![UJ-CHAT-006-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-8.png)
 ![UJ-CHAT-006-8-added.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-8-added.png)
@@ -110,7 +110,7 @@ Known defects: **D14** reproduced · **D15** reproduced · **D16** reproduced
 - ✔ no "LLM settings override is only allowed for published agents" error → "(no alerts)"
 - ✔ no other error appears → "(no alerts)"
 - ℹ alerts after save (old app: "The agent has been updated") → []
-- ✘ the reply still carries the v2 seal `[D16]` → "QA5-chat-versioned-12141356\n\nA required runtime dependency is unavailable.\n\nDetails for support\n2 minutes ago"
+- ✘ the reply still carries the v2 seal `[D16]` → "QA5-chat-versioned-12141429\n\nA required runtime dependency is unavailable.\n\nDetails for support\n2 minutes ago"
 
 ![UJ-CHAT-006-11.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-11.png)
 ![UJ-CHAT-006-11-open.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-006-11-open.png)
@@ -128,7 +128,7 @@ Known defects: **D14** reproduced · **D15** reproduced · **D16** reproduced
 
 ## Step 13 ✔ Reload, open the agent LLM settings: base is selected, the changed setting is kept
 
-- ✔ same chat after reload → "https://demo.elitea.ai/app/chat/99"
+- ✔ same chat after reload → "https://demo.elitea.ai/app/chat/100"
 - ✔ the selector shows base → "base"
 - ✔ base keeps the changed setting → "{\"vt\":null,\"vn\":\"0.7000000000000001\"} (after Apply: {\"vt\":null,\"vn\":\"0.7000000000000001\"})"
 
