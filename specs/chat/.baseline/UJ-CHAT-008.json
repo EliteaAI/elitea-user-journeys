@@ -1,0 +1,191 @@
+{
+ "spec": "j8-chat-with-teammates.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "+ menu opens with the participant kinds",
+   "cond": "/Agents/.test(items) && /Toolkits/.test(items)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Participants › users: only you",
+   "cond": "!users.includes(bName) && !users.includes(cName)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "@ opens no user list (ELITEA-0393)",
+   "cond": "!shown",
+   "defect": null
+  },
+  {
+   "step": "3.5",
+   "name": "B: private chat not in B\\'s Chats list",
+   "cond": "!rail.includes(NAME)",
+   "defect": null
+  },
+  {
+   "step": "3.5",
+   "name": "B: the private chat\\'s direct URL is refused",
+   "cond": "!s.open",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "confirmation explains who can open it",
+   "cond": "/Everyone in the project can open/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "menu: Restrict access shown, Make public gone",
+   "cond": "items.includes('Restrict access') && !items.includes('Make public')",
+   "defect": null
+  },
+  {
+   "step": "4.5",
+   "name": "B: the public chat opens",
+   "cond": "s.open",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "confirmation says non-participants lose access",
+   "cond": "/no longer be able to open/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "menu: Make public back, Restrict access gone",
+   "cond": "items.includes('Make public') && !items.includes('Restrict access')",
+   "defect": null
+  },
+  {
+   "step": "5.5",
+   "name": "B: restricted chat refused",
+   "cond": "!s.open",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Add Participants lists B among project members",
+   "cond": "all.includes(bName)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "search narrows the list to B",
+   "cond": "narrowed.includes(bName) && !narrowed.includes(cName)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Participants shows you and B",
+   "cond": "users.includes(bName)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "@ list shows B",
+   "cond": "list.includes(bName)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "@ list hides members who are not in the chat (ELITEA-0394)",
+   "cond": "!list.includes(cName)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "list still shows B after typing",
+   "cond": "list.includes(bName)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "@B inserted in the input",
+   "cond": "v.includes(`@${bName}`) || v.includes(`@${bName.split(' ')[0]}`)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "Participants shows you, B and C",
+   "cond": "users.includes(bName) && users.includes(cName)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "input reads @B and @C",
+   "cond": "/@/.test(v) && v.includes(cName.split(' ')[0]) && v.includes(bName.split(' ')[0])",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "message with both mentions in history",
+   "cond": "t.includes(`QA5-C8-${RUN}`) && t.includes(bName.split(' ')[0]) && t.includes(cName.split(' ')[0])",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "no AI answer for a mention-only message",
+   "cond": "n === before + 1",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "no self-mention notification for this chat",
+   "cond": "!t.includes(NAME)",
+   "defect": null
+  },
+  {
+   "step": "11.5",
+   "name": "B: one mention notification arrived for this message",
+   "cond": "fresh1 === 1",
+   "defect": null
+  },
+  {
+   "step": "11.5",
+   "name": "B: the mention notification names the sender and the chat (old: \"<sender> mentioned you in <chat>\")",
+   "cond": "pop.includes('Mariam') && pop.includes(NAME)",
+   "defect": "D19"
+  },
+  {
+   "step": "11.5",
+   "name": "B: a notification that B was added to the chat (chat_user_added)",
+   "cond": "/added/i.test(pop)",
+   "defect": "D21"
+  },
+  {
+   "step": "11.5",
+   "name": "B: clicking the mention notification opens the chat",
+   "cond": "bp.url().includes(`conversation=`) || bp.url().includes(`/chat/${cid}`) || (await bChatState()).open",
+   "defect": "D19"
+  },
+  {
+   "step": "11.5",
+   "name": "B (participant): the chat opens with the mention message",
+   "cond": "s.open && s.text.length > 0 && (await bp.locator('body').innerText()).includes(`QA5-C8-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "11.5",
+   "name": "B can send a message in the shared chat",
+   "cond": "after",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "after reload: B and C still participants",
+   "cond": "users.includes(bName) && users.includes(cName)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "after reload: the mention message is in the history",
+   "cond": "hist.includes(`QA5-C8-${RUN}`)",
+   "defect": null
+  }
+ ]
+}
