@@ -6,4 +6,4 @@ Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-02 14:53 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12021717` | KNOWN | PARTIAL | D1, D2 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-02 14:53 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12021717` | KNOWN | PARTIAL | D1, D2 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

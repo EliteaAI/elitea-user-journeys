@@ -1,6 +1,6 @@
 # UJ-CHAT-009 — Answer the model's clarifying questions: latest run
 
-**KNOWN** · run `12141819` · published 2026-12-14 14:34 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**KNOWN** · run `12141819` · published 2026-12-14 14:34 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-009](../../journeys/chat/UJ-CHAT-009-answer-clarifying-questions.md) · spec: [UJ-CHAT-009-answer-clarifying-questions.js](../../specs/chat/journeys/UJ-CHAT-009-answer-clarifying-questions.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-009.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-009 — Notice and fix a broken credential: latest run
 
-**KNOWN** · run `12141639` · published 2026-12-14 14:32 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **KNOWN (D7)** · old app **WORKS** · priority 2
+**KNOWN** · run `12141639` · published 2026-12-14 14:32 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **KNOWN (D7)** · old app **WORKS** · priority 2
 
 Journey: [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md) · spec: [UJ-TOOLKIT-009-broken-credential.js](../../specs/toolkit/journeys/UJ-TOOLKIT-009-broken-credential.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-009.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

@@ -1,6 +1,6 @@
 # UJ-CHAT-007 — Keep many chats organised and find one fast: latest run
 
-**KNOWN** · run `12141415` · published 2026-12-14 11:15 UTC · marara-h · round · demo.elitea.ai 21 · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
+**KNOWN** · run `12141415` · published 2026-12-14 11:15 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) · spec: [UJ-CHAT-007-organise-chats.js](../../specs/chat/journeys/UJ-CHAT-007-organise-chats.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-007.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

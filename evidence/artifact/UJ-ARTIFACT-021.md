@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-021 — Open every supported kind of file: latest run
 
-**KNOWN** · run `12111722` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
+**KNOWN** · run `12111722` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-11-1442-dzianisslava-rerun.md](../../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
