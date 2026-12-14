@@ -30,7 +30,7 @@ export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.
 OUT="$(pwd -W 2>/dev/null || pwd)";   # pwd -W: a Windows path for the browser (Git Bash)
 RUN_VARS="${RUN_VARS:-${SPEC_VARS:-}}"   # optional JS object body for specs (ENV.VARS), e.g. SPEC_VARS="REPO:'o/r'" in round.env — never secrets
  MAX_FAILS=3; MAX_HEALS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
-shopt -s nullglob; export PYTHONIOENCODING=utf-8   # Windows consoles default to cp1252
+shopt -s nullglob; export PYTHONIOENCODING=utf-8 PYTHONUTF8=1   # Windows: console and open() default to cp1252
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
 VERDICT="$TOOLS/verdict.py"; [ -f "$VERDICT" ] || VERDICT="$(dirname "$0")/verdict.py"
