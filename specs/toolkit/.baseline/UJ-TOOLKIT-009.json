@@ -1,0 +1,65 @@
+{
+ "spec": "j9-broken-credential.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures exist and the credential check fails",
+   "cond": "c.status < 300 && t.status < 300 && a.status < 300 && chk.json?.success === false",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a credential warning is shown on the toolkit page",
+   "cond": "await vis(loc('topWarn'))",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the credential row is marked invalid",
+   "cond": "await vis(loc('indicator'))",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Open in new tab and Reload are offered",
+   "cond": "(await vis(loc('openTab'))) && (await vis(loc('reload')))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the toolkit is saved despite the broken credential",
+   "cond": "!!r && r.status() < 300 && String(d).includes(RUN)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the agent toolkit card warns about the credential",
+   "cond": "warn > 0 || /credential|unavailable|misconfigured|auth/i.test(txt)",
+   "defect": "D7"
+  },
+  {
+   "step": "4",
+   "name": "after Reload the row warning is gone",
+   "cond": "!!gone",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after Reload the page warning is gone",
+   "cond": "!!topGone",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "no page reload happened",
+   "cond": "nav0 === nav1",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "no credential warning on the agent card",
+   "cond": "warn === 0",
+   "defect": null
+  }
+ ]
+}

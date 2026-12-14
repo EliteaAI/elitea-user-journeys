@@ -4,6 +4,9 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 14:32 UTC | round | [UJ-TOOLKIT-008](toolkit/UJ-TOOLKIT-008.md) | index-search | SamvelSimonyan | demo.elitea.ai 16 | … | `12141800` | KNOWN (D6) | KNOWN | D6 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
+| 2026-12-14 14:32 UTC | round | [UJ-TOOLKIT-010](toolkit/UJ-TOOLKIT-010.md) | pipeline-toolkit | SamvelSimonyan | demo.elitea.ai 16 | … | `12141758` | PASS | Corresponds to Old app | — | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
+| 2026-12-14 14:32 UTC | round | [UJ-TOOLKIT-009](toolkit/UJ-TOOLKIT-009.md) | broken-credential | SamvelSimonyan | demo.elitea.ai 16 | … | `12141639` | KNOWN (D7) | KNOWN | D7 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 11:37 UTC | round | [UJ-TOOLKIT-005](toolkit/UJ-TOOLKIT-005.md) | least-privilege | SamvelSimonyan | demo.elitea.ai 16 | … | `12141535` | PASS | Corresponds to Old app | — | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 11:21 UTC | round | [UJ-TOOLKIT-004](toolkit/UJ-TOOLKIT-004.md) | chat-toolkit | SamvelSimonyan | demo.elitea.ai 16 | … | `12141517` | KNOWN (D5) | KNOWN | D5 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 10:17 UTC | round | [UJ-TOOLKIT-007](toolkit/UJ-TOOLKIT-007.md) | index-reindex | SamvelSimonyan | demo.elitea.ai 16 | … | `12141403` | KNOWN (D4) | KNOWN | D4 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

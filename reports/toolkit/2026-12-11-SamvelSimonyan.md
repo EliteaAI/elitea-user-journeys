@@ -22,6 +22,9 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | J5 | UJ-TOOLKIT-005 Give least privilege | **PASS** | yes: 4 tool groups with counts, the Read header selects all 27, a search keeps the selection, Save + reload keep it (28 tools, `delete_file` in, `create_file` out); the agent says "I don't have a create_file tool" and lists only its tools, no call | `PASS` · `evidence/j5-PASS.webm` |
 | J6 | UJ-TOOLKIT-006 Write tools ask before they change a real system | **KNOWN** (D3) | yes: the non-sensitive Confluence update runs without a card; Confluence `delete_page`, GitHub `delete_file` and Artifact `delete_file` all stop at a card naming `<toolkit>.<tool>`, its parameters and the EPAM policy; only the authorized delete happens; the Test pane refuses the sensitive tool. **But** two toolkits that share a tool name (GitHub + Artifact `read_file`/`delete_file`) on one agent break every chat (D3), so the planned single 3-vendor agent is impossible and the journey uses two agents | `KNOWN` · `evidence/j6-KNOWN.webm` |
 | J7 | UJ-TOOLKIT-007 Turn a toolkit's data into an index and keep it fresh | **KNOWN** (D4) | yes: two indexes with different whitelists count 3 and 2 documents; the summary is formatted; after alpha.md changed on GitHub, Reindex re-processes only that file (`1 / 3`, "2 documents already indexed (unchanged)", same as the old app) and a search returns the v2 marker. **But** the History message of the manual reindex says "Successfully reindexed by schedule" with `"indexed": undefined` (D4, cosmetic/misleading) | `KNOWN` · `evidence/j7-KNOWN.webm` |
+| J8 | UJ-TOOLKIT-008 Find answers in the indexed data, from tools and from an agent | **KNOWN** (D6) | mostly: Search Index on the Run tab finds alpha's v2 marker and gamma.txt on the all-files index and never returns gamma.txt from the `*.md` index; an agent with only the search tools quotes the marker in chat; Delete (with name confirmation) removes one index and keeps the other. **But** Stepback Search Index and Stepback Summary Index can't run from the Run tab: "needs the agent's chat model, which this run does not bind" (D6, #3401 closed but its fix is not on demo) | `KNOWN` · `evidence/j8-KNOWN.webm` |
+| J9 | UJ-TOOLKIT-009 Notice and fix a broken credential | **KNOWN** (D7) | mostly: the toolkit page warns that the credential failed its check ("You can still save this toolkit"), the credential row is marked invalid with Open in new tab and Reload, Save is never blocked, and after the fix Reload clears both warnings without a page reload. **But** the agent's toolkit card shows no warning at all: the agent version validator answers `valid: true` for a toolkit whose credential fails (D7); the old app shows ⚠ and "Authentication failed: Invalid credentials" on the card | `KNOWN` · `evidence/j9-KNOWN.webm` |
+| J10 | UJ-TOOLKIT-010 Automate with a toolkit in a pipeline | **PASS** | yes: a toolkit attached from the pipeline's TOOLS, a toolkit node with `read_file` and File Path mapped from the state variable `file_path`; the chat run replies with `Marker: QA5-TK-4101`; switching the node's tool drops the old mapping and switching back does not restore the variable, as in the old app | `PASS` · `evidence/j10-PASS.webm` |
 
 ## Evidence per journey
 
@@ -95,6 +98,32 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 - Step 5 → History: Created + Reindexed ×2, "✅ 1 document indexed · 2 documents already indexed (unchanged)". **D4**: the run's message reads "Successfully reindexed by schedule `{ "reindexed": 1, "indexed": undefined }`" though Schedule is off and the run was manual (`evidence/j7-5-history.png`). Search Index for the v2 marker returns `qa5-tk-idx/alpha.md` with `Ref: QA5-TK-7-<run>-v2` (`evidence/j7-5-search.png`).
 - Attempts: 3 runs. 12141329 FAIL (spec: the editor agent's `update_file` on `main` was refused, "You're attempting to commit directly to the main branch, which is protected", so alpha.md stayed v1; my `poll()` check passed on timeout. The counter locator also picked the wrong card. Moved the journey to branch `qa5-tk-j7`; screenshots in `evidence/attempts/j7-12141329/`). 12141345 PASS (before the D4 check was added). 12141403 KNOWN.
 
+**J8. UJ-TOOLKIT-008 Find answers in the indexed data, from tools and from an agent** — spec `specs/j8-index-search.js`, run `12141800` → `KNOWN` (14/18 checks; the 4 failed ones are tagged D6), video `evidence/j8-KNOWN.webm`, result `evidence/j8.json`
+- Step 0 → toolkit on branch `qa5-tk-j7`; alpha's live marker `QA5-TK-7-12141403-v2` (`evidence/j8-0.png`).
+- Step 1 → `qa5a<run>` counts `/ 3`, `qa5m<run>` counts `/ 2` (`evidence/j8-1-indexes.png`).
+- Step 2 → Search Index: the alpha query returns alpha.md with the v2 marker; the gamma query on `qa5a` returns gamma.txt first (score 0.77, also over the API: 5 chunks); on `qa5m` only alpha.md and beta.md (`evidence/j8-2-all.png`, `evidence/j8-2-md.png`).
+- Steps 3–4 → Stepback Search Index and Stepback Summary Index answer "stepback_search_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index" while the Run tab has a model selected (GPT-5.6-Terra) (`evidence/j8-3-all.png`, `evidence/j8-4-all.png`). The `*.md` checks pass trivially (no result). Old app: runs with the selected model (`old/j8-2-stepback-result.png`) → **D6**.
+- Step 5 → an agent with `search_index`/`stepback_*` only quotes `Ref: QA5-TK-7-12141403-v2` (`evidence/j8-5-agent.png`).
+- Step 6 → Delete asks for the index name; after it `qa5m` is gone and `qa5a` stays; `index_meta` lists only `qa5a` (`evidence/j8-6-confirm.png`, `evidence/j8-6-after.png`). Delete is disabled while the toolkit lacks `remove_index` (tooltip '"Remove index" tool is not selected').
+- Attempts: 5 runs. Try 1 FAIL (spec: truncated UI text for gamma). Try 2 FAIL (blank page after 419 s, not reproduced). Try 3 FAIL (spec: the name confirmation of Delete; the gamma read took the previous result). Try 4 FAIL (the Run panel reused the index state of the previous run → fresh page per run). Try 5 KNOWN.
+
+**J9. UJ-TOOLKIT-009 Notice and fix a broken credential** — spec `specs/j9-broken-credential.js`, run `12141639` → `KNOWN` (9/10 checks; the failed one is tagged D7), video `evidence/j9-KNOWN.webm`, result `evidence/j9.json`
+- Step 0 → credential `qa5-tk-cred-bad-<run>` with token `{{secret.qa5_tk_missing_secret}}`; its connection check answers "Authentication failed. The provider rejected this credential." Toolkit and agent seeded (`evidence/j9-0.png`).
+- Step 1 → the toolbar shows "The selected credential did not pass its connection check. You can still save this toolkit. Authentication failed. The provider rejected this credential." (`toolkit-save-credential-warning`); in the open credential list its row has ⚠ (aria "Authentication failed. The provider rejected this credential."), Open in new tab and Reload (`evidence/j9-1.png`, `evidence/j9-1-toolkit.png`). The selected value itself has no icon (the indicator is hidden on the selected value, `CredentialOptionLabel.jsx` `isInvalid && !isSelected`); the old app writes the error under the field.
+- Step 2 → Description edited → Save → saved without a dialog (`evidence/j9-2-saved.png`).
+- Step 3 → agent page: the card shows only "qa5-tk-j9-<run> · Show tools", no mark (`evidence/j9-3-card.png`). `GET version_validator/prompt_lib/16/<agent>/<version>` → 200 `{"valid": true}`; on the old app the same call answers 400 with `__connection_errors__` for the toolkit, which the card renders (`old/j9-4-agent-card.png`) → **D7**.
+- Step 4 → credential PUT to `{{secret.qa5_tk_github_token}}` (check: success) → row **Reload** → the row ⚠ and the toolbar warning go away; `performance.timeOrigin` is unchanged (no page reload) (`evidence/j9-4-after-reload.png`, `evidence/j9-4-page.png`).
+- Step 5 → agent card without a warning (`evidence/j9-5-card.png`); expected, but it shows none before the fix either (D7).
+- Attempts: 3 runs. Try 1 FAIL (spec bug: the toolkit was seeded with `private: true` for a project credential, so the page showed "Credential setup required … in your Private workspace"; the UI saves `private: false`). Try 2 FAIL at step 3 only (untagged). Try 3 KNOWN.
+
+**J10. UJ-TOOLKIT-010 Automate with a toolkit in a pipeline** — spec `specs/j10-pipeline-toolkit.js`, run `12141758` → `PASS` (9/9 checks), video `evidence/j10-PASS.webm`, result `evidence/j10.json`
+- Step 0 → credential, toolkit (`read_file`, `list_branches_in_repo`) and the pipeline seeded with the old node's YAML (`evidence/j10-0.png`).
+- Step 1 → pipeline TOOLS → + Toolkit → the toolkit → Save; the card is listed and `version_details.tools` has it (`evidence/j10-1-attached.png`).
+- Step 2 → the node panel: Toolkit `qa5-tk-j10-<run>`, Tool `read_file`, File Path → Variable `file_path` (`evidence/j10-2-node.png`).
+- Step 3 → Chat with the pipeline → "run" → the reply quotes the marker file with `Marker: QA5-TK-4101` (`evidence/j10-3-reply.png`).
+- Step 4 → Tool `list_branches_in_repo`: no File Path mapping; back to `read_file`: INPUT MAPPING (REQUIRED 1) without the old variable, same as the old app (`evidence/j10-4-tool-changed.png`, `evidence/j10-4-back.png`). Not saved.
+- Attempts: 5 runs. Try 1 FAIL: the toolkit was attached with the API PATCH `entity_type: 'pipeline'`; the run answered "Node … uses the … toolkit, which is not attached to this pipeline" (same text as the closed #3349). Attached from the pipeline's TOOLS instead, the run works: the UI stores `entity_type 'agent'` (`notes/diag-pipe.json`). Try 2 FAIL: the old YAML node id `Read marker` is refused by the new editor ("not a legal node id … a space is not") → `Read_marker`. Tries 3–4 FAIL (spec: wrong second tool, collapsed mapping text). Try 5 PASS.
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
@@ -107,6 +136,8 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
+| D6 (#3401, fix not deployed) | Medium | J8 · **Stepback Search Index** and **Stepback Summary Index** can't run from an index's Run tab: "needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index", although the tab has a model selected. #3401 is closed (fix bf7ebf652, 2026-12-09) and the release note says they now run with the tab's model; origin/main answers "needs a chat model, and this run has none: select a model …" (`elitea-worker-rust/src/indexing/tools.rs:508`), so demo still runs the older worker. Not filed again; commented on #3401. | `evidence/j8-3-all.png`, `evidence/j8-4-all.png`, `old/j8-2-stepback-result.png` |
+| D7 | Medium | J9 · A toolkit whose credential fails its connection check shows **no warning on the agent's toolkit card**. The agent version validator (`GET /elitea_core/version_validator/prompt_lib/{project}/{agent}/{version}`) answers 200 `{"valid": true}`, so `ToolValidationBanner` has nothing to show. The old app answers 400 with `__connection_errors__` and the card shows ⚠ + "Authentication failed: Invalid credentials". Cause: the Go `VersionValidator` only checks that the version exists (`services/elitea-main/internal/api/v2/eliteacore/handler.go:2389-2402`, origin/main `b1d2ecc10`). The toolkit page itself warns correctly. Users find the broken toolkit only when a chat fails. | `evidence/j9-3-card.png`, `old/j9-4-agent-card.png`, step 3 of `evidence/j9.json` |
 
 ## Repro
 
@@ -123,6 +154,9 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 5 | `specs/j5-least-privilege.js` | 0–6 | same as J1 + a chat model | — | `12141535` `PASS` |
 | 6 | `specs/j6-sensitive-writes.js` via `specs/j6.sh` | 0–6 | J1 vars + Confluence credential `CONF_CRED` (project secret `qa5_tk_atlassian_key`), Guardrails policy as above, the QA's `.env` for the wrapper | D3 (step 6) | `12141312` `KNOWN` |
 | 7 | `specs/j7-index-reindex.js` | 0–5 | J1 vars, GitHub branch `qa5-tk-j7` with `qa5-tk-idx/` (alpha.md, beta.md, gamma.txt), an embedding model | D4 (step 5) | `12141403` `KNOWN` |
+| 8 | `specs/j8-index-search.js` | 0–6 | J7 branch + an embedding model + a chat model | D6 (steps 3–4) | `12141800` `KNOWN` |
+| 9 | `specs/j9-broken-credential.js` | 0–5 | J1 vars; the secret `qa5_tk_missing_secret` must **not** exist | D7 (step 3) | `12141639` `KNOWN` |
+| 10 | `specs/j10-pipeline-toolkit.js` | 0–4 | J1 vars + a chat model | — | `12141758` `PASS` |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -134,6 +168,9 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - J2 · **Run history keeps conversations, not Test runs**: in the old app, toolkit Run History lists each Test run with its parameters and output (`old/j2-5-history.png`, `old/j2-6-run.png`; TMS ELITEA-3981). The new app shows "No runs yet … Attach it to a chat to start its history", and the new docs (`how-tos/credentials-toolkits/test-toolkit-tools.mdx`) say: "There's no history of individual Test tools runs to come back to". This is by design (`evidence/j2-5.png`).
 - J7 · old: indexing runs from the toolkit's Test page (Index data → Run Test) and the report is JSON in the results (`old/j7-2-index-result.png`). New: an **Indexes** tab with index cards (reindexed / total), Run / Configuration / History and a formatted summary. Both re-process only changed files on reindex.
 
+- J10 · **node ids**: the old app accepts a node id with a space (`Read marker`); the new editor refuses it ("not a legal node id — only letters, digits and _ - . : are allowed", `graphAdmission.nodes.ts:72`). A pipeline YAML imported from v1 with such ids can't be saved until they are renamed. Documented validation, recorded here for migration.
+- J10 · API note (not user-facing): `PATCH /elitea_core/tool/prompt_lib/{project}/{toolkit}` with `entity_type: 'pipeline'` is stored, but the pipeline run does not see the toolkit ("not attached to this pipeline"). The UI stores `entity_type 'agent'` and works. #3349 (closed, owner decision "always store the canonical entity_type") says the route should normalise it; on demo it does not.
+
 ## Corrected along the way
 
 - Expectations changed mid-round (old value → new value, why).
@@ -144,11 +181,12 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Project secret `qa5_tk_github_token` (GitHub token from the QA's `.env`; the precondition for J1 and the later journeys).
 - GitHub `SPEC_VARS.REPO` (private), file `qa5-tk/marker.md` on `main` (`Marker: QA5-TK-4101`).
 - GitHub branch `qa5-tk-j7` of the same repo with `qa5-tk-idx/alpha.md|beta.md|gamma.txt` (J7). J7 runs keep their toolkit, credential, editor toolkit, agent and 2 indexes (last run: toolkit 90, credential 124).
+- J4, J5, J8, J9 runs keep their fixtures (toolkits 92–103, credentials 125–144, agents 40–45; last J9 run: toolkit 103, credential 144, agent 45).
 - J1, J2 and J3 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
 
 - dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552), agent `qa5-tk-j3-old` (id 484, with toolkits 552 and `qa5-tk-j6-art-old` 554 over bucket `qa5-tk-j6-old`). Toolkit `qa5-tk-j3-new-old` (553) deleted.
-- dev.elitea.ai project 13: toolkit `qa5-tk-j7-old` (id 555, GitHub + `elitea-pgvector`) with index `qa5oldall` (J7 walk).
-- dev.elitea.ai project 13: toolkit `qa5-tk-j4-old` (made from the chat), toolkit `qa5-tk-j5-old` (557) and agent `qa5-tk-j5-old-ag` (485).
+- dev.elitea.ai project 13: toolkit `qa5-tk-j7-old` (id 555, GitHub + `elitea-pgvector`) with index `qa5oldall` (J7 walk); J8 walk turned on its stepback tools.
+- dev.elitea.ai project 13: pipeline `qa5-tk-j10-old` (486) unchanged (J10 tool-change check discarded). Toolkit `qa5-tk-j4-old` (made from the chat), toolkit `qa5-tk-j5-old` (557) and agent `qa5-tk-j5-old-ag` (485). J9 walk: credential `qa5-tk-cred-bad-old` (198, left pointing to the missing secret) and toolkit `qa5-tk-j9-old` (558, attached to agent 485).
 
 Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3), #3703 (D4), #3704 (D5); type Bug and labels for the owners.
 

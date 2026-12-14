@@ -1,0 +1,265 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-009-broken-credential.js",
+ "run": "12141639",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed (API): a credential pointing to a missing secret (broken), a toolkit with it, an agent with the toolkit",
+   "ok": true,
+   "at": "123941",
+   "shot": "evidence/j9-0.png",
+   "ms": 4148
+  },
+  {
+   "n": "1",
+   "title": "Toolkit page: the credential shows a warning; its list row offers Open in new tab and Reload",
+   "ok": true,
+   "at": "123945",
+   "loc": [
+    "topWarn",
+    "row",
+    "credValue",
+    "indicator",
+    "openTab",
+    "reload"
+   ],
+   "shot": "evidence/j9-1.png",
+   "ms": 12792
+  },
+  {
+   "n": "2",
+   "title": "Save is warned, never blocked",
+   "ok": true,
+   "at": "123958",
+   "loc": [
+    "descField",
+    "saveBtn"
+   ],
+   "shot": "evidence/j9-2.png",
+   "ms": 8000
+  },
+  {
+   "n": "3",
+   "title": "Agent page: the toolkit card shows the credential warning",
+   "ok": false,
+   "at": "124006",
+   "loc": [
+    "card"
+   ],
+   "shot": "evidence/j9-3.png",
+   "ms": 10606
+  },
+  {
+   "n": "4",
+   "title": "Fix the credential (another tab, here API) and press Reload on the toolkit page: the warning clears without a page reload",
+   "ok": true,
+   "at": "124016",
+   "loc": [
+    "topWarn",
+    "row",
+    "credValue",
+    "reload",
+    "indicator"
+   ],
+   "shot": "evidence/j9-4.png",
+   "ms": 13937
+  },
+  {
+   "n": "5",
+   "title": "Agent page after the fix: the card warning is gone",
+   "ok": true,
+   "at": "124030",
+   "loc": [
+    "card",
+    "refresh"
+   ],
+   "shot": "evidence/j9-5.png",
+   "ms": 9723
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "connection check of the broken credential",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "message": "Authentication failed. The provider rejected this credential.",
+    "reason": "auth_failed",
+    "success": false
+   }
+  },
+  {
+   "step": "0",
+   "name": "fixtures exist and the credential check fails",
+   "ok": true,
+   "observed": "201/201/201 check {\"message\":\"Authentication failed. The provider rejected this credential.\",\"reason\":\"auth_failed\",\"success\":false}"
+  },
+  {
+   "step": "1",
+   "name": "a credential warning is shown on the toolkit page",
+   "ok": true,
+   "observed": "The selected credential did not pass its connection check. You can still save this toolkit. Authentication failed. The provider rejected this credential."
+  },
+  {
+   "step": "1",
+   "name": "the credential row is marked invalid",
+   "ok": true,
+   "observed": "Authentication failed. The provider rejected this credential."
+  },
+  {
+   "step": "1",
+   "name": "Open in new tab and Reload are offered",
+   "ok": true,
+   "observed": "1 / 1"
+  },
+  {
+   "step": "2",
+   "name": "warning before save",
+   "ok": true,
+   "info": true,
+   "observed": "no dialog"
+  },
+  {
+   "step": "2",
+   "name": "the toolkit is saved despite the broken credential",
+   "ok": true,
+   "observed": "200 · QA5 J9 12141639"
+  },
+  {
+   "step": "3",
+   "name": "version validator of the agent (the card warning comes from its toolkit_errors)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 200,
+    "body": "{\"valid\":true}"
+   }
+  },
+  {
+   "step": "3",
+   "name": "the agent toolkit card warns about the credential",
+   "ok": false,
+   "observed": "0 marks · qa5-tk-j9-12141639 Show tools",
+   "defect": "D7"
+  },
+  {
+   "step": "4",
+   "name": "fix: credential now uses the working secret",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "put": 200,
+    "check": true
+   }
+  },
+  {
+   "step": "4",
+   "name": "after Reload the row warning is gone",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "4",
+   "name": "after Reload the page warning is gone",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "4",
+   "name": "no page reload happened",
+   "ok": true,
+   "observed": "1:1797252018705.5 → 1:1797252018705.5"
+  },
+  {
+   "step": "5",
+   "name": "no credential warning on the agent card",
+   "ok": true,
+   "observed": "0 marks"
+  },
+  {
+   "step": "5",
+   "name": "fixtures kept (test data, per the QA)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "toolkit": "103",
+    "credential": "144",
+    "agent": "45"
+   }
+  }
+ ],
+ "defects": {
+  "D7": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tk-cred-bad-12141639": {
+   "kind": "credential",
+   "id": "144"
+  },
+  "qa5-tk-j9-12141639": {
+   "kind": "toolkit",
+   "id": "103"
+  },
+  "qa5-tk-j9-ag-12141639": {
+   "kind": "agent",
+   "id": "45"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-TOOLKIT-009",
+ "slug": "broken-credential",
+ "n": 9,
+ "title": "Notice and fix a broken credential",
+ "priority": "2",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D7)",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "SamvelSimonyan",
+  "build": "…",
+  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-14T14:32Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md",
+ "assets": [
+  "UJ-TOOLKIT-009-0.png",
+  "UJ-TOOLKIT-009-1-toolkit.png",
+  "UJ-TOOLKIT-009-1.png",
+  "UJ-TOOLKIT-009-2-saved.png",
+  "UJ-TOOLKIT-009-2.png",
+  "UJ-TOOLKIT-009-3-card.png",
+  "UJ-TOOLKIT-009-3.png",
+  "UJ-TOOLKIT-009-4-after-reload.png",
+  "UJ-TOOLKIT-009-4-page.png",
+  "UJ-TOOLKIT-009-4.png",
+  "UJ-TOOLKIT-009-5-card.png",
+  "UJ-TOOLKIT-009-5.png",
+  "UJ-TOOLKIT-009-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-0.png",
+  "UJ-TOOLKIT-009-1-toolkit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-1-toolkit.png",
+  "UJ-TOOLKIT-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-1.png",
+  "UJ-TOOLKIT-009-2-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-2-saved.png",
+  "UJ-TOOLKIT-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-2.png",
+  "UJ-TOOLKIT-009-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-3-card.png",
+  "UJ-TOOLKIT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-3.png",
+  "UJ-TOOLKIT-009-4-after-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-4-after-reload.png",
+  "UJ-TOOLKIT-009-4-page.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-4-page.png",
+  "UJ-TOOLKIT-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-4.png",
+  "UJ-TOOLKIT-009-5-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-5-card.png",
+  "UJ-TOOLKIT-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-5.png",
+  "UJ-TOOLKIT-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-KNOWN.webm"
+ }
+}

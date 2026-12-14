@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T11:37Z",
+ "synced_at": "2026-12-14T14:33Z",
  "rule": "a bug of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes)",
  "bugs": [
   {
@@ -999,6 +999,76 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-014"
+   ]
+  },
+  {
+   "number": 3710,
+   "title": "[BUG] Skills: \"Use this skill in an agent\" attaches a 51st skill to an agent that already has 50",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3710",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3711,
+   "title": "[BUG] Chat: a message with 6 ~skill mentions gets no limit error, and an unpredictable subset of skills runs",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3711",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3712,
+   "title": "[BUG] Agents: no search box for attached skills; with 50 skills the only way to find one is to scroll",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3712",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3713,
+   "title": "[BUG] Agents: the disabled \"+ Skill\" button at 50/50 gives no reason",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3713",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:45Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3714,
+   "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:54:23Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-015"
    ]
   }
  ]
