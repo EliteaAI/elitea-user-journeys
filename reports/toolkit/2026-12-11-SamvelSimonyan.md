@@ -19,6 +19,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | J2 | UJ-TOOLKIT-002 Prove a tool works before anyone relies on it | **KNOWN** (D1) | mostly: both tools run from the Test pane and return the real data (marker file, `main` branch). The result can't be copied (no copy control, D1), and Test runs are not kept in Run history (documented, see parity) | `KNOWN` · `evidence/j2-KNOWN.webm` |
 | J3 | UJ-TOOLKIT-003 Give an agent the toolkit and get real data in chat | **KNOWN** (D2) | yes for the main value: an existing toolkit attaches from the agent's Tools, stays after reload, and the agent reads the repo and shows the `read_file` call. **Create new** does not return to the agent and does not attach the new toolkit (D2); the user must go back and pick it by hand | `KNOWN` · `evidence/j3-KNOWN.webm` |
 | J6 | UJ-TOOLKIT-006 Write tools ask before they change a real system | **KNOWN** (D3) | yes: the non-sensitive Confluence update runs without a card; Confluence `delete_page`, GitHub `delete_file` and Artifact `delete_file` all stop at a card naming `<toolkit>.<tool>`, its parameters and the EPAM policy; only the authorized delete happens; the Test pane refuses the sensitive tool. **But** two toolkits that share a tool name (GitHub + Artifact `read_file`/`delete_file`) on one agent break every chat (D3), so the planned single 3-vendor agent is impossible and the journey uses two agents | `KNOWN` · `evidence/j6-KNOWN.webm` |
+| J7 | UJ-TOOLKIT-007 Turn a toolkit's data into an index and keep it fresh | **KNOWN** (D4) | yes: two indexes with different whitelists count 3 and 2 documents; the summary is formatted; after alpha.md changed on GitHub, Reindex re-processes only that file (`1 / 3`, "2 documents already indexed (unchanged)", same as the old app) and a search returns the v2 marker. **But** the History message of the manual reindex says "Successfully reindexed by schedule" with `"indexed": undefined` (D4, cosmetic/misleading) | `KNOWN` · `evidence/j7-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -65,6 +66,15 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 - Info: the reply header "Goal …" came out **in Spanish** for English prompts in most J6 turns (e.g. "Eliminar el archivo … del toolkit de artefactos …"); see J3. Language only, the answer is English.
 - Attempts: 5 runs. 12141208 ENV (the agent had all 3 toolkits, so D3 refused everything; fixture writes through the Test API were refused). 12141229 stopped by me (same D3). 12141248 lost its verdict to a harness UTF-8 crash (F10; screenshots kept in `evidence/attempts/`). 12141301 FAIL (spec: a 504 from my own read-back of the deleted page, plus a card-text check for the word "confluence"). 12141312 KNOWN.
 
+**J7. UJ-TOOLKIT-007 Turn a toolkit's data into an index and keep it fresh** — spec `specs/j7-index-reindex.js`, run `12141403` → `KNOWN` (13/14 checks; the failed one is tagged D4), video `evidence/j7-KNOWN.webm`, result `evidence/j7.json`
+- Step 0 → credential + GitHub toolkit (`index_data`, `search_index`, `stepback_*`, `remove_index`, `read_file`, embedding `text-embedding-3-small`, active branch `qa5-tk-j7`) and an editor agent (`update_file`) that resets alpha.md to v1 (`evidence/j7-0.png`).
+- Step 1 → Add index `qa5all<run>`, Branch `qa5-tk-j7`, Whitelist `["qa5-tk-idx/*"]` → the card shows `0 / 3` (`evidence/j7-1-all.png`).
+- Step 2 → `qa5md<run>` with `["qa5-tk-idx/*.md"]` → `0 / 2` (gamma.txt excluded); the first card still `0 / 3` (`evidence/j7-2-both.png`).
+- Step 3 → History of the `.md` index: "✅ 2 documents indexed", formatted (`evidence/j7-3-summary.png`).
+- Step 4 → the agent changes alpha.md to v2 (`evidence/j7-4-source-change.png`) → Reindex → dialog "Are you sure to reindex the … index? This will replace all current index data and can't be undone once started." (`evidence/j7-4-dialog.png`) → the card shows `1 / 3` (`evidence/j7-4-after.png`). Same as the old app: "1 file indexed … 2 files already indexed (unchanged)" (`old/j7-3-reindex-result.png`). Info: the dialog says it "will replace all current index data", but the run keeps unchanged documents; the result is right, the wording overstates it.
+- Step 5 → History: Created + Reindexed ×2, "✅ 1 document indexed · 2 documents already indexed (unchanged)". **D4**: the run's message reads "Successfully reindexed by schedule `{ "reindexed": 1, "indexed": undefined }`" though Schedule is off and the run was manual (`evidence/j7-5-history.png`). Search Index for the v2 marker returns `qa5-tk-idx/alpha.md` with `Ref: QA5-TK-7-<run>-v2` (`evidence/j7-5-search.png`).
+- Attempts: 3 runs. 12141329 FAIL (spec: the editor agent's `update_file` on `main` was refused, "You're attempting to commit directly to the main branch, which is protected", so alpha.md stayed v1; my `poll()` check passed on timeout. The counter locator also picked the wrong card. Moved the journey to branch `qa5-tk-j7`; screenshots in `evidence/attempts/j7-12141329/`). 12141345 PASS (before the D4 check was added). 12141403 KNOWN.
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
@@ -72,6 +82,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | D1 ([#3680](https://github.com/elitea-ng/elitea-platform/issues/3680)) | Low | J2 · The Test pane result of a toolkit tool has **no copy control**. The old app has Copy markdown and Copy text with a "Text copied to clipboard." toast (TMS ELITEA-4758, critical). Workaround: select the text by hand. | `evidence/j2-3.png`, `old/j2-3-result.png`, `old/j2-4-copy.png`, step 3 of `evidence/j2.json` |
 | D2 ([#3684](https://github.com/elitea-ng/elitea-platform/issues/3684)) | Medium | J3 · **Create new** in the agent's + Toolkit menu does not return to the agent and does not attach the new toolkit. The menu sends `return_url`/`source_application_id`, but the create page ignores them (`CreateToolkit.tsx:124-127`, "NOT YET PORTED"). Old app: back on the agent with the toolkit attached. Workaround: go back to the agent and pick the toolkit from the menu. Same pattern as Skills #3480 (closed). | `evidence/j3-5.png`, `evidence/j3-4-after-save.png`, `old/j3-5-returned.png` |
 | D3 ([#3694](https://github.com/elitea-ng/elitea-platform/issues/3694)) | High | J6 · Two toolkits on one agent that share a tool name (GitHub + Artifact both have `read_file`, `delete_file`) make **every** chat of the agent fail: "Request refused by policy" `MODEL_REQUEST_REJECTED`, even for "say hello". The old app answers and calls the right toolkit. Common in real setups (GitHub/GitLab/Bitbucket/ADO Repos/Artifact share file tool names). Workaround: don't combine such toolkits, or deselect the shared tool in one. Related: #983 (same for MCP, closed). | `evidence/j6-6-overlap.png`, `old/j6-0-overlap.png`, `notes/diag-policy.json` |
+| D4 (draft) | Low | J7 · The index History message of a **manual** Reindex says "Successfully reindexed by schedule" and shows `{ "reindexed": 1, "indexed": undefined }`. Schedule is off. The history entry of a finished run has `total`, not `indexed`, and the text is hard-coded (`useIndexHistory.hooks.ts:136-138`, origin/main `b1a8f5a0a`). Misleading: the user reads it as a scheduled run and a broken count. The notifications text already drops "by schedule" for manual runs (`notifications/lib/legacyText.ts:84`). | `evidence/j7-5-history.png`, `bugs/d4-body.md` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -88,6 +99,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 2 | `specs/j2-prove-tool.js` | 0–5 | same as J1 | D1 (step 3) | `12141129` `KNOWN` |
 | 3 | `specs/j3-agent-chat.js` | 0–5 | same as J1 + a chat model | D2 (step 5) | `12141153` `KNOWN` |
 | 6 | `specs/j6-sensitive-writes.js` via `specs/j6.sh` | 0–6 | J1 vars + Confluence credential `CONF_CRED` (project secret `qa5_tk_atlassian_key`), Guardrails policy as above, the QA's `.env` for the wrapper | D3 (step 6) | `12141312` `KNOWN` |
+| 7 | `specs/j7-index-reindex.js` | 0–5 | J1 vars, GitHub branch `qa5-tk-j7` with `qa5-tk-idx/` (alpha.md, beta.md, gamma.txt), an embedding model | D4 (step 5) | `12141403` `KNOWN` |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -97,6 +109,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - J1 · the new create form has no **Pgvector Configuration** field (the old one has it, `old/j1-1-form.png`). It matters for indexing, J7/J8.
 - J6 · the toolkit **Test pane can't run write or sensitive tools**: writes are refused (`effectful_tool_unavailable`, "this route only runs read-only tools"), sensitive ones answer "needs a confirmation this route cannot ask for, so it was not run". The old Test page runs any tool. Safe by design (`toolkitrun/response.go`), but the new docs (`test-toolkit-tools.mdx`) still say to "move on to testing the write tools you actually plan to use" there: **docs drift**.
 - J2 · **Run history keeps conversations, not Test runs**: in the old app, toolkit Run History lists each Test run with its parameters and output (`old/j2-5-history.png`, `old/j2-6-run.png`; TMS ELITEA-3981). The new app shows "No runs yet … Attach it to a chat to start its history", and the new docs (`how-tos/credentials-toolkits/test-toolkit-tools.mdx`) say: "There's no history of individual Test tools runs to come back to". This is by design (`evidence/j2-5.png`).
+- J7 · old: indexing runs from the toolkit's Test page (Index data → Run Test) and the report is JSON in the results (`old/j7-2-index-result.png`). New: an **Indexes** tab with index cards (reindexed / total), Run / Configuration / History and a formatted summary. Both re-process only changed files on reindex.
 
 ## Corrected along the way
 
@@ -107,9 +120,11 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - Project secret `qa5_tk_atlassian_key` (the Atlassian key from the QA's `.env`) and credential `qa5-tk-conf-cred` (id 110, Confluence, space SD): J6 preconditions. Credential `qa5-tk-cred-check` (id 118). Per Samvel (2026-12-14) everything is test data; leftovers from aborted runs are not removed.
 - Project secret `qa5_tk_github_token` (GitHub token from the QA's `.env`; the precondition for J1 and the later journeys).
 - GitHub `SPEC_VARS.REPO` (private), file `qa5-tk/marker.md` on `main` (`Marker: QA5-TK-4101`).
+- GitHub branch `qa5-tk-j7` of the same repo with `qa5-tk-idx/alpha.md|beta.md|gamma.txt` (J7). J7 runs keep their toolkit, credential, editor toolkit, agent and 2 indexes (last run: toolkit 90, credential 124).
 - J1, J2 and J3 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
 
 - dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552), agent `qa5-tk-j3-old` (id 484, with toolkits 552 and `qa5-tk-j6-art-old` 554 over bucket `qa5-tk-j6-old`). Toolkit `qa5-tk-j3-new-old` (553) deleted.
+- dev.elitea.ai project 13: toolkit `qa5-tk-j7-old` (id 555, GitHub + `elitea-pgvector`) with index `qa5oldall` (J7 walk).
 
 Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3).
 
@@ -131,6 +146,8 @@ here. At round close, `feedback.py collect` copies them to the team's `FEEDBACK.
 | F10 | verify §2 (run.sh, Windows) | `verdict.py summarize` crashed reading the run output (`open()` defaults to cp1252; byte 0x8f in a Spanish "Goal" line), so a 12-minute J6 run lost its verdict and JSON | 1 full run | tool | `run.sh`: `export PYTHONUTF8=1` too, so `open()` reads UTF-8, in `_shared/harness/run.sh` (F4 fixed only the console) | applied |
 | F11 | verify (fixtures) | The new app's `test_tool` route runs **read-only tools only** (`effectful_tool_unavailable`), so a spec can't seed GitHub files or Confluence pages through a toolkit. The fixtures moved into a wrapper `specs/j6.sh` that calls GitHub/Confluence directly with the QA's `.env` | 3 calls | gotcha | `_shared/references/ui-gotchas.md` | applied |
 | F8 | verify §2 (Test pane) | The Test pane's Tool menu does not close on Escape; a spec that closes it and then clicks the combobox again times out | 1 run | gotcha | `_shared/references/ui-gotchas.md` | applied |
+| F12 | verify (spec helpers) | `poll()` returns the last value on timeout instead of throwing, so `poll(...).then(() => true)` reported "changed" when the file never changed; one J7 run went to the wrong root cause | 1 run | gotcha | `_shared/references/ui-gotchas.md`: test `poll()`'s return value | applied |
+| F13 | verify (fixtures) | The GitHub toolkit refuses `update_file`/`create_file` on the protected `main` ("create a new branch"); seed a work branch for journeys that edit the source | 1 run | gotcha | `_shared/references/ui-gotchas.md` | applied |
 
 - **Write a row for:** a step that cost ≥3 extra calls, a retry, a wrong expectation, a missing source or tool, a payload
   found by trial, a UI trap, or a rule that was unclear, wrong or ignored. No friction at all → one row

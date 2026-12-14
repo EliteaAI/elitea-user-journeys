@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 10:17 UTC | round | [UJ-TOOLKIT-007](toolkit/UJ-TOOLKIT-007.md) | index-reindex | SamvelSimonyan | demo.elitea.ai 16 | … | `12141403` | KNOWN (D4) | KNOWN | D4 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 09:21 UTC | round | [UJ-TOOLKIT-006](toolkit/UJ-TOOLKIT-006.md) | sensitive-writes | SamvelSimonyan | demo.elitea.ai 16 | … | `12141312` | KNOWN (D3) | KNOWN | D3 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 07:56 UTC | round | [UJ-TOOLKIT-003](toolkit/UJ-TOOLKIT-003.md) | agent-chat | SamvelSimonyan | demo.elitea.ai 16 | … | `12141153` | KNOWN (D2) | KNOWN | D2 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
 | 2026-12-14 07:33 UTC | round | [UJ-TOOLKIT-002](toolkit/UJ-TOOLKIT-002.md) | prove-tool | SamvelSimonyan | demo.elitea.ai 16 | … | `12141129` | KNOWN (D1) | KNOWN | D1 | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
