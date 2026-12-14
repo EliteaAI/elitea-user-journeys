@@ -1,0 +1,273 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-012-invocation-keys.js",
+ "run": "12141127",
+ "base": "https://demo.elitea.ai",
+ "project": "33",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the 3 skills and an agent (API), attach the skills in the UI",
+   "ok": true,
+   "at": "072717",
+   "shot": "evidence/j12-0.png",
+   "ms": 23559
+  },
+  {
+   "n": "1",
+   "title": "Open the deploy skill and look at its invocation keys",
+   "ok": false,
+   "at": "072741",
+   "shot": "evidence/j12-1.png",
+   "ms": 7020
+  },
+  {
+   "n": "2",
+   "title": "Try to store an invalid value",
+   "ok": false,
+   "at": "072748",
+   "shot": "evidence/j12-2.png",
+   "ms": 22802
+  },
+  {
+   "n": "3",
+   "title": "In the agent chat type ~",
+   "ok": false,
+   "at": "072810",
+   "shot": "evidence/j12-3.png",
+   "ms": 15189
+  },
+  {
+   "n": "4",
+   "title": "Ask for the deploy skill without ~",
+   "ok": false,
+   "at": "072826",
+   "shot": "evidence/j12-4.png",
+   "ms": 12040
+  },
+  {
+   "n": "5",
+   "title": "Start it with ~",
+   "ok": true,
+   "at": "072838",
+   "shot": "evidence/j12-5.png",
+   "ms": 13683
+  },
+  {
+   "n": "6",
+   "title": "Ask in the house style (no ~)",
+   "ok": true,
+   "at": "072851",
+   "shot": "evidence/j12-6.png",
+   "ms": 8007
+  },
+  {
+   "n": "7",
+   "title": "New chat, pick the greet skill",
+   "ok": false,
+   "at": "072859",
+   "shot": "evidence/j12-7.png",
+   "ms": 10237
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent shows the 3 skills attached",
+   "ok": true,
+   "observed": "3/50 skills added."
+  },
+  {
+   "step": "1",
+   "name": "the accordion \"Agent Skills spec & run settings\" is on the skill page",
+   "ok": false,
+   "observed": "no skill-settings-section on the skill page",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "\"Disable model auto-invocation\" is on and \"User invocable\" is on",
+   "ok": false,
+   "observed": "disable=false user=false",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the import is refused with an error naming disable-model-invocation",
+   "ok": false,
+   "observed": "error naming the key: false; imported skill listed: true",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "~ list",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-deploy-12141127: shown · qa5-style-12141127: shown · qa5-greet-12141127: shown"
+  },
+  {
+   "step": "3",
+   "name": "the ~ list offers the deploy and greet skills",
+   "ok": true,
+   "observed": "{\"qa5-deploy-12141127\":1,\"qa5-style-12141127\":1,\"qa5-greet-12141127\":1}"
+  },
+  {
+   "step": "3",
+   "name": "the model-only style skill is not offered",
+   "ok": false,
+   "observed": "qa5-style-12141127 shown=true",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the greet skill shows its hint [name]",
+   "ok": false,
+   "observed": "[name] shown=false",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the reply has no DEPLOY-1012 (the agent may not start a manual-only skill)",
+   "ok": false,
+   "observed": "STYLE-1012 DEPLOY-1012 Which environment should I deploy to?",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the reply contains DEPLOY-1012",
+   "ok": true,
+   "observed": "STYLE-1012 DEPLOY-1012 Which environment should I deploy to?"
+  },
+  {
+   "step": "6",
+   "name": "position of the marker",
+   "ok": true,
+   "info": true,
+   "observed": "0"
+  },
+  {
+   "step": "6",
+   "name": "the reply starts with STYLE-1012 (the agent applies the model-only skill on its own)",
+   "ok": true,
+   "observed": "STYLE-1012 2 + 2 = 4."
+  },
+  {
+   "step": "7",
+   "name": "the composer shows the hint [name] for the greet skill",
+   "ok": false,
+   "observed": "placeholder=\"\"",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-deploy-12141127": {
+   "kind": "skill",
+   "id": "47",
+   "versions": [
+    {
+     "name": "base",
+     "id": "54"
+    }
+   ]
+  },
+  "qa5-style-12141127": {
+   "kind": "skill",
+   "id": "48",
+   "versions": [
+    {
+     "name": "base",
+     "id": "55"
+    }
+   ]
+  },
+  "qa5-greet-12141127": {
+   "kind": "skill",
+   "id": "49",
+   "versions": [
+    {
+     "name": "base",
+     "id": "56"
+    }
+   ]
+  },
+  "QA5-Invoke-Agent-12141127": {
+   "kind": "agent",
+   "id": "10",
+   "versions": [
+    {
+     "name": "base",
+     "id": "10"
+    }
+   ]
+  },
+  "qa5-badkey-12141127": {
+   "kind": "skill",
+   "id": "50",
+   "created": "UI import (accepted)"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-012",
+ "slug": "invocation-keys",
+ "n": 12,
+ "title": "Decide who may invoke a skill",
+ "priority": "2",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-14 (web bundle `index-C1X9R6tQ.js`, the same as 2026-12-09 and 12-11; predates elitea-platform `e18cf81e` / PR #3212). Code read at elitea-platform origin/main 7865d178. Old app: dev.elitea.ai, project 824 (has R-2.0.9: elitea_issues#7184, #7508) · round scope: **J12 = UJ-SKILL-012 only**, browser sessions `demo10` / `old12`",
+  "report": "reports/skill/2026-12-14-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-14T07:30Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-012-invocation-keys.md",
+ "assets": [
+  "UJ-SKILL-012-0-attached.png",
+  "UJ-SKILL-012-0.png",
+  "UJ-SKILL-012-1-keys.png",
+  "UJ-SKILL-012-1.png",
+  "UJ-SKILL-012-2-invalid.png",
+  "UJ-SKILL-012-2.png",
+  "UJ-SKILL-012-3-tilde.png",
+  "UJ-SKILL-012-3.png",
+  "UJ-SKILL-012-4-no-tilde.png",
+  "UJ-SKILL-012-4.png",
+  "UJ-SKILL-012-5-tilde-run.png",
+  "UJ-SKILL-012-5.png",
+  "UJ-SKILL-012-6-style.png",
+  "UJ-SKILL-012-6.png",
+  "UJ-SKILL-012-7-placeholder.png",
+  "UJ-SKILL-012-7.png",
+  "UJ-SKILL-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-012-0-attached.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-0-attached.png",
+  "UJ-SKILL-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-0.png",
+  "UJ-SKILL-012-1-keys.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-1-keys.png",
+  "UJ-SKILL-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-1.png",
+  "UJ-SKILL-012-2-invalid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-2-invalid.png",
+  "UJ-SKILL-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-2.png",
+  "UJ-SKILL-012-3-tilde.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-3-tilde.png",
+  "UJ-SKILL-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-3.png",
+  "UJ-SKILL-012-4-no-tilde.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-4-no-tilde.png",
+  "UJ-SKILL-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-4.png",
+  "UJ-SKILL-012-5-tilde-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-5-tilde-run.png",
+  "UJ-SKILL-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-5.png",
+  "UJ-SKILL-012-6-style.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-6-style.png",
+  "UJ-SKILL-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-6.png",
+  "UJ-SKILL-012-7-placeholder.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-7-placeholder.png",
+  "UJ-SKILL-012-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-7.png",
+  "UJ-SKILL-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-012-KNOWN.webm"
+ }
+}
