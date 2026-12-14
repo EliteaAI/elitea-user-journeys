@@ -1,0 +1,407 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-011-take-a-chat-elsewhere.js",
+ "run": "12150018",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup (UI): chat QA5-C11-<run> with 2 turns, renamed",
+   "ok": true,
+   "at": "201833",
+   "loc": [
+    "rowMore",
+    "menuItem",
+    "renameInput"
+   ],
+   "shot": "evidence/j11-0.png",
+   "ms": 37063
+  },
+  {
+   "n": "1",
+   "title": "Duplicate: a new row opens with no messages; the source is unchanged",
+   "ok": true,
+   "at": "201910",
+   "loc": [
+    "rowMore",
+    "menuItem"
+   ],
+   "shot": "evidence/j11-1.png",
+   "ms": 17169
+  },
+  {
+   "n": "2",
+   "title": "Export: Markdown and JSON hold both turns and the marker, JSON in order",
+   "ok": true,
+   "at": "201927",
+   "loc": [
+    "rowMore",
+    "menuItem"
+   ],
+   "shot": "evidence/j11-2.png",
+   "ms": 23683
+  },
+  {
+   "n": "3",
+   "title": "Playback: opens empty and Forward shows the messages one by one; the source is unchanged",
+   "ok": false,
+   "at": "201951",
+   "loc": [
+    "rowMore",
+    "menuItem",
+    "playback",
+    "forward"
+   ],
+   "shot": "evidence/j11-3.png",
+   "ms": 19681
+  },
+  {
+   "n": "4",
+   "title": "Share by link: expiry 1 hour, no password; logged out the link opens read-only",
+   "ok": true,
+   "at": "202011",
+   "loc": [
+    "rowMore",
+    "menuItem",
+    "shareDialog",
+    "expiry",
+    "create",
+    "createdUrl",
+    "linkRow"
+   ],
+   "shot": "evidence/j11-4.png",
+   "ms": 25238
+  },
+  {
+   "n": "5",
+   "title": "Revoke the link; the open tab shows the link is unavailable",
+   "ok": true,
+   "at": "202036",
+   "loc": [
+    "revoke",
+    "linkRow"
+   ],
+   "shot": "evidence/j11-5.png",
+   "ms": 18670
+  },
+  {
+   "n": "6",
+   "title": "Archive the duplicate; it leaves the list and shows under Archived",
+   "ok": true,
+   "at": "202055",
+   "loc": [
+    "rowMore",
+    "menuItem",
+    "dialog",
+    "archived",
+    "archivedRow"
+   ],
+   "shot": "evidence/j11-6.png",
+   "ms": 16165
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the chat row shows the new name",
+   "ok": true,
+   "observed": "QA5-C11-12150018\nFinished"
+  },
+  {
+   "step": "0",
+   "name": "both replies carry the marker (4 = 2 prompts + 2 replies)",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "1",
+   "name": "a second row for the chat appears",
+   "ok": true,
+   "observed": [
+    [
+     "155",
+     "QA5-C11-12150018 (copy)"
+    ],
+    [
+     "153",
+     "QA5-C11-12150018"
+    ]
+   ]
+  },
+  {
+   "step": "1",
+   "name": "duplicate name",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-C11-12150018 (copy)"
+  },
+  {
+   "step": "1",
+   "name": "the duplicate opens with no messages (participants and settings only, as in the old app)",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "1",
+   "name": "the source still has both turns with the marker",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "2",
+   "name": "files",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "md": "QA5-C11-12150018.md",
+    "json": "QA5-C11-12150018.json",
+    "mdBytes": 619,
+    "jsonBytes": 7280
+   }
+  },
+  {
+   "step": "2",
+   "name": "the .md file holds both prompts",
+   "ok": true,
+   "observed": "# QA5-C11-12150018\n\n- Conversation: 153\n- Project: 19\n- Messages: 4\n- Exported: 2026-12-14T20:19:35Z\n\n---\n\n## Mariam Hakobyan — 2026-12-14T20:18:43Z\n\nReply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12150018\n\n---\n\n## Assistant — 2026-12-14T20:18:43Z\n\nRivers "
+  },
+  {
+   "step": "2",
+   "name": "the .md file holds the marker of both replies (≥4)",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "2",
+   "name": "the .json file is plain JSON",
+   "ok": true,
+   "observed": "{\n  \"id\": \"153\",\n  \"uuid\": \"3ccc30e9-fdd9-4bce-8183-d70e9083d414\",\n  \"project_id\": \"19\",\n  \"name\": \"QA5-C11-12150018\",\n "
+  },
+  {
+   "step": "2",
+   "name": "the .json file holds the marker of both replies (≥4)",
+   "ok": true,
+   "observed": 10
+  },
+  {
+   "step": "2",
+   "name": "in the JSON the first prompt comes before the second",
+   "ok": true,
+   "observed": {
+    "iRiv": 403,
+    "iMnt": 2744,
+    "order": [
+     409,
+     698,
+     2750
+    ]
+   }
+  },
+  {
+   "step": "3",
+   "name": "playback starts before the first reply (no marker shown in replies yet)",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "3",
+   "name": "Forward is enabled",
+   "ok": false,
+   "observed": {
+    "disabled": true
+   },
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "after 4 forward steps all 4 messages are shown (marker ×4)",
+   "ok": false,
+   "observed": [],
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "the messages come in order (rivers before mountains)",
+   "ok": false,
+   "observed": "QA5-C11-12150018\nPress forward to replay this conversation.\n◀\n▶",
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "each Forward step adds content (non-decreasing)",
+   "ok": false,
+   "observed": [],
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "the source still has 4 messages, no new reply",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "4",
+   "name": "expiry offers 1 hour, 1 day, 7 days, 30 days",
+   "ok": true,
+   "observed": [
+    "1 hour",
+    "1 day",
+    "7 days",
+    "30 days"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "no \"Never expires\" option (NG by design; the old app has it)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "hasNever": false
+   }
+  },
+  {
+   "step": "4",
+   "name": "the dialog shows the new link once",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/shared/chat/<token>"
+  },
+  {
+   "step": "4",
+   "name": "the link list shows one active link",
+   "ok": true,
+   "observed": "Active\nExpires 12/15/2026, 1:20:22 AM · Opened 0\nRevoke"
+  },
+  {
+   "step": "4",
+   "name": "viewer",
+   "ok": true,
+   "info": true,
+   "observed": "logged out (new browser context)"
+  },
+  {
+   "step": "4",
+   "name": "the link opens the chat with both replies' marker",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "4",
+   "name": "the shared view has no composer (read-only)",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "5",
+   "name": "the link row now reads revoked or expired",
+   "ok": true,
+   "observed": "Revoked or expired\nExpires 12/15/2026, 1:20:22 AM · Opened 1"
+  },
+  {
+   "step": "5",
+   "name": "the shared view no longer shows the chat",
+   "ok": true,
+   "observed": "Link not available This shared conversation link is invalid, has been revoked, or has expired."
+  },
+  {
+   "step": "5",
+   "name": "the shared view says the link is unavailable",
+   "ok": true,
+   "observed": "Link not available This shared conversation link is invalid, has been revoked, or has expired."
+  },
+  {
+   "step": "6",
+   "name": "the duplicate left the chat list",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "6",
+   "name": "the duplicate shows under Archived",
+   "ok": true,
+   "observed": {
+    "byId": 0,
+    "byName": 1
+   }
+  },
+  {
+   "step": "6",
+   "name": "restore offered (Unarchive)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  }
+ ],
+ "defects": {
+  "D26": "reproduced"
+ },
+ "fixtures": {
+  "chat": {
+   "id": "153",
+   "name": "QA5-C11-12150018"
+  },
+  "duplicate": {
+   "id": "155",
+   "name": "QA5-C11-12150018 (copy)",
+   "deleted": true
+  },
+  "_ctx": "anon"
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-011",
+ "slug": "take-a-chat-elsewhere",
+ "n": 11,
+ "title": "Take a chat elsewhere",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-14T20:43Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md",
+ "assets": [
+  "UJ-CHAT-011-0.png",
+  "UJ-CHAT-011-1-source.png",
+  "UJ-CHAT-011-1.png",
+  "UJ-CHAT-011-2-menu.png",
+  "UJ-CHAT-011-2.png",
+  "UJ-CHAT-011-3-start.png",
+  "UJ-CHAT-011-3.png",
+  "UJ-CHAT-011-4-expiry.png",
+  "UJ-CHAT-011-4-open.png",
+  "UJ-CHAT-011-4.png",
+  "UJ-CHAT-011-5-dialog.png",
+  "UJ-CHAT-011-5.png",
+  "UJ-CHAT-011-6-confirm.png",
+  "UJ-CHAT-011-6.png",
+  "UJ-CHAT-011-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-0.png",
+  "UJ-CHAT-011-1-source.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-1-source.png",
+  "UJ-CHAT-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-1.png",
+  "UJ-CHAT-011-2-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-2-menu.png",
+  "UJ-CHAT-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-2.png",
+  "UJ-CHAT-011-3-start.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-3-start.png",
+  "UJ-CHAT-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-3.png",
+  "UJ-CHAT-011-4-expiry.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-4-expiry.png",
+  "UJ-CHAT-011-4-open.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-4-open.png",
+  "UJ-CHAT-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-4.png",
+  "UJ-CHAT-011-5-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-5-dialog.png",
+  "UJ-CHAT-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-5.png",
+  "UJ-CHAT-011-6-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-6-confirm.png",
+  "UJ-CHAT-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-6.png",
+  "UJ-CHAT-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-KNOWN.webm"
+ }
+}

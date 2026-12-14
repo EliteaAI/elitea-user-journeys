@@ -14,23 +14,34 @@
 #   ./run.sh approve N…         save the checks of spec N as approved (the AREA OWNER's call) → <specs>/.baseline/<label>.json
 #   ./run.sh guard N            compare spec N with its approved checks (exit 1 + diff = UNAPPROVED; 2 = no baseline)
 #   ./run.sh export <dir>       copy the portable repro bundle to <dir>/<feature>/ (specs, runner, journeys, report, evidence)
+# Exit 7 = another run.sh holds the same browser session (parallel sessions: give each its own RUN_SESSION).
 # Target env: round.env (BASE, PID, PW_SESSION); override per run with RUN_BASE / RUN_PID / RUN_SESSION, e.g.
 #   RUN_BASE=https://stage.example RUN_PID=7 RUN_SESSION=stage ./run.sh 2   (that session must be logged in there).
 # Verdicts: PASS · KNOWN (only checks tagged with a known defect failed: the defect still reproduces) · DRIFT (a step
 # could not find its control/page before any of its checks ran: heal it, references/repair-rules.md) · FAIL · ENV
 # (outage: stop) · LOGIN (ask the user to log in) · UNAPPROVED (the spec's checks differ from the approved baseline:
-# not run; the area owner reviews, then ./run.sh approve N). Earlier attempts move to evidence/attempts/. A spec that
-# FAILed 3 times (1 run + 2 retries) is refused unless FORCE=1 (the user's call); DRIFT repairs have their own budget,
-# MAX_HEALS=3 per spec, refused beyond it unless FORCE=1.
+# not run; the area owner reviews, then ./run.sh approve N). Earlier attempts move to evidence/attempts/.
+# Retry cap, in plain words: each spec gets 1 run + 2 retries; after 3 FAILs run.sh stops running it, and only the
+# user (never the session) can lift that cap by saying FORCE=1. Every FAIL counts, whatever its cause. DRIFT repairs
+# have their own budget, MAX_HEALS=3 per spec, lifted the same way. Re-running a spec whose current result is PASS
+# replaces that PASS as the published result (the old one moves to evidence/attempts/): run.sh says so when it happens.
 cd "$(dirname "$0")"
 [ -f round.env ] && . ./round.env
 if [ -d journeys ]; then SPECS=journeys; CTRL=controls; LIB=harness/lib; TOOLS=harness; else SPECS=specs; CTRL=specs; LIB=specs/lib; TOOLS=.; fi
-BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-15}}"; SES="${RUN_SESSION:-${PW_SESSION:-demo}}"
+BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-}}"; SES="${RUN_SESSION:-${PW_SESSION:-demo}}"
 export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.sh / pw honour them too
-OUT="$PWD"; MAX_FAILS=3; MAX_HEALS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
+# Windows: pwd -W gives C:/…; a /c/… path makes the browser write screenshots to C:\c\… (run had video + JSON, no PNGs)
+OUT="$(pwd -W 2>/dev/null || pwd)"; MAX_FAILS=3; MAX_HEALS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
 shopt -s nullglob
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
+lock_session() {   # one spec run per browser session at a time: a second run.sh on the same session would share its page
+  local f="${TMPDIR:-/tmp}/elitea-ng-session-$SES.pid" o
+  if [ -f "$f" ] && o=$(cat "$f") && [ "$o" != $$ ] && kill -0 "$o" 2>/dev/null; then
+    echo "BUSY: browser session '$SES' is used by another run.sh (pid $o). Wait for it, or give this session its own"
+    echo "  RUN_SESSION=<name> (and RUN_OLD_SESSION for the old app), opened and logged in once."; exit 7
+  fi
+  echo $$ > "$f"; trap 'rm -rf "$TMP"; rm -f "'"$f"'"' EXIT; }
 VERDICT="$TOOLS/verdict.py"; [ -f "$VERDICT" ] || VERDICT="$(dirname "$0")/verdict.py"
 BASELINE="$(dirname "$SPECS")/.baseline"; [ "$SPECS" = specs ] && BASELINE=specs/.baseline   # approved check fingerprints
 spec_of() {   # N → specs/jN-*.js · <ID> → journeys/<ID>-*.js · ctrl-<x> → <controls>/ctrl-<x>.js
@@ -90,6 +101,7 @@ print('  dump: '+(str(len(h[0]['observed']))+' controls at '+h[0].get('url','') 
   ""|-h|--help) sed -n 2,17p "$0"; exit ;;
 esac
 
+lock_session
 "$TOOLS/envcheck.sh" | tail -1; rc=${PIPESTATUS[0]}; [ "$rc" -eq 0 ] || exit "$rc"
 strikes=0
 for n in "$@"; do
@@ -108,15 +120,19 @@ for n in "$@"; do
   if [ -f "evidence/$L.json" ] && grep -q '"verdict": "DRIFT"' "evidence/$L.json"; then drifts=$((drifts + 1))
   else drifts=0; fi
   if [ $drifts -gt $MAX_HEALS ] && [ -z "$FORCE" ]; then
-    echo "$L: REFUSED, still DRIFT after $MAX_HEALS repairs ($drifts drift runs). Verdict BLOCKED (drift): ask the area owner; only the user can allow FORCE=1."
+    echo "$L: REFUSED, still DRIFT after $MAX_HEALS repairs ($drifts drift runs). Verdict BLOCKED (drift): ask the area owner. Heal cap: only the user can lift it by saying FORCE=1."
     continue
   fi
   prev=(evidence/attempts/$L-try*-FAIL.json); fails=${#prev[@]}
   [ -f "evidence/$L.json" ] && grep -q '"verdict": "FAIL"' "evidence/$L.json" && fails=$((fails + 1))
   if [ $fails -ge $MAX_FAILS ] && [ -z "$FORCE" ]; then
-    echo "$L: REFUSED, already failed $fails times (1 run + 2 retries). Decide FAIL/BLOCKED from the evidence; only the user can allow FORCE=1."
+    echo "$L: REFUSED, already failed $fails times. Retry cap: each spec gets 1 run + 2 retries; after 3 failures run.sh stops it, and only the user can lift the cap by saying FORCE=1."
+    echo "  Do not set FORCE yourself: record the case as 'NOT RUN: retry cap reached' with the last error, go on, and ask the user."
     continue
   fi
+  if [ -n "$FORCE" ] && [ $fails -ge $MAX_FAILS ]; then echo "$L: FORCE=1 set: run $((fails + 1)) beyond the cap (the user's call)"
+  else echo "$L: run $((fails + 1)) of $MAX_FAILS · retries left after this run: $((MAX_FAILS - fails - 1))"; fi
+  was=""; [ -f "evidence/$L.json" ] && was=$(python3 -c "import json;d=json.load(open('evidence/$L.json'));print(d.get('run','?') if d.get('verdict')=='PASS' else '')" 2>/dev/null)
   if [ -f "evidence/$L.json" ]; then   # archive the previous attempt: json, video, step screenshots
     tries=(evidence/attempts/$L-try*.json); k=$(( ${#tries[@]} + 1 ))
     v=$(python3 -c "import json;print(json.load(open('evidence/$L.json')).get('verdict','X'))" 2>/dev/null); v=${v//\?/}
@@ -138,6 +154,11 @@ for n in "$@"; do
   fi
   [ -f "evidence/$L.webm" ] && mv "evidence/$L.webm" "evidence/$L-$verdict.webm"
   echo "  video: evidence/$L-$verdict.webm · result: evidence/$L.json"
+  if [ -n "$was" ]; then
+    k="$A.json"   # the archive written above for this run
+    if [ "$verdict" = PASS ]; then echo "  note: this PASS replaced the earlier PASS (run $was, kept in $k)"
+    else echo "  NOTE: this $verdict run REPLACED a PASS (run $was) as the published result. The PASS is kept in $k; say so in the reply."; fi
+  fi
   if [ "$verdict" = LOGIN ]; then echo "LOGIN: the session is logged out. STOP: ask the user to log in to $BASE, then re-run."; exit 4; fi
   if [ "$verdict" = ENV ]; then
     strikes=$((strikes + 1))

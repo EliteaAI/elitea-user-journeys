@@ -2,7 +2,7 @@
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
 a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (marara-h) on
-https://demo.elitea.ai project 19.
+https://demo.elitea.ai.
 
 ## Layout
 
@@ -13,7 +13,7 @@ https://demo.elitea.ai project 19.
 | `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
 | `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
 | `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
-| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+| `round.env` | target env: `BASE`, `PW_SESSION`; no project: run with your own private project, `RUN_PID=<id>` |
 
 ## Re-run a journey
 
@@ -24,9 +24,10 @@ https://demo.elitea.ai project 19.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-001   # → evidence/UJ-CHAT-001-<VERDICT>.webm, UJ-CHAT-001-<step>.png, UJ-CHAT-001.json
+   ./run.sh UJ-CHAT-011   # → evidence/UJ-CHAT-011-<VERDICT>.webm, UJ-CHAT-011-<step>.png, UJ-CHAT-011.json
    ```
-   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
+   Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
+   Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
 defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN · DRIFT (a locator/navigation broke before any check of
@@ -60,6 +61,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) | Keep many chats organised and find one fast | 1 | [`UJ-CHAT-007-organise-chats.js`](journeys/UJ-CHAT-007-organise-chats.js) | `./run.sh UJ-CHAT-007` | [evidence](../../evidence/chat/UJ-CHAT-007.md) |
 | [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) | Work on a chat with teammates | 1 | [`UJ-CHAT-008-chat-with-teammates.js`](journeys/UJ-CHAT-008-chat-with-teammates.js) | `./run.sh UJ-CHAT-008` | [evidence](../../evidence/chat/UJ-CHAT-008.md) |
 | [UJ-CHAT-009](../../journeys/chat/UJ-CHAT-009-answer-clarifying-questions.md) | Answer the model's clarifying questions | 1 | [`UJ-CHAT-009-answer-clarifying-questions.js`](journeys/UJ-CHAT-009-answer-clarifying-questions.js) | `./run.sh UJ-CHAT-009` | [evidence](../../evidence/chat/UJ-CHAT-009.md) |
+| [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
 
 ## Controls
 
@@ -76,6 +78,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-j6-reasoning-save.js`](controls/ctrl-j6-reasoning-save.js) | `./run.sh ctrl-j6-reasoning-save` |
 | [`ctrl-j6-v2-history.js`](controls/ctrl-j6-v2-history.js) | `./run.sh ctrl-j6-v2-history` |
 | [`ctrl-j6-v2-temp.js`](controls/ctrl-j6-v2-temp.js) | `./run.sh ctrl-j6-v2-temp` |
+| [`ctrl-playback.js`](controls/ctrl-playback.js) | `./run.sh ctrl-playback` |
 | [`ctrl-queue-target.js`](controls/ctrl-queue-target.js) | `./run.sh ctrl-queue-target` |
 | [`ctrl-run-brief.js`](controls/ctrl-run-brief.js) | `./run.sh ctrl-run-brief` |
 | [`ctrl-skill-in-chat.js`](controls/ctrl-skill-in-chat.js) | `./run.sh ctrl-skill-in-chat` |

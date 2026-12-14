@@ -6,4 +6,4 @@ Journey: [UJ-GUARDRAIL-004](../../journeys/guardrail/UJ-GUARDRAIL-004-input-guar
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 14:09 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12101550` | Corresponds to Old app | NOT CONFIRMED on demo (run 12101550; the spec only records what the user sees) — not blocked on demo, demo policy unknown | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-10 14:09 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12101550` | Corresponds to Old app | NOT CONFIRMED on demo (run 12101550; the spec only records what the user sees) — not blocked on demo, demo policy unknown | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |

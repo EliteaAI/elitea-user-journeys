@@ -1,6 +1,6 @@
 # UJ-SKILL-012 — Decide who may invoke a skill: latest run
 
-**KNOWN** · run `12141127` · published 2026-12-14 07:30 UTC · maryna-apanasik · round · demo.elitea.ai 33 · journey verdict **FAIL** · old app **WORKS** · priority 2
+**KNOWN** · run `12141127` · published 2026-12-14 07:30 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 2
 
 Journey: [UJ-SKILL-012](../../journeys/skill/UJ-SKILL-012-invocation-keys.md) · spec: [UJ-SKILL-012-invocation-keys.js](../../specs/skill/journeys/UJ-SKILL-012-invocation-keys.js) · report: [2026-12-14-maryna-apanasik.md](../../reports/skill/2026-12-14-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-012.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

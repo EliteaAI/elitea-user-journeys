@@ -6,4 +6,4 @@ Journey: [UJ-SKILL-007](../../journeys/skill/UJ-SKILL-007-look-back.md) · lates
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-09 13:19 UTC | round | maryna-apanasik | demo.elitea.ai 33 | demo.elitea.ai as of 2026-12-09 (elitea-platform main 027bc175) · round scope: **J7 = UJ-SKILL-007 only** | `12091215` | KNOWN | FAIL | D1 | [report](../../reports/skill/2026-12-08-maryna-apanasik.md) |
+| 2026-12-09 13:19 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-09 (elitea-platform main 027bc175) · round scope: **J7 = UJ-SKILL-007 only** | `12091215` | KNOWN | FAIL | D1 | [report](../../reports/skill/2026-12-08-maryna-apanasik.md) |

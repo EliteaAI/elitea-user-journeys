@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-010 — A scheduled run stops only for a listed sensitive tool; a non-listed tool of the same toolkit runs: latest run
 
-**Corresponds to Old app** · run `12101253` · published 2026-12-10 10:19 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences)** · old app **WORKS. Minor deviations from TMS** · priority 2
+**Corresponds to Old app** · run `12101253` · published 2026-12-10 10:19 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences)** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-GUARDRAIL-010](../../journeys/guardrail/UJ-GUARDRAIL-010-scheduled-sensitive-tool.md) · spec: [UJ-GUARDRAIL-010-scheduled-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-010-scheduled-sensitive-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-010.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

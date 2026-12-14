@@ -1,6 +1,6 @@
 # UJ-CHAT-005 — Ground an answer in my files: latest run
 
-**KNOWN** · run `12111523` · published 2026-12-11 11:54 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12111523` · published 2026-12-11 11:54 UTC · marara-h · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md) · spec: [UJ-CHAT-005-ground-answer-in-files.js](../../specs/chat/journeys/UJ-CHAT-005-ground-answer-in-files.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-005.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

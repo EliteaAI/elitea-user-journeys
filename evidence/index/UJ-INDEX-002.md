@@ -1,6 +1,6 @@
 # UJ-INDEX-002 — Watch progress and stop a run: latest run
 
-**KNOWN** · run `12101042` · published 2026-12-10 10:19 UTC · Sshchornyi · round · demo.elitea.ai 17 · journey verdict **FAIL (known D1, D2)** · old app **WORKS** · priority 1
+**KNOWN** · run `12101042` · published 2026-12-10 10:19 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **FAIL (known D1, D2)** · old app **WORKS** · priority 1
 
 Journey: [UJ-INDEX-002](../../journeys/index/UJ-INDEX-002-stop-run.md) · spec: [UJ-INDEX-002-stop-run.js](../../specs/index/journeys/UJ-INDEX-002-stop-run.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-002.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

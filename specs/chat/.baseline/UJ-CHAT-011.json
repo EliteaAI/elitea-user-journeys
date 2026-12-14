@@ -1,0 +1,161 @@
+{
+ "spec": "j11-take-a-chat-elsewhere.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the chat row shows the new name",
+   "cond": "(await L.row(id).innerText()).includes(NM)",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "both replies carry the marker (4 = 2 prompts + 2 replies)",
+   "cond": "markers(t) >= 4",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a second row for the chat appears",
+   "cond": "!!dupId",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the duplicate opens with no messages (participants and settings only, as in the old app)",
+   "cond": "dupMsgs === 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the source still has both turns with the marker",
+   "cond": "markers(src) >= 4",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the .md file holds both prompts",
+   "cond": "md.text.includes('rivers') && md.text.includes('mountains')",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the .md file holds the marker of both replies (≥4)",
+   "cond": "markers(md.text) >= 4",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the .json file is plain JSON",
+   "cond": "!!parsed",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the .json file holds the marker of both replies (≥4)",
+   "cond": "markers(flat) >= 4",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "in the JSON the first prompt comes before the second",
+   "cond": "iRiv >= 0 && iMnt > iRiv",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "playback starts before the first reply (no marker shown in replies yet)",
+   "cond": "start <= 1",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Forward is enabled",
+   "cond": "fwdOn",
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "after 4 forward steps all 4 messages are shown (marker ×4)",
+   "cond": "markers(t) >= 4",
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "the messages come in order (rivers before mountains)",
+   "cond": "t.indexOf('rivers') >= 0 && t.indexOf('mountains') > t.indexOf('rivers')",
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "each Forward step adds content (non-decreasing)",
+   "cond": "seen.length === 4 && seen.every((v, i) => i === 0 || v >= seen[i - 1])",
+   "defect": "D26"
+  },
+  {
+   "step": "3",
+   "name": "the source still has 4 messages, no new reply",
+   "cond": "src.length === 4 && markers(src.join('\\n')) >= 4",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "expiry offers 1 hour, 1 day, 7 days, 30 days",
+   "cond": "['1 hour', '1 day', '7 days', '30 days'].every(o => opts.includes(o))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the dialog shows the new link once",
+   "cond": "/^https?:\\/\\/\\S+/.test(shareUrl)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the link list shows one active link",
+   "cond": "/Active/.test(await loc('linkRow').first().innerText())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the link opens the chat with both replies\\' marker",
+   "cond": "markers(vt) >= 2",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the shared view has no composer (read-only)",
+   "cond": "(await v.locator('textarea, [contenteditable=true]').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the link row now reads revoked or expired",
+   "cond": "/Revoked or expired/.test(await loc('linkRow').first().innerText())",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the shared view no longer shows the chat",
+   "cond": "markers(vt) === 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the shared view says the link is unavailable",
+   "cond": "/unavailable|not available|no longer|not found|invalid/i.test(vt)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the duplicate left the chat list",
+   "cond": "(await L.row(dupId).count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the duplicate shows under Archived",
+   "cond": "byId + byName > 0",
+   "defect": null
+  }
+ ]
+}

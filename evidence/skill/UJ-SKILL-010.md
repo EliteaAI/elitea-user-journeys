@@ -1,6 +1,6 @@
 # UJ-SKILL-010 — Give a skill supporting files and a script: latest run
 
-**KNOWN** · run `12091737` · published 2026-12-10 11:01 UTC · maryna-apanasik · round · demo.elitea.ai 33 · journey verdict **FAIL** · old app **WORKS** · priority 1
+**KNOWN** · run `12091737` · published 2026-12-10 11:01 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) · spec: [UJ-SKILL-010-skill-files.js](../../specs/skill/journeys/UJ-SKILL-010-skill-files.js) · report: [2026-12-09-maryna-apanasik.md](../../reports/skill/2026-12-09-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-010.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
