@@ -1,0 +1,259 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-003-agent-chat.js",
+ "run": "12141153",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed (API): credential, GitHub toolkit with Read file + List branches, agent without tools",
+   "ok": true,
+   "at": "075310",
+   "shot": "evidence/j3-0.png",
+   "ms": 5296
+  },
+  {
+   "n": "1",
+   "title": "Agent to Tools to + Toolkit lists Create new and the project toolkits; pick the seeded one",
+   "ok": true,
+   "at": "075315",
+   "loc": [
+    "addToolkit",
+    "menu",
+    "menuSearch",
+    "menuItem",
+    "card"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 10640
+  },
+  {
+   "n": "2",
+   "title": "Reload: the attached toolkit is still on the agent",
+   "ok": true,
+   "at": "075326",
+   "loc": [
+    "addToolkit",
+    "card"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 5106
+  },
+  {
+   "n": "3",
+   "title": "Chat with the agent: ask for the marker line to the reply has it and shows the tool call",
+   "ok": true,
+   "at": "075331",
+   "loc": [
+    "thought"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 25393
+  },
+  {
+   "n": "4",
+   "title": "Agent to + Toolkit to Create new to GitHub to name, credential, repo, Read file to Save",
+   "ok": true,
+   "at": "075356",
+   "loc": [
+    "addToolkit",
+    "createNew",
+    "typeSearch",
+    "githubTile",
+    "nameField",
+    "repoField",
+    "toolSearch",
+    "tool",
+    "saveBtn"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 22972
+  },
+  {
+   "n": "5",
+   "title": "After Save the user is back on the agent and the new toolkit is attached",
+   "ok": false,
+   "at": "075419",
+   "loc": [
+    "addToolkit",
+    "card"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 22430
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the picker offers \"Create new\" and the seeded toolkit",
+   "ok": true,
+   "observed": "Create new asasa conf conf2 github qa5-tk-j3-12141153 Sharepoint desc"
+  },
+  {
+   "step": "1",
+   "name": "the toolkit card appears in the agent Tools",
+   "ok": true,
+   "observed": "attach 201"
+  },
+  {
+   "step": "2",
+   "name": "the card survives a reload",
+   "ok": true,
+   "observed": "qa5-tk-j3-12141153"
+  },
+  {
+   "step": "3",
+   "name": "the reply contains \"Marker: QA5-TK-4101\"",
+   "ok": true,
+   "observed": "Marker: QA5-TK-4101"
+  },
+  {
+   "step": "3",
+   "name": "the reply shows the tool call (read_file of the toolkit)",
+   "ok": true,
+   "observed": "Elitea Goal: Read qa5-tk/marker.md in the repository and report the Marker line exactly. · Done when: 1 check Thought for less than a second read_file \"# QA5 toolkit journeys\\n\\nMarker: QA5-TK-4101\\n\\nThis file is read by the Elitea NG toolkit user journeys (UJ-TOOLKIT-*). Do not edit.\\n\" Marker: QA5-TK-4101 less than a minute ago"
+  },
+  {
+   "step": "3",
+   "name": "the reply header \"Goal\" line (the prompt was in English)",
+   "ok": true,
+   "info": true,
+   "observed": "Read qa5-tk/marker.md in the repository and report the Marker line exactly. · Done when: 1 check Thought for less than a second read_file \"# QA5 toolkit journey"
+  },
+  {
+   "step": "4",
+   "name": "Create new opens the toolkit creation page with a return link to the agent",
+   "ok": true,
+   "observed": "/app/toolkits/create?source_application_id=%2210%22&return_url=%2Fagents%2Fall%2F10%3Fname%3Dqa5-tk-j3-ag-12141153"
+  },
+  {
+   "step": "4",
+   "name": "the new toolkit is saved",
+   "ok": true,
+   "observed": "POST 201"
+  },
+  {
+   "step": "5",
+   "name": "Save returns to the agent editor (old app: back to the agent, destTab=Configuration)",
+   "ok": false,
+   "observed": "/app/toolkits/all/45",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the new toolkit is attached to the agent (old app: attached on return)",
+   "ok": false,
+   "observed": "qa5-tk-j3-12141153 Show tools",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "cleanup agent",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "5",
+   "name": "cleanup toolkit 45",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "5",
+   "name": "cleanup toolkit 44",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "5",
+   "name": "cleanup credential",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  }
+ ],
+ "defects": {
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tk-cred-12141153": {
+   "kind": "credential",
+   "id": "109"
+  },
+  "qa5-tk-j3-12141153": {
+   "kind": "toolkit",
+   "id": "44"
+  },
+  "qa5-tk-j3-ag-12141153": {
+   "kind": "agent",
+   "id": "10"
+  },
+  "qa5-tk-j3-new-12141153": {
+   "kind": "toolkit",
+   "id": "45"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-TOOLKIT-003",
+ "slug": "agent-chat",
+ "n": 3,
+ "title": "Give an agent the toolkit and get real data in chat",
+ "priority": "1",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D2)",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "SamvelSimonyan",
+  "build": "…",
+  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-14T07:56Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-003-agent-chat.md",
+ "assets": [
+  "UJ-TOOLKIT-003-0.png",
+  "UJ-TOOLKIT-003-1-menu.png",
+  "UJ-TOOLKIT-003-1.png",
+  "UJ-TOOLKIT-003-1.webm",
+  "UJ-TOOLKIT-003-2-reloaded.png",
+  "UJ-TOOLKIT-003-2.png",
+  "UJ-TOOLKIT-003-2.webm",
+  "UJ-TOOLKIT-003-3-reply.png",
+  "UJ-TOOLKIT-003-3-tool-call.png",
+  "UJ-TOOLKIT-003-3.png",
+  "UJ-TOOLKIT-003-3.webm",
+  "UJ-TOOLKIT-003-4-after-save.png",
+  "UJ-TOOLKIT-003-4.png",
+  "UJ-TOOLKIT-003-5-agent.png",
+  "UJ-TOOLKIT-003-5.png",
+  "UJ-TOOLKIT-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-0.png",
+  "UJ-TOOLKIT-003-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-1-menu.png",
+  "UJ-TOOLKIT-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-1.png",
+  "UJ-TOOLKIT-003-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-1.webm",
+  "UJ-TOOLKIT-003-2-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-2-reloaded.png",
+  "UJ-TOOLKIT-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-2.png",
+  "UJ-TOOLKIT-003-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-2.webm",
+  "UJ-TOOLKIT-003-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-3-reply.png",
+  "UJ-TOOLKIT-003-3-tool-call.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-3-tool-call.png",
+  "UJ-TOOLKIT-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-3.png",
+  "UJ-TOOLKIT-003-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-3.webm",
+  "UJ-TOOLKIT-003-4-after-save.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-4-after-save.png",
+  "UJ-TOOLKIT-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-4.png",
+  "UJ-TOOLKIT-003-5-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-5-agent.png",
+  "UJ-TOOLKIT-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-5.png",
+  "UJ-TOOLKIT-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-003-KNOWN.webm"
+ }
+}

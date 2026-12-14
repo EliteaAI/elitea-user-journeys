@@ -1,0 +1,376 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-008-index-search.js",
+ "run": "12141800",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed (API): credential, GitHub toolkit with index and search tools on branch qa5-tk-j7; read the live alpha marker",
+   "ok": true,
+   "at": "140040",
+   "shot": "evidence/j8-0.png",
+   "ms": 4918
+  },
+  {
+   "n": "1",
+   "title": "Indexes: \"qa5a12141800\" (qa5-tk-idx/*) and \"qa5m12141800\" (qa5-tk-idx/*.md)",
+   "ok": true,
+   "at": "140045",
+   "loc": [
+    "indexesTab",
+    "addIndex",
+    "name",
+    "branch",
+    "editorOf",
+    "indexBtn",
+    "counter",
+    "skipped"
+   ],
+   "shot": "evidence/j8-1.png",
+   "ms": 161968
+  },
+  {
+   "n": "2",
+   "title": "Search Index on both indexes: alpha's marker found; the *.md index does not return gamma.txt",
+   "ok": true,
+   "at": "140327",
+   "loc": [
+    "indexesTab",
+    "card",
+    "toggler",
+    "toolCombo",
+    "query"
+   ],
+   "shot": "evidence/j8-2.png",
+   "ms": 427907
+  },
+  {
+   "n": "3",
+   "title": "Stepback Search Index on both indexes: alpha's marker found; the *.md index does not return gamma.txt",
+   "ok": false,
+   "at": "141035",
+   "loc": [
+    "indexesTab",
+    "card",
+    "toggler",
+    "toolCombo",
+    "query"
+   ],
+   "shot": "evidence/j8-3.png",
+   "ms": 423515
+  },
+  {
+   "n": "4",
+   "title": "Stepback Summary Index on both indexes: alpha's marker found; the *.md index does not return gamma.txt",
+   "ok": false,
+   "at": "141738",
+   "loc": [
+    "indexesTab",
+    "card",
+    "toggler",
+    "toolCombo",
+    "query"
+   ],
+   "shot": "evidence/j8-4.png",
+   "ms": 422551
+  },
+  {
+   "n": "5",
+   "title": "An agent with a search-only toolkit (no Index data) answers from the index in chat",
+   "ok": true,
+   "at": "142441",
+   "shot": "evidence/j8-5.png",
+   "ms": 50442
+  },
+  {
+   "n": "6",
+   "title": "Delete \"qa5m12141800\": it leaves the Indexes panel; \"qa5a12141800\" stays",
+   "ok": true,
+   "at": "142531",
+   "loc": [
+    "indexesTab",
+    "card",
+    "deleteBtn"
+   ],
+   "shot": "evidence/j8-6.png",
+   "ms": 23186
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "alpha.md marker on the branch",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-TK-7-12141403-v2"
+  },
+  {
+   "step": "0",
+   "name": "credential, toolkit and alpha marker",
+   "ok": true,
+   "observed": "201/201/QA5-TK-7-12141403-v2"
+  },
+  {
+   "step": "1",
+   "name": "the two indexes count 3 and 2 documents",
+   "ok": true,
+   "observed": "0 / 3 · 0 / 2"
+  },
+  {
+   "step": "2",
+   "name": "Search Index: index shown in the panel for the gamma run",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5m12141800",
+    "qa5a12141800",
+    "qa5a12141800"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "Search Index: gamma.txt hits in the same search over the API",
+   "ok": true,
+   "info": true,
+   "observed": 5
+  },
+  {
+   "step": "2",
+   "name": "Search Index: the all-files index returns alpha.md / its marker",
+   "ok": true,
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"branch\": \"qa5-tk-j7\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"commit_hash\": \"28751337f4e31bb15bf129f9d2f545d4064de785078ee10c0b82eddeb58cbf35\", \"file_path\": \"qa5-tk-idx/alpha.md\", \"filename\": \"qa5-tk-idx/alpha.md\", \"headers\": \"QA5 alpha\", \"method_name\": \"m"
+  },
+  {
+   "step": "2",
+   "name": "Search Index: the all-files index can return gamma.txt",
+   "ok": true,
+   "observed": "qa5-tk-idx/gamma.txt · qa5-tk-idx/gamma.txt · qa5-tk-idx/gamma.txt · qa5-tk-idx/gamma.txt · qa5-tk-idx/gamma.txt · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md"
+  },
+  {
+   "step": "2",
+   "name": "Search Index: the *.md index never returns gamma.txt",
+   "ok": true,
+   "observed": "qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/beta.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md · qa5-tk-idx/alpha.md"
+  },
+  {
+   "step": "3",
+   "name": "Stepback Search Index: index shown in the panel for the gamma run",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5m12141800",
+    "qa5a12141800",
+    "qa5a12141800"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "Stepback Search Index: gamma.txt hits in the same search over the API",
+   "ok": true,
+   "info": true,
+   "observed": ""
+  },
+  {
+   "step": "3",
+   "name": "Stepback Search Index: the all-files index returns alpha.md / its marker",
+   "ok": false,
+   "observed": "Assistant Tool result: \"stepback_search_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\" 2 minutes ago",
+   "defect": "D6"
+  },
+  {
+   "step": "3",
+   "name": "Stepback Search Index: the all-files index can return gamma.txt",
+   "ok": false,
+   "observed": "Assistant Tool result: \"stepback_search_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\" 2 minutes ago",
+   "defect": "D6"
+  },
+  {
+   "step": "3",
+   "name": "Stepback Search Index: the *.md index never returns gamma.txt",
+   "ok": true,
+   "observed": "AssistantTool result:\"stepback_search_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\"2 minutes ago"
+  },
+  {
+   "step": "4",
+   "name": "Stepback Summary Index: index shown in the panel for the gamma run",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5m12141800",
+    "qa5a12141800",
+    "qa5a12141800"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "Stepback Summary Index: gamma.txt hits in the same search over the API",
+   "ok": true,
+   "info": true,
+   "observed": ""
+  },
+  {
+   "step": "4",
+   "name": "Stepback Summary Index: the all-files index returns alpha.md / its marker",
+   "ok": false,
+   "observed": "Assistant Tool result: \"stepback_summary_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\" 2 minutes ago",
+   "defect": "D6"
+  },
+  {
+   "step": "4",
+   "name": "Stepback Summary Index: the all-files index can return gamma.txt",
+   "ok": false,
+   "observed": "Assistant Tool result: \"stepback_summary_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\" 2 minutes ago",
+   "defect": "D6"
+  },
+  {
+   "step": "4",
+   "name": "Stepback Summary Index: the *.md index never returns gamma.txt",
+   "ok": true,
+   "observed": "AssistantTool result:\"stepback_summary_index needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index\"2 minutes ago"
+  },
+  {
+   "step": "5",
+   "name": "the toolkit keeps only the search tools for the agent (Index data off)",
+   "ok": true,
+   "info": true,
+   "observed": 200
+  },
+  {
+   "step": "5",
+   "name": "the agent reply quotes the alpha marker from the index",
+   "ok": true,
+   "observed": "Ref: QA5-TK-7-12141403-v2"
+  },
+  {
+   "step": "5",
+   "name": "tool calls seen in the reply",
+   "ok": true,
+   "info": true,
+   "observed": []
+  },
+  {
+   "step": "6",
+   "name": "Delete is enabled with Remove index on",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "6",
+   "name": "the deleted index is gone and the other stays",
+   "ok": true,
+   "observed": "Toolkits & Indexes qa5-tk-j8-12141800 Configuration Indexes Save Cancel INDEXES qa5a12141800 14.12.2026 0 / 3 qa5a12141800 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off ("
+  },
+  {
+   "step": "6",
+   "name": "index_meta after delete",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5a12141800",
+    "qa5a12141800",
+    "qa5a12141800",
+    "qa5a12141800",
+    "qa5a12141800",
+    "qa5a12141800"
+   ]
+  },
+  {
+   "step": "6",
+   "name": "fixtures kept (test data, per the QA)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "toolkit": "111",
+    "credential": "152",
+    "agent": "54"
+   }
+  }
+ ],
+ "defects": {
+  "D6": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tk-cred-12141800": {
+   "kind": "credential",
+   "id": "152"
+  },
+  "qa5-tk-j8-12141800": {
+   "kind": "toolkit",
+   "id": "111"
+  },
+  "qa5-tk-j8-ag-12141800": {
+   "kind": "agent",
+   "id": "54"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-TOOLKIT-008",
+ "slug": "index-search",
+ "n": 8,
+ "title": "Find answers in the indexed data, from tools and from an agent",
+ "priority": "1",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D6)",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "SamvelSimonyan",
+  "build": "…",
+  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-14T14:32Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-008-index-search.md",
+ "assets": [
+  "UJ-TOOLKIT-008-0.png",
+  "UJ-TOOLKIT-008-1-indexes.png",
+  "UJ-TOOLKIT-008-1.png",
+  "UJ-TOOLKIT-008-2-all.png",
+  "UJ-TOOLKIT-008-2-md.png",
+  "UJ-TOOLKIT-008-2.png",
+  "UJ-TOOLKIT-008-3-all.png",
+  "UJ-TOOLKIT-008-3-md.png",
+  "UJ-TOOLKIT-008-3.png",
+  "UJ-TOOLKIT-008-4-all.png",
+  "UJ-TOOLKIT-008-4-md.png",
+  "UJ-TOOLKIT-008-4.png",
+  "UJ-TOOLKIT-008-5-agent.png",
+  "UJ-TOOLKIT-008-5.png",
+  "UJ-TOOLKIT-008-6-after.png",
+  "UJ-TOOLKIT-008-6-confirm.png",
+  "UJ-TOOLKIT-008-6.png",
+  "UJ-TOOLKIT-008-form-qa5a12141800.png",
+  "UJ-TOOLKIT-008-form-qa5m12141800.png",
+  "UJ-TOOLKIT-008-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-0.png",
+  "UJ-TOOLKIT-008-1-indexes.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-1-indexes.png",
+  "UJ-TOOLKIT-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-1.png",
+  "UJ-TOOLKIT-008-2-all.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-2-all.png",
+  "UJ-TOOLKIT-008-2-md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-2-md.png",
+  "UJ-TOOLKIT-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-2.png",
+  "UJ-TOOLKIT-008-3-all.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-3-all.png",
+  "UJ-TOOLKIT-008-3-md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-3-md.png",
+  "UJ-TOOLKIT-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-3.png",
+  "UJ-TOOLKIT-008-4-all.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-4-all.png",
+  "UJ-TOOLKIT-008-4-md.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-4-md.png",
+  "UJ-TOOLKIT-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-4.png",
+  "UJ-TOOLKIT-008-5-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-5-agent.png",
+  "UJ-TOOLKIT-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-5.png",
+  "UJ-TOOLKIT-008-6-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-6-after.png",
+  "UJ-TOOLKIT-008-6-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-6-confirm.png",
+  "UJ-TOOLKIT-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-6.png",
+  "UJ-TOOLKIT-008-form-qa5a12141800.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-form-qa5a12141800.png",
+  "UJ-TOOLKIT-008-form-qa5m12141800.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-form-qa5m12141800.png",
+  "UJ-TOOLKIT-008-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-008-KNOWN.webm"
+ }
+}

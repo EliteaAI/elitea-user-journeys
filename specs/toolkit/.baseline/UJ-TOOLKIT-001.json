@@ -1,0 +1,113 @@
+{
+ "spec": "j1-connect-once.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the GitHub form shows Toolkit Name, Description, Github Configuration, Embedding Model, Repository and branches",
+   "cond": "['Toolkit Name', 'Description', 'Github Configuration', 'Embedding Model', 'Repository', 'Active Branch'].every(x => t.includes(x))",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a TOOLS section with a count is shown",
+   "cond": "/TOOLS\\s*\\d+\\s*\\/\\s*\\d+/i.test(t)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the menu offers \"New private github credentials\"",
+   "cond": "await loc('credCreatePrivate').isVisible()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a new tab opens the GitHub credential form",
+   "cond": "/\\/credentials\\/create-credential\\/github/.test(credTab.url())",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Test connection reports success",
+   "cond": "!!ok",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save creates the credential",
+   "cond": "!!saved",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the new credential is offered and carries no warning",
+   "cond": "warn === 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the Tools header counts 2 selected",
+   "cond": "/TOOLS\\s*2\\s*\\/\\s*\\d+/i.test(hdr)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the toolkit saves and its detail page opens",
+   "cond": "/\\/toolkits\\/all\\/\\d+/.test(opened)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the card is in the list",
+   "cond": "await loc('card', TK).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the same name comes back",
+   "cond": "(await loc('nameField').inputValue()) === TK",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the same credential comes back",
+   "cond": "t.includes(CRED)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the same repository comes back",
+   "cond": "(await loc('repoField').inputValue()) === REPO",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the same two tools are selected",
+   "cond": "/TOOLS\\s*2\\s*\\/\\s*\\d+/i.test(hdr)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the JSON has the name, repository, the credential and both tools",
+   "cond": "[TK, REPO, CRED, 'read_file', 'list_branches_in_repo'].every(x => t.includes(x))",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Save becomes active while the form is dirty",
+   "cond": "await loc('saveBtn').isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Cancel reverts the description to the saved value",
+   "cond": "after === before",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the result shows \"Marker: ${MARKER}\"",
+   "cond": "(txt || '').includes(MARKER)",
+   "defect": null
+  }
+ ]
+}
