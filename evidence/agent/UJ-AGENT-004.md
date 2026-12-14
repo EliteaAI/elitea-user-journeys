@@ -1,6 +1,6 @@
 # UJ-AGENT-004 — Release: publish an agent through validation, find it in the catalog, take it back: latest run
 
-**KNOWN** · run `12092322` · published 2026-12-10 07:12 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
+**KNOWN** · run `12092322` · published 2026-12-10 07:12 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-AGENT-004](../../journeys/agent/UJ-AGENT-004-publish-catalog-unpublish.md) · spec: [UJ-AGENT-004-publish-catalog-unpublish.js](../../specs/agent/journeys/UJ-AGENT-004-publish-catalog-unpublish.js) · report: [2026-12-10-AksanaBakovets-j4.md](../../reports/agent/2026-12-10-AksanaBakovets-j4.md) · [history](../../history/agent/UJ-AGENT-004.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

@@ -6,4 +6,4 @@ Journey: [UJ-PIPELINE-001](../../journeys/pipeline/UJ-PIPELINE-001-llm-node.md) 
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 15:10 UTC | round | bhargavipatel22 | demo.elitea.ai 20 | demo.elitea.ai (version not shown in the UI) | `12101111` | Corresponds to Old app | PARTIAL | — | [report](../../reports/pipeline/2026-12-09-bhargavipatel22.md) |
+| 2026-12-10 15:10 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12101111` | Corresponds to Old app | PARTIAL | — | [report](../../reports/pipeline/2026-12-09-bhargavipatel22.md) |

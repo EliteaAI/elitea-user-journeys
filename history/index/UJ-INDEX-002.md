@@ -6,4 +6,4 @@ Journey: [UJ-INDEX-002](../../journeys/index/UJ-INDEX-002-stop-run.md) · latest
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 10:19 UTC | round | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12101042` | KNOWN | FAIL (known D1, D2) | D1, D2 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-10 10:19 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12101042` | KNOWN | FAIL (known D1, D2) | D1, D2 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |

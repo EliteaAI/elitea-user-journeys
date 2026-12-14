@@ -1,6 +1,6 @@
 # UJ-INDEX-001 — Create an index and see it complete: latest run
 
-**Corresponds to Old app** · run `12091613` · published 2026-12-09 16:09 UTC · Sshchornyi · round · demo.elitea.ai 17 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12091613` · published 2026-12-09 16:09 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-INDEX-001](../../journeys/index/UJ-INDEX-001-create-index.md) · spec: [UJ-INDEX-001-create-index.js](../../specs/index/journeys/UJ-INDEX-001-create-index.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-001.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

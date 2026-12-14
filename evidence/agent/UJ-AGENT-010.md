@@ -1,6 +1,6 @@
 # UJ-AGENT-010 — Let the agent work on my files: switch attachments on, get an answer about the file, regenerate, switch off: latest run
 
-**KNOWN** · run `12110007` · published 2026-12-10 21:40 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **FAIL** · old app **WORKS** · priority 1
+**KNOWN** · run `12110007` · published 2026-12-10 21:40 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-010](../../journeys/agent/UJ-AGENT-010-attachments.md) · spec: [UJ-AGENT-010-attachments.js](../../specs/agent/journeys/UJ-AGENT-010-attachments.js) · report: [2026-12-11-AksanaBakovets.md](../../reports/agent/2026-12-11-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-010.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

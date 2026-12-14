@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12111722",
+ "run": "12141210",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
    "ok": true,
-   "at": "142250",
+   "at": "091004",
    "shot": "evidence/UJ-ARTIFACT-021-0.png",
-   "ms": 24637
+   "ms": 24620
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": false,
-   "at": "142315",
+   "at": "091028",
    "shot": "evidence/UJ-ARTIFACT-021-1.png",
-   "ms": 48312
+   "ms": 48173
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "142403",
+   "at": "091117",
    "shot": "evidence/UJ-ARTIFACT-021-2.png",
-   "ms": 25050
+   "ms": 25020
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
    "ok": false,
-   "at": "142428",
+   "at": "091142",
    "shot": "evidence/UJ-ARTIFACT-021-3.png",
-   "ms": 25049
+   "ms": 25132
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
    "ok": false,
-   "at": "142453",
+   "at": "091207",
    "shot": "evidence/UJ-ARTIFACT-021-4.png",
-   "ms": 338052
+   "ms": 338750
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
    "ok": false,
-   "at": "143031",
+   "at": "091745",
    "shot": "evidence/UJ-ARTIFACT-021-5.png",
-   "ms": 13451
+   "ms": 13367
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "143045",
+   "at": "091759",
    "shot": "evidence/UJ-ARTIFACT-021-6.png",
-   "ms": 129600
+   "ms": 129349
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "143254",
+   "at": "092008",
    "shot": "evidence/UJ-ARTIFACT-021-7.png",
-   "ms": 25099
+   "ms": 25115
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": false,
-   "at": "143319",
+   "at": "092033",
    "shot": "evidence/UJ-ARTIFACT-021-8.png",
-   "ms": 67025
+   "ms": 67046
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "143426",
+   "at": "092140",
    "shot": "evidence/UJ-ARTIFACT-021-9.png",
-   "ms": 53481
+   "ms": 53445
   }
  ],
  "checks": [
@@ -1425,14 +1425,14 @@
  "report_verdict": "KNOWN (D4, D7, D15, D16, D17, D18)",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
  "published": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-11-1442-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-14-0944-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-11T14:42Z",
+  "at": "2026-12-14T09:44Z",
   "reason": "regression",
-  "note": "Cloudflare WAF no longer refuses HTML tags and PNGs on demo (2026-12-11); HTML with a script is still refused. a.html still has no rendered mode (D1). Frames are clipped: no sidebar, name, project or other buckets."
+  "note": "Cloudflare WAF no longer refuses HTML tags, PNGs or <script> bodies on demo (2026-12-14): uploads of such files return 201. a.html still has no rendered mode (D1). D2 (HTML save fails) not reproduced. Frames and videos are painted over: no sidebar, name, project or other buckets."
  },
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",

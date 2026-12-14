@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js",
- "run": "12021717",
+ "run": "12141200",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,47 @@
    "n": "0",
    "title": "Seed a bucket, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "141709",
-   "shot": "evidence/j6-0.png",
-   "ms": 8884
+   "at": "090017",
+   "ms": 7911
   },
   {
    "n": "1",
    "title": "Ask the agent to build the HTML mini-app",
    "ok": true,
-   "at": "141718",
-   "shot": "evidence/j6-1.png",
-   "ms": 22181
+   "at": "090025",
+   "ms": 37614
   },
   {
    "n": "2",
    "title": "Open the file: the page renders and its JavaScript runs",
    "ok": false,
-   "at": "141741",
-   "shot": "evidence/j6-2.png",
-   "ms": 6485
+   "at": "090102",
+   "shot": "evidence/UJ-ARTIFACT-006-2.png",
+   "ms": 7188
   },
   {
    "n": "3",
    "title": "Interact with the page inside the preview",
    "ok": true,
-   "at": "141747",
-   "shot": "evidence/j6-3.png",
-   "ms": 1863
+   "at": "090110",
+   "shot": "evidence/UJ-ARTIFACT-006-3.png",
+   "ms": 1848
   },
   {
    "n": "4",
    "title": "The sandbox holds: no network, no parent access, no navigation",
    "ok": true,
-   "at": "141749",
-   "shot": "evidence/j6-4.png",
-   "ms": 1879
+   "at": "090111",
+   "shot": "evidence/UJ-ARTIFACT-006-4.png",
+   "ms": 1872
   },
   {
    "n": "5",
    "title": "Edit the HTML and save: the new script runs",
-   "ok": false,
-   "at": "141751",
-   "shot": "evidence/j6-5.png",
-   "ms": 7582
+   "ok": true,
+   "at": "090113",
+   "shot": "evidence/UJ-ARTIFACT-006-5.png",
+   "ms": 42677
   }
  ],
  "checks": [
@@ -125,19 +123,25 @@
    "name": "save outcome",
    "ok": true,
    "info": true,
-   "observed": "failed: Failed to save file."
+   "observed": "saved"
   },
   {
    "step": "5",
    "name": "saving the HTML either succeeds or explains that a proxy blocked it",
-   "ok": false,
-   "observed": "failed: Failed to save file.",
+   "ok": true,
+   "observed": "saved: ",
    "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the stored file still contains the script and the edit",
+   "ok": true,
+   "observed": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf"
   }
  ],
  "defects": {
   "D1": "reproduced",
-  "D2": "reproduced"
+  "D2": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -154,35 +158,33 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-02T14:53Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-14-0944-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-14T09:44Z",
+  "reason": "regression",
+  "note": "Cloudflare WAF no longer refuses HTML tags, PNGs or <script> bodies on demo (2026-12-14): uploads of such files return 201. a.html still has no rendered mode (D1). D2 (HTML save fails) not reproduced. Frames and videos are painted over: no sidebar, name, project or other buckets."
+ },
  "assets": [
-  "UJ-ARTIFACT-006-0.png",
-  "UJ-ARTIFACT-006-1-reply.png",
-  "UJ-ARTIFACT-006-1.png",
   "UJ-ARTIFACT-006-2-preview.png",
   "UJ-ARTIFACT-006-2.png",
   "UJ-ARTIFACT-006-3.png",
   "UJ-ARTIFACT-006-4.png",
   "UJ-ARTIFACT-006-5-edited.png",
-  "UJ-ARTIFACT-006-5.png"
+  "UJ-ARTIFACT-006-5.png",
+  "UJ-ARTIFACT-006-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-ARTIFACT-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-0.png",
-  "UJ-ARTIFACT-006-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1-reply.png",
-  "UJ-ARTIFACT-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1.png",
   "UJ-ARTIFACT-006-2-preview.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-2-preview.png",
   "UJ-ARTIFACT-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-2.png",
   "UJ-ARTIFACT-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-3.png",
   "UJ-ARTIFACT-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-4.png",
   "UJ-ARTIFACT-006-5-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5-edited.png",
-  "UJ-ARTIFACT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png"
+  "UJ-ARTIFACT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png",
+  "UJ-ARTIFACT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-KNOWN.webm"
  }
 }

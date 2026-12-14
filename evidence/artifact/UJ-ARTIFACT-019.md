@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-019 — Take files out and delete them (every route): latest run
 
-**KNOWN** · run `12071413` · published 2026-12-07 12:59 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (D13, D14)** · old app **WORKS** · priority 1
+**KNOWN** · run `12071413` · published 2026-12-07 12:59 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **KNOWN (D13, D14)** · old app **WORKS** · priority 1
 
 Journey: [UJ-ARTIFACT-019](../../journeys/artifact/UJ-ARTIFACT-019-take-out-delete.md) · spec: [UJ-ARTIFACT-019-take-out-delete.js](../../specs/artifact/journeys/UJ-ARTIFACT-019-take-out-delete.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-019.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

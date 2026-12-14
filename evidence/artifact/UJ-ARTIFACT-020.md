@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-020 — Create an Artifact toolkit in the UI: latest run
 
-**Corresponds to Old app** · run `12071650` · published 2026-12-07 14:00 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12071650` · published 2026-12-07 14:00 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-020](../../journeys/artifact/UJ-ARTIFACT-020-toolkit-form.md) · spec: [UJ-ARTIFACT-020-toolkit-form.js](../../specs/artifact/journeys/UJ-ARTIFACT-020-toolkit-form.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-020.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-002 — Block a sensitive tool call: the tool does not run, the agent says so and still uses other tools: latest run
 
-**Corresponds to Old app** · run `12091357` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12091357` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-GUARDRAIL-002](../../journeys/guardrail/UJ-GUARDRAIL-002-block-sensitive-tool.md) · spec: [UJ-GUARDRAIL-002-block-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-002-block-sensitive-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-002.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

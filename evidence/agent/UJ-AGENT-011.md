@@ -1,6 +1,6 @@
 # UJ-AGENT-011 — Use a teammate's agent as a Viewer: read it, switch versions, chat — never change it: latest run
 
-**KNOWN** · run `12110012` · published 2026-12-10 21:45 UTC · AksanaBakovets · round · demo.elitea.ai 21 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12110012` · published 2026-12-10 21:45 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-011](../../journeys/agent/UJ-AGENT-011-viewer-agent.md) · spec: [UJ-AGENT-011-viewer-agent.js](../../specs/agent/journeys/UJ-AGENT-011-viewer-agent.js) · report: [2026-12-11-AksanaBakovets-j11.md](../../reports/agent/2026-12-11-AksanaBakovets-j11.md) · [history](../../history/agent/UJ-AGENT-011.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
