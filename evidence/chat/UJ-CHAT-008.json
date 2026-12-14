@@ -1,0 +1,564 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-008-chat-with-teammates.js",
+ "run": "12141710",
+ "base": "https://demo.elitea.ai",
+ "project": "21",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: a private chat with only you in it; read B and C from the project members",
+   "ok": true,
+   "at": "131027",
+   "shot": "evidence/j8-0.png",
+   "ms": 5405
+  },
+  {
+   "n": "1",
+   "title": "New chat: open + (is there Invite Users?)",
+   "ok": true,
+   "at": "131032",
+   "loc": [
+    "plus",
+    "plusPaper"
+   ],
+   "shot": "evidence/j8-1.png",
+   "ms": 9025
+  },
+  {
+   "n": "2",
+   "title": "Open the chat: Participants shows only you",
+   "ok": true,
+   "at": "131041",
+   "loc": [
+    "sidePanelBtn",
+    "participants",
+    "usersSection"
+   ],
+   "shot": "evidence/j8-2.png",
+   "ms": 5998
+  },
+  {
+   "n": "3",
+   "title": "Type @ in the composer: no user list (you are the only member)",
+   "ok": true,
+   "at": "131047",
+   "loc": [
+    "userMentions"
+   ],
+   "shot": "evidence/j8-3.png",
+   "ms": 7555
+  },
+  {
+   "n": "3.5",
+   "title": "As B (own window, not in the chat): the private chat is not listed and its URL is refused",
+   "ok": true,
+   "at": "131055",
+   "shot": "evidence/j8-3.5.png",
+   "ms": 16042
+  },
+  {
+   "n": "4",
+   "title": "Make public: confirm text, then the menu offers Restrict access",
+   "ok": true,
+   "at": "131111",
+   "loc": [
+    "rowAny",
+    "rowMore",
+    "menuItem",
+    "dialog"
+   ],
+   "shot": "evidence/j8-4.png",
+   "ms": 14171
+  },
+  {
+   "n": "4.5",
+   "title": "As B: the public chat can be found and opened",
+   "ok": true,
+   "at": "131125",
+   "shot": "evidence/j8-4.5.png",
+   "ms": 13994
+  },
+  {
+   "n": "5",
+   "title": "Restrict access: confirm, Make public is back",
+   "ok": true,
+   "at": "131139",
+   "loc": [
+    "rowAny",
+    "rowMore",
+    "menuItem",
+    "dialog"
+   ],
+   "shot": "evidence/j8-5.png",
+   "ms": 13784
+  },
+  {
+   "n": "5.5",
+   "title": "As B (still not a participant): the restricted chat's URL is refused again",
+   "ok": true,
+   "at": "131153",
+   "shot": "evidence/j8-5.5.png",
+   "ms": 8567
+  },
+  {
+   "n": "6",
+   "title": "Participants › Add: the dialog lists project members, pick B",
+   "ok": true,
+   "at": "131202",
+   "loc": [
+    "sidePanelBtn",
+    "participants",
+    "addBtn",
+    "addDialog",
+    "addSearch",
+    "addOption",
+    "addConfirm",
+    "usersSection"
+   ],
+   "shot": "evidence/j8-6.png",
+   "ms": 17141
+  },
+  {
+   "n": "7",
+   "title": "Type @: the list shows B, not project members outside the chat",
+   "ok": true,
+   "at": "131219",
+   "loc": [
+    "userMentions"
+   ],
+   "shot": "evidence/j8-7.png",
+   "ms": 8127
+  },
+  {
+   "n": "8",
+   "title": "Type the first letters of B: list narrows; pick B with the mouse",
+   "ok": true,
+   "at": "131227",
+   "loc": [
+    "userMentions"
+   ],
+   "shot": "evidence/j8-8.png",
+   "ms": 8455
+  },
+  {
+   "n": "9",
+   "title": "Add C in Participants, then @C with the keyboard",
+   "ok": true,
+   "at": "131235",
+   "loc": [
+    "addBtn",
+    "addDialog",
+    "addSearch",
+    "addOption",
+    "addConfirm",
+    "usersSection",
+    "userMentions"
+   ],
+   "shot": "evidence/j8-9.png",
+   "ms": 21589
+  },
+  {
+   "n": "10",
+   "title": "Send the mention-only message: both mentions in history, no AI answer",
+   "ok": true,
+   "at": "131257",
+   "shot": "evidence/j8-10.png",
+   "ms": 15823
+  },
+  {
+   "n": "11",
+   "title": "Your own bell: no notification about your own mention",
+   "ok": true,
+   "at": "131313",
+   "loc": [
+    "bell",
+    "bellArea"
+   ],
+   "shot": "evidence/j8-11.png",
+   "ms": 7541
+  },
+  {
+   "n": "11.5",
+   "title": "As B: the bell shows that you added B and mentioned B; the chat opens with history",
+   "ok": false,
+   "at": "131320",
+   "shot": "evidence/j8-11.5.png",
+   "ms": 32809
+  },
+  {
+   "n": "12",
+   "title": "Reload: you still have the chat, its history and B + C",
+   "ok": true,
+   "at": "131353",
+   "loc": [
+    "sidePanelBtn",
+    "participants",
+    "usersSection"
+   ],
+   "shot": "evidence/j8-12.png",
+   "ms": 7298
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "NG + menu on a new chat (old app: Attach Files … MCPs, Invite Users)",
+   "ok": true,
+   "info": true,
+   "observed": "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Skills"
+  },
+  {
+   "step": "1",
+   "name": "+ menu opens with the participant kinds",
+   "ok": true,
+   "observed": "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Skills"
+  },
+  {
+   "step": "1",
+   "name": "Invite Users in the NG + menu",
+   "ok": true,
+   "info": true,
+   "observed": "absent: users are added in Participants"
+  },
+  {
+   "step": "2",
+   "name": "Participants › users: only you",
+   "ok": true,
+   "observed": "Mariam Hakobyan M Mariam Hakobyan"
+  },
+  {
+   "step": "3",
+   "name": "@ opens no user list (ELITEA-0393)",
+   "ok": true,
+   "observed": "no user list"
+  },
+  {
+   "step": "3.5",
+   "name": "B: private chat not in B's Chats list",
+   "ok": true,
+   "observed": "Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived"
+  },
+  {
+   "step": "3.5",
+   "name": "B: the private chat's direct URL is refused",
+   "ok": true,
+   "observed": "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats Hello, autotest! What can I do for you today? GPT-5.6-Terra To completion"
+  },
+  {
+   "step": "4",
+   "name": "Make public confirmation (old: \"Public conversation? Are you sure to make your conversation public?\")",
+   "ok": true,
+   "info": true,
+   "observed": "Make public Everyone in the project can open this conversation. Cancel Make public"
+  },
+  {
+   "step": "4",
+   "name": "confirmation explains who can open it",
+   "ok": true,
+   "observed": "Make public Everyone in the project can open this conversation. Cancel Make public"
+  },
+  {
+   "step": "4",
+   "name": "menu: Restrict access shown, Make public gone",
+   "ok": true,
+   "observed": "Open | Pin | Rename | Move to folder… | Duplicate | Fork | Save as team… | Export | Playback | Restrict access | Share by link | Copy Link | Archive | Delete…"
+  },
+  {
+   "step": "4.5",
+   "name": "B: Chats list shows the public chat",
+   "ok": true,
+   "info": true,
+   "observed": "listed"
+  },
+  {
+   "step": "4.5",
+   "name": "B: the public chat opens",
+   "ok": true,
+   "observed": "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141710 Finished QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats QA5-C8-12141710 Hello, autotest! What can I do for you today? GPT-5.6-Terra To "
+  },
+  {
+   "step": "5",
+   "name": "Restrict access confirmation (old: a wizard listing people with access)",
+   "ok": true,
+   "info": true,
+   "observed": "Restrict access Project members who are not participants will no longer be able to open this conversation. Cancel Restrict access"
+  },
+  {
+   "step": "5",
+   "name": "confirmation says non-participants lose access",
+   "ok": true,
+   "observed": "Restrict access Project members who are not participants will no longer be able to open this conversation. Cancel Restrict access"
+  },
+  {
+   "step": "5",
+   "name": "menu: Make public back, Restrict access gone",
+   "ok": true,
+   "observed": "Open | Pin | Rename | Move to folder… | Duplicate | Fork | Save as team… | Export | Playback | Make public | Share by link | Copy Link | Archive | Delete…"
+  },
+  {
+   "step": "5.5",
+   "name": "B: restricted chat refused",
+   "ok": true,
+   "observed": "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats Hello, autotest! What can I do for you today? GPT-5.6-Terra To completion"
+  },
+  {
+   "step": "6",
+   "name": "Add Participants lists B among project members",
+   "ok": true,
+   "observed": "Add Participants ​ Aksana Bakovets Alexander Kharkevich Aliaksandr Valadzko Aliaksei Breilian autotest user_3 Daniil Motsnyi Daniyar Chambylov Ihar Bylitski Levon Dadayan Maksym Shamanskyi Mikalai Biazruchka Mikhail Campos-Guadamuz Oleksandr Chornyi3 Roman Mezentsev Roman Mitusov Samvel Simonyan Ste"
+  },
+  {
+   "step": "6",
+   "name": "search narrows the list to B",
+   "ok": true,
+   "observed": "Add Participants ​ autotest user_3 Cancel Add Selected"
+  },
+  {
+   "step": "6",
+   "name": "Participants shows you and B",
+   "ok": true,
+   "observed": "Mariam Hakobyan M Mariam Hakobyan Mention autotest user_3 A autotest user_3"
+  },
+  {
+   "step": "7",
+   "name": "@ list shows B",
+   "ok": true,
+   "observed": "PARTICIPANTS AU autotest user_3 E Everyone"
+  },
+  {
+   "step": "7",
+   "name": "@ list hides members who are not in the chat (ELITEA-0394)",
+   "ok": true,
+   "observed": "PARTICIPANTS AU autotest user_3 E Everyone"
+  },
+  {
+   "step": "8",
+   "name": "list still shows B after typing",
+   "ok": true,
+   "observed": "PARTICIPANTS AU autotest user_3 E Everyone"
+  },
+  {
+   "step": "8",
+   "name": "@B inserted in the input",
+   "ok": true,
+   "observed": "@autotest user_3 "
+  },
+  {
+   "step": "9",
+   "name": "Participants shows you, B and C",
+   "ok": true,
+   "observed": "Mention Aksana Bakovets A Aksana Bakovets Mariam Hakobyan M Mariam Hakobyan Mention autotest user_3 A autotest user_3"
+  },
+  {
+   "step": "9",
+   "name": "@ list with B and C in the chat",
+   "ok": true,
+   "info": true,
+   "observed": "PARTICIPANTS AU autotest user_3 AB Aksana Bakovets E Everyone"
+  },
+  {
+   "step": "9",
+   "name": "input reads @B and @C",
+   "ok": true,
+   "observed": "@autotest user_3  and @Aksana Bakovets "
+  },
+  {
+   "step": "10",
+   "name": "message with both mentions in history",
+   "ok": true,
+   "observed": "Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12141710 less than a minute ago"
+  },
+  {
+   "step": "10",
+   "name": "no AI answer for a mention-only message",
+   "ok": true,
+   "observed": "messages 0 → 1"
+  },
+  {
+   "step": "11",
+   "name": "no self-mention notification for this chat",
+   "ok": true,
+   "observed": "Run failed A run stopped with an error. Open the conversation 14 minutes ago Run needs you A run waits for your answer. Open the conversation 15 minutes ago Run needs you A run waits for your answer. Open the conversation 17 minutes ago Run failed A run stopped with an error. Open the conversation 32 minutes ago Run needs you A run waits for your answer. Open the conversation 32 minutes ago Run ne"
+  },
+  {
+   "step": "11.5",
+   "name": "B: unread dot on the bell",
+   "ok": true,
+   "info": true,
+   "observed": "shown"
+  },
+  {
+   "step": "11.5",
+   "name": "B: one mention notification arrived for this message",
+   "ok": true,
+   "observed": "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all"
+  },
+  {
+   "step": "11.5",
+   "name": "B: the mention notification names the sender and the chat (old: \"<sender> mentioned you in <chat>\")",
+   "ok": false,
+   "observed": "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all",
+   "defect": "D19"
+  },
+  {
+   "step": "11.5",
+   "name": "B: a notification that B was added to the chat (chat_user_added)",
+   "ok": false,
+   "observed": "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all",
+   "defect": "D21"
+  },
+  {
+   "step": "11.5",
+   "name": "B: clicking the mention notification opens the chat",
+   "ok": false,
+   "observed": "before https://demo.elitea.ai/app/chat → after https://demo.elitea.ai/app/chat",
+   "defect": "D19"
+  },
+  {
+   "step": "11.5",
+   "name": "B (participant): the chat opens with the mention message",
+   "ok": true,
+   "observed": "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141710 Finished QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats QA5-C8-12141710 Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-"
+  },
+  {
+   "step": "11.5",
+   "name": "B can send a message in the shared chat",
+   "ok": true,
+   "observed": "sent"
+  },
+  {
+   "step": "12",
+   "name": "after reload: B and C still participants",
+   "ok": true,
+   "observed": "Mention Aksana Bakovets A Aksana Bakovets Mariam Hakobyan M Mariam Hakobyan Mention autotest user_3 A autotest user_3"
+  },
+  {
+   "step": "12",
+   "name": "after reload: the mention message is in the history",
+   "ok": true,
+   "observed": "Chats QA5-C8-12141710 Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12141710 1 minute ago autotest user_3 B was here Ref: QA5-C8B-12141710 less than a minute ago Elitea Writing the brief… GPT-5.6-Terra To completion"
+  },
+  {
+   "step": "12",
+   "name": "B's message visible to you after reload",
+   "ok": true,
+   "info": true,
+   "observed": "yes"
+  }
+ ],
+ "defects": {
+  "D19": "reproduced",
+  "D21": "reproduced"
+ },
+ "fixtures": {
+  "QA5-C8-12141710": {
+   "kind": "conversation",
+   "id": "316",
+   "uuid": "27393513-1522-4eb0-b0d2-2eb583caaca8"
+  },
+  "userB": {
+   "id": "84",
+   "name": "autotest user_3"
+  },
+  "userC": {
+   "id": "37",
+   "name": "Aksana Bakovets"
+  },
+  "publicAt": "2026-12-14T13:11:25.252Z",
+  "mentionAt": "2026-12-14T13:13:12.612Z"
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-008",
+ "slug": "chat-with-teammates",
+ "n": 8,
+ "title": "Work on a chat with teammates",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-14T13:19Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-008-chat-with-teammates.md",
+ "assets": [
+  "UJ-CHAT-008-0.png",
+  "UJ-CHAT-008-1-plus.png",
+  "UJ-CHAT-008-1.png",
+  "UJ-CHAT-008-10-msg.png",
+  "UJ-CHAT-008-10.png",
+  "UJ-CHAT-008-11-bell.png",
+  "UJ-CHAT-008-11.5-after-click-B.png",
+  "UJ-CHAT-008-11.5-bell-B.png",
+  "UJ-CHAT-008-11.5-chat-B.png",
+  "UJ-CHAT-008-11.5-sent-B.png",
+  "UJ-CHAT-008-11.5.png",
+  "UJ-CHAT-008-11.png",
+  "UJ-CHAT-008-12.png",
+  "UJ-CHAT-008-2.png",
+  "UJ-CHAT-008-3.5-list-B.png",
+  "UJ-CHAT-008-3.5-url-B.png",
+  "UJ-CHAT-008-3.5.png",
+  "UJ-CHAT-008-3.png",
+  "UJ-CHAT-008-4-confirm.png",
+  "UJ-CHAT-008-4.5-B.png",
+  "UJ-CHAT-008-4.5.png",
+  "UJ-CHAT-008-4.png",
+  "UJ-CHAT-008-5-confirm.png",
+  "UJ-CHAT-008-5.5-B.png",
+  "UJ-CHAT-008-5.5.png",
+  "UJ-CHAT-008-5.png",
+  "UJ-CHAT-008-6-selected.png",
+  "UJ-CHAT-008-6.png",
+  "UJ-CHAT-008-7-list.png",
+  "UJ-CHAT-008-7.png",
+  "UJ-CHAT-008-8.png",
+  "UJ-CHAT-008-9.png",
+  "UJ-CHAT-008-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-0.png",
+  "UJ-CHAT-008-1-plus.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1-plus.png",
+  "UJ-CHAT-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1.png",
+  "UJ-CHAT-008-10-msg.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-10-msg.png",
+  "UJ-CHAT-008-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-10.png",
+  "UJ-CHAT-008-11-bell.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11-bell.png",
+  "UJ-CHAT-008-11.5-after-click-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5-after-click-B.png",
+  "UJ-CHAT-008-11.5-bell-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5-bell-B.png",
+  "UJ-CHAT-008-11.5-chat-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5-chat-B.png",
+  "UJ-CHAT-008-11.5-sent-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5-sent-B.png",
+  "UJ-CHAT-008-11.5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5.png",
+  "UJ-CHAT-008-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.png",
+  "UJ-CHAT-008-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-12.png",
+  "UJ-CHAT-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-2.png",
+  "UJ-CHAT-008-3.5-list-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.5-list-B.png",
+  "UJ-CHAT-008-3.5-url-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.5-url-B.png",
+  "UJ-CHAT-008-3.5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.5.png",
+  "UJ-CHAT-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.png",
+  "UJ-CHAT-008-4-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4-confirm.png",
+  "UJ-CHAT-008-4.5-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.5-B.png",
+  "UJ-CHAT-008-4.5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.5.png",
+  "UJ-CHAT-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.png",
+  "UJ-CHAT-008-5-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5-confirm.png",
+  "UJ-CHAT-008-5.5-B.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.5-B.png",
+  "UJ-CHAT-008-5.5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.5.png",
+  "UJ-CHAT-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.png",
+  "UJ-CHAT-008-6-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-6-selected.png",
+  "UJ-CHAT-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-6.png",
+  "UJ-CHAT-008-7-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-7-list.png",
+  "UJ-CHAT-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-7.png",
+  "UJ-CHAT-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-8.png",
+  "UJ-CHAT-008-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-9.png",
+  "UJ-CHAT-008-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-KNOWN.webm"
+ }
+}

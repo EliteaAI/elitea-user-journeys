@@ -24,6 +24,7 @@ https://demo.elitea.ai project 33.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
+   ./run.sh UJ-SKILL-013   # → evidence/UJ-SKILL-013-<VERDICT>.webm, UJ-SKILL-013-<step>.png, UJ-SKILL-013.json
    ./run.sh UJ-SKILL-011   # → evidence/UJ-SKILL-011-<VERDICT>.webm, UJ-SKILL-011-<step>.png, UJ-SKILL-011.json
    ./run.sh UJ-SKILL-010   # → evidence/UJ-SKILL-010-<VERDICT>.webm, UJ-SKILL-010-<step>.png, UJ-SKILL-010.json
    ```
@@ -61,6 +62,8 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) | Find and organize a growing skill library | 2 | [`UJ-SKILL-009-organize-library.js`](journeys/UJ-SKILL-009-organize-library.js) | `./run.sh UJ-SKILL-009` | [evidence](../../evidence/skill/UJ-SKILL-009.md) |
 | [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) | Give a skill supporting files and a script | 1 | [`UJ-SKILL-010-skill-files.js`](journeys/UJ-SKILL-010-skill-files.js) | `./run.sh UJ-SKILL-010` | [evidence](../../evidence/skill/UJ-SKILL-010.md) |
 | [UJ-SKILL-011](../../journeys/skill/UJ-SKILL-011-run-settings.md) | Tune how a skill runs | 1 | [`UJ-SKILL-011-run-settings.js`](journeys/UJ-SKILL-011-run-settings.js) | `./run.sh UJ-SKILL-011` | [evidence](../../evidence/skill/UJ-SKILL-011.md) |
+| [UJ-SKILL-012](../../journeys/skill/UJ-SKILL-012-invocation-keys.md) | Decide who may invoke a skill | 2 | [`UJ-SKILL-012-invocation-keys.js`](journeys/UJ-SKILL-012-invocation-keys.js) | `./run.sh UJ-SKILL-012` | [evidence](../../evidence/skill/UJ-SKILL-012.md) |
+| [UJ-SKILL-014](../../journeys/skill/UJ-SKILL-014-author-skill-md.md) | Author a skill as a SKILL.md | 2 | [`UJ-SKILL-014-author-skill-md.js`](journeys/UJ-SKILL-014-author-skill-md.js) | `./run.sh UJ-SKILL-014` | [evidence](../../evidence/skill/UJ-SKILL-014.md) |
 
 ## Controls
 
@@ -69,6 +72,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-d1-md-import.js`](controls/ctrl-d1-md-import.js) | `./run.sh ctrl-d1-md-import` |
 | [`ctrl-d2-project-pin.js`](controls/ctrl-d2-project-pin.js) | `./run.sh ctrl-d2-project-pin` |
 | [`ctrl-d3-short-desc.js`](controls/ctrl-d3-short-desc.js) | `./run.sh ctrl-d3-short-desc` |
+| [`ctrl-d1.js`](controls/ctrl-d1.js) | `./run.sh ctrl-d1` |
 | [`ctrl-j3-v2-pinned-api.js`](controls/ctrl-j3-v2-pinned-api.js) | `./run.sh ctrl-j3-v2-pinned-api` |
 | [`ctrl-j6-tilde.js`](controls/ctrl-j6-tilde.js) | `./run.sh ctrl-j6-tilde` |
 | [`ctrl-j7-tilde.js`](controls/ctrl-j7-tilde.js) | `./run.sh ctrl-j7-tilde` |
