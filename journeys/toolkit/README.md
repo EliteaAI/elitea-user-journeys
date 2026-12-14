@@ -5,6 +5,7 @@ One file per journey (`UJ-TOOLKIT-NNN-<slug>.md`). Priority 1 = highest. Old app
 | ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
 |---|---|---|---|---|---|---|---|---|---|
 | [UJ-TOOLKIT-001](UJ-TOOLKIT-001-connect-once.md) | Connect a system once: a GitHub toolkit with its credential, tools, save, reopen | 1 | WORKS | Corresponds to Old app | 2026-12-14 07:11 UTC · SamvelSimonyan · round | [spec](../../specs/toolkit/journeys/UJ-TOOLKIT-001-connect-once.js) | [evidence](../../evidence/toolkit/UJ-TOOLKIT-001.md) | [history](../../history/toolkit/UJ-TOOLKIT-001.md) | — |
+| [UJ-TOOLKIT-002](UJ-TOOLKIT-002-prove-tool.md) | Prove a tool works before anyone relies on it: test a read tool, copy the result, find the run in history | 1 | WORKS | KNOWN | 2026-12-14 07:33 UTC · SamvelSimonyan · round | [spec](../../specs/toolkit/journeys/UJ-TOOLKIT-002-prove-tool.js) | [evidence](../../evidence/toolkit/UJ-TOOLKIT-002.md) | [history](../../history/toolkit/UJ-TOOLKIT-002.md) | — |
 
 ## Why these journeys (round 2026-12-11, SamvelSimonyan)
 
@@ -17,5 +18,6 @@ Plan, ranking and the full list of 10: `JOURNEYS-PLAN-TOP10.md` (rev 3, approved
 | # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
 |---|---|---|---|---|
 | J1 | **Connect a system once**: create a GitHub toolkit, make its credential from inside the form, pick tools, save, reopen, prove it reads the repo | Toolkits → + → GitHub; credential menu → New private github credentials (new tab) | toolkits-UI (16 crit), `test_toolkit_parameterized.py`, `test_credential_required_fields_validation.py` | `/app/toolkits/all` → **+ New toolkit** → GitHub |
+| J2 | **Prove a tool works before anyone relies on it**: run a read tool from the toolkit's Test page, copy the result, find the run in Run History with its parameters and output | toolkit → Test toolkit → tool → Run Test; result copy icons; Run history (`/history`, row → run detail) | ELITEA-4758 (copy icons, auto), ELITEA-3981, ELITEA-3984 (formatted summary in toolkit Run History, crit), `test_toolkit_test_result_copy_icons.py` | toolkit page → Test settings pane → RUN TOOL; Run history (clock icon) |
 
 Selection rationale (why these 10, what was left out and why): `JOURNEYS-PLAN-TOP10.md` §Why these and §Round 2 backlog.

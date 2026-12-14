@@ -16,10 +16,7 @@ Filed: not yet
 | # | Journey | Verdict | Business value delivered? | Run |
 |---|---|---|---|---|
 | J1 | UJ-TOOLKIT-001 Connect a system once | **PASS** | yes: a GitHub toolkit with a credential created from inside the form (token from a project secret), 2 tools, saved, reopened unchanged, Raw JSON agrees, Cancel reverts, and the Test pane reads the repo marker | `PASS` · `evidence/j1-PASS.webm` |
-| J2 | | | |
-| J3 | | | |
-| J4 | | | |
-| J5 | | | |
+| J2 | UJ-TOOLKIT-002 Prove a tool works before anyone relies on it | **KNOWN** (D1) | mostly: both tools run from the Test pane and return the real data (marker file, `main` branch). The result can't be copied (no copy control, D1), and Test runs are not kept in Run history (documented, see parity) | `KNOWN` · `evidence/j2-KNOWN.webm` |
 
 ## Evidence per journey
 
@@ -35,11 +32,21 @@ Filed: not yet
 - Cleanup: the run deletes its toolkit and credential (204/204). The project secret and the repo file stay (shared preconditions).
 - Attempts: 4 runs. try 1 DRIFT (spec bug: `const L` not visible to `loc()`); try 2 DRIFT (button is "+ New toolkit", not "+ Add"); try 3 FAIL (spec bug: Tools header locator; the UI showed TOOLS 2/45 correctly); try 4 PASS. Archived in `evidence/attempts/`. No product defect found.
 
+**J2. UJ-TOOLKIT-002 Prove a tool works before anyone relies on it** — spec `specs/j2-prove-tool.js`, run `12141129` → `KNOWN` (5/6 checks; the failed one is tagged D1), video `evidence/j2-KNOWN.webm`, result `evidence/j2.json`
+- Step 0 → seeded over the API: credential `qa5-tk-cred-<run>` (token = `{{secret.qa5_tk_github_token}}`) and toolkit `qa5-tk-j2-<run>` with Read file + List branches in repo (`evidence/j2-0.png`).
+- Step 1 → the toolkit page's TEST SETTINGS → Tool lists **List branches in repo** and **Read file** (`evidence/j2-1.png`).
+- Step 2 → Read file, File Path `qa5-tk/marker.md` → RUN TOOL → "The tool ran and returned: # QA5 toolkit journeys … Marker: QA5-TK-4101" (`evidence/j2-2.png`).
+- Step 3 → **no copy control** on the result (0 buttons named or test-id'd "copy" in the Test pane; the DOM dump of the result area in `notes/diag-hist.json` shows only the `test-tool-result` output and its `<pre>` payload). The source matches: `features/toolkits/ui/test-tools/TestToolResultPanel.tsx` renders no copy action. Old app: Copy markdown + Copy text, toast "Text copied to clipboard." (`old/j2-3-result.png`, `old/j2-4-copy.png`) → **D1** (`evidence/j2-3.png`).
+- Step 4 → List branches in repo → the result lists `main` (`evidence/j2-4.png`).
+- Step 5 → the clock icon opens **Run history**: "No runs yet. This has not been used in a conversation yet. Attach it to a chat to start its history." The two Test runs are not listed. The new docs say so (parity, not a defect). The panel itself works: on toolkit 3 it lists past conversations (`notes/diag-hist.json`) (`evidence/j2-5.png`).
+- Cleanup: toolkit and credential deleted (204/204).
+- Attempts: 3 runs. Try 1 FAIL (spec bug: the tool menu stays open after Escape, so the second click hit the open menu). Try 2 KNOWN (the screenshots cut off the result). Try 3 KNOWN with the result in view. Not a product issue.
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 | **High** | **Bold one-line symptom.** Repro count (n/m, on k fixtures), control result, root cause in code (`path:line`), what the docs promise, business impact. | `./run.sh 1` (step k, check tagged D1); `evidence/j1-k.png`, `evidence/j1-KNOWN.webm`; control `evidence/ctrl-…png` |
+| D1 | Low | J2 · The Test pane result of a toolkit tool has **no copy control**. The old app has Copy markdown and Copy text with a "Text copied to clipboard." toast (TMS ELITEA-4758, critical). Workaround: select the text by hand. | `evidence/j2-3.png`, `old/j2-3-result.png`, `old/j2-4-copy.png`, step 3 of `evidence/j2.json` |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
@@ -52,7 +59,8 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 | N | Spec | Steps | Needs in the project | Known defects asserted | Last run |
 |---|---|---|---|---|---|
-| 1 | `specs/j1-<slug>.js` | 0–k | chat model | D1 (step k) | `<RUN>` `<VERDICT>` |
+| 1 | `specs/j1-connect-once.js` | 0–8 | secret `qa5_tk_github_token`, `SPEC_VARS` repo + marker file | — | `12141106` `PASS` |
+| 2 | `specs/j2-prove-tool.js` | 0–5 | same as J1 | D1 (step 3) | `12141129` `KNOWN` |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -60,6 +68,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - J1 · label: the old **Discard** is **Cancel** in the new app; same behaviour (reverts unsaved edits, no dialog).
 - J1 · the old app keeps an unsaved toolkit edit across a reload as a local draft (`old/j1-5-dirty.png`); not checked in the new app (not part of the journey).
 - J1 · the new create form has no **Pgvector Configuration** field (the old one has it, `old/j1-1-form.png`). It matters for indexing, J7/J8.
+- J2 · **Run history keeps conversations, not Test runs**: in the old app, toolkit Run History lists each Test run with its parameters and output (`old/j2-5-history.png`, `old/j2-6-run.png`; TMS ELITEA-3981). The new app shows "No runs yet … Attach it to a chat to start its history", and the new docs (`how-tos/credentials-toolkits/test-toolkit-tools.mdx`) say: "There's no history of individual Test tools runs to come back to". This is by design (`evidence/j2-5.png`).
 
 ## Corrected along the way
 
@@ -69,7 +78,9 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 
 - Project secret `qa5_tk_github_token` (GitHub token from the QA's `.env`; the precondition for J1 and the later journeys).
 - GitHub `SPEC_VARS.REPO` (private), file `qa5-tk/marker.md` on `main` (`Marker: QA5-TK-4101`).
-- J1 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
+- J1 and J2 runs delete their own toolkit and credential; checked after the PASS run: no `qa5-tk-cred-*` or `qa5-tk-j1-*` left in project 16.
+
+- dev.elitea.ai project 13 (old app, J2 walk): secret `qa5_tk_github_token`, credential `qa5-tk-cred-old` (id 197), toolkit `qa5-tk-j2-old` (id 552).
 
 Nothing filed. Tracker for elitea-ng defects: *ask the user*.
 
@@ -87,7 +98,7 @@ here. At round close, `feedback.py collect` copies them to the team's `FEEDBACK.
 | F5 | verify §2 (spec template) | `templates/spec.js` declares `const L`; run.sh wraps the spec in `try {}`, so `loc()` throws "not in the spec's L map", which reads as DRIFT. Published specs already use `var L` | 1 run | tool | `_shared/harness/templates/spec.js`: `var L` | applied |
 | F6 | verify §2 (spec inputs) | A spec needs per-QA, non-secret inputs (a private repo name, a secret's name); there was no way to pass them | 2 calls | tool | `run.sh`: `SPEC_VARS` in round.env → `ENV.VARS` → `_shared/harness/run.sh` | applied |
 | F7 | verify §2 (credentials) | A spec can't type a token. Pattern: put the token in a **project secret** once (API, outside the spec, value never printed), then pick it in the credential form with the **Secret** toggle | 3 calls | gotcha | `_shared/references/ui-gotchas.md` | applied |
-| F1 | | | | | | |
+| F8 | verify §2 (Test pane) | The Test pane's Tool menu does not close on Escape; a spec that closes it and then clicks the combobox again times out | 1 run | gotcha | `_shared/references/ui-gotchas.md` | applied |
 
 - **Write a row for:** a step that cost ≥3 extra calls, a retry, a wrong expectation, a missing source or tool, a payload
   found by trial, a UI trap, or a rule that was unclear, wrong or ignored. No friction at all → one row

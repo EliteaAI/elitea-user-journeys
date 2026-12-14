@@ -52,3 +52,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-TOOLKIT-001](../../journeys/toolkit/UJ-TOOLKIT-001-connect-once.md) | Connect a system once: a GitHub toolkit with its credential, tools, save, reopen | 1 | [`UJ-TOOLKIT-001-connect-once.js`](journeys/UJ-TOOLKIT-001-connect-once.js) | `./run.sh UJ-TOOLKIT-001` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-001.md) |
+| [UJ-TOOLKIT-002](../../journeys/toolkit/UJ-TOOLKIT-002-prove-tool.md) | Prove a tool works before anyone relies on it: test a read tool, copy the result, find the run in history | 1 | [`UJ-TOOLKIT-002-prove-tool.js`](journeys/UJ-TOOLKIT-002-prove-tool.js) | `./run.sh UJ-TOOLKIT-002` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-002.md) |
