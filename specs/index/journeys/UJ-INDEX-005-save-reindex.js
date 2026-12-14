@@ -24,7 +24,7 @@ async function waitDone(ms = 180000) {
 }
 const toggler = () => page.getByRole('group', { name: 'Edit Index Toggler' });
 // the toolkit header has its own (disabled) Save: only count enabled buttons
-const btn = (n) => page.locator('button:not([disabled])').filter({ hasText: new RegExp('^' + n.replace('&', '\\&') + '$') });
+const btn = (n) => page.locator('button:not([disabled])').filter({ hasText: new RegExp('^' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') });
 const stepField = () => page.getByRole('slider', { name: 'Progress Step' });
 async function openConfig() {
   await toggler().getByRole('button', { name: 'Configuration' }).click();
