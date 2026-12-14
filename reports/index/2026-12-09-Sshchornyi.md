@@ -114,3 +114,20 @@ Filed by the user as #3428 (D1, D2). Nothing filed by Claude.
 | F5 | spec writing | The old app's wording ("Index is ready", banner) was assumed in the first spec; the new UI shows card counters (`aria-label` "reindexed / total indexed", "total skipped during indexing"). Two spec fixes before a PASS used up the retry cap, so the video re-run needed `FORCE=1`. | 2 failed runs | fact | `_shared/references/ui-gotchas.md` | applied |
 | F6 | JOURNEYS.md | Header note says "J1 control: index_data in unavailable_tools for toolkits 1, 4, 5", which suggests J1 might be blocked; it isn't when `index_data` is in the toolkit's selected tools. | 0 | fact | `JOURNEYS.md` | applied |
 | F7 | spec writing | Stop opens a confirm dialog (Cancel / Discard) that J2 in JOURNEYS.md did not list. A text match on `/cancel/` hits the form's disabled Cancel button and gives a false pass: match on `In Progress` gone and the Reindex button instead. After `page.reload()` wait for the index card before reading status. | 3 failed runs | gotcha | `_shared/references/ui-gotchas.md` | open |
+
+## J5 — Save vs Save & Reindex: KNOWN (D4 reproduces)
+
+Spec `specs/j5-save-reindex.js` · video `evidence/j5-KNOWN.webm` · result `evidence/j5.json`.
+
+| Step | Result | Evidence |
+|---|---|---|
+| 0 Seed, build index | PASS: 2 indexed, 1 skipped | `evidence/j5-0.png` |
+| 1 Clean form | PASS: only Reindex; no Save, no Save & Reindex | `evidence/j5-1.png` |
+| 2 Progress Step 10 → 20 (slider, keyboard) | PASS: Save and Save & Reindex appear | `evidence/j5-2.png` |
+| 3 Save | PASS: no run started, history unchanged, value 20 after reload | `evidence/j5-3.png` |
+| 4 30 + Save & Reindex | PARTIAL: saved first, run completed (2 indexed), history gained a run, 30 persisted. **No confirmation dialog (D4)** | `evidence/j5-4.png` |
+
+- **D4 (Low, parity).** The old app asks "Reindex confirmation — This will replace all current index data and can't be undone" before Save & Reindex (`old/j4-4.png`). In the new app the plain Reindex button asks (`IndexActionsParts.tsx:193`), but Save & Reindex (`:270`) starts the run at once, so a destructive replace happens with one click.
+- Control: reload after Save keeps the value (step 3). Save does not touch history.
+- Spec notes: the "Save" in the toolkit header is a different, disabled button; the spec counts only enabled buttons.
+- Test data left: toolkits `QA5-idx-tk-12111307`…`QA5-idx-tk-12111330` (ids 25–29 and later), each with a `qa5-j5-*` index and `qa5-sr-*` bucket.
