@@ -1,0 +1,21 @@
+# toolkit: user journeys
+
+One file per journey (`UJ-TOOLKIT-NNN-<slug>.md`). Priority 1 = highest. Old app = the journey in the old ELITEA app (WORKS · WORKS. Minor deviations from TMS = works, but not as its docs/TMS say · BROKEN · NOT OBSERVED). NG Last run = the spec's latest published run in Elitea NG (Corresponds to Old app = every check passed · KNOWN = only known defects reproduce · FAIL); Published = when it was published (UTC), by whom, round or rerun; History = every published run of the journey; Related NG Bugs = open bugs of elitea-ng/elitea-platform that name the journey ([all, incl. closed](../../bugs/README.md)). All journeys: [MAPPING.md](../../MAPPING.md).
+
+| ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
+|---|---|---|---|---|---|---|---|---|---|
+| [UJ-TOOLKIT-001](UJ-TOOLKIT-001-connect-once.md) | Connect a system once: a GitHub toolkit with its credential, tools, save, reopen | 1 | WORKS | Corresponds to Old app | 2026-12-14 07:11 UTC · SamvelSimonyan · round | [spec](../../specs/toolkit/journeys/UJ-TOOLKIT-001-connect-once.js) | [evidence](../../evidence/toolkit/UJ-TOOLKIT-001.md) | [history](../../history/toolkit/UJ-TOOLKIT-001.md) | — |
+
+## Why these journeys (round 2026-12-11, SamvelSimonyan)
+
+Written by `document-user-journeys` from `FEATURE.md`. Env: https://demo.elitea.ai, project 16, 2026-12-11.
+
+Business value of toolkits: *a toolkit connects agents, pipelines and chats to an external system once (credential, parameters, chosen tools); the user proves it works, then gives it to whoever needs it, with only the tools needed, and can turn its data into a searchable index.*
+
+Plan, ranking and the full list of 10: `JOURNEYS-PLAN-TOP10.md` (rev 3, approved by SamvelSimonyan 2026-12-14). Journeys are documented here one by one as they are tested.
+
+| # | Journey (end-user goal) | Old app (dev.elitea.ai) | Key old TMS / auto cases | New app equivalent (demo.elitea.ai) |
+|---|---|---|---|---|
+| J1 | **Connect a system once**: create a GitHub toolkit, make its credential from inside the form, pick tools, save, reopen, prove it reads the repo | Toolkits → + → GitHub; credential menu → New private github credentials (new tab) | toolkits-UI (16 crit), `test_toolkit_parameterized.py`, `test_credential_required_fields_validation.py` | `/app/toolkits/all` → **+ New toolkit** → GitHub |
+
+Selection rationale (why these 10, what was left out and why): `JOURNEYS-PLAN-TOP10.md` §Why these and §Round 2 backlog.

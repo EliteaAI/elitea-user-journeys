@@ -1,0 +1,7 @@
+# toolkit: run history
+
+Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; one page per journey under [`toolkit/`](toolkit/). Only the latest run's video and screenshots are kept (Release `evidence-toolkit`); older runs keep their verdicts and reports here.
+
+| Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 07:11 UTC | round | [UJ-TOOLKIT-001](toolkit/UJ-TOOLKIT-001.md) | connect-once | SamvelSimonyan | demo.elitea.ai 16 | … | `12141106` | PASS | Corresponds to Old app | — | [report](../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

@@ -1,0 +1,331 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-001-connect-once.js",
+ "run": "12141106",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Preconditions: secret, repo and marker named in round.env",
+   "ok": true,
+   "at": "070623",
+   "shot": "evidence/j1-0.png",
+   "ms": 4890
+  },
+  {
+   "n": "1",
+   "title": "Toolkits & Indexes → New toolkit → GitHub type",
+   "ok": true,
+   "at": "070628",
+   "loc": [
+    "addBtn",
+    "typeSearch",
+    "githubTile",
+    "nameField"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 10703
+  },
+  {
+   "n": "2",
+   "title": "Credential menu → New private github credentials opens the credential form in a new tab",
+   "ok": true,
+   "at": "070638",
+   "loc": [
+    "credCombo",
+    "credCreatePrivate",
+    "cTest"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 8079
+  },
+  {
+   "n": "3",
+   "title": "Create the credential in the new tab: token from a project secret, Test connection, Save",
+   "ok": true,
+   "at": "070646",
+   "loc": [
+    "cName",
+    "cToken",
+    "cSecretMode",
+    "cSecretCombo",
+    "cSecretOption",
+    "cTest",
+    "cSave"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 13759
+  },
+  {
+   "n": "4",
+   "title": "Back in the toolkit: pick the new credential, name, repository, two tools, Save",
+   "ok": true,
+   "at": "070700",
+   "loc": [
+    "credRefresh",
+    "credCombo",
+    "credOption",
+    "nameField",
+    "repoField",
+    "toolSearch",
+    "tool",
+    "saveBtn"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 18937
+  },
+  {
+   "n": "5",
+   "title": "Reopen it from the Toolkits list",
+   "ok": true,
+   "at": "070719",
+   "loc": [
+    "card",
+    "nameField",
+    "repoField"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 12556
+  },
+  {
+   "n": "6",
+   "title": "Raw JSON shows the same configuration",
+   "ok": true,
+   "at": "070732",
+   "loc": [
+    "rawBtn",
+    "formBtn",
+    "descField"
+   ],
+   "shot": "evidence/j1-6.png",
+   "ms": 6661
+  },
+  {
+   "n": "7",
+   "title": "Unsaved edit → Cancel reverts it",
+   "ok": true,
+   "at": "070738",
+   "loc": [
+    "descField",
+    "saveBtn",
+    "cancelBtn"
+   ],
+   "shot": "evidence/j1-7.png",
+   "ms": 9474
+  },
+  {
+   "n": "8",
+   "title": "Test → Read file of the marker file → the marker comes back",
+   "ok": true,
+   "at": "070748",
+   "loc": [
+    "testPane"
+   ],
+   "shot": "evidence/j1-8.png",
+   "ms": 9561
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "names for this run",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "credential": "qa5-tk-cred-12141106",
+    "toolkit": "qa5-tk-j1-12141106"
+   }
+  },
+  {
+   "step": "1",
+   "name": "the GitHub form shows Toolkit Name, Description, Github Configuration, Embedding Model, Repository and branches",
+   "ok": true,
+   "observed": "Toolkits & Indexes New Toolkit Save Cancel CONFIGURATION Toolkit Name * Description Github Configuration * ​ Embedding Model ​ Embedding Model Active Branch Base Branch Repository * TOOLS 0/45 Read Read-only 0 / 27 Get commit changes Get commits Get commits diff Get files from directory Get issue Get issues Get me Get pull request Get workflow logs Get workflow runs Get workflow status Grep file L"
+  },
+  {
+   "step": "1",
+   "name": "a TOOLS section with a count is shown",
+   "ok": true,
+   "observed": "TOOLS 0/45"
+  },
+  {
+   "step": "2",
+   "name": "the menu offers \"New private github credentials\"",
+   "ok": true,
+   "observed": "create row"
+  },
+  {
+   "step": "2",
+   "name": "a new tab opens the GitHub credential form",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/credentials/create-credential/github"
+  },
+  {
+   "step": "3",
+   "name": "Test connection reports success",
+   "ok": true,
+   "observed": "Connection successful"
+  },
+  {
+   "step": "3",
+   "name": "Save creates the credential",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/credentials/all"
+  },
+  {
+   "step": "4",
+   "name": "the new credential is offered and carries no warning",
+   "ok": true,
+   "observed": "warning icons: 0"
+  },
+  {
+   "step": "4",
+   "name": "the Tools header counts 2 selected",
+   "ok": true,
+   "observed": "TOOLS 2/45"
+  },
+  {
+   "step": "4",
+   "name": "the toolkit saves and its detail page opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/toolkits/all/38"
+  },
+  {
+   "step": "5",
+   "name": "the card is in the list",
+   "ok": true,
+   "observed": "qa5-tk-j1-12141106"
+  },
+  {
+   "step": "5",
+   "name": "the same name comes back",
+   "ok": true,
+   "observed": "qa5-tk-j1-12141106"
+  },
+  {
+   "step": "5",
+   "name": "the same credential comes back",
+   "ok": true,
+   "observed": "qa5-tk-cred-12141106"
+  },
+  {
+   "step": "5",
+   "name": "the same repository comes back",
+   "ok": true,
+   "observed": "SamvelSimonyan/testRepo"
+  },
+  {
+   "step": "5",
+   "name": "the same two tools are selected",
+   "ok": true,
+   "observed": "TOOLS 2/45"
+  },
+  {
+   "step": "6",
+   "name": "the JSON has the name, repository, the credential and both tools",
+   "ok": true,
+   "observed": "Toolkits & Indexes qa5-tk-j1-12141106 Configuration Indexes Save Cancel JSON 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 ⌄ ⌄ ⌄ ⌄ { \"name\": \"qa5-tk-j1-12141106\", \"settings\": { \"active_branch\": \"main\", \"app_id\": null, \"base_branch\": \"main\", \"base_url\": \"https://api.github.com\", \"embedding_model\": \"text-embedding-3-small\", \"github_configuration\": { \"elitea_title\": \"qa5-tk-cred-12141106\", \"private\": false }, \"repository\": \"SamvelSimonyan/testRepo\", \"selected_tools\": [ \"read_file\", \"list_br"
+  },
+  {
+   "step": "7",
+   "name": "Save becomes active while the form is dirty",
+   "ok": true,
+   "observed": "save enabled"
+  },
+  {
+   "step": "7",
+   "name": "Cancel reverts the description to the saved value",
+   "ok": true,
+   "observed": "before \"\" · after \"\""
+  },
+  {
+   "step": "8",
+   "name": "the result shows \"Marker: QA5-TK-4101\"",
+   "ok": true,
+   "observed": "The tool ran and returned:\n# QA5 toolkit journeys\n\nMarker: QA5-TK-4101\n\nThis file is read by the Elitea NG toolkit user journeys (UJ-TOOLKIT-*). Do not edit.\n"
+  },
+  {
+   "step": "8",
+   "name": "cleanup toolkit",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "8",
+   "name": "cleanup credential",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "qa5-tk-j1-12141106": {
+   "kind": "toolkit",
+   "id": "38"
+  },
+  "qa5-tk-cred-12141106": {
+   "kind": "credential",
+   "id": "103"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-TOOLKIT-001",
+ "slug": "connect-once",
+ "n": 1,
+ "title": "Connect a system once: a GitHub toolkit with its credential, tools, save, reopen",
+ "priority": "1",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "SamvelSimonyan",
+  "build": "…",
+  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-14T07:11Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-001-connect-once.md",
+ "assets": [
+  "UJ-TOOLKIT-001-0.png",
+  "UJ-TOOLKIT-001-1.png",
+  "UJ-TOOLKIT-001-2-menu.png",
+  "UJ-TOOLKIT-001-2.png",
+  "UJ-TOOLKIT-001-3-saved.png",
+  "UJ-TOOLKIT-001-3-test.png",
+  "UJ-TOOLKIT-001-3.png",
+  "UJ-TOOLKIT-001-4-cred-list.png",
+  "UJ-TOOLKIT-001-4.png",
+  "UJ-TOOLKIT-001-5.png",
+  "UJ-TOOLKIT-001-6.png",
+  "UJ-TOOLKIT-001-7.png",
+  "UJ-TOOLKIT-001-8-result.png",
+  "UJ-TOOLKIT-001-8.png",
+  "UJ-TOOLKIT-001-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-0.png",
+  "UJ-TOOLKIT-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-1.png",
+  "UJ-TOOLKIT-001-2-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-2-menu.png",
+  "UJ-TOOLKIT-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-2.png",
+  "UJ-TOOLKIT-001-3-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-3-saved.png",
+  "UJ-TOOLKIT-001-3-test.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-3-test.png",
+  "UJ-TOOLKIT-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-3.png",
+  "UJ-TOOLKIT-001-4-cred-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-4-cred-list.png",
+  "UJ-TOOLKIT-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-4.png",
+  "UJ-TOOLKIT-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-5.png",
+  "UJ-TOOLKIT-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-6.png",
+  "UJ-TOOLKIT-001-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-7.png",
+  "UJ-TOOLKIT-001-8-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-8-result.png",
+  "UJ-TOOLKIT-001-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-8.png",
+  "UJ-TOOLKIT-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-001-PASS.webm"
+ }
+}
