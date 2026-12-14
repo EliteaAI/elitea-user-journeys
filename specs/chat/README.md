@@ -24,7 +24,7 @@ https://demo.elitea.ai project 19.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-006   # → evidence/UJ-CHAT-006-<VERDICT>.webm, UJ-CHAT-006-<step>.png, UJ-CHAT-006.json
+   ./run.sh UJ-CHAT-001   # → evidence/UJ-CHAT-001-<VERDICT>.webm, UJ-CHAT-001-<step>.png, UJ-CHAT-001.json
    ```
    Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
@@ -57,6 +57,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.md) | Stay in control of a running reply | 1 | [`UJ-CHAT-004-control-a-running-reply.js`](journeys/UJ-CHAT-004-control-a-running-reply.js) | `./run.sh UJ-CHAT-004` | [evidence](../../evidence/chat/UJ-CHAT-004.md) |
 | [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md) | Ground an answer in my files | 1 | [`UJ-CHAT-005-ground-answer-in-files.js`](journeys/UJ-CHAT-005-ground-answer-in-files.js) | `./run.sh UJ-CHAT-005` | [evidence](../../evidence/chat/UJ-CHAT-005.md) |
 | [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) | Choose who answers and how | 1 | [`UJ-CHAT-006-choose-who-answers.js`](journeys/UJ-CHAT-006-choose-who-answers.js) | `./run.sh UJ-CHAT-006` | [evidence](../../evidence/chat/UJ-CHAT-006.md) |
+| [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) | Keep many chats organised and find one fast | 1 | [`UJ-CHAT-007-organise-chats.js`](journeys/UJ-CHAT-007-organise-chats.js) | `./run.sh UJ-CHAT-007` | [evidence](../../evidence/chat/UJ-CHAT-007.md) |
 
 ## Controls
 
@@ -66,6 +67,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-autoname.js`](controls/ctrl-autoname.js) | `./run.sh ctrl-autoname` |
 | [`ctrl-create-in-chat.js`](controls/ctrl-create-in-chat.js) | `./run.sh ctrl-create-in-chat` |
 | [`ctrl-esc-stop.js`](controls/ctrl-esc-stop.js) | `./run.sh ctrl-esc-stop` |
+| [`ctrl-folder-pin.js`](controls/ctrl-folder-pin.js) | `./run.sh ctrl-folder-pin` |
 | [`ctrl-fork-return.js`](controls/ctrl-fork-return.js) | `./run.sh ctrl-fork-return` |
 | [`ctrl-j6-agent-llm.js`](controls/ctrl-j6-agent-llm.js) | `./run.sh ctrl-j6-agent-llm` |
 | [`ctrl-j6-dep.js`](controls/ctrl-j6-dep.js) | `./run.sh ctrl-j6-dep` |

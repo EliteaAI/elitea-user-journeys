@@ -1,0 +1,269 @@
+{
+ "spec": "j7-organise-chats.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the five new chats are listed under Today",
+   "cond": "seen === 5 && await inside(loc('groupLi', 'Today'), ids.A)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the list is grouped by date (Today plus older groups)",
+   "cond": "caps.includes('Today') && caps.some(g => /Previous|Older/.test(g))",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Show more in \"${showMore}\" loads more rows",
+   "cond": "after > before",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "search shows the older chat",
+   "cond": "v > 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "search hides chats that do not match",
+   "cond": "(await rowsVisible(ids.A)) === 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "clearing the search brings the full list back",
+   "cond": "(await poll(() => rowsVisible(ids.A), n => n > 0, 15000)) > 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "A is in the Pinned group",
+   "cond": "await inside(loc('groupLi', 'Pinned'), ids.A)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "A is no longer in Today",
+   "cond": "!(await inside(loc('groupLi', 'Today'), ids.A))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "A is shown only once",
+   "cond": "(await rowsVisible(ids.A)) === 1",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the menu now offers Unpin",
+   "cond": "true",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload A is still in Pinned",
+   "cond": "await inside(loc('groupLi', 'Pinned'), ids.A)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload A is shown only once (not duplicated)",
+   "cond": "(await rowsVisible(ids.A)) === 1",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after Unpin A is back in Today",
+   "cond": "await inside(loc('groupLi', 'Today'), ids.A)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after Unpin A is gone from Pinned",
+   "cond": "!(await loc('group', 'Pinned').count()) || !(await inside(loc('groupLi', 'Pinned'), ids.A))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the row shows the new name",
+   "cond": "(await rowName(ids.B)) === REN",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the new name is kept after reload",
+   "cond": "(await rowName(ids.B)) === REN",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "search finds the renamed chat",
+   "cond": "(await poll(() => rowsVisible(ids.B), n => n > 0, 15000)) > 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the folder row appears",
+   "cond": "await loc('folder', F1).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the dialog lists the folder and \"No folder\"",
+   "cond": "opts.includes(F1) && opts.includes('No folder')",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "C sits under the folder",
+   "cond": "await inside(loc('folderLi', F1), ids.C)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "C has left Today",
+   "cond": "!(await inside(loc('groupLi', 'Today'), ids.C))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the second folder holds D",
+   "cond": "await inside(loc('folderLi', F2), ids.D)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "E is in the folder after the drop",
+   "cond": "await inside(loc('folderLi', F1), ids.E)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "E has left Today",
+   "cond": "!(await inside(loc('groupLi', 'Today'), ids.E))",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "a drop-out area appears while dragging a chat out of a folder",
+   "cond": "shown",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "(a) after the drag C is back in Today",
+   "cond": "await inside(loc('groupLi', 'Today'), ids.C)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "(b) after Move to → No folder C is back in Today",
+   "cond": "await inside(loc('groupLi', 'Today'), ids.C)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the folder still holds E",
+   "cond": "await inside(loc('folderLi', F1), ids.E)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the folder shows the pin mark after Pin",
+   "cond": "await pinMark()",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the folder menu now offers Unpin (folder is pinned)",
+   "cond": "m1.includes('Unpin')",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "after reload the folder is still pinned (menu offers Unpin)",
+   "cond": "m2.includes('Unpin')",
+   "defect": "D17"
+  },
+  {
+   "step": "11",
+   "name": "after Unpin the folder menu offers Pin again and the pin mark is gone",
+   "cond": "m3.includes('Pin') && !(await pinMark())",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the folder still holds E",
+   "cond": "await inside(loc('folderLi', F1), ids.E)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "the folder shows the new name after reload",
+   "cond": "await loc('folder', F1R).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "E is still inside the renamed folder",
+   "cond": "await inside(loc('folderLi', F1R), ids.E)",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the folder holds E, the second folder holds D",
+   "cond": "await inside(loc('folderLi', F1R), ids.E) && await inside(loc('folderLi', F2), ids.D)",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "C, A and B are in Today, A is not pinned",
+   "cond": "await inside(loc('groupLi', 'Today'), ids.C) && await inside(loc('groupLi', 'Today'), ids.A) && await inside(loc('groupLi', 'Today'), ids.B)",
+   "defect": null
+  },
+  {
+   "step": "13",
+   "name": "the order of the run\\'s chats in Today is unchanged",
+   "cond": "JSON.stringify(before) === JSON.stringify(after)",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "a confirm dialog names the chat",
+   "cond": "txt.includes(NM('A'))",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "A is gone from the list",
+   "cond": "(await rowsVisible(ids.A)) === 0",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "search finds no match for A",
+   "cond": "(await rowsVisible(ids.A)) === 0",
+   "defect": null
+  },
+  {
+   "step": "14",
+   "name": "A is still gone after reload",
+   "cond": "(await rowsVisible(ids.A)) === 0",
+   "defect": null
+  },
+  {
+   "step": "15",
+   "name": "no \"Toolkit conversation: ${tkId}\" row in the list or in search",
+   "cond": "rows === 0",
+   "defect": null
+  },
+  {
+   "step": "16",
+   "name": "deleting a folder that holds a chat removes the folder",
+   "cond": "left === 0",
+   "defect": "D18"
+  }
+ ]
+}
