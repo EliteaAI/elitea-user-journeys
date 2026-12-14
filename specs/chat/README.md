@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-010   # → evidence/UJ-CHAT-010-<VERDICT>.webm, UJ-CHAT-010-<step>.png, UJ-CHAT-010.json
+   ./run.sh UJ-CHAT-012   # → evidence/UJ-CHAT-012-<VERDICT>.webm, UJ-CHAT-012-<step>.png, UJ-CHAT-012.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -63,6 +63,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-009](../../journeys/chat/UJ-CHAT-009-answer-clarifying-questions.md) | Answer the model's clarifying questions | 1 | [`UJ-CHAT-009-answer-clarifying-questions.js`](journeys/UJ-CHAT-009-answer-clarifying-questions.js) | `./run.sh UJ-CHAT-009` | [evidence](../../evidence/chat/UJ-CHAT-009.md) |
 | [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md) | Build an entity from chat and finish it in Canvas | 1 | [`UJ-CHAT-010-build-entity-from-chat.js`](journeys/UJ-CHAT-010-build-entity-from-chat.js) | `./run.sh UJ-CHAT-010` | [evidence](../../evidence/chat/UJ-CHAT-010.md) |
 | [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
+| [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) | Make an image and a file in chat | 1 | [`UJ-CHAT-012-image-and-file-in-chat.js`](journeys/UJ-CHAT-012-image-and-file-in-chat.js) | `./run.sh UJ-CHAT-012` | [evidence](../../evidence/chat/UJ-CHAT-012.md) |
 
 ## Controls
 
