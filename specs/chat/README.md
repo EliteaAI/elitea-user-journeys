@@ -58,6 +58,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md) | Ground an answer in my files | 1 | [`UJ-CHAT-005-ground-answer-in-files.js`](journeys/UJ-CHAT-005-ground-answer-in-files.js) | `./run.sh UJ-CHAT-005` | [evidence](../../evidence/chat/UJ-CHAT-005.md) |
 | [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) | Choose who answers and how | 1 | [`UJ-CHAT-006-choose-who-answers.js`](journeys/UJ-CHAT-006-choose-who-answers.js) | `./run.sh UJ-CHAT-006` | [evidence](../../evidence/chat/UJ-CHAT-006.md) |
 | [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) | Keep many chats organised and find one fast | 1 | [`UJ-CHAT-007-organise-chats.js`](journeys/UJ-CHAT-007-organise-chats.js) | `./run.sh UJ-CHAT-007` | [evidence](../../evidence/chat/UJ-CHAT-007.md) |
+| [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) | Work on a chat with teammates | 1 | [`UJ-CHAT-008-chat-with-teammates.js`](journeys/UJ-CHAT-008-chat-with-teammates.js) | `./run.sh UJ-CHAT-008` | [evidence](../../evidence/chat/UJ-CHAT-008.md) |
 
 ## Controls
 
