@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-15T07:54Z",
+ "synced_at": "2026-12-15T08:09Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1685,6 +1685,48 @@
    "closed_at": "2026-12-15T04:27:19Z",
    "journeys": [
     "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 3776,
+   "title": "[BUG] Agents: + Toolkit list offers toolkits that are already attached and hides others (attachment id used instead of toolkit id)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3776",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T05:55:36Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-011"
+   ]
+  },
+  {
+   "number": 3777,
+   "title": "[BUG] Toolkits: Save stays active with a name over the limit, and New Toolkit saves it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3777",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T06:08:24Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-011"
+   ]
+  },
+  {
+   "number": 3778,
+   "title": "[BUG] Credentials: Load more replaces the list with the next page instead of adding to it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3778",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T06:33:49Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-011"
    ]
   },
   {
