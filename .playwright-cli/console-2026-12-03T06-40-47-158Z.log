@@ -1,0 +1,97 @@
+[    2777ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2777ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2782ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2783ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2783ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2788ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2788ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2789ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2789ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2789ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2791ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2791ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[    2869ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44440ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44442ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44442ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44448ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44448ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44448ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44448ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44448ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44451ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44451ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/shell/bundle/chunk-vendors-node_modules_microsoft_1ds-core-js_dist-es5_AppInsightsCore_js-node_modules_microsoft-57e120-shell-b207555dd8323f40.js:1
+[   44870ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44870ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44876ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44876ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44876ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44881ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44882ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44882ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44882ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44882ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44884ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44884ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   44962ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   45392ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   45488ms] [LOG] @@router/LOCATION_CHANGE {type: @@router/LOCATION_CHANGE, payload: Object} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   45492ms] [LOG] @app/user/flights {type: @app/user/flights, payload: undefined, meta: undefined} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   45496ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   45514ms] [LOG] @app/user/auth {type: @app/user/auth, payload: undefined, meta: undefined} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   46056ms] [LOG] account/get-navbar-data {type: account/get-navbar-data, payload: eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2…KZur0.B1XzgTO8aY1IHhvPdzOWus0rYTxbHXKQ97IZAVAQ1aQ} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   46062ms] [LOG] account/get-navbar-data {type: account/get-navbar-data, payload: eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2Q0JDLUhTNTEyIiwia2…KZur0.B1XzgTO8aY1IHhvPdzOWus0rYTxbHXKQ97IZAVAQ1aQ} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   46145ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://js.monitor.azure.com/scripts/c/ms.shared.analytics.mectrl-3.gbl.min.js:6
+[   46146ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://js.monitor.azure.com/scripts/c/ms.shared.analytics.mectrl-3.gbl.min.js:6
+[   46974ms] [WARNING] Some icons were re-registered. Applications should only call registerIcons for any given icon once. Redefining what an icon is may have unintended consequences. Duplicates include: 
+GlobalNavButton, ChevronDown, ChevronUp, Edit, Add, Cancel, More, Settings, Mail, Filter (+ 1791 more) @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   53735ms] [WARNING] Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53900ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/organizations?ref=AccountSettings:1
+[   53912ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   53912ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   53914ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   53914ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   55721ms] [WARNING] Some icons were re-registered. Applications should only call registerIcons for any given icon once. Redefining what an icon is may have unintended consequences. Duplicates include: 
+GlobalNavButton, ChevronDown, ChevronUp, Edit, Add, Cancel, More, Settings, Mail, Filter (+ 1791 more) @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   76924ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   76924ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   84366ms] [LOG] devices/get-devices {type: devices/get-devices} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   84548ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   84548ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   84604ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/device-list:1
+[   84604ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/device-list:1
+[   87442ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/device-list:1
+[   87442ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/device-list:1
+[   87544ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/device-list:1
+[   87544ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/device-list:1
+[   87550ms] [LOG] devices/get-bitlockerkey {type: devices/get-bitlockerkey, payload: d79dfab8-66c8-4328-8a28-d44c7a475120, meta: undefined} @ https://myaccount.microsoft.com/bundle/main.a335b75f.js:2
+[   88226ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://graph.microsoft.com/beta/informationProtection/bitlocker/recoveryKeys?$filter=deviceId%20eq%20%27d79dfab8-66c8-4328-8a28-d44c7a475120%27:1
+[   90187ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/device-list:1
+[   90187ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/device-list:1
+[   91999ms] [WARNING] Failed to decode downloaded font: https://myaccount.microsoft.com/fonts/AMCIcons.a767c0ee4759a9e53d69.woff2 @ https://myaccount.microsoft.com/device-list:1
+[   91999ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008821359 @ https://myaccount.microsoft.com/device-list:1
+[   93528ms] [WARNING] Two extensions have same priority #3 - SystemPropertiesCollector, SystemPropertiesCollector @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93529ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93529ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93534ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93534ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93582ms] [LOG] %s [%s] %s INFO AuthLifecycle init @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93586ms] [LOG] %s [%s] %s INFO AuthLifecycle login (hints: {"tenantId":"74892fe7-b6cb-43e7-912b-52194d3fd7c8"}) @ https://mysignins.microsoft.com/bundle/main.3f0e9428.js:2
+[   93745ms] [WARNING] Error while trying to use the following icon from the Manifest: https://mysignins.microsoft.com/favicon.ico (Resource size is not correct - typo in the Manifest?) @ https://mysignins.microsoft.com/security-info:1
+[   95320ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ https://autologon.microsoftazuread-sso.com/74892fe7-b6cb-43e7-912b-52194d3fd7c8/winauth/ssoprobe?client-request-id=911e139e-54a3-47e5-9590-1192982630f5&_=1796280142043:1
+[   95685ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://login.microsoftonline.com/74892fe7-b6cb-43e7-912b-52194d3fd7c8/oauth2/v2.0/authorize?client_id=19db86c3-b2b9-44cc-b339-36da233a3be2&redirect_uri=https%3A%2F%2Fmysignins.microsoft.com&scope=openid+profile+email+offline_access&response_type=code&response_mode=fragment&code_challenge=6VVZMUAIYiIRR_UHi96L5CioYDdWmkgYUNFGTBAs3zA&code_challenge_method=S256&state=42df44b2-09f2-4ea1-8ec7-5798d0ef7336:1

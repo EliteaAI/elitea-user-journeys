@@ -1,0 +1,4 @@
+[     455ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/app:1
+[    4847ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://demo.elitea.ai/api/v2/elitea_core/toolkits/prompt_lib/35:1
+[  238951ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://demo.elitea.ai/api/v2/elitea_core/toolkits/prompt_lib/35:1
+[  241301ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://demo.elitea.ai/api/v2/elitea_core/toolkit_types/prompt_lib/35:1

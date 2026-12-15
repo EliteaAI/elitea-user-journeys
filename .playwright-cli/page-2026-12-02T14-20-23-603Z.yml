@@ -1,0 +1,4 @@
+- generic [active] [ref=f26e1]:
+  - heading "404 Not Found" [level=1] [ref=f26e3]
+  - separator [ref=f26e4]
+  - generic [ref=f26e5]: nginx/1.30.7

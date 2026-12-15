@@ -1,0 +1,140 @@
+- generic [ref=f35e3]:
+  - navigation "side-bar" [ref=f35e4]:
+    - generic [ref=f35e5]:
+      - generic [ref=f35e6]:
+        - generic [ref=f35e7]:
+          - button "Toggle sidebar" [ref=f35e8] [cursor=pointer]:
+            - generic "Connected" [ref=f35e14]
+          - button "Notifications" [ref=f35e15] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f35e18] [cursor=pointer]
+        - separator [ref=f35e22]
+        - 'button "P Project: Private" [ref=f35e24] [cursor=pointer]':
+          - generic [ref=f35e25]: P
+          - generic [ref=f35e27]:
+            - generic [ref=f35e28]: "Project:"
+            - generic [ref=f35e29]: Private
+        - separator [ref=f35e32]
+      - navigation "Places" [ref=f35e34]:
+        - generic [ref=f35e35]:
+          - heading [level=2] [ref=f35e36]:
+            - button "Chats" [ref=f35e37] [cursor=pointer]
+          - button "Search chats" [ref=f35e39] [cursor=pointer]
+          - button "New folder" [ref=f35e42] [cursor=pointer]
+          - button "New chat" [ref=f35e45] [cursor=pointer]
+          - button "More chat options" [ref=f35e48] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f35e51] [cursor=pointer]
+        - list "Chats" [ref=f35e54]:
+          - listitem [ref=f35e55]:
+            - list [ref=f35e57]:
+              - listitem [ref=f35e58]:
+                - heading [level=3] [ref=f35e59]:
+                  - button "Yesterday 1" [ref=f35e61] [cursor=pointer]:
+                    - generic [ref=f35e65]: Yesterday
+                    - generic [ref=f35e66]: "1"
+          - listitem [ref=f35e67]:
+            - button "Archived" [ref=f35e69] [cursor=pointer]
+        - status [ref=f35e74]
+        - list [ref=f35e75]:
+          - listitem [ref=f35e76]:
+            - generic [ref=f35e77]:
+              - link "Applications" [ref=f35e78] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f35e83] [cursor=pointer]
+          - listitem [ref=f35e86]:
+            - generic [ref=f35e87]:
+              - link "Artifacts" [ref=f35e88] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f35e94] [cursor=pointer]
+          - listitem [ref=f35e97]:
+            - link "Marketplace" [ref=f35e99] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f35e104]:
+            - button "Workshop" [expanded] [ref=f35e106] [cursor=pointer]
+            - list [ref=f35e116]:
+              - listitem [ref=f35e117]:
+                - generic [ref=f35e118]:
+                  - link "Agents" [ref=f35e119] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f35e124] [cursor=pointer]
+              - listitem [ref=f35e127]:
+                - generic [ref=f35e128]:
+                  - link "Pipelines" [ref=f35e129] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f35e134] [cursor=pointer]
+              - listitem [ref=f35e137]:
+                - generic [ref=f35e138]:
+                  - link "Skills" [ref=f35e139] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f35e144] [cursor=pointer]
+              - listitem [ref=f35e147]:
+                - generic [ref=f35e148]:
+                  - link "Toolkits & Indexes" [ref=f35e149] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f35e154] [cursor=pointer]
+              - listitem [ref=f35e157]:
+                - generic [ref=f35e158]:
+                  - link "MCPs" [ref=f35e159] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f35e164] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f35e169] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f35e170]: DS
+        - generic [ref=f35e171]: Dzianis Slava
+        - generic [ref=f35e174]: ", Account menu"
+  - main [ref=f35e175]:
+    - navigation "Breadcrumb" [ref=f35e177]:
+      - heading "Artifacts" [level=1] [ref=f35e179]
+    - generic [ref=f35e181]:
+      - generic [ref=f35e183]:
+        - generic [ref=f35e184]:
+          - generic [ref=f35e185]:
+            - generic [ref=f35e186]: Buckets
+            - button "Create bucket" [ref=f35e187] [cursor=pointer]
+            - button "Search buckets" [ref=f35e190] [cursor=pointer]
+          - button "Collapse buckets panel" [ref=f35e193] [cursor=pointer]
+        - 'button "Storage: Platform storage" [ref=f35e197] [cursor=pointer]':
+          - generic [ref=f35e200]:
+            - generic [ref=f35e201]: "Storage:"
+            - generic [ref=f35e202]: Platform storage
+        - generic [ref=f35e206]:
+          - generic [ref=f35e208]:
+            - button [ref=f35e209] [cursor=pointer]:
+              - paragraph [ref=f35e214]: excel
+            - generic [ref=f35e215]:
+              - button "Pin excel" [ref=f35e216] [cursor=pointer]
+              - button "Edit excel" [ref=f35e219] [cursor=pointer]
+              - button "Delete excel" [ref=f35e222] [cursor=pointer]
+          - generic [ref=f35e225]:
+            - generic [ref=f35e226]:
+              - button [ref=f35e227] [cursor=pointer]:
+                - paragraph [ref=f35e232]: qa5-prev-12021511
+              - generic [ref=f35e233]:
+                - button "Pin qa5-prev-12021511" [ref=f35e234] [cursor=pointer]
+                - button "Edit qa5-prev-12021511" [ref=f35e237] [cursor=pointer]
+                - button "Delete qa5-prev-12021511" [ref=f35e240] [cursor=pointer]
+            - button "qa5-note.md" [ref=f35e245] [cursor=pointer]:
+              - paragraph [ref=f35e246]: qa5-note.md
+        - generic [ref=f35e247]:
+          - generic [ref=f35e248]:
+            - generic [ref=f35e249]: "Buckets:"
+            - generic [ref=f35e250]: "2"
+          - generic [ref=f35e251]:
+            - generic [ref=f35e252]: "Size:"
+            - generic [ref=f35e253]: 37 B
+      - generic [ref=f35e353]:
+        - generic [ref=f35e354]:
+          - generic [ref=f35e355]:
+            - heading "qa5-note.md" [level=2] [ref=f35e356]
+            - generic [ref=f35e357]: qa5-prev-12021511 / qa5-note.md
+          - generic [ref=f35e358]:
+            - group [ref=f35e359]:
+              - button "Code" [ref=f35e360] [cursor=pointer]
+              - button "Rendered" [pressed] [ref=f35e361] [cursor=pointer]
+            - button "Discard" [disabled]
+            - button "Save" [disabled]
+            - button "Open in canvas" [ref=f35e362] [cursor=pointer]
+            - button "Download file" [ref=f35e365] [cursor=pointer]
+            - button "Delete file" [ref=f35e368] [cursor=pointer]
+            - button "Close preview" [ref=f35e371] [cursor=pointer]
+        - generic [ref=f35e375]:
+          - heading "QA5 note" [level=1] [ref=f35e376]
+          - paragraph [ref=f35e377]: "Ref: ART-probe"

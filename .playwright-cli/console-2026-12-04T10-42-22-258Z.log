@@ -1,0 +1,16 @@
+[     202ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://leap.epam.com/api/leap/ai-bootcamps/finalists-awards/access:1
+[     217ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://leap.epam.com/api/leap/user/:1
+[     217ms] [ERROR] Failed to identify amplitude user. ResponseError: Request failed with 401 
+    at n.fromResponse (https://leap.epam.com/static/module-backstage.ceb5b290bc27.js:5:24890)
+    at async https://leap.epam.com/static/main.8129cf0a96f6.js:1545:6558
+    at async i (https://leap.epam.com/static/main.8129cf0a96f6.js:1628:17374) @ https://leap.epam.com/static/main.8129cf0a96f6.js:1652
+[     218ms] [ERROR] ResponseError: Request failed with 401 
+    at n.fromResponse (https://leap.epam.com/static/module-backstage.ceb5b290bc27.js:5:24890)
+    at async https://leap.epam.com/static/main.8129cf0a96f6.js:1545:6558
+    at async i (https://leap.epam.com/static/main.8129cf0a96f6.js:1628:17374) @ :1
+[     220ms] [WARNING] AlertApi is deprecated and will be removed in a future release. Please migrate to ToastApi from @backstage/frontend-plugin-api. ToastApi provides richer features including title/description, links, icons, and per-toast timeouts. Example: toastApi.post({ title: "Saved!", status: "success", timeout: 5000 }) @ https://leap.epam.com/static/module-backstage.ceb5b290bc27.js:1
+[     222ms] ResponseError: Request failed with 401 
+    at n.fromResponse (https://leap.epam.com/static/module-backstage.ceb5b290bc27.js:5:24890)
+    at async https://leap.epam.com/static/main.8129cf0a96f6.js:1545:6558
+    at async i (https://leap.epam.com/static/main.8129cf0a96f6.js:1628:17374)
+[     227ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://leap.epam.com/api/permission/authorize:1

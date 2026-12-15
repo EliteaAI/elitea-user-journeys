@@ -1,0 +1,4 @@
+[   23738ms] [ERROR] Failed to load resource: the server responded with a status of 422 () @ https://demo.elitea.ai/api/v2/elitea_core/messages/prompt_lib/35/e046927a-ced4-45fc-bd66-f5af9d986d93?execution_contract=agent.execute.application.v1:1
+[   23843ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/message_feedback/prompt_lib/35/2f30c9f8-2cb4-4060-bf83-41e62845aa5c-error:1
+[  308239ms] [ERROR] Failed to load resource: the server responded with a status of 422 () @ https://demo.elitea.ai/api/v2/elitea_core/messages/prompt_lib/35/e046927a-ced4-45fc-bd66-f5af9d986d93?execution_contract=agent.execute.application.v1:1
+[  308344ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/message_feedback/prompt_lib/35/02ba47c7-d40c-43b3-a45c-ad713ead24a7-error:1

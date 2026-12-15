@@ -1,0 +1,4 @@
+[     110ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/app:1
+[    4765ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/artifacts/objects/35/qa5-probe-types?overwrite=true:1
+[  604256ms] [WARNING] Warning: Indexing all PDF objects @ https://demo.elitea.ai/app/assets/pdf.worker.min-CIqJB0yW.mjs:25
+[  804632ms] [WARNING] Warning: Indexing all PDF objects @ https://demo.elitea.ai/app/assets/pdf.worker.min-CIqJB0yW.mjs:25
