@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-021 — Open every supported kind of file: latest run
 
-**KNOWN** · run `12111722` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
+**KNOWN** · run `12141210` · published 2026-12-15 06:11 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **KNOWN (D4, D7, D15, D16, D17, D18)** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-11-1442-dzianisslava-rerun.md](../../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-021](../../journeys/artifact/UJ-ARTIFACT-021-file-types.md) · spec: [UJ-ARTIFACT-021-file-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js) · report: [2026-12-15-0611-dzianisslava-rerun.md](../../reports/artifact/2026-12-15-0611-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-021.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-021-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
