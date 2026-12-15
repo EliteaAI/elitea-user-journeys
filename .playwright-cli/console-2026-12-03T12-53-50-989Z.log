@@ -1,2 +1,0 @@
-[  954910ms] [ERROR] Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR @ https://demo.elitea.ai/api/v2/events/prompt_lib/35:1
-[  954911ms] [ERROR] Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR @ https://demo.elitea.ai/api/v2/notifications/events/prompt_lib/35:1
