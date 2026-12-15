@@ -41,10 +41,18 @@ body:
     id: count
     attributes:
       label: Journeys wanted
+      description: '"Any" creates as many journeys as optimal coverage, sense and readability need (at most 10); the plan says why.'
       options:
-        - "5"
+        - Any
+        - "1"
+        - "2"
         - "3"
+        - "4"
+        - "5"
+        - "6"
+        - "7"
         - "8"
+        - "9"
         - "10"
       default: 0
   - type: textarea
