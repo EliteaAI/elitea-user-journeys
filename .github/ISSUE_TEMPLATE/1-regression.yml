@@ -58,6 +58,15 @@ body:
         - "no"
       default: 0
   - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      description: Recorded in each journey's history row.
+      options:
+        - regression
+        - retest after a fix
+      default: 0
+  - type: dropdown
     id: file_bugs
     attributes:
       label: File NG bugs
