@@ -1,6 +1,6 @@
 # UJ-CHAT-003 — Fix a reply I don't like: latest run
 
-**Corresponds to Old app** · run `12111405` · published 2026-12-11 10:25 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12111405` · published 2026-12-11 10:25 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-003](../../journeys/chat/UJ-CHAT-003-fix-a-reply.md) · spec: [UJ-CHAT-003-fix-a-reply.js](../../specs/chat/journeys/UJ-CHAT-003-fix-a-reply.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-003.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

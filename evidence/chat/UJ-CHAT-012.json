@@ -1,0 +1,514 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-012-image-and-file-in-chat.js",
+ "run": "12150120",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: agent QA5-Painter-<run> with Image creation on (API); markers carry the run stamp",
+   "ok": true,
+   "at": "212009",
+   "loc": [
+    "composer"
+   ],
+   "shot": "evidence/j12-0.png",
+   "ms": 4700
+  },
+  {
+   "n": "1",
+   "title": "New chat → + → Modules: Image creation and Data Analysis are listed; Image creation is on",
+   "ok": false,
+   "at": "212014",
+   "loc": [
+    "newChat",
+    "composer",
+    "plusMenu",
+    "plus",
+    "modules",
+    "moduleRow"
+   ],
+   "shot": "evidence/j12-1.png",
+   "ms": 16966
+  },
+  {
+   "n": "2",
+   "title": "Send the image prompt: the reply shows the generated image inline and the marker",
+   "ok": false,
+   "at": "212031",
+   "loc": [
+    "composer",
+    "skipped"
+   ],
+   "shot": "evidence/j12-2.png",
+   "ms": 18337
+  },
+  {
+   "n": "3",
+   "title": "Click the image: it opens full size with its file name, Download and Delete",
+   "ok": false,
+   "at": "212049",
+   "shot": "evidence/j12-3.png",
+   "ms": 6405
+  },
+  {
+   "n": "4",
+   "title": "Download the image: a PNG file is saved",
+   "ok": false,
+   "at": "212055",
+   "shot": "evidence/j12-4.png",
+   "ms": 3986
+  },
+  {
+   "n": "5",
+   "title": "Artifacts: the chat's folder in the attachments bucket holds the image",
+   "ok": false,
+   "at": "212059",
+   "loc": [
+    "bucketLink"
+   ],
+   "shot": "evidence/j12-5.png",
+   "ms": 9732
+  },
+  {
+   "n": "6",
+   "title": "Agent: add QA5-Painter-<run> to a new chat and ask for an image: the image and the agent's marker",
+   "ok": false,
+   "at": "212109",
+   "loc": [
+    "composer",
+    "newChat",
+    "plusMenu",
+    "plus",
+    "category",
+    "submenuSearch",
+    "submenuItem",
+    "shareStart",
+    "skipped"
+   ],
+   "shot": "evidence/j12-6.png",
+   "ms": 262045
+  },
+  {
+   "n": "7",
+   "title": "Delete the image from the chat (Also delete from attachment storage left off): it is gone, also after a reload",
+   "ok": false,
+   "at": "212531",
+   "shot": "evidence/j12-7.png",
+   "ms": 4903
+  },
+  {
+   "n": "8",
+   "title": "Data Analysis: new chat, module on, attach a CSV and ask for a table and a bar chart PNG",
+   "ok": true,
+   "at": "212536",
+   "loc": [
+    "newChat",
+    "composer",
+    "plusMenu",
+    "plus",
+    "modules",
+    "moduleRow",
+    "fileInput"
+   ],
+   "shot": "evidence/j12-8.png",
+   "ms": 43829
+  },
+  {
+   "n": "9",
+   "title": "An image from another site in an answer shows as a link, not loaded (NG docs \"Images in answers\")",
+   "ok": false,
+   "at": "212620",
+   "loc": [
+    "newChat",
+    "composer"
+   ],
+   "shot": "evidence/j12-9.png",
+   "ms": 15900
+  },
+  {
+   "n": "10",
+   "title": "Back in the image chat: switch the model twice, each follow-up about the image is answered with no error",
+   "ok": true,
+   "at": "212636",
+   "loc": [
+    "composer",
+    "chip",
+    "modelOptions",
+    "modelOption",
+    "lastAnswer"
+   ],
+   "shot": "evidence/j12-10.png",
+   "ms": 46035
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "agent",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "106",
+    "name": "QA5-Painter-12150120"
+   }
+  },
+  {
+   "step": "0",
+   "name": "markers",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "MARK": "Ref: QA5-C12-12150120",
+    "MARKA": "Ref: QA5-C12A-12150120",
+    "MARKD": "Ref: QA5-C12D-12150120",
+    "MARKX": "Ref: QA5-C12X-12150120",
+    "MARKF": "Ref: QA5-C12F-12150120",
+    "MARKM1": "Ref: QA5-C12M1-12150120",
+    "MARKM2": "Ref: QA5-C12M2-12150120"
+   }
+  },
+  {
+   "step": "1",
+   "name": "Image creation row",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "text": "Image creation",
+    "checked": false,
+    "disabled": false
+   }
+  },
+  {
+   "step": "1",
+   "name": "Data Analysis row",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "text": "Data Analysis",
+    "checked": false,
+    "disabled": false
+   }
+  },
+  {
+   "step": "1",
+   "name": "Modules lists Image creation and Data Analysis",
+   "ok": true,
+   "observed": "Image creation | Data Analysis"
+  },
+  {
+   "step": "1",
+   "name": "runtime_capabilities.internal_tools",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "attachments": true,
+    "data_analysis": true,
+    "image_generation": false,
+    "internal_mcp": false,
+    "lazy_tools_mode": true,
+    "planner": true,
+    "project_context_builder": true,
+    "pyodide": false,
+    "skills_builder": true,
+    "subagents": true,
+    "swarm": false
+   }
+  },
+  {
+   "step": "1",
+   "name": "Image creation is on and the deployment can run it (old app: on, generates images)",
+   "ok": false,
+   "observed": "checked=true disabled=false worker image_generation=false · \"Image creation\"",
+   "defect": "D36"
+  },
+  {
+   "step": "1",
+   "name": "when the deployment cannot run it, the row is disabled with a reason (#3362 fix)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "disabled": false,
+    "text": "Image creation"
+   }
+  },
+  {
+   "step": "2",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "170"
+  },
+  {
+   "step": "2",
+   "name": "the reply carries the marker",
+   "ok": true,
+   "observed": " less than a minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style, then provide the required reference line. · Done when: 2 checks Some tool"
+  },
+  {
+   "step": "2",
+   "name": "the reply shows the generated image (old app: a 1024x1024 PNG thumbnail under the reply, chip \"ImageGen: generate_image\")",
+   "ok": false,
+   "observed": "[] · notice: Some tools were not available in this reply Built-in capability image_generation: this built-in capability is not available on this worker yet, so it was turned off for this agent. · reply:  less than a minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style, then provide the required reference line. · Done when: 2 checks Some tool",
+   "defect": "D36"
+  },
+  {
+   "step": "2",
+   "name": "no \"tools were not available\" notice under the reply",
+   "ok": false,
+   "observed": "Some tools were not available in this reply Built-in capability image_generation: this built-in capability is not available on this worker yet, so it was turned off for this agent.",
+   "defect": "D36"
+  },
+  {
+   "step": "3",
+   "name": "a full-size view opens with the image file name (old app: modal \"image_<stamp>.png\" with Download, Delete, Close)",
+   "ok": false,
+   "observed": "(no image in the reply)",
+   "defect": "D36"
+  },
+  {
+   "step": "4",
+   "name": "the image downloads as a .png (old app: image_<stamp>.png, 1024x1024)",
+   "ok": false,
+   "observed": "(no download)",
+   "defect": "D36"
+  },
+  {
+   "step": "5",
+   "name": "bucket name: NG app vs old app / NG docs",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "app": "chat-attachments",
+    "old": "attachments",
+    "docs": "attachments"
+   }
+  },
+  {
+   "step": "5",
+   "name": "the chat's folder lists a .png image (old app: attachments/<chat uuid>/image_<stamp>.png)",
+   "ok": false,
+   "observed": "(no folder 2631d77a…)",
+   "defect": "D36"
+  },
+  {
+   "step": "6",
+   "name": "the agent answers with its marker",
+   "ok": true,
+   "observed": "\n4 minutes ago\nQA5-Painter-12150120\nGoal: 生成一张蓝色水面上的黄色帆船图片，采用扁平卡通风格。 · Done when: 1 check\nSome tools were not available in this reply\n\nBuilt-in capability image"
+  },
+  {
+   "step": "6",
+   "name": "the agent's reply shows the generated image (old app: yellow_sailboat_<stamp>.png inline)",
+   "ok": false,
+   "observed": "[] · notice: Some tools were not available in this reply Built-in capability image_generation: this built-in capability is not available on this worker yet, so it was turned off for this agent.",
+   "defect": "D36"
+  },
+  {
+   "step": "7",
+   "name": "a confirm names the file and offers \"Also delete from attachment storage\" (old app: \"Delete confirmation\")",
+   "ok": false,
+   "observed": "(no image to delete)",
+   "defect": "D36"
+  },
+  {
+   "step": "7",
+   "name": "after Delete and a reload the image is gone and the reply text stays",
+   "ok": false,
+   "observed": "img=false gone=false",
+   "defect": "D36"
+  },
+  {
+   "step": "8",
+   "name": "Data Analysis is on",
+   "ok": true,
+   "observed": "{\"text\":\"Data Analysis\",\"checked\":true,\"disabled\":false}"
+  },
+  {
+   "step": "8",
+   "name": "the reply holds a table East 150, North 120, South 80, West 50 in that order (old app: same table + \"Download as xlsx\")",
+   "ok": true,
+   "observed": "Region Total Sales East 150 North 120 South 80 West 50"
+  },
+  {
+   "step": "8",
+   "name": "the chart is offered as a PNG file (link or image) in the reply (old app: an image whose address is internal, so it does not load)",
+   "ok": true,
+   "observed": "{\"links\":[\"total_sales_by_region.png -> https://demo.elitea.ai/api/v2/artifacts/artifact/default/19/chat-attachments/93f72267-190f-4080-9b1c-c080de7339e4/total_\"],\"imgs\":[]}"
+  },
+  {
+   "step": "9",
+   "name": "platform settings: markdown_image_mode (absent → open)",
+   "ok": true,
+   "info": true,
+   "observed": "(absent)"
+  },
+  {
+   "step": "9",
+   "name": "old app: the <img> is kept, the image does not load (alt text shown), no link",
+   "ok": true,
+   "info": true,
+   "observed": "old/j12-12.png"
+  },
+  {
+   "step": "9",
+   "name": "the external image is not loaded; a link labelled \"qa5 external cat\" opens it instead",
+   "ok": false,
+   "observed": "loaded=1 links=[]",
+   "defect": "D37"
+  },
+  {
+   "step": "10",
+   "name": "models",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "before": "GPT-5.6-Terra",
+    "offered": [
+     "Claude Haiku 5.5",
+     "GPT-5.6-Terra",
+     "GPT-6-Luna",
+     "GPT-6.1-Sol"
+    ],
+    "picked": [
+     "Claude Haiku 5.5",
+     "GPT-6-Luna"
+    ]
+   }
+  },
+  {
+   "step": "10",
+   "name": "follow-ups",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "model": "Claude Haiku 5.5",
+     "ok": true,
+     "reply": "The dominant colors are sky blue and several shades of green from the layered hills, with the red lighthouse as the main accent. Ref: QA5-C12M1-12150120",
+     "err": false
+    },
+    {
+     "model": "GPT-6-Luna",
+     "ok": true,
+     "reply": "Lighthouse Ref: QA5-C12M2-12150120",
+     "err": false
+    }
+   ]
+  },
+  {
+   "step": "10",
+   "name": "two other models were offered and picked",
+   "ok": true,
+   "observed": "[\"Claude Haiku 5.5\",\"GPT-6-Luna\"]"
+  },
+  {
+   "step": "10",
+   "name": "the follow-up after model 1 is answered with its marker",
+   "ok": true,
+   "observed": "Claude Haiku 5.5: The dominant colors are sky blue and several shades of green from the layered hills, with the red lighthouse as the main accent. Ref: QA5-C12M1-12150120"
+  },
+  {
+   "step": "10",
+   "name": "the follow-up after model 2 is answered with its marker",
+   "ok": true,
+   "observed": "GPT-6-Luna: Lighthouse Ref: QA5-C12M2-12150120"
+  },
+  {
+   "step": "10",
+   "name": "no error in either reply after the switches",
+   "ok": true,
+   "observed": "false,false"
+  }
+ ],
+ "defects": {
+  "D36": "reproduced",
+  "D37": "reproduced"
+ },
+ "fixtures": {
+  "QA5-Painter-12150120": {
+   "kind": "agent",
+   "id": "106",
+   "versions": [
+    {
+     "name": "base",
+     "id": "125"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-012",
+ "slug": "image-and-file-in-chat",
+ "n": 12,
+ "title": "Make an image and a file in chat",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-14T21:35Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md",
+ "assets": [
+  "UJ-CHAT-012-0.png",
+  "UJ-CHAT-012-1-modules.png",
+  "UJ-CHAT-012-1.png",
+  "UJ-CHAT-012-10-model1.png",
+  "UJ-CHAT-012-10-model2.png",
+  "UJ-CHAT-012-10.png",
+  "UJ-CHAT-012-2-reply.png",
+  "UJ-CHAT-012-2.png",
+  "UJ-CHAT-012-3-full.png",
+  "UJ-CHAT-012-3.png",
+  "UJ-CHAT-012-4-download.png",
+  "UJ-CHAT-012-4.png",
+  "UJ-CHAT-012-5-bucket.png",
+  "UJ-CHAT-012-5.png",
+  "UJ-CHAT-012-6-agent.png",
+  "UJ-CHAT-012-6.png",
+  "UJ-CHAT-012-7-deleted.png",
+  "UJ-CHAT-012-7.png",
+  "UJ-CHAT-012-8-analysis.png",
+  "UJ-CHAT-012-8.png",
+  "UJ-CHAT-012-9-external.png",
+  "UJ-CHAT-012-9.png",
+  "UJ-CHAT-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-0.png",
+  "UJ-CHAT-012-1-modules.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-1-modules.png",
+  "UJ-CHAT-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-1.png",
+  "UJ-CHAT-012-10-model1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-10-model1.png",
+  "UJ-CHAT-012-10-model2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-10-model2.png",
+  "UJ-CHAT-012-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-10.png",
+  "UJ-CHAT-012-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-2-reply.png",
+  "UJ-CHAT-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-2.png",
+  "UJ-CHAT-012-3-full.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-3-full.png",
+  "UJ-CHAT-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-3.png",
+  "UJ-CHAT-012-4-download.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-4-download.png",
+  "UJ-CHAT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-4.png",
+  "UJ-CHAT-012-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-5-bucket.png",
+  "UJ-CHAT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-5.png",
+  "UJ-CHAT-012-6-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-6-agent.png",
+  "UJ-CHAT-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-6.png",
+  "UJ-CHAT-012-7-deleted.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-7-deleted.png",
+  "UJ-CHAT-012-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-7.png",
+  "UJ-CHAT-012-8-analysis.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-8-analysis.png",
+  "UJ-CHAT-012-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-8.png",
+  "UJ-CHAT-012-9-external.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-9-external.png",
+  "UJ-CHAT-012-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-9.png",
+  "UJ-CHAT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-012-KNOWN.webm"
+ }
+}

@@ -12,11 +12,13 @@
 // Fixtures: step 0 seeds bucket qa5-app-<run>, an Artifact toolkit on it and an agent over the API; all deleted at the end
 // Known:    D2 (step 5): where an upstream proxy/WAF refuses HTML bodies (demo.elitea.ai) the editor says only "Failed to save file."
 //           while the upload dialog explains the proxy block; on a deployment without such a proxy the save works.
+//           (D2 did not reproduce on demo on 2026-12-14, after the Cloudflare rule for HTML bodies was changed.)
 //           D1 (step 2): the new app has no rendered/Preview mode for HTML (it opens the code editor); the old app rendered it in a
 //           sandboxed iframe (sandbox="allow-scripts") and ran its JavaScript. While D1 reproduces the run reports KNOWN and the
 //           steps that need the rendered page are skipped. (Old TMS case ELITEA-2725 says scripts do not run in Preview; the old app and TMS 3145… say they do.)
 // Evidence: evidence/j6-<VERDICT>.webm · evidence/j6-<step>.png · evidence/j6.json
 
+cleanShots(548);   // frames go to a public repo: clip right of the sidebar and the bucket list
 const BUCKET = fresh('qa5-app');
 const MARK = `Ref: ART-${RUN}`;
 const FILE = 'qa5-app.html';
@@ -77,7 +79,7 @@ try {
     const offered = await page.getByRole('button').evaluateAll(e => e.map(x => (x.getAttribute('aria-label') || x.innerText || '').trim()).filter(t => /^(Rendered|Preview|Code|Raw)$/.test(t)));
     rendered = offered.some(t => /^(Rendered|Preview)$/.test(t));
     info('mode buttons offered for the HTML file', offered.join(', ') || '(none: code editor only)');
-    await shot('2-preview', page.locator('body'));
+    await shot('2-preview', page.locator('main'));
     await expect('the preview offers a rendered mode for HTML (the old app had Preview/Raw)', rendered, offered.join(', ') || 'code editor only', { defect: 'D1' });
     if (!rendered) { info('steps 3-4 skipped', 'no rendered page to interact with (D1)'); return; }
     await mode('Rendered', 'Preview').click();
@@ -99,7 +101,7 @@ try {
     const p = await probe();
     await expect('two clicks counted by the page\'s own handler', p.c === '2', p.c);
     await expect('typed text is echoed by the page\'s own handler', p.m === 'echo:hello', p.m);
-    await shot('3-interact', page.locator('body'));
+    await shot('3-interact', page.locator('main'));
   });
 
   await step(4, 'The sandbox holds: no network, no parent access, no navigation', async () => {
@@ -136,7 +138,7 @@ try {
       const body = await stored();
       await expect('the stored file still contains the script and the edit', body.includes('<script>') && body.includes(`JS-V2 ${MARK}`), body.slice(0, 60));
     }
-    await shot('5-edited', page.locator('body'));
+    await shot('5-edited', page.locator('main'));
   });
 } finally {
   const del = async (m, p, what) => { try { const r = await api(m, p); await note('cleanup', { what, status: r.status }); } catch (e) { info('cleanup failed ' + what, String(e.message).slice(0, 100)); } };

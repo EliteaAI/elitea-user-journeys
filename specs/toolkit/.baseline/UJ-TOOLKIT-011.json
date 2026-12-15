@@ -1,0 +1,113 @@
+{
+ "spec": "j11-basic-sweep.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the bucket and all 6 toolkits are created",
+   "cond": "b.status < 300 && Object.keys(ids).length === 6",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Test pane lists the 8 selected Artifact tools",
+   "cond": "opts.length >= 8",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Read file shows the marker ${M}",
+   "cond": "r.includes(M)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "grep_file finds the line",
+   "cond": "/appended/.test(out(gr))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "list_files lists the file",
+   "cond": "out(ls).includes(FILE)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "get_file_metadata describes the file",
+   "cond": "out(md).includes(FILE) && !/__result_status__\\W+error/.test(out(md))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply quotes the file content",
+   "cond": "!!r && r.text.includes(`${M}-CHAT`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the file exists in the bucket afterwards",
+   "cond": "out(ls).includes(`chat-${FILE}`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "append_data and edit_file change the file (read_file shows both changes)",
+   "cond": "/appended-by-chat/.test(out(rd)) && out(rd).includes(`${M}-EDITED`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "delete_file removes the file (or asks for approval first, if the policy marks it sensitive)",
+   "cond": "!!gone || card > 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "list_projects returns projects",
+   "cond": "okRes(lp) && out(lp).length > 30",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "search_using_jql returns issues",
+   "cond": "okRes(sq) && /key|summary|issue/i.test(out(sq))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "search_by_title or site_search returns pages",
+   "cond": "(okRes(st) && out(st).length > 30) || (okRes(ss) && out(ss).length > 30)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "search_work_items returns work items",
+   "cond": "okRes(sw) && /id|title/i.test(out(sw))",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "get_wiki returns the project wiki",
+   "cond": "okRes(gw) && /wiki|name|id/i.test(out(gw))",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "ADO Repos lists branches (main) and reads README.md",
+   "cond": "br.json?.ok === true && /^main$/m.test(String(br.json?.result ?? \"\")) && rf.json?.ok === true && out(rf).length > 20",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "search_memory finds the stored fact",
+   "cond": "out(sm).includes(M)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the Jira, Confluence, ADO Boards, ADO Wiki and Memory pages open",
+   "cond": "bad.length === 0",
+   "defect": null
+  }
+ ]
+}

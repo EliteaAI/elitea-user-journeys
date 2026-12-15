@@ -6,4 +6,4 @@ Journey: [UJ-SKILL-001](../../journeys/skill/UJ-SKILL-001-author-prove.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-01 11:16 UTC | round | aliaksandr-valadzko | demo.elitea.ai 15 | not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30) | `12011145` | KNOWN | PARTIAL | D1, D2 | [report](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) |
+| 2026-12-01 11:16 UTC | round | aliaksandr-valadzko | demo.elitea.ai | not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30) | `12011145` | KNOWN | PARTIAL | D1, D2 | [report](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) |

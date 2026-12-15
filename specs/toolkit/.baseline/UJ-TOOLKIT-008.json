@@ -1,0 +1,47 @@
+{
+ "spec": "j8-index-search.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "credential, toolkit and alpha marker",
+   "cond": "c.status < 300 && t.status < 300 && !!ALPHA",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the two indexes count 3 and 2 documents",
+   "cond": "indexed(a) === 3 && indexed(m) === 2",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "${tool}: the all-files index returns alpha.md / its marker",
+   "cond": "stepback ? /alpha/i.test(ra) : ra.includes(ALPHA)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "${tool}: the all-files index can return gamma.txt",
+   "cond": "/gamma\\.txt|QA5-TK-7-GAMMA/i.test(rgFull)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "${tool}: the *.md index never returns gamma.txt",
+   "cond": "!/gamma\\.txt|QA5-TK-7-GAMMA/i.test(rm)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the agent reply quotes the alpha marker from the index",
+   "cond": "(r.text || '').includes(ALPHA)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the deleted index is gone and the other stays",
+   "cond": "!t.includes(IDX_MD) && t.includes(IDX_ALL)",
+   "defect": null
+  }
+ ]
+}

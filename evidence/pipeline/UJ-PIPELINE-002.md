@@ -1,6 +1,6 @@
 # UJ-PIPELINE-002 — Pass data between steps: state variables, f-strings, State Modifier and Printer nodes: latest run
 
-**KNOWN** · run `12101235` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL (PASS with 1 Low defect)** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12101235` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL (PASS with 1 Low defect)** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-PIPELINE-002](../../journeys/pipeline/UJ-PIPELINE-002-state-data-flow.md) · spec: [UJ-PIPELINE-002-state-data-flow.js](../../specs/pipeline/journeys/UJ-PIPELINE-002-state-data-flow.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-002.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

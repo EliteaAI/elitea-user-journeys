@@ -1,0 +1,125 @@
+{
+ "spec": "j12-image-and-file-in-chat.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "Modules lists Image creation and Data Analysis",
+   "cond": "/Image creation/i.test(img.text) && /Data Analysis/i.test(da.text)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Image creation is on and the deployment can run it (old app: on, generates images)",
+   "cond": "on.checked === true && runs",
+   "defect": "D36"
+  },
+  {
+   "step": "2",
+   "name": "the reply carries the marker",
+   "cond": "(await mainText()).split(MARK).length > 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply shows the generated image (old app: a 1024x1024 PNG thumbnail under the reply, chip \"ImageGen: generate_image\")",
+   "cond": "imgs.some(i => i.w >= 256)",
+   "defect": "D36"
+  },
+  {
+   "step": "2",
+   "name": "no \"tools were not available\" notice under the reply",
+   "cond": "!notice",
+   "defect": "D36"
+  },
+  {
+   "step": "3",
+   "name": "a full-size view opens with the image file name (old app: modal \"image_<stamp>.png\" with Download, Delete, Close)",
+   "cond": "!!img && /\\.png/i.test(dialog)",
+   "defect": "D36"
+  },
+  {
+   "step": "4",
+   "name": "the image downloads as a .png (old app: image_<stamp>.png, 1024x1024)",
+   "cond": "/\\.png$/i.test(file)",
+   "defect": "D36"
+  },
+  {
+   "step": "5",
+   "name": "the chat\\'s folder lists a .png image (old app: attachments/<chat uuid>/image_<stamp>.png)",
+   "cond": "hasFolder && /\\.png/i.test(t)",
+   "defect": "D36"
+  },
+  {
+   "step": "6",
+   "name": "the agent answers with its marker",
+   "cond": "(await mainText()).includes(MARKA)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the agent\\'s reply shows the generated image (old app: yellow_sailboat_<stamp>.png inline)",
+   "cond": "imgs.some(i => i.w >= 256)",
+   "defect": "D36"
+  },
+  {
+   "step": "7",
+   "name": "a confirm names the file and offers \"Also delete from attachment storage\" (old app: \"Delete confirmation\")",
+   "cond": "/delete/i.test(dlg) && /storage/i.test(dlg)",
+   "defect": "D36"
+  },
+  {
+   "step": "7",
+   "name": "after Delete and a reload the image is gone and the reply text stays",
+   "cond": "!!img && gone && (await mainText()).includes(MARKA)",
+   "defect": "D36"
+  },
+  {
+   "step": "8",
+   "name": "Data Analysis is on",
+   "cond": "da.checked === true",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the reply holds a table East 150, North 120, South 80, West 50 in that order (old app: same table + \"Download as xlsx\")",
+   "cond": "/East\\s*150.*North\\s*120.*South\\s*80.*West\\s*50/.test(rows)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the chart is offered as a PNG file (link or image) in the reply (old app: an image whose address is internal, so it does not load)",
+   "cond": "links.some(l => /\\.png/i.test(l)) || imgs.some(i => /\\.png|artifact/i.test(i.src + i.alt))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the external image is not loaded; a link labelled \"qa5 external cat\" opens it instead",
+   "cond": "loaded === 0 && links.length > 0",
+   "defect": "D37"
+  },
+  {
+   "step": "10",
+   "name": "two other models were offered and picked",
+   "cond": "pick.length === 2",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the follow-up after model 1 is answered with its marker",
+   "cond": "!!(got[0] && got[0].ok)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the follow-up after model 2 is answered with its marker",
+   "cond": "!!(got[1] && got[1].ok)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "no error in either reply after the switches",
+   "cond": "got.length === 2 && got.every(g => !g.err)",
+   "defect": null
+  }
+ ]
+}

@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-012](../../journeys/agent/UJ-AGENT-012-safe-publish.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 08:22 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed | `12111051` | KNOWN | PARTIAL | D-PUB-BLOCK, D-VAL-SCAN | [report](../../reports/agent/2026-12-11-AksanaBakovets.md) |
+| 2026-12-11 08:22 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed | `12111051` | KNOWN | PARTIAL | D-PUB-BLOCK, D-VAL-SCAN | [report](../../reports/agent/2026-12-11-AksanaBakovets.md) |

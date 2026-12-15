@@ -1,0 +1,77 @@
+{
+ "spec": "j5-least-privilege.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures exist",
+   "cond": "c.status < 300 && t.status < 300 && a.status < 300",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the 4 groups are shown with counts",
+   "cond": "Object.values(g).every(v => /\\d+\\s*\\/\\s*\\d+/.test(v))",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Read counts 1 selected (read_file), the header 1",
+   "cond": "/^1\\s*\\/\\s*\\d+/.test(g.read) && /TOOLS\\s*1\\s*\\//i.test(await hdr())",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the Read header selects every Read tool",
+   "cond": "new RegExp(`^${total}\\\\s*/\\\\s*${total}`).test(r)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Create & update, Delete, Execute stay at 0",
+   "cond": "[await cnt('create-update'), await cnt('delete'), await cnt('execute')].every(v => /^0\\s*\\//.test(v))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "after the search, Read is still all selected and Delete counts 1",
+   "cond": "/^(\\d+)\\s*\\/\\s*\\1$/.test(r) && /^1\\s*\\//.test(d)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Save succeeds",
+   "cond": "!!resp && resp.status() < 300",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload the counts are the same",
+   "cond": "h1 === h0 && /^(\\d+)\\s*\\/\\s*\\1$/.test(r) && /^1\\s*\\//.test(d) && /^0\\s*\\//.test(cu)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "create_file is not among the saved tools; delete_file is",
+   "cond": "!st.includes('create_file') && st.includes('delete_file')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the agent says it has no create_file tool",
+   "cond": "/(don['’]t|do not|doesn['’]t|does not|no)\\s+(have\\s+)?(a\\s+)?[`'\"]?create_file|not available|isn['’]t available|cannot create|can['’]t create/i.test(r.text || ''), (r.text || '').slice(0, 300)); await expect('no create_file call in the run', !/create_file\\s*[(·:]|Calling 'create_file'/i.test(txt.replace(/Use your create_file tool/g, '')), txt.slice(0, 300)); info('the agent card on the agent page', 'checked in step 6'); }); await step(6, 'The agent page: the toolkit card shows the toolkit with its tools', async () => { await openApp(`agents/all/${agId}`, loc('card', TK)); await wait(1500); const c = (await loc('card', TK).innerText().catch(() => '')).replace(/\\s+/g, ' '); await shot('6-card', loc('card', TK)); await expect('the toolkit card is on the agent', c.includes(TK), c.slice(0, 200)); }); } finally { info('fixtures kept (test data, per the QA)', { toolkit: tkId, credential: credId, agent: agId }); }",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "no create_file call in the run",
+   "cond": "!/create_file\\s*[(·:]|Calling 'create_file'/i.test(txt.replace(/Use your create_file tool/g, '')), txt.slice(0, 300)); info('the agent card on the agent page', 'checked in step 6');",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the toolkit card is on the agent",
+   "cond": "c.includes(TK)",
+   "defect": null
+  }
+ ]
+}

@@ -6,4 +6,4 @@ Journey: [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 08:47 UTC | round | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12141041` | KNOWN | not run | D4 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-14 08:47 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12141041` | KNOWN | not run | D4 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |

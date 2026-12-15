@@ -1,24 +1,23 @@
 # UJ-ARTIFACT-006 — Run an HTML mini-app from a bucket safely: latest run
 
-**KNOWN** · run `12021717` · published 2026-12-02 14:53 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12141200` · published 2026-12-15 06:11 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
-Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md) · spec: [UJ-ARTIFACT-006-html-sandbox.js](../../specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-006.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md) · spec: [UJ-ARTIFACT-006-html-sandbox.js](../../specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js) · report: [2026-12-15-0611-dzianisslava-rerun.md](../../reports/artifact/2026-12-15-0611-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-006.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
-Known defects: **D1** reproduced · **D2** reproduced
+🎬 **Video of the whole run:** [UJ-ARTIFACT-006-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+
+Known defects: **D1** reproduced · **D2** not reproduced
 
 ## Step 0 ✔ Seed a bucket, the Artifact toolkit and an agent (API)
 
 - ✔ bucket, toolkit and agent exist → "200,201,201,201"
 
-![UJ-ARTIFACT-006-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-0.png)
 
 ## Step 1 ✔ Ask the agent to build the HTML mini-app
 
 - ✔ the agent answers Done → "Done"
 - ✔ qa5-app.html is in the bucket → "qa5-app.html"
 
-![UJ-ARTIFACT-006-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1.png)
-![UJ-ARTIFACT-006-1-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1-reply.png)
 
 ## Step 2 ✘ Open the file: the page renders and its JavaScript runs
 
@@ -41,12 +40,13 @@ Known defects: **D1** reproduced · **D2** reproduced
 
 ![UJ-ARTIFACT-006-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-4.png)
 
-## Step 5 ✘ Edit the HTML and save: the new script runs
+## Step 5 ✔ Edit the HTML and save: the new script runs
 
 - ✔ Raw/Code shows the script source → "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"v"
 - ✔ Save becomes enabled → "Save"
-- ℹ save outcome → "failed: Failed to save file."
-- ✘ saving the HTML either succeeds or explains that a proxy blocked it `[D2]` → "failed: Failed to save file."
+- ℹ save outcome → "saved"
+- ✔ saving the HTML either succeeds or explains that a proxy blocked it `[D2]` → "saved: "
+- ✔ the stored file still contains the script and the edit → "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf"
 
 ![UJ-ARTIFACT-006-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png)
 ![UJ-ARTIFACT-006-5-edited.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5-edited.png)

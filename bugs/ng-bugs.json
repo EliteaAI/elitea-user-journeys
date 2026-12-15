@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-14T13:45Z",
+ "synced_at": "2026-12-15T08:09Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1005,12 +1005,12 @@
    "number": 3680,
    "title": "[BUG] Toolkits: the Test settings result has no copy action",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3680",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T07:36:37Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:29:52Z",
    "journeys": [
     "UJ-TOOLKIT-002"
    ]
@@ -1019,12 +1019,12 @@
    "number": 3684,
    "title": "[BUG] Toolkits: Create new from the agent Tools does not return to the agent or attach the new toolkit",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3684",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T08:00:03Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:29:51Z",
    "journeys": [
     "UJ-TOOLKIT-003"
    ]
@@ -1033,12 +1033,12 @@
    "number": 3689,
    "title": "[BUG] Indexes: Save & Reindex starts the reindex without the confirmation dialog",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3689",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "Sshchornyi",
    "created_at": "2026-12-14T08:48:47Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:29:50Z",
    "journeys": [
     "UJ-INDEX-005"
    ]
@@ -1047,12 +1047,12 @@
    "number": 3690,
    "title": "[BUG] Chat: Reasoning effort set in Model settings is lost after a reload, with no error shown",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3690",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T09:05:04Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:32Z",
    "journeys": [
     "UJ-CHAT-006"
    ]
@@ -1061,12 +1061,12 @@
    "number": 3691,
    "title": "[BUG] Chat: switching an agent's version hides the earlier messages until a reload",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3691",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T09:05:09Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:33Z",
    "journeys": [
     "UJ-CHAT-006"
    ]
@@ -1075,12 +1075,12 @@
    "number": 3692,
    "title": "[BUG] Chat: an agent added after a model reply fails from its 2nd turn: \"A required runtime dependency is unavailable\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3692",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
    "author": "marara-h",
    "created_at": "2026-12-14T09:05:12Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:23Z",
    "journeys": [
     "UJ-CHAT-006"
    ]
@@ -1089,12 +1089,12 @@
    "number": 3694,
    "title": "[BUG] Agents: two toolkits with the same tool name make every chat fail with Request refused by policy",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3694",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T09:24:33Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:58:25Z",
    "journeys": [
     "UJ-TOOLKIT-006"
    ]
@@ -1103,12 +1103,12 @@
    "number": 3695,
    "title": "[BUG] Chat: Skills Builder link to the new skill opens the Skills list, not the skill",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3695",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:32:22Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:35:46Z",
    "journeys": [
     "UJ-SKILL-013"
    ]
@@ -1117,12 +1117,12 @@
    "number": 3696,
    "title": "[BUG] Chat: run check marks a skill made by Skills Builder \"Blocked\" after the skill is saved",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3696",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:32:26Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:35:47Z",
    "journeys": [
     "UJ-SKILL-013"
    ]
@@ -1131,12 +1131,12 @@
    "number": 3697,
    "title": "[BUG] Skills: Instructions has no SKILL.md header, so Name and Description do not sync with it",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3697",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:38:24Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T06:36:15Z",
    "journeys": [
     "UJ-SKILL-014"
    ]
@@ -1145,12 +1145,12 @@
    "number": 3698,
    "title": "[BUG] Skills: a SKILL.md pasted into Instructions does not fill Name and Description",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3698",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:39:33Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T21:37:45Z",
    "journeys": [
     "UJ-SKILL-014"
    ]
@@ -1159,12 +1159,12 @@
    "number": 3699,
    "title": "[BUG] Skills: Preview of Instructions shows the SKILL.md header as text",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3699",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:39:39Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T21:37:46Z",
    "journeys": [
     "UJ-SKILL-014"
    ]
@@ -1173,40 +1173,26 @@
    "number": 3700,
    "title": "[BUG] Skills: Export writes a second header when the Instructions start with one",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3700",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "MarynaApanasik",
    "created_at": "2026-12-14T09:39:43Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T21:37:46Z",
    "journeys": [
     "UJ-SKILL-014"
-   ]
-  },
-  {
-   "number": 3714,
-   "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
-   "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
-   "state": "open",
-   "state_reason": "",
-   "priority": "P2",
-   "author": "MarynaApanasik",
-   "created_at": "2026-12-14T13:54:23Z",
-   "closed_at": "",
-   "journeys": [
-    "UJ-SKILL-015"
    ]
   },
   {
    "number": 3701,
    "title": "[BUG] Chat: a pinned chat folder loses its pin after a page reload",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3701",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T10:06:01Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:14Z",
    "journeys": [
     "UJ-CHAT-007"
    ]
@@ -1215,12 +1201,12 @@
    "number": 3702,
    "title": "[BUG] Chat: deleting a chat folder that holds a chat fails with 500, and the folder stays",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3702",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
    "author": "marara-h",
    "created_at": "2026-12-14T10:06:05Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:14Z",
    "journeys": [
     "UJ-CHAT-007"
    ]
@@ -1229,12 +1215,12 @@
    "number": 3703,
    "title": "[BUG] Toolkits: the index History of a manual Reindex says \"by schedule\" and \"indexed\": undefined",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3703",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T10:18:47Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T20:29:51Z",
    "journeys": [
     "UJ-TOOLKIT-007"
    ]
@@ -1245,7 +1231,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3704",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T11:22:55Z",
    "closed_at": "",
@@ -1257,12 +1243,12 @@
    "number": 3705,
    "title": "[BUG] Chat: Mention notification shows only \"Chat user mentioned\", with no sender, no chat and no link",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3705",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T12:41:18Z",
-   "closed_at": "",
+   "closed_at": "2026-12-14T19:23:34Z",
    "journeys": [
     "UJ-CHAT-008"
    ]
@@ -1273,7 +1259,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3706",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T12:41:23Z",
    "closed_at": "",
@@ -1287,7 +1273,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3707",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T12:41:28Z",
    "closed_at": "",
@@ -1299,14 +1285,462 @@
    "number": 3708,
    "title": "[BUG] Chat: The + menu has no Invite Users, so a user cannot add teammates while creating a chat",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3708",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T12:41:33Z",
+   "closed_at": "2026-12-15T06:15:30Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3710,
+   "title": "[BUG] Skills: \"Use this skill in an agent\" attaches a 51st skill to an agent that already has 50",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3710",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:39Z",
+   "closed_at": "2026-12-14T19:23:55Z",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3711,
+   "title": "[BUG] Chat: a message with 6 ~skill mentions gets no limit error, and an unpredictable subset of skills runs",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3711",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:41Z",
+   "closed_at": "2026-12-14T19:23:56Z",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3712,
+   "title": "[BUG] Agents: no search box for attached skills; with 50 skills the only way to find one is to scroll",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3712",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:43Z",
+   "closed_at": "2026-12-14T19:23:56Z",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3713,
+   "title": "[BUG] Agents: the disabled \"+ Skill\" button at 50/50 gives no reason",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3713",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:50:45Z",
+   "closed_at": "2026-12-14T19:23:57Z",
+   "journeys": [
+    "UJ-SKILL-016"
+   ]
+  },
+  {
+   "number": 3714,
+   "title": "[BUG] Agents: a published agent follows later edits of its attached skills",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3714",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-14T13:54:23Z",
+   "closed_at": "2026-12-14T21:12:05Z",
+   "journeys": [
+    "UJ-SKILL-015"
+   ]
+  },
+  {
+   "number": 3716,
+   "title": "[BUG] Chat: Settings › General has no Default Modules section, so Ask User can't be on by default for chats or agents",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3716",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:38Z",
+   "closed_at": "2026-12-14T20:46:20Z",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3717,
+   "title": "[BUG] Chat: a new chat always starts with Ask User off; there is no project default to inherit",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3717",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:39Z",
+   "closed_at": "2026-12-14T20:46:21Z",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3718,
+   "title": "[BUG] Chat: after Send answer, the Ask User answers summary appears only after a page reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3718",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T14:17:41Z",
+   "closed_at": "2026-12-14T19:23:33Z",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3721,
+   "title": "[BUG] Agents: the toolkit card shows no warning when the toolkit's credential fails",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3721",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-14T14:34:28Z",
+   "closed_at": "2026-12-15T07:31:50Z",
+   "journeys": [
+    "UJ-TOOLKIT-009"
+   ]
+  },
+  {
+   "number": 3738,
+   "title": "[BUG] Settings: Build with AI ignores the existing Project Context and drafts from scratch",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3738",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T17:45:28Z",
+   "closed_at": "2026-12-15T04:49:48Z",
+   "journeys": [
+    "UJ-AGENT-021"
+   ]
+  },
+  {
+   "number": 3741,
+   "title": "[BUG] Chat: Playback never replays a chat, Forward stays disabled",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3741",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T19:49:14Z",
+   "closed_at": "2026-12-15T04:49:48Z",
+   "journeys": [
+    "UJ-CHAT-011"
+   ]
+  },
+  {
+   "number": 3742,
+   "title": "[BUG] Chat: an agent made by the builder module answers \"Request refused · Configuration type is not supported\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3742",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:08:01Z",
+   "closed_at": "2026-12-15T05:28:16Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3743,
+   "title": "[BUG] Chat: the builder reply has no chip for the agent it created, so the agent can't be opened in Canvas",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3743",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:08:05Z",
+   "closed_at": "2026-12-15T05:07:07Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3744,
+   "title": "[BUG] Chat: + > Agents does not list an agent the builder module just created until the page is reloaded",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3744",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:08:09Z",
+   "closed_at": "2026-12-15T05:07:08Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3745,
+   "title": "[BUG] Chat: with the builder module off, the reply says \"Agent created\" although no agent is created",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3745",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:08:14Z",
+   "closed_at": "2026-12-15T05:07:08Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3746,
+   "title": "[BUG] Chat: the builder module is still named \"Elitea MCP Tools\" in + > Modules, not \"Agent & Pipeline Builder\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3746",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:08:18Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3747,
+   "title": "[BUG] Chat: Revoke of a share link acts at once, with no confirmation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3747",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:09:50Z",
+   "closed_at": "2026-12-15T04:49:49Z",
+   "journeys": [
+    "UJ-CHAT-011"
+   ]
+  },
+  {
+   "number": 3748,
+   "title": "[BUG] Chat: Export has no option to include the chat's attachments",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3748",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:09:54Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-011"
+   ]
+  },
+  {
+   "number": 3749,
+   "title": "[BUG] Chat: Share by link has no Never expires option",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3749",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:09:57Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-011"
+   ]
+  },
+  {
+   "number": 3750,
+   "title": "[BUG] Chat: Share by link always shares all messages, with no choice of messages",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3750",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T20:10:01Z",
+   "closed_at": "2026-12-15T04:49:49Z",
+   "journeys": [
+    "UJ-CHAT-011"
+   ]
+  },
+  {
+   "number": 3751,
+   "title": "[BUG] Agents: the Python sandbox switch is enabled and saves, although the deployment has no code sandbox",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3751",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:38:51Z",
+   "closed_at": "2026-12-15T05:22:49Z",
+   "journeys": [
+    "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 3752,
+   "title": "[BUG] Agents: Save stays disabled after an instructions-only edit on a version the Builder module patched",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3752",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:38:53Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 3753,
+   "title": "[BUG] Agents: Publish succeeds after a skill is attached since the validation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3753",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:33Z",
+   "closed_at": "2026-12-15T04:55:31Z",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3754,
+   "title": "[BUG] Agents: the export file has no Editor notes",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3754",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:39Z",
+   "closed_at": "2026-12-15T04:49:36Z",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3755,
+   "title": "[BUG] Agents: the Publish check does not name the model or the sub-agent",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3755",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:43Z",
+   "closed_at": "2026-12-15T04:55:32Z",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3756,
+   "title": "[BUG] Agents: Fork parameters do not show the Editor notes",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3756",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:49Z",
+   "closed_at": "2026-12-15T04:49:37Z",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3757,
+   "title": "[BUG] Agents: an agent with 3 skills answers \"incomplete or invalid response\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3757",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-14T20:53:52Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 3758,
+   "title": "[BUG] Chat: an image from another site loads in an answer instead of showing as a link",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3758",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-14T21:08:37Z",
+   "closed_at": "2026-12-15T04:27:19Z",
+   "journeys": [
+    "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 3776,
+   "title": "[BUG] Agents: + Toolkit list offers toolkits that are already attached and hides others (attachment id used instead of toolkit id)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3776",
    "state": "open",
    "state_reason": "",
    "priority": "",
-   "author": "marara-h",
-   "created_at": "2026-12-14T12:41:33Z",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T05:55:36Z",
    "closed_at": "",
    "journeys": [
-    "UJ-CHAT-008"
+    "UJ-TOOLKIT-011"
+   ]
+  },
+  {
+   "number": 3777,
+   "title": "[BUG] Toolkits: Save stays active with a name over the limit, and New Toolkit saves it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3777",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T06:08:24Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-011"
+   ]
+  },
+  {
+   "number": 3778,
+   "title": "[BUG] Credentials: Load more replaces the list with the next page instead of adding to it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3778",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "SamvelSimonyan",
+   "created_at": "2026-12-15T06:33:49Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLKIT-011"
+   ]
+  },
+  {
+   "number": 3779,
+   "title": "[BUG] Toolkits: New Toolkit saves a toolkit with an empty name",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3779",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-15T07:51:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLFORM-001"
    ]
   }
  ]

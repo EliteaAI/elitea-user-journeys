@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-006 — Blocked toolkit and blocked tool: the toolkit is gone from the catalogue, the agent cannot use the tool, no restart: latest run
 
-**FAIL** · run `12101053` · published 2026-12-10 08:01 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **FAIL (run 12091620, one check)** · old app **NOT OBSERVED** · priority 1
+**FAIL** · run `12101053` · published 2026-12-10 08:01 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **FAIL (run 12091620, one check)** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md) · spec: [UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-006.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

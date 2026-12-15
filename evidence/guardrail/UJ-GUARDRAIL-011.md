@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-011 — A scheduled run set to "pause and ask the owner" waits at a listed sensitive tool; the owner rejects one run and approves another: latest run
 
-**Corresponds to Old app** · run `12111255` · published 2026-12-11 09:59 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS (run 12111255, 2026-12-11) — schedules carry on_approval_required = notify_and_wait (API only; the platform default stays fail)** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12111255` · published 2026-12-11 09:59 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12111255, 2026-12-11) — schedules carry on_approval_required = notify_and_wait (API only; the platform default stays fail)** · old app **WORKS** · priority 2
 
 Journey: [UJ-GUARDRAIL-011](../../journeys/guardrail/UJ-GUARDRAIL-011-scheduled-notify-and-wait.md) · spec: [UJ-GUARDRAIL-011-scheduled-notify-and-wait.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-011-scheduled-notify-and-wait.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-011.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

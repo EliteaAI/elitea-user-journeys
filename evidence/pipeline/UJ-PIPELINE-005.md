@@ -1,6 +1,6 @@
 # UJ-PIPELINE-005 — Call a sub-agent or sub-pipeline (Agent node): latest run
 
-**KNOWN** · run `12101148` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12101148` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-PIPELINE-005](../../journeys/pipeline/UJ-PIPELINE-005-agent-node.md) · spec: [UJ-PIPELINE-005-agent-node.js](../../specs/pipeline/journeys/UJ-PIPELINE-005-agent-node.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-005.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

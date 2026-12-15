@@ -1,0 +1,41 @@
+{
+ "spec": "j2-prove-tool.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the tool picker lists Read file and List branches in repo",
+   "cond": "opts.some(o => /read file$/i.test(o)) && opts.some(o => /list branches/i.test(o))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the result shows \"Marker: ${MARKER}\"",
+   "cond": "txt.includes(MARKER)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a copy control is offered on the result (old app: Copy markdown / Copy text)",
+   "cond": "n > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the clipboard holds the marker",
+   "cond": "clip.includes(MARKER)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the result lists the main branch",
+   "cond": "/\\bmain\\b/.test(t2)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the Run history panel opens",
+   "cond": "await loc('historyPanel').isVisible()",
+   "defect": null
+  }
+ ]
+}

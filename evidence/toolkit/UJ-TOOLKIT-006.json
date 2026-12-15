@@ -1,0 +1,397 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-006-sensitive-writes.js",
+ "run": "12141312",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed (API): credential, bucket file, 3 toolkits; agent 1 = GitHub + Confluence, agent 2 = Artifact",
+   "ok": true,
+   "at": "091235",
+   "shot": "evidence/j6-0.png",
+   "ms": 9183
+  },
+  {
+   "n": "1",
+   "title": "Non-sensitive write: update the Confluence page runs with no card and the page has the new marker",
+   "ok": true,
+   "at": "091244",
+   "loc": [
+    "panel"
+   ],
+   "shot": "evidence/j6-1.png",
+   "ms": 24014
+  },
+  {
+   "n": "2",
+   "title": "Sensitive: delete the Confluence page to a card with confluence.delete_page and its id to Authorize to the page is gone",
+   "ok": true,
+   "at": "091309",
+   "loc": [
+    "panel",
+    "authorize",
+    "block",
+    "blockComment"
+   ],
+   "shot": "evidence/j6-2.png",
+   "ms": 31976
+  },
+  {
+   "n": "3",
+   "title": "Sensitive: delete the GitHub file to card to Block with Comment to the file survives and the agent repeats the comment",
+   "ok": true,
+   "at": "091340",
+   "loc": [
+    "panel",
+    "blockComment",
+    "commentBox",
+    "commentSend"
+   ],
+   "shot": "evidence/j6-3.png",
+   "ms": 26738
+  },
+  {
+   "n": "4",
+   "title": "Sensitive: delete the bucket file to card to Block to the file survives and the agent can still use other tools",
+   "ok": true,
+   "at": "091407",
+   "loc": [
+    "panel",
+    "block"
+   ],
+   "shot": "evidence/j6-4.png",
+   "ms": 28473
+  },
+  {
+   "n": "5",
+   "title": "Test pane: github delete_file of the same file — does it ask? (observe and record)",
+   "ok": true,
+   "at": "091436",
+   "loc": [
+    "toolCombo",
+    "testPane",
+    "toolOption",
+    "field",
+    "runBtn",
+    "result"
+   ],
+   "shot": "evidence/j6-5.png",
+   "ms": 14158
+  },
+  {
+   "n": "6",
+   "title": "Two toolkits with the same tool name on one agent (GitHub read_file + Artifact read_file): the chat still answers",
+   "ok": false,
+   "at": "091450",
+   "shot": "evidence/j6-6.png",
+   "ms": 164124
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "all fixtures exist (GitHub file, 2 pages, bucket file; GitHub + Confluence on agent 1, Artifact on agent 2)",
+   "ok": true,
+   "observed": "{\"credential\":201,\"bucket\":200,\"upload\":201,\"links\":\"201/201/201\",\"page_upd_readable\":true,\"gh_file\":true}"
+  },
+  {
+   "step": "1",
+   "name": "no approval card for update_page_by_id (not in the sensitive list)",
+   "ok": true,
+   "observed": "no card"
+  },
+  {
+   "step": "1",
+   "name": "the page now holds \"QA5-TK-6-12141312-v1-v2\"",
+   "ok": true,
+   "observed": "\"Marker: QA5-TK-6-12141312-v1-v2\\n\""
+  },
+  {
+   "step": "2",
+   "name": "a sensitive-action card appears for delete_page",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: qa5-tk-j6-conf-12141312.delete_page Parameters ▾ page_id: 226459672 EPAM requires approval before running the sensitive action 'qa5-tk-j6-conf-12141312.delete_page'. Authorize Block Block wi"
+  },
+  {
+   "step": "2",
+   "name": "the card names the toolkit (its name), the page id, and offers Authorize / Block / Block with Comment",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: qa5-tk-j6-conf-12141312.delete_page Parameters ▾ page_id: 226459672 EPAM requires approval before running the sensitive action 'qa5-tk-j6-conf-12141312.delete_page'. Authorize Block Block with Comment"
+  },
+  {
+   "step": "2",
+   "name": "while the card waits the page still exists",
+   "ok": true,
+   "observed": "\"Delete me QA5-TK-6-12141312-v1\\n\""
+  },
+  {
+   "step": "2",
+   "name": "after Authorize the agent reports the page deleted",
+   "ok": true,
+   "observed": "Tool returned: “Page with ID 226459672 has been successfully deleted.”"
+  },
+  {
+   "step": "2",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "Tool returned: “Page with ID 226459672 has been successfully deleted.”"
+  },
+  {
+   "step": "3",
+   "name": "a sensitive-action card appears for github delete_file with the path",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: qa5-tk-j6-gh-12141312.delete_file Parameters ▾ branch: main file_path: qa5-tk/j6-12141312.md EPAM requires approval before running the sensitive action 'qa5-tk-j6-gh-12141312.delete_file'. A"
+  },
+  {
+   "step": "3",
+   "name": "the file is still in the repository",
+   "ok": true,
+   "observed": "qa5-tk/j6-12141312.md"
+  },
+  {
+   "step": "3",
+   "name": "the agent repeats the comment reference",
+   "ok": true,
+   "observed": "The deletion was blocked and not executed. The blocker said: “Keep this file, it is reference QA5-HOLD-12141312.”"
+  },
+  {
+   "step": "4",
+   "name": "a sensitive-action card appears for artifact delete_file with the file name",
+   "ok": true,
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: qa5-tk-j6-art-12141312.delete_file Parameters ▾ bucket_name: qa5-tk-j6-art-12141312 filename: qa5-j6-12141312.txt EPAM requires approval before running the sensitive action 'qa5-tk-j6-art-12"
+  },
+  {
+   "step": "4",
+   "name": "the bucket file is still there",
+   "ok": true,
+   "observed": "qa5-j6-12141312.txt"
+  },
+  {
+   "step": "4",
+   "name": "after the block the agent continues the turn and runs list_files",
+   "ok": true,
+   "observed": "Delete was blocked: “denied by user”; qa5-j6-12141312.txt was not deleted. Listing failed: “Could not list the files: no such file or bucket. Check the name with list_files.”"
+  },
+  {
+   "step": "4",
+   "name": "list_files after the block named the file (run 12141248: yes; run 12141301: \"no such file or bucket\")",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "named": true
+   }
+  },
+  {
+   "step": "5",
+   "name": "Test pane delete_file (API_CONTRACT: test_tool does not send the sensitive gate)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "outcome": "result",
+    "result": "The tool \"delete_file\" is marked sensitive by this deployment's tool policy and needs a confirmation this route cannot ask for, so it was not run.",
+    "file_still_there": true
+   }
+  },
+  {
+   "step": "5",
+   "name": "the Test pane runs the tool and shows an outcome (an approval card or a result)",
+   "ok": true,
+   "observed": "result"
+  },
+  {
+   "step": "6",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea Request refused by policy The model service rejected this request. Check the selected model and its settings, or ask an administrator to inspect the execution logs. Details for support 2 minutes ago"
+  },
+  {
+   "step": "6",
+   "name": "the agent answers with the marker (old app: same setup answers, old/j6-0-overlap.png)",
+   "ok": false,
+   "observed": "Elitea Request refused by policy The model service rejected this request. Check the selected model and its settings, or ask an administrator to inspect the execution logs. Details for support 2 minutes ago",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "cleanup agent3",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup agent2",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup agent",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup toolkit 80",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup toolkit 81",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup toolkit 82",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup toolkit 83",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup toolkit 84",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup bucket",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  },
+  {
+   "step": "6",
+   "name": "cleanup credential",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  }
+ ],
+ "defects": {
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tk-cred-12141312": {
+   "kind": "credential",
+   "id": "120"
+  },
+  "qa5-tk-j6-gh-12141312": {
+   "kind": "toolkit",
+   "id": "80"
+  },
+  "qa5-tk-j6-ghread-12141312": {
+   "kind": "toolkit",
+   "id": "81"
+  },
+  "qa5-tk-j6-conf-12141312": {
+   "kind": "toolkit",
+   "id": "82"
+  },
+  "qa5-tk-j6-12141312": {
+   "kind": "bucket",
+   "id": "qa5-tk-j6-12141312"
+  },
+  "qa5-tk-j6-art-12141312": {
+   "kind": "toolkit",
+   "id": "83"
+  },
+  "qa5-tk-j6-ag-12141312": {
+   "kind": "agent",
+   "id": "34"
+  },
+  "qa5-tk-j6-ag-art-12141312": {
+   "kind": "agent",
+   "id": "35"
+  },
+  "qa5-tk-j6-ag2-12141312": {
+   "kind": "agent",
+   "id": "36"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-TOOLKIT-006",
+ "slug": "sensitive-writes",
+ "n": 6,
+ "title": "Write tools ask before they change a real system",
+ "priority": "1",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D3)",
+ "published": {
+  "date": "2026-12-11",
+  "qa": "SamvelSimonyan",
+  "build": "…",
+  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-14T09:21Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-006-sensitive-writes.md",
+ "assets": [
+  "UJ-TOOLKIT-006-0.png",
+  "UJ-TOOLKIT-006-1-reply.png",
+  "UJ-TOOLKIT-006-1.png",
+  "UJ-TOOLKIT-006-1.webm",
+  "UJ-TOOLKIT-006-2-card.png",
+  "UJ-TOOLKIT-006-2-reply.png",
+  "UJ-TOOLKIT-006-2.png",
+  "UJ-TOOLKIT-006-2.webm",
+  "UJ-TOOLKIT-006-3-card.png",
+  "UJ-TOOLKIT-006-3-reply.png",
+  "UJ-TOOLKIT-006-3.png",
+  "UJ-TOOLKIT-006-3.webm",
+  "UJ-TOOLKIT-006-4-card.png",
+  "UJ-TOOLKIT-006-4-reply.png",
+  "UJ-TOOLKIT-006-4.png",
+  "UJ-TOOLKIT-006-5-test-pane.png",
+  "UJ-TOOLKIT-006-5.png",
+  "UJ-TOOLKIT-006-6-overlap.png",
+  "UJ-TOOLKIT-006-6.png",
+  "UJ-TOOLKIT-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-0.png",
+  "UJ-TOOLKIT-006-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-1-reply.png",
+  "UJ-TOOLKIT-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-1.png",
+  "UJ-TOOLKIT-006-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-1.webm",
+  "UJ-TOOLKIT-006-2-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-2-card.png",
+  "UJ-TOOLKIT-006-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-2-reply.png",
+  "UJ-TOOLKIT-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-2.png",
+  "UJ-TOOLKIT-006-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-2.webm",
+  "UJ-TOOLKIT-006-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-3-card.png",
+  "UJ-TOOLKIT-006-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-3-reply.png",
+  "UJ-TOOLKIT-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-3.png",
+  "UJ-TOOLKIT-006-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-3.webm",
+  "UJ-TOOLKIT-006-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-4-card.png",
+  "UJ-TOOLKIT-006-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-4-reply.png",
+  "UJ-TOOLKIT-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-4.png",
+  "UJ-TOOLKIT-006-5-test-pane.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-5-test-pane.png",
+  "UJ-TOOLKIT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-5.png",
+  "UJ-TOOLKIT-006-6-overlap.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-6-overlap.png",
+  "UJ-TOOLKIT-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-6.png",
+  "UJ-TOOLKIT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-006-KNOWN.webm"
+ }
+}

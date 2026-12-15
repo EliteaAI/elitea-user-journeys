@@ -1,6 +1,6 @@
 # UJ-AGENT-007 — Review changes: compare versions side by side, fix one in place, check a fork against its public original: latest run
 
-**KNOWN** · run `12101319` · published 2026-12-10 10:40 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**KNOWN** · run `12101319` · published 2026-12-10 10:40 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-007](../../journeys/agent/UJ-AGENT-007-compare-versions.md) · spec: [UJ-AGENT-007-compare-versions.js](../../specs/agent/journeys/UJ-AGENT-007-compare-versions.js) · report: [2026-12-10-AksanaBakovets-j7.md](../../reports/agent/2026-12-10-AksanaBakovets-j7.md) · [history](../../history/agent/UJ-AGENT-007.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

@@ -1,0 +1,83 @@
+{
+ "spec": "j7-index-reindex.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "credential and toolkit exist",
+   "cond": "c.status < 300 && t.status < 300",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the run finishes (no In Progress, no Failed)",
+   "cond": "!/In Progress|Failed/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the card counts 3 indexed documents",
+   "cond": "indexed(c) === 3",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "both index cards are listed",
+   "cond": "await vis(loc('card', IDX_ALL)) && await vis(loc('card', IDX_MD))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the .md index counts 2 documents (gamma.txt excluded)",
+   "cond": "indexed(m) === 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the first index still counts 3",
+   "cond": "indexed(a) === 3",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a formatted indexing summary is shown",
+   "cond": "has && !/^\\s*[{[]/.test(st), st.slice(0, 300)); info('summary categories', await page.locator('[data-testid^=\"indexing-report-category-\"]').allInnerTexts().catch(() => [])); }",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the source file now carries the v2 marker (changed by the agent with update_file)",
+   "cond": "changed",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the reindex finishes (no In Progress, no Failed)",
+   "cond": "!/In Progress|Failed/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the card still counts 3 documents",
+   "cond": "indexed(c) === 3",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the History tab lists more than one run",
+   "cond": "runs >= 2 || (h.match(/\\d{1,2}:\\d{2}/g) || []).length >= 2",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the History run message has no raw \"undefined\" and no \"by schedule\" for a manual reindex",
+   "cond": "!/undefined|by schedule/i.test(hmsg)",
+   "defect": "D4"
+  },
+  {
+   "step": "5",
+   "name": "a search of \"${IDX_ALL}\" returns the v2 marker",
+   "cond": "r.includes(ALPHA_V2)",
+   "defect": null
+  }
+ ]
+}
