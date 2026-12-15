@@ -84,8 +84,9 @@ Terms text and TMS 2600 / 3801 / 3835.
 
 - dev.elitea.ai project 824: skills 21, 22 (`qa5-ship-a|b-12141642`), agent 5 `QA5-ship-12141642` (base 5, v2 6), imported
   agent 8 `QA5-ship-12141642-imp` with skills 74, 75.
-- demo.elitea.ai project <RUN_PID>, **published to the Marketplace** (unpublish before closing the round): agent 13 `QA5-ship-p1657`
-  (1.0.0 = 16), agent 23 `QA5-ship-12141732` (1.0.0 = 31).
+- demo.elitea.ai project <RUN_PID>, **unpublished on 2026-12-15** (version renamed `1.0.0-withdrawn-1`, status draft): agent 13 `QA5-ship-p1657`
+  (version 16), agent 23 `QA5-ship-12141732` (version 31).
+- Status of D1 after the round: #3714 was fixed by elitea-platform PR #3737 (merged 2026-12-14 21:12 UTC, after this run) and closed. This report describes the run of 2026-12-14 on the demo build of that day; the fix was not re-verified on demo.
 - demo.elitea.ai project <RUN_PID>, drafts: probe skills 111–114, imported agent 14; runs `12141716/19/26`: agents + skills
   `qa5-ship-*-121417xx` (ids in `evidence/attempts/`), run `12141732`: skills 226, 227, imported agent 24 + skills 228, 229.
 
