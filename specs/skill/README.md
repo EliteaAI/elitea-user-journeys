@@ -65,6 +65,8 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-SKILL-012](../../journeys/skill/UJ-SKILL-012-invocation-keys.md) | Decide who may invoke a skill | 2 | [`UJ-SKILL-012-invocation-keys.js`](journeys/UJ-SKILL-012-invocation-keys.js) | `./run.sh UJ-SKILL-012` | [evidence](../../evidence/skill/UJ-SKILL-012.md) |
 | [UJ-SKILL-014](../../journeys/skill/UJ-SKILL-014-author-skill-md.md) | Author a skill as a SKILL.md | 2 | [`UJ-SKILL-014-author-skill-md.js`](journeys/UJ-SKILL-014-author-skill-md.js) | `./run.sh UJ-SKILL-014` | [evidence](../../evidence/skill/UJ-SKILL-014.md) |
 | [UJ-SKILL-015](../../journeys/skill/UJ-SKILL-015-ship-agent-skills.md) | Ship an agent together with its skills | 2 | [`UJ-SKILL-015-ship-agent-skills.js`](journeys/UJ-SKILL-015-ship-agent-skills.js) | `./run.sh UJ-SKILL-015` | [evidence](../../evidence/skill/UJ-SKILL-015.md) |
+| [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) | Equip an agent with many skills | 2 | [`UJ-SKILL-016-many-skills.js`](journeys/UJ-SKILL-016-many-skills.js) | `./run.sh UJ-SKILL-016` | [evidence](../../evidence/skill/UJ-SKILL-016.md) |
+   ./run.sh UJ-SKILL-016   # → evidence/UJ-SKILL-016-<VERDICT>.webm, UJ-SKILL-016-<step>.png, UJ-SKILL-016.json
    ./run.sh UJ-SKILL-015   # → evidence/UJ-SKILL-015-<VERDICT>.webm, UJ-SKILL-015-<step>.png, UJ-SKILL-015.json
 
 ## Controls
