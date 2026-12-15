@@ -1,0 +1,671 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-019-modules-builder.js",
+ "run": "12151303",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed agent QA5-mod (Ref MOD-1, all modules off) over the API",
+   "ok": true,
+   "at": "100315",
+   "shot": "evidence/j19-0.png",
+   "ms": 11108
+  },
+  {
+   "n": "1",
+   "title": "Open the agent → Tools: every module listed once",
+   "ok": true,
+   "at": "100326",
+   "shot": "evidence/j19-1.png",
+   "ms": 16481
+  },
+  {
+   "n": "2",
+   "title": "Next to the modules, + Toolkit and + Agent still open their lists",
+   "ok": true,
+   "at": "100343",
+   "shot": "evidence/j19-2.png",
+   "ms": 13494
+  },
+  {
+   "n": "3",
+   "title": "Switch Python sandbox and Planner ON → Save and Discard active",
+   "ok": true,
+   "at": "100356",
+   "shot": "evidence/j19-3.png",
+   "ms": 10415
+  },
+  {
+   "n": "4",
+   "title": "Save → reload → both modules ON, others unchanged",
+   "ok": true,
+   "at": "100407",
+   "shot": "evidence/j19-4.png",
+   "ms": 14790
+  },
+  {
+   "n": "5",
+   "title": "Ask User ON → Discard → back to the saved states",
+   "ok": true,
+   "at": "100422",
+   "shot": "evidence/j19-5.png",
+   "ms": 17463
+  },
+  {
+   "n": "6",
+   "title": "Python sandbox OFF, Builder ON → Save As Version mod-v2",
+   "ok": true,
+   "at": "100439",
+   "shot": "evidence/j19-6.png",
+   "ms": 12902
+  },
+  {
+   "n": "7",
+   "title": "Switch base → mod-v2 → base: each version keeps its own states",
+   "ok": true,
+   "at": "100452",
+   "shot": "evidence/j19-7.png",
+   "ms": 19042
+  },
+  {
+   "n": "8",
+   "title": "Base test chat: Python 6*7 → sandbox call, MOD-PY-42; control: Planner call",
+   "ok": false,
+   "at": "100511",
+   "shot": "evidence/j19-8.png",
+   "ms": 29539
+  },
+  {
+   "n": "9",
+   "title": "Under the reply: Copy markdown, then Copy text → toast after each",
+   "ok": true,
+   "at": "100540",
+   "shot": "evidence/j19-9.png",
+   "ms": 7973
+  },
+  {
+   "n": "10",
+   "title": "mod-v2 test chat: \"Append the line Ref: MOD-2 to your instructions\" → safe patch",
+   "ok": true,
+   "at": "100548",
+   "shot": "evidence/j19-10.png",
+   "ms": 45719
+  },
+  {
+   "n": "11",
+   "title": "Second tab: instructions → Ref: MOD-3, Save; then the chat appends MOD-4 from the stale read",
+   "ok": true,
+   "at": "100634",
+   "shot": "evidence/j19-11.png",
+   "ms": 38051
+  },
+  {
+   "n": "12",
+   "title": "Version menu → delete mod-v2: modal, clicks inside keep it, overlay closes; default can’t be deleted",
+   "ok": true,
+   "at": "100712",
+   "shot": "evidence/j19-12.png",
+   "ms": 38093
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the fixture opens with every module off",
+   "ok": true,
+   "observed": "(all off)"
+  },
+  {
+   "step": "1",
+   "name": "Attachments is listed once",
+   "ok": true,
+   "observed": "1 × \"Attachments\""
+  },
+  {
+   "step": "1",
+   "name": "Image creation is listed once",
+   "ok": true,
+   "observed": "1 × \"Image creation\""
+  },
+  {
+   "step": "1",
+   "name": "Data Analysis is listed once",
+   "ok": true,
+   "observed": "1 × \"Data Analysis\""
+  },
+  {
+   "step": "1",
+   "name": "the Builder module is listed once",
+   "ok": true,
+   "observed": "1 × \"Elitea MCP Tools\""
+  },
+  {
+   "step": "1",
+   "name": "Builder module label in the UI (plan: \"Agent & Pipeline Builder\")",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea MCP Tools"
+  },
+  {
+   "step": "1",
+   "name": "Planner is listed once",
+   "ok": true,
+   "observed": "1 × \"Planner\""
+  },
+  {
+   "step": "1",
+   "name": "Ask User is listed once",
+   "ok": true,
+   "observed": "1 × \"Ask User\""
+  },
+  {
+   "step": "1",
+   "name": "Python sandbox is listed once",
+   "ok": true,
+   "observed": "1 × \"Python sandbox\""
+  },
+  {
+   "step": "1",
+   "name": "Swarm Mode is listed once",
+   "ok": true,
+   "observed": "1 × \"Swarm Mode\""
+  },
+  {
+   "step": "1",
+   "name": "Sub-agents is listed once",
+   "ok": true,
+   "observed": "1 × \"Sub-agents\""
+  },
+  {
+   "step": "1",
+   "name": "Smart Tools Selection is listed once",
+   "ok": true,
+   "observed": "1 × \"Smart Tools Selection\""
+  },
+  {
+   "step": "1",
+   "name": "all modules shown",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Attachments",
+    "Image creation",
+    "Data Analysis",
+    "Elitea MCP Tools",
+    "Planner",
+    "Ask User",
+    "Python sandbox",
+    "Swarm Mode",
+    "Sub-agents",
+    "Smart Tools Selection",
+    "Skills Builder",
+    "Project Context Builder"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "no \"+ Modules\" dropdown (parity difference, decision 2)",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "2",
+   "name": "+ Toolkit opens its list",
+   "ok": true,
+   "observed": "2 popup(s)"
+  },
+  {
+   "step": "2",
+   "name": "+ Agent opens its list",
+   "ok": true,
+   "observed": "2 popup(s)"
+  },
+  {
+   "step": "3",
+   "name": "before the switches Save is disabled",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled",
+   "ok": true,
+   "observed": "enabled=true"
+  },
+  {
+   "step": "3",
+   "name": "Cancel (the Discard of this app) is shown",
+   "ok": true,
+   "observed": "Cancel"
+  },
+  {
+   "step": "3",
+   "name": "Python sandbox and Planner are ON in the grid",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "4",
+   "name": "Save is disabled again after saving",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "4",
+   "name": "after reload Python sandbox + Planner are ON",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "4",
+   "name": "after reload no other module is ON",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "5",
+   "name": "Ask User is ON before the discard",
+   "ok": true,
+   "observed": "on"
+  },
+  {
+   "step": "5",
+   "name": "URL after Discard",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/agents/all"
+  },
+  {
+   "step": "5",
+   "name": "after Discard Ask User is OFF, Python sandbox + Planner stay ON",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "6",
+   "name": "URL of mod-v2 / its version id",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "url": "https://demo.elitea.ai/app/agents/all/485/631",
+    "v2Id": "631"
+   }
+  },
+  {
+   "step": "6",
+   "name": "mod-v2 shows Builder ON and Python sandbox OFF",
+   "ok": true,
+   "observed": "internal_mcp,planner"
+  },
+  {
+   "step": "6",
+   "name": "mod-v2 keeps Planner ON",
+   "ok": true,
+   "observed": "internal_mcp,planner"
+  },
+  {
+   "step": "7",
+   "name": "base: Python sandbox ON, Builder OFF",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "7",
+   "name": "mod-v2: Builder ON, Python sandbox OFF",
+   "ok": true,
+   "observed": "internal_mcp,planner"
+  },
+  {
+   "step": "7",
+   "name": "base again: Python sandbox ON, Builder OFF",
+   "ok": true,
+   "observed": "planner,pyodide"
+  },
+  {
+   "step": "8",
+   "name": "tool calls under the reply",
+   "ok": true,
+   "info": true,
+   "observed": [
+    ""
+   ]
+  },
+  {
+   "step": "8",
+   "name": "skipped-capabilities notice",
+   "ok": true,
+   "info": true,
+   "observed": "Some tools were not available in this reply\n\nBuilt-in capability pyodide: this built-in capability is not available on this worker yet, so it was turned off for this agent."
+  },
+  {
+   "step": "8",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "I couldn't run Python because the pyodide tool isn't available on this worker. I computed 6×7 by hand instead:\n\nMOD-PY-42"
+  },
+  {
+   "step": "8",
+   "name": "Thoughts show a Python sandbox tool call",
+   "ok": false,
+   "observed": "1 call(s); notice: Some tools were not available in this reply Built-in capability pyodide: this built-in capability is not available on this worker yet, so it was turned off for ",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "the reply has MOD-PY-42",
+   "ok": true,
+   "observed": "I couldn't run Python because the pyodide tool isn't available on this worker. I computed 6×7 by hand instead:\n\nMOD-PY-42"
+  },
+  {
+   "step": "8",
+   "name": "control Planner: tool calls",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "8",
+   "name": "control: the Planner switch drives a tool call in the same chat",
+   "ok": true,
+   "observed": "3 call(s):  |  | "
+  },
+  {
+   "step": "9",
+   "name": "reply buttons",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Thought for 3 secs",
+    "Copy to clipboard",
+    "Like this answer",
+    "Dislike this answer",
+    "Read out",
+    "Regenerate",
+    "More actions"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "\"Copy markdown\" buttons",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "9",
+   "name": "More actions menu",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Remember this",
+    "What the agent saw",
+    "Delete"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "PARITY: old app has Copy markdown + Copy text under a reply (TMS 4749); new app has one \"Copy to clipboard\" button",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Copy to clipboard"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "a toast after the copy click",
+   "ok": true,
+   "observed": "Some tools were not available in this reply\n\nBuilt-in capability pyodide: this built-in capability is not available on this worker yet, so it was turned off for this agent. | Some tools were not available in this reply\n\nBuilt-in capability pyodide: this built-in capability is not available on this worker yet, so it was turned off for this agent."
+  },
+  {
+   "step": "9",
+   "name": "copy button label",
+   "ok": true,
+   "info": true,
+   "observed": "Copy to clipboard"
+  },
+  {
+   "step": "10",
+   "name": "Builder tool calls",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "10",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "Done. I added Ref: MOD-2 on its own line after Ref: MOD-1 in version 631 (mod-v2) of application 485. The instructions now read \"You are a concise assistant.\\nRef: MOD-1\\nRef: MOD-2\". Nothing else changed.\n\nThe patch also created a backup version, mcp-backup-631-20261215T100613797439Z (ID 632)."
+  },
+  {
+   "step": "10",
+   "name": "Thoughts show the Builder module tool calls",
+   "ok": true,
+   "observed": "3:  |  | "
+  },
+  {
+   "step": "10",
+   "name": "instructions after the Builder edit",
+   "ok": true,
+   "info": true,
+   "observed": "You are a concise assistant.\nRef: MOD-1\nRef: MOD-2"
+  },
+  {
+   "step": "10",
+   "name": "instructions = Ref: MOD-1 + Ref: MOD-2, nothing else lost",
+   "ok": true,
+   "observed": "You are a concise assistant. ⏎ Ref: MOD-1 ⏎ Ref: MOD-2"
+  },
+  {
+   "step": "11",
+   "name": "second tab",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "url": "https://demo.elitea.ai/app/agents/all/485/631?name=QA5-mod-12151303",
+    "text": "You are a concise assistant.\nRef: MOD-1\nRef: MOD-2"
+   }
+  },
+  {
+   "step": "11",
+   "name": "second tab text before Save",
+   "ok": true,
+   "info": true,
+   "observed": "You are a concise assistant.\nRef: MOD-3"
+  },
+  {
+   "step": "11",
+   "name": "Save is enabled after the instructions edit",
+   "ok": true,
+   "observed": "enabled=true",
+   "defect": "D2"
+  },
+  {
+   "step": "11",
+   "name": "the second tab saved MOD-3 (Save disabled again)",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "11",
+   "name": "tool calls",
+   "ok": true,
+   "info": true,
+   "observed": [
+    ""
+   ]
+  },
+  {
+   "step": "11",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "I can't make this patch. There's no read of application 485, version 631 in this conversation, so I don't have the instructions text or the SHA-256 hash that the patch requires. I won't guess the hash, since a wrong one would either be refused or, worse, match something I haven't seen.\n\nTo proceed, send me one of these:\n\nThe instructions text and its SHA-256 hash from your earlier read. I'll use t"
+  },
+  {
+   "step": "11",
+   "name": "instructions after the stale patch",
+   "ok": true,
+   "info": true,
+   "observed": "You are a concise assistant.\nRef: MOD-3"
+  },
+  {
+   "step": "11",
+   "name": "the stale patch changed nothing: instructions stay Ref: MOD-3, no MOD-4",
+   "ok": true,
+   "observed": "You are a concise assistant. ⏎ Ref: MOD-3"
+  },
+  {
+   "step": "11",
+   "name": "the reply reports a conflict",
+   "ok": true,
+   "observed": "I can't make this patch. There's no read of application 485, version 631 in this conversation, so I don't have the instructions text or the SHA-256 hash that the patch requires. I won't guess the hash, since a wrong one would either be refu"
+  },
+  {
+   "step": "12",
+   "name": "mod-v2 offers \"Delete version\"",
+   "ok": true,
+   "observed": "enabled=true"
+  },
+  {
+   "step": "12",
+   "name": "a confirmation modal opens",
+   "ok": true,
+   "observed": "Delete version Are you sure you want to delete mod-v2? Enter the name to complete the action. Name Cancel Delete"
+  },
+  {
+   "step": "12",
+   "name": "a click inside the modal keeps it open",
+   "ok": true,
+   "observed": "visible"
+  },
+  {
+   "step": "12",
+   "name": "a click on the overlay closes it",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "12",
+   "name": "the default version has Delete disabled",
+   "ok": true,
+   "observed": "disabled=true"
+  },
+  {
+   "step": "12",
+   "name": "mod-v2 is gone from the version list",
+   "ok": true,
+   "observed": "mcp-backup-631-20261215T100613797439Z – 15.12.2026\nAksana Bakovets · Dec 15, 2026, 1:06 PM · base · Set as default · Delete version"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "not reproduced"
+ },
+ "fixtures": {
+  "QA5-mod-12151303": {
+   "kind": "agent",
+   "id": "485",
+   "versions": [
+    {
+     "name": "base",
+     "id": "630"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-019",
+ "slug": "modules-builder",
+ "n": 19,
+ "title": "Give the agent built-in abilities per version, see them work, and let the Builder module change it safely",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "Version 7.10.0 · Server 7.10 (J19), otherwise not exposed",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-15T13:42Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-019-modules-builder.md",
+ "assets": [
+  "UJ-AGENT-019-0.png",
+  "UJ-AGENT-019-1-grid.png",
+  "UJ-AGENT-019-1.png",
+  "UJ-AGENT-019-10-instructions.png",
+  "UJ-AGENT-019-10-reply.png",
+  "UJ-AGENT-019-10.png",
+  "UJ-AGENT-019-11-reply.png",
+  "UJ-AGENT-019-11.png",
+  "UJ-AGENT-019-12-after-delete.png",
+  "UJ-AGENT-019-12-default-menu.png",
+  "UJ-AGENT-019-12-dialog.png",
+  "UJ-AGENT-019-12.png",
+  "UJ-AGENT-019-2-agent.png",
+  "UJ-AGENT-019-2-toolkit.png",
+  "UJ-AGENT-019-2.png",
+  "UJ-AGENT-019-3.png",
+  "UJ-AGENT-019-4.png",
+  "UJ-AGENT-019-5-after-discard.png",
+  "UJ-AGENT-019-5-discard-dialog.png",
+  "UJ-AGENT-019-5.png",
+  "UJ-AGENT-019-6.png",
+  "UJ-AGENT-019-7.png",
+  "UJ-AGENT-019-8-ctrl-planner.png",
+  "UJ-AGENT-019-8-reply.png",
+  "UJ-AGENT-019-8.png",
+  "UJ-AGENT-019-9-copy-toast.png",
+  "UJ-AGENT-019-9.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-019-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-0.png",
+  "UJ-AGENT-019-1-grid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-1-grid.png",
+  "UJ-AGENT-019-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-1.png",
+  "UJ-AGENT-019-10-instructions.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-10-instructions.png",
+  "UJ-AGENT-019-10-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-10-reply.png",
+  "UJ-AGENT-019-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-10.png",
+  "UJ-AGENT-019-11-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-11-reply.png",
+  "UJ-AGENT-019-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-11.png",
+  "UJ-AGENT-019-12-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-12-after-delete.png",
+  "UJ-AGENT-019-12-default-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-12-default-menu.png",
+  "UJ-AGENT-019-12-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-12-dialog.png",
+  "UJ-AGENT-019-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-12.png",
+  "UJ-AGENT-019-2-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-2-agent.png",
+  "UJ-AGENT-019-2-toolkit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-2-toolkit.png",
+  "UJ-AGENT-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-2.png",
+  "UJ-AGENT-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-3.png",
+  "UJ-AGENT-019-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-4.png",
+  "UJ-AGENT-019-5-after-discard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-5-after-discard.png",
+  "UJ-AGENT-019-5-discard-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-5-discard-dialog.png",
+  "UJ-AGENT-019-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-5.png",
+  "UJ-AGENT-019-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-6.png",
+  "UJ-AGENT-019-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-7.png",
+  "UJ-AGENT-019-8-ctrl-planner.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-8-ctrl-planner.png",
+  "UJ-AGENT-019-8-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-8-reply.png",
+  "UJ-AGENT-019-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-8.png",
+  "UJ-AGENT-019-9-copy-toast.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-9-copy-toast.png",
+  "UJ-AGENT-019-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-019-9.png"
+ }
+}

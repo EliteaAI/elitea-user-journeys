@@ -6,6 +6,7 @@
 // root-cause data; it never decides an expect().
 const { BASE, PID, J, OUT, RUN } = ENV;
 const checks = [], steps = [], fixtures = {};
+let curStepObj = null;
 let curStep = null;
 const wait = ms => page.waitForTimeout(ms);
 const stamp = () => new Date().toISOString().slice(11, 19).replace(/:/g, '');
@@ -53,13 +54,24 @@ async function note(title, obj, ms = 3000) {
 // ---- steps, expectations, screenshots ---------------------------------------------------------
 // step(n, title, fn): n = the step number in JOURNEYS.md (0 = setup). Captions the video, runs fn, then saves
 // evidence/<J>-<n>.png. An exception aborts the spec (later steps depend on it) and saves <J>-<n>-error.png.
+// Error kind of a thrown step (run.sh/verdict.py decide DRIFT from it): 'locator' = a control could not be found or
+// used, 'nav' = a page/route did not open, 'crash' = anything else. A failed expect() never throws, so it is no kind.
+const errKind = msg => /openApp\(|\b404\b|Not Found/.test(msg) ? 'nav'
+  : /TimeoutError|Timeout \d+ms exceeded|waiting for (get_?[Bb]y|locator)|strict mode violation|resolved to \d+ elements|element is not (visible|attached|enabled)|not ready after|no element for loc\(/.test(msg) ? 'locator' : 'crash';
 async function step(n, title, fn) {
-  const s = { n: String(n), title, ok: true, at: stamp() }; steps.push(s); curStep = s.n;
+  // run.sh heal-dump <N> <step>: replay the spec up to the failing step, dump that screen, stop (no evidence written)
+  if (ENV.UPTO != null && parseFloat(String(n)) >= ENV.UPTO) {
+    await dismiss().catch(() => {});
+    checks.push({ step: String(n), name: `heal dump before step ${n}: ${title}`, ok: true, info: true,
+                  observed: await dumpUi(ENV.SCOPE || 'body', 400), url: page.url() });
+    throw new Error('HEAL_STOP');
+  }
+  const s = { n: String(n), title, ok: true, at: stamp() }; steps.push(s); curStep = s.n; curStepObj = s;
   const t0 = Date.now();
   await caption(`${J.toUpperCase()} · step ${n}: ${title}`);
   try { await fn(); }
   catch (e) {
-    s.ok = false; s.error = String(e.message || e).split('\n')[0].slice(0, 300);
+    s.ok = false; s.error = String(e.message || e).split('\n')[0].slice(0, 300); s.kind = errKind(String(e.message || e));
     s.shot = await shot(`${n}-error`); s.ms = Date.now() - t0;
     throw e;
   }
@@ -75,6 +87,15 @@ async function expect(name, ok, observed, opt = {}) {
   checks.push(c);
   await toast(`${c.ok ? '✔' : '✘'} ${name}${!c.ok && opt.defect ? ` (known ${opt.defect})` : ''}`, c.ok);
   return c.ok;
+}
+// loc('key', ...args): resolve a locator from the spec's `const L = { key: (...args) => page.getBy…() }` map and record
+// which keys each step used (evidence/<J>.json steps[].loc). Healing (heal-journey-spec) may change only L entries
+// and navigation lines; checks are fingerprinted (run.sh approve/guard), so a repair can never change what is checked.
+function loc(key, ...args) {
+  const map = typeof L === 'object' && L ? L : {};
+  if (!(key in map)) throw new Error(`no element for loc('${key}'): not in the spec's L map`);
+  if (curStepObj) { curStepObj.loc = curStepObj.loc || []; if (!curStepObj.loc.includes(key)) curStepObj.loc.push(key); }
+  return map[key](...args);
 }
 const info = (name, observed) => checks.push({ step: curStep, name, ok: true, info: true, observed });
 // Screenshot to evidence/<J>-<name>.png (viewport, or one element with a locator). Returns the relative path.
@@ -157,9 +178,21 @@ async function dismiss() {
     try { if (await loc.first().isVisible()) await loc.first().click({ timeout: 1500 }); } catch {}
   }
 }
+// Start a step from a clean screen: close an open dropdown/menu/dialog (Escape), then the notices dismiss() knows, and
+// the tips/new-model popups by role, never by coordinates. Opt-in: call it first when a leftover popup blocked clicks.
+// It only presses buttons named Got it / Dismiss / Skip / Not now / Maybe later, never Close/Cancel/Delete/OK of a real dialog.
+async function resetUi() {
+  await page.keyboard.press('Escape').catch(() => {});
+  await dismiss();
+  for (const name of [/^(got it|dismiss|skip|not now|maybe later)$/i]) {
+    for (const d of await page.getByRole('dialog').all().catch(() => [])) {
+      try { const b = d.getByRole('button', { name }).first(); if (await b.isVisible()) await b.click({ timeout: 1500 }); } catch {}
+    }
+  }
+}
 // The new app keeps the selected project in storage (el.project.id), not in the URL.
 async function ensureProject() {
-  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app`, { timeout: 60000 });
+  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app/`, { timeout: 60000 });   // `/app` without the slash is a 404
   const cur = await page.evaluate(() => sessionStorage.getItem('el.project.id') || localStorage.getItem('el.project.id')).catch(() => null);
   if (cur === String(PID)) return;
   await page.evaluate(id => { for (const s of [sessionStorage, localStorage]) { s.setItem('el.project.id', id); if (!s.getItem('el.project.name')) s.setItem('el.project.name', `Project ${id}`); } }, String(PID));
