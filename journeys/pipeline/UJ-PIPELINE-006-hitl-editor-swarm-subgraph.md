@@ -64,5 +64,3 @@ Cases in plan: 15 · Run: 15 · Same: 6 · Differs: 2 · Blocked: 6 · Not run: 
 1. Minor difference 1: HITL panel: Input field sits in a collapsed ADVANCED section at the bottom (dev: top of the panel) and has 1 info icon (dev: 9)
 2. Minor difference 2: Router route to END: dev prints a bubble "END"; NG prints "Pipeline completed." and no bubble
 
-#### J6 fixtures
-toolkit pipeline as a tool of a Swarm agent (no external account). Dev: pipelines 101-108, 120(two), 121; agents 109, 120, 122. NG: pipelines 146-153, 162/163 (UI-built, 162 is a double-save duplicate), 171; agents 154, 167.

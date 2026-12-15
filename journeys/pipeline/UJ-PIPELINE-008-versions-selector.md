@@ -60,5 +60,3 @@ Cases in plan: 14 · Run: 14 · Same: 6 · Differs: 8 · Blocked: 0 · Not run: 
 1. Minor difference 1: After "Set as default" NG moves the default version to the top of the list
 2. Minor difference 2: Version selector widths: v1 319 px for Agents, Pipelines and Skills; NG 239 / 279 / 239 px, 14 px font and 53 px rows (v1: 16 px, 58 px)
 
-#### J8 fixtures
-dev pipeline QA5-J8-ver-pipe (id 114, 6 versions + ver_to_delete removed), agent QA5-J8-ver-agent (117, base + v2), skill qa5-j8-ver-skill (8, base + v2; dev skill names must be lowercase). NG pipeline 160 (versions 161-165), agent 164 (base + v2), skill 1 (base + v2).

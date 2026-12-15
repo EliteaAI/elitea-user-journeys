@@ -53,5 +53,3 @@ Cases in plan: 6 · Run: 6 · Same: 0 · Differs: 6 · Blocked: 0 · Not run: 0
 2. Minor difference 2: NG import dialog has no project picker or pipeline diagram, counts a pipeline under "Agents 1", and ends on a "Done" step. Dev shows PROJECT, MAIN ENTITY, PIPELINE DIAGRAM and closes
 3. Minor difference 3: After import, dev stays on the Pipelines list and shows no toast; NG shows "Imported: <name>" and a Done button, also stays on the list
 
-#### J10 fixtures
-dev: QA5-J10-subagent 133, subagent2 134, multi 135 (+import copy 140), nested 136 (+copies 145; subagent 146, 149; subagent2 147, 150), rt 144 (import of the deleted original 141). NG: subagent 183, subagent2 184, multi 185 (+196, 201), nested 189 (+198), rt 197 (original 191 deleted in the UI), toolkit/agent tools 55-57.

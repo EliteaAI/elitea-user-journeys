@@ -62,5 +62,3 @@ Cases in plan: 14 · Run: 14 · Same: 3 · Differs: 10 · Blocked: 0 · Not run:
 2. Minor difference 2: Search: dev filters on Enter or on picking a suggestion and shows a suggestion dropdown; NG filters while typing, no dropdown, and the empty state says "Nothing found. Create yours now!" with a Create button
 3. Minor difference 3: Table view columns: dev Name & Description / Authors / Created / Actions; NG Name & Description / Status / Authors / Created / Folder with checkboxes
 
-#### J15 fixtures
-dev and NG: QA5-J15-tag1/tag2/canvas/edge/pin (one set per app). MCP toolkit used on both: QA5-J7-hf-mcp (public Hugging Face MCP, no account), attached under Tools of canvas pipelines (dev 172, NG 221). Fixtures were seeded through the API (work/J15/seed.py); tags, pin, node and edge edits, delete and duplicate were done in the UI.

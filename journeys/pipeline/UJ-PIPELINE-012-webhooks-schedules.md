@@ -57,5 +57,3 @@ Cases in plan: 15 · Run: 15 · Same: 3 · Differs: 10 · Blocked: 0 · Not run:
 - Schedule settings modal has Presets (Every minute ... Custom), per-field Every/Specific/Range/Every N builder and "Runs: This pipeline / A handed-off workspace thread".
 - One trigger URL per version with Rotate, Copy, Hide, Revoke; `?token=` form; token via Authorization: Bearer.
 
-#### J12 fixtures
-dev: pipelines QA5-J12-hookX 165, hookY 166, sched 167; webhooks QA5-J12-hook-custom (UI, id 2), x-custom 3, x-github 4, y-custom 5, x-gitlab 6; schedule QA5-J12-sched-1min 7 (made in the UI; cron now `30 9 * * 1`, weekly).
