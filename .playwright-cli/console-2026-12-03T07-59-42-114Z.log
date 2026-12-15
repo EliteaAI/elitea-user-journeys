@@ -1,0 +1,2 @@
+[   30704ms] [ERROR] Failed to load resource: the server responded with a status of 422 () @ https://demo.elitea.ai/api/v2/elitea_core/messages/prompt_lib/35/08027609-dcb7-4e65-a9de-596cf11652c0?execution_contract=agent.execute.application.v1:1
+[   30804ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/message_feedback/prompt_lib/35/52df2661-320a-4804-851c-7d92f83993e5-error:1

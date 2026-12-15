@@ -1,0 +1,5 @@
+[     349ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/conversation_read/prompt_lib/35/36:1
+[     356ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/messages/prompt_lib/35/36?sort_order=asc&limit=50&offset=0:1
+[     358ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/conversation/prompt_lib/35/36:1
+[  180492ms] [ERROR] Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR @ https://demo.elitea.ai/api/v2/events/prompt_lib/35:1
+[  192783ms] [ERROR] Failed to load resource: net::ERR_HTTP2_PROTOCOL_ERROR @ https://demo.elitea.ai/api/v2/notifications/events/prompt_lib/35:1

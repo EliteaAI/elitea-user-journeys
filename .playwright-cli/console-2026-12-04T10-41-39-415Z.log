@@ -1,0 +1,17 @@
+[    2949ms] Error
+    at mojo.internal.interfaceSupport.InterfaceRemoteBase.cleanupAndFlushPendingResponses_ (chrome://resources/mojo/mojo/public/js/bindings.js:1:44914)
+    at mojo.internal.interfaceSupport.InterfaceRemoteBase.onError (chrome://resources/mojo/mojo/public/js/bindings.js:1:44661)
+    at mojo.internal.interfaceSupport.Endpoint.onError (chrome://resources/mojo/mojo/public/js/bindings.js:1:39029)
+    at mojo.internal.interfaceSupport.Router.onError_ (chrome://resources/mojo/mojo/public/js/bindings.js:1:36590)
+    at mojo.internal.interfaceSupport.HandleReader.read_ (chrome://resources/mojo/mojo/public/js/bindings.js:1:50098)
+[  314751ms] Error: The pipe has already been closed.
+    at mojo.internal.interfaceSupport.InterfaceRemoteBase.sendMessage (chrome://resources/mojo/mojo/public/js/bindings.js:1:43227)
+    at PageHandlerRemote.getBatchUploadPromoLocalDataCount (chrome://settings/lazy_load.js:7735:1640)
+    at SettingsSyncControlsElement.connectedCallback (chrome://settings/lazy_load.js:7743:2748)
+    at R.O (chrome://resources/lit/v3_0/lit.rollup.js:16:4376)
+    at R.T (chrome://resources/lit/v3_0/lit.rollup.js:16:4450)
+    at R.$ (chrome://resources/lit/v3_0/lit.rollup.js:16:4801)
+    at R._$AI (chrome://resources/lit/v3_0/lit.rollup.js:16:4281)
+    at M.p (chrome://resources/lit/v3_0/lit.rollup.js:16:3727)
+    at R.$ (chrome://resources/lit/v3_0/lit.rollup.js:16:4735)
+    at R._$AI (chrome://resources/lit/v3_0/lit.rollup.js:16:4281)

@@ -1,0 +1,2 @@
+[   88806ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/artifacts/objects/35/qa5-hyg-12031305/report%20(final).txt:1
+[  100536ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/artifacts/objects/35/qa5-hyg-12031305/ts%20uplo%40ad%20%40!.txt:1

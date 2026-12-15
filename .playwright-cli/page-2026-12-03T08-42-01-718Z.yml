@@ -1,0 +1,239 @@
+- generic [ref=f2e3]:
+  - navigation "side-bar" [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - button "Toggle sidebar" [ref=f2e8] [cursor=pointer]:
+            - generic "Connected" [ref=f2e124]
+          - button "Notifications" [ref=f2e14] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f2e17] [cursor=pointer]
+        - separator [ref=f2e21]
+        - 'button "P Project: Private" [ref=f2e126] [cursor=pointer]':
+          - generic [ref=f2e24]: P
+          - generic [ref=f2e26]:
+            - generic [ref=f2e27]: "Project:"
+            - generic [ref=f2e28]: Private
+        - separator [ref=f2e31]
+      - navigation "Places" [ref=f2e33]:
+        - generic [ref=f2e127]:
+          - heading [level=2] [ref=f2e128]:
+            - button "Chats" [ref=f2e129] [cursor=pointer]
+          - button "Search chats" [ref=f2e131] [cursor=pointer]
+          - button "New folder" [ref=f2e134] [cursor=pointer]
+          - button "New chat" [ref=f2e137] [cursor=pointer]
+          - button "More chat options" [ref=f2e140] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f2e143] [cursor=pointer]
+        - list "Chats" [ref=f2e146]:
+          - listitem [ref=f2e147]:
+            - list [ref=f2e149]:
+              - listitem [ref=f2e150]:
+                - heading [level=3] [ref=f2e151]:
+                  - button "Previous 7 days 1" [ref=f2e153] [cursor=pointer]:
+                    - generic [ref=f2e157]: Previous 7 days
+                    - generic [ref=f2e158]: "1"
+          - listitem [ref=f2e159]:
+            - button "Archived" [ref=f2e161] [cursor=pointer]
+        - status [ref=f2e166]
+        - list [ref=f2e34]:
+          - listitem [ref=f2e35]:
+            - generic [ref=f2e36]:
+              - link "Applications" [ref=f2e37] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f2e167] [cursor=pointer]
+          - listitem [ref=f2e170]:
+            - generic [ref=f2e171]:
+              - link "Artifacts" [ref=f2e172] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f2e178] [cursor=pointer]
+          - listitem [ref=f2e42]:
+            - link "Marketplace" [ref=f2e44] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f2e49]:
+            - button "Workshop" [expanded] [ref=f2e51] [cursor=pointer]
+            - list [ref=f2e61]:
+              - listitem [ref=f2e181]:
+                - generic [ref=f2e182]:
+                  - link "Agents" [ref=f2e183] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f2e188] [cursor=pointer]
+              - listitem [ref=f2e191]:
+                - generic [ref=f2e192]:
+                  - link "Pipelines" [ref=f2e193] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f2e198] [cursor=pointer]
+              - listitem [ref=f2e62]:
+                - generic [ref=f2e63]:
+                  - link "Skills" [ref=f2e64] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f2e201] [cursor=pointer]
+              - listitem [ref=f2e204]:
+                - generic [ref=f2e205]:
+                  - link "Toolkits & Indexes" [ref=f2e206] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f2e211] [cursor=pointer]
+              - listitem [ref=f2e214]:
+                - generic [ref=f2e215]:
+                  - link "MCPs" [ref=f2e216] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f2e221] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f2e224] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e72]: DS
+        - generic [ref=f2e225]: Dzianis Slava
+        - generic [ref=f2e77]: ", Account menu"
+  - main [ref=f2e78]:
+    - navigation "Breadcrumb" [ref=f2e80]:
+      - heading "Artifacts" [level=1] [ref=f2e82]
+    - generic [ref=f2e84]:
+      - generic [ref=f2e86]:
+        - generic [ref=f2e87]:
+          - generic [ref=f2e88]:
+            - generic [ref=f2e89]: Buckets
+            - button "Create bucket" [ref=f2e90] [cursor=pointer]
+            - button "Search buckets" [ref=f2e93] [cursor=pointer]
+          - button "Collapse buckets panel" [ref=f2e96] [cursor=pointer]
+        - 'button "Storage: Platform storage" [ref=f2e100] [cursor=pointer]':
+          - generic [ref=f2e103]:
+            - generic [ref=f2e104]: "Storage:"
+            - generic [ref=f2e105]: Platform storage
+        - generic [ref=f2e226]:
+          - generic [ref=f2e228]:
+            - button [ref=f2e229] [cursor=pointer]:
+              - paragraph [ref=f2e234]: chat-attachments
+            - generic [ref=f2e235]:
+              - button "Pin chat-attachments" [ref=f2e236] [cursor=pointer]
+              - button "Edit chat-attachments" [ref=f2e239] [cursor=pointer]
+              - button "Delete chat-attachments" [ref=f2e242] [cursor=pointer]
+          - generic [ref=f2e246]:
+            - button [ref=f2e247] [cursor=pointer]:
+              - paragraph [ref=f2e252]: excel
+            - generic [ref=f2e253]:
+              - button "Pin excel" [ref=f2e254] [cursor=pointer]
+              - button "Edit excel" [ref=f2e257] [cursor=pointer]
+              - button "Delete excel" [ref=f2e260] [cursor=pointer]
+          - generic [ref=f2e264]:
+            - button [ref=f2e265] [cursor=pointer]:
+              - paragraph [ref=f2e270]: qa5-empty-probe
+            - generic [ref=f2e271]:
+              - button "Pin qa5-empty-probe" [ref=f2e272] [cursor=pointer]
+              - button "Edit qa5-empty-probe" [ref=f2e275] [cursor=pointer]
+              - button "Delete qa5-empty-probe" [ref=f2e278] [cursor=pointer]
+          - generic [ref=f2e281]:
+            - generic [ref=f2e282]:
+              - button [ref=f2e283] [cursor=pointer]:
+                - paragraph [ref=f2e288]: qa5-many-probe
+              - generic [ref=f2e289]:
+                - button "Pin qa5-many-probe" [ref=f2e290] [cursor=pointer]
+                - button "Edit qa5-many-probe" [ref=f2e293] [cursor=pointer]
+                - button "Delete qa5-many-probe" [ref=f2e296] [cursor=pointer]
+            - generic [ref=f2e299]:
+              - button "docs" [ref=f2e301] [cursor=pointer]:
+                - paragraph [ref=f2e304]: docs
+              - button "f01.txt" [ref=f2e306] [cursor=pointer]:
+                - paragraph [ref=f2e307]: f01.txt
+              - button "f02.txt" [ref=f2e309] [cursor=pointer]:
+                - paragraph [ref=f2e310]: f02.txt
+              - button "f03.txt" [ref=f2e312] [cursor=pointer]:
+                - paragraph [ref=f2e313]: f03.txt
+              - button "f04.txt" [ref=f2e315] [cursor=pointer]:
+                - paragraph [ref=f2e316]: f04.txt
+              - button "f05.txt" [ref=f2e318] [cursor=pointer]:
+                - paragraph [ref=f2e319]: f05.txt
+              - button "f06.txt" [ref=f2e321] [cursor=pointer]:
+                - paragraph [ref=f2e322]: f06.txt
+              - button "f07.txt" [ref=f2e324] [cursor=pointer]:
+                - paragraph [ref=f2e325]: f07.txt
+              - button "f08.txt" [ref=f2e327] [cursor=pointer]:
+                - paragraph [ref=f2e328]: f08.txt
+              - button "f09.txt" [ref=f2e330] [cursor=pointer]:
+                - paragraph [ref=f2e331]: f09.txt
+              - button "f10.txt" [ref=f2e333] [cursor=pointer]:
+                - paragraph [ref=f2e334]: f10.txt
+              - button "f11.txt" [ref=f2e336] [cursor=pointer]:
+                - paragraph [ref=f2e337]: f11.txt
+              - button "f12.txt" [ref=f2e339] [cursor=pointer]:
+                - paragraph [ref=f2e340]: f12.txt
+        - generic [ref=f2e110]:
+          - generic [ref=f2e111]:
+            - generic [ref=f2e112]: "Buckets:"
+            - generic [ref=f2e113]: "4"
+          - generic [ref=f2e114]:
+            - generic [ref=f2e115]: "Size:"
+            - generic [ref=f2e116]: 145 B
+      - generic [ref=f2e341]:
+        - generic [ref=f2e342]:
+          - generic [ref=f2e343]:
+            - heading "qa5-many-probe" [level=2] [ref=f2e344]
+            - button "Bucket info" [ref=f2e345] [cursor=pointer]
+          - generic [ref=f2e348]:
+            - textbox "Search" [ref=f2e354]
+            - button "Upload files" [ref=f2e355] [cursor=pointer]
+            - generic "Download selected" [ref=f2e358]:
+              - button "Download selected" [disabled]
+            - generic "Rename selected file" [ref=f2e359]:
+              - button "Rename selected file" [disabled]
+            - generic "Delete selected" [ref=f2e360]:
+              - button "Delete selected" [disabled]
+        - table [ref=f2e361]:
+          - rowgroup [ref=f2e362]:
+            - row [ref=f2e363]:
+              - columnheader "Select all artifacts" [ref=f2e364]:
+                - checkbox "Select all artifacts" [ref=f2e366] [cursor=pointer]
+              - columnheader "Name Name" [ref=f2e370] [cursor=pointer]:
+                - button "Name" [ref=f2e371]
+                - generic [ref=f2e375]: Name
+              - columnheader "Type Type" [ref=f2e377] [cursor=pointer]:
+                - button "Type" [ref=f2e378]
+                - generic [ref=f2e382]: Type
+              - columnheader "Size Size" [ref=f2e384] [cursor=pointer]:
+                - button "Size" [ref=f2e385]
+                - generic [ref=f2e389]: Size
+              - columnheader "Last update Last update" [ref=f2e391] [cursor=pointer]:
+                - button "Last update" [ref=f2e392]
+                - generic [ref=f2e396]: Last update
+              - columnheader "Actions" [ref=f2e398]
+          - rowgroup [ref=f2e400]:
+            - row [ref=f2e689]:
+              - cell [ref=f2e690]:
+                - checkbox "Select f03.txt" [ref=f2e692] [cursor=pointer]
+              - cell "f03.txt" [ref=f2e695]
+              - cell "Text" [ref=f2e697]
+              - cell "9 B" [ref=f2e699]
+              - cell "03-12-2026, 11:41 AM" [ref=f2e701]
+              - cell [ref=f2e703]:
+                - button "Preview f03.txt" [ref=f2e704] [cursor=pointer]
+                - button "Download f03.txt" [ref=f2e708] [cursor=pointer]
+                - button "Rename f03.txt" [ref=f2e711] [cursor=pointer]
+                - button "Delete f03.txt" [ref=f2e714] [cursor=pointer]
+            - row [ref=f2e717]:
+              - cell [ref=f2e718]:
+                - checkbox "Select f02.txt" [ref=f2e720] [cursor=pointer]
+              - cell "f02.txt" [ref=f2e723]
+              - cell "Text" [ref=f2e725]
+              - cell "9 B" [ref=f2e727]
+              - cell "03-12-2026, 11:41 AM" [ref=f2e729]
+              - cell [ref=f2e731]:
+                - button "Preview f02.txt" [ref=f2e732] [cursor=pointer]
+                - button "Download f02.txt" [ref=f2e736] [cursor=pointer]
+                - button "Rename f02.txt" [ref=f2e739] [cursor=pointer]
+                - button "Delete f02.txt" [ref=f2e742] [cursor=pointer]
+            - row [ref=f2e745]:
+              - cell [ref=f2e746]:
+                - checkbox "Select f01.txt" [ref=f2e748] [cursor=pointer]
+              - cell "f01.txt" [ref=f2e751]
+              - cell "Text" [ref=f2e753]
+              - cell "9 B" [ref=f2e755]
+              - cell "03-12-2026, 11:41 AM" [ref=f2e757]
+              - cell [ref=f2e759]:
+                - button "Preview f01.txt" [ref=f2e760] [cursor=pointer]
+                - button "Download f01.txt" [ref=f2e764] [cursor=pointer]
+                - button "Rename f01.txt" [ref=f2e767] [cursor=pointer]
+                - button "Delete f01.txt" [ref=f2e770] [cursor=pointer]
+        - generic [ref=f2e677]:
+          - generic [ref=f2e678]:
+            - generic [ref=f2e679]: "Rows per page:"
+            - 'button "Rows per page: 10" [ref=f2e680] [cursor=pointer]':
+              - generic [ref=f2e681]: "10"
+          - generic [ref=f2e684]: 11 - 13 of 13
+          - generic [ref=f2e685]:
+            - button "Go to previous page" [ref=f2e773] [cursor=pointer]
+            - button "Go to next page" [disabled]

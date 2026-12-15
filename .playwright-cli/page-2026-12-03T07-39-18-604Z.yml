@@ -1,0 +1,396 @@
+- generic [ref=f3e3]:
+  - navigation "side-bar" [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]:
+          - button "Toggle sidebar" [ref=f3e8] [cursor=pointer]:
+            - generic "Connected" [ref=f3e14]
+          - button "Notifications" [ref=f3e15] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f3e19] [cursor=pointer]
+        - separator [ref=f3e23]
+        - 'button "P Project: Private" [ref=f3e25] [cursor=pointer]':
+          - generic [ref=f3e26]: P
+          - generic [ref=f3e28]:
+            - generic [ref=f3e29]: "Project:"
+            - generic [ref=f3e30]: Private
+        - separator [ref=f3e33]
+      - navigation "Places" [ref=f3e35]:
+        - generic [ref=f3e36]:
+          - heading [level=2] [ref=f3e37]:
+            - button "Chats" [ref=f3e38] [cursor=pointer]
+          - button "Search chats" [ref=f3e40] [cursor=pointer]
+          - button "New folder" [ref=f3e43] [cursor=pointer]
+          - button "New chat" [ref=f3e46] [cursor=pointer]
+          - button "More chat options" [ref=f3e49] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f3e52] [cursor=pointer]
+        - list "Chats" [ref=f3e55]:
+          - listitem [ref=f3e56]:
+            - list [ref=f3e58]:
+              - listitem [ref=f3e59]:
+                - heading [level=3] [ref=f3e60]:
+                  - button "Today" [expanded] [ref=f3e62] [cursor=pointer]
+                - list [ref=f3e68]:
+                  - listitem [ref=f3e69]:
+                    - button "QA5-pipe-12031028 Finished" [ref=f3e72] [cursor=pointer]:
+                      - generic [ref=f3e73]: QA5-pipe-12031028
+                      - generic "Finished" [ref=f3e75]
+              - listitem [ref=f3e80]:
+                - heading [level=3] [ref=f3e81]:
+                  - button "Previous 7 days 1" [ref=f3e83] [cursor=pointer]:
+                    - generic [ref=f3e87]: Previous 7 days
+                    - generic [ref=f3e88]: "1"
+          - listitem [ref=f3e89]:
+            - button "Archived" [ref=f3e91] [cursor=pointer]
+        - status [ref=f3e96]
+        - list [ref=f3e97]:
+          - listitem [ref=f3e98]:
+            - generic [ref=f3e99]:
+              - link "Applications" [ref=f3e100] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f3e105] [cursor=pointer]
+          - listitem [ref=f3e108]:
+            - generic [ref=f3e109]:
+              - link "Artifacts" [ref=f3e110] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f3e116] [cursor=pointer]
+          - listitem [ref=f3e119]:
+            - link "Marketplace" [ref=f3e121] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f3e126]:
+            - button "Workshop" [expanded] [ref=f3e128] [cursor=pointer]
+            - list [ref=f3e138]:
+              - listitem [ref=f3e139]:
+                - generic [ref=f3e140]:
+                  - link "Agents" [ref=f3e141] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f3e146] [cursor=pointer]
+              - listitem [ref=f3e149]:
+                - generic [ref=f3e150]:
+                  - link "Pipelines" [ref=f3e151] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f3e156] [cursor=pointer]
+              - listitem [ref=f3e159]:
+                - generic [ref=f3e160]:
+                  - link "Skills" [ref=f3e161] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f3e166] [cursor=pointer]
+              - listitem [ref=f3e169]:
+                - generic [ref=f3e170]:
+                  - link "Toolkits & Indexes" [ref=f3e171] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f3e176] [cursor=pointer]
+              - listitem [ref=f3e179]:
+                - generic [ref=f3e180]:
+                  - link "MCPs" [ref=f3e181] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f3e186] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f3e191] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f3e192]: DS
+        - generic [ref=f3e193]: Dzianis Slava
+        - generic [ref=f3e196]: ", Account menu"
+  - main [ref=f3e197]:
+    - navigation "Breadcrumb" [ref=f3e199]:
+      - link "Pipelines" [ref=f3e201] [cursor=pointer]:
+        - /url: /app/pipelines
+      - heading "QA5-pipe-12031028" [level=1] [ref=f3e205]
+    - generic [ref=f3e207]:
+      - generic [ref=f3e211]:
+        - generic [ref=f3e213]:
+          - generic [ref=f3e214]: base
+          - button "Save As Version" [ref=f3e219] [cursor=pointer]
+        - generic [ref=f3e220]:
+          - button "Chat" [ref=f3e221] [cursor=pointer]
+          - button "More actions" [ref=f3e223] [cursor=pointer]
+        - generic [ref=f3e226]:
+          - button "Save" [disabled]
+          - button "Cancel" [ref=f3e227] [cursor=pointer]
+      - generic [ref=f3e229]:
+        - generic [ref=f3e230]:
+          - button "Collapse the configuration panel" [active] [ref=f3e447] [cursor=pointer]
+          - generic [ref=f3e451]:
+            - generic [ref=f3e452]:
+              - generic [ref=f3e455]:
+                - heading [level=2] [ref=f3e456]:
+                  - button "General" [expanded] [ref=f3e457] [cursor=pointer]
+                - region "General" [ref=f3e466]:
+                  - generic [ref=f3e468]:
+                    - generic [ref=f3e471]:
+                      - generic [ref=f3e472]:
+                        - button "Copy to clipboard" [ref=f3e473] [cursor=pointer]
+                        - button "Full screen view" [ref=f3e476] [cursor=pointer]
+                      - generic [ref=f3e479]:
+                        - generic [ref=f3e480]:
+                          - text: Name
+                          - generic [aria-hidden] [ref=f3e481]: "*"
+                        - textbox "Name" [ref=f3e483]: QA5-pipe-12031028
+                    - generic [ref=f3e485]:
+                      - button "Full screen view" [ref=f3e487] [cursor=pointer]
+                      - generic [ref=f3e490]:
+                        - generic [ref=f3e491]:
+                          - text: Description
+                          - generic [aria-hidden] [ref=f3e492]: "*"
+                        - textbox "Description" [ref=f3e494]
+                    - generic [ref=f3e496] [cursor=pointer]:
+                      - switch "Enable MCP access" [ref=f3e499]
+                      - generic [ref=f3e502]: Enable MCP access
+                    - generic [ref=f3e508]:
+                      - generic [ref=f3e509]: Tags
+                      - combobox "Tags" [ref=f3e511]
+              - generic [ref=f3e515]:
+                - heading [level=2] [ref=f3e516]:
+                  - button "Welcome message" [expanded] [ref=f3e517] [cursor=pointer]
+                - region "General" [ref=f3e526]:
+                  - generic [ref=f3e529]:
+                    - button "Full screen view" [ref=f3e531] [cursor=pointer]
+                    - textbox "Input your welcome message" [ref=f3e536]
+              - generic [ref=f3e539]:
+                - heading [level=2] [ref=f3e540]:
+                  - button "Chat starters" [expanded] [ref=f3e541] [cursor=pointer]
+                - region "General" [ref=f3e550]:
+                  - button "+ Starter" [ref=f3e554] [cursor=pointer]
+              - generic [ref=f3e558]:
+                - heading [level=2] [ref=f3e559]:
+                  - button "Advanced" [expanded] [ref=f3e560] [cursor=pointer]
+                - region "General" [ref=f3e569]:
+                  - generic [ref=f3e571]:
+                    - generic [ref=f3e572]:
+                      - generic [ref=f3e573]: Model
+                      - group "Model Selector Menu" [ref=f3e577]:
+                        - generic "Select LLM Model" [ref=f3e578]:
+                          - button [ref=f3e579] [cursor=pointer]:
+                            - paragraph [ref=f3e584]: GPT-5.6-Terra
+                        - separator [ref=f3e585]
+                        - generic "Model Settings" [ref=f3e586]:
+                          - button "model settings menu" [ref=f3e587] [cursor=pointer]
+                    - generic [ref=f3e590]:
+                      - button "Full screen view" [ref=f3e592] [cursor=pointer]
+                      - generic [ref=f3e595]:
+                        - generic [ref=f3e596]: Step limit
+                        - textbox "Step limit" [ref=f3e602]: "25"
+            - generic [ref=f3e605]:
+              - heading [level=2] [ref=f3e606]:
+                - button "Tools" [expanded] [ref=f3e607] [cursor=pointer]
+              - region "General" [ref=f3e616]:
+                - generic [ref=f3e618]:
+                  - generic [ref=f3e620]:
+                    - button [ref=f3e621] [cursor=pointer]
+                    - button [ref=f3e625] [cursor=pointer]
+                    - button [ref=f3e629] [cursor=pointer]
+                    - button [ref=f3e633] [cursor=pointer]
+                  - generic [ref=f3e640]:
+                    - generic [ref=f3e645]:
+                      - generic "QA5-pipe-tk-12031028" [ref=f3e647]
+                      - button "Show tools" [ref=f3e648] [cursor=pointer]
+                    - generic [ref=f3e649]:
+                      - button "open in new tab" [ref=f3e650] [cursor=pointer]
+                      - button "delete tool" [ref=f3e653] [cursor=pointer]
+                  - generic [ref=f3e656]:
+                    - generic [ref=f3e657]: INTERNAL TOOLS
+                    - generic [ref=f3e659]:
+                      - generic [ref=f3e660]:
+                        - generic [ref=f3e664]: Attachments
+                        - button "Enable file attachment capabilities for document upload, indexing, and search operations in conversations." [ref=f3e665] [cursor=pointer]
+                      - switch [ref=f3e671] [cursor=pointer]
+            - generic [ref=f3e676]:
+              - heading [level=2] [ref=f3e677]:
+                - button "Triggers & schedules" [expanded] [ref=f3e678] [cursor=pointer]
+              - region "General" [ref=f3e687]:
+                - generic [ref=f3e689]:
+                  - generic [ref=f3e690]:
+                    - generic [ref=f3e691]: An external system can start this pipeline version by calling this URL with its secret.
+                    - generic [ref=f3e692]: This pipeline has no trigger URL.
+                    - button "Create trigger URL" [ref=f3e694] [cursor=pointer]
+                  - generic [ref=f3e695]:
+                    - generic [ref=f3e696]: The platform runs this pipeline version on a schedule, as the person who last saved it.
+                    - generic [ref=f3e697]:
+                      - generic [ref=f3e698]:
+                        - generic [ref=f3e699]: Preset
+                        - generic [ref=f3e700]:
+                          - combobox "Preset" [ref=f3e701] [cursor=pointer]: Every Saturday at midnight
+                          - textbox [aria-hidden]: weekly-saturday
+                          - group [aria-hidden]:
+                            - generic: Preset
+                      - generic [ref=f3e702]:
+                        - generic [ref=f3e703]:
+                          - generic [ref=f3e704]: Minute
+                          - group "Minute" [ref=f3e705]:
+                            - button "Every" [ref=f3e706] [cursor=pointer]
+                            - button "Specific" [pressed] [ref=f3e707] [cursor=pointer]
+                            - button "Range" [ref=f3e708] [cursor=pointer]
+                            - button "Every N" [ref=f3e709] [cursor=pointer]
+                          - generic [ref=f3e710]:
+                            - generic [ref=f3e711]: Values
+                            - generic [ref=f3e712]:
+                              - combobox "Values" [ref=f3e713] [cursor=pointer]:
+                                - generic [ref=f3e714]: "0"
+                              - textbox [aria-hidden]: "0"
+                              - group [aria-hidden]:
+                                - generic: Values
+                        - generic [ref=f3e717]:
+                          - generic [ref=f3e718]: Hour
+                          - group "Hour" [ref=f3e719]:
+                            - button "Every" [ref=f3e720] [cursor=pointer]
+                            - button "Specific" [pressed] [ref=f3e721] [cursor=pointer]
+                            - button "Range" [ref=f3e722] [cursor=pointer]
+                            - button "Every N" [ref=f3e723] [cursor=pointer]
+                          - generic [ref=f3e724]:
+                            - generic [ref=f3e725]: Values
+                            - generic [ref=f3e726]:
+                              - combobox "Values" [ref=f3e727] [cursor=pointer]:
+                                - generic [ref=f3e728]: "0"
+                              - textbox [aria-hidden]: "0"
+                              - group [aria-hidden]:
+                                - generic: Values
+                        - generic [ref=f3e731]:
+                          - generic [ref=f3e732]: Day of month
+                          - group "Day of month" [ref=f3e733]:
+                            - button "Every" [pressed] [ref=f3e734] [cursor=pointer]
+                            - button "Specific" [ref=f3e735] [cursor=pointer]
+                            - button "Range" [ref=f3e736] [cursor=pointer]
+                            - button "Every N" [ref=f3e737] [cursor=pointer]
+                        - generic [ref=f3e738]:
+                          - generic [ref=f3e739]: Month
+                          - group "Month" [ref=f3e740]:
+                            - button "Every" [pressed] [ref=f3e741] [cursor=pointer]
+                            - button "Specific" [ref=f3e742] [cursor=pointer]
+                            - button "Range" [ref=f3e743] [cursor=pointer]
+                            - button "Every N" [ref=f3e744] [cursor=pointer]
+                        - generic [ref=f3e745]:
+                          - generic [ref=f3e746]: Day of week
+                          - group "Day of week" [ref=f3e747]:
+                            - button "Every" [ref=f3e748] [cursor=pointer]
+                            - button "Specific" [pressed] [ref=f3e749] [cursor=pointer]
+                            - button "Range" [ref=f3e750] [cursor=pointer]
+                            - button "Every N" [ref=f3e751] [cursor=pointer]
+                          - generic [ref=f3e752]:
+                            - generic [ref=f3e753]: Values
+                            - generic [ref=f3e754]:
+                              - combobox "Values" [ref=f3e755] [cursor=pointer]:
+                                - generic [ref=f3e756]: Sat
+                              - textbox [aria-hidden]: "6"
+                              - group [aria-hidden]:
+                                - generic: Values
+                      - generic [ref=f3e759]:
+                        - generic [ref=f3e760]: minute – hour – day (month) – month – day (week)
+                        - status [ref=f3e761]: At 00:00, only on Saturday
+                    - generic [ref=f3e762] [cursor=pointer]:
+                      - switch "Enabled" [ref=f3e765]
+                      - generic [ref=f3e768]: Enabled
+                    - button "Save schedule" [ref=f3e770] [cursor=pointer]
+            - generic [ref=f3e773]:
+              - heading [level=2] [ref=f3e774]:
+                - button "Information" [expanded] [ref=f3e775] [cursor=pointer]
+              - region "General" [ref=f3e784]:
+                - generic [ref=f3e786]:
+                  - generic [ref=f3e787]:
+                    - generic [ref=f3e788]: "Pipeline ID:"
+                    - button "20" [ref=f3e789] [cursor=pointer]
+                  - generic [ref=f3e791]:
+                    - generic [ref=f3e792]: "Version ID:"
+                    - button "20" [ref=f3e793] [cursor=pointer]
+                  - generic [ref=f3e795]:
+                    - generic [ref=f3e796]: "Pipeline:"
+                    - button "Show" [ref=f3e797] [cursor=pointer]
+        - generic [ref=f3e235]:
+          - generic [ref=f3e236]:
+            - generic [ref=f3e237]:
+              - group "View toggle" [ref=f3e238]:
+                - generic "Flow" [ref=f3e239]:
+                  - button "Flow" [pressed] [ref=f3e240] [cursor=pointer]
+                - generic "Yaml" [ref=f3e242]:
+                  - button "Yaml" [ref=f3e243] [cursor=pointer]
+              - button "Add node" [ref=f3e246] [cursor=pointer]: Node
+            - generic [ref=f3e251]:
+              - button [ref=f3e253] [cursor=pointer]
+              - application [ref=f3e258]:
+                - generic [ref=f3e260]:
+                  - generic:
+                    - generic:
+                      - img:
+                        - group "Edge from WriteFile to END" [ref=f3e261] [cursor=pointer]
+                    - generic:
+                      - group [ref=f3e268]:
+                        - generic [ref=f3e269]: End
+                      - group [ref=f3e275]:
+                        - generic [ref=f3e276]:
+                          - generic [ref=f3e278]:
+                            - generic [ref=f3e279]: WriteFile
+                            - generic [ref=f3e287]:
+                              - button [ref=f3e288] [cursor=pointer]
+                              - button "Node actions" [ref=f3e291] [cursor=pointer]
+                          - generic [ref=f3e294]:
+                            - generic [ref=f3e295]:
+                              - generic [ref=f3e296]: Trigger
+                              - generic [ref=f3e302]:
+                                - combobox "Select an option" [ref=f3e303] [cursor=pointer]: Chat Message
+                                - textbox [aria-hidden]: chat_message
+                            - generic [ref=f3e305]:
+                              - generic [ref=f3e306]: Toolkit
+                              - generic [ref=f3e307]:
+                                - combobox "Toolkit" [ref=f3e308] [cursor=pointer]: QA5-pipe-tk-12031028
+                                - textbox [aria-hidden]: QA5-pipe-tk-12031028
+                            - generic [ref=f3e310]:
+                              - generic [ref=f3e311]: Tool
+                              - generic [ref=f3e312]:
+                                - combobox "Tool" [ref=f3e313] [cursor=pointer]: create_file
+                                - textbox [aria-hidden]: create_file
+                            - generic [ref=f3e314]:
+                              - generic [ref=f3e315]: Input
+                              - generic [ref=f3e316]:
+                                - combobox "Input" [ref=f3e317] [cursor=pointer]:
+                                  - button "input" [ref=f3e319]
+                                - textbox [aria-hidden]: input
+                            - generic [ref=f3e323]:
+                              - generic [ref=f3e324]: Output
+                              - generic [ref=f3e325]:
+                                - combobox "Output" [ref=f3e326] [cursor=pointer]:
+                                  - button "messages" [ref=f3e328]
+                                - textbox [aria-hidden]: messages
+                            - generic [ref=f3e332]:
+                              - generic [ref=f3e335]:
+                                - heading [level=2] [ref=f3e336]:
+                                  - button "Input mapping (required 1)" [expanded] [ref=f3e337] [cursor=pointer]
+                                - region "General" [ref=f3e798]:
+                                  - generic [ref=f3e349]:
+                                    - generic [ref=f3e350]:
+                                      - generic [ref=f3e351]: Filename
+                                      - button "Target filename in destination bucket. Do NOT include bucket name - use 'folder/file.txt' or 'file.txt', NOT 'bucket-name/folder/file.txt'" [ref=f3e354] [cursor=pointer]
+                                    - generic [ref=f3e357]:
+                                      - generic [ref=f3e359]:
+                                        - generic [ref=f3e360]: Type
+                                        - generic [ref=f3e361]:
+                                          - combobox "Type" [ref=f3e362] [cursor=pointer]: Fixed
+                                          - textbox [aria-hidden]: fixed
+                                      - generic [ref=f3e365]:
+                                        - button "Full screen view" [ref=f3e367] [cursor=pointer]
+                                        - generic [ref=f3e370]:
+                                          - generic [ref=f3e372]:
+                                            - generic [ref=f3e373]: Value
+                                            - button "Value of string type is expected" [ref=f3e374] [cursor=pointer]
+                                          - textbox "Value Value of string type is expected" [ref=f3e378]:
+                                            - /placeholder: ""
+                                            - text: QA5-pipe-out.txt
+                              - heading [level=2] [ref=f3e382]:
+                                - button "Input mapping (optional 3)" [ref=f3e383] [cursor=pointer]
+                            - generic [ref=f3e389]:
+                              - generic [ref=f3e390] [cursor=pointer]:
+                                - switch "Interrupt before" [ref=f3e393]
+                                - generic [ref=f3e396]: Interrupt before
+                              - generic [ref=f3e397] [cursor=pointer]:
+                                - switch "Interrupt after" [ref=f3e400]
+                                - generic [ref=f3e403]: Interrupt after
+                              - generic [ref=f3e404] [cursor=pointer]:
+                                - switch "Structured output" [ref=f3e407]
+                                - generic [ref=f3e410]: Structured output
+                          - generic [ref=f3e411]: Input
+                          - generic [ref=f3e413]: Output
+                - generic "Control Panel" [ref=f3e419]:
+                  - button "Zoom In" [ref=f3e420] [cursor=pointer]
+                  - button "Zoom Out" [ref=f3e423] [cursor=pointer]
+                  - button "Fit View" [ref=f3e426] [cursor=pointer]
+                  - button "Toggle Interactivity" [ref=f3e429] [cursor=pointer]
+                  - generic "Toggle cards size" [ref=f3e432]:
+                    - button "Toggle cards size" [ref=f3e433] [cursor=pointer]
+                  - generic "Auto-arrange" [ref=f3e436]:
+                    - button "Auto-arrange" [ref=f3e437] [cursor=pointer]
+          - button "Expand the chat panel" [ref=f3e442] [cursor=pointer]

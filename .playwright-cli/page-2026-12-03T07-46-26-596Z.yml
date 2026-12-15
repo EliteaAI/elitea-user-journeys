@@ -1,0 +1,402 @@
+- generic [ref=f4e1]:
+  - generic [ref=f4e3]:
+    - navigation [ref=f4e999]:
+      - generic [ref=f4e5]:
+        - generic [ref=f4e6]:
+          - generic [ref=f4e7]:
+            - button [ref=f4e1000] [cursor=pointer]
+            - button [ref=f4e1002] [cursor=pointer]
+            - button [expanded] [ref=f4e1003] [cursor=pointer]
+          - separator [ref=f4e21]
+          - button [ref=f4e1004] [cursor=pointer]:
+            - generic [ref=f4e24]: P
+            - generic [ref=f4e26]:
+              - generic [ref=f4e27]: "Project:"
+              - generic [ref=f4e28]: Private
+          - separator [ref=f4e31]
+        - navigation [ref=f4e1005]:
+          - generic [ref=f4e99]:
+            - heading [level=2] [ref=f4e1006]:
+              - button [ref=f4e1007] [cursor=pointer]:
+                - generic [ref=f4e102]: Chats
+            - button [ref=f4e1008] [cursor=pointer]
+            - button [ref=f4e1009] [cursor=pointer]
+            - button [ref=f4e1010] [cursor=pointer]
+            - button [ref=f4e1011] [cursor=pointer]
+            - button [expanded] [ref=f4e1012] [cursor=pointer]
+          - list [ref=f4e1013]:
+            - listitem [ref=f4e119]:
+              - list [ref=f4e121]:
+                - listitem [ref=f4e122]:
+                  - heading [level=3] [ref=f4e1014]:
+                    - button [expanded] [ref=f4e1015] [cursor=pointer]:
+                      - generic [ref=f4e130]: Today
+                  - list [ref=f4e131]:
+                    - listitem [ref=f4e132]:
+                      - button [ref=f4e1016] [cursor=pointer]:
+                        - generic [ref=f4e136]: QA5-pipe-12031028
+                        - generic [ref=f4e137]: Finished
+                - listitem [ref=f4e143]:
+                  - heading [level=3] [ref=f4e1018]:
+                    - button [ref=f4e1019] [cursor=pointer]:
+                      - generic [ref=f4e150]: Previous 7 days
+                      - generic [ref=f4e151]: "1"
+            - listitem [ref=f4e152]:
+              - button [ref=f4e1020] [cursor=pointer]:
+                - generic [ref=f4e158]: Archived
+          - status [ref=f4e159]
+          - list [ref=f4e34]:
+            - listitem [ref=f4e35]:
+              - generic [ref=f4e36]:
+                - link [ref=f4e1021] [cursor=pointer]:
+                  - /url: /app/apps
+                  - generic [ref=f4e41]: Applications
+                - button [ref=f4e1022] [cursor=pointer]
+            - listitem [ref=f4e163]:
+              - generic [ref=f4e164]:
+                - link [ref=f4e1023] [cursor=pointer]:
+                  - /url: /app/artifacts
+                  - generic [ref=f4e170]: Artifacts
+                - button [ref=f4e1024] [cursor=pointer]
+            - listitem [ref=f4e42]:
+              - link [ref=f4e1025] [cursor=pointer]:
+                - /url: /app/marketplace
+                - generic [ref=f4e48]: Marketplace
+            - listitem [ref=f4e49]:
+              - button [expanded] [ref=f4e1026] [cursor=pointer]:
+                - generic [ref=f4e56]: Workshop
+              - list [ref=f4e61]:
+                - listitem [ref=f4e174]:
+                  - generic [ref=f4e175]:
+                    - link [ref=f4e1027] [cursor=pointer]:
+                      - /url: /app/agents
+                      - generic [ref=f4e180]: Agents
+                    - button [ref=f4e1028] [cursor=pointer]
+                - listitem [ref=f4e184]:
+                  - generic [ref=f4e185]:
+                    - link [ref=f4e1029] [cursor=pointer]:
+                      - /url: /app/pipelines
+                      - generic [ref=f4e190]: Pipelines
+                    - button [ref=f4e1030] [cursor=pointer]
+                - listitem [ref=f4e62]:
+                  - generic [ref=f4e63]:
+                    - link [ref=f4e1031] [cursor=pointer]:
+                      - /url: /app/skills
+                      - generic [ref=f4e68]: Skills
+                    - button [ref=f4e1032] [cursor=pointer]
+                - listitem [ref=f4e197]:
+                  - generic [ref=f4e198]:
+                    - link [ref=f4e1033] [cursor=pointer]:
+                      - /url: /app/toolkits
+                      - generic [ref=f4e203]: Toolkits & Indexes
+                    - button [ref=f4e1034] [cursor=pointer]
+                - listitem [ref=f4e207]:
+                  - generic [ref=f4e208]:
+                    - link [ref=f4e1035] [cursor=pointer]:
+                      - /url: /app/mcps
+                      - generic [ref=f4e213]: MCPs
+                    - button [ref=f4e1036] [cursor=pointer]
+        - button [ref=f4e1037] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e72]: DS
+          - generic [ref=f4e218]: Dzianis Slava
+          - generic [ref=f4e77]: ", Account menu"
+    - main [ref=f4e78]:
+      - navigation [ref=f4e1038]:
+        - link [ref=f4e1039] [cursor=pointer]:
+          - /url: /app/pipelines
+          - text: Pipelines
+        - heading [level=1] [ref=f4e1040]: QA5-pipe-12031028
+      - generic [ref=f4e88]:
+        - generic [ref=f4e224]:
+          - generic [ref=f4e225]:
+            - alert [ref=f4e560]: "eliteaFetch: 500 from https://demo.elitea.ai/api/v2/elitea_core/versions/prompt_lib/35/20"
+            - generic [ref=f4e226]:
+              - generic [ref=f4e227]: base
+              - button [disabled]: Save As Version
+          - generic [ref=f4e233]:
+            - button [ref=f4e1042] [cursor=pointer]: Chat
+            - button [ref=f4e1043] [cursor=pointer]
+          - generic [ref=f4e239]:
+            - button [disabled]: Save
+            - button [ref=f4e1044] [cursor=pointer]: Cancel
+        - generic [ref=f4e92]:
+          - generic [ref=f4e241]:
+            - button [ref=f4e1045] [cursor=pointer]
+            - alert [ref=f4e1179]:
+              - generic [ref=f4e1183]:
+                - generic [ref=f4e1184]: This pipeline cannot be saved
+                - text: The runtime would refuse this graph, so saving is blocked until it is fixed.
+                - list [ref=f4e1185]:
+                  - listitem [ref=f4e1186]: See the errors on node WriteFile
+            - generic [ref=f4e651]:
+              - generic [ref=f4e652]:
+                - generic [ref=f4e655]:
+                  - heading [level=2] [ref=f4e1046]:
+                    - button [expanded] [ref=f4e1047] [cursor=pointer]:
+                      - generic [ref=f4e658]: General
+                  - region [ref=f4e1048]:
+                    - generic [ref=f4e668]:
+                      - generic [ref=f4e671]:
+                        - generic [ref=f4e672]:
+                          - button [ref=f4e1049] [cursor=pointer]
+                          - button [ref=f4e1050] [cursor=pointer]
+                        - generic [ref=f4e679]:
+                          - generic [ref=f4e680]:
+                            - text: Name
+                            - generic [aria-hidden] [ref=f4e681]: "*"
+                          - textbox [ref=f4e1051]: QA5-pipe-12031028
+                      - generic [ref=f4e685]:
+                        - button [ref=f4e1052] [cursor=pointer]
+                        - generic [ref=f4e690]:
+                          - generic [ref=f4e691]:
+                            - text: Description
+                            - generic [aria-hidden] [ref=f4e692]: "*"
+                          - textbox [ref=f4e1053]
+                      - generic [ref=f4e696] [cursor=pointer]:
+                        - switch [ref=f4e1054]
+                        - generic [ref=f4e702]: Enable MCP access
+                      - generic [ref=f4e708]:
+                        - generic [ref=f4e709]: Tags
+                        - combobox [ref=f4e1055]
+                - generic [ref=f4e715]:
+                  - heading [level=2] [ref=f4e1056]:
+                    - button [expanded] [ref=f4e1057] [cursor=pointer]:
+                      - generic [ref=f4e718]: Welcome message
+                  - region [ref=f4e1058]:
+                    - generic [ref=f4e729]:
+                      - button [ref=f4e1059] [cursor=pointer]
+                      - textbox [ref=f4e1060]:
+                        - /placeholder: Input your welcome message
+                - generic [ref=f4e739]:
+                  - heading [level=2] [ref=f4e1061]:
+                    - button [expanded] [ref=f4e1062] [cursor=pointer]:
+                      - generic [ref=f4e742]: Chat starters
+                  - region [ref=f4e1063]:
+                    - button [ref=f4e1064] [cursor=pointer]: + Starter
+                - generic [ref=f4e758]:
+                  - heading [level=2] [ref=f4e1065]:
+                    - button [expanded] [ref=f4e1066] [cursor=pointer]:
+                      - generic [ref=f4e761]: Advanced
+                  - region [ref=f4e1067]:
+                    - generic [ref=f4e771]:
+                      - generic [ref=f4e772]:
+                        - generic [ref=f4e773]: Model
+                        - group [ref=f4e1068]:
+                          - button [ref=f4e1070] [cursor=pointer]:
+                            - paragraph [ref=f4e784]: GPT-5.6-Terra
+                          - separator [ref=f4e785]
+                          - button [ref=f4e1072] [cursor=pointer]
+                      - generic [ref=f4e790]:
+                        - button [ref=f4e1073] [cursor=pointer]
+                        - generic [ref=f4e795]:
+                          - generic [ref=f4e796]: Step limit
+                          - textbox [ref=f4e1074]: "25"
+              - generic [ref=f4e805]:
+                - heading [level=2] [ref=f4e1075]:
+                  - button [expanded] [ref=f4e1076] [cursor=pointer]:
+                    - generic [ref=f4e808]: Tools
+                - region [ref=f4e1077]:
+                  - generic [ref=f4e818]:
+                    - generic [ref=f4e820]:
+                      - button [ref=f4e1078] [cursor=pointer]: Toolkit
+                      - button [ref=f4e1079] [cursor=pointer]: MCP
+                      - button [ref=f4e1080] [cursor=pointer]: Agent
+                      - button [ref=f4e1081] [cursor=pointer]: Pipeline
+                    - generic [ref=f4e840]:
+                      - generic [ref=f4e845]:
+                        - generic [ref=f4e846]: QA5-pipe-tk-12031028
+                        - button [ref=f4e1083] [cursor=pointer]: Show tools
+                      - generic [ref=f4e849]:
+                        - button [ref=f4e1084] [cursor=pointer]
+                        - button [ref=f4e1085] [cursor=pointer]
+                    - generic [ref=f4e856]:
+                      - generic [ref=f4e857]: INTERNAL TOOLS
+                      - generic [ref=f4e859]:
+                        - generic [ref=f4e860]:
+                          - generic [ref=f4e864]: Attachments
+                          - button [ref=f4e1086] [cursor=pointer]
+                        - switch [ref=f4e871] [cursor=pointer]
+              - generic [ref=f4e876]:
+                - heading [level=2] [ref=f4e1087]:
+                  - button [expanded] [ref=f4e1088] [cursor=pointer]:
+                    - generic [ref=f4e879]: Triggers & schedules
+                - region [ref=f4e1089]:
+                  - generic [ref=f4e889]:
+                    - generic [ref=f4e890]:
+                      - generic [ref=f4e891]: An external system can start this pipeline version by calling this URL with its secret.
+                      - generic [ref=f4e892]: This pipeline has no trigger URL.
+                      - button [ref=f4e1090] [cursor=pointer]: Create trigger URL
+                    - generic [ref=f4e895]:
+                      - generic [ref=f4e896]: The platform runs this pipeline version on a schedule, as the person who last saved it.
+                      - generic [ref=f4e897]:
+                        - generic [ref=f4e898]:
+                          - generic [ref=f4e899]: Preset
+                          - generic [ref=f4e900]:
+                            - combobox [ref=f4e1091] [cursor=pointer]: Every Saturday at midnight
+                            - textbox [aria-hidden]: weekly-saturday
+                            - group [aria-hidden]:
+                              - generic: Preset
+                        - generic [ref=f4e902]:
+                          - generic [ref=f4e903]:
+                            - generic [ref=f4e904]: Minute
+                            - group [ref=f4e1092]:
+                              - button [ref=f4e1093] [cursor=pointer]: Every
+                              - button [pressed] [ref=f4e1094] [cursor=pointer]: Specific
+                              - button [ref=f4e1095] [cursor=pointer]: Range
+                              - button [ref=f4e1096] [cursor=pointer]: Every N
+                            - generic [ref=f4e910]:
+                              - generic [ref=f4e911]: Values
+                              - generic [ref=f4e912]:
+                                - combobox [ref=f4e1097] [cursor=pointer]:
+                                  - generic [ref=f4e914]: "0"
+                                - textbox [aria-hidden]: "0"
+                                - group [aria-hidden]:
+                                  - generic: Values
+                          - generic [ref=f4e917]:
+                            - generic [ref=f4e918]: Hour
+                            - group [ref=f4e1098]:
+                              - button [ref=f4e1099] [cursor=pointer]: Every
+                              - button [pressed] [ref=f4e1100] [cursor=pointer]: Specific
+                              - button [ref=f4e1101] [cursor=pointer]: Range
+                              - button [ref=f4e1102] [cursor=pointer]: Every N
+                            - generic [ref=f4e924]:
+                              - generic [ref=f4e925]: Values
+                              - generic [ref=f4e926]:
+                                - combobox [ref=f4e1103] [cursor=pointer]:
+                                  - generic [ref=f4e928]: "0"
+                                - textbox [aria-hidden]: "0"
+                                - group [aria-hidden]:
+                                  - generic: Values
+                          - generic [ref=f4e931]:
+                            - generic [ref=f4e932]: Day of month
+                            - group [ref=f4e1104]:
+                              - button [pressed] [ref=f4e1105] [cursor=pointer]: Every
+                              - button [ref=f4e1106] [cursor=pointer]: Specific
+                              - button [ref=f4e1107] [cursor=pointer]: Range
+                              - button [ref=f4e1108] [cursor=pointer]: Every N
+                          - generic [ref=f4e938]:
+                            - generic [ref=f4e939]: Month
+                            - group [ref=f4e1109]:
+                              - button [pressed] [ref=f4e1110] [cursor=pointer]: Every
+                              - button [ref=f4e1111] [cursor=pointer]: Specific
+                              - button [ref=f4e1112] [cursor=pointer]: Range
+                              - button [ref=f4e1113] [cursor=pointer]: Every N
+                          - generic [ref=f4e945]:
+                            - generic [ref=f4e946]: Day of week
+                            - group [ref=f4e1114]:
+                              - button [ref=f4e1115] [cursor=pointer]: Every
+                              - button [pressed] [ref=f4e1116] [cursor=pointer]: Specific
+                              - button [ref=f4e1117] [cursor=pointer]: Range
+                              - button [ref=f4e1118] [cursor=pointer]: Every N
+                            - generic [ref=f4e952]:
+                              - generic [ref=f4e953]: Values
+                              - generic [ref=f4e954]:
+                                - combobox [ref=f4e1119] [cursor=pointer]:
+                                  - generic [ref=f4e956]: Sat
+                                - textbox [aria-hidden]: "6"
+                                - group [aria-hidden]:
+                                  - generic: Values
+                        - generic [ref=f4e959]:
+                          - generic [ref=f4e960]: minute – hour – day (month) – month – day (week)
+                          - status [ref=f4e961]: At 00:00, only on Saturday
+                      - generic [ref=f4e962] [cursor=pointer]:
+                        - switch [ref=f4e1120]
+                        - generic [ref=f4e968]: Enabled
+                      - button [ref=f4e1121] [cursor=pointer]: Save schedule
+              - generic [ref=f4e973]:
+                - heading [level=2] [ref=f4e1122]:
+                  - button [expanded] [ref=f4e1123] [cursor=pointer]:
+                    - generic [ref=f4e976]: Information
+                - region [ref=f4e1124]:
+                  - generic [ref=f4e986]:
+                    - generic [ref=f4e987]:
+                      - generic [ref=f4e988]: "Pipeline ID:"
+                      - button [ref=f4e1125] [cursor=pointer]:
+                        - generic [ref=f4e990]: "20"
+                    - generic [ref=f4e991]:
+                      - generic [ref=f4e992]: "Version ID:"
+                      - button [ref=f4e1126] [cursor=pointer]:
+                        - generic [ref=f4e994]: "20"
+                    - generic [ref=f4e995]:
+                      - generic [ref=f4e996]: "Pipeline:"
+                      - button [ref=f4e1127] [cursor=pointer]: Show
+          - generic [ref=f4e246]:
+            - generic [ref=f4e247]:
+              - generic [ref=f4e248]:
+                - group [ref=f4e1128]:
+                  - button [pressed] [ref=f4e1130] [cursor=pointer]:
+                    - generic [ref=f4e252]: Flow
+                  - button [ref=f4e1132] [cursor=pointer]:
+                    - generic [ref=f4e255]: Yaml
+                - button [ref=f4e1133] [cursor=pointer]: Node
+              - generic [ref=f4e262]:
+                - button [ref=f4e1134] [cursor=pointer]: State
+                - application [ref=f4e269]:
+                  - generic [ref=f4e271]:
+                    - generic:
+                      - img:
+                        - group [ref=f4e1135] [cursor=pointer]
+                      - generic:
+                        - group [ref=f4e279]:
+                          - generic [ref=f4e280]: End
+                        - group [ref=f4e286]:
+                          - generic [ref=f4e287]:
+                            - generic [ref=f4e289]:
+                              - generic [ref=f4e290]: WriteFile
+                              - generic [ref=f4e298]:
+                                - button [ref=f4e299] [cursor=pointer]
+                                - button [ref=f4e1136] [cursor=pointer]
+                            - generic [ref=f4e305]:
+                              - generic [ref=f4e306]:
+                                - generic [ref=f4e307]: Trigger
+                                - generic [ref=f4e313]:
+                                  - combobox [ref=f4e1137] [cursor=pointer]: Chat Message
+                                  - textbox [aria-hidden]: chat_message
+                              - alert [ref=f4e1187]:
+                                - generic [ref=f4e1191]:
+                                  - generic [ref=f4e1192]: This node stops the pipeline from running
+                                  - list [ref=f4e1193]:
+                                    - listitem [ref=f4e1194]: "toolkit_name: required by a toolkit node, and currently empty — pick a toolkit and an action."
+                                    - listitem [ref=f4e1195]: "tool: required by a toolkit node, and currently empty — pick a toolkit and an action."
+                              - generic [ref=f4e316]:
+                                - generic [ref=f4e317]: Toolkit
+                                - generic [ref=f4e318]:
+                                  - combobox [expanded] [ref=f4e1138] [cursor=pointer]:
+                                    - emphasis [ref=f4e1196]: None
+                                  - textbox [aria-hidden]
+                              - generic [ref=f4e325]:
+                                - generic [ref=f4e326]: Input
+                                - generic [ref=f4e327]:
+                                  - combobox [ref=f4e1140] [cursor=pointer]:
+                                    - button [ref=f4e1141]:
+                                      - generic [ref=f4e331]: input
+                                  - textbox [aria-hidden]: input
+                              - generic [ref=f4e334]:
+                                - generic [ref=f4e335]: Output
+                                - generic [ref=f4e336]:
+                                  - combobox [ref=f4e1142] [cursor=pointer]:
+                                    - button [ref=f4e1143]:
+                                      - generic [ref=f4e340]: messages
+                                  - textbox [aria-hidden]: messages
+                              - generic [ref=f4e400]:
+                                - generic [ref=f4e401] [cursor=pointer]:
+                                  - switch [ref=f4e1154]
+                                  - generic [ref=f4e407]: Interrupt before
+                                - generic [ref=f4e408] [cursor=pointer]:
+                                  - switch [ref=f4e1155]
+                                  - generic [ref=f4e414]: Interrupt after
+                                - generic [ref=f4e415] [cursor=pointer]:
+                                  - switch [ref=f4e1156]
+                                  - generic [ref=f4e421]: Structured output
+                            - generic [ref=f4e422]: Input
+                            - generic [ref=f4e424]: Output
+                  - generic [ref=f4e1157]:
+                    - button [ref=f4e1158] [cursor=pointer]
+                    - button [ref=f4e1159] [cursor=pointer]
+                    - button [ref=f4e1160] [cursor=pointer]
+                    - button [ref=f4e1161] [cursor=pointer]
+                    - button [ref=f4e1163] [cursor=pointer]
+                    - button [ref=f4e1165] [cursor=pointer]
+            - button [ref=f4e1166] [cursor=pointer]
+  - listbox "Toolkit" [ref=f4e1169]:
+    - option "QA5-pipe-tk-12031028" [active] [ref=f4e1170] [cursor=pointer]

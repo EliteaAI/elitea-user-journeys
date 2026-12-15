@@ -1,0 +1,105 @@
+- generic [ref=f23e3]:
+  - navigation "side-bar" [ref=f23e4]:
+    - generic [ref=f23e5]:
+      - generic [ref=f23e6]:
+        - generic [ref=f23e7]:
+          - button "Toggle sidebar" [ref=f23e8] [cursor=pointer]:
+            - generic "Connected" [ref=f23e14]
+          - button "Notifications" [ref=f23e15] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f23e18] [cursor=pointer]
+        - separator [ref=f23e22]
+        - 'button "P Project: Private" [ref=f23e24] [cursor=pointer]':
+          - generic [ref=f23e25]: P
+          - generic [ref=f23e27]:
+            - generic [ref=f23e28]: "Project:"
+            - generic [ref=f23e29]: Private
+        - separator [ref=f23e32]
+      - navigation "Places" [ref=f23e34]:
+        - generic [ref=f23e35]:
+          - heading [level=2] [ref=f23e36]:
+            - button "Chats" [ref=f23e37] [cursor=pointer]
+          - button "Search chats" [ref=f23e39] [cursor=pointer]
+          - button "New folder" [ref=f23e42] [cursor=pointer]
+          - button "New chat" [ref=f23e45] [cursor=pointer]
+          - button "More chat options" [ref=f23e48] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f23e51] [cursor=pointer]
+        - list "Chats" [ref=f23e54]:
+          - listitem [ref=f23e55]:
+            - list [ref=f23e57]:
+              - listitem [ref=f23e58]:
+                - heading [level=3] [ref=f23e59]:
+                  - button "Yesterday 1" [ref=f23e61] [cursor=pointer]:
+                    - generic [ref=f23e65]: Yesterday
+                    - generic [ref=f23e66]: "1"
+          - listitem [ref=f23e67]:
+            - button "Archived" [ref=f23e69] [cursor=pointer]
+        - status [ref=f23e74]
+        - list [ref=f23e75]:
+          - listitem [ref=f23e76]:
+            - generic [ref=f23e77]:
+              - link "Applications" [ref=f23e78] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f23e83] [cursor=pointer]
+          - listitem [ref=f23e86]:
+            - generic [ref=f23e87]:
+              - link "Artifacts" [ref=f23e88] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f23e94] [cursor=pointer]
+          - listitem [ref=f23e97]:
+            - link "Marketplace" [ref=f23e99] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f23e104]:
+            - button "Workshop" [expanded] [ref=f23e106] [cursor=pointer]
+            - list [ref=f23e116]:
+              - listitem [ref=f23e117]:
+                - generic [ref=f23e118]:
+                  - link "Agents" [ref=f23e119] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f23e124] [cursor=pointer]
+              - listitem [ref=f23e127]:
+                - generic [ref=f23e128]:
+                  - link "Pipelines" [ref=f23e129] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f23e134] [cursor=pointer]
+              - listitem [ref=f23e137]:
+                - generic [ref=f23e138]:
+                  - link "Skills" [ref=f23e139] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f23e144] [cursor=pointer]
+              - listitem [ref=f23e147]:
+                - generic [ref=f23e148]:
+                  - link "Toolkits & Indexes" [ref=f23e149] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f23e154] [cursor=pointer]
+              - listitem [ref=f23e157]:
+                - generic [ref=f23e158]:
+                  - link "MCPs" [ref=f23e159] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f23e164] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f23e169] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f23e170]: DS
+        - generic [ref=f23e171]: Dzianis Slava
+        - generic [ref=f23e174]: ", Account menu"
+  - main [ref=f23e175]:
+    - navigation "Breadcrumb" [ref=f23e177]:
+      - link "Artifacts" [ref=f23e314] [cursor=pointer]:
+        - /url: /app/artifacts
+      - heading "New bucket" [level=1] [ref=f23e318]
+    - generic [ref=f23e320]:
+      - generic [ref=f23e321]:
+        - generic [ref=f23e322]: Name
+        - generic [ref=f23e323]:
+          - textbox "Name" [ref=f23e324]: new-bucket
+          - group [aria-hidden]:
+            - generic: Name
+        - paragraph [ref=f23e325]: Bucket names can contain letters, numbers, and hyphens.
+      - generic [ref=f23e326]:
+        - generic: Retention (days)
+        - generic [ref=f23e327]:
+          - textbox "Retention (days)" [ref=f23e328]
+          - group [aria-hidden]:
+            - generic: Retention (days)
+        - paragraph [ref=f23e329]: Leave empty to use the project's default retention.
+      - generic [ref=f23e330]:
+        - button "Create bucket" [ref=f23e331] [cursor=pointer]
+        - button "Cancel" [ref=f23e332] [cursor=pointer]

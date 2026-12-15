@@ -1,0 +1,4 @@
+[   35989ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/marketplace_origin/prompt_lib/35/161:1
+[  659752ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/artifacts/objects/35/qa5-kinds-12111722/.env:1
+[  941499ms] [WARNING] Warning: Indexing all PDF objects @ https://demo.elitea.ai/app/assets/pdf.worker.min-CIqJB0yW.mjs:25
+[ 1066426ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/marketplace_origin/prompt_lib/35/162:1
