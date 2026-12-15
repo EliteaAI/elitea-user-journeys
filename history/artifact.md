@@ -4,6 +4,8 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 06:11 UTC | rerun (regression) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | ? | `12141210` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D1, D15, D16, D17, D18, D4 | [report](../reports/artifact/2026-12-15-0611-dzianisslava-rerun.md) |
+| 2026-12-15 06:11 UTC | rerun (regression) | [UJ-ARTIFACT-006](artifact/UJ-ARTIFACT-006.md) | html-sandbox | dzianisslava | demo.elitea.ai | ? | `12141200` | PARTIAL | KNOWN | D1 | [report](../reports/artifact/2026-12-15-0611-dzianisslava-rerun.md) |
 | 2026-12-11 14:42 UTC | rerun (regression) | [UJ-ARTIFACT-013](artifact/UJ-ARTIFACT-013.md) | agent-reads-media | dzianisslava | demo.elitea.ai | ? | `12111736` | PARTIAL | KNOWN | D7, D8 | [report](../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) |
 | 2026-12-11 14:42 UTC | rerun (regression) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | ? | `12111722` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D1, D15, D16, D17, D18, D4 | [report](../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) |
 | 2026-12-09 07:37 UTC | round | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12091018` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D15, D16, D17, D18, D4, D7 | [report](../reports/artifact/2026-12-02-dzianisslava.md) |
