@@ -1,3 +1,4 @@
 specs/*/evidence/
 specs/*/notes/
 .DS_Store
+.playwright-cli/
