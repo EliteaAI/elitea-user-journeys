@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-008](../../journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 07:31 UTC | rerun (heal) | factory | demo.elitea.ai | ? | `12150727` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-15-0731-factory-rerun.md) |
 | 2026-12-10 06:23 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12100910` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-10-AksanaBakovets.md) |
