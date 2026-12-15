@@ -1,0 +1,136 @@
+- generic [ref=f23e3]:
+  - navigation "side-bar" [ref=f23e4]:
+    - generic [ref=f23e5]:
+      - generic [ref=f23e6]:
+        - generic [ref=f23e7]:
+          - button "Toggle sidebar" [ref=f23e8] [cursor=pointer]:
+            - generic "Connected" [ref=f23e14]
+          - button "Notifications" [ref=f23e15] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f23e18] [cursor=pointer]
+        - separator [ref=f23e22]
+        - 'button "P Project: Private" [ref=f23e24] [cursor=pointer]':
+          - generic [ref=f23e25]: P
+          - generic [ref=f23e27]:
+            - generic [ref=f23e28]: "Project:"
+            - generic [ref=f23e29]: Private
+        - separator [ref=f23e32]
+      - navigation "Places" [ref=f23e34]:
+        - generic [ref=f23e35]:
+          - heading [level=2] [ref=f23e36]:
+            - button "Chats" [ref=f23e37] [cursor=pointer]
+          - button "Search chats" [ref=f23e39] [cursor=pointer]
+          - button "New folder" [ref=f23e42] [cursor=pointer]
+          - button "New chat" [ref=f23e45] [cursor=pointer]
+          - button "More chat options" [ref=f23e48] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f23e51] [cursor=pointer]
+        - list "Chats" [ref=f23e54]:
+          - listitem [ref=f23e55]:
+            - list [ref=f23e57]:
+              - listitem [ref=f23e58]:
+                - heading [level=3] [ref=f23e59]:
+                  - button "Yesterday 1" [ref=f23e61] [cursor=pointer]:
+                    - generic [ref=f23e65]: Yesterday
+                    - generic [ref=f23e66]: "1"
+          - listitem [ref=f23e67]:
+            - button "Archived" [ref=f23e69] [cursor=pointer]
+        - status [ref=f23e74]
+        - list [ref=f23e75]:
+          - listitem [ref=f23e76]:
+            - generic [ref=f23e77]:
+              - link "Applications" [ref=f23e78] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f23e83] [cursor=pointer]
+          - listitem [ref=f23e86]:
+            - generic [ref=f23e87]:
+              - link "Artifacts" [ref=f23e88] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f23e94] [cursor=pointer]
+          - listitem [ref=f23e97]:
+            - link "Marketplace" [ref=f23e99] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f23e104]:
+            - button "Workshop" [expanded] [ref=f23e106] [cursor=pointer]
+            - list [ref=f23e116]:
+              - listitem [ref=f23e117]:
+                - generic [ref=f23e118]:
+                  - link "Agents" [ref=f23e119] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f23e124] [cursor=pointer]
+              - listitem [ref=f23e127]:
+                - generic [ref=f23e128]:
+                  - link "Pipelines" [ref=f23e129] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f23e134] [cursor=pointer]
+              - listitem [ref=f23e137]:
+                - generic [ref=f23e138]:
+                  - link "Skills" [ref=f23e139] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f23e144] [cursor=pointer]
+              - listitem [ref=f23e147]:
+                - generic [ref=f23e148]:
+                  - link "Toolkits & Indexes" [ref=f23e149] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f23e154] [cursor=pointer]
+              - listitem [ref=f23e157]:
+                - generic [ref=f23e158]:
+                  - link "MCPs" [ref=f23e159] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f23e164] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f23e169] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f23e170]: DS
+        - generic [ref=f23e171]: Dzianis Slava
+        - generic [ref=f23e174]: ", Account menu"
+  - main [ref=f23e175]:
+    - navigation "Breadcrumb" [ref=f23e177]:
+      - heading "Artifacts" [level=1] [ref=f23e333]
+    - generic [ref=f23e334]:
+      - generic [ref=f23e336]:
+        - generic [ref=f23e337]:
+          - generic [ref=f23e338]:
+            - generic [ref=f23e339]: Buckets
+            - button "Create bucket" [ref=f23e340] [cursor=pointer]
+            - button "Search buckets" [ref=f23e343] [cursor=pointer]
+          - button "Collapse buckets panel" [ref=f23e346] [cursor=pointer]
+        - 'button "Storage: Platform storage" [ref=f23e350] [cursor=pointer]':
+          - generic [ref=f23e353]:
+            - generic [ref=f23e354]: "Storage:"
+            - generic [ref=f23e355]: Platform storage
+        - generic [ref=f23e359]:
+          - generic [ref=f23e361]:
+            - button [ref=f23e362] [cursor=pointer]:
+              - paragraph [ref=f23e367]: excel
+            - generic [ref=f23e368]:
+              - button "Pin excel" [ref=f23e369] [cursor=pointer]
+              - button "Edit excel" [ref=f23e372] [cursor=pointer]
+              - button "Delete excel" [ref=f23e375] [cursor=pointer]
+          - generic [ref=f23e379]:
+            - button [ref=f23e380] [cursor=pointer]:
+              - paragraph [ref=f23e385]: qa5-probe-12021456
+            - generic [ref=f23e386]:
+              - button "Pin qa5-probe-12021456" [ref=f23e387] [cursor=pointer]
+              - button "Edit qa5-probe-12021456" [ref=f23e390] [cursor=pointer]
+              - button "Delete qa5-probe-12021456" [ref=f23e393] [cursor=pointer]
+        - generic [ref=f23e396]:
+          - generic [ref=f23e397]:
+            - generic [ref=f23e398]: "Buckets:"
+            - generic [ref=f23e399]: "2"
+          - generic [ref=f23e400]:
+            - generic [ref=f23e401]: "Size:"
+            - generic [ref=f23e402]: 11 B
+      - generic [ref=f23e404]:
+        - generic [ref=f23e405]:
+          - generic [ref=f23e406]:
+            - heading "qa5-probe-12021456" [level=2] [ref=f23e407]
+            - button "Bucket info" [ref=f23e408] [cursor=pointer]
+          - generic [ref=f23e411]:
+            - textbox "Search" [ref=f23e417]
+            - button "Upload files" [ref=f23e418] [cursor=pointer]
+            - generic "Download selected" [ref=f23e421]:
+              - button "Download selected" [disabled]
+            - generic "Rename selected file" [ref=f23e422]:
+              - button "Rename selected file" [disabled]
+            - generic "Delete selected" [ref=f23e423]:
+              - button "Delete selected" [disabled]
+        - generic [ref=f23e425]:
+          - generic [ref=f23e428]: No files in this bucket
+          - button "Upload files" [ref=f23e429] [cursor=pointer]

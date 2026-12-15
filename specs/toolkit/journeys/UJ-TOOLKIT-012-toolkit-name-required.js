@@ -1,6 +1,6 @@
 // UJ-TOOLKIT-012 — Create a toolkit: the form refuses a missing Toolkit Name · journey doc journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-required.md · run: ./run.sh UJ-TOOLKIT-012
 // SPEC j1-toolkit-name-required — Create a toolkit: the form refuses a missing Toolkit Name and creates nothing
-// Journey:  JOURNEYS.md J1 (UJ-TOOLFORM-001) · feature toolkit-forms · written 2026-12-15 by dzianisslava
+// Journey:  JOURNEYS.md J1 (UJ-TOOLKIT-012) · feature toolkit-forms · written 2026-12-15 by dzianisslava
 // Repro:    ./run.sh 1            (from the round folder; ./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 1
 // Needs:    a saved GitHub configuration in the project, preselected in the New GitHub form (qa5-gh-public: a public

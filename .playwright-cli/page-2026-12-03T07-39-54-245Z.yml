@@ -1,0 +1,131 @@
+- generic [ref=f3e3]:
+  - navigation "side-bar" [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]:
+          - button "Toggle sidebar" [ref=f3e8] [cursor=pointer]:
+            - generic "Connected" [ref=f3e14]
+          - button "Notifications" [ref=f3e15] [cursor=pointer]
+          - button "Collapse sidebar" [expanded] [ref=f3e19] [cursor=pointer]
+        - separator [ref=f3e23]
+        - 'button "P Project: Private" [ref=f3e25] [cursor=pointer]':
+          - generic [ref=f3e26]: P
+          - generic [ref=f3e28]:
+            - generic [ref=f3e29]: "Project:"
+            - generic [ref=f3e30]: Private
+        - separator [ref=f3e33]
+      - navigation "Places" [ref=f3e35]:
+        - generic [ref=f3e36]:
+          - heading [level=2] [ref=f3e37]:
+            - button "Chats" [ref=f3e38] [cursor=pointer]
+          - button "Search chats" [ref=f3e40] [cursor=pointer]
+          - button "New folder" [ref=f3e43] [cursor=pointer]
+          - button "New chat" [ref=f3e46] [cursor=pointer]
+          - button "More chat options" [ref=f3e49] [cursor=pointer]
+          - button "Hide chats" [expanded] [ref=f3e52] [cursor=pointer]
+        - list "Chats" [ref=f3e55]:
+          - listitem [ref=f3e56]:
+            - list [ref=f3e58]:
+              - listitem [ref=f3e59]:
+                - heading [level=3] [ref=f3e60]:
+                  - button "Today" [expanded] [ref=f3e62] [cursor=pointer]
+                - list [ref=f3e68]:
+                  - listitem [ref=f3e69]:
+                    - generic [ref=f3e71]:
+                      - button "QA5-pipe-12031028" [active] [ref=f3e799] [cursor=pointer]
+                      - button "More for QA5-pipe-12031028" [ref=f3e801] [cursor=pointer]
+              - listitem [ref=f3e80]:
+                - heading [level=3] [ref=f3e81]:
+                  - button "Previous 7 days 1" [ref=f3e83] [cursor=pointer]:
+                    - generic [ref=f3e87]: Previous 7 days
+                    - generic [ref=f3e88]: "1"
+          - listitem [ref=f3e89]:
+            - button "Archived" [ref=f3e91] [cursor=pointer]
+        - status [ref=f3e96]
+        - list [ref=f3e97]:
+          - listitem [ref=f3e98]:
+            - generic [ref=f3e99]:
+              - link "Applications" [ref=f3e100] [cursor=pointer]:
+                - /url: /app/apps
+              - button "New application" [ref=f3e105] [cursor=pointer]
+          - listitem [ref=f3e108]:
+            - generic [ref=f3e109]:
+              - link "Artifacts" [ref=f3e110] [cursor=pointer]:
+                - /url: /app/artifacts
+              - button "New bucket" [ref=f3e116] [cursor=pointer]
+          - listitem [ref=f3e119]:
+            - link "Marketplace" [ref=f3e121] [cursor=pointer]:
+              - /url: /app/marketplace
+          - listitem [ref=f3e126]:
+            - button "Workshop" [expanded] [ref=f3e128] [cursor=pointer]
+            - list [ref=f3e138]:
+              - listitem [ref=f3e139]:
+                - generic [ref=f3e140]:
+                  - link "Agents" [ref=f3e141] [cursor=pointer]:
+                    - /url: /app/agents
+                  - button "New agent" [ref=f3e146] [cursor=pointer]
+              - listitem [ref=f3e149]:
+                - generic [ref=f3e150]:
+                  - link "Pipelines" [ref=f3e151] [cursor=pointer]:
+                    - /url: /app/pipelines
+                  - button "New pipeline" [ref=f3e156] [cursor=pointer]
+              - listitem [ref=f3e159]:
+                - generic [ref=f3e160]:
+                  - link "Skills" [ref=f3e161] [cursor=pointer]:
+                    - /url: /app/skills
+                  - button "New skill" [ref=f3e166] [cursor=pointer]
+              - listitem [ref=f3e169]:
+                - generic [ref=f3e170]:
+                  - link "Toolkits & Indexes" [ref=f3e171] [cursor=pointer]:
+                    - /url: /app/toolkits
+                  - button "New toolkit" [ref=f3e176] [cursor=pointer]
+              - listitem [ref=f3e179]:
+                - generic [ref=f3e180]:
+                  - link "MCPs" [ref=f3e181] [cursor=pointer]:
+                    - /url: /app/mcps
+                  - button "New MCP" [ref=f3e186] [cursor=pointer]
+      - button "Dzianis Slava , Account menu" [ref=f3e191] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f3e192]: DS
+        - generic [ref=f3e193]: Dzianis Slava
+        - generic [ref=f3e196]: ", Account menu"
+  - main [ref=f3e197]:
+    - generic [ref=f3e198]:
+      - navigation "Breadcrumb" [ref=f3e199]:
+        - link "Chats" [ref=f3e805] [cursor=pointer]:
+          - /url: /app/chat
+        - heading "QA5-pipe-12031028" [level=1] [ref=f3e809]
+      - button "Show side panel" [ref=f3e810] [cursor=pointer]
+    - generic [ref=f3e818]:
+      - generic [ref=f3e821]:
+        - paragraph [ref=f3e827]: Hello, Dzianis!
+        - paragraph [ref=f3e828]: What can I do for you today?
+      - generic [ref=f3e831]:
+        - textbox "Type your message..." [ref=f3e835]
+        - generic [ref=f3e836]:
+          - generic [ref=f3e837]:
+            - generic [ref=f3e838]:
+              - button "plus menu" [ref=f3e839] [cursor=pointer]
+              - generic "Clear the chat history" [ref=f3e842]:
+                - button "Clear the chat history" [disabled]
+            - generic [ref=f3e843]:
+              - group "Model Selector Menu" [ref=f3e844]:
+                - generic "Select LLM Model" [ref=f3e845]:
+                  - button [ref=f3e846] [cursor=pointer]:
+                    - paragraph [ref=f3e851]: GPT-5.6-Terra
+                - separator [ref=f3e852]
+                - generic "Model Settings" [ref=f3e853]:
+                  - button "model settings menu" [ref=f3e854] [cursor=pointer]
+              - generic "Start voice input" [ref=f3e858]:
+                - button "start voice input" [ref=f3e859] [cursor=pointer]
+              - generic [ref=f3e862]:
+                - generic "Start speaking" [ref=f3e863]:
+                  - button "Start speaking" [ref=f3e864] [cursor=pointer]
+                - generic "Voice settings" [ref=f3e867]:
+                  - button "Voice settings" [ref=f3e868] [cursor=pointer]
+              - generic [ref=f3e871]:
+                - 'generic "Run to completion: the run continues by itself until the goal is met (up to 20 continuations, the spend cap of one run × 10, 12 h)." [ref=f3e872]':
+                  - button "Run to completion" [pressed] [ref=f3e873] [cursor=pointer]:
+                    - generic [ref=f3e876]: To completion
+                - button "Run to completion settings" [ref=f3e877] [cursor=pointer]
+          - generic "Start speaking" [ref=f3e881]:
+            - button "Start speaking" [ref=f3e882] [cursor=pointer]

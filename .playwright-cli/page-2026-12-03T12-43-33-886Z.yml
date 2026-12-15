@@ -1,0 +1,238 @@
+- generic [ref=f12e1]:
+  - generic [ref=f12e3]:
+    - navigation [ref=f12e544]:
+      - generic [ref=f12e5]:
+        - generic [ref=f12e6]:
+          - generic [ref=f12e7]:
+            - button [ref=f12e545] [cursor=pointer]
+            - button [ref=f12e547] [cursor=pointer]
+            - button [expanded] [ref=f12e548] [cursor=pointer]
+          - separator [ref=f12e23]
+          - button [ref=f12e549] [cursor=pointer]:
+            - generic [ref=f12e26]: P
+            - generic [ref=f12e28]:
+              - generic [ref=f12e29]: "Project:"
+              - generic [ref=f12e30]: Private
+          - separator [ref=f12e33]
+        - navigation [ref=f12e550]:
+          - generic [ref=f12e36]:
+            - heading [level=2] [ref=f12e551]:
+              - button [ref=f12e552] [cursor=pointer]:
+                - generic [ref=f12e39]: Chats
+            - button [ref=f12e553] [cursor=pointer]
+            - button [ref=f12e554] [cursor=pointer]
+            - button [ref=f12e555] [cursor=pointer]
+            - button [ref=f12e556] [cursor=pointer]
+            - button [expanded] [ref=f12e557] [cursor=pointer]
+          - list [ref=f12e558]:
+            - listitem [ref=f12e56]:
+              - list [ref=f12e58]:
+                - listitem [ref=f12e59]:
+                  - heading [level=3] [ref=f12e559]:
+                    - button [ref=f12e560] [cursor=pointer]:
+                      - generic [ref=f12e66]: Previous 7 days
+                      - generic [ref=f12e67]: "1"
+            - listitem [ref=f12e68]:
+              - button [ref=f12e561] [cursor=pointer]:
+                - generic [ref=f12e74]: Archived
+          - status [ref=f12e75]
+          - list [ref=f12e76]:
+            - listitem [ref=f12e77]:
+              - generic [ref=f12e78]:
+                - link [ref=f12e562] [cursor=pointer]:
+                  - /url: /app/apps
+                  - generic [ref=f12e83]: Applications
+                - button [ref=f12e563] [cursor=pointer]
+            - listitem [ref=f12e87]:
+              - generic [ref=f12e88]:
+                - link [ref=f12e564] [cursor=pointer]:
+                  - /url: /app/artifacts
+                  - generic [ref=f12e94]: Artifacts
+                - button [ref=f12e565] [cursor=pointer]
+            - listitem [ref=f12e98]:
+              - link [ref=f12e566] [cursor=pointer]:
+                - /url: /app/marketplace
+                - generic [ref=f12e104]: Marketplace
+            - listitem [ref=f12e105]:
+              - button [expanded] [ref=f12e567] [cursor=pointer]:
+                - generic [ref=f12e112]: Workshop
+              - list [ref=f12e117]:
+                - listitem [ref=f12e118]:
+                  - generic [ref=f12e119]:
+                    - link [ref=f12e568] [cursor=pointer]:
+                      - /url: /app/agents
+                      - generic [ref=f12e124]: Agents
+                    - button [ref=f12e569] [cursor=pointer]
+                - listitem [ref=f12e128]:
+                  - generic [ref=f12e129]:
+                    - link [ref=f12e570] [cursor=pointer]:
+                      - /url: /app/pipelines
+                      - generic [ref=f12e134]: Pipelines
+                    - button [ref=f12e571] [cursor=pointer]
+                - listitem [ref=f12e138]:
+                  - generic [ref=f12e139]:
+                    - link [ref=f12e572] [cursor=pointer]:
+                      - /url: /app/skills
+                      - generic [ref=f12e144]: Skills
+                    - button [ref=f12e573] [cursor=pointer]
+                - listitem [ref=f12e148]:
+                  - generic [ref=f12e149]:
+                    - link [ref=f12e574] [cursor=pointer]:
+                      - /url: /app/toolkits
+                      - generic [ref=f12e154]: Toolkits & Indexes
+                    - button [ref=f12e575] [cursor=pointer]
+                - listitem [ref=f12e158]:
+                  - generic [ref=f12e159]:
+                    - link [ref=f12e576] [cursor=pointer]:
+                      - /url: /app/mcps
+                      - generic [ref=f12e164]: MCPs
+                    - button [ref=f12e577] [cursor=pointer]
+        - button [ref=f12e578] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f12e171]: DS
+          - generic [ref=f12e172]: Dzianis Slava
+          - generic [ref=f12e175]: ", Account menu"
+    - main [ref=f12e176]:
+      - navigation [ref=f12e579]:
+        - link [ref=f12e580] [cursor=pointer]:
+          - /url: /app/toolkits
+          - text: Toolkits & Indexes
+        - heading [level=1] [ref=f12e581]: QA5-idx-tk
+      - generic [ref=f12e302]:
+        - generic [ref=f12e303]:
+          - tablist [ref=f12e582]:
+            - tab [selected] [ref=f12e583] [cursor=pointer]: Configuration
+            - tab [ref=f12e584] [cursor=pointer]: Indexes
+          - generic [ref=f12e312]:
+            - generic [ref=f12e585]:
+              - button [disabled]
+            - button [ref=f12e587] [cursor=pointer]
+            - button [ref=f12e588] [cursor=pointer]
+            - generic [ref=f12e322]:
+              - button [ref=f12e589] [cursor=pointer]: Save
+              - button [ref=f12e590] [cursor=pointer]: Cancel
+        - tabpanel [ref=f12e325]:
+          - generic [ref=f12e326]:
+            - generic [ref=f12e328]:
+              - group [ref=f12e591]:
+                - button [pressed] [ref=f12e593] [cursor=pointer]
+                - button [ref=f12e595] [cursor=pointer]
+              - generic [ref=f12e350]:
+                - heading [level=2] [ref=f12e596]:
+                  - button [expanded] [ref=f12e597] [cursor=pointer]:
+                    - generic [ref=f12e353]: Configuration
+                - region [ref=f12e598]:
+                  - generic [ref=f12e363]:
+                    - generic [ref=f12e370]:
+                      - generic [ref=f12e371]:
+                        - button [ref=f12e599] [cursor=pointer]
+                        - button [ref=f12e600] [cursor=pointer]
+                      - generic [ref=f12e378]:
+                        - generic [ref=f12e379]:
+                          - text: Toolkit Name
+                          - generic [aria-hidden] [ref=f12e380]: "*"
+                        - textbox [ref=f12e601]: QA5-idx-tk
+                    - generic [ref=f12e384]:
+                      - button [ref=f12e602] [cursor=pointer]
+                      - generic [ref=f12e389]:
+                        - generic [ref=f12e390]: Description
+                        - textbox [ref=f12e603]
+                    - generic [ref=f12e393]:
+                      - generic [ref=f12e394]: Embedding Model
+                      - generic [ref=f12e395]:
+                        - combobox [ref=f12e604] [cursor=pointer]: text-embedding-3-small
+                        - textbox [aria-hidden]: text-embedding-3-small
+                        - button [ref=f12e605] [cursor=pointer]
+                        - group [aria-hidden]:
+                          - generic: Embedding Model
+                    - generic [ref=f12e401]:
+                      - generic [ref=f12e402]:
+                        - button [ref=f12e606] [cursor=pointer]
+                        - button [ref=f12e607] [cursor=pointer]
+                      - generic [ref=f12e409]:
+                        - generic [ref=f12e410]:
+                          - text: Bucket
+                          - generic [aria-hidden] [ref=f12e411]: "*"
+                        - textbox [ref=f12e608]: qa5-idxprobe
+              - generic [ref=f12e417]:
+                - heading [level=2] [ref=f12e609]:
+                  - button [expanded] [ref=f12e610] [cursor=pointer]:
+                    - generic [ref=f12e420]: Tools 3/16
+                - region [ref=f12e611]:
+                  - generic [ref=f12e429]:
+                    - generic [ref=f12e430]:
+                      - textbox [ref=f12e612]:
+                        - /placeholder: Search tools
+                      - generic [ref=f12e436]:
+                        - generic [ref=f12e437]:
+                          - checkbox [checked=mixed] [ref=f12e613] [cursor=pointer]
+                          - generic [ref=f12e442]: Read
+                          - generic [ref=f12e443]: Read-only
+                          - button [ref=f12e614] [cursor=pointer]
+                          - generic [ref=f12e447]: 3 / 9
+                        - generic [ref=f12e448]:
+                          - button [ref=f12e615] [cursor=pointer]:
+                            - generic [ref=f12e450]: Get file metadata
+                          - button [ref=f12e616] [cursor=pointer]:
+                            - generic [ref=f12e452]: Grep file
+                          - button [ref=f12e617] [cursor=pointer]:
+                            - generic [ref=f12e456]: List files
+                          - button [ref=f12e618] [cursor=pointer]:
+                            - generic [ref=f12e460]: List indexes
+                          - button [ref=f12e619] [cursor=pointer]:
+                            - generic [ref=f12e462]: Read file
+                          - button [ref=f12e620] [cursor=pointer]:
+                            - generic [ref=f12e464]: Read multiple files
+                          - button [ref=f12e621] [cursor=pointer]:
+                            - generic [ref=f12e468]: Search index
+                          - button [ref=f12e622] [cursor=pointer]:
+                            - generic [ref=f12e470]: Stepback search index
+                          - button [ref=f12e623] [cursor=pointer]:
+                            - generic [ref=f12e472]: Stepback summary index
+                      - generic [ref=f12e473]:
+                        - generic [ref=f12e474]:
+                          - checkbox [ref=f12e624] [cursor=pointer]
+                          - generic [ref=f12e479]: Create & update
+                          - generic [ref=f12e480]: Changes data
+                          - button [ref=f12e625] [cursor=pointer]
+                          - generic [ref=f12e484]: 0 / 5
+                        - generic [ref=f12e485]:
+                          - button [ref=f12e626] [cursor=pointer]:
+                            - generic [ref=f12e487]: Append data
+                          - button [ref=f12e627] [cursor=pointer]:
+                            - generic [ref=f12e489]: Create file
+                          - button [ref=f12e628] [cursor=pointer]:
+                            - generic [ref=f12e491]: Create new bucket
+                          - button [ref=f12e629] [cursor=pointer]:
+                            - generic [ref=f12e493]: Edit file
+                          - button [ref=f12e630] [cursor=pointer]:
+                            - generic [ref=f12e497]: Index data
+                      - generic [ref=f12e498]:
+                        - generic [ref=f12e499]:
+                          - checkbox [ref=f12e631] [cursor=pointer]
+                          - generic [ref=f12e504]: Delete
+                          - generic [ref=f12e505]: Destructive
+                          - button [ref=f12e632] [cursor=pointer]
+                          - generic [ref=f12e509]: 0 / 2
+                        - generic [ref=f12e510]:
+                          - button [ref=f12e633] [cursor=pointer]:
+                            - generic [ref=f12e512]: Delete file
+                          - button [ref=f12e634] [cursor=pointer]:
+                            - generic [ref=f12e514]: Remove index
+                    - generic [ref=f12e515]:
+                      - switch [ref=f12e635] [cursor=pointer]
+                      - generic [ref=f12e521]: Enable MCP access for selected tools
+                      - button [ref=f12e636] [cursor=pointer]
+            - generic [ref=f12e525]:
+              - button [ref=f12e637] [cursor=pointer]
+              - generic [ref=f12e532]:
+                - generic [ref=f12e533]: Test Settings
+                - generic [ref=f12e535]:
+                  - generic [ref=f12e536]: Tool
+                  - generic [ref=f12e537]:
+                    - combobox [expanded] [active] [ref=f12e638] [cursor=pointer]:
+                      - emphasis [ref=f12e539]: None
+                    - textbox [aria-hidden]
+  - listbox "Tool" [ref=f12e641]:
+    - option "List files" [ref=f12e642] [cursor=pointer]
+    - option "List indexes" [ref=f12e645] [cursor=pointer]
+    - option "Search index" [ref=f12e648] [cursor=pointer]
