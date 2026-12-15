@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 11:27 UTC | rerun (regression) | [UJ-SKILL-002](skill/UJ-SKILL-002.md) | reuse-agents | factory | demo.elitea.ai | ? | `12151123` | PASS | Corresponds to Old app | — | [report](../reports/skill/2026-12-15-1127-factory-rerun.md) |
 | 2026-12-14 13:55 UTC | round | [UJ-SKILL-015](skill/UJ-SKILL-015.md) | ship-agent-skills | maryna-apanasik | demo.elitea.ai | demo.elitea.ai web bundle `index-C1X9R6tQ.js` (same as 2026-12-09, predates `e18cf81e` / #3212) | `12141732` | PARTIAL (D1) | KNOWN | D1 | [report](../reports/skill/2026-12-14-maryna-apanasik.md) |
 | 2026-12-14 13:51 UTC | round | [UJ-SKILL-016](skill/UJ-SKILL-016.md) | many-skills | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 | `12141736` | KNOWN (D1, D3, D4, D5) | KNOWN | D1, D3, D4, D5 | [report](../reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-016.md) |
 | 2026-12-14 09:40 UTC | round | [UJ-SKILL-014](skill/UJ-SKILL-014.md) | author-skill-md | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 (web bundle not exposed; `SkillForm.tsx` at 5d280bc8) | `12141204` | FAIL (D1–D4) | KNOWN | D1, D2, D3, D4 | [report](../reports/skill/2026-12-14-maryna-apanasik.md) |
