@@ -1,5 +1,5 @@
 name: Heal — repair one spec
-description: The UI moved and a journey's spec no longer finds a control. Repair the spec without changing what it checks.
+description: The NG UI moved and a journey's spec no longer finds a control. Repair the spec on demo without changing what it checks.
 title: "[Heal] "
 labels: ["type:heal"]
 body:
@@ -8,16 +8,6 @@ body:
     attributes:
       label: Journey
       placeholder: UJ-SKILL-003
-    validations:
-      required: true
-  - type: dropdown
-    id: env
-    attributes:
-      label: Environment
-      options:
-        - DEMO
-        - DEV
-      default: 0
     validations:
       required: true
   - type: textarea

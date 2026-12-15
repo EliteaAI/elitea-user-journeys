@@ -1,23 +1,14 @@
 name: Regression — run journeys
-description: Run published journeys on one environment, repair specs if the UI moved, and publish the results.
+description: Re-run published journeys on Elitea NG (demo), repair specs if the UI moved, and publish the results.
 title: "[Regression] "
 labels: ["type:regression"]
 body:
   - type: markdown
     attributes:
       value: |
-        Pick the journeys by ID, by a filter (area and/or priority) or all of them. They run on **one** environment;
-        a second environment is a second issue. See `MAPPING.md` for the journey IDs.
-  - type: dropdown
-    id: env
-    attributes:
-      label: Environment
-      options:
-        - DEMO
-        - DEV
-      default: 0
-    validations:
-      required: true
+        Pick the journeys by ID, by a filter (area and/or priority) or all of them. Specs run on **Elitea NG
+        (demo.elitea.ai)** only; the old app (dev) is walked when a journey is designed, never by a spec.
+        See `MAPPING.md` for the journey IDs.
   - type: textarea
     id: journeys
     attributes:
@@ -65,6 +56,15 @@ body:
       options:
         - "yes"
         - "no"
+      default: 0
+  - type: dropdown
+    id: file_bugs
+    attributes:
+      label: File NG bugs
+      description: '"yes" files each confirmed defect in elitea-ng/elitea-platform (duplicates are linked, not filed again). "no" lists them in the report for a bugs task.'
+      options:
+        - "no"
+        - "yes"
       default: 0
   - type: textarea
     id: notes
