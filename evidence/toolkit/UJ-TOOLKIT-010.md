@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-010 — Automate with a toolkit in a pipeline: latest run
 
-**Corresponds to Old app** · run `12141758` · published 2026-12-14 14:32 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12141758` · published 2026-12-14 14:32 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **PASS** · old app **WORKS** · priority 2
 
 Journey: [UJ-TOOLKIT-010](../../journeys/toolkit/UJ-TOOLKIT-010-pipeline-toolkit.md) · spec: [UJ-TOOLKIT-010-pipeline-toolkit.js](../../specs/toolkit/journeys/UJ-TOOLKIT-010-pipeline-toolkit.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-010.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

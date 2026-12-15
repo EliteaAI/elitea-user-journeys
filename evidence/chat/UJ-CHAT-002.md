@@ -1,6 +1,6 @@
 # UJ-CHAT-002 — Bring a team of AI participants into one chat: latest run
 
-**FAIL** · run `12111323` · published 2026-12-11 10:11 UTC · marara-h · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
+**FAIL** · run `12111323` · published 2026-12-11 10:11 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-002](../../journeys/chat/UJ-CHAT-002-team-of-participants.md) · spec: [UJ-CHAT-002-team-of-participants.js](../../specs/chat/journeys/UJ-CHAT-002-team-of-participants.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-002.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

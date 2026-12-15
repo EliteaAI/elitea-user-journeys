@@ -6,4 +6,4 @@ Journey: [UJ-TOOLKIT-001](../../journeys/toolkit/UJ-TOOLKIT-001-connect-once.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 07:11 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141106` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
+| 2026-12-14 07:11 UTC | round | SamvelSimonyan | demo.elitea.ai 16 | … | `12141106` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

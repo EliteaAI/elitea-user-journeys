@@ -1,6 +1,6 @@
 # UJ-AGENT-016 — Write instructions that run exactly as written: Preview/Edit, `/` offers only working tools, frontmatter stays out of the prompt: latest run
 
-**KNOWN** · run `12112022` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **?** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12112022` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **?** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-016](../../journeys/agent/UJ-AGENT-016-instructions-as-written.md) · spec: [UJ-AGENT-016-instructions-as-written.js](../../specs/agent/journeys/UJ-AGENT-016-instructions-as-written.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-016.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

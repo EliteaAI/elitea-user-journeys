@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-001 — Connect a system once: a GitHub toolkit with its credential, tools, save, reopen: latest run
 
-**Corresponds to Old app** · run `12141106` · published 2026-12-14 07:11 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12141106` · published 2026-12-14 07:11 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-TOOLKIT-001](../../journeys/toolkit/UJ-TOOLKIT-001-connect-once.md) · spec: [UJ-TOOLKIT-001-connect-once.js](../../specs/toolkit/journeys/UJ-TOOLKIT-001-connect-once.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-001.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

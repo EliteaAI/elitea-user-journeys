@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-013 — An agent reads an image and big files: latest run
 
-**KNOWN** · run `12111736` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12111736` · published 2026-12-11 14:42 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-013](../../journeys/artifact/UJ-ARTIFACT-013-agent-reads-media.md) · spec: [UJ-ARTIFACT-013-agent-reads-media.js](../../specs/artifact/journeys/UJ-ARTIFACT-013-agent-reads-media.js) · report: [2026-12-11-1442-dzianisslava-rerun.md](../../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-013.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

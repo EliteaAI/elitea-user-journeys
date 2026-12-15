@@ -4,7 +4,7 @@ One file per journey (`UJ-TOOLFORM-NNN-<slug>.md`). Priority 1 = highest. Old ap
 
 | ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
 |---|---|---|---|---|---|---|---|---|---|
-| [UJ-TOOLFORM-001](UJ-TOOLFORM-001-toolkit-name-required.md) | Create a toolkit: the form refuses a missing Toolkit Name | 2 | WORKS | KNOWN | 2026-12-15 07:31 UTC · dzianisslava · round | [spec](../../specs/toolform/journeys/UJ-TOOLFORM-001-toolkit-name-required.js) | [evidence](../../evidence/toolform/UJ-TOOLFORM-001.md) | [history](../../history/toolform/UJ-TOOLFORM-001.md) | — |
+| [UJ-TOOLFORM-001](UJ-TOOLFORM-001-toolkit-name-required.md) | Create a toolkit: the form refuses a missing Toolkit Name | 2 | WORKS | KNOWN | 2026-12-15 07:31 UTC · dzianisslava · round | [spec](../../specs/toolform/journeys/UJ-TOOLFORM-001-toolkit-name-required.js) | [evidence](../../evidence/toolform/UJ-TOOLFORM-001.md) | [history](../../history/toolform/UJ-TOOLFORM-001.md) | [#3779](https://github.com/elitea-ng/elitea-platform/issues/3779 "[BUG] Toolkits: New Toolkit saves a toolkit with an empty name") (P3) open |
 
 ## Why these journeys (round 2026-12-15, dzianisslava)
 

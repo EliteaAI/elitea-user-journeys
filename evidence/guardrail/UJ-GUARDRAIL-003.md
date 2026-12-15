@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-003 — Block with a comment: the comment reaches the agent, an empty comment is a plain block, Cancel returns to three buttons: latest run
 
-**Corresponds to Old app** · run `12091507` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12091507)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12091507` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS (run 12091507)** · old app **WORKS** · priority 1
 
 Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with-comment.md) · spec: [UJ-GUARDRAIL-003-block-with-comment.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-003-block-with-comment.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-003.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

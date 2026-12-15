@@ -6,4 +6,4 @@ Journey: [UJ-GUARDRAIL-009](../../journeys/guardrail/UJ-GUARDRAIL-009-several-se
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 09:41 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12101221` | KNOWN | KNOWN (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason) | D10 | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-10 09:41 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12101221` | KNOWN | KNOWN (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason) | D10 | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |

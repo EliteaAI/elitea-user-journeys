@@ -6,4 +6,4 @@ Journey: [UJ-GUARDRAIL-008](../../journeys/guardrail/UJ-GUARDRAIL-008-pipeline-s
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 07:48 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12100944` | Corresponds to Old app | PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-10 07:48 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12100944` | Corresponds to Old app | PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |

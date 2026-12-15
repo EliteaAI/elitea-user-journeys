@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-008 — A sensitive tool in a pipeline run pauses for approval, directly in a tool node and inside a nested sub-agent: latest run
 
-**Corresponds to Old app** · run `12100944` · published 2026-12-10 07:48 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912)** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12100944` · published 2026-12-10 07:48 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912)** · old app **WORKS** · priority 2
 
 Journey: [UJ-GUARDRAIL-008](../../journeys/guardrail/UJ-GUARDRAIL-008-pipeline-sensitive-tool.md) · spec: [UJ-GUARDRAIL-008-pipeline-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-008-pipeline-sensitive-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-008.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

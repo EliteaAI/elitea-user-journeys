@@ -1,6 +1,6 @@
 # UJ-AGENT-012 — Publish safely: the platform stops secrets, placeholders and broken model settings before they reach the catalog: latest run
 
-**KNOWN** · run `12111051` · published 2026-12-11 08:22 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12111051` · published 2026-12-11 08:22 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-012](../../journeys/agent/UJ-AGENT-012-safe-publish.md) · spec: [UJ-AGENT-012-safe-publish.js](../../specs/agent/journeys/UJ-AGENT-012-safe-publish.js) · report: [2026-12-11-AksanaBakovets.md](../../reports/agent/2026-12-11-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-012.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

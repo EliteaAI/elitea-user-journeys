@@ -1,6 +1,6 @@
 # UJ-SKILL-008 — Build a skill with AI and improve it with Edit with AI: latest run
 
-**KNOWN** · run `12101450` · published 2026-12-11 11:01 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12101450` · published 2026-12-11 11:01 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-008](../../journeys/skill/UJ-SKILL-008-build-with-ai.md) · spec: [UJ-SKILL-008-build-with-ai.js](../../specs/skill/journeys/UJ-SKILL-008-build-with-ai.js) · report: [2026-12-09-maryna-apanasik-UJ-SKILL-008.md](../../reports/skill/2026-12-09-maryna-apanasik-UJ-SKILL-008.md) · [history](../../history/skill/UJ-SKILL-008.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

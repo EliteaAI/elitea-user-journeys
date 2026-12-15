@@ -1,6 +1,6 @@
 # UJ-PIPELINE-003 — Branch the flow with Router and Decision nodes: latest run
 
-**Corresponds to Old app** · run `12091625` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL (PASS with 1 defect)** · old app **WORKS. Minor deviations from TMS** · priority 1
+**Corresponds to Old app** · run `12091625` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL (PASS with 1 defect)** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-PIPELINE-003](../../journeys/pipeline/UJ-PIPELINE-003-router-decision.md) · spec: [UJ-PIPELINE-003-router-decision.js](../../specs/pipeline/journeys/UJ-PIPELINE-003-router-decision.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-003.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

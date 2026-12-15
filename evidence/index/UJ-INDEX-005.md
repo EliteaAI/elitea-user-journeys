@@ -1,6 +1,6 @@
 # UJ-INDEX-005 — Save vs Save & Reindex: latest run
 
-**KNOWN** · run `12141041` · published 2026-12-14 08:47 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **not run** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12141041` · published 2026-12-14 08:47 UTC · Sshchornyi · round · demo.elitea.ai 17 · journey verdict **not run** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) · spec: [UJ-INDEX-005-save-reindex.js](../../specs/index/journeys/UJ-INDEX-005-save-reindex.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-005.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

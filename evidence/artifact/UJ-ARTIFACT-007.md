@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-007 — Open files of different kinds in a suitable view: latest run
 
-**KNOWN** · run `12071625` · published 2026-12-07 13:27 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12071625` · published 2026-12-07 13:27 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-ARTIFACT-007](../../journeys/artifact/UJ-ARTIFACT-007-preview-types.md) · spec: [UJ-ARTIFACT-007-preview-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-007-preview-types.js) · report: [2026-12-07-1327-dzianisslava-rerun.md](../../reports/artifact/2026-12-07-1327-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-007.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

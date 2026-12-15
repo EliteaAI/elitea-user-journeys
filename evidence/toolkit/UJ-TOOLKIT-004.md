@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-004 — Use a toolkit in chat without an agent: latest run
 
-**KNOWN** · run `12141517` · published 2026-12-14 11:21 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **KNOWN (D5)** · old app **WORKS** · priority 1
+**KNOWN** · run `12141517` · published 2026-12-14 11:21 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **KNOWN (D5)** · old app **WORKS** · priority 1
 
 Journey: [UJ-TOOLKIT-004](../../journeys/toolkit/UJ-TOOLKIT-004-chat-toolkit.md) · spec: [UJ-TOOLKIT-004-chat-toolkit.js](../../specs/toolkit/journeys/UJ-TOOLKIT-004-chat-toolkit.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-004.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

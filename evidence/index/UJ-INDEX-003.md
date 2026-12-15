@@ -1,6 +1,6 @@
 # UJ-INDEX-003 — Search an index: latest run
 
-**Corresponds to Old app** · run `12101116` · published 2026-12-10 10:19 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12101116` · published 2026-12-10 10:19 UTC · Sshchornyi · round · demo.elitea.ai 17 · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-INDEX-003](../../journeys/index/UJ-INDEX-003-search-index.md) · spec: [UJ-INDEX-003-search-index.js](../../specs/index/journeys/UJ-INDEX-003-search-index.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-003.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

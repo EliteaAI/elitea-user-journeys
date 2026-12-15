@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-005 — A message with a credential or personal data is warned or masked: the user sees a notice, and the model gets what the policy says: latest run
 
-**Corresponds to Old app** · run `12101357` · published 2026-12-10 12:19 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **NOT CONFIRMED on demo (run 12101357; the spec only records what the user sees) — no notice on demo, demo policy unknown** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12101357` · published 2026-12-10 12:19 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **NOT CONFIRMED on demo (run 12101357; the spec only records what the user sees) — no notice on demo, demo policy unknown** · old app **WORKS** · priority 1
 
 Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guardrail.md) · spec: [UJ-GUARDRAIL-005-input-guardrail.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-005-input-guardrail.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-005.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

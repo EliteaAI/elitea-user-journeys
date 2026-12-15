@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-015](../../journeys/agent/UJ-AGENT-015-published-model-overri
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-11 18:11 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12111953` | KNOWN | ? | D16, D19, D20 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
+| 2026-12-11 18:11 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12111953` | KNOWN | ? | D16, D19, D20 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |

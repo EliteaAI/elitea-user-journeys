@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-15T07:32Z",
+ "synced_at": "2026-12-15T07:54Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1411,12 +1411,12 @@
    "number": 3721,
    "title": "[BUG] Agents: the toolkit card shows no warning when the toolkit's credential fails",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3721",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-14T14:34:28Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T07:31:50Z",
    "journeys": [
     "UJ-TOOLKIT-009"
    ]
@@ -1685,6 +1685,20 @@
    "closed_at": "2026-12-15T04:27:19Z",
    "journeys": [
     "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 3779,
+   "title": "[BUG] Toolkits: New Toolkit saves a toolkit with an empty name",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3779",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-15T07:51:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-TOOLFORM-001"
    ]
   }
  ]

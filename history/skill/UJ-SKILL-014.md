@@ -6,4 +6,4 @@ Journey: [UJ-SKILL-014](../../journeys/skill/UJ-SKILL-014-author-skill-md.md) ·
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 09:40 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 (web bundle not exposed; `SkillForm.tsx` at 5d280bc8) | `12141204` | KNOWN | FAIL (D1–D4) | D1, D2, D3, D4 | [report](../../reports/skill/2026-12-14-maryna-apanasik.md) |
+| 2026-12-14 09:40 UTC | round | maryna-apanasik | demo.elitea.ai <RUN_PID> | demo.elitea.ai as of 2026-12-14 (web bundle not exposed; `SkillForm.tsx` at 5d280bc8) | `12141204` | KNOWN | FAIL (D1–D4) | D1, D2, D3, D4 | [report](../../reports/skill/2026-12-14-maryna-apanasik.md) |

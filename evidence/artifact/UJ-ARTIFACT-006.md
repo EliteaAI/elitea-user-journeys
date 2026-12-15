@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-006 — Run an HTML mini-app from a bucket safely: latest run
 
-**KNOWN** · run `12141200` · published 2026-12-15 06:11 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12141200` · published 2026-12-15 06:11 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-ARTIFACT-006](../../journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md) · spec: [UJ-ARTIFACT-006-html-sandbox.js](../../specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js) · report: [2026-12-15-0611-dzianisslava-rerun.md](../../reports/artifact/2026-12-15-0611-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-006.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

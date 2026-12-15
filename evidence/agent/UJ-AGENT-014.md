@@ -1,6 +1,6 @@
 # UJ-AGENT-014 — Tell every agent about my project once: Project Context reaches every run, can be turned off, and stays out of sub-agents: latest run
 
-**KNOWN** · run `12111519` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12111519` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-014](../../journeys/agent/UJ-AGENT-014-project-context.md) · spec: [UJ-AGENT-014-project-context.js](../../specs/agent/journeys/UJ-AGENT-014-project-context.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-014.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
