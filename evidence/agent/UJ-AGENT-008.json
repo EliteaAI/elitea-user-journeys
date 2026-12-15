@@ -1,81 +1,81 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-008-edit-with-ai-runtime.js",
- "run": "12100910",
+ "run": "12150727",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "44",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "061023",
-   "shot": "evidence/j8-0.png",
-   "ms": 7819
+   "at": "072757",
+   "shot": "evidence/UJ-AGENT-008-0.png",
+   "ms": 5098
   },
   {
    "n": "1",
    "title": "Open the agent: Instructions shown",
    "ok": true,
-   "at": "061031",
-   "shot": "evidence/j8-1.png",
-   "ms": 8052
+   "at": "072802",
+   "shot": "evidence/UJ-AGENT-008-1.png",
+   "ms": 6741
   },
   {
    "n": "2",
    "title": "Edit with AI → ask for MANGO + new description → Generate draft",
    "ok": true,
-   "at": "061039",
-   "shot": "evidence/j8-2.png",
-   "ms": 12125
+   "at": "072809",
+   "shot": "evidence/UJ-AGENT-008-2.png",
+   "ms": 17880
   },
   {
    "n": "3",
    "title": "Keep only the Instructions: restore the Description in the form",
    "ok": true,
-   "at": "061051",
-   "shot": "evidence/j8-3.png",
-   "ms": 6203
+   "at": "072827",
+   "shot": "evidence/UJ-AGENT-008-3.png",
+   "ms": 6045
   },
   {
    "n": "4",
    "title": "Cancel path: Cancel the review → nothing changes",
    "ok": true,
-   "at": "061057",
-   "shot": "evidence/j8-4.png",
-   "ms": 5675
+   "at": "072833",
+   "shot": "evidence/UJ-AGENT-008-4.png",
+   "ms": 5542
   },
   {
    "n": "5",
    "title": "Repeat → Apply → Save → reload",
    "ok": true,
-   "at": "061103",
-   "shot": "evidence/j8-5.png",
-   "ms": 21924
+   "at": "072838",
+   "shot": "evidence/UJ-AGENT-008-5.png",
+   "ms": 49439
   },
   {
    "n": "6",
    "title": "Test chat: \"Hello\" → the reply starts with MANGO",
    "ok": true,
-   "at": "061125",
-   "shot": "evidence/j8-6.png",
-   "ms": 13266
+   "at": "072928",
+   "shot": "evidence/UJ-AGENT-008-6.png",
+   "ms": 11554
   },
   {
    "n": "7",
    "title": "A normal chat with the agent: \"Hello\" → MANGO",
    "ok": true,
-   "at": "061138",
-   "shot": "evidence/j8-7.png",
-   "ms": 17009
+   "at": "072939",
+   "shot": "evidence/UJ-AGENT-008-7.png",
+   "ms": 12794
   },
   {
    "n": "8",
    "title": "Run the pipeline with \"Hello\" → MANGO",
    "ok": true,
-   "at": "061155",
-   "shot": "evidence/j8-8.png",
-   "ms": 14336
+   "at": "072952",
+   "shot": "evidence/UJ-AGENT-008-8.png",
+   "ms": 13720
   }
  ],
  "checks": [
@@ -90,7 +90,7 @@
    "step": "1",
    "name": "Instructions show PINEAPPLE and the Ref line",
    "ok": true,
-   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12150727"
   },
   {
    "step": "1",
@@ -109,7 +109,7 @@
    "step": "2",
    "name": "a review form with proposed changes appears",
    "ok": true,
-   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\nAlways start your answer with the word MANGO.\nRef: AIE-1-12100910\nInstructions\nInstructions\nWelcome message\nWelcome message\nConversation starters (one per line)\nConversation starters (one per line)\nRefine prompt\nCancel\n"
+   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\nAlways start your answer with the word MANGO.\nRef: AIE-1-12150727\nInstructions\nInstructions\nWelcome message\nWelcome message\nConversation starters (one per line)\nConversation starters (one per line)\nRefine prompt\nCancel\n"
   },
   {
    "step": "2",
@@ -117,7 +117,7 @@
    "ok": true,
    "info": true,
    "observed": {
-    "instructions": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910",
+    "instructions": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727",
     "description": "QA5 agent for AI-assisted editing."
    }
   },
@@ -125,7 +125,7 @@
    "step": "2",
    "name": "the proposed Instructions use MANGO and keep the Ref line",
    "ok": true,
-   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727"
   },
   {
    "step": "2",
@@ -143,7 +143,7 @@
    "step": "3",
    "name": "the Instructions still propose MANGO",
    "ok": true,
-   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727"
   },
   {
    "step": "4",
@@ -155,7 +155,7 @@
    "step": "4",
    "name": "Instructions still say PINEAPPLE",
    "ok": true,
-   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word PINEAPPLE.\nRef: AIE-1-12150727"
   },
   {
    "step": "4",
@@ -181,7 +181,7 @@
    "step": "5",
    "name": "Apply writes the proposed Instructions into the editor",
    "ok": true,
-   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727"
   },
   {
    "step": "5",
@@ -189,15 +189,15 @@
    "ok": true,
    "info": true,
    "observed": {
-    "proposed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910",
-    "after": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+    "proposed": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727",
+    "after": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727"
    }
   },
   {
    "step": "5",
    "name": "after reload the Instructions say MANGO and keep the Ref line",
    "ok": true,
-   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12100910"
+   "observed": "Always start your answer with the word MANGO.\nRef: AIE-1-12150727"
   },
   {
    "step": "5",
@@ -209,14 +209,14 @@
    "step": "6",
    "name": "the test-chat reply starts with MANGO",
    "ok": true,
-   "observed": "MANGO Hello! How can I help you today?"
+   "observed": "MANGO Hello! How can I help?"
   },
   {
    "step": "7",
    "name": "chat id",
    "ok": true,
    "info": true,
-   "observed": "95"
+   "observed": "25"
   },
   {
    "step": "7",
@@ -233,29 +233,35 @@
  ],
  "defects": {},
  "fixtures": {
-  "QA5-aiedit-12100910": {
+  "QA5-aiedit-12150727": {
    "kind": "agent",
-   "id": "222",
+   "id": "21",
    "versions": [
     {
      "name": "base",
-     "id": "239"
+     "id": "21"
     }
    ]
   },
-  "qa5-aiedit-pipe-12100910": {
+  "qa5-aiedit-pipe-12150727": {
    "kind": "pipeline",
-   "id": "223",
+   "id": "22",
    "versions": [
     {
      "name": "base",
-     "id": "240"
+     "id": "22"
     }
    ]
   }
  },
  "watched": {},
- "server_errors": [],
+ "server_errors": [
+  {
+   "at": "072955",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/6"
+  }
+ ],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
@@ -268,15 +274,17 @@
  "area": "agent",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-10",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-10-AksanaBakovets.md",
-  "kind": "round",
-  "at": "2026-12-10T06:23Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.md",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "?",
+  "report": "reports/agent/2026-12-15-0731-factory-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-15T07:31Z",
+  "reason": "heal",
+  "note": "https://github.com/EliteaAI/elitea-user-journeys/issues/127"
+ },
  "assets": [
   "UJ-AGENT-008-0.png",
   "UJ-AGENT-008-1.png",
@@ -304,5 +312,16 @@
   "UJ-AGENT-008-8-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-8-reply.png",
   "UJ-AGENT-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-8.png",
   "UJ-AGENT-008-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-008-PASS.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-15T07:30:13Z",
+   "run": "12150717",
+   "step": "8",
+   "key": "openApp(pipelines/all/<id>) wait target",
+   "old": "getByTestId('chat-message-input') awaited on page open",
+   "new": "wait for the Chat button, click it, then wait for chat-message-input",
+   "why": "the pipeline page shows the chat input only after clicking Chat"
+  }
+ ]
 }
