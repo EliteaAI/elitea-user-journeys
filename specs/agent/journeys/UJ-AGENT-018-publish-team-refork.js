@@ -16,6 +16,8 @@
 //           (Corrected 2026-12-11: first drafts tagged both as D18 and the sub-agent skill as D21; the code says by design, and the skill marker arrives.)
 // Evidence: evidence/j18-<VERDICT>.webm · evidence/j18-<step>.png · evidence/j18.json
 
+cleanShots();   // frames go to the public journeys repo: no sidebar, name, project or chat list
+
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 
 const SECOND_PID = '23';   // "Bugs & Features" (round.env says 25: that id answers 403; the Fork dialog lists it as 23)

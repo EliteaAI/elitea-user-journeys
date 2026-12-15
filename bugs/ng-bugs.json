@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-15T10:37Z",
+ "synced_at": "2026-12-15T13:43Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1257,12 +1257,12 @@
    "number": 3706,
    "title": "[BUG] Chat: A user added to a chat gets no notification",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3706",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T12:41:23Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T10:52:46Z",
    "journeys": [
     "UJ-CHAT-008"
    ]
@@ -1271,12 +1271,12 @@
    "number": 3707,
    "title": "[BUG] Settings: A user invited to a project gets no notification",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3707",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-14T12:41:28Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T10:52:46Z",
    "journeys": [
     "UJ-CHAT-008"
    ]
@@ -1537,12 +1537,12 @@
    "number": 3748,
    "title": "[BUG] Chat: Export has no option to include the chat's attachments",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3748",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-14T20:09:54Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T13:41:31Z",
    "journeys": [
     "UJ-CHAT-011"
    ]
@@ -1551,12 +1551,12 @@
    "number": 3749,
    "title": "[BUG] Chat: Share by link has no Never expires option",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3749",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-14T20:09:57Z",
-   "closed_at": "",
+   "closed_at": "2026-12-15T13:41:31Z",
    "journeys": [
     "UJ-CHAT-011"
    ]
@@ -1943,6 +1943,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-PIPELINE-015"
+   ]
+  },
+  {
+   "number": 3796,
+   "title": "[BUG] Indexes: .docx and .xlsx files are skipped as \"Unsupported format\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3796",
+   "state": "open",
+   "state_reason": "",
+   "priority": "",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-15T11:54:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-007"
    ]
   }
  ]

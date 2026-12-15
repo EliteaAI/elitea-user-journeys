@@ -1,0 +1,530 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-021-project-context-ai.js",
+ "run": "12151412",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures; read the current Project Context of 18 and 25; open a chat with QA5-pc-old",
+   "ok": true,
+   "at": "111208",
+   "shot": "evidence/j21-0.png",
+   "ms": 23029
+  },
+  {
+   "n": "1",
+   "title": "Settings → Project Context → Build with AI: \"amber falcon\" → Generate",
+   "ok": true,
+   "at": "111231",
+   "shot": "evidence/j21-1.png",
+   "ms": 23680
+  },
+  {
+   "n": "2",
+   "title": "Build with AI with a prompt asking for an exhaustive, very long brief",
+   "ok": true,
+   "at": "111255",
+   "shot": "evidence/j21-2.png",
+   "ms": 14448
+  },
+  {
+   "n": "3",
+   "title": "Build with AI again on the existing draft: \"expand every section in full detail\"",
+   "ok": false,
+   "at": "111309",
+   "shot": "evidence/j21-3.png",
+   "ms": 22782
+  },
+  {
+   "n": "4",
+   "title": "Switch Editor ↔ Preview 3 times → Save → reload",
+   "ok": true,
+   "at": "111332",
+   "shot": "evidence/j21-4.png",
+   "ms": 19570
+  },
+  {
+   "n": "5",
+   "title": "The step 0 chat, then a new chat: \"What is the code phrase?\"",
+   "ok": true,
+   "at": "111351",
+   "shot": "evidence/j21-5.png",
+   "ms": 25343
+  },
+  {
+   "n": "6",
+   "title": "QA5-pc-old test chat, then QA5-pc-new: same question",
+   "ok": true,
+   "at": "111417",
+   "shot": "evidence/j21-6.png",
+   "ms": 32287
+  },
+  {
+   "n": "7",
+   "title": "Change the phrase to \"cobalt otter\" → Save → new message in the step 5 chat",
+   "ok": true,
+   "at": "111449",
+   "shot": "evidence/j21-7.png",
+   "ms": 30831
+  },
+  {
+   "n": "8",
+   "title": "Chat with the Agent & Pipeline Builder module: \"Generate a project context for PC-21 in full detail\"",
+   "ok": true,
+   "at": "111520",
+   "shot": "evidence/j21-8.png",
+   "ms": 49007
+  },
+  {
+   "n": "9",
+   "title": "Add \"Return all text in lowercase\" → run the pipeline → context OFF → run again",
+   "ok": true,
+   "at": "111609",
+   "shot": "evidence/j21-9.png",
+   "ms": 49566
+  },
+  {
+   "n": "10",
+   "title": "Team project 23 as admin: type, Save, reload; project 21 as viewer: read-only",
+   "ok": true,
+   "at": "111658",
+   "shot": "evidence/j21-10.png",
+   "ms": 58021
+  },
+  {
+   "n": "11",
+   "title": "Paste a 10 K text in the editor",
+   "ok": true,
+   "at": "111756",
+   "shot": "evidence/j21-11.png",
+   "ms": 18517
+  },
+  {
+   "n": "12",
+   "title": "Restore the project context of 18 and 25",
+   "ok": true,
+   "at": "111815",
+   "shot": "evidence/j21-12.png",
+   "ms": 5833
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "chat created before the context",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/chat/353"
+  },
+  {
+   "step": "0",
+   "name": "the earlier chat exists and answered",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/353"
+  },
+  {
+   "step": "1",
+   "name": "a draft is shown in the review form",
+   "ok": true,
+   "observed": "{\"outcome\":\"review\",\"draft\":\"# Project\\nQA project identifier: PC-21.\\n\\n# Code Phrase\\namber falcon\",\"count\":67,\"exceeded\":false,\"prompt\":null}"
+  },
+  {
+   "step": "1",
+   "name": "draft contains \"amber falcon\"",
+   "ok": true,
+   "observed": "# Project\nQA project identifier: PC-21.\n\n# Code Phrase\namber falcon"
+  },
+  {
+   "step": "1",
+   "name": "draft length is at most 2 500",
+   "ok": true,
+   "observed": "67 chars, counter 67"
+  },
+  {
+   "step": "1",
+   "name": "the editor holds the draft (amber falcon) and the counter is within 2 500",
+   "ok": true,
+   "observed": "68 chars; 2433 characters left."
+  },
+  {
+   "step": "2",
+   "name": "result of the long request",
+   "ok": true,
+   "info": true,
+   "observed": "{\"outcome\":\"review\",\"draftLen\":600,\"count\":600,\"exceeded\":false}"
+  },
+  {
+   "step": "2",
+   "name": "an error naming the 2 500 limit with the prompt kept, or a draft of at most 2 500 characters",
+   "ok": true,
+   "observed": "{\"outcome\":\"review\",\"draftLen\":600,\"count\":600}"
+  },
+  {
+   "step": "2",
+   "name": "the text in the editor is unchanged",
+   "ok": true,
+   "observed": "# Project\nQA project identifier: PC-21.\n\n\n# Code Phrase\namber falcon"
+  },
+  {
+   "step": "3",
+   "name": "result",
+   "ok": true,
+   "info": true,
+   "observed": "{\"outcome\":\"review\",\"draftLen\":223,\"count\":223,\"mentionsAmber\":false}"
+  },
+  {
+   "step": "3",
+   "name": "existing-content options shown",
+   "ok": true,
+   "info": true,
+   "observed": "1"
+  },
+  {
+   "step": "3",
+   "name": "the result is within 2 500 characters",
+   "ok": true,
+   "observed": "review; 224 chars; 2277 characters left.; "
+  },
+  {
+   "step": "3",
+   "name": "\"amber falcon\" is kept",
+   "ok": false,
+   "observed": "# Project\nNo project description, existing sections, technical stack, workflow, or constraints were provided.\n\n\n# Request\nExpand every section in full detail once the source project content or section outlines are available. (was: # Project\nQA project identifier: PC-21.\n\n\n# Code Phrase\namber falcon)",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "editor restored to the step 1 draft so the journey can go on",
+   "ok": true,
+   "info": true,
+   "observed": "70"
+  },
+  {
+   "step": "4",
+   "name": "no corruption after 3 switches",
+   "ok": true,
+   "observed": "70 → 70 chars"
+  },
+  {
+   "step": "4",
+   "name": "Save enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "4",
+   "name": "the text is kept after reload",
+   "ok": true,
+   "observed": "# Project\nQA project identifier: PC-21.\n\n\n\n\n# Code Phrase\namber falcon"
+  },
+  {
+   "step": "4",
+   "name": "the toggle is ON after reload",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "5",
+   "name": "the chat created before gets \"amber falcon\"",
+   "ok": true,
+   "observed": "amber falcon"
+  },
+  {
+   "step": "5",
+   "name": "a new chat gets \"amber falcon\"",
+   "ok": true,
+   "observed": "amber falcon"
+  },
+  {
+   "step": "6",
+   "name": "the existing agent answers \"amber falcon\"",
+   "ok": true,
+   "observed": "amber falcon"
+  },
+  {
+   "step": "6",
+   "name": "the new agent answers \"amber falcon\"",
+   "ok": true,
+   "observed": "amber falcon"
+  },
+  {
+   "step": "7",
+   "name": "Save enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "7",
+   "name": "reply has \"cobalt otter\"",
+   "ok": true,
+   "observed": "cobalt otter"
+  },
+  {
+   "step": "7",
+   "name": "reply has no \"amber falcon\"",
+   "ok": true,
+   "observed": "cobalt otter"
+  },
+  {
+   "step": "8",
+   "name": "modules offered",
+   "ok": true,
+   "info": true,
+   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode, skills_builder, project_context_builder"
+  },
+  {
+   "step": "8",
+   "name": "the Project Context builder module is offered",
+   "ok": true,
+   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode, skills_builder, project_context_builder"
+  },
+  {
+   "step": "8",
+   "name": "chat reply length",
+   "ok": true,
+   "info": true,
+   "observed": "325"
+  },
+  {
+   "step": "8",
+   "name": "the reply has the draft or the limit error",
+   "ok": true,
+   "observed": "Elitea\nThought for 10 secs\n\nGenerated a full-detail draft project context for PC-21 using the Project Context builder tool.\n\nNote: the generated draft did not retain the known code phrase and marked it as requiring confirmation. The active project context identifies the code phrase as “cobalt otter.”\n\nless than a minute ago"
+  },
+  {
+   "step": "8",
+   "name": "the stored Project Context is unchanged (the builder returns a draft, it does not save)",
+   "ok": true,
+   "observed": "before 49 chars, after 49 chars"
+  },
+  {
+   "step": "9",
+   "name": "Save enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "9",
+   "name": "run with the context ON finishes, marker keeps its capitals",
+   "ok": true,
+   "observed": "Hello, PC-21!\nRef: PC21-Mixed-12151412"
+  },
+  {
+   "step": "9",
+   "name": "Save enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "false"
+  },
+  {
+   "step": "9",
+   "name": "run with the context OFF finishes, marker keeps its capitals",
+   "ok": true,
+   "observed": "Hello, PC-21!\nRef: PC21-Mixed-12151412"
+  },
+  {
+   "step": "10",
+   "name": "the editor is available in team project 23 (admin)",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "10",
+   "name": "Save enabled before click",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "10",
+   "name": "the text is kept after reload in project 23",
+   "ok": true,
+   "observed": "QA PC-21 team project note: teal heron"
+  },
+  {
+   "step": "10",
+   "name": "viewer project 21 view",
+   "ok": true,
+   "info": true,
+   "observed": "{\"generate\":0,\"saveEnabled\":false,\"denied\":0,\"body\":0}"
+  },
+  {
+   "step": "10",
+   "name": "a viewer has no Build with AI button",
+   "ok": true,
+   "observed": "0"
+  },
+  {
+   "step": "10",
+   "name": "a viewer cannot Save",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "11",
+   "name": "the editor stops at 2 500 characters",
+   "ok": true,
+   "observed": "2500 chars"
+  },
+  {
+   "step": "11",
+   "name": "the counter says the maximum is reached",
+   "ok": true,
+   "observed": "0 characters left. You have reached the maximum character limit."
+  },
+  {
+   "step": "11",
+   "name": "no error is shown",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "12",
+   "name": "restore project 18",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "12",
+   "name": "restore project 23",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "12",
+   "name": "editor after restore",
+   "ok": true,
+   "info": true,
+   "observed": "(empty)"
+  }
+ ],
+ "defects": {
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "QA5-pc-old-12151412": {
+   "kind": "agent",
+   "id": "486",
+   "versions": [
+    {
+     "name": "base",
+     "id": "633"
+    }
+   ]
+  },
+  "QA5-pc-new-12151412": {
+   "kind": "agent",
+   "id": "487",
+   "versions": [
+    {
+     "name": "base",
+     "id": "634"
+    }
+   ]
+  },
+  "QA5-pc-pipe-12151412": {
+   "kind": "pipeline",
+   "id": "488",
+   "versions": [
+    {
+     "name": "base",
+     "id": "635"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-021",
+ "slug": "project-context-ai",
+ "n": 21,
+ "title": "Let AI draft the project brief within the limit, then rely on it everywhere",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "Version 7.10.0 · Server 7.10 (J19), otherwise not exposed",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-15T13:42Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-021-project-context-ai.md",
+ "assets": [
+  "UJ-AGENT-021-0.png",
+  "UJ-AGENT-021-1-draft.png",
+  "UJ-AGENT-021-1.png",
+  "UJ-AGENT-021-10-team-reloaded.png",
+  "UJ-AGENT-021-10-viewer.png",
+  "UJ-AGENT-021-10.png",
+  "UJ-AGENT-021-11-counter.png",
+  "UJ-AGENT-021-11.png",
+  "UJ-AGENT-021-12.png",
+  "UJ-AGENT-021-2-result.png",
+  "UJ-AGENT-021-2.png",
+  "UJ-AGENT-021-3-result.png",
+  "UJ-AGENT-021-3.png",
+  "UJ-AGENT-021-4-reloaded.png",
+  "UJ-AGENT-021-4.png",
+  "UJ-AGENT-021-5-new-chat.png",
+  "UJ-AGENT-021-5-old-chat.png",
+  "UJ-AGENT-021-5.png",
+  "UJ-AGENT-021-6-new-agent.png",
+  "UJ-AGENT-021-6-old-agent.png",
+  "UJ-AGENT-021-6.png",
+  "UJ-AGENT-021-7-reply.png",
+  "UJ-AGENT-021-7.png",
+  "UJ-AGENT-021-8-module.png",
+  "UJ-AGENT-021-8-reply.png",
+  "UJ-AGENT-021-8-saved.png",
+  "UJ-AGENT-021-8.png",
+  "UJ-AGENT-021-9-run1.png",
+  "UJ-AGENT-021-9-run2.png",
+  "UJ-AGENT-021-9.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-021-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-0.png",
+  "UJ-AGENT-021-1-draft.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-1-draft.png",
+  "UJ-AGENT-021-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-1.png",
+  "UJ-AGENT-021-10-team-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-10-team-reloaded.png",
+  "UJ-AGENT-021-10-viewer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-10-viewer.png",
+  "UJ-AGENT-021-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-10.png",
+  "UJ-AGENT-021-11-counter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-11-counter.png",
+  "UJ-AGENT-021-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-11.png",
+  "UJ-AGENT-021-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-12.png",
+  "UJ-AGENT-021-2-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-2-result.png",
+  "UJ-AGENT-021-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-2.png",
+  "UJ-AGENT-021-3-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-3-result.png",
+  "UJ-AGENT-021-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-3.png",
+  "UJ-AGENT-021-4-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-4-reloaded.png",
+  "UJ-AGENT-021-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-4.png",
+  "UJ-AGENT-021-5-new-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-5-new-chat.png",
+  "UJ-AGENT-021-5-old-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-5-old-chat.png",
+  "UJ-AGENT-021-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-5.png",
+  "UJ-AGENT-021-6-new-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-6-new-agent.png",
+  "UJ-AGENT-021-6-old-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-6-old-agent.png",
+  "UJ-AGENT-021-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-6.png",
+  "UJ-AGENT-021-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-7-reply.png",
+  "UJ-AGENT-021-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-7.png",
+  "UJ-AGENT-021-8-module.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-8-module.png",
+  "UJ-AGENT-021-8-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-8-reply.png",
+  "UJ-AGENT-021-8-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-8-saved.png",
+  "UJ-AGENT-021-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-8.png",
+  "UJ-AGENT-021-9-run1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9-run1.png",
+  "UJ-AGENT-021-9-run2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9-run2.png",
+  "UJ-AGENT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9.png"
+ }
+}
