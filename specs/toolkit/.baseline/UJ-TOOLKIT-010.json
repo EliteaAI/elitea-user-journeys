@@ -1,59 +1,59 @@
-{
- "spec": "j10-pipeline-toolkit.js",
- "checks": [
-  {
-   "step": "0",
-   "name": "credential, toolkit and pipeline exist",
-   "cond": "[c.status, t.status, p.status].every(s => s < 300)",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "the toolkit card is in the pipeline\\'s TOOLS and stored on the version",
-   "cond": "(await vis(loc('card'))) && tools.includes(TK)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the node editor reports no error for the node",
-   "cond": "!/not a legal node id|stops the pipeline from running/i.test(panel)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the node editor shows the toolkit and the read_file tool",
-   "cond": "panel.includes(TK) && /read_file/.test(panel)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the node editor maps File Path from the state variable file_path",
-   "cond": "/FILE PATH\\s*Type\\s*Variable.{0,40}file_path/i.test(panel)",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "the run's output shows \"${MARKER}\"",
-   "cond": "text.includes(MARKER)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "a tool picker exists in the node editor",
-   "cond": "false",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "with list_branches_in_repo the read_file mapping (File Path variable file_path) is gone",
-   "cond": "!/FILE PATH/i.test(m1) && !/Variable\\s*Select one option\\s*file_path/i.test(m1)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "back on read_file, File Path is offered again without the old variable mapping",
-   "cond": "/FILE PATH|REQUIRED 1/i.test(m2) && !/Variable\\s*Select one option\\s*file_path/i.test(m2)",
-   "defect": null
-  }
- ]
+{
+ "spec": "j10-pipeline-toolkit.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "credential, toolkit and pipeline exist",
+   "cond": "[c.status, t.status, p.status].every(s => s < 300)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the toolkit card is in the pipeline\\'s TOOLS and stored on the version",
+   "cond": "(await vis(loc('card'))) && tools.includes(TK)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the node editor reports no error for the node",
+   "cond": "!/not a legal node id|stops the pipeline from running/i.test(panel)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the node editor shows the toolkit and the read_file tool",
+   "cond": "panel.includes(TK) && /read_file/.test(panel)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the node editor maps File Path from the state variable file_path",
+   "cond": "/FILE PATH\\s*Type\\s*Variable.{0,40}file_path/i.test(panel)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the run's output shows \"${MARKER}\"",
+   "cond": "text.includes(MARKER)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "a tool picker exists in the node editor",
+   "cond": "false",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "with list_branches_in_repo the read_file mapping (File Path variable file_path) is gone",
+   "cond": "!/FILE PATH/i.test(m1) && !/Variable\\s*Select one option\\s*file_path/i.test(m1)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "back on read_file, File Path is offered again without the old variable mapping",
+   "cond": "/FILE PATH|REQUIRED 1/i.test(m2) && !/Variable\\s*Select one option\\s*file_path/i.test(m2)",
+   "defect": null
+  }
+ ]
 }

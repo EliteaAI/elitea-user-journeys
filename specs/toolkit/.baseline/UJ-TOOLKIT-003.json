@@ -1,59 +1,59 @@
-{
- "spec": "j3-agent-chat.js",
- "checks": [
-  {
-   "step": "1",
-   "name": "the picker offers \"Create new\" and the seeded toolkit",
-   "cond": "/Create new/.test(txt) && txt.includes(TK)",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "the toolkit card appears in the agent Tools",
-   "cond": "await loc('card', TK).isVisible()",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the card survives a reload",
-   "cond": "!!ok",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "the reply contains \"Marker: ${MARKER}\"",
-   "cond": "(r?.text || '').includes(MARKER)",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "the reply shows the tool call (read_file of the toolkit)",
-   "cond": "/read[_ ]file/i.test(msg)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "Create new opens the toolkit creation page with a return link to the agent",
-   "cond": "/\\/toolkits\\/create/.test(page.url()) && /return_url=/.test(page.url())",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "the new toolkit is saved",
-   "cond": "!!tk2Id",
-   "defect": null
-  },
-  {
-   "step": "5",
-   "name": "Save returns to the agent editor (old app: back to the agent, destTab=Configuration)",
-   "cond": "back",
-   "defect": "D2"
-  },
-  {
-   "step": "5",
-   "name": "the new toolkit is attached to the agent (old app: attached on return)",
-   "cond": "!!attached",
-   "defect": "D2"
-  }
- ]
+{
+ "spec": "j3-agent-chat.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the picker offers \"Create new\" and the seeded toolkit",
+   "cond": "/Create new/.test(txt) && txt.includes(TK)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the toolkit card appears in the agent Tools",
+   "cond": "await loc('card', TK).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the card survives a reload",
+   "cond": "!!ok",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply contains \"Marker: ${MARKER}\"",
+   "cond": "(r?.text || '').includes(MARKER)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply shows the tool call (read_file of the toolkit)",
+   "cond": "/read[_ ]file/i.test(msg)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Create new opens the toolkit creation page with a return link to the agent",
+   "cond": "/\\/toolkits\\/create/.test(page.url()) && /return_url=/.test(page.url())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the new toolkit is saved",
+   "cond": "!!tk2Id",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Save returns to the agent editor (old app: back to the agent, destTab=Configuration)",
+   "cond": "back",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the new toolkit is attached to the agent (old app: attached on return)",
+   "cond": "!!attached",
+   "defect": "D2"
+  }
+ ]
 }

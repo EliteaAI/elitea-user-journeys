@@ -2,7 +2,7 @@
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
 a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-11 (SamvelSimonyan) on
-https://demo.elitea.ai project 16.
+https://demo.elitea.ai.
 
 ## Layout
 
@@ -13,7 +13,7 @@ https://demo.elitea.ai project 16.
 | `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
 | `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
 | `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
-| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+| `round.env` | target env: `BASE`, `PW_SESSION`; no project: run with your own private project, `RUN_PID=<id>` |
 
 ## Re-run a journey
 
@@ -26,7 +26,8 @@ https://demo.elitea.ai project 16.
    ./run.sh check           # syntax gate
    ./run.sh UJ-TOOLKIT-001   # → evidence/UJ-TOOLKIT-001-<VERDICT>.webm, UJ-TOOLKIT-001-<step>.png, UJ-TOOLKIT-001.json
    ```
-   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
+   Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
+   Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
 defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN · DRIFT (a locator/navigation broke before any check of
@@ -61,3 +62,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-TOOLKIT-008](../../journeys/toolkit/UJ-TOOLKIT-008-index-search.md) | Find answers in the indexed data, from tools and from an agent | 1 | [`UJ-TOOLKIT-008-index-search.js`](journeys/UJ-TOOLKIT-008-index-search.js) | `./run.sh UJ-TOOLKIT-008` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-008.md) |
 | [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md) | Notice and fix a broken credential | 2 | [`UJ-TOOLKIT-009-broken-credential.js`](journeys/UJ-TOOLKIT-009-broken-credential.js) | `./run.sh UJ-TOOLKIT-009` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-009.md) |
 | [UJ-TOOLKIT-010](../../journeys/toolkit/UJ-TOOLKIT-010-pipeline-toolkit.md) | Automate with a toolkit in a pipeline | 2 | [`UJ-TOOLKIT-010-pipeline-toolkit.js`](journeys/UJ-TOOLKIT-010-pipeline-toolkit.js) | `./run.sh UJ-TOOLKIT-010` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-010.md) |
+| [UJ-TOOLKIT-011](../../journeys/toolkit/UJ-TOOLKIT-011-basic-sweep.md) | Basic sweep of other toolkit types | 3 | [`UJ-TOOLKIT-011-basic-sweep.js`](journeys/UJ-TOOLKIT-011-basic-sweep.js) | `./run.sh UJ-TOOLKIT-011` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-011.md) |

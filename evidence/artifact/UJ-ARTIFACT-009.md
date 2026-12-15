@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-009 — A pipeline with an Artifact node produces files: latest run
 
-**KNOWN** · run `12041429` · published 2026-12-07 06:01 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (D5)** · old app **NOT OBSERVED** · priority 1
+**KNOWN** · run `12041429` · published 2026-12-07 06:01 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **KNOWN (D5)** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-ARTIFACT-009](../../journeys/artifact/UJ-ARTIFACT-009-pipeline-writes.md) · spec: [UJ-ARTIFACT-009-pipeline-writes.js](../../specs/artifact/journeys/UJ-ARTIFACT-009-pipeline-writes.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-009.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

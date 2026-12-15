@@ -6,4 +6,4 @@ Journey: [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 20:43 UTC | round | marara-h | demo.elitea.ai 19 | … | `12150018` | KNOWN | PASS with defects | D26 | [report](../../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-14 20:43 UTC | round | marara-h | demo.elitea.ai | … | `12150018` | KNOWN | PASS with defects | D26 | [report](../../reports/chat/2026-12-09-marara-h.md) |

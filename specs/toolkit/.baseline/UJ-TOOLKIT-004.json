@@ -1,59 +1,59 @@
-{
- "spec": "j4-chat-toolkit.js",
- "checks": [
-  {
-   "step": "0",
-   "name": "credential exists",
-   "cond": "true",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "Create Toolkit is offered under + to Toolkits",
-   "cond": "offered",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "a \"New Toolkit\" side editor opens and the page stays on the chat",
-   "cond": "/\\/chat/.test(page.url())",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the side editor offers the GitHub credential field (the full-page form and the old chat editor have it)",
-   "cond": "hasCred",
-   "defect": "D5"
-  },
-  {
-   "step": "2",
-   "name": "Create saves the toolkit (old app: created and added to the chat)",
-   "cond": "posts.some(x => x < 300)",
-   "defect": "D5"
-  },
-  {
-   "step": "3",
-   "name": "the chat lists the toolkit as a participant",
-   "cond": "t.includes(TK)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "the reply has the marker",
-   "cond": "(r.text || '').includes(MARKER)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "the run shows the toolkit tool call (read_file)",
-   "cond": "/read_file|Read file/i.test(txt)",
-   "defect": null
-  },
-  {
-   "step": "5",
-   "name": "after reload the chat still lists the toolkit",
-   "cond": "t.includes(TK)",
-   "defect": null
-  }
- ]
+{
+ "spec": "j4-chat-toolkit.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "credential exists",
+   "cond": "true",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Create Toolkit is offered under + to Toolkits",
+   "cond": "offered",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a \"New Toolkit\" side editor opens and the page stays on the chat",
+   "cond": "/\\/chat/.test(page.url())",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the side editor offers the GitHub credential field (the full-page form and the old chat editor have it)",
+   "cond": "hasCred",
+   "defect": "D5"
+  },
+  {
+   "step": "2",
+   "name": "Create saves the toolkit (old app: created and added to the chat)",
+   "cond": "posts.some(x => x < 300)",
+   "defect": "D5"
+  },
+  {
+   "step": "3",
+   "name": "the chat lists the toolkit as a participant",
+   "cond": "t.includes(TK)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the reply has the marker",
+   "cond": "(r.text || '').includes(MARKER)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the run shows the toolkit tool call (read_file)",
+   "cond": "/read_file|Read file/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload the chat still lists the toolkit",
+   "cond": "t.includes(TK)",
+   "defect": null
+  }
+ ]
 }

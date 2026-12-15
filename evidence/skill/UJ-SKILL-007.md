@@ -1,6 +1,6 @@
 # UJ-SKILL-007 — Look back at what a skill did: latest run
 
-**KNOWN** · run `12091215` · published 2026-12-09 13:19 UTC · maryna-apanasik · round · demo.elitea.ai 33 · journey verdict **FAIL** · old app **WORKS** · priority 1
+**KNOWN** · run `12091215` · published 2026-12-09 13:19 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-007](../../journeys/skill/UJ-SKILL-007-look-back.md) · spec: [UJ-SKILL-007-look-back.js](../../specs/skill/journeys/UJ-SKILL-007-look-back.js) · report: [2026-12-08-maryna-apanasik.md](../../reports/skill/2026-12-08-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-007.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

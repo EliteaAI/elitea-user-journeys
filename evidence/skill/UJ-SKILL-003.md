@@ -1,6 +1,6 @@
 # UJ-SKILL-003 — Evolve safely with versions: latest run
 
-**KNOWN** · run `12011155` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai 15 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12011155` · published 2026-12-01 11:16 UTC · aliaksandr-valadzko · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-003](../../journeys/skill/UJ-SKILL-003-versions.md) · spec: [j3-versions.js](../../specs/skill/j3-versions.js) · report: [2026-12-01-aliaksandr-valadzko.md](../../reports/skill/2026-12-01-aliaksandr-valadzko.md) · [history](../../history/skill/UJ-SKILL-003.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

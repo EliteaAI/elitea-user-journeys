@@ -1,6 +1,6 @@
 # UJ-SKILL-011 — Tune how a skill runs: latest run
 
-**KNOWN** · run `12111531` · published 2026-12-11 11:36 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12111531` · published 2026-12-11 11:36 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-SKILL-011](../../journeys/skill/UJ-SKILL-011-run-settings.md) · spec: [UJ-SKILL-011-run-settings.js](../../specs/skill/journeys/UJ-SKILL-011-run-settings.js) · report: [2026-12-11-maryna-apanasik.md](../../reports/skill/2026-12-11-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-011.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

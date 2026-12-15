@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-017 — Index a bucket and search it (Indexes tab, reindex, search from the index page and from a chat): latest run
 
-**KNOWN** · run `12081408` · published 2026-12-08 11:15 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **KNOWN (D19)** · old app **WORKS** · priority 2
+**KNOWN** · run `12081408` · published 2026-12-08 11:15 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **KNOWN (D19)** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-017](../../journeys/artifact/UJ-ARTIFACT-017-index-search.md) · spec: [UJ-ARTIFACT-017-index-search.js](../../specs/artifact/journeys/UJ-ARTIFACT-017-index-search.js) · report: [2026-12-08-1115-dzianisslava-rerun.md](../../reports/artifact/2026-12-08-1115-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-017.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

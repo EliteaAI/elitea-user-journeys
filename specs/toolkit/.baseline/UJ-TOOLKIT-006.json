@@ -1,95 +1,95 @@
-{
- "spec": "j6-sensitive-writes.js",
- "checks": [
-  {
-   "step": "0",
-   "name": "all fixtures exist (GitHub file, 2 pages, bucket file; GitHub + Confluence on agent 1, Artifact on agent 2)",
-   "cond": "gh && before.ok && b.status < 300 && up < 300 && a1.st.every(x => x < 300)",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "no approval card for update_page_by_id (not in the sensitive list)",
-   "cond": "!!w && !w.card",
-   "defect": null
-  },
-  {
-   "step": "1",
-   "name": "the page now holds \"${M2}\"",
-   "cond": "b.text.includes(M2)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "a sensitive-action card appears for delete_page",
-   "cond": "!!w && w.card && /delete_page/i.test(text)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "the card names the toolkit (its name), the page id, and offers Authorize / Block / Block with Comment",
-   "cond": "text.includes(CF_TK) && text.includes(String(ids.pDel)) && await vis(loc('authorize')) && await vis(loc('block')) && await vis(loc('blockComment'))",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "while the card waits the page still exists",
-   "cond": "before.ok && before.text.includes(M1)",
-   "defect": null
-  },
-  {
-   "step": "2",
-   "name": "after Authorize the agent reports the page deleted",
-   "cond": "/deleted|removed/i.test(rt) && rt.includes(String(ids.pDel))",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "a sensitive-action card appears for github delete_file with the path",
-   "cond": "!!w && w.card && /delete_file/i.test(text) && text.includes(GH_FILE)",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "the file is still in the repository",
-   "cond": "await ghExists()",
-   "defect": null
-  },
-  {
-   "step": "3",
-   "name": "the agent repeats the comment reference",
-   "cond": "t.includes(WHY)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "a sensitive-action card appears for artifact delete_file with the file name",
-   "cond": "!!w && w.card && /delete_file/i.test(text) && text.includes(ART_FILE)",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "the bucket file is still there",
-   "cond": "await artExists()",
-   "defect": null
-  },
-  {
-   "step": "4",
-   "name": "after the block the agent continues the turn and runs list_files",
-   "cond": "/list_files/i.test(t)",
-   "defect": null
-  },
-  {
-   "step": "5",
-   "name": "the Test pane runs the tool and shows an outcome (an approval card or a result)",
-   "cond": "got === 'card' || got === 'result'",
-   "defect": null
-  },
-  {
-   "step": "6",
-   "name": "the agent answers with the marker (old app: same setup answers, old/j6-0-overlap.png)",
-   "cond": "body.includes(M1) && !/refused by policy/i.test(body)",
-   "defect": "D3"
-  }
- ]
+{
+ "spec": "j6-sensitive-writes.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "all fixtures exist (GitHub file, 2 pages, bucket file; GitHub + Confluence on agent 1, Artifact on agent 2)",
+   "cond": "gh && before.ok && b.status < 300 && up < 300 && a1.st.every(x => x < 300)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "no approval card for update_page_by_id (not in the sensitive list)",
+   "cond": "!!w && !w.card",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the page now holds \"${M2}\"",
+   "cond": "b.text.includes(M2)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a sensitive-action card appears for delete_page",
+   "cond": "!!w && w.card && /delete_page/i.test(text)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the card names the toolkit (its name), the page id, and offers Authorize / Block / Block with Comment",
+   "cond": "text.includes(CF_TK) && text.includes(String(ids.pDel)) && await vis(loc('authorize')) && await vis(loc('block')) && await vis(loc('blockComment'))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "while the card waits the page still exists",
+   "cond": "before.ok && before.text.includes(M1)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "after Authorize the agent reports the page deleted",
+   "cond": "/deleted|removed/i.test(rt) && rt.includes(String(ids.pDel))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a sensitive-action card appears for github delete_file with the path",
+   "cond": "!!w && w.card && /delete_file/i.test(text) && text.includes(GH_FILE)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the file is still in the repository",
+   "cond": "await ghExists()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the agent repeats the comment reference",
+   "cond": "t.includes(WHY)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "a sensitive-action card appears for artifact delete_file with the file name",
+   "cond": "!!w && w.card && /delete_file/i.test(text) && text.includes(ART_FILE)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the bucket file is still there",
+   "cond": "await artExists()",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after the block the agent continues the turn and runs list_files",
+   "cond": "/list_files/i.test(t)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the Test pane runs the tool and shows an outcome (an approval card or a result)",
+   "cond": "got === 'card' || got === 'result'",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the agent answers with the marker (old app: same setup answers, old/j6-0-overlap.png)",
+   "cond": "body.includes(M1) && !/refused by policy/i.test(body)",
+   "defect": "D3"
+  }
+ ]
 }

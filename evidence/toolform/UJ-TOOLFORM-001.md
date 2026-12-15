@@ -1,6 +1,6 @@
 # UJ-TOOLFORM-001 — Create a toolkit: the form refuses a missing Toolkit Name: latest run
 
-**KNOWN** · run `12151006` · published 2026-12-15 07:31 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12151006` · published 2026-12-15 07:31 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-TOOLFORM-001](../../journeys/toolform/UJ-TOOLFORM-001-toolkit-name-required.md) · spec: [UJ-TOOLFORM-001-toolkit-name-required.js](../../specs/toolform/journeys/UJ-TOOLFORM-001-toolkit-name-required.js) · report: [2026-12-15-dzianisslava.md](../../reports/toolform/2026-12-15-dzianisslava.md) · [history](../../history/toolform/UJ-TOOLFORM-001.md) · all files: Release [`evidence-toolform`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolform)
 

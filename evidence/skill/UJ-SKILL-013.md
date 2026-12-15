@@ -1,6 +1,6 @@
 # UJ-SKILL-013 — Create a skill by asking in chat: latest run
 
-**KNOWN** · run `12141317` · published 2026-12-14 09:34 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12141317` · published 2026-12-14 09:34 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-SKILL-013](../../journeys/skill/UJ-SKILL-013-create-skill-in-chat.md) · spec: [UJ-SKILL-013-create-skill-in-chat.js](../../specs/skill/journeys/UJ-SKILL-013-create-skill-in-chat.js) · report: [2026-12-14-maryna-apanasik-UJ-SKILL-013.md](../../reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-013.md) · [history](../../history/skill/UJ-SKILL-013.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
