@@ -1,7 +1,7 @@
 # chat: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (marara-h) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-15 (factory) on
 https://demo.elitea.ai.
 
 ## Layout
@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-012   # → evidence/UJ-CHAT-012-<VERDICT>.webm, UJ-CHAT-012-<step>.png, UJ-CHAT-012.json
+   ./run.sh UJ-CHAT-013   # → evidence/UJ-CHAT-013-<VERDICT>.webm, UJ-CHAT-013-<step>.png, UJ-CHAT-013.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -64,6 +64,9 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md) | Build an entity from chat and finish it in Canvas | 1 | [`UJ-CHAT-010-build-entity-from-chat.js`](journeys/UJ-CHAT-010-build-entity-from-chat.js) | `./run.sh UJ-CHAT-010` | [evidence](../../evidence/chat/UJ-CHAT-010.md) |
 | [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
 | [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) | Make an image and a file in chat | 1 | [`UJ-CHAT-012-image-and-file-in-chat.js`](journeys/UJ-CHAT-012-image-and-file-in-chat.js) | `./run.sh UJ-CHAT-012` | [evidence](../../evidence/chat/UJ-CHAT-012.md) |
+| [UJ-CHAT-013](../../journeys/chat/UJ-CHAT-013-copy-formats.md) | Copy a message in the format I need | 1 | [`UJ-CHAT-013-copy-formats.js`](journeys/UJ-CHAT-013-copy-formats.js) | `./run.sh UJ-CHAT-013` | [evidence](../../evidence/chat/UJ-CHAT-013.md) |
+| [UJ-CHAT-014](../../journeys/chat/UJ-CHAT-014-edit-undo.md) | Change my mind while editing a sent message | 1 | [`UJ-CHAT-014-edit-undo.js`](journeys/UJ-CHAT-014-edit-undo.js) | `./run.sh UJ-CHAT-014` | [evidence](../../evidence/chat/UJ-CHAT-014.md) |
+| [UJ-CHAT-015](../../journeys/chat/UJ-CHAT-015-stop-regenerate-delete.md) | Recover from a reply I stopped or don't want | 2 | [`UJ-CHAT-015-stop-regenerate-delete.js`](journeys/UJ-CHAT-015-stop-regenerate-delete.js) | `./run.sh UJ-CHAT-015` | [evidence](../../evidence/chat/UJ-CHAT-015.md) |
 
 ## Controls
 

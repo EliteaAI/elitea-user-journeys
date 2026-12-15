@@ -1,0 +1,83 @@
+{
+ "spec": "j3-stop-regenerate-delete.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the reply is streaming",
+   "cond": "running",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the stopped reply keeps its partial text",
+   "cond": "partial.length > 200",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the stopped reply did not reach the marker",
+   "cond": "!partial.includes(C)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the composer is usable again (send button, no stop)",
+   "cond": "!(await stopBtn().isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the stopped reply offers Regenerate",
+   "cond": "(await loc('regen', r).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the regenerated reply reaches the marker",
+   "cond": "nr.text.includes(C)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "still 1 turn: the question is unchanged",
+   "cond": "c.user === 1 && c.reply === 1",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the confirmation dialog asks about deleting the message",
+   "cond": "/Delete/i.test(dt)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the dialog is closed",
+   "cond": "(await loc('delDialog').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the question and the reply are still there",
+   "cond": "c.user === 1 && c.reply === 1 && all.includes(C)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the reply is gone",
+   "cond": "c.reply === 0 && !all.includes(C)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "its question is gone too",
+   "cond": "c.user === 0 && !all.includes('lighthouse')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload no turn and no marker are shown",
+   "cond": "c.user === 0 && c.reply === 0 && !all.includes(C)",
+   "defect": null
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "spec": "j2-edit-undo.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the reply ends with its marker",
+   "cond": "r.text.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the original question is shown again",
+   "cond": "t.includes(A) && !t.includes('discarded')",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "still 1 turn and no new reply",
+   "cond": "c.user === 1 && c.reply === 1",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the discarded text appears nowhere",
+   "cond": "!all.includes('this text should be discarded')",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save and apply is disabled for empty text",
+   "cond": "disabled",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the new reply carries the edited marker",
+   "cond": "r.text.includes(E)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "my message shows the edited text",
+   "cond": "(await userText(0)).includes('stars')",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "still 1 turn",
+   "cond": "c.user === 1 && c.reply === 1",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the first poem question and reply are gone",
+   "cond": "!all.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload: 1 turn",
+   "cond": "c.user === 1 && c.reply === 1",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload the edited marker is shown and the original one is not",
+   "cond": "all.includes(E) && !all.includes(A)",
+   "defect": null
+  }
+ ]
+}

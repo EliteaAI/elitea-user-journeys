@@ -1,0 +1,59 @@
+{
+ "spec": "j1-copy-formats.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the reply ends with its marker",
+   "cond": "r.text.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "my message has a Copy markdown button",
+   "cond": "(await u.getByRole('button', { name: 'Copy markdown', exact: true }).count()) > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "my message has a Copy text button",
+   "cond": "tx > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the clipboard holds my message text",
+   "cond": "String(c).includes('## Sea') && String(c).includes(A)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a \"copied\" toast is shown",
+   "cond": "toast",
+   "defect": "D2"
+  },
+  {
+   "step": "4",
+   "name": "the clipboard holds the reply as markdown (heading, bullets, marker)",
+   "cond": "/##\\s*Sea/.test(c) && /^\\s*[-*]\\s+\\S/m.test(c) && c.includes(A)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "a \"copied\" toast is shown",
+   "cond": "toast",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the reply has a Copy text button",
+   "cond": "has > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the clipboard holds plain text: marker, no heading or bullet markup",
+   "cond": "has > 0 && c.includes(A) && !/##/.test(c) && !/^\\s*[-*]\\s/m.test(c)",
+   "defect": "D1"
+  }
+ ]
+}

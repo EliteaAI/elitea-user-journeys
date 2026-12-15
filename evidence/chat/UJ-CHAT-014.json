@@ -1,0 +1,197 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-014-edit-undo.js",
+ "run": "12151310",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: none (the chat is the journey)",
+   "ok": true,
+   "at": "131011",
+   "shot": "evidence/j2-0.png",
+   "ms": 4874
+  },
+  {
+   "n": "1",
+   "title": "New chat; turn 1 with its marker",
+   "ok": true,
+   "at": "131015",
+   "shot": "evidence/j2-1.png",
+   "ms": 13482
+  },
+  {
+   "n": "2",
+   "title": "Edit → other text → Cancel: the original is back, no new reply",
+   "ok": true,
+   "at": "131029",
+   "loc": [
+    "userItems",
+    "edit",
+    "editBox",
+    "cancel",
+    "replyItems"
+   ],
+   "shot": "evidence/j2-2.png",
+   "ms": 11167
+  },
+  {
+   "n": "3",
+   "title": "Edit → clear the text: Save and apply is disabled",
+   "ok": true,
+   "at": "131040",
+   "loc": [
+    "userItems",
+    "edit",
+    "editBox",
+    "saveApply"
+   ],
+   "shot": "evidence/j2-3.png",
+   "ms": 6318
+  },
+  {
+   "n": "4",
+   "title": "Edit → new text → Save and apply: the question and its reply are replaced",
+   "ok": true,
+   "at": "131046",
+   "loc": [
+    "userItems",
+    "editBox",
+    "saveApply",
+    "replyItems"
+   ],
+   "shot": "evidence/j2-4.png",
+   "ms": 15574
+  },
+  {
+   "n": "5",
+   "title": "Reload: the edited question and its reply are still there",
+   "ok": true,
+   "at": "131102",
+   "loc": [
+    "replyItems",
+    "userItems"
+   ],
+   "shot": "evidence/j2-5.png",
+   "ms": 8078
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the reply ends with its marker",
+   "ok": true,
+   "observed": "Moonlight stitches silver on the sea,\nTides hum softly, wild and free.\nRef: QA5-C14A-12151310"
+  },
+  {
+   "step": "2",
+   "name": "the original question is shown again",
+   "ok": true,
+   "observed": "autotest_user admin\nWrite a short poem about the sea: two poem lines, then a third line that is exactly: Ref: QA5-C14A-12151310\nless than a minute ago"
+  },
+  {
+   "step": "2",
+   "name": "still 1 turn and no new reply",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1}"
+  },
+  {
+   "step": "2",
+   "name": "the discarded text appears nowhere",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "3",
+   "name": "Save and apply is disabled for empty text",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "4",
+   "name": "the new reply carries the edited marker",
+   "ok": true,
+   "observed": "Stars stitch silver dreams across the night,\nEach one a whisper of distant light.\nRef: QA5-C14E-12151310"
+  },
+  {
+   "step": "4",
+   "name": "my message shows the edited text",
+   "ok": true,
+   "observed": "autotest_user admin\nWrite a short poem about the stars: two poem lines, then a third line that is exactly: Ref: QA5-C14E-12151310\nless than a minute ago"
+  },
+  {
+   "step": "4",
+   "name": "still 1 turn",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1}"
+  },
+  {
+   "step": "4",
+   "name": "the first poem question and reply are gone",
+   "ok": true,
+   "observed": "gone"
+  },
+  {
+   "step": "5",
+   "name": "after reload: 1 turn",
+   "ok": true,
+   "observed": "{\"user\":1,\"reply\":1}"
+  },
+  {
+   "step": "5",
+   "name": "after reload the edited marker is shown and the original one is not",
+   "ok": true,
+   "observed": " when: 1 check\nExecution details\n\nStars stitch silver dreams across the night,\nEach one a whisper of distant light.\nRef: QA5-C14E-12151310\n\nDone · 1 of 1 checks · model-reviewed\nless than a minute ago"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-CHAT-014",
+ "slug": "edit-undo",
+ "n": 2,
+ "title": "Change my mind while editing a sent message",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/chat/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-15T13:16Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-014-edit-undo.md",
+ "assets": [
+  "UJ-CHAT-014-0.png",
+  "UJ-CHAT-014-1.png",
+  "UJ-CHAT-014-2-cancelled.png",
+  "UJ-CHAT-014-2.png",
+  "UJ-CHAT-014-3-empty.png",
+  "UJ-CHAT-014-3.png",
+  "UJ-CHAT-014-4-edited.png",
+  "UJ-CHAT-014-4.png",
+  "UJ-CHAT-014-5.png",
+  "UJ-CHAT-014-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-0.png",
+  "UJ-CHAT-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-1.png",
+  "UJ-CHAT-014-2-cancelled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-2-cancelled.png",
+  "UJ-CHAT-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-2.png",
+  "UJ-CHAT-014-3-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-3-empty.png",
+  "UJ-CHAT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-3.png",
+  "UJ-CHAT-014-4-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-4-edited.png",
+  "UJ-CHAT-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-4.png",
+  "UJ-CHAT-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-5.png",
+  "UJ-CHAT-014-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-014-PASS.webm"
+ }
+}
