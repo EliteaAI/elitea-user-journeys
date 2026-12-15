@@ -1,0 +1,411 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-007-toolkit-mcp-node.js",
+ "run": "12151635",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "110600",
+   "shot": "evidence/j7-0.png",
+   "ms": 11229
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-2010: add a Toolkit node, pick the toolkit, tool and mapping, save",
+   "ok": false,
+   "at": "110611",
+   "shot": "evidence/j7-1.png",
+   "ms": 54320
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-0792: choosing remove_index populates the INDEX NAME mapping and it persists",
+   "ok": true,
+   "at": "110706",
+   "shot": "evidence/j7-2.png",
+   "ms": 31972
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-0794: switch the node to another toolkit; the tool resets and the old toolkit leaves TOOLS",
+   "ok": false,
+   "at": "110738",
+   "shot": "evidence/j7-3.png",
+   "ms": 32006
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-0799: clear the tool selection and choose a tool again; the new value saves",
+   "ok": true,
+   "at": "110810",
+   "shot": "evidence/j7-4.png",
+   "ms": 39721
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-0790 / 0788: clear the toolkit; Save works, the node is \"Not configured\", the YAML is clean",
+   "ok": false,
+   "at": "110849",
+   "shot": "evidence/j7-5.png",
+   "ms": 31481
+  },
+  {
+   "n": "6",
+   "title": "ELITEA-2037: MCP node: pick the MCP and a tool, map the parameter, run",
+   "ok": false,
+   "at": "110921",
+   "shot": "evidence/j7-6.png",
+   "ms": 34974
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-2065: clear the MCP on the node; the MCP card leaves TOOLS after Save and reload",
+   "ok": false,
+   "at": "110956",
+   "shot": "evidence/j7-7.png",
+   "ms": 25443
+  },
+  {
+   "n": "8",
+   "title": "ELITEA-4718: TOOLS is read-only; second node shares one entry; Agent node picker",
+   "ok": false,
+   "at": "111021",
+   "shot": "evidence/j7-8.png",
+   "ms": 45760
+  },
+  {
+   "n": "9",
+   "title": "ELITEA-4718: clear the toolkit on both nodes; the entry leaves TOOLS",
+   "ok": false,
+   "at": "111107",
+   "error": "locator.click: Timeout 15000ms exceeded.",
+   "shot": "evidence/j7-9-error.png",
+   "ms": 53813
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "MCP toolkit fixture found",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "0",
+   "name": "the MCP fixture QA5-J7-hf-mcp-ui exists in the project",
+   "ok": true,
+   "observed": "QA5-J7-hf-mcp-ui"
+  },
+  {
+   "step": "1",
+   "name": "D1: the Toolkit node picker lists the project toolkit although it is not attached under TOOLS, as on dev",
+   "ok": false,
+   "observed": "Create new\nNo toolkits in this project yet",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "the mapping shows the QUERY parameter of search_index",
+   "ok": true,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj"
+  },
+  {
+   "step": "1",
+   "name": "the pipeline saves (no \"cannot be saved\" banner)",
+   "ok": true,
+   "observed": "banner"
+  },
+  {
+   "step": "1",
+   "name": "after reload the node panel shows the toolkit and the tool search_index",
+   "ok": true,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nBASIC\nToolkit\nQA5-J7-art-12151635\nTool\nsearch_index\nINPUT MAPPING (REQUIRED 1)\nQUERY\nType\nFixed\nValue\nINPUT MAPPING (OPTIONAL 9)\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "1",
+   "name": "D5: the TOOLS entry shows \"Used by\" the Toolkit node, as on dev",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\n",
+   "defect": "D5"
+  },
+  {
+   "step": "2",
+   "name": "INDEX NAME appears in the node panel mapping",
+   "ok": true,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nBASIC\nToolkit\nQA5-J7-art-12151635\nTool\nremove_index\nINPUT MAPPING (OPTIONAL 1)\nINDEX NAME\nType\nFixed\nValue\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "2",
+   "name": "after save and reload the panel shows remove_index",
+   "ok": true,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nBASIC\nToolkit\nQA5-J7-art-12151635\nTool\nremove_index\nINPUT MAPPING (OPTIONAL 1)\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "3",
+   "name": "the Tool field is empty after switching toolkit",
+   "ok": true,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nThis node stops the pipeline from running\ntool: required by a toolkit node, and currently empty — pick a toolkit and an action.\nBASIC\nToolkit\nQA5-J7-art2-12151635\nTool\nNone\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "3",
+   "name": "D4: the old toolkit is auto-detached from TOOLS after the switch, as on dev",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\nQA5-J7-art2-12151635\nShow tools\n",
+   "defect": "D4"
+  },
+  {
+   "step": "4",
+   "name": "the pipeline saved with the re-added tool (panel shows remove_index)",
+   "ok": true,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nBASIC\nToolkit\nQA5-J7-art2-12151635\nTool\nremove_index\nINPUT MAPPING (OPTIONAL 1)\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "5",
+   "name": "D2: after the clear, the pipeline can still be saved (no \"cannot be saved\" banner), as on dev",
+   "ok": false,
+   "observed": "banner shown, Save disabled",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "D2: Save is enabled after the clear",
+   "ok": false,
+   "observed": "Save",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "D2: after reload the node has no toolkit (Not configured)",
+   "ok": false,
+   "observed": "Toolkit\nProvides access to a set of tools or actions.\nName *\n​\nBASIC\nToolkit\nQA5-J7-art2-12151635\nTool\nremove_index\nINPUT MAPPING (OPTIONAL 1)\nADVANCED\nMake Entrypoint",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "D2: the toolkit left the TOOLS section",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\nQA5-J7-art2-12151635\nShow tools\n",
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "the MCP picker lists the project MCP",
+   "ok": true,
+   "observed": "Create new\nQA5-J7-hf-mcp-ui"
+  },
+  {
+   "step": "6",
+   "name": "D3: the mapping lists REPO IDS (required) for hub_repo_details, as on dev",
+   "ok": false,
+   "observed": "MCP\nConnects to external data or services via MCP protocol.\nName *\n​\nBASIC\nMCP\nQA5-J7-hf-mcp-ui\nTool\nhub_repo_details\nADVANCED\nMake Entrypoint",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "the MCP is listed under TOOLS",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\nQA5-J7-art2-12151635\nShow tools\nQA5-J7-hf-mcp-ui\nShow tools\n"
+  },
+  {
+   "step": "6",
+   "name": "D5: the TOOLS entry shows \"Used by\" the MCP node, as on dev",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\nQA5-J7-art2-12151635\nShow tools\nQA5-J7-hf-mcp-ui\nShow tools\n",
+   "defect": "D5"
+  },
+  {
+   "step": "7",
+   "name": "D2: after the clear, the pipeline can be saved, as on dev",
+   "ok": false,
+   "observed": "banner shown, Save disabled",
+   "defect": "D2"
+  },
+  {
+   "step": "7",
+   "name": "D2: the MCP card is gone from TOOLS after save and reload",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\nQA5-J7-art2-12151635\nShow tools\nQA5-J7-hf-mcp-ui\nShow tools\n",
+   "defect": "D2"
+  },
+  {
+   "step": "8",
+   "name": "D1: TOOLS shows \"Tools you select in nodes will appear here.\"",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\n",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "D1: there are no + Toolkit / + MCP / + Agent / + Pipeline buttons",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\n",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "D5: the TOOLS entry shows \"Used by\" the first Toolkit node",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\n",
+   "defect": "D5"
+  },
+  {
+   "step": "8",
+   "name": "the picker marks the toolkit already used as \"In use\"",
+   "ok": true,
+   "observed": "Create new\nQA5-J7-art-12151635\nIn use"
+  },
+  {
+   "step": "8",
+   "name": "the toolkit stays ONE entry in TOOLS",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\n"
+  },
+  {
+   "step": "8",
+   "name": "D5: the entry shows \"Used by\" both nodes",
+   "ok": false,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J7-art-12151635\nShow tools\n",
+   "defect": "D5"
+  },
+  {
+   "step": "9",
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "locator.click: Timeout 15000ms exceeded."
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D5": "reproduced",
+  "D4": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J7-art-12151635": {
+   "kind": "toolkit",
+   "id": "136",
+   "versions": []
+  },
+  "QA5-J7-art2-12151635": {
+   "kind": "toolkit",
+   "id": "137",
+   "versions": []
+  },
+  "QA5-J7-pipe-12151635": {
+   "kind": "pipeline",
+   "id": "524",
+   "versions": [
+    {
+     "name": "base",
+     "id": "571"
+    }
+   ]
+  },
+  "QA5-J7-other-12151635": {
+   "kind": "pipeline",
+   "id": "525",
+   "versions": [
+    {
+     "name": "base",
+     "id": "572"
+    }
+   ]
+  },
+  "QA5-J7-agent-12151635": {
+   "kind": "agent",
+   "id": "526",
+   "versions": [
+    {
+     "name": "base",
+     "id": "573"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('pipeline-node-panel').getByRole('button', { name: 'Clear Toolkit' }).first()\u001b[22m\n\n    at evalmachine.<anonymous>:556:17\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:549:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\thotabhargavi_patel\\AppData\\Local\\npm-cache\\_npx\\31e32ef8478fbf80\\node_modules\\playwright-core\\lib\\coreBundle.js:71419:13",
+ "verdict": "FAIL",
+ "id": "UJ-PIPELINE-007",
+ "slug": "toolkit-mcp-node",
+ "n": 7,
+ "title": "Call a toolkit or an MCP tool from a pipeline node and map its inputs",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-007-toolkit-mcp-node.md",
+ "assets": [
+  "UJ-PIPELINE-007-0.png",
+  "UJ-PIPELINE-007-1-persisted.png",
+  "UJ-PIPELINE-007-1-picker.png",
+  "UJ-PIPELINE-007-1-tool.png",
+  "UJ-PIPELINE-007-1.png",
+  "UJ-PIPELINE-007-2-mapping.png",
+  "UJ-PIPELINE-007-2.png",
+  "UJ-PIPELINE-007-3-switched.png",
+  "UJ-PIPELINE-007-3-tools.png",
+  "UJ-PIPELINE-007-3.png",
+  "UJ-PIPELINE-007-4-readded.png",
+  "UJ-PIPELINE-007-4.png",
+  "UJ-PIPELINE-007-5-cleared.png",
+  "UJ-PIPELINE-007-5-reload.png",
+  "UJ-PIPELINE-007-5.png",
+  "UJ-PIPELINE-007-6-mcp-tool.png",
+  "UJ-PIPELINE-007-6.png",
+  "UJ-PIPELINE-007-7-cleared.png",
+  "UJ-PIPELINE-007-7-reload.png",
+  "UJ-PIPELINE-007-7.png",
+  "UJ-PIPELINE-007-8-one-node.png",
+  "UJ-PIPELINE-007-8-tools-empty.png",
+  "UJ-PIPELINE-007-8-two-nodes.png",
+  "UJ-PIPELINE-007-8.png",
+  "UJ-PIPELINE-007-9-error.png",
+  "UJ-PIPELINE-007-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-0.png",
+  "UJ-PIPELINE-007-1-persisted.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-1-persisted.png",
+  "UJ-PIPELINE-007-1-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-1-picker.png",
+  "UJ-PIPELINE-007-1-tool.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-1-tool.png",
+  "UJ-PIPELINE-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-1.png",
+  "UJ-PIPELINE-007-2-mapping.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-2-mapping.png",
+  "UJ-PIPELINE-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-2.png",
+  "UJ-PIPELINE-007-3-switched.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-3-switched.png",
+  "UJ-PIPELINE-007-3-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-3-tools.png",
+  "UJ-PIPELINE-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-3.png",
+  "UJ-PIPELINE-007-4-readded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-4-readded.png",
+  "UJ-PIPELINE-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-4.png",
+  "UJ-PIPELINE-007-5-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-5-cleared.png",
+  "UJ-PIPELINE-007-5-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-5-reload.png",
+  "UJ-PIPELINE-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-5.png",
+  "UJ-PIPELINE-007-6-mcp-tool.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-6-mcp-tool.png",
+  "UJ-PIPELINE-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-6.png",
+  "UJ-PIPELINE-007-7-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-7-cleared.png",
+  "UJ-PIPELINE-007-7-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-7-reload.png",
+  "UJ-PIPELINE-007-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-7.png",
+  "UJ-PIPELINE-007-8-one-node.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-8-one-node.png",
+  "UJ-PIPELINE-007-8-tools-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-8-tools-empty.png",
+  "UJ-PIPELINE-007-8-two-nodes.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-8-two-nodes.png",
+  "UJ-PIPELINE-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-8.png",
+  "UJ-PIPELINE-007-9-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-9-error.png",
+  "UJ-PIPELINE-007-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-007-FAIL.webm"
+ }
+}

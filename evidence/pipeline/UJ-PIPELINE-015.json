@@ -1,0 +1,372 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-015-dashboard-canvas-operations.js",
+ "run": "12151612",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "104207",
+   "shot": "evidence/j15-0.png",
+   "ms": 10286
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-2023 / 0855: dashboard search",
+   "ok": true,
+   "at": "104218",
+   "shot": "evidence/j15-1.png",
+   "ms": 29922
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-2024 / 0855: view toggle",
+   "ok": true,
+   "at": "104248",
+   "shot": "evidence/j15-2.png",
+   "ms": 13497
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-2013: tags filter",
+   "ok": true,
+   "at": "104301",
+   "shot": "evidence/j15-3.png",
+   "ms": 18421
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-2025: pin to top",
+   "ok": false,
+   "at": "104320",
+   "shot": "evidence/j15-4.png",
+   "ms": 20472
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-2049: three-dot menu",
+   "ok": false,
+   "at": "104340",
+   "shot": "evidence/j15-5.png",
+   "ms": 49206
+  },
+  {
+   "n": "6",
+   "title": "ELITEA-2057: canvas control panel",
+   "ok": false,
+   "at": "104429",
+   "error": "locator.click: Timeout 30000ms exceeded.",
+   "shot": "evidence/j15-6-error.png",
+   "ms": 72135
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "MCP toolkit fixture found",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "1",
+   "name": "the dashboard lists pipelines (0855)",
+   "ok": true,
+   "observed": "40"
+  },
+  {
+   "step": "1",
+   "name": "searching the run stamp lists the 5 fixtures of this run",
+   "ok": true,
+   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "1",
+   "name": "the search shows only the matching pipelines (tag1, tag2), not canvas / edge / pin",
+   "ok": true,
+   "observed": "QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "1",
+   "name": "a query with no match lists none of the fixtures and says so",
+   "ok": true,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-j11-opts-12151608\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-j11-print-12151608\nFinished, unread\nSchedule: QA5-pj12-"
+  },
+  {
+   "step": "1",
+   "name": "clearing the nonsense query restores the list (the fixtures are back)",
+   "ok": true,
+   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "2",
+   "name": "Card list view is the default (pressed)",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "2",
+   "name": "Table view shows a table with the pipelines",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "2",
+   "name": "Table view button is pressed",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "2",
+   "name": "back to cards: Card list view pressed",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "3",
+   "name": "tag smoke: only tag1",
+   "ok": true,
+   "observed": "QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "3",
+   "name": "tag regression: tag1 and tag2",
+   "ok": true,
+   "observed": "QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "3",
+   "name": "clearing the tag filter restores the list",
+   "ok": true,
+   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+  },
+  {
+   "step": "4",
+   "name": "precondition: the pin fixture is not first in the list",
+   "ok": true,
+   "observed": "index 4"
+  },
+  {
+   "step": "4",
+   "name": "D3: the pinned pipeline moves to the top of the list",
+   "ok": false,
+   "observed": "index 4 -> 4",
+   "defect": "D3"
+  },
+  {
+   "step": "4",
+   "name": "the card now offers Unpin",
+   "ok": true,
+   "observed": "QA5-J15-pin-12151612"
+  },
+  {
+   "step": "4",
+   "name": "unpinned: the card is back at its original position",
+   "ok": true,
+   "observed": "4 -> 4"
+  },
+  {
+   "step": "5",
+   "name": "the menu offers Export, Fork and Share (link)",
+   "ok": false,
+   "observed": ""
+  },
+  {
+   "step": "5",
+   "name": "D7: the menu offers Pin to top and Run History (dev has both)",
+   "ok": false,
+   "observed": "",
+   "defect": "D7"
+  },
+  {
+   "step": "5",
+   "name": "D7: the menu offers Set as default (dev has it)",
+   "ok": false,
+   "observed": "",
+   "defect": "D7"
+  },
+  {
+   "step": "5",
+   "name": "Share copies the link: toast \"The link has been copied to the clipboard.\"",
+   "ok": false,
+   "observed": "false"
+  },
+  {
+   "step": "6",
+   "name": "Zoom in enlarges and Zoom out shrinks the canvas",
+   "ok": true,
+   "observed": "0.232558 -> 0.27907 -> 0.193798"
+  },
+  {
+   "step": "6",
+   "name": "after Lock the control reads \"Unlock canvas\"",
+   "ok": true,
+   "observed": "Unlock canvas"
+  },
+  {
+   "step": "6",
+   "name": "locked: a node cannot be dragged",
+   "ok": true,
+   "observed": "0,-85 -> 0,-85"
+  },
+  {
+   "step": "6",
+   "name": "locked: zoom still works",
+   "ok": true,
+   "observed": "0.232558 -> 0.27907"
+  },
+  {
+   "step": "6",
+   "name": "unlocked: the node can be dragged",
+   "ok": true,
+   "observed": "0,-85 -> -203,-1877"
+  },
+  {
+   "step": "6",
+   "name": "Auto-arrange offers top to bottom and left to right",
+   "ok": true,
+   "observed": "Arrange top to bottom / Arrange left to right"
+  },
+  {
+   "step": "6",
+   "name": "re-picking top to bottom restores the dragged node",
+   "ok": false,
+   "observed": "0,-85 -> 0,-86"
+  },
+  {
+   "step": "6",
+   "name": "the minimap shows and the button changes to Hide minimap",
+   "ok": true,
+   "observed": "Hide minimap"
+  },
+  {
+   "step": "6",
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "locator.click: Timeout 30000ms exceeded."
+  }
+ ],
+ "defects": {
+  "D3": "reproduced",
+  "D7": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J15-tag1-12151612": {
+   "kind": "pipeline",
+   "id": "431",
+   "versions": [
+    {
+     "name": "base",
+     "id": "472"
+    }
+   ]
+  },
+  "QA5-J15-tag2-12151612": {
+   "kind": "pipeline",
+   "id": "432",
+   "versions": [
+    {
+     "name": "base",
+     "id": "473"
+    }
+   ]
+  },
+  "QA5-J15-pin-12151612": {
+   "kind": "pipeline",
+   "id": "433",
+   "versions": [
+    {
+     "name": "base",
+     "id": "474"
+    }
+   ]
+  },
+  "QA5-J15-canvas-12151612": {
+   "kind": "pipeline",
+   "id": "434",
+   "versions": [
+    {
+     "name": "base",
+     "id": "475"
+    }
+   ]
+  },
+  "QA5-J15-edge-12151612": {
+   "kind": "pipeline",
+   "id": "435",
+   "versions": [
+    {
+     "name": "base",
+     "id": "476"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label=\"Hide minimap\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button tabindex=\"0\" type=\"button\" aria-pressed=\"true\" aria-label=\"Hide minimap\" data-testid=\"pipeline-canvas-minimap-toggle\" class=\"MuiButtonBase-root MuiButton-root MuiButton-tertiary MuiButton-sizeMedium MuiButton-colorPrimary css-1dxaye4\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg role=\"img\" width=\"200\" height=\"140\" class=\"react-flow__minimap-svg\" aria-labelledby=\"react-flow__minimap-desc-1\" viewBox=\"-772.0316666666668 -141.30833333333345 1944.0633333333335 1388.6166666666668\">…</svg> from <div data-testid=\"rf__minimap\" class=\"react-flow__panel react-flow__minimap bottom right\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg role=\"img\" width=\"200\" height=\"140\" class=\"react-flow__minimap-svg\" aria-labelledby=\"react-flow__minimap-desc-1\" viewBox=\"-772.0316666666668 -141.30833333333345 1944.0633333333335 1388",
+ "verdict": "FAIL",
+ "id": "UJ-PIPELINE-015",
+ "slug": "dashboard-canvas-operations",
+ "n": 15,
+ "title": "Find pipelines on the dashboard and edit nodes and edges on the canvas",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-015-dashboard-canvas-operations.md",
+ "assets": [
+  "UJ-PIPELINE-015-0.png",
+  "UJ-PIPELINE-015-1-nomatch.png",
+  "UJ-PIPELINE-015-1-search.png",
+  "UJ-PIPELINE-015-1.png",
+  "UJ-PIPELINE-015-2-table.png",
+  "UJ-PIPELINE-015-2.png",
+  "UJ-PIPELINE-015-3-regression.png",
+  "UJ-PIPELINE-015-3-smoke.png",
+  "UJ-PIPELINE-015-3.png",
+  "UJ-PIPELINE-015-4-pinned.png",
+  "UJ-PIPELINE-015-4.png",
+  "UJ-PIPELINE-015-5-copied.png",
+  "UJ-PIPELINE-015-5-menu.png",
+  "UJ-PIPELINE-015-5.png",
+  "UJ-PIPELINE-015-6-arrange.png",
+  "UJ-PIPELINE-015-6-error.png",
+  "UJ-PIPELINE-015-6-minimap.png",
+  "UJ-PIPELINE-015-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-0.png",
+  "UJ-PIPELINE-015-1-nomatch.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1-nomatch.png",
+  "UJ-PIPELINE-015-1-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1-search.png",
+  "UJ-PIPELINE-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1.png",
+  "UJ-PIPELINE-015-2-table.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-2-table.png",
+  "UJ-PIPELINE-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-2.png",
+  "UJ-PIPELINE-015-3-regression.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-3-regression.png",
+  "UJ-PIPELINE-015-3-smoke.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-3-smoke.png",
+  "UJ-PIPELINE-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-3.png",
+  "UJ-PIPELINE-015-4-pinned.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-4-pinned.png",
+  "UJ-PIPELINE-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-4.png",
+  "UJ-PIPELINE-015-5-copied.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-5-copied.png",
+  "UJ-PIPELINE-015-5-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-5-menu.png",
+  "UJ-PIPELINE-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-5.png",
+  "UJ-PIPELINE-015-6-arrange.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-arrange.png",
+  "UJ-PIPELINE-015-6-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-error.png",
+  "UJ-PIPELINE-015-6-minimap.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-minimap.png",
+  "UJ-PIPELINE-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-FAIL.webm"
+ }
+}

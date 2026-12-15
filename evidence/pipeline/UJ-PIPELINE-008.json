@@ -1,0 +1,781 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-008-versions-selector.js",
+ "run": "12151514",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API) and the named versions (UI)",
+   "ok": true,
+   "at": "094419",
+   "shot": "evidence/j8-0.png",
+   "ms": 55806
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-0812: Save as new version redirects to the new version",
+   "ok": true,
+   "at": "094514",
+   "shot": "evidence/j8-1.png",
+   "ms": 26840
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-2002: Create a pipeline version, switch back and forth",
+   "ok": true,
+   "at": "094541",
+   "shot": "evidence/j8-2.png",
+   "ms": 41484
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-2003: Delete a pipeline version",
+   "ok": false,
+   "at": "094623",
+   "shot": "evidence/j8-3.png",
+   "ms": 31035
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-2063: Version dropdown and switch",
+   "ok": false,
+   "at": "094654",
+   "shot": "evidence/j8-4.png",
+   "ms": 29558
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-3274: The selector opens and lists all versions",
+   "ok": true,
+   "at": "094723",
+   "shot": "evidence/j8-5.png",
+   "ms": 8970
+  },
+  {
+   "n": "6",
+   "title": "ELITEA-3275: Selected indicator (checkmark and row highlight)",
+   "ok": true,
+   "at": "094732",
+   "shot": "evidence/j8-6.png",
+   "ms": 23758
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-3276: Default version pin icon and tooltip",
+   "ok": false,
+   "at": "094756",
+   "shot": "evidence/j8-7.png",
+   "ms": 34076
+  },
+  {
+   "n": "8",
+   "title": "ELITEA-3277: Switching version updates the canvas topology",
+   "ok": true,
+   "at": "094830",
+   "shot": "evidence/j8-8.png",
+   "ms": 28925
+  },
+  {
+   "n": "9",
+   "title": "ELITEA-3278: Version search by name (PARTLY RUN: one creator only)",
+   "ok": false,
+   "at": "094859",
+   "shot": "evidence/j8-9.png",
+   "ms": 66848
+  },
+  {
+   "n": "10",
+   "title": "ELITEA-3279: Version metadata",
+   "ok": false,
+   "at": "095006",
+   "shot": "evidence/j8-10.png",
+   "ms": 55245
+  },
+  {
+   "n": "11",
+   "title": "ELITEA-3280: Sorting by timestamp is kept during search",
+   "ok": false,
+   "at": "095101",
+   "shot": "evidence/j8-11.png",
+   "ms": 46648
+  },
+  {
+   "n": "12",
+   "title": "ELITEA-3281: The selector looks the same in Agents, Pipelines and Skills",
+   "ok": false,
+   "at": "095148",
+   "shot": "evidence/j8-12.png",
+   "ms": 48611
+  },
+  {
+   "n": "13",
+   "title": "ELITEA-0833: Edit the description in a non-latest version",
+   "ok": false,
+   "at": "095236",
+   "shot": "evidence/j8-13.png",
+   "ms": 48725
+  },
+  {
+   "n": "14",
+   "title": "ELITEA-0834: Edit the name in a non-latest version",
+   "ok": false,
+   "at": "095325",
+   "shot": "evidence/j8-14.png",
+   "ms": 40618
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the page opens on the base version and the selector shows it",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "1",
+   "name": "a node was added (Save becomes usable)",
+   "ok": true,
+   "observed": "2 -> 3"
+  },
+  {
+   "step": "1",
+   "name": "dialog closed, no error notice",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/pipelines/latest/317/348"
+  },
+  {
+   "step": "1",
+   "name": "redirected to the new version: selector shows test-v2",
+   "ok": true,
+   "observed": "test-v2"
+  },
+  {
+   "step": "1",
+   "name": "the page is functional: the added node is on the canvas",
+   "ok": true,
+   "observed": "3"
+  },
+  {
+   "step": "2",
+   "name": "v1_test is listed in the version dropdown",
+   "ok": true,
+   "observed": "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, Production-v1, base"
+  },
+  {
+   "step": "2",
+   "name": "base keeps the original topology (no added node)",
+   "ok": true,
+   "observed": "2 -> 2"
+  },
+  {
+   "step": "2",
+   "name": "v1_test shows the added LLM node",
+   "ok": true,
+   "observed": "3 expected, got 3"
+  },
+  {
+   "step": "3",
+   "name": "ver_to_delete is selected",
+   "ok": true,
+   "observed": "ver_to_delete"
+  },
+  {
+   "step": "3",
+   "name": "the delete dialog names the version",
+   "ok": true,
+   "observed": "Delete version\nAre you sure you want to delete ver_to_delete? Enter the name to complete the action.\nName\nCancel\nDelete"
+  },
+  {
+   "step": "3",
+   "name": "the dialog asks only to confirm (dev: Cancel / Delete, no name to type)",
+   "ok": false,
+   "observed": "1 text field(s)",
+   "defect": "U2"
+  },
+  {
+   "step": "3",
+   "name": "ver_to_delete is gone from the dropdown",
+   "ok": true,
+   "observed": "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, Production-v1, base"
+  },
+  {
+   "step": "3",
+   "name": "the page falls back to the default version (base)",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "4",
+   "name": "a \"VERSION:\" label sits before the selector",
+   "ok": false,
+   "observed": "label count 0",
+   "defect": "U1"
+  },
+  {
+   "step": "4",
+   "name": "the selector shows base",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "4",
+   "name": "the dropdown lists every version",
+   "ok": true,
+   "observed": "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, Production-v1, base"
+  },
+  {
+   "step": "4",
+   "name": "selected version name appears in the selector",
+   "ok": true,
+   "observed": "test-v2"
+  },
+  {
+   "step": "4",
+   "name": "canvas shows the topology of test-v2 (one more node)",
+   "ok": true,
+   "observed": "2 -> 3"
+  },
+  {
+   "step": "4",
+   "name": "the Version ID in Information changes",
+   "ok": true,
+   "observed": "341 -> 348"
+  },
+  {
+   "step": "4",
+   "name": "base restores the original topology and Version ID",
+   "ok": true,
+   "observed": "2 nodes, id 341"
+  },
+  {
+   "step": "5",
+   "name": "the dropdown opens and lists all 7 versions",
+   "ok": true,
+   "observed": "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, Production-v1, base"
+  },
+  {
+   "step": "5",
+   "name": "no JavaScript error was logged",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "6",
+   "name": "the selected row (base) shows a checkmark",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "6",
+   "name": "the selected row is highlighted",
+   "ok": true,
+   "observed": "rgba(74, 77, 232, 0.22)"
+  },
+  {
+   "step": "6",
+   "name": "the new selection (Production-v1) has checkmark and highlight",
+   "ok": true,
+   "observed": "Production-v1 rgba(74, 77, 232, 0.22)"
+  },
+  {
+   "step": "6",
+   "name": "the previous version has no checkmark",
+   "ok": true,
+   "observed": "Production-v1"
+  },
+  {
+   "step": "7",
+   "name": "the default row (base, not selected) shows a pin icon",
+   "ok": false,
+   "observed": "svg 0, text \"base\"",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "the pin carries the tooltip \"Default version\"",
+   "ok": false,
+   "observed": "label count 0",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "every non-default row has its own \"Set as default\" control",
+   "ok": false,
+   "observed": "0 on the staging-v2 row",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "Production-v1 is marked as the default and still shows the checkmark (both indicators coexist)",
+   "ok": true,
+   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=true"
+  },
+  {
+   "step": "7",
+   "name": "the default stays marked when another version is selected; the checkmark follows the selection",
+   "ok": true,
+   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=false"
+  },
+  {
+   "step": "8",
+   "name": "the selector shows the new version",
+   "ok": true,
+   "observed": "test-v2"
+  },
+  {
+   "step": "8",
+   "name": "the canvas has the extra node and its connections",
+   "ok": true,
+   "observed": "nodes 2 -> 3, edges 1 -> 2"
+  },
+  {
+   "step": "8",
+   "name": "all nodes are rendered with labels",
+   "ok": true,
+   "observed": "End | Ask LLM Entrypoint | Printer_1 Printer"
+  },
+  {
+   "step": "8",
+   "name": "back on base the original topology returns",
+   "ok": true,
+   "observed": "nodes 2, edges 1"
+  },
+  {
+   "step": "9",
+   "name": "the search field is visible and says \"Search by version or author\"",
+   "ok": false,
+   "observed": "Search versions",
+   "defect": "D3"
+  },
+  {
+   "step": "9",
+   "name": "\"prod\" finds only Production-v1, \"PROD\" does the same (case-insensitive)",
+   "ok": true,
+   "observed": "Production-v1 / Production-v1"
+  },
+  {
+   "step": "9",
+   "name": "\"v\" lists every version whose name contains v",
+   "ok": true,
+   "observed": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "9",
+   "name": "clearing the field returns every version",
+   "ok": true,
+   "observed": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "9",
+   "name": "the creator name finds the versions that account created",
+   "ok": true,
+   "observed": "\"thota\" -> Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "9",
+   "name": "\"feature/update\" finds feature/update-v1",
+   "ok": true,
+   "observed": "feature/update-v1"
+  },
+  {
+   "step": "9",
+   "name": "\"-\" finds the names with a hyphen",
+   "ok": true,
+   "observed": "Production-v1, test-v2, feature/update-v1, dev-test, staging-v2"
+  },
+  {
+   "step": "9",
+   "name": "\"_\" and \".\" matched through the creator e-mail in dev; not asserted",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "under": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base",
+    "dot": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+   }
+  },
+  {
+   "step": "9",
+   "name": "an unknown text shows \"No versions found\"",
+   "ok": true,
+   "observed": "VERSIONS\nNo versions found\nSet as default\nDelete version"
+  },
+  {
+   "step": "9",
+   "name": "no JavaScript error was logged",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "10",
+   "name": "Production-v1: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
+  },
+  {
+   "step": "10",
+   "name": "v1_test: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+  },
+  {
+   "step": "10",
+   "name": "test-v2: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+  },
+  {
+   "step": "10",
+   "name": "feature/update-v1: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "dev-test: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "staging-v2: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": true,
+   "observed": "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "base: date and time in \"Mon DD, YYYY, hh:mm\" format",
+   "ok": false,
+   "observed": "base",
+   "defect": "D3"
+  },
+  {
+   "step": "10",
+   "name": "Production-v1: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
+  },
+  {
+   "step": "10",
+   "name": "v1_test: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+  },
+  {
+   "step": "10",
+   "name": "test-v2: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+  },
+  {
+   "step": "10",
+   "name": "feature/update-v1: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "dev-test: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "staging-v2: the creator is shown (\"· by <creator>\")",
+   "ok": true,
+   "observed": "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+  },
+  {
+   "step": "10",
+   "name": "base: the creator is shown (\"· by <creator>\")",
+   "ok": false,
+   "observed": "base",
+   "defect": "D3"
+  },
+  {
+   "step": "10",
+   "name": "the version name is shown without a \"– DD.MM.YYYY\" suffix",
+   "ok": false,
+   "observed": "Production-v1 – 15.12.2026, v1_test – 15.12.2026, test-v2 – 15.12.2026, feature/update-v1 – 15.12.2026, dev-test – 15.12.2026, staging-v2 – 15.12.2026, base",
+   "defect": "D3"
+  },
+  {
+   "step": "11",
+   "name": "the full list is newest first, base last (the default is not moved)",
+   "ok": false,
+   "observed": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base",
+   "defect": "D1"
+  },
+  {
+   "step": "11",
+   "name": "without the default, the rest is newest first",
+   "ok": true,
+   "observed": "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "11",
+   "name": "a search keeps the order of the matching versions (\"v\" also matches base through the creator name, as in dev)",
+   "ok": true,
+   "observed": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "11",
+   "name": "after clearing the search the order is the same as before",
+   "ok": true,
+   "observed": "Production-v1, v1_test, test-v2, feature/update-v1, dev-test, staging-v2, base"
+  },
+  {
+   "step": "11",
+   "name": "another search keeps the order too",
+   "ok": true,
+   "observed": "Production-v1, test-v2, feature/update-v1, dev-test, staging-v2"
+  },
+  {
+   "step": "12",
+   "name": "measures",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "agent": {
+     "w": 239,
+     "rowH": 53,
+     "font": "14px",
+     "ph": "Search versions",
+     "hasSearch": true
+    },
+    "pipeline": {
+     "w": 279,
+     "rowH": 53,
+     "font": "14px",
+     "ph": "Search versions",
+     "hasSearch": true
+    },
+    "skill": {
+     "w": 239,
+     "rowH": 36,
+     "font": "14px",
+     "ph": "Search versions",
+     "hasSearch": true
+    }
+   }
+  },
+  {
+   "step": "12",
+   "name": "the dropdown has the same width in all three",
+   "ok": false,
+   "observed": "agent 239, pipeline 279, skill 239",
+   "defect": "D4"
+  },
+  {
+   "step": "12",
+   "name": "the row height is the same in all three",
+   "ok": false,
+   "observed": "53 / 53 / 36",
+   "defect": "D4"
+  },
+  {
+   "step": "12",
+   "name": "the font size is the same in all three",
+   "ok": true,
+   "observed": "14px / 14px / 14px"
+  },
+  {
+   "step": "12",
+   "name": "all three have a search field with the same placeholder",
+   "ok": true,
+   "observed": "Search versions / Search versions / Search versions"
+  },
+  {
+   "step": "13",
+   "name": "the new version v2-qa-desc-12151514 opens",
+   "ok": true,
+   "observed": "v2-qa-desc-12151514"
+  },
+  {
+   "step": "13",
+   "name": "Save is disabled while nothing is changed",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "D2"
+  },
+  {
+   "step": "13",
+   "name": "a success notice appears",
+   "ok": false,
+   "observed": "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput",
+   "defect": "D2"
+  },
+  {
+   "step": "13",
+   "name": "Save shows the saved state (disabled again)",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "D2"
+  },
+  {
+   "step": "13",
+   "name": "the edited description persists in this version after a reload",
+   "ok": true,
+   "observed": "Updated pipeline description v2"
+  },
+  {
+   "step": "13",
+   "name": "the description is updated in the other versions (base)",
+   "ok": true,
+   "observed": "Updated pipeline description v2"
+  },
+  {
+   "step": "14",
+   "name": "the new version v2-qa-name-12151514 opens",
+   "ok": true,
+   "observed": "v2-qa-name-12151514"
+  },
+  {
+   "step": "14",
+   "name": "Save is disabled while nothing is changed",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "D2"
+  },
+  {
+   "step": "14",
+   "name": "a success notice appears",
+   "ok": false,
+   "observed": "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | Updated name 12151514 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput",
+   "defect": "D2"
+  },
+  {
+   "step": "14",
+   "name": "Save shows the saved state (disabled again)",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "D2"
+  },
+  {
+   "step": "14",
+   "name": "the edited name persists in this version after a reload",
+   "ok": true,
+   "observed": "Updated name 12151514"
+  },
+  {
+   "step": "14",
+   "name": "the name is updated in the other versions (base)",
+   "ok": true,
+   "observed": "Updated name 12151514"
+  }
+ ],
+ "defects": {
+  "U2": "reproduced",
+  "U1": "reproduced",
+  "D1": "reproduced",
+  "D3": "reproduced",
+  "D4": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "QA5-pj8-versions-12151514": {
+   "kind": "pipeline",
+   "id": "317",
+   "versions": [
+    {
+     "name": "base",
+     "id": "341"
+    }
+   ]
+  },
+  "QA5-pj8-agent-12151514": {
+   "kind": "agent",
+   "id": "318",
+   "versions": [
+    {
+     "name": "base",
+     "id": "342"
+    }
+   ]
+  },
+  "qa5-pj8-skill-12151514": {
+   "kind": "skill",
+   "id": "3",
+   "versions": [
+    {
+     "name": "base",
+     "id": "5"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-008",
+ "slug": "versions-selector",
+ "n": 8,
+ "title": "Keep versions of a pipeline, pick the default, compare the selector with Agents and Skills",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-008-versions-selector.md",
+ "assets": [
+  "UJ-PIPELINE-008-0.png",
+  "UJ-PIPELINE-008-1.png",
+  "UJ-PIPELINE-008-10-rows.png",
+  "UJ-PIPELINE-008-10.png",
+  "UJ-PIPELINE-008-11.png",
+  "UJ-PIPELINE-008-12-agent.png",
+  "UJ-PIPELINE-008-12-pipeline.png",
+  "UJ-PIPELINE-008-12-skill.png",
+  "UJ-PIPELINE-008-12.png",
+  "UJ-PIPELINE-008-13.png",
+  "UJ-PIPELINE-008-14.png",
+  "UJ-PIPELINE-008-2.png",
+  "UJ-PIPELINE-008-3.png",
+  "UJ-PIPELINE-008-4.png",
+  "UJ-PIPELINE-008-5-dropdown.png",
+  "UJ-PIPELINE-008-5.png",
+  "UJ-PIPELINE-008-6.png",
+  "UJ-PIPELINE-008-7-default-row.png",
+  "UJ-PIPELINE-008-7.png",
+  "UJ-PIPELINE-008-8.png",
+  "UJ-PIPELINE-008-9-no-result.png",
+  "UJ-PIPELINE-008-9.png",
+  "UJ-PIPELINE-008-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-0.png",
+  "UJ-PIPELINE-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-1.png",
+  "UJ-PIPELINE-008-10-rows.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-10-rows.png",
+  "UJ-PIPELINE-008-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-10.png",
+  "UJ-PIPELINE-008-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-11.png",
+  "UJ-PIPELINE-008-12-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-12-agent.png",
+  "UJ-PIPELINE-008-12-pipeline.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-12-pipeline.png",
+  "UJ-PIPELINE-008-12-skill.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-12-skill.png",
+  "UJ-PIPELINE-008-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-12.png",
+  "UJ-PIPELINE-008-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-13.png",
+  "UJ-PIPELINE-008-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-14.png",
+  "UJ-PIPELINE-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-2.png",
+  "UJ-PIPELINE-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-3.png",
+  "UJ-PIPELINE-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-4.png",
+  "UJ-PIPELINE-008-5-dropdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-5-dropdown.png",
+  "UJ-PIPELINE-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-5.png",
+  "UJ-PIPELINE-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-6.png",
+  "UJ-PIPELINE-008-7-default-row.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-7-default-row.png",
+  "UJ-PIPELINE-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-7.png",
+  "UJ-PIPELINE-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-8.png",
+  "UJ-PIPELINE-008-9-no-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-9-no-result.png",
+  "UJ-PIPELINE-008-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-9.png",
+  "UJ-PIPELINE-008-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-KNOWN.webm"
+ }
+}

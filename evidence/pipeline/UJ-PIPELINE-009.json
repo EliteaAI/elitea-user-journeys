@@ -1,0 +1,764 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-009-yaml-view-sync.js",
+ "run": "12151608",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "103842",
+   "shot": "evidence/j9-0.png",
+   "ms": 9761
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-2026 YAML editor view: line numbers, keywords, copy button",
+   "ok": false,
+   "at": "103852",
+   "shot": "evidence/j9-1.png",
+   "ms": 27000
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-2027 node configuration via YAML",
+   "ok": false,
+   "at": "103919",
+   "shot": "evidence/j9-2.png",
+   "ms": 17858
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-2028 YAML to Flow sync",
+   "ok": true,
+   "at": "103936",
+   "shot": "evidence/j9-3.png",
+   "ms": 28072
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-2029 Flow to YAML sync",
+   "ok": true,
+   "at": "104004",
+   "shot": "evidence/j9-4.png",
+   "ms": 24483
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-0860 YAML view round-trip, rename, Discard",
+   "ok": false,
+   "at": "104029",
+   "shot": "evidence/j9-5.png",
+   "ms": 37765
+  },
+  {
+   "n": "6",
+   "title": "ELITEA-2067 YAML edit and save",
+   "ok": false,
+   "at": "104107",
+   "shot": "evidence/j9-6.png",
+   "ms": 52161
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-2068 YAML invalid syntax",
+   "ok": true,
+   "at": "104159",
+   "shot": "evidence/j9-7.png",
+   "ms": 20078
+  },
+  {
+   "n": "8",
+   "title": "ELITEA-2047 interrupt before/after in YAML",
+   "ok": false,
+   "at": "104219",
+   "shot": "evidence/j9-8.png",
+   "ms": 207504
+  },
+  {
+   "n": "9",
+   "title": "ELITEA-0825 run chip and History icon in Flow and YAML",
+   "ok": false,
+   "at": "104546",
+   "shot": "evidence/j9-9.png",
+   "ms": 13469
+  },
+  {
+   "n": "10",
+   "title": "ELITEA-4716 node YAML view: scope and two-way sync",
+   "ok": true,
+   "at": "104600",
+   "shot": "evidence/j9-10.png",
+   "ms": 71966
+  },
+  {
+   "n": "11",
+   "title": "ELITEA-4717 node YAML view: validation and invalid YAML",
+   "ok": false,
+   "at": "104712",
+   "shot": "evidence/j9-11.png",
+   "ms": 96336
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Flow view is the default and shows the nodes",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled on a clean pipeline",
+   "ok": false,
+   "observed": "save button",
+   "defect": "D7"
+  },
+  {
+   "step": "1",
+   "name": "the YAML editor shows line numbers",
+   "ok": true,
+   "observed": "cm-lineNumbers"
+  },
+  {
+   "step": "1",
+   "name": "YAML shows state, entry_point and nodes",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        t"
+  },
+  {
+   "step": "1",
+   "name": "a copy button is visible",
+   "ok": true,
+   "observed": "copy button"
+  },
+  {
+   "step": "1",
+   "name": "the clipboard holds the YAML",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n "
+  },
+  {
+   "step": "1",
+   "name": "a \"copied\" notice appears",
+   "ok": false,
+   "observed": "",
+   "defect": "D6"
+  },
+  {
+   "step": "2",
+   "name": "the LLM node has system and task",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one short line.'\n      task:\n        type: fstring\n        val"
+  },
+  {
+   "step": "2",
+   "name": "chat_history is fixed []",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one short line.'\n      task:\n        type: fstring\n        val"
+  },
+  {
+   "step": "2",
+   "name": "the output is listed",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one short line.'\n      task:\n        type: fstring\n        val"
+  },
+  {
+   "step": "2",
+   "name": "the node carries structured_output: false",
+   "ok": false,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one short line.'\n      task:\n        type: fstring\n        val",
+   "defect": "D8"
+  },
+  {
+   "step": "3",
+   "name": "Flow still shows both nodes",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "3",
+   "name": "Step1 now transitions to END after the round trip",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  out2:\n    type: str\nentry_point: Step1\nnodes:\n  - id: Step1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one short line.'\n      task:\n        type: fstring\n        value: '{input}'\n      chat_history:\n        type: fixed\n        value: []\n    output:\n      - messages"
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled after the edit",
+   "ok": true,
+   "observed": "save button"
+  },
+  {
+   "step": "4",
+   "name": "a new node appears on the canvas",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "4",
+   "name": "the new LLM node is in the YAML",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "4",
+   "name": "the node is still on the canvas after switching back",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "5",
+   "name": "two round trips keep the node count",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "5",
+   "name": "the footer has a Discard button",
+   "ok": false,
+   "observed": [
+    "",
+    "",
+    "",
+    "P\nProject:\nPrivate",
+    "Chats",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Today",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Show more",
+    "Yesterday\n64\n1 needs you",
+    "Previous 7 days\n72",
+    "Archived",
+    "",
+    "",
+    "Workshop",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "TB\nThota Bhargavi Patel\n, Account menu",
+    "Save As Version",
+    "Chat",
+    "",
+    "Save",
+    "Cancel",
+    "GENERAL",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "WELCOME MESSAGE",
+    "",
+    "CHAT STARTERS",
+    "+ Starter",
+    "ADVANCED",
+    "Claude Haiku 5.5",
+    "",
+    "",
+    "TOOLS",
+    "Toolkit",
+    "MCP",
+    "Agent",
+    "Pipeline",
+    "",
+    "TRIGGERS & SCHEDULES",
+    "Create trigger URL",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Save schedule",
+    "INFORMATION",
+    "421",
+    "460",
+    "Show",
+    "Flow",
+    "YAML",
+    "Node",
+    "State",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "defect": "D3"
+  },
+  {
+   "step": "5",
+   "name": "a dialog asks to confirm the discard",
+   "ok": true,
+   "observed": "Warning\nAre you sure you want to discard changes?\nCancel\nDiscard"
+  },
+  {
+   "step": "5",
+   "name": "the editor stays open after Discard",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/pipelines/all",
+   "defect": "D3"
+  },
+  {
+   "step": "5",
+   "name": "the name is back to the saved value",
+   "ok": false,
+   "observed": "(editor closed)",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "Flow still shows both nodes after the YAML edit",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "6",
+   "name": "the YAML keeps the edited output name",
+   "ok": true,
+   "observed": "yaml"
+  },
+  {
+   "step": "6",
+   "name": "the edit persists after reload",
+   "ok": true,
+   "observed": "yaml after reload"
+  },
+  {
+   "step": "6",
+   "name": "Save is disabled after saving",
+   "ok": false,
+   "observed": "save button",
+   "defect": "D7"
+  },
+  {
+   "step": "7",
+   "name": "an error about the YAML is shown",
+   "ok": true,
+   "observed": "This pipeline cannot be saved\nThe runtime would refuse this graph, so saving is blocked until it is fixed.\nThe YAML does not parse, so the runtime cannot read a graph out of it. | This pipeline cannot be saved\nThe runtime would refuse this graph, so saving is blocked until it is fixed.\nThe YAML does not parse, so the runtime cannot read a graph out of it."
+  },
+  {
+   "step": "7",
+   "name": "Flow still shows the two nodes",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "8",
+   "name": "the edge after Code_1 is labelled \"interrupt\"",
+   "ok": true,
+   "observed": "edge label"
+  },
+  {
+   "step": "8",
+   "name": "the run pauses after Code_1",
+   "ok": false,
+   "observed": "Elitea\nRequest refused\n\nConfiguration type is not supported.\n\nDetails for support\n1 minute ago",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "the run is not refused",
+   "ok": false,
+   "observed": "Elitea\nRequest refused\n\nConfiguration type is not supported.\n\nDetails for support\n2 minutes ago",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "the run pauses at the interrupt",
+   "ok": true,
+   "observed": "Pipeline paused. Type a message to continue."
+  },
+  {
+   "step": "8",
+   "name": "Continue runs the Printer",
+   "ok": false,
+   "observed": "Elitea\nGoal: Comenzar.\nRequest refused\n\nConfiguration type is not supported.\n\nDetails for support\n1 minute ago",
+   "defect": "D2"
+  },
+  {
+   "step": "9",
+   "name": "a canvas History icon is visible in Flow",
+   "ok": true,
+   "observed": "pipeline-history-tab",
+   "defect": "D4"
+  },
+  {
+   "step": "9",
+   "name": "a \"Run N details\" chip is visible in Flow",
+   "ok": false,
+   "observed": "run chip",
+   "defect": "D4"
+  },
+  {
+   "step": "9",
+   "name": "the editor has an in-page test panel button",
+   "ok": false,
+   "observed": [
+    "",
+    "",
+    "",
+    "P\nProject:\nPrivate",
+    "Chats",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Today",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "QA5-J9-int2-12151608\nFinished",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "QA5-J9-int-12151608\nFinished",
+    "Schedule: QA5-j11-opts-12151608\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-j11-print-12151608\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Schedule: QA5-pj12-sched-12151512\nFinished, unread",
+    "Show more",
+    "Yesterday\n64\n1 needs you",
+    "Previous 7 days\n72",
+    "Archived",
+    "",
+    "",
+    "Workshop",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "TB\nThota Bhargavi Patel\n, Account menu",
+    "Save As Version",
+    "Chat",
+    "",
+    "Save",
+    "Cancel",
+    "GENERAL",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "WELCOME MESSAGE",
+    "",
+    "CHAT STARTERS",
+    "+ Starter",
+    "ADVANCED",
+    "Claude Haiku 5.5",
+    "",
+    "",
+    "TOOLS",
+    "Toolkit",
+    "MCP",
+    "Agent",
+    "Pipeline",
+    "",
+    "TRIGGERS & SCHEDULES",
+    "Create trigger URL",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Every",
+    "Specific",
+    "Range",
+    "Every N",
+    "Save schedule",
+    "INFORMATION",
+    "424",
+    "463",
+    "Show",
+    "Flow",
+    "YAML",
+    "Node",
+    "State",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Clear Test",
+    "",
+    "Claude Haiku 5.5",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "defect": "D4"
+  },
+  {
+   "step": "10",
+   "name": "the panel header offers Flow view and YAML view",
+   "ok": true,
+   "observed": "toggle"
+  },
+  {
+   "step": "10",
+   "name": "the node YAML holds only LLM_1 (no state, entry_point, other nodes)",
+   "ok": true,
+   "observed": "id: LLM_1\ntype: llm\ninput:\n  - input\ninput_mapping:\n  system:\n    type: fixed\n    value: Reply with one short line.\n  task:\n    type: fstring\n    value: '{input}'\n  chat_history:\n    type: fixed\n    value: []\noutput:\n  - messages\ntransition: Printer_1\n\n"
+  },
+  {
+   "step": "10",
+   "name": "Flow shows the new task value",
+   "ok": true,
+   "observed": "LLM_1 | chat_message | fixed | Reply with one short line. | fstring | Summarize the input | fixed | [] | x | input | messages | none | on | on | on"
+  },
+  {
+   "step": "10",
+   "name": "the System edit shows in the node YAML",
+   "ok": true,
+   "observed": "id: LLM_1\ntype: llm\ninput:\n  - input\ninput_mapping:\n  system:\n    type: fixed\n    value: Be terse QA5\n  task:\n    type: fstring\n    value: Summarize the input\n  chat_history:\n    type: fixed\n    value: []\noutput:\n  - messages\ntransition: Code_1\n\n"
+  },
+  {
+   "step": "10",
+   "name": "the page YAML has the edits: task, transition Code_1, custom_note",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: LLM_1\nnodes:\n  - id: LLM_1\n    type: llm\n    custom_note: keep_me\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: Be terse QA5\n      task:\n        type: fstring\n        value: Summarize the input\n      chat_history:\n        type: fixed\n        value: []\n    output:\n      - messages\n    transition: Code_1\n  - id: Printer_1\n    type: printer\n    input_mapping:\n      printer:\n        t"
+  },
+  {
+   "step": "10",
+   "name": "custom_note and the edits persist after save and reload",
+   "ok": true,
+   "observed": "id: LLM_1\ntype: llm\ncustom_note: keep_me\ninput:\n  - input\ninput_mapping:\n  system:\n    type: fixed\n    value: Be terse QA5\n  task:\n    type: fstring\n    value: Summarize the input\n  chat_history:\n    type: fixed\n    value: []\noutput:\n  - messages\ntransition: Code_1\n\n"
+  },
+  {
+   "step": "11",
+   "name": "a duplicate id shows \"The name has been used by other nodes\"",
+   "ok": true,
+   "observed": "The name has been used by other nodes, please input a new name!"
+  },
+  {
+   "step": "11",
+   "name": "an empty id shows \"Name is required\"",
+   "ok": false,
+   "observed": "The node YAML must include a valid id.",
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "changing the type shows \"Node type can't be changed in the node YAML.\"",
+   "ok": false,
+   "observed": "Changing the node type in YAML view is not supported.",
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "broken syntax shows an inline \"Invalid YAML:\" error",
+   "ok": false,
+   "observed": "bad indentation of a mapping entry (2:10) 1 | id: LLM_1 2 | type: llm: : [] --------------^ 3 | custom_note: keep_me 4 | input:",
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "Save is disabled while the node YAML is invalid",
+   "ok": false,
+   "observed": "save button",
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "clicking Flow while invalid opens the \"Invalid node YAML\" dialog (Fix / Discard YAML Changes)",
+   "ok": false,
+   "observed": [],
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "Ctrl+F opens find in the node YAML",
+   "ok": true,
+   "observed": "cm-search"
+  },
+  {
+   "step": "11",
+   "name": "Ctrl+H opens replace in the node YAML",
+   "ok": false,
+   "observed": "cm-search replace",
+   "defect": "D5"
+  },
+  {
+   "step": "11",
+   "name": "Copy shows a \"Copied\" notice",
+   "ok": false,
+   "observed": "toast",
+   "defect": "D6"
+  }
+ ],
+ "defects": {
+  "D7": "reproduced",
+  "D6": "reproduced",
+  "D8": "reproduced",
+  "D3": "reproduced",
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D4": "reproduced",
+  "D5": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J9-yaml-12151608": {
+   "kind": "pipeline",
+   "id": "421",
+   "versions": [
+    {
+     "name": "base",
+     "id": "460"
+    }
+   ]
+  },
+  "QA5-J9-int-12151608": {
+   "kind": "pipeline",
+   "id": "422",
+   "versions": [
+    {
+     "name": "base",
+     "id": "461"
+    }
+   ]
+  },
+  "QA5-J9-int2-12151608": {
+   "kind": "pipeline",
+   "id": "423",
+   "versions": [
+    {
+     "name": "base",
+     "id": "462"
+    }
+   ]
+  },
+  "QA5-J9-hist-12151608": {
+   "kind": "pipeline",
+   "id": "424",
+   "versions": [
+    {
+     "name": "base",
+     "id": "463"
+    }
+   ]
+  },
+  "QA5-J9-node-12151608": {
+   "kind": "pipeline",
+   "id": "425",
+   "versions": [
+    {
+     "name": "base",
+     "id": "464"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-009",
+ "slug": "yaml-view-sync",
+ "n": 9,
+ "title": "Edit a pipeline in YAML and keep the Flow view in sync",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-009-yaml-view-sync.md",
+ "assets": [
+  "UJ-PIPELINE-009-0.png",
+  "UJ-PIPELINE-009-1-yaml.png",
+  "UJ-PIPELINE-009-1.png",
+  "UJ-PIPELINE-009-10.png",
+  "UJ-PIPELINE-009-11-invalid.png",
+  "UJ-PIPELINE-009-11.png",
+  "UJ-PIPELINE-009-2.png",
+  "UJ-PIPELINE-009-3.png",
+  "UJ-PIPELINE-009-4.png",
+  "UJ-PIPELINE-009-5.png",
+  "UJ-PIPELINE-009-6.png",
+  "UJ-PIPELINE-009-7-flow.png",
+  "UJ-PIPELINE-009-7.png",
+  "UJ-PIPELINE-009-8-code-run.png",
+  "UJ-PIPELINE-009-8-resume.png",
+  "UJ-PIPELINE-009-8.png",
+  "UJ-PIPELINE-009-9-flow.png",
+  "UJ-PIPELINE-009-9.png",
+  "UJ-PIPELINE-009-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-0.png",
+  "UJ-PIPELINE-009-1-yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-1-yaml.png",
+  "UJ-PIPELINE-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-1.png",
+  "UJ-PIPELINE-009-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-10.png",
+  "UJ-PIPELINE-009-11-invalid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-11-invalid.png",
+  "UJ-PIPELINE-009-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-11.png",
+  "UJ-PIPELINE-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-2.png",
+  "UJ-PIPELINE-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-3.png",
+  "UJ-PIPELINE-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-4.png",
+  "UJ-PIPELINE-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-5.png",
+  "UJ-PIPELINE-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-6.png",
+  "UJ-PIPELINE-009-7-flow.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-7-flow.png",
+  "UJ-PIPELINE-009-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-7.png",
+  "UJ-PIPELINE-009-8-code-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-8-code-run.png",
+  "UJ-PIPELINE-009-8-resume.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-8-resume.png",
+  "UJ-PIPELINE-009-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-8.png",
+  "UJ-PIPELINE-009-9-flow.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-9-flow.png",
+  "UJ-PIPELINE-009-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-9.png",
+  "UJ-PIPELINE-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-009-KNOWN.webm"
+ }
+}

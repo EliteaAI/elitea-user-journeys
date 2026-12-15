@@ -1,0 +1,373 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-016-agent-node-regression.js",
+ "run": "12151628",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "105846",
+   "shot": "evidence/j16-0.png",
+   "ms": 18701
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-0805: the Agent node delegates to a sub-pipeline and the reply carries its marker",
+   "ok": true,
+   "at": "105904",
+   "shot": "evidence/j16-1.png",
+   "ms": 60371
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-0818: chat_history on an Agent node does not block the pipeline (dev keeps it in the YAML)",
+   "ok": false,
+   "at": "110005",
+   "shot": "evidence/j16-2.png",
+   "ms": 13167
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-0823: missing input_mapping fields: saved, and the run shows an error (no task, no map) or succeeds (task only)",
+   "ok": false,
+   "at": "110018",
+   "shot": "evidence/j16-3.png",
+   "ms": 36054
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-4830: a 4-tier agent is disabled with the nesting tooltip; 3 tiers can be selected",
+   "ok": false,
+   "at": "110054",
+   "shot": "evidence/j16-4.png",
+   "ms": 41877
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-4832: the nesting state follows the default version; the node shows the chosen Version",
+   "ok": false,
+   "at": "110136",
+   "shot": "evidence/j16-5.png",
+   "ms": 50698
+  },
+  {
+   "n": "6",
+   "title": "ELITEA-0925: create an agent and edit it, regression after the pipeline UX refactor",
+   "ok": true,
+   "at": "110227",
+   "shot": "evidence/j16-6.png",
+   "ms": 23769
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-0927: create an agent from the chat and it joins the chat as a participant",
+   "ok": false,
+   "at": "110250",
+   "shot": "evidence/j16-7.png",
+   "ms": 20221
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the node picker lists the sub-pipeline",
+   "ok": true,
+   "observed": "Create new agent\nCreate new pipeline\nQA5-J16-subpipe-12151628"
+  },
+  {
+   "step": "1",
+   "name": "reply carries the sub-pipeline marker, no checkpointer error",
+   "ok": true,
+   "observed": "Elitea\nThought for 15 secs\n\nRef: QA5-12151628-PIPE\nReply to this request: say hello code QA5T12151628\n\nless than a minute ago"
+  },
+  {
+   "step": "2",
+   "name": "D1: no \"chat_history is not an allowed child variable name\" error",
+   "ok": false,
+   "observed": "This node stops the pipeline from running\ninput_mapping: \"chat_history\" is not an allowed child variable name. P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nRunning\nQA5-J16-parent-12151628\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-1215151",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "D1: Save is enabled",
+   "ok": false,
+   "observed": "save",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "D5: variant A can be saved (dev saves it)",
+   "ok": false,
+   "observed": "save",
+   "defect": "D5"
+  },
+  {
+   "step": "3",
+   "name": "D5: variant C can be saved (dev saves it)",
+   "ok": false,
+   "observed": "save",
+   "defect": "D5"
+  },
+  {
+   "step": "3",
+   "name": "variant B (task only) runs and answers like dev",
+   "ok": false,
+   "observed": "Elitea\nRequest refused\n\nThe execution input is invalid.\n\nDetails for support\nless than a minute ago"
+  },
+  {
+   "step": "4",
+   "name": "D2: T1 (4 tiers) is greyed with the exact nesting tooltip",
+   "ok": false,
+   "observed": {
+    "listed": true,
+    "tooltip": []
+   },
+   "defect": "D2"
+  },
+  {
+   "step": "4",
+   "name": "the 3-tier agent T3 saves with no nesting refusal",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "5",
+   "name": "T1 is listed and selectable once its default is the shallow version",
+   "ok": true,
+   "observed": "Create new agent\nCreate new pipeline\nQA5-J16-T3-12151628\nIn use\nQA5-J16-T1-12151628"
+  },
+  {
+   "step": "5",
+   "name": "D3: the Agent node shows a Version field with v-shallow",
+   "ok": false,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-J16-miss-b-12151628\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-J16-parent-12151628\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "the agent is created and opens",
+   "ok": true,
+   "observed": "QA5-J16-0925-agent-12151628"
+  },
+  {
+   "step": "6",
+   "name": "Toolkit and MCP buttons are enabled",
+   "ok": true,
+   "observed": "toolkit"
+  },
+  {
+   "step": "6",
+   "name": "the edit is saved (description persists after reload)",
+   "ok": true,
+   "observed": "description"
+  },
+  {
+   "step": "7",
+   "name": "D4: the new agent is a participant of the chat (chip with its name, not \"No participants\")",
+   "ok": false,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-J16-miss-b-12151628\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-J16-parent-12151628\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread",
+   "defect": "D4"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D5": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced",
+  "D4": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J16-subagent-12151628": {
+   "kind": "agent",
+   "id": "510",
+   "versions": [
+    {
+     "name": "base",
+     "id": "556"
+    }
+   ]
+  },
+  "QA5-J16-subpipe-12151628": {
+   "kind": "pipeline",
+   "id": "511",
+   "versions": [
+    {
+     "name": "base",
+     "id": "557"
+    }
+   ]
+  },
+  "QA5-J16-T4-12151628": {
+   "kind": "agent",
+   "id": "512",
+   "versions": [
+    {
+     "name": "base",
+     "id": "558"
+    }
+   ]
+  },
+  "QA5-J16-T3-12151628": {
+   "kind": "agent",
+   "id": "513",
+   "versions": [
+    {
+     "name": "base",
+     "id": "559"
+    }
+   ]
+  },
+  "QA5-J16-T2-12151628": {
+   "kind": "agent",
+   "id": "514",
+   "versions": [
+    {
+     "name": "base",
+     "id": "560"
+    }
+   ]
+  },
+  "QA5-J16-T1-12151628": {
+   "kind": "agent",
+   "id": "515",
+   "versions": [
+    {
+     "name": "base",
+     "id": "561"
+    }
+   ]
+  },
+  "QA5-J16-parent-12151628": {
+   "kind": "pipeline",
+   "id": "516",
+   "versions": [
+    {
+     "name": "base",
+     "id": "563"
+    }
+   ]
+  },
+  "QA5-J16-nest-pipe-12151628": {
+   "kind": "pipeline",
+   "id": "517",
+   "versions": [
+    {
+     "name": "base",
+     "id": "564"
+    }
+   ]
+  },
+  "QA5-J16-chathist-12151628": {
+   "kind": "pipeline",
+   "id": "518",
+   "versions": [
+    {
+     "name": "base",
+     "id": "565"
+    }
+   ]
+  },
+  "QA5-J16-miss-a-12151628": {
+   "kind": "pipeline",
+   "id": "519",
+   "versions": [
+    {
+     "name": "base",
+     "id": "566"
+    }
+   ]
+  },
+  "QA5-J16-miss-b-12151628": {
+   "kind": "pipeline",
+   "id": "520",
+   "versions": [
+    {
+     "name": "base",
+     "id": "567"
+    }
+   ]
+  },
+  "QA5-J16-miss-c-12151628": {
+   "kind": "pipeline",
+   "id": "521",
+   "versions": [
+    {
+     "name": "base",
+     "id": "568"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-PIPELINE-016",
+ "slug": "agent-node-regression",
+ "n": 16,
+ "title": "Use an agent inside a pipeline, and create agents and pipelines from chat",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-016-agent-node-regression.md",
+ "assets": [
+  "UJ-PIPELINE-016-0.png",
+  "UJ-PIPELINE-016-1-reply.png",
+  "UJ-PIPELINE-016-1.png",
+  "UJ-PIPELINE-016-2-panel.png",
+  "UJ-PIPELINE-016-2.png",
+  "UJ-PIPELINE-016-3-a-editor.png",
+  "UJ-PIPELINE-016-3-b-reply.png",
+  "UJ-PIPELINE-016-3-c-editor.png",
+  "UJ-PIPELINE-016-3.png",
+  "UJ-PIPELINE-016-4-picker.png",
+  "UJ-PIPELINE-016-4.png",
+  "UJ-PIPELINE-016-5-default.png",
+  "UJ-PIPELINE-016-5-picker.png",
+  "UJ-PIPELINE-016-5-selected.png",
+  "UJ-PIPELINE-016-5.png",
+  "UJ-PIPELINE-016-6-edited.png",
+  "UJ-PIPELINE-016-6-form.png",
+  "UJ-PIPELINE-016-6.png",
+  "UJ-PIPELINE-016-7-saved.png",
+  "UJ-PIPELINE-016-7.png",
+  "UJ-PIPELINE-016-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-0.png",
+  "UJ-PIPELINE-016-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-1-reply.png",
+  "UJ-PIPELINE-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-1.png",
+  "UJ-PIPELINE-016-2-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-2-panel.png",
+  "UJ-PIPELINE-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-2.png",
+  "UJ-PIPELINE-016-3-a-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-3-a-editor.png",
+  "UJ-PIPELINE-016-3-b-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-3-b-reply.png",
+  "UJ-PIPELINE-016-3-c-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-3-c-editor.png",
+  "UJ-PIPELINE-016-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-3.png",
+  "UJ-PIPELINE-016-4-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-4-picker.png",
+  "UJ-PIPELINE-016-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-4.png",
+  "UJ-PIPELINE-016-5-default.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-5-default.png",
+  "UJ-PIPELINE-016-5-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-5-picker.png",
+  "UJ-PIPELINE-016-5-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-5-selected.png",
+  "UJ-PIPELINE-016-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-5.png",
+  "UJ-PIPELINE-016-6-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-6-edited.png",
+  "UJ-PIPELINE-016-6-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-6-form.png",
+  "UJ-PIPELINE-016-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-6.png",
+  "UJ-PIPELINE-016-7-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-7-saved.png",
+  "UJ-PIPELINE-016-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-7.png",
+  "UJ-PIPELINE-016-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-016-FAIL.webm"
+ }
+}
