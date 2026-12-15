@@ -1,7 +1,7 @@
 # toolkit: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-15 (dzianisslava) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-11 (SamvelSimonyan) on
 https://demo.elitea.ai.
 
 ## Layout
@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-TOOLKIT-012   # → evidence/UJ-TOOLKIT-012-<VERDICT>.webm, UJ-TOOLKIT-012-<step>.png, UJ-TOOLKIT-012.json
+   ./run.sh UJ-TOOLKIT-001   # → evidence/UJ-TOOLKIT-001-<VERDICT>.webm, UJ-TOOLKIT-001-<step>.png, UJ-TOOLKIT-001.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
