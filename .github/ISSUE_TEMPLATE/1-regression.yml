@@ -28,7 +28,9 @@ body:
         - chat
         - guardrail
         - index
+        - pipeline
         - skill
+        - toolkit
   - type: dropdown
     id: priority
     attributes:
