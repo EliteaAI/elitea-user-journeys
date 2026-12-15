@@ -109,7 +109,7 @@ async function shot(name, locator) {
 // fetch() inside the logged-in page, so the session cookie authenticates; no token exists anywhere.
 // path is relative to /api/v2 and starts with '/', e.g. `/elitea_core/skills/prompt_lib/${PID}`.
 async function api(method, path, body) {
-  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app`, { timeout: 60000 }).catch(() => {});
+  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/`,   /* base URL: it redirects to /app/; a bare /app answers 404 */ { timeout: 60000 }).catch(() => {});
   let r;
   try {
     r = await page.evaluate(async ([m, p, b]) => {
@@ -178,9 +178,21 @@ async function dismiss() {
     try { if (await loc.first().isVisible()) await loc.first().click({ timeout: 1500 }); } catch {}
   }
 }
+// Start a step from a clean screen: close an open dropdown/menu/dialog (Escape), then the notices dismiss() knows, and
+// the tips/new-model popups by role, never by coordinates. Opt-in: call it first when a leftover popup blocked clicks.
+// It only presses buttons named Got it / Dismiss / Skip / Not now / Maybe later, never Close/Cancel/Delete/OK of a real dialog.
+async function resetUi() {
+  await page.keyboard.press('Escape').catch(() => {});
+  await dismiss();
+  for (const name of [/^(got it|dismiss|skip|not now|maybe later)$/i]) {
+    for (const d of await page.getByRole('dialog').all().catch(() => [])) {
+      try { const b = d.getByRole('button', { name }).first(); if (await b.isVisible()) await b.click({ timeout: 1500 }); } catch {}
+    }
+  }
+}
 // The new app keeps the selected project in storage (el.project.id), not in the URL.
 async function ensureProject() {
-  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app`, { timeout: 60000 });
+  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/`,   /* base URL: it redirects to /app/; a bare /app answers 404 */ { timeout: 60000 });
   const cur = await page.evaluate(() => sessionStorage.getItem('el.project.id') || localStorage.getItem('el.project.id')).catch(() => null);
   if (cur === String(PID)) return;
   await page.evaluate(id => { for (const s of [sessionStorage, localStorage]) { s.setItem('el.project.id', id); if (!s.getItem('el.project.name')) s.setItem('el.project.name', `Project ${id}`); } }, String(PID));

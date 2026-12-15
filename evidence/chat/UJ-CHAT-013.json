@@ -1,0 +1,192 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-013-copy-formats.js",
+ "run": "12151308",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup: none (the chat is the journey)",
+   "ok": true,
+   "at": "130846",
+   "shot": "evidence/j1-0.png",
+   "ms": 4868
+  },
+  {
+   "n": "1",
+   "title": "New chat; ask for a heading, two bullets and a Ref line",
+   "ok": true,
+   "at": "130851",
+   "shot": "evidence/j1-1.png",
+   "ms": 15587
+  },
+  {
+   "n": "2",
+   "title": "My message offers Copy markdown and Copy text",
+   "ok": false,
+   "at": "130906",
+   "loc": [
+    "userItem",
+    "copyMd",
+    "copyText"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 6008
+  },
+  {
+   "n": "3",
+   "title": "Copy my message: a toast and my text on the clipboard",
+   "ok": false,
+   "at": "130912",
+   "loc": [
+    "userItem",
+    "copyMd",
+    "toast"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 6819
+  },
+  {
+   "n": "4",
+   "title": "Reply: Copy markdown puts the markdown on the clipboard",
+   "ok": false,
+   "at": "130919",
+   "loc": [
+    "replyItem",
+    "copyMd",
+    "toast"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 6871
+  },
+  {
+   "n": "5",
+   "title": "Reply: Copy text puts plain text on the clipboard",
+   "ok": false,
+   "at": "130926",
+   "loc": [
+    "replyItem",
+    "copyText"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 5903
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the reply ends with its marker",
+   "ok": true,
+   "observed": "Sea\nTide\nFoam\n\nRef: QA5-C13A-12151308"
+  },
+  {
+   "step": "2",
+   "name": "my message has a Copy markdown button",
+   "ok": false,
+   "observed": "copy buttons: md/any 1, text 0",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "my message has a Copy text button",
+   "ok": false,
+   "observed": "copy text buttons: 0",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the clipboard holds my message text",
+   "ok": true,
+   "observed": "Reply with a markdown heading \"## Sea\", then a bullet list with exactly two items, then a final line that is exactly: Ref: QA5-C13A-12151308"
+  },
+  {
+   "step": "3",
+   "name": "a \"copied\" toast is shown",
+   "ok": false,
+   "observed": "false",
+   "defect": "D2"
+  },
+  {
+   "step": "4",
+   "name": "the clipboard holds the reply as markdown (heading, bullets, marker)",
+   "ok": true,
+   "observed": "## Sea\n\n- Tide\n- Foam\n\nRef: QA5-C13A-12151308"
+  },
+  {
+   "step": "4",
+   "name": "a \"copied\" toast is shown",
+   "ok": false,
+   "observed": "false",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "the reply has a Copy text button",
+   "ok": false,
+   "observed": "copy text buttons: 0",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the clipboard holds plain text: marker, no heading or bullet markup",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-013",
+ "slug": "copy-formats",
+ "n": 1,
+ "title": "Copy a message in the format I need",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/chat/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-15T13:16Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-013-copy-formats.md",
+ "assets": [
+  "UJ-CHAT-013-0.png",
+  "UJ-CHAT-013-1.png",
+  "UJ-CHAT-013-2-actions.png",
+  "UJ-CHAT-013-2.png",
+  "UJ-CHAT-013-3-toast.png",
+  "UJ-CHAT-013-3.png",
+  "UJ-CHAT-013-4-copied.png",
+  "UJ-CHAT-013-4.png",
+  "UJ-CHAT-013-5-copied.png",
+  "UJ-CHAT-013-5.png",
+  "UJ-CHAT-013-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-0.png",
+  "UJ-CHAT-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-1.png",
+  "UJ-CHAT-013-2-actions.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-2-actions.png",
+  "UJ-CHAT-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-2.png",
+  "UJ-CHAT-013-3-toast.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-3-toast.png",
+  "UJ-CHAT-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-3.png",
+  "UJ-CHAT-013-4-copied.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-4-copied.png",
+  "UJ-CHAT-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-4.png",
+  "UJ-CHAT-013-5-copied.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-5-copied.png",
+  "UJ-CHAT-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-5.png",
+  "UJ-CHAT-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-013-KNOWN.webm"
+ }
+}
