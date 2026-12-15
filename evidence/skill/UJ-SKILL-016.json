@@ -2,7 +2,7 @@
  "spec": "specs/skill/journeys/UJ-SKILL-016-many-skills.js",
  "run": "12141736",
  "base": "https://demo.elitea.ai",
- "project": "33",
+ "project": "<RUN_PID>",
  "ok": false,
  "steps": [
   {

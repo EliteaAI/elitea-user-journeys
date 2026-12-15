@@ -28,6 +28,7 @@ Priority **2** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-SKILL-016 evidence](../../evidence/skill/UJ-SKILL-016.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/skill.md) |
 
+The old app works end to end, but not as its TMS says: Add to Agent attaches **one skill to several agents**
 (not many skills to one agent, 4148) and reports the full agent in a warning toast; the 6-skill message is refused
 whole with an error card (4153 lists three possible behaviours) ([j16-8-toast.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/old-j16-8-toast.png), [j16-11-six.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/old-j16-11-six.png)).
 
@@ -56,6 +57,32 @@ whole with an error card (4153 lists three possible behaviours) ([j16-8-toast.pn
 | 20 | Control: the same 5 in the agent's own chat panel | (dev: same result as step 19, in Chat) | reply has the 5 markers | [j16-20.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-20.png) |
 | 21 | New message with 6 `~` skills (01–06) | error card **"This message references 6 skills with ~skill-name. Maximum allowed is 5 per message."** + `SKILL_INVOCATION_LIMIT`; no skill runs, no marker ([j16-11-six.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/old-j16-11-six.png)) | the same error, no marker | [j16-21.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-21.png) |
 
+#### J16 — TMS cases checked (dev = source of truth)
+14 cases run in this round: 3 same, 9 differ, 2 partly run, 0 blocked by an existing issue. ELITEA-3822, 3823 and 3824 are merged-regression copies of 4131, 4132 and 4133. The four bugs were closed after this run (elitea-platform PR #3735); the fix was not re-tested on demo.
+
+| TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
+|---|---|---|---|---|---|
+| ELITEA-4150 | Counter as skills are added and removed (steps 1–5, 7) | WORKS | SAME | 0/50 → 1 → 5 → 3 → 8 → 10, kept after a reload, on both. NG removes a skill with no "Remove skill?" dialog (see notes) | none |
+| ELITEA-4131 | Attach exactly 50 (steps 8–9, 17) | WORKS | SAME | 50/50, 50 skills listed, kept after a reload. Skills 1–49 were attached over the API | none |
+| ELITEA-4132 | + Skill disabled at the limit (steps 10, 18) | WORKS | DIFFERS | + Skill is disabled at 50/50, but Skills → Public → **Use this skill in an agent** still attaches a 51st skill (`51/50 skills added.`). A click on the disabled button was not tried | [#3710](https://github.com/elitea-ng/elitea-platform/issues/3710) |
+| ELITEA-4133 | Tooltip on the disabled + Skill (step 11) | WORKS | DIFFERS | No tooltip on hover | [#3713](https://github.com/elitea-ng/elitea-platform/issues/3713) |
+| ELITEA-1790 | Limit enforced, counter 0/max → max/max (steps 1, 9–10, 18) | WORKS | DIFFERS | No tooltip; the limit holds on + Skill but not on Use this skill in an agent. That the limit is read from the server was not observed on either app (both use 50) | [#3713](https://github.com/elitea-ng/elitea-platform/issues/3713), [#3710](https://github.com/elitea-ng/elitea-platform/issues/3710) |
+| ELITEA-4159 | Remove one at the limit, add one back (steps 15–16) | TMS OUTDATED: the case needs an admin limit of 10; at 50 dev gives 49/50 enabled → 50/50 disabled | PARTLY RUN | 50 → 49 (enabled) → 50 (disabled), as on dev. The 10-skill limit of the case was not set up | none |
+| ELITEA-4142 | Search box appears above 8 attached (steps 5–6) | WORKS | DIFFERS | No search box at 9 or at 50 skills | [#3712](https://github.com/elitea-ng/elitea-platform/issues/3712) |
+| ELITEA-4143 | Search by name, case-insensitive, counter unchanged (step 12) | WORKS | DIFFERS | Cannot run: no search box | [#3712](https://github.com/elitea-ng/elitea-platform/issues/3712) |
+| ELITEA-4144 | Search by description (step 13) | WORKS | DIFFERS | Cannot run: no search box | [#3712](https://github.com/elitea-ng/elitea-platform/issues/3712) |
+| ELITEA-4145 | Empty state of the search (step 14) | WORKS | DIFFERS | Cannot run: no search box | [#3712](https://github.com/elitea-ng/elitea-platform/issues/3712) |
+| ELITEA-4149 | Editor responsive with 50 skills (step 17) | WORKS | PARTLY RUN | Load and reload with 50 skills under 3 s, as on dev. Search speed not measured (no search box); scroll and save not checked | none |
+| ELITEA-4148 | Attach from the skill catalog respects the limit (step 18) | TMS OUTDATED: Discover → Add to Agent adds one skill to several agents; a full agent is refused in a toast "(skill limit reached)" | DIFFERS | Use this skill in an agent attaches a 51st skill to a full agent with no message | [#3710](https://github.com/elitea-ng/elitea-platform/issues/3710) |
+| ELITEA-4134 | 5 `~` skills in one message (steps 19–20) | WORKS | SAME | All 5 skills ran in Chats and in the agent's chat panel. By hand, Chats with this agent failed 2 of 3 times (see notes) | none |
+| ELITEA-4153 | 6 `~` skills in one message (step 21) | TMS OUTDATED: the case allows three outcomes; dev refuses the whole message with an error card (`SKILL_INVOCATION_LIMIT`) | DIFFERS | No error; only some of the 6 skills run | [#3711](https://github.com/elitea-ng/elitea-platform/issues/3711) |
+
+#### J16 — Extra features in NG and notes (not defects)
+- NG removes an attached skill at once; dev first asks "Remove skill?". Not filed.
+- NG attaches a catalog skill from Skills → Public → **Use this skill in an agent**, one agent at a time; dev's Discover → **Add to Agent** picks several agents in one go.
+- With 50 skills, a chat in Chats with this agent twice answered as "Elitea" with "skills not available in this session" (2 of 3 tries by hand); the recorded run and the agent's own chat panel always ran all 5 skills. The same agent with 12 skills answered in Chats every time. Not filed: not reproduced by the spec.
+- Step 20 repeats step 19 in the agent's own chat panel, so a failure in step 19 points at the Chats path, not at the skills. Step 21 runs in a cleared panel, so no earlier turn feeds the reply.
+
 Docs vs observed:
 - old TMS 4148 says bulk attach of many skills to one agent with a "slots remaining" indicator; old app does one skill →
   several agents, and reports a full agent as `(skill limit reached)` in the toast.
@@ -64,8 +91,3 @@ Docs vs observed:
   apps show and enforce 50 (old `DEFAULT_MAX_SKILLS_PER_AGENT = 50`, `elitea_core/utils/skill_utils.py:47`; new
   `MAX_SKILLS_PER_AGENT = 50`, `agentSkillsApi.ts:152`).
 - TMS 4131 expects "50/50" or "50 of 50"; old app says `50/50 skills added.`
-
-Control run for J16: step 20 sends step 19's message in the agent's own chat panel. If it works there, step 19's failure
-is about the Chats path with this agent, not the skills. For D2 a second control was run by hand: the same agent cut to
-12 skills (API detach) answers the same `~` message in Chats (`notes/ng-chats-full12.png`), so the cause is the number of
-skills. Step 21 runs in a cleared panel, so no earlier turn feeds the reply.
