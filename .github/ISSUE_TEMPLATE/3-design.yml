@@ -1,5 +1,5 @@
 name: Design — new journeys for a feature
-description: Investigate a feature, propose journeys, then document them on the old app and verify them on Elitea NG.
+description: Craft new journeys for a feature — walked on the old app (dev) first, then replicated on Elitea NG (demo) with a spec, and added to MAPPING.md.
 title: "[Design] "
 labels: ["type:design"]
 body:
@@ -7,8 +7,12 @@ body:
     attributes:
       value: |
         This runs in two steps. First the journeys are proposed in a comment here; nothing is built until someone
-        approves or edits that proposal in this thread. Then the journeys are walked on the old app, verified on NG,
-        and published as a pull request for the area owner.
+        approves or edits that proposal in this thread. Then:
+        1. **dev (old app) first** — the source of truth: each journey is walked, clarified and improved there, with
+           no spec;
+        2. **demo (Elitea NG)** — the journey is replicated and its spec written and run;
+        3. **publish** — a pull request for the area owner adds the journeys and their `MAPPING.md` rows with the
+           NG verdict.
   - type: input
     id: feature
     attributes:
@@ -41,6 +45,15 @@ body:
       description: What matters most, what to leave out, user roles to cover.
     validations:
       required: true
+  - type: dropdown
+    id: file_bugs
+    attributes:
+      label: File NG bugs
+      description: '"yes" files each confirmed defect in elitea-ng/elitea-platform (duplicates are linked, not filed again). "no" lists them in the report for a bugs task.'
+      options:
+        - "no"
+        - "yes"
+      default: 0
   - type: textarea
     id: tms
     attributes:
