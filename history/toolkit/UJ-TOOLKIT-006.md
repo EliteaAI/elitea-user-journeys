@@ -6,4 +6,4 @@ Journey: [UJ-TOOLKIT-006](../../journeys/toolkit/UJ-TOOLKIT-006-sensitive-writes
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 09:21 UTC | round | SamvelSimonyan | demo.elitea.ai 16 | … | `12141312` | KNOWN | KNOWN (D3) | D3 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
+| 2026-12-14 09:21 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141312` | KNOWN | KNOWN (D3) | D3 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

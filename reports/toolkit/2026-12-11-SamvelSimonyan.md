@@ -25,6 +25,7 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 | J8 | UJ-TOOLKIT-008 Find answers in the indexed data, from tools and from an agent | **KNOWN** (D6) | mostly: Search Index on the Run tab finds alpha's v2 marker and gamma.txt on the all-files index and never returns gamma.txt from the `*.md` index; an agent with only the search tools quotes the marker in chat; Delete (with name confirmation) removes one index and keeps the other. **But** Stepback Search Index and Stepback Summary Index can't run from the Run tab: "needs the agent's chat model, which this run does not bind" (D6, #3401 closed but its fix is not on demo) | `KNOWN` · `evidence/j8-KNOWN.webm` |
 | J9 | UJ-TOOLKIT-009 Notice and fix a broken credential | **KNOWN** (D7) | mostly: the toolkit page warns that the credential failed its check ("You can still save this toolkit"), the credential row is marked invalid with Open in new tab and Reload, Save is never blocked, and after the fix Reload clears both warnings without a page reload. **But** the agent's toolkit card shows no warning at all: the agent version validator answers `valid: true` for a toolkit whose credential fails (D7); the old app shows ⚠ and "Authentication failed: Invalid credentials" on the card | `KNOWN` · `evidence/j9-KNOWN.webm` |
 | J10 | UJ-TOOLKIT-010 Automate with a toolkit in a pipeline | **PASS** | yes: a toolkit attached from the pipeline's TOOLS, a toolkit node with `read_file` and File Path mapped from the state variable `file_path`; the chat run replies with `Marker: QA5-TK-4101`; switching the node's tool drops the old mapping and switching back does not restore the variable, as in the old app | `PASS` · `evidence/j10-PASS.webm` |
+| J11 | UJ-TOOLKIT-011 Basic sweep of other toolkit types | **PASS** | yes: Artifact file tools work in the Test pane (read tools) and in agent chat (create, read, append, edit; delete asks for approval as a sensitive action); Jira lists projects and searches JQL; Confluence searches pages; ADO Boards, Wiki and Repos answer with real data, and an agent answers from ADO in chat; each type's page opens. Memory is not configured on demo (documented) | `PASS` · `evidence/j11-PASS.webm` |
 
 ## Evidence per journey
 
@@ -124,6 +125,18 @@ Filed: D1 → elitea-ng/elitea-platform#3680 (P3), D2 → #3684 (P2), D3 → #36
 - Step 4 → Tool `list_branches_in_repo`: no File Path mapping; back to `read_file`: INPUT MAPPING (REQUIRED 1) without the old variable, same as the old app (`evidence/j10-4-tool-changed.png`, `evidence/j10-4-back.png`). Not saved.
 - Attempts: 5 runs. Try 1 FAIL: the toolkit was attached with the API PATCH `entity_type: 'pipeline'`; the run answered "Node … uses the … toolkit, which is not attached to this pipeline" (same text as the closed #3349). Attached from the pipeline's TOOLS instead, the run works: the UI stores `entity_type 'agent'` (`notes/diag-pipe.json`). Try 2 FAIL: the old YAML node id `Read marker` is refused by the new editor ("not a legal node id … a space is not") → `Read_marker`. Tries 3–4 FAIL (spec: wrong second tool, collapsed mapping text). Try 5 PASS.
 
+**J11. UJ-TOOLKIT-011 Basic sweep of other toolkit types** — spec `specs/j11-basic-sweep.js`, run `12151156` → `PASS` (17/17 checks), video `evidence/j11-PASS.webm`, result `evidence/j11.json`. Added 2026-12-15 on request.
+- Step 1 → Artifact Test pane lists the 8 selected tools; Read file on a file uploaded to the bucket returns it with the marker (`evidence/j11-1-read.png`). Create file in the Test pane answers "changes data, and this route only runs read-only tools" (same as the J6 note).
+- Step 2 → grep_file, list_files, get_file_metadata answer with the file.
+- Step 3 → an agent with the Artifact toolkit creates `chat-qa5-sweep.txt`, quotes it, appends a line and edits it (read back over the API: both changes); "Delete the file" shows **Sensitive Action Authorization Required** with Authorize / Block (`evidence/j11-3-chat.png`, `evidence/j11-3-delete.png`).
+- Step 4 → Jira `list_projects` (4 projects) and `search_using_jql` on one project return data.
+- Step 5 → Confluence `search_by_title` / `site_search` return pages of space SD.
+- Step 6 → ADO Boards `search_work_items` (456, 455, 454), ADO Wiki `get_wiki` (`Samvel_Simonyan.wiki`), ADO Repos (`toolkit-test`): 69 branches incl. `main`, README.md read. Also `notes/diag-ado-chat.json`: an agent with ADO Boards + Repos lists the 3 newest work items and quotes README in chat.
+- Step 7 → Memory: "Memory needs an embedding model configured by the operator (worker.runtime.memoryEmbeddingModel)": not configured on demo (`memory_toolkit.mdx` says so). Info only.
+- Step 8 → the Jira, Confluence, ADO Boards, ADO Wiki and Memory toolkit pages open with the form and Test pane.
+- Setup found on the way: the old `n12_*` ADO / Jira credentials in project 16 point to secrets that no longer exist (3 secrets left in the project), so their token field is empty and the check fails (ADO "provider answered 302", Jira "Authentication failed"). New credentials from project secrets: `qa5-tk-ado-cred` (secret `qa5_tk_ado_token`), `qa5-tk-jira-cred` (secret `qa5_tk_atlassian_key`); both pass Test connection. ADO Repos `read_file` needs `branch` (required in its schema); without it the answer is only "The toolkit operation failed." — no reason given.
+- Attempts: 7 runs. 12151017 FAIL (stale ADO credential, Test-pane writes refused by design, Memory not configured: spec adjusted). 12151108/12151116 FAIL (spec: ADO Repos read_file without `branch`; a result-text check that matched "error" in a branch name). 12151125 PASS but still with the stale Jira credential (its tool answered `ok: true` with "Authentication failed"; spec check tightened). 12151146 FAIL (spec: the Jira key lookup missed, an unbounded JQL is refused). 12151156 PASS (17/17 checks).
+
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
@@ -138,6 +151,9 @@ Severity: High = a journey's core value is blocked with no workaround · Medium 
 a documented rule is not enforced · Low = friction, cosmetic, recoverable · a11y · Info = observation, no change asked.
 | D6 (#3401, fix not deployed) | Medium | J8 · **Stepback Search Index** and **Stepback Summary Index** can't run from an index's Run tab: "needs the agent's chat model, which this run does not bind; call it from an agent conversation, or use search_index", although the tab has a model selected. #3401 is closed (fix bf7ebf652, 2026-12-09) and the release note says they now run with the tab's model; origin/main answers "needs a chat model, and this run has none: select a model …" (`elitea-worker-rust/src/indexing/tools.rs:508`), so demo still runs the older worker. Not filed again; commented on #3401. | `evidence/j8-3-all.png`, `evidence/j8-4-all.png`, `old/j8-2-stepback-result.png` |
 | D7 ([#3721](https://github.com/elitea-ng/elitea-platform/issues/3721)) | Medium | J9 · A toolkit whose credential fails its connection check shows **no warning on the agent's toolkit card**. The agent version validator (`GET /elitea_core/version_validator/prompt_lib/{project}/{agent}/{version}`) answers 200 `{"valid": true}`, so `ToolValidationBanner` has nothing to show. The old app answers 400 with `__connection_errors__` and the card shows ⚠ + "Authentication failed: Invalid credentials". Cause: the Go `VersionValidator` only checks that the version exists (`services/elitea-main/internal/api/v2/eliteacore/handler.go:2389-2402`, origin/main `b1d2ecc10`). The toolkit page itself warns correctly. Users find the broken toolkit only when a chat fails. | `evidence/j9-3-card.png`, `old/j9-4-agent-card.png`, step 3 of `evidence/j9.json` |
+| D8 ([#3776](https://github.com/elitea-ng/elitea-platform/issues/3776)) | Medium | Found after the round (agent 55) · The agent's **+ Toolkit** list offers toolkits that are already attached and hides others that are not. The "already attached" set uses the attachment row `id` instead of `tool_id` (`useToolMenuEntityDetail.ts`, `useFilterAddedItems.ts`; same mix-up as #3390). On demo the card's open button also opens the attachment id (#3390, fixed on main by #3429, not deployed). Fix ready locally (commit `36cf7794d`, `bugs/d8-fix.patch`), PR pending access. | `bugs/d8-body.md` |
+| D9 ([#3777](https://github.com/elitea-ng/elitea-platform/issues/3777)) | Medium | Found after the round · Toolkit **Save stays active** with a name over 32 characters. New Toolkit saves it (toolkit 116, 40 chars, POST 201). Edit: the click does nothing. Cause: `CreateToolkit.tsx` passes no `onValidationStateChange`; `useToolkitSaveControls` has `canSave: isDirty`. Server limit is 128. | `bugs/d9-body.md`, `evidence/diag-two-same-*.png` |
+| D10 ([#3778](https://github.com/elitea-ng/elitea-platform/issues/3778)) | Medium | Found after the round · Credentials page **Load more replaces** the 20 shown cards with the next 20 instead of appending: the list never grows, earlier credentials vanish (114 in project 16). Cause: `CredentialsList.tsx` keeps one `page` and renders only its rows. | `bugs/d10-body.md` |
 
 ## Repro
 
@@ -157,6 +173,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 | 8 | `specs/j8-index-search.js` | 0–6 | J7 branch + an embedding model + a chat model | D6 (steps 3–4) | `12141800` `KNOWN` |
 | 9 | `specs/j9-broken-credential.js` | 0–5 | J1 vars; the secret `qa5_tk_missing_secret` must **not** exist | D7 (step 3) | `12141639` `KNOWN` |
 | 10 | `specs/j10-pipeline-toolkit.js` | 0–4 | J1 vars + a chat model | — | `12141758` `PASS` |
+| 11 | `specs/j11-basic-sweep.js` | 0–8 | credentials `qa5-tk-conf-cred`, `qa5-tk-jira-cred`, `qa5-tk-ado-cred` (project secrets `qa5_tk_atlassian_key`, `qa5_tk_ado_token`), a tool-calling chat model | — | `12151156` `PASS` |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -178,6 +195,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 ## Test data left on https://demo.elitea.ai project 16
 
 - Project secret `qa5_tk_atlassian_key` (the Atlassian key from the QA's `.env`) and credential `qa5-tk-conf-cred` (id 110, Confluence, space SD): J6 preconditions. Credential `qa5-tk-cred-check` (id 118). Per Samvel (2026-12-14) everything is test data; leftovers from aborted runs are not removed.
+- Project secrets `qa5_tk_ado_token` (ADO PAT from the QA's `.env`) and credentials `qa5-tk-ado-cred` (155), `qa5-tk-jira-cred` (156): J11. J11 runs keep their bucket `qa5tkb-*`, toolkits (Artifact, Jira, Confluence, ADO Boards/Wiki/Repos, Memory) and agent.
 - Project secret `qa5_tk_github_token` (GitHub token from the QA's `.env`; the precondition for J1 and the later journeys).
 - GitHub `SPEC_VARS.REPO` (private), file `qa5-tk/marker.md` on `main` (`Marker: QA5-TK-4101`).
 - GitHub branch `qa5-tk-j7` of the same repo with `qa5-tk-idx/alpha.md|beta.md|gamma.txt` (J7). J7 runs keep their toolkit, credential, editor toolkit, agent and 2 indexes (last run: toolkit 90, credential 124).
@@ -188,7 +206,7 @@ KNOWN (only defect-tagged checks failed: `known Dn: reproduced`) · FAIL · ENV 
 - dev.elitea.ai project 13: toolkit `qa5-tk-j7-old` (id 555, GitHub + `elitea-pgvector`) with index `qa5oldall` (J7 walk); J8 walk turned on its stepback tools.
 - dev.elitea.ai project 13: pipeline `qa5-tk-j10-old` (486) unchanged (J10 tool-change check discarded). Toolkit `qa5-tk-j4-old` (made from the chat), toolkit `qa5-tk-j5-old` (557) and agent `qa5-tk-j5-old-ag` (485). J9 walk: credential `qa5-tk-cred-bad-old` (198, left pointing to the missing secret) and toolkit `qa5-tk-j9-old` (558, attached to agent 485).
 
-Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3), #3703 (D4), #3704 (D5), #3721 (D7); D6 is #3401 (closed, fix not on demo, comment added); type Bug and labels for the owners.
+Filed in elitea-ng/elitea-platform: #3680 (D1), #3684 (D2), #3694 (D3), #3703 (D4), #3704 (D5), #3721 (D7), #3776 (D8), #3777 (D9), #3778 (D10); D6 is #3401 (closed, fix not on demo, comment added); type Bug and labels for the owners.
 
 ## Skill feedback
 

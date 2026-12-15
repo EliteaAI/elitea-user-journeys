@@ -1,6 +1,6 @@
 # UJ-AGENT-003 — Prove quality: evaluate the agent and read the run's analytics: latest run
 
-**KNOWN** · run `12092219` · published 2026-12-09 20:40 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
+**KNOWN** · run `12092219` · published 2026-12-09 20:40 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md) · spec: [UJ-AGENT-003-evaluate-analytics.js](../../specs/agent/journeys/UJ-AGENT-003-evaluate-analytics.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-003.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

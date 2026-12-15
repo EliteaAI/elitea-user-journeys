@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-005 — Give least privilege: tool groups, search, save; the agent can't use a tool that is off: latest run
 
-**Corresponds to Old app** · run `12141535` · published 2026-12-14 11:37 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12141535` · published 2026-12-14 11:37 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-TOOLKIT-005](../../journeys/toolkit/UJ-TOOLKIT-005-least-privilege.md) · spec: [UJ-TOOLKIT-005-least-privilege.js](../../specs/toolkit/journeys/UJ-TOOLKIT-005-least-privilege.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-005.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

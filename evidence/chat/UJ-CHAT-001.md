@@ -1,6 +1,6 @@
 # UJ-CHAT-001 — Ask a model and keep talking: latest run
 
-**KNOWN** · run `12101617` · published 2026-12-10 12:34 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**KNOWN** · run `12101617` · published 2026-12-10 12:34 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-001](../../journeys/chat/UJ-CHAT-001-keep-talking-to-a-model.md) · spec: [UJ-CHAT-001-keep-talking-to-a-model.js](../../specs/chat/journeys/UJ-CHAT-001-keep-talking-to-a-model.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-001.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

@@ -1,6 +1,6 @@
 # UJ-AGENT-008 — Improve with AI: let AI rewrite the instructions, keep what you want, see every runtime follow the saved text: latest run
 
-**Corresponds to Old app** · run `12100910` · published 2026-12-10 06:23 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12100910` · published 2026-12-10 06:23 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-008](../../journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.md) · spec: [UJ-AGENT-008-edit-with-ai-runtime.js](../../specs/agent/journeys/UJ-AGENT-008-edit-with-ai-runtime.js) · report: [2026-12-10-AksanaBakovets.md](../../reports/agent/2026-12-10-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-008.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

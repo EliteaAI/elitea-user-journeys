@@ -6,4 +6,4 @@ Journey: [UJ-PIPELINE-003](../../journeys/pipeline/UJ-PIPELINE-003-router-decisi
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 15:10 UTC | round | bhargavipatel22 | demo.elitea.ai 20 | demo.elitea.ai (version not shown in the UI) | `12091625` | Corresponds to Old app | PARTIAL (PASS with 1 defect) | — | [report](../../reports/pipeline/2026-12-09-bhargavipatel22.md) |
+| 2026-12-10 15:10 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12091625` | Corresponds to Old app | PARTIAL (PASS with 1 defect) | — | [report](../../reports/pipeline/2026-12-09-bhargavipatel22.md) |

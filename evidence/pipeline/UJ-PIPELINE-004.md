@@ -1,6 +1,6 @@
 # UJ-PIPELINE-004 — Pause for a human: HITL approve / edit / reject: latest run
 
-**Corresponds to Old app** · run `12091949` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL (PASS with 1 Low defect)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12091949` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL (PASS with 1 Low defect)** · old app **WORKS** · priority 1
 
 Journey: [UJ-PIPELINE-004](../../journeys/pipeline/UJ-PIPELINE-004-hitl-approve-edit-reject.md) · spec: [UJ-PIPELINE-004-hitl-approve-edit-reject.js](../../specs/pipeline/journeys/UJ-PIPELINE-004-hitl-approve-edit-reject.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-004.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-009 — Several sensitive calls in one turn are asked one after another, and the chat input stays locked while a card is open: latest run
 
-**KNOWN** · run `12101221` · published 2026-12-10 09:41 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **KNOWN (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason)** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12101221` · published 2026-12-10 09:41 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **KNOWN (run 12101221; only D10 failed; first run 12101217 FAIL for a spec reason)** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-GUARDRAIL-009](../../journeys/guardrail/UJ-GUARDRAIL-009-several-sensitive-tools.md) · spec: [UJ-GUARDRAIL-009-several-sensitive-tools.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-009-several-sensitive-tools.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-009.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

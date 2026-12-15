@@ -1,6 +1,6 @@
 # UJ-CHAT-012 — Make an image and a file in chat: latest run
 
-**KNOWN** · run `12150120` · published 2026-12-14 21:35 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **FAIL** · old app **WORKS** · priority 1
+**KNOWN** · run `12150120` · published 2026-12-14 21:35 UTC · marara-h · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) · spec: [UJ-CHAT-012-image-and-file-in-chat.js](../../specs/chat/journeys/UJ-CHAT-012-image-and-file-in-chat.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-012.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 
