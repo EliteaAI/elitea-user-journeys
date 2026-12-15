@@ -14,7 +14,7 @@
 //   1 ELITEA-2026  2 ELITEA-2027  3 ELITEA-2028  4 ELITEA-2029  5 ELITEA-0860  6 ELITEA-2067
 //   7 ELITEA-2068  8 ELITEA-2047  9 ELITEA-0825  10 ELITEA-4716  11 ELITEA-4717
 // Not run / not in the spec: none (all 11 ran on NG). Not asserted on purpose: YAML key order and quoting, the
-//   toggle label "YAML" vs "Yaml", NG's pre-seeded starter node, NG-only node types (user-call rows 11-16).
+//   toggle label "YAML" vs "Yaml", NG's pre-seeded starter node, NG-only node types.
 // Known (filed in elitea-ng/elitea-platform 2026-12-15):
 //   D1 = #3780  a pipeline with a Code node is refused at run ("Configuration type is not supported")
 //   D2 = #3781  Continue after a static interrupt is refused
@@ -23,7 +23,7 @@
 //   D5 = #3785  invalid node YAML: no "Invalid node YAML" dialog, other messages, Save enabled, no Ctrl+H
 //   D6 = #3785  Copy YAML shows no "copied" notice
 //   D7 = #3790  Save enabled on a clean pipeline (also journey 8)
-//   D8 = #3785 (user-call row 9)  no `structured_output: false` line in the YAML
+//   D8 = #3785  no `structured_output: false` line in the YAML
 //   Node ids with spaces (TMS "Code 1" / "Printer 1" / "LLM main") are #2930 (closed, still reproduces): the spec uses
 //   underscore ids, so it does not assert it.
 // Evidence: evidence/j9-<VERDICT>.webm (whole journey) · evidence/j9-<step>.png (one per step) · evidence/j9.json

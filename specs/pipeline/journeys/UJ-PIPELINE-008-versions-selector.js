@@ -21,8 +21,8 @@
 //           D3 = elitea-ng/elitea-platform#900 (closed, reproduces): rows read "<name> – DD.MM.YYYY", the base row has no
 //                date or creator, the search placeholder is "Search versions"
 //           D4 = elitea-ng/elitea-platform#917 (closed, reproduces): the selectors of Agents, Pipelines and Skills differ in width
-//           U1 = #3789 (user-call row 3): the "VERSION:" label before the selector is missing
-//           U2 = minor difference, no bug (QA decision): the delete dialog asks to type the version name (dev: plain confirm)
+//           U1 = #3789: the "VERSION:" label before the selector is missing
+//           U2 = minor difference, not raised as a bug: the delete dialog asks to type the version name (dev: plain confirm)
 // Evidence: evidence/j8-<VERDICT>.webm (whole journey) · evidence/j8-<step>.png (one per step) · evidence/j8.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = plan steps, every expect() reads the UI (text, control, row);

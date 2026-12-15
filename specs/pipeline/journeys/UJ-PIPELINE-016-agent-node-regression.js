@@ -11,7 +11,7 @@
 // Known:    D1 = #3550 (closed, reproduces) chat_history blocks Save · D2 = #3542 / #3541 (closed, reproduce) 4-tier agent not greyed
 //           with tooltip, picker lists only attached tools · D3 = #3789 Agent node has no Version field
 //           D4 = #3395 (closed, reproduces) agent/pipeline created from the chat does not become a participant
-//           D5 (user-call row 46, QA: dropped, not a bug) missing input_mapping: dev saves it and the run errors, NG blocks Save
+//           D5 (minor difference, not raised as a bug) missing input_mapping: dev saves it and the run errors, NG blocks Save
 // Evidence: evidence/j16-<VERDICT>.webm · evidence/j16-<step>.png · evidence/j16.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = plan cases, every expect() reads the UI; a known defect is asserted

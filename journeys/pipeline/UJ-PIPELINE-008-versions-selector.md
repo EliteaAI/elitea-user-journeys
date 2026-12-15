@@ -35,8 +35,8 @@ Cases in plan: 14 · Run: 14 · Same: 6 · Differs: 8 · Blocked: 0 · Not run: 
 |---|---|---|---|---|---|
 | ELITEA-0812 | Save as new version redirects to the new version | WORKS | SAME | none | none |
 | ELITEA-2002 | Create pipeline version, switch back and forth | WORKS | SAME | none | none |
-| ELITEA-2003 | Delete pipeline version | TMS OUTDATED: menu is ⋮ → VERSION → Delete, plain confirm dialog | DIFFERS | Delete sits in the version list as "Delete version" and the dialog asks to type the version name; function same (version removed, base shown) | difference noted, not a bug (QA) (user-call 1) |
-| ELITEA-2063 | Version dropdown and switch | WORKS | SAME | "VERSION:" label missing in NG (cosmetic) | [#3789](https://github.com/elitea-ng/elitea-platform/issues/3789) (user-call 3) |
+| ELITEA-2003 | Delete pipeline version | TMS OUTDATED: menu is ⋮ → VERSION → Delete, plain confirm dialog | DIFFERS | Delete sits in the version list as "Delete version" and the dialog asks to type the version name; function same (version removed, base shown) | Minor difference, not raised as a bug |
+| ELITEA-2063 | Version dropdown and switch | WORKS | SAME | "VERSION:" label missing in NG (cosmetic) | [#3789](https://github.com/elitea-ng/elitea-platform/issues/3789) |
 | ELITEA-3274 | Selector opens and lists all versions, no console errors | WORKS | SAME | none | none |
 | ELITEA-3275 | Checkmark and row highlight on the selected version | WORKS | SAME | none | none |
 | ELITEA-3276 | Default version pin icon and tooltip | WORKS | DIFFERS | NG shows text "DEFAULT" and no pin or tooltip; "Set as default" is a list item, not a row button | [#3789](https://github.com/elitea-ng/elitea-platform/issues/3789) |
@@ -55,9 +55,10 @@ Cases in plan: 14 · Run: 14 · Same: 6 · Differs: 8 · Blocked: 0 · Not run: 
 - Node menu lists 14 types: Aggregate, Map, Parallel, SplitOut are extra (dev: 10).
 - "Compare versions" button in the toolbar, "Share version link" / "Share agent link" in the ⋮ menu, "Enable MCP access" switch in General.
 - Version rows show "DEFAULT" text, a Refresh versions button in the list.
-- (withdrawn by J8: delete-version dialog, now a minor difference in the J8 table, no bug) (user-call 1)
-- After "Set as default" NG moves the default version to the top of the list (user-call 4)
-- Version selector widths: v1 319 px for Agents, Pipelines and Skills; NG 239 / 279 / 239 px, 14 px font and 53 px rows (v1: 16 px, 58 px) (user-call 5)
+
+#### J8 — Minor differences from dev (not raised as bugs)
+1. Minor difference 1: After "Set as default" NG moves the default version to the top of the list
+2. Minor difference 2: Version selector widths: v1 319 px for Agents, Pipelines and Skills; NG 239 / 279 / 239 px, 14 px font and 53 px rows (v1: 16 px, 58 px)
 
 #### J8 fixtures
 dev pipeline QA5-J8-ver-pipe (id 114, 6 versions + ver_to_delete removed), agent QA5-J8-ver-agent (117, base + v2), skill qa5-j8-ver-skill (8, base + v2; dev skill names must be lowercase). NG pipeline 160 (versions 161-165), agent 164 (base + v2), skill 1 (base + v2).

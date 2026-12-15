@@ -12,11 +12,11 @@
 //           D2 = #3783  clearing the toolkit/MCP of a node blocks Save ("This pipeline cannot be saved"); dev saves "Not configured"
 //           D3 = #3783  MCP node, tool hub_repo_details: no Input Mapping (dev shows REPO IDS etc.)
 //           D4 = #3545  switching a node's toolkit leaves the old toolkit in TOOLS
-//           D5 = #3783 (user-call row 24)  TOOLS entries show no "Used by <node>" chip (dev does)
+//           D5 = #3783  TOOLS entries show no "Used by <node>" chip (dev does)
 //           D6 = #3784  Discard leaves the editor (dev stays and drops the unsaved nodes)
 // Steps 8-11 = ELITEA-4718 (split so one locator problem cannot hide the rest).
 // Not in the spec: ELITEA-0788 step 5 (remove the toolkit from the LLM node's "Toolkits & MCPs" field) was NOT RUN on dev or NG.
-//           Dev-only facts (flat mapping list, Input/Output single selects) are user-call rows 22/23 (QA: noted, not a bug), not asserted.
+//           Dev-only facts (flat mapping list, Input/Output single selects) are minor differences, not raised as bugs, not asserted.
 // Evidence: evidence/j7-<VERDICT>.webm · evidence/j7-<step>.png · evidence/j7.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): every expect() reads the UI; known defects are asserted as the correct (dev) behaviour.

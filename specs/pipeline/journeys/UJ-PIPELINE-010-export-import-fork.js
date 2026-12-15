@@ -25,7 +25,7 @@
 // Expectations are dev's behaviour (dev.elitea.ai is the source of truth), read from the UI: file content comes from
 // the download the page triggers, nothing from an API response. NG-only UI differences that are redesigns with the same
 // function (Import in the side panel, a counts dialog with a Done step, no diagram in the dialog) are NOT asserted:
-// they are user-call rows 15, 16 and 19 (QA: noted, not a bug).
+// they are minor differences, not raised as bugs.
 
 const L = {
   menuBtn: 'pipeline-lifecycle-menu-button',

@@ -16,8 +16,8 @@
 //   D1 = #3782 (Printer node saved on a Schedule pipeline, no warning)           step 4
 //   D2 = #3782 (Information panel has no "Trigger: Chat Message" row)            steps 1, 8
 //   D3 = #3782 (GitHub webhook example curl keeps the Bearer header)             step 9
-//   D4 = #3782 (user-call row 33) (dropdown lists Schedule and Webhook; dev: Chat Message only)  step 1
-//   D5 = user-call row 34, QA: dropped, not a bug (no "Run this pipeline automatically" banner under Trigger)  step 2
+//   D4 = #3782 (dropdown lists Schedule and Webhook; dev: Chat Message only)  step 1
+//   D5 = minor difference, not raised as a bug (no "Run this pipeline automatically" banner under Trigger)  step 2
 // Known:    D1 D2 D3 D4 D5 (the run reports KNOWN while they reproduce)
 // Not run (not in this spec): ELITEA-0887 steps 3-6 (dev chat composer would not take input headless; no run result to
 //   compare), the interruption and HITL variants of 0865, the State-variable and entry-point-switch edits of

@@ -257,7 +257,7 @@
   },
   {
    "step": "3",
-   "name": "Input field location (dev: top of the panel; NG: ADVANCED section, user-call row 9)",
+   "name": "Input field location (dev: top of the panel; NG: ADVANCED section, minor difference)",
    "ok": true,
    "info": true,
    "observed": 1

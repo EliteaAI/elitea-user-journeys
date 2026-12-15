@@ -18,7 +18,7 @@
 //             current execution path." (steps 8-10, 1363/1364/1365/1367/2443 and the 1366 attempt without model change)
 //           D2 = #3788: Delete node of an added node
 //             keeps it on the canvas and shows "…nodes[n].transition has no YAML form" (step 1, 1352)
-//           D3 = user-call row 8 (QA: difference noted, not a bug): route to END, dev shows a reply `END`, NG shows "Pipeline completed." (step 6)
+//           D3 = minor difference, not raised as a bug: route to END, dev shows a reply `END`, NG shows "Pipeline completed." (step 6)
 // Not run:  1366 (three LLM models: only Haiku 5.5 was used on dev; NG stops at #2020 before the pause, so no model is varied);
 //           1363 Edit branch and 1364 second pause are asserted only as far as NG gets (blocked by D1).
 // Evidence: evidence/j6-<VERDICT>.webm (whole journey) · evidence/j6-<step>.png (one per step) · evidence/j6.json
@@ -290,7 +290,7 @@ await step(3, 'ELITEA-1361 / 2014: edit USER MESSAGE in YAML, Flow shows it, Sav
   const after = await val();
   await expect('after Save and reload: user message, three routes and edit state key are restored',
     after.includes('Please verify') && ['node_a', 'node_b', 'node_c', 'hitl_edit'].every(v => after.includes(v)), after);
-  info('Input field location (dev: top of the panel; NG: ADVANCED section, user-call row 9)', await page.getByText(/^Input$/).count());
+  info('Input field location (dev: top of the panel; NG: ADVANCED section, minor difference)', await page.getByText(/^Input$/).count());
   await leave();
 });
 

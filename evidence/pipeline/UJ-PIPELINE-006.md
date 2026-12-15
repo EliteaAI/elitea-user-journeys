@@ -44,7 +44,7 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 - ✔ Flow shows "Please verify" after the YAML edit → ["Please verify", "node_a", "node_b", "node_c", "hitl_edit"]
 - ✔ after Save and reload: user message, three routes and edit state key are restored → ["Please verify", "node_a", "node_b", "node_c", "hitl_edit"]
-- ℹ Input field location (dev: top of the panel; NG: ADVANCED section, user-call row 9) → 1
+- ℹ Input field location (dev: top of the panel; NG: ADVANCED section) → 1
 
 ![UJ-PIPELINE-006-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3.png)
 ![UJ-PIPELINE-006-3-reloaded.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3-reloaded.png)

@@ -10,13 +10,13 @@
 //           D2 = #2930       new nodes are named LLM_2 / Code_2 (underscore, counter continues); dev: names with spaces ("LLM 1", "Code 1")
 //           D3 = #3793  a pinned pipeline stays in place in the "All" list; dev moves it to the top
 //           D4 = #3790  Duplicate node shows no "<node> duplicated as <copy>" toast
-//           D5 = #3783 (user-call row 24)  TOOLS entries show no "Used by <nodes>" (dev does)
+//           D5 = #3783  TOOLS entries show no "Used by <nodes>" (dev does)
 //           D6 = #3784   Discard leaves the editor for the pipelines list (dev stays in the editor)
 //           D7 = #3789 / #3784  the editor three-dot menu has no Pin to top, Run History, Set as default (dev has them)
 // Dev facts asserted as expected (dev = source of truth): search filters; Card is the default view and Table view toggles; tag filter smoke -> only tag1,
 //           regression -> tag1 + tag2; Delete key / panel footer delete with confirmation; control panel; add node menu closes on Escape; edge by handle drag, edge delete.
-// Not in the spec (NG redesign / cosmetic, user-call rows 37-44): placeholder text, suggestion dropdown, table columns, dialog wording, Share wording, 4 extra node types.
-// NOT RUN: ELITEA-4719 step 8 (Run "go", thinking steps, running highlight): the NG chat refuses every run of my fixtures with INVALID_INPUT (user-call row 45, asked as a question in #3780), cause not isolated.
+// Not in the spec (NG redesign / cosmetic, minor differences, not raised as bugs): placeholder text, suggestion dropdown, table columns, dialog wording, Share wording, 4 extra node types.
+// NOT RUN: ELITEA-4719 step 8 (Run "go", thinking steps, running highlight): the NG chat refuses every run of my fixtures with INVALID_INPUT (asked as a question in #3780), cause not isolated.
 // Evidence: evidence/j15-<VERDICT>.webm · evidence/j15-<step>.png · evidence/j15.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): every expect() reads the UI; known defects are asserted as the correct (dev) behaviour.
