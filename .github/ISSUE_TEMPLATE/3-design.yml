@@ -35,7 +35,7 @@ body:
       description: '"priority" plans the most critical journeys of the area; "functionality" plans journeys for what Scope names (e.g. file types).'
       options:
         - functionality (what Scope names)
-        - priority (top N most critical)
+        - priority (most critical first)
       default: 0
   - type: dropdown
     id: count
