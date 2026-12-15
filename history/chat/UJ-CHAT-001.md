@@ -6,4 +6,5 @@ Journey: [UJ-CHAT-001](../../journeys/chat/UJ-CHAT-001-keep-talking-to-a-model.m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 12:29 UTC | rerun (regression) | factory | demo.elitea.ai | ? | `12151226` | KNOWN | PASS with defects | D1 | [report](../../reports/chat/2026-12-15-1229-factory-rerun.md) |
 | 2026-12-10 12:34 UTC | round | marara-h | demo.elitea.ai | … | `12101617` | KNOWN | PASS with defects | D1 | [report](../../reports/chat/2026-12-09-marara-h.md) |

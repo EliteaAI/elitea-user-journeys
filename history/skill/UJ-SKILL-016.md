@@ -6,4 +6,4 @@ Journey: [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) · lat
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 13:51 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 | `12141736` | KNOWN | KNOWN (D1, D3, D4, D5) | D1, D3, D4, D5 | [report](../../reports/skill/2026-12-14-maryna-apanasik.md) |
+| 2026-12-14 13:51 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 | `12141736` | KNOWN | KNOWN (D1, D3, D4, D5) | D1, D3, D4, D5 | [report](../../reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-016.md) |
