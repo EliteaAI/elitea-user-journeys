@@ -1,0 +1,343 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-015-ship-agent-skills.js",
+ "run": "12141732",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "133242",
+   "shot": "evidence/j15-0.png",
+   "ms": 7963
+  },
+  {
+   "n": "1",
+   "title": "Save As Version v2",
+   "ok": true,
+   "at": "133250",
+   "shot": "evidence/j15-1.png",
+   "ms": 13562
+  },
+  {
+   "n": "2",
+   "title": "v2 chat: ask for a status",
+   "ok": true,
+   "at": "133304",
+   "shot": "evidence/j15-2.png",
+   "ms": 12095
+  },
+  {
+   "n": "3",
+   "title": "Remove skill B from v2",
+   "ok": true,
+   "at": "133316",
+   "shot": "evidence/j15-3.png",
+   "ms": 18766
+  },
+  {
+   "n": "4",
+   "title": "v2 chat: type ~",
+   "ok": true,
+   "at": "133335",
+   "shot": "evidence/j15-4.png",
+   "ms": 12890
+  },
+  {
+   "n": "5",
+   "title": "Export version base",
+   "ok": true,
+   "at": "133347",
+   "shot": "evidence/j15-5.png",
+   "ms": 12790
+  },
+  {
+   "n": "6",
+   "title": "Import the file (agent renamed -imp)",
+   "ok": true,
+   "at": "133400",
+   "shot": "evidence/j15-6.png",
+   "ms": 12447
+  },
+  {
+   "n": "7",
+   "title": "Import → open the copy",
+   "ok": true,
+   "at": "133413",
+   "shot": "evidence/j15-7.png",
+   "ms": 15110
+  },
+  {
+   "n": "8",
+   "title": "Publish base as 1.0.0",
+   "ok": true,
+   "at": "133428",
+   "shot": "evidence/j15-8.png",
+   "ms": 22106
+  },
+  {
+   "n": "9",
+   "title": "Edit skill A, then ask the published version",
+   "ok": false,
+   "at": "133450",
+   "shot": "evidence/j15-9.png",
+   "ms": 22079
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent page lists both skills",
+   "ok": true,
+   "observed": "2/50 skills added."
+  },
+  {
+   "step": "1",
+   "name": "v2 is the open version",
+   "ok": true,
+   "observed": "v2 – 14.12.2026"
+  },
+  {
+   "step": "1",
+   "name": "v2 lists both skills",
+   "ok": true,
+   "observed": "2/50 skills added. [226,227]"
+  },
+  {
+   "step": "2",
+   "name": "the reply ends with a seal of a v2 skill (marker -1)",
+   "ok": true,
+   "observed": "\"Status is not available in the provided context.\\nSeal: SHIP-A-12141732-1\""
+  },
+  {
+   "step": "3",
+   "name": "confirm dialog before removal",
+   "ok": true,
+   "info": true,
+   "observed": "none (old app asks \"Remove skill?\")"
+  },
+  {
+   "step": "3",
+   "name": "after reload v2 lists only skill A",
+   "ok": true,
+   "observed": "1/50 skills added. [226]"
+  },
+  {
+   "step": "3",
+   "name": "skill B still exists in the Skills list",
+   "ok": true,
+   "observed": "qa5-ship-b-12141732"
+  },
+  {
+   "step": "4",
+   "name": "`~` offers skill A",
+   "ok": true,
+   "observed": "A shown: 2"
+  },
+  {
+   "step": "4",
+   "name": "`~` lists skill B (removed from v2)",
+   "ok": true,
+   "info": true,
+   "observed": "yes, under \"Project skills\" — NG lists every project skill by design (#1364/#3642); old app lists only the agent's skills"
+  },
+  {
+   "step": "5",
+   "name": "exported file",
+   "ok": true,
+   "info": true,
+   "observed": "evidence/j15-qa5-ship-12141732.agent.md"
+  },
+  {
+   "step": "5",
+   "name": "the file names both skills",
+   "ok": true,
+   "observed": "evidence/j15-qa5-ship-12141732.agent.md"
+  },
+  {
+   "step": "5",
+   "name": "the file holds the skills' instruction text (not only ids)",
+   "ok": true,
+   "observed": "seal lines in file"
+  },
+  {
+   "step": "6",
+   "name": "the import dialog shows the agent",
+   "ok": true,
+   "observed": "\"Import\\nQ\\nAGENTS TO IMPORT\\nQA5-ship-12141732-imp\\nQA5 agent shipped with its skills\\nModel: this project's default\\nAgents\\n1\\nToolkits\\n0\\nSkills\\n2\\nBefore you import\\nQA5-ship-12141732-imp: the file names no \""
+  },
+  {
+   "step": "6",
+   "name": "the import dialog shows two skills",
+   "ok": true,
+   "observed": "\"Import Q AGENTS TO IMPORT QA5-ship-12141732-imp QA5 agent shipped with its skills Model: this project's default Agents 1 Toolkits 0 Skills 2 Before you import QA5-ship-12141732-imp: the file names no model, so the import gives them this pro\""
+  },
+  {
+   "step": "7",
+   "name": "the copy lists two skills",
+   "ok": true,
+   "observed": "2/50 skills added. [228,229]"
+  },
+  {
+   "step": "7",
+   "name": "the copy's skills are new (ids differ from the originals)",
+   "ok": true,
+   "observed": "[228,229] vs [226,227]"
+  },
+  {
+   "step": "7",
+   "name": "the Skills list now has the name of skill A twice (original + imported)",
+   "ok": true,
+   "observed": "rows named qa5-ship-a-12141732: 2"
+  },
+  {
+   "step": "8",
+   "name": "Publishing Terms mention embedded skills",
+   "ok": true,
+   "info": true,
+   "observed": "no (old app: \"attached Skills and sub-agents are not stripped — their instructions are embedded\")"
+  },
+  {
+   "step": "8",
+   "name": "validation passes",
+   "ok": true,
+   "observed": "\"Publish version Preparation Validation Publishing PASSValidation PASS for version 28Validation found nothing to report. Cancel Publish\""
+  },
+  {
+   "step": "8",
+   "name": "the published version 1.0.0 lists both skills",
+   "ok": true,
+   "observed": "2/50 skills added. [226,227]"
+  },
+  {
+   "step": "9",
+   "name": "skill B edited over the API (fixture)",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "9",
+   "name": "open version",
+   "ok": true,
+   "info": true,
+   "observed": "1.0.0 – 14.12.2026"
+  },
+  {
+   "step": "9",
+   "name": "the published version answers with the skill text from publish time (marker -1)",
+   "ok": false,
+   "observed": "\"No project or build details were provided to determine status.\\nSeal: SHIP-A-12141732-2\"",
+   "defect": "D1"
+  },
+  {
+   "step": "9",
+   "name": "the later skill edit (marker -2) does not reach the published version",
+   "ok": false,
+   "observed": "\"No project or build details were provided to determine status.\\nSeal: SHIP-A-12141732-2\"",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-ship-a-12141732": {
+   "kind": "skill",
+   "id": "226",
+   "versions": [
+    {
+     "name": "base",
+     "id": "234"
+    }
+   ]
+  },
+  "qa5-ship-b-12141732": {
+   "kind": "skill",
+   "id": "227",
+   "versions": [
+    {
+     "name": "base",
+     "id": "235"
+    }
+   ]
+  },
+  "QA5-ship-12141732": {
+   "kind": "agent",
+   "id": "23",
+   "versions": [
+    {
+     "name": "base",
+     "id": "28"
+    }
+   ]
+  },
+  "QA5-ship-12141732-imp": {
+   "kind": "agent (imported in UI)",
+   "id": "24"
+  },
+  "QA5-ship-12141732-imp skills": {
+   "kind": "skills (imported)",
+   "id": "228,229"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-015",
+ "slug": "ship-agent-skills",
+ "n": 15,
+ "title": "Ship an agent together with its skills",
+ "priority": "2",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL (D1)",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai web bundle `index-C1X9R6tQ.js` (same as 2026-12-09, predates `e18cf81e` / #3212)",
+  "report": "reports/skill/2026-12-14-maryna-apanasik.md",
+  "kind": "round",
+  "at": "2026-12-14T13:55Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-015-ship-agent-skills.md",
+ "assets": [
+  "UJ-SKILL-015-0.png",
+  "UJ-SKILL-015-1.png",
+  "UJ-SKILL-015-1.webm",
+  "UJ-SKILL-015-2.png",
+  "UJ-SKILL-015-3.png",
+  "UJ-SKILL-015-4.png",
+  "UJ-SKILL-015-5.png",
+  "UJ-SKILL-015-6.png",
+  "UJ-SKILL-015-7-done.png",
+  "UJ-SKILL-015-7.png",
+  "UJ-SKILL-015-8-validation.png",
+  "UJ-SKILL-015-8.png",
+  "UJ-SKILL-015-9-skill-edited.png",
+  "UJ-SKILL-015-9.png",
+  "UJ-SKILL-015-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-0.png",
+  "UJ-SKILL-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-1.png",
+  "UJ-SKILL-015-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-1.webm",
+  "UJ-SKILL-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-2.png",
+  "UJ-SKILL-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-3.png",
+  "UJ-SKILL-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-4.png",
+  "UJ-SKILL-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-5.png",
+  "UJ-SKILL-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-6.png",
+  "UJ-SKILL-015-7-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-7-done.png",
+  "UJ-SKILL-015-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-7.png",
+  "UJ-SKILL-015-8-validation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-8-validation.png",
+  "UJ-SKILL-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-8.png",
+  "UJ-SKILL-015-9-skill-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-9-skill-edited.png",
+  "UJ-SKILL-015-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-9.png",
+  "UJ-SKILL-015-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-KNOWN.webm"
+ }
+}
