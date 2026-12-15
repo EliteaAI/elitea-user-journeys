@@ -1,0 +1,224 @@
+{
+ "spec": "specs/toolkit/journeys/UJ-TOOLKIT-012-toolkit-name-required.js",
+ "run": "12151006",
+ "base": "https://demo.elitea.ai",
+ "project": "35",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Preconditions: a GitHub configuration exists (nothing is seeded)",
+   "ok": true,
+   "at": "070608",
+   "shot": "evidence/j1-0.png",
+   "ms": 1857
+  },
+  {
+   "n": "1",
+   "title": "Toolkits & Indexes → New toolkit → GitHub: the form opens with an empty Toolkit Name",
+   "ok": true,
+   "at": "070610",
+   "loc": [
+    "addBtn",
+    "card",
+    "typeSearch",
+    "githubTile",
+    "nameField"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 9247
+  },
+  {
+   "n": "2",
+   "title": "Fill Repository and leave Toolkit Name empty",
+   "ok": true,
+   "at": "070620",
+   "loc": [
+    "repoField",
+    "nameField"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 4149
+  },
+  {
+   "n": "3",
+   "title": "Click Save: the form says Toolkit Name is required and stays open",
+   "ok": false,
+   "at": "070624",
+   "loc": [
+    "saveBtn"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 8071
+  },
+  {
+   "n": "4",
+   "title": "Back to the list: no toolkit was created",
+   "ok": false,
+   "at": "070632",
+   "loc": [
+    "addBtn",
+    "card"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 5528
+  },
+  {
+   "n": "5",
+   "title": "Control: with a name filled the same form creates the toolkit",
+   "ok": true,
+   "at": "070637",
+   "loc": [
+    "addBtn",
+    "typeSearch",
+    "githubTile",
+    "nameField",
+    "repoField",
+    "saveBtn"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 12159
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "names for this run",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "toolkit": "qa5-tf-12151006",
+    "repository": "EliteaAI/elitea-testing-public"
+   }
+  },
+  {
+   "step": "1",
+   "name": "toolkit cards before",
+   "ok": true,
+   "info": true,
+   "observed": 2
+  },
+  {
+   "step": "1",
+   "name": "Toolkit Name is empty",
+   "ok": true,
+   "observed": "empty"
+  },
+  {
+   "step": "2",
+   "name": "Toolkit Name is still empty",
+   "ok": true,
+   "observed": "empty"
+  },
+  {
+   "step": "3",
+   "name": "the form shows a \"required\" message for Toolkit Name",
+   "ok": false,
+   "observed": "Toolkits & Indexes Configuration Indexes Save Cancel CONFIGURATION Toolkit Name * Description Github Configuration * qa5-gh-public Embedding Model text-embedding-3-small Embedding Model Active Branch Base Branch Repository * TOOLS 0/45 Read Read-only 0 / 27 Get commit changes Get commits Get commits",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the page stays on the create form",
+   "ok": false,
+   "observed": "/app/toolkits/all/160",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the number of toolkit cards is unchanged",
+   "ok": false,
+   "observed": "before 2 · after 3",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "the toolkit opens after Save",
+   "ok": true,
+   "observed": "/app/toolkits/all/161"
+  },
+  {
+   "step": "5",
+   "name": "its page shows the name",
+   "ok": true,
+   "observed": "qa5-tf-12151006"
+  },
+  {
+   "step": "5",
+   "name": "cleanup toolkit",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "161",
+    "name": "qa5-tf-12151006",
+    "status": 204
+   }
+  },
+  {
+   "step": "5",
+   "name": "cleanup toolkit",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "id": "160",
+    "name": "",
+    "status": 204
+   }
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-TOOLKIT-012",
+ "slug": "toolkit-name-required",
+ "n": 1,
+ "title": "Create a toolkit: the form refuses a missing Toolkit Name",
+ "priority": "2",
+ "area": "toolkit",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "dzianisslava",
+  "build": "demo.elitea.ai, 2026-12-15",
+  "report": "reports/toolkit/2026-12-15-dzianisslava.md",
+  "kind": "round",
+  "at": "2026-12-15T10:36Z"
+ },
+ "journey_doc": "journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-required.md",
+ "assets": [
+  "UJ-TOOLKIT-012-0.png",
+  "UJ-TOOLKIT-012-1-form.png",
+  "UJ-TOOLKIT-012-1.png",
+  "UJ-TOOLKIT-012-2-filled.png",
+  "UJ-TOOLKIT-012-2.png",
+  "UJ-TOOLKIT-012-3-after-save.png",
+  "UJ-TOOLKIT-012-3.png",
+  "UJ-TOOLKIT-012-4-list.png",
+  "UJ-TOOLKIT-012-4.png",
+  "UJ-TOOLKIT-012-5-created.png",
+  "UJ-TOOLKIT-012-5.png",
+  "UJ-TOOLKIT-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-TOOLKIT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-0.png",
+  "UJ-TOOLKIT-012-1-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-1-form.png",
+  "UJ-TOOLKIT-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-1.png",
+  "UJ-TOOLKIT-012-2-filled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-2-filled.png",
+  "UJ-TOOLKIT-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-2.png",
+  "UJ-TOOLKIT-012-3-after-save.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-3-after-save.png",
+  "UJ-TOOLKIT-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-3.png",
+  "UJ-TOOLKIT-012-4-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-4-list.png",
+  "UJ-TOOLKIT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-4.png",
+  "UJ-TOOLKIT-012-5-created.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-5-created.png",
+  "UJ-TOOLKIT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-5.png",
+  "UJ-TOOLKIT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-KNOWN.webm"
+ }
+}
