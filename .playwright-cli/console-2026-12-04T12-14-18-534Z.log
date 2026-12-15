@@ -1,3 +1,0 @@
-[     286ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/conversation_read/prompt_lib/35/48:1
-[     307ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/messages/prompt_lib/35/48?sort_order=asc&limit=50&offset=0:1
-[     308ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/conversation/prompt_lib/35/48:1
