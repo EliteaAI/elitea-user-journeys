@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-001 — Authorize a sensitive tool call: the agent asks first and deletes only after Authorize: latest run
 
-**Corresponds to Old app** · run `12091420` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12091420)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12091420` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS (run 12091420)** · old app **WORKS** · priority 1
 
 Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-sensitive-tool.md) · spec: [UJ-GUARDRAIL-001-authorize-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-001-authorize-sensitive-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-001.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

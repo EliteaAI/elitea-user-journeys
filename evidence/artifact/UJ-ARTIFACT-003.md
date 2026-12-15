@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-003 — Organise and take files out: latest run
 
-**Corresponds to Old app** · run `12071623` · published 2026-12-07 13:27 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12071623` · published 2026-12-07 13:27 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PASS** · old app **WORKS** · priority 1
 
 Journey: [UJ-ARTIFACT-003](../../journeys/artifact/UJ-ARTIFACT-003-organise-export.md) · spec: [UJ-ARTIFACT-003-organise-export.js](../../specs/artifact/journeys/UJ-ARTIFACT-003-organise-export.js) · report: [2026-12-07-1327-dzianisslava-rerun.md](../../reports/artifact/2026-12-07-1327-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-003.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

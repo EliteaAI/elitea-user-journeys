@@ -6,4 +6,4 @@ Journey: [UJ-ARTIFACT-019](../../journeys/artifact/UJ-ARTIFACT-019-take-out-dele
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 12:59 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12071413` | KNOWN | KNOWN (D13, D14) | D13, D14 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-07 12:59 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12071413` | KNOWN | KNOWN (D13, D14) | D13, D14 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

@@ -1,6 +1,6 @@
 # UJ-SKILL-006 — Run a Catalog skill and keep talking: latest run
 
-**KNOWN** · run `12071915` · published 2026-12-08 06:50 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
+**KNOWN** · run `12071915` · published 2026-12-08 06:50 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **FAIL** · old app **WORKS** · priority 1
 
 Journey: [UJ-SKILL-006](../../journeys/skill/UJ-SKILL-006-catalog-run.md) · spec: [UJ-SKILL-006-catalog-run.js](../../specs/skill/journeys/UJ-SKILL-006-catalog-run.js) · report: [2026-12-07-maryna-apanasik.md](../../reports/skill/2026-12-07-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-006.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 

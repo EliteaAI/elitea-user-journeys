@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-006 — Write tools ask before they change a real system: latest run
 
-**KNOWN** · run `12141312` · published 2026-12-14 09:21 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **KNOWN (D3)** · old app **WORKS** · priority 1
+**KNOWN** · run `12141312` · published 2026-12-14 09:21 UTC · SamvelSimonyan · round · demo.elitea.ai 16 · journey verdict **KNOWN (D3)** · old app **WORKS** · priority 1
 
 Journey: [UJ-TOOLKIT-006](../../journeys/toolkit/UJ-TOOLKIT-006-sensitive-writes.md) · spec: [UJ-TOOLKIT-006-sensitive-writes.js](../../specs/toolkit/journeys/UJ-TOOLKIT-006-sensitive-writes.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-006.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

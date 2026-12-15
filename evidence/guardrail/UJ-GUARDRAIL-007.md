@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-007 — An admin blocks agent publishing: Publish is refused for an ordinary user outside the exception projects, and works again when the block is off: latest run
 
-**Corresponds to Old app** · run `12111236` · published 2026-12-11 09:43 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS on demo (run 12111236; re-run 2026-12-11 after the admin console was read: Admin › Features › Agent Publishing has Block Agent Publishing ON, allowed projects empty)** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12111236` · published 2026-12-11 09:43 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PASS on demo (run 12111236; re-run 2026-12-11 after the admin console was read: Admin › Features › Agent Publishing has Block Agent Publishing ON, allowed projects empty)** · old app **WORKS** · priority 2
 
 Journey: [UJ-GUARDRAIL-007](../../journeys/guardrail/UJ-GUARDRAIL-007-block-agent-publishing.md) · spec: [UJ-GUARDRAIL-007-block-agent-publishing.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-007-block-agent-publishing.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-007.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 

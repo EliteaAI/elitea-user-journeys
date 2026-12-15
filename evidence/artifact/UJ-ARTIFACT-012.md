@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-012 — Upload hygiene: latest run
 
-**KNOWN** · run `12031305` · published 2026-12-03 10:36 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12031305` · published 2026-12-03 10:36 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-012](../../journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md) · spec: [UJ-ARTIFACT-012-upload-hygiene.js](../../specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-012.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

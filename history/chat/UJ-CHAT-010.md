@@ -6,4 +6,4 @@ Journey: [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 21:25 UTC | round | marara-h | demo.elitea.ai | … | `12150046` | KNOWN | PARTIAL | D27, D28, D29, D30, D31 | [report](../../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-14 21:25 UTC | round | marara-h | demo.elitea.ai 19 | … | `12150046` | KNOWN | PARTIAL | D27, D28, D29, D30, D31 | [report](../../reports/chat/2026-12-09-marara-h.md) |

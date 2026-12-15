@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-018 — Resolve upload conflicts (cancel, close, Skip, Keep both): latest run
 
-**KNOWN** · run `12071144` · published 2026-12-07 08:58 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **?** · old app **WORKS** · priority 1
+**KNOWN** · run `12071144` · published 2026-12-07 08:58 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **?** · old app **WORKS** · priority 1
 
 Journey: [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) · spec: [UJ-ARTIFACT-018-upload-conflicts.js](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-018.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

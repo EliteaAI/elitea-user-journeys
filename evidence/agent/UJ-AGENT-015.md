@@ -1,6 +1,6 @@
 # UJ-AGENT-015 — Run a published agent on my own model without changing it for anyone else: latest run
 
-**KNOWN** · run `12111953` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **?** · old app **WORKS** · priority 1
+**KNOWN** · run `12111953` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **?** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-015](../../journeys/agent/UJ-AGENT-015-published-model-override.md) · spec: [UJ-AGENT-015-published-model-override.js](../../specs/agent/journeys/UJ-AGENT-015-published-model-override.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-015.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

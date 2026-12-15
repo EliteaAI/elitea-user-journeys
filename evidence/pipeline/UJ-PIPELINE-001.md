@@ -1,6 +1,6 @@
 # UJ-PIPELINE-001 — Build, save and run a pipeline with an LLM node: latest run
 
-**Corresponds to Old app** · run `12101111` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**Corresponds to Old app** · run `12101111` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-PIPELINE-001](../../journeys/pipeline/UJ-PIPELINE-001-llm-node.md) · spec: [UJ-PIPELINE-001-llm-node.js](../../specs/pipeline/journeys/UJ-PIPELINE-001-llm-node.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-001.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

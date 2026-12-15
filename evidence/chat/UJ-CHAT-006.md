@@ -1,6 +1,6 @@
 # UJ-CHAT-006 — Choose who answers and how: latest run
 
-**KNOWN** · run `12141429` · published 2026-12-14 10:44 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**KNOWN** · run `12141429` · published 2026-12-14 10:44 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-006](../../journeys/chat/UJ-CHAT-006-choose-who-answers.md) · spec: [UJ-CHAT-006-choose-who-answers.js](../../specs/chat/journeys/UJ-CHAT-006-choose-who-answers.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-006.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

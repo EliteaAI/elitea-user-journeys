@@ -1,6 +1,6 @@
 # UJ-GUARDRAIL-004 — A message with a credential is blocked before it reaches the model, and the user sees the reason: latest run
 
-**Corresponds to Old app** · run `12101550` · published 2026-12-10 14:09 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **NOT CONFIRMED on demo (run 12101550; the spec only records what the user sees) — not blocked on demo, demo policy unknown** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12101550` · published 2026-12-10 14:09 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **NOT CONFIRMED on demo (run 12101550; the spec only records what the user sees) — not blocked on demo, demo policy unknown** · old app **WORKS** · priority 1
 
 Journey: [UJ-GUARDRAIL-004](../../journeys/guardrail/UJ-GUARDRAIL-004-input-guardrail-block.md) · spec: [UJ-GUARDRAIL-004-input-guardrail-block.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-004-input-guardrail-block.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-004.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 
