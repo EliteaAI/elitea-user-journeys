@@ -1,7 +1,7 @@
 # toolkit: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-11 (SamvelSimonyan) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-15 (dzianisslava) on
 https://demo.elitea.ai.
 
 ## Layout
@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-TOOLKIT-001   # → evidence/UJ-TOOLKIT-001-<VERDICT>.webm, UJ-TOOLKIT-001-<step>.png, UJ-TOOLKIT-001.json
+   ./run.sh UJ-TOOLKIT-012   # → evidence/UJ-TOOLKIT-012-<VERDICT>.webm, UJ-TOOLKIT-012-<step>.png, UJ-TOOLKIT-012.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -63,3 +63,4 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md) | Notice and fix a broken credential | 2 | [`UJ-TOOLKIT-009-broken-credential.js`](journeys/UJ-TOOLKIT-009-broken-credential.js) | `./run.sh UJ-TOOLKIT-009` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-009.md) |
 | [UJ-TOOLKIT-010](../../journeys/toolkit/UJ-TOOLKIT-010-pipeline-toolkit.md) | Automate with a toolkit in a pipeline | 2 | [`UJ-TOOLKIT-010-pipeline-toolkit.js`](journeys/UJ-TOOLKIT-010-pipeline-toolkit.js) | `./run.sh UJ-TOOLKIT-010` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-010.md) |
 | [UJ-TOOLKIT-011](../../journeys/toolkit/UJ-TOOLKIT-011-basic-sweep.md) | Basic sweep of other toolkit types | 3 | [`UJ-TOOLKIT-011-basic-sweep.js`](journeys/UJ-TOOLKIT-011-basic-sweep.js) | `./run.sh UJ-TOOLKIT-011` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-011.md) |
+| [UJ-TOOLKIT-012](../../journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-required.md) | Create a toolkit: the form refuses a missing Toolkit Name | 2 | [`UJ-TOOLKIT-012-toolkit-name-required.js`](journeys/UJ-TOOLKIT-012-toolkit-name-required.js) | `./run.sh UJ-TOOLKIT-012` | [evidence](../../evidence/toolkit/UJ-TOOLKIT-012.md) |

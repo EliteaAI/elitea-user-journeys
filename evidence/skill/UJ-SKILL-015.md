@@ -1,10 +1,10 @@
 # UJ-SKILL-015 — Ship an agent together with its skills: latest run
 
-**KNOWN** · run `12141732` · published 2026-12-14 13:55 UTC · maryna-apanasik · round · demo.elitea.ai <RUN_PID> · journey verdict **PARTIAL (D1)** · old app **WORKS** · priority 2
+**KNOWN** · run `12141732` · published 2026-12-14 13:55 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **PARTIAL (D1)** · old app **WORKS** · priority 2
 
 Journey: [UJ-SKILL-015](../../journeys/skill/UJ-SKILL-015-ship-agent-skills.md) · spec: [UJ-SKILL-015-ship-agent-skills.js](../../specs/skill/journeys/UJ-SKILL-015-ship-agent-skills.js) · report: [2026-12-14-maryna-apanasik.md](../../reports/skill/2026-12-14-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-015.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
-🎬 **Video of the whole run:** [UJ-SKILL-015-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-SKILL-015-1.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-015-1.webm) (download; GitHub doesn't play release videos inline)
 
 Known defects: **D1** reproduced
 

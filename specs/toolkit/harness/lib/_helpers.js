@@ -109,7 +109,7 @@ async function shot(name, locator) {
 // fetch() inside the logged-in page, so the session cookie authenticates; no token exists anywhere.
 // path is relative to /api/v2 and starts with '/', e.g. `/elitea_core/skills/prompt_lib/${PID}`.
 async function api(method, path, body) {
-  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/`,   /* base URL: it redirects to /app/; a bare /app answers 404 */ { timeout: 60000 }).catch(() => {});
+  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app`, { timeout: 60000 }).catch(() => {});
   let r;
   try {
     r = await page.evaluate(async ([m, p, b]) => {
@@ -180,7 +180,7 @@ async function dismiss() {
 }
 // The new app keeps the selected project in storage (el.project.id), not in the URL.
 async function ensureProject() {
-  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/`,   /* base URL: it redirects to /app/; a bare /app answers 404 */ { timeout: 60000 });
+  if (!page.url().startsWith(BASE)) await page.goto(`${BASE}/app`, { timeout: 60000 });
   const cur = await page.evaluate(() => sessionStorage.getItem('el.project.id') || localStorage.getItem('el.project.id')).catch(() => null);
   if (cur === String(PID)) return;
   await page.evaluate(id => { for (const s of [sessionStorage, localStorage]) { s.setItem('el.project.id', id); if (!s.getItem('el.project.name')) s.setItem('el.project.name', `Project ${id}`); } }, String(PID));

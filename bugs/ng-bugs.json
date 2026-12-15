@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-15T08:09Z",
+ "synced_at": "2026-12-15T10:37Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1591,7 +1591,7 @@
   },
   {
    "number": 3752,
-   "title": "[BUG] Agents: Save stays disabled after an instructions-only edit on a version the Builder module patched",
+   "title": "[BUG] Agents: Save can stay disabled after an instructions-only edit on a version made with Save As Version",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3752",
    "state": "open",
    "state_reason": "",
@@ -1741,6 +1741,208 @@
    "closed_at": "",
    "journeys": [
     "UJ-TOOLFORM-001"
+   ]
+  },
+  {
+   "number": 3780,
+   "title": "[BUG] Pipelines: any pipeline with a Code node is refused at run (\"Configuration type is not supported\")",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3780",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:02Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-009",
+    "UJ-PIPELINE-013",
+    "UJ-PIPELINE-015"
+   ]
+  },
+  {
+   "number": 3781,
+   "title": "[BUG] Pipelines: resuming after a static interrupt (interrupt_before / interrupt_after) is refused",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3781",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:05Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-009"
+   ]
+  },
+  {
+   "number": 3782,
+   "title": "[BUG] Pipelines: webhook and schedule triggers differ from v1 (type, header, payload, run label, interval, timezone)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3782",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-011",
+    "UJ-PIPELINE-012"
+   ]
+  },
+  {
+   "number": 3783,
+   "title": "[BUG] Pipelines: Toolkit and MCP nodes: clearing the toolkit blocks Save, MCP tool has no input mapping, no \"Used by\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3783",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-007"
+   ]
+  },
+  {
+   "number": 3784,
+   "title": "[BUG] Pipelines: editor closes on Discard and has no run chip or run history entry",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3784",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:15Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-009",
+    "UJ-PIPELINE-015"
+   ]
+  },
+  {
+   "number": 3785,
+   "title": "[BUG] Pipelines: YAML view: invalid node YAML is lost with no dialog, copy shows no notice, YAML layout differs",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3785",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:19Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-009"
+   ]
+  },
+  {
+   "number": 3786,
+   "title": "[BUG] Pipelines: run history shows no input or response, has no filters, and closing it clears the chat",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3786",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:22Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-014"
+   ]
+  },
+  {
+   "number": 3787,
+   "title": "[BUG] Pipelines: export drops pipeline_settings (layout) and the import ignores it; fork dialog shows less",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3787",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-010"
+   ]
+  },
+  {
+   "number": 3788,
+   "title": "[BUG] Pipelines: deleting a node fails: \"nodes[1].transition has no YAML form\", node stays on the canvas",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3788",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:28Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-006"
+   ]
+  },
+  {
+   "number": 3789,
+   "title": "[BUG] Pipelines: versions: Agent node has no Version field; default version has no pin and no per-row Set as default",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3789",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:31Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-008",
+    "UJ-PIPELINE-016"
+   ]
+  },
+  {
+   "number": 3790,
+   "title": "[BUG] Pipelines: editor gives no confirmation: Save stays enabled with no notice, Duplicate node shows no toast",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3790",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:35Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-008",
+    "UJ-PIPELINE-015"
+   ]
+  },
+  {
+   "number": 3791,
+   "title": "[BUG] Pipelines: state names result and output are dropped with no message, so a Code node cannot write to result",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3791",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-013"
+   ]
+  },
+  {
+   "number": 3792,
+   "title": "[BUG] Pipelines: LLM node with several outputs and Structured output off is refused (\"may write only one data output\")",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3792",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:42Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-014"
+   ]
+  },
+  {
+   "number": 3793,
+   "title": "[BUG] Pipelines: Pin to top marks the pipeline as pinned but it does not move to the top of the list",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3793",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-15T08:13:45Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-015"
    ]
   }
  ]
