@@ -2,7 +2,7 @@
 
 **KNOWN** · run `12141736` · published 2026-12-14 13:51 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **KNOWN (D1, D3, D4, D5)** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) · spec: [UJ-SKILL-016-many-skills.js](../../specs/skill/journeys/UJ-SKILL-016-many-skills.js) · report: [2026-12-14-maryna-apanasik.md](../../reports/skill/2026-12-14-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-016.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) · spec: [UJ-SKILL-016-many-skills.js](../../specs/skill/journeys/UJ-SKILL-016-many-skills.js) · report: [2026-12-14-maryna-apanasik-UJ-SKILL-016.md](../../reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-016.md) · [history](../../history/skill/UJ-SKILL-016.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
 🎬 **Video of the whole run:** [UJ-SKILL-016-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
