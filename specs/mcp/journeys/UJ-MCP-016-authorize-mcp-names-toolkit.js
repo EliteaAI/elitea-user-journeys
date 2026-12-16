@@ -78,7 +78,7 @@ await step(1, '2744: agent with one unauthorized Remote MCP: Tools shows Log in;
   await expect('the card has an "Authorization details" panel', /Authorization details/.test(t), t.slice(0, 200));
   await page.getByText('Authorization details').last().click(); await wait(800);
   const d = await cardText(); await shot('1-details');
-  await expect('details show the toolkit server', d.includes('https://api.githubcopilot.com/mcp'), d.slice(0, 300));
+  await expect('details show the toolkit server', /(^|\s)https:\/\/api\.githubcopilot\.com\/mcp(\/|\s|$)/.test(d), d.slice(0, 300));
   await expect('details show the authorization server', /github\.com\/login\/oauth/.test(d), d.slice(0, 300));
   await expect('details show the scopes', /Scopes/.test(d) && /read:user/.test(d), d.slice(0, 300), { defect: '#3949' });
   info('Local MCP and Preconfigured MCP halves of 2744 (steps 6-7)', 'NOT RUN: Local MCP client not set up yet');

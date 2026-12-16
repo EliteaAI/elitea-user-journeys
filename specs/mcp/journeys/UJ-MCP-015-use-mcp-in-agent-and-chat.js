@@ -45,7 +45,7 @@ async function pickMenu(trigger, name) {   // Tools → + MCP / + Agent: search,
   await trigger().click(); await wait(1200);
   const s = page.getByPlaceholder(/^Search/); if (await s.count()) await s.first().fill(name.slice(0, 20));
   await wait(1200);
-  await page.getByRole('menuitem', { name: new RegExp(name.replace(/[-]/g, '\\-')) }).first().click({ timeout: 20000 });
+  await page.getByRole('menuitem', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')) }).first().click({ timeout: 20000 });
   await wait(2500);
 }
 async function ask(text, rx) {   // in the agent's chat: send, wait for the answer, open the "Worked for" block
