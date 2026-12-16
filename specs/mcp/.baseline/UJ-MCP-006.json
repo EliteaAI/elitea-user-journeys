@@ -1,0 +1,71 @@
+{
+ "spec": "j6-agent-uses-remote-mcp.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures exist",
+   "cond": "!!mcp.id && !!agent.id",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "tab ${t} is visible",
+   "cond": "await loc('tabs', t).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "no MCP is attached yet",
+   "cond": "(await loc('card').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the MCP card shows the MCP name",
+   "cond": "(await loc('card').first().innerText()).includes(mcp.name)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the three tools are listed",
+   "cond": "await poll(async () => { const t = await loc('card').first().innerText(); return /Ask wiki question/.test(t) && /Read wiki contents/.test(t) && /Read wiki structure/.test(t); }, Boolean, 20000, 500)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save is disabled when nothing is pending",
+   "cond": "await poll(() => loc('save').isDisabled(), Boolean, 15000, 500)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the MCP card is still there",
+   "cond": "(await loc('card').first().innerText()).includes(mcp.name)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply names the MCP tool that was called",
+   "cond": "/read_wiki_structure|wiki_structure|Read wiki structure/i.test(full)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply lists page titles of the repository",
+   "cond": "/React/.test(r.text) && r.text.length > 40",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the MCP card is gone",
+   "cond": "await poll(async () => (await loc('card').count()) === 0, Boolean, 20000, 500)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "after reload no MCP is attached",
+   "cond": "(await loc('card').count()) === 0",
+   "defect": null
+  }
+ ]
+}
