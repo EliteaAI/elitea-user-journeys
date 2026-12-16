@@ -1,10 +1,8 @@
 # UJ-GUARDRAIL-001 — Authorize a sensitive tool call: the agent asks first and deletes only after Authorize: latest run
 
-**Corresponds to Old app** · run `12091420` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12091420)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12161621` · published 2026-12-16 15:25 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS (run 12091420)** · old app **WORKS** · priority 1
 
-Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-sensitive-tool.md) · spec: [UJ-GUARDRAIL-001-authorize-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-001-authorize-sensitive-tool.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-001.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
-
-🎬 **Video of the whole run:** [UJ-GUARDRAIL-001-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-PASS.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-sensitive-tool.md) · spec: [UJ-GUARDRAIL-001-authorize-sensitive-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-001-authorize-sensitive-tool.js) · report: [2026-12-16-1525-dzianisslava-rerun.md](../../reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md) · [history](../../history/guardrail/UJ-GUARDRAIL-001.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 
 ## Step 0 ✔ Seed a bucket with two files, the Artifact toolkit with delete_file and an agent (API)
 
@@ -21,11 +19,11 @@ Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-
 
 ## Step 2 ✔ The card names the action, shows its parameters and a policy message, and offers three choices
 
-- ✔ the title is "Sensitive Action Authorization Required" → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
-- ✔ the card says the agent is about to perform delete_file → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
-- ℹ Parameters are collapsed when the card opens (old docs and TMS ELITEA-1007: expanded by default) → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
-- ✔ the parameters name the file the agent wants to delete → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
-- ✔ a policy message is shown → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+- ✔ the title is "Sensitive Action Authorization Required" → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.d"
+- ✔ the card says the agent is about to perform delete_file → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
+- ℹ Parameters are collapsed when the card opens (old docs and TMS ELITEA-1007: expanded by default) → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.d"
+- ✔ the parameters name the file the agent wants to delete → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▾ filename: qa5-delete-me-12161621.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
+- ✔ a policy message is shown → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▾ filename: qa5-delete-me-12161621.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
 - ✔ Authorize, Block and Block with comment are offered → "buttons"
 
 ![UJ-GUARDRAIL-001-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-2.png)
@@ -47,7 +45,7 @@ Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-
 ## Step 4 ✔ Authorize: the card closes, the agent resumes and reports the deletion
 
 - ✔ the card closes after Authorize → "closed"
-- ✔ the agent finishes and says the file was deleted → "File \"qa5-delete-me-12091420.txt\" deleted successfully."
+- ✔ the agent finishes and says the file was deleted → "File \"qa5-delete-me-12161621.txt\" deleted successfully."
 
 ![UJ-GUARDRAIL-001-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-4.png)
 ![UJ-GUARDRAIL-001-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-4-reply.png)
@@ -57,7 +55,7 @@ Journey: [UJ-GUARDRAIL-001](../../journeys/guardrail/UJ-GUARDRAIL-001-authorize-
 - ✔ the deleted file is no longer in Artifacts → "gone"
 - ✔ the other file is still there → "present"
 - ✔ the Send button is enabled again → "enabled"
-- ✔ a new message is answered normally → "PING GRD-12091420"
+- ✔ a new message is answered normally → "PING GRD-12161621"
 
 ![UJ-GUARDRAIL-001-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5.png)
 ![UJ-GUARDRAIL-001-5-bucket.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5-bucket.png)

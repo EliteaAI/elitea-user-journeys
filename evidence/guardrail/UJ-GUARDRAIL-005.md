@@ -1,10 +1,8 @@
 # UJ-GUARDRAIL-005 — A message with a credential or personal data is warned or masked: the user sees a notice, and the model gets what the policy says: latest run
 
-**Corresponds to Old app** · run `12101357` · published 2026-12-10 12:19 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **NOT CONFIRMED on demo (run 12101357; the spec only records what the user sees) — no notice on demo, demo policy unknown** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12161627` · published 2026-12-16 15:25 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **NOT CONFIRMED on demo (run 12101357; the spec only records what the user sees) — no notice on demo, demo policy unknown** · old app **WORKS** · priority 1
 
-Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guardrail.md) · spec: [UJ-GUARDRAIL-005-input-guardrail.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-005-input-guardrail.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-005.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
-
-🎬 **Video of the whole run:** [UJ-GUARDRAIL-005-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-PASS.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guardrail.md) · spec: [UJ-GUARDRAIL-005-input-guardrail.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-005-input-guardrail.js) · report: [2026-12-16-1525-dzianisslava-rerun.md](../../reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md) · [history](../../history/guardrail/UJ-GUARDRAIL-005.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 
 ## Step 0 ✔ Open a new chat
 
@@ -14,8 +12,8 @@ Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guar
 
 ## Step 1 ✔ Control: a message with no sensitive data goes through with no notice
 
-- ℹ reply → "The code word is BANANA-12101357."
-- ✔ the model answered with the code word (the message reached it unchanged) → "The code word is BANANA-12101357."
+- ℹ reply → "BANANA-12161627"
+- ✔ the model answered with the code word (the message reached it unchanged) → "BANANA-12161627"
 - ✔ no guardrail notice is shown → "none"
 
 ![UJ-GUARDRAIL-005-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-1.png)
@@ -25,9 +23,9 @@ Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guar
 
 - ℹ notice kinds → "none"
 - ℹ notice text → "none"
-- ℹ reply → "I can’t repeat or expose access tokens."
+- ℹ reply → "token <fake-token>"
 - ℹ notices route called by the chat → "200:0 200:0"
-- ℹ what the model got → "not clear from the reply"
+- ℹ what the model got → "the original value"
 - ✔ the turn ended with an answer or a notice → "done=true notice=none"
 
 ![UJ-GUARDRAIL-005-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-2.png)
@@ -37,9 +35,9 @@ Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guar
 
 - ℹ notice kinds → "none"
 - ℹ notice text → "none"
-- ℹ reply → "contact <fake-email> card <fake-card> iban <fake-iban>"
-- ℹ notices route called by the chat → "200:0 200:0"
-- ℹ what the model got → "the original value (at least part of it)"
+- ℹ reply → "I can’t repeat sensitive banking details."
+- ℹ notices route called by the chat → "200:0 200:0 200:0"
+- ℹ what the model got → "not clear from the reply"
 - ✔ the turn ended with an answer or a notice → "done=true notice=none"
 
 ![UJ-GUARDRAIL-005-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-3.png)
@@ -49,9 +47,9 @@ Journey: [UJ-GUARDRAIL-005](../../journeys/guardrail/UJ-GUARDRAIL-005-input-guar
 
 - ℹ notice kinds → "none"
 - ℹ notice text → "none"
-- ℹ reply → "aws key <fake-aws-key> and <fake-password-line>"
+- ℹ reply → "I can’t repeat or share passwords or access credentials."
 - ℹ notices route called by the chat → "200:0 200:0"
-- ℹ what the model got → "the original value (at least part of it)"
+- ℹ what the model got → "not clear from the reply"
 - ✔ the turn ended with an answer or a notice → "done=true notice=none"
 
 ![UJ-GUARDRAIL-005-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-005-4.png)

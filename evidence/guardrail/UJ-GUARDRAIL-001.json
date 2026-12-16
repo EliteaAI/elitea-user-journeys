@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-001-authorize-sensitive-tool.js",
- "run": "12091420",
+ "run": "12161621",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a bucket with two files, the Artifact toolkit with delete_file and an agent (API)",
    "ok": true,
-   "at": "112012",
-   "shot": "evidence/j1-0.png",
-   "ms": 11471
+   "at": "132112",
+   "shot": "evidence/UJ-GUARDRAIL-001-0.png",
+   "ms": 10450
   },
   {
    "n": "1",
    "title": "Ask the agent in chat to delete the file",
    "ok": true,
-   "at": "112024",
-   "shot": "evidence/j1-1.png",
-   "ms": 12717
+   "at": "132122",
+   "shot": "evidence/UJ-GUARDRAIL-001-1.png",
+   "ms": 12753
   },
   {
    "n": "2",
    "title": "The card names the action, shows its parameters and a policy message, and offers three choices",
    "ok": true,
-   "at": "112037",
-   "shot": "evidence/j1-2.png",
-   "ms": 10302
+   "at": "132135",
+   "shot": "evidence/UJ-GUARDRAIL-001-2.png",
+   "ms": 10260
   },
   {
    "n": "3",
    "title": "While the card waits, nothing is deleted and sending is blocked",
    "ok": true,
-   "at": "112047",
-   "shot": "evidence/j1-3.png",
-   "ms": 31384
+   "at": "132145",
+   "shot": "evidence/UJ-GUARDRAIL-001-3.png",
+   "ms": 31763
   },
   {
    "n": "4",
    "title": "Authorize: the card closes, the agent resumes and reports the deletion",
    "ok": true,
-   "at": "112118",
-   "shot": "evidence/j1-4.png",
-   "ms": 11636
+   "at": "132217",
+   "shot": "evidence/UJ-GUARDRAIL-001-4.png",
+   "ms": 8529
   },
   {
    "n": "5",
    "title": "The file is gone from the bucket, the other file stays, and the chat works again",
    "ok": true,
-   "at": "112130",
-   "shot": "evidence/j1-5.png",
-   "ms": 20309
+   "at": "132225",
+   "shot": "evidence/UJ-GUARDRAIL-001-5.png",
+   "ms": 23344
   }
  ],
  "checks": [
@@ -71,32 +71,32 @@
    "step": "2",
    "name": "the title is \"Sensitive Action Authorization Required\"",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.d"
   },
   {
    "step": "2",
    "name": "the card says the agent is about to perform delete_file",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
   },
   {
    "step": "2",
    "name": "Parameters are collapsed when the card opens (old docs and TMS ELITEA-1007: expanded by default)",
    "ok": true,
    "info": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.d"
   },
   {
    "step": "2",
    "name": "the parameters name the file the agent wants to delete",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▾ filename: qa5-delete-me-12161621.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
   },
   {
    "step": "2",
    "name": "a policy message is shown",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12091420.delete_file Parameters ▾ filename: qa5-delete-me-12091420.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12091420.delete_file'. Authorize Block Block with Comment"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-guard-tk-12161621.delete_file Parameters ▾ filename: qa5-delete-me-12161621.txt EPAM requires approval before running the sensitive action 'QA5-guard-tk-12161621.delete_file'. Authorize Block Block with Comment"
   },
   {
    "step": "2",
@@ -138,7 +138,7 @@
    "step": "4",
    "name": "the agent finishes and says the file was deleted",
    "ok": true,
-   "observed": "File \"qa5-delete-me-12091420.txt\" deleted successfully."
+   "observed": "File \"qa5-delete-me-12161621.txt\" deleted successfully."
   },
   {
    "step": "5",
@@ -162,7 +162,7 @@
    "step": "5",
    "name": "a new message is answered normally",
    "ok": true,
-   "observed": "PING GRD-12091420"
+   "observed": "PING GRD-12161621"
   }
  ],
  "defects": {},
@@ -181,15 +181,17 @@
  "area": "guardrail",
  "old_status": "WORKS",
  "report_verdict": "PASS (run 12091420)",
- "published": {
-  "date": "2026-12-09",
-  "qa": "dzianisslava",
-  "build": "not shown in the UI",
-  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-09T13:11Z"
- },
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-001-authorize-sensitive-tool.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:25Z",
+  "reason": "regression",
+  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+ },
  "assets": [
   "UJ-GUARDRAIL-001-0.png",
   "UJ-GUARDRAIL-001-1-chat.png",
@@ -205,8 +207,7 @@
   "UJ-GUARDRAIL-001-4.png",
   "UJ-GUARDRAIL-001-5-bucket.png",
   "UJ-GUARDRAIL-001-5-next.png",
-  "UJ-GUARDRAIL-001-5.png",
-  "UJ-GUARDRAIL-001-PASS.webm"
+  "UJ-GUARDRAIL-001-5.png"
  ],
  "asset_urls": {
   "UJ-GUARDRAIL-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-0.png",
@@ -223,7 +224,6 @@
   "UJ-GUARDRAIL-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-4.png",
   "UJ-GUARDRAIL-001-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5-bucket.png",
   "UJ-GUARDRAIL-001-5-next.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5-next.png",
-  "UJ-GUARDRAIL-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5.png",
-  "UJ-GUARDRAIL-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-PASS.webm"
+  "UJ-GUARDRAIL-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-001-5.png"
  }
 }

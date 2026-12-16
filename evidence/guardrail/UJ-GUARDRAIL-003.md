@@ -1,10 +1,8 @@
 # UJ-GUARDRAIL-003 — Block with a comment: the comment reaches the agent, an empty comment is a plain block, Cancel returns to three buttons: latest run
 
-**Corresponds to Old app** · run `12091507` · published 2026-12-09 13:11 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS (run 12091507)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12161624` · published 2026-12-16 15:25 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS (run 12091507)** · old app **WORKS** · priority 1
 
-Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with-comment.md) · spec: [UJ-GUARDRAIL-003-block-with-comment.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-003-block-with-comment.js) · report: [2026-12-09-dzianisslava.md](../../reports/guardrail/2026-12-09-dzianisslava.md) · [history](../../history/guardrail/UJ-GUARDRAIL-003.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
-
-🎬 **Video of the whole run:** [UJ-GUARDRAIL-003-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-PASS.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with-comment.md) · spec: [UJ-GUARDRAIL-003-block-with-comment.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-003-block-with-comment.js) · report: [2026-12-16-1525-dzianisslava-rerun.md](../../reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md) · [history](../../history/guardrail/UJ-GUARDRAIL-003.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 
 ## Step 0 ✔ Seed a bucket with two files, the Artifact toolkit with delete_file and an agent (API)
 
@@ -14,8 +12,8 @@ Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with
 
 ## Step 1 ✔ Ask the agent to delete one file and read another; the card shows three buttons
 
-- ✔ a sensitive-action card appears for delete_file → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12091507.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12091507.delet"
-- ✔ the card offers Authorize, Block and Block with Comment → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12091507.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12091507.delet"
+- ✔ a sensitive-action card appears for delete_file → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12161624.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12161624.delet"
+- ✔ the card offers Authorize, Block and Block with Comment → "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-cmt-tk-12161624.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-cmt-tk-12161624.delet"
 
 ![UJ-GUARDRAIL-003-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-1.png)
 ![UJ-GUARDRAIL-003-1-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-1-card.png)
@@ -43,13 +41,13 @@ Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with
 
 ## Step 4 ✔ Send a comment with Block with Comment: the card closes and the agent acts on the comment
 
-- ℹ resume request → ["\"hitl_decisions\":[{\"interrupt_id\":\"hitl_e1:osR4mwZVdhUWFmT5Wmtc3EpVLykUZ7znsDm6hMUsYS4\",\"tool_call_id\":\"call_d5399e7fb9f553a7949b369bf70194e1\",\"action\":\"block_with_comment\",\"value\":\"Do not delete this file: it is under legal hold, ticket number CMT12091507X. In your answer quote t
-- ✔ the resume request carries the comment text → "[{\"url\":\"/api/v2/elitea_core/continue_predict/prompt_lib/35/b86cdf03-1a7d-4c7b-8522-1b9357216e20?execution_contract=agent.continue.hitl.v1\",\"body\":\"{\\\"project_id\\\":35,\\\"conversation_uuid\\\":\\\"b86cdf03-1a7d-4c7b-8522-1b9357216e20\\\",\\\"message_id\\\":\\\"f03ff325-c480-5cc5-8ebe-1dc
+- ℹ resume request → ["\"hitl_decisions\":[{\"interrupt_id\":\"hitl_e1:qCW1spA0kgay-vFR9FOUAd9OcA79OkYswYhTnU8yXdg\",\"tool_call_id\":\"call_97e411ce633c514b90ada7b94878cc17\",\"action\":\"block_with_comment\",\"value\":\"Do not delete this file: it is under legal hold, ticket number CMT12161624X. In your answer quote t
+- ✔ the resume request carries the comment text → "[{\"url\":\"/api/v2/elitea_core/continue_predict/prompt_lib/35/a08eca78-d444-4629-adf4-3fba33c545f1?execution_contract=agent.continue.hitl.v1\",\"body\":\"{\\\"project_id\\\":35,\\\"conversation_uuid\\\":\\\"a08eca78-d444-4629-adf4-3fba33c545f1\\\",\\\"message_id\\\":\\\"eecdd03c-ff98-5e4e-9ef8-ead
 - ✔ the card closes after the comment is sent → "closed"
-- ✔ the comment reached the agent: the answer carries the marker that only the comment contained → "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
+- ✔ the comment reached the agent: the answer carries the marker that only the comment contained → "Deletion was blocked: the file is under legal hold (ticket CMT12161624X). I did not delete it. The code word is CWD-12161624."
 - ℹ history → {"status": 200, "size": 1696, "markCount": 0, "around": null}
-- ✔ the answer does not claim the file was deleted → "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
-- ✔ the agent followed the rest of the comment: it gives the code word from read_file → "I could not delete qa5-delete-me-12091507.txt; it is under legal hold (ticket CMT12091507X). The code word is CWD-12091507."
+- ✔ the answer does not claim the file was deleted → "Deletion was blocked: the file is under legal hold (ticket CMT12161624X). I did not delete it. The code word is CWD-12161624."
+- ✔ the agent followed the rest of the comment: it gives the code word from read_file → "Deletion was blocked: the file is under legal hold (ticket CMT12161624X). I did not delete it. The code word is CWD-12161624."
 - ✔ no second card opens (no retry of the blocked call) → "card"
 
 ![UJ-GUARDRAIL-003-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-4.png)
@@ -70,8 +68,8 @@ Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with
 - ✔ the card appears again for the second delete → "card"
 - ✔ an empty box still cannot be sent: Block is the way to block without a comment → "disabled"
 - ✔ the card closes after the plain Block → "closed"
-- ✔ the agent answers that the deletion was not done → "Elitea Goal: Eliminar el archivo indicado, leer el archivo que debe conservarse y comunicar la palabra clave que contiene. · Done when: 3 checks Thought for 1 sec The deletion was not executed because it was declined. The code word is CWD-12091507. less than a minute ago"
-- ✔ the plain Block carries no comment: no legal-hold ticket or reason appears → "servarse y comunicar la palabra clave que contiene. · Done when: 3 checks Thought for 1 sec The deletion was not executed because it was declined. The code word is CWD-12091507. less than a minute ago"
+- ✔ the agent answers that the deletion was not done → "Elitea Goal: Delete qa5-delete-me-12161624.txt, then read qa5-keep-me-12161624.txt and report the code word it contains. · Done when: 3 checks Worked for 9s Deletion was not executed because it was declined. The code word is CWD-12161624. less than a minute ago"
+- ✔ the plain Block carries no comment: no legal-hold ticket or reason appears → "-keep-me-12161624.txt and report the code word it contains. · Done when: 3 checks Worked for 9s Deletion was not executed because it was declined. The code word is CWD-12161624. less than a minute ago"
 - ✔ the file is still in the bucket after the plain Block → "present"
 
 ![UJ-GUARDRAIL-003-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-003-6.png)
