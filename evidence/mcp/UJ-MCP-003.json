@@ -1,0 +1,348 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-003-configure-every-field.js",
+ "run": "12160750",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Choose a unique name",
+   "ok": true,
+   "at": "075016",
+   "shot": "evidence/j3-0.png",
+   "ms": 6278
+  },
+  {
+   "n": "1",
+   "title": "MCPs → New MCP → Remote → Remote MCP: defaults",
+   "ok": false,
+   "at": "075023",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "timeoutBox",
+    "ttlBox",
+    "caching",
+    "tls"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 12673
+  },
+  {
+   "n": "2",
+   "title": "Save with a name and no URL",
+   "ok": false,
+   "at": "075035",
+   "loc": [
+    "nameBox",
+    "save",
+    "required"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 9051
+  },
+  {
+   "n": "3",
+   "title": "Save with a URL and no name",
+   "ok": true,
+   "at": "075044",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "urlBox",
+    "save",
+    "required"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 14496
+  },
+  {
+   "n": "4",
+   "title": "Fill every field and Save",
+   "ok": true,
+   "at": "075059",
+   "loc": [
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "clientBox",
+    "scopesBox",
+    "timeoutBox",
+    "ttlBox",
+    "tls",
+    "save",
+    "caching"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 23789
+  },
+  {
+   "n": "5",
+   "title": "Raw Json shows the same values",
+   "ok": true,
+   "at": "075123",
+   "loc": [
+    "rawJson"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 11396
+  },
+  {
+   "n": "6",
+   "title": "Cancel during creation",
+   "ok": true,
+   "at": "075134",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "urlBox",
+    "cancel",
+    "dialog"
+   ],
+   "shot": "evidence/j3-6.png",
+   "ms": 17837
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "name chosen",
+   "ok": true,
+   "observed": "QA5-mcp-003-12160750"
+  },
+  {
+   "step": "1",
+   "name": "Timeout default is 300",
+   "ok": false,
+   "observed": "",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Cache TTL default is 300",
+   "ok": false,
+   "observed": "",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Enable Caching is checked by default",
+   "ok": false,
+   "observed": "checked",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Verify TLS is checked by default",
+   "ok": false,
+   "observed": "checked",
+   "defect": "D3"
+  },
+  {
+   "step": "2",
+   "name": "\"Field is required\" is shown under the URL field",
+   "ok": false,
+   "observed": "required count: 0",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "the page stays on the create form (nothing is saved)",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/mcps/all/16",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "\"Field is required\" is shown under the name field",
+   "ok": true,
+   "observed": "required count: 1"
+  },
+  {
+   "step": "3",
+   "name": "the page stays on the create form",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/mcps/create"
+  },
+  {
+   "step": "4",
+   "name": "the saved MCP opens with its name",
+   "ok": true,
+   "observed": "QA5-mcp-003-12160750"
+  },
+  {
+   "step": "4",
+   "name": "description is kept",
+   "ok": true,
+   "observed": "Full configuration test MCP"
+  },
+  {
+   "step": "4",
+   "name": "URL is kept",
+   "ok": true,
+   "observed": "https://mcp.example.com/mcp"
+  },
+  {
+   "step": "4",
+   "name": "Client ID is kept",
+   "ok": true,
+   "observed": "test_client_id"
+  },
+  {
+   "step": "4",
+   "name": "Scopes are kept",
+   "ok": true,
+   "observed": "read, write"
+  },
+  {
+   "step": "4",
+   "name": "Timeout is 600",
+   "ok": true,
+   "observed": "600"
+  },
+  {
+   "step": "4",
+   "name": "Cache TTL is 120",
+   "ok": true,
+   "observed": "120"
+  },
+  {
+   "step": "4",
+   "name": "Verify TLS is unchecked",
+   "ok": true,
+   "observed": "unchecked"
+  },
+  {
+   "step": "4",
+   "name": "Enable Caching is still checked",
+   "ok": true,
+   "observed": "checked"
+  },
+  {
+   "step": "5",
+   "name": "JSON has the name",
+   "ok": true,
+   "observed": "name in JSON"
+  },
+  {
+   "step": "5",
+   "name": "JSON has timeout 600",
+   "ok": true,
+   "observed": "timeout"
+  },
+  {
+   "step": "5",
+   "name": "JSON has cache_ttl 120",
+   "ok": true,
+   "observed": "cache_ttl"
+  },
+  {
+   "step": "5",
+   "name": "JSON has the URL",
+   "ok": true,
+   "observed": "url"
+  },
+  {
+   "step": "5",
+   "name": "JSON has client_id",
+   "ok": true,
+   "observed": "client_id"
+  },
+  {
+   "step": "6",
+   "name": "a confirmation dialog asks to confirm the cancel",
+   "ok": true,
+   "observed": "Warning\nAre you sure you want to cancel creation of this MCP?\nCancel\nDiscard"
+  },
+  {
+   "step": "6",
+   "name": "the form is left",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/mcps/create"
+  },
+  {
+   "step": "6",
+   "name": "the cancelled MCP is not in the list",
+   "ok": true,
+   "observed": "count 0"
+  }
+ ],
+ "defects": {
+  "D3": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "075039",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/16"
+  },
+  {
+   "at": "075110",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/17"
+  },
+  {
+   "at": "075126",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/17"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-003",
+ "slug": "configure-every-field",
+ "n": 3,
+ "title": "Configure every field and get validation on missing input",
+ "priority": "2",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T07:55Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-003-configure-every-field.md",
+ "assets": [
+  "UJ-MCP-003-0.png",
+  "UJ-MCP-003-1.png",
+  "UJ-MCP-003-2-no-url.png",
+  "UJ-MCP-003-2.png",
+  "UJ-MCP-003-3-no-name.png",
+  "UJ-MCP-003-3.png",
+  "UJ-MCP-003-4-filled.png",
+  "UJ-MCP-003-4.png",
+  "UJ-MCP-003-5-raw.png",
+  "UJ-MCP-003-5.png",
+  "UJ-MCP-003-6-dialog.png",
+  "UJ-MCP-003-6.png",
+  "UJ-MCP-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-0.png",
+  "UJ-MCP-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-1.png",
+  "UJ-MCP-003-2-no-url.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-2-no-url.png",
+  "UJ-MCP-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-2.png",
+  "UJ-MCP-003-3-no-name.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-3-no-name.png",
+  "UJ-MCP-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-3.png",
+  "UJ-MCP-003-4-filled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-4-filled.png",
+  "UJ-MCP-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-4.png",
+  "UJ-MCP-003-5-raw.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-5-raw.png",
+  "UJ-MCP-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-5.png",
+  "UJ-MCP-003-6-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-6-dialog.png",
+  "UJ-MCP-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-6.png",
+  "UJ-MCP-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-003-KNOWN.webm"
+ }
+}

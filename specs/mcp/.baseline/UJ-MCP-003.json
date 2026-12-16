@@ -1,0 +1,161 @@
+{
+ "spec": "j3-configure-every-field.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "name chosen",
+   "cond": "!!name",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Timeout default is 300",
+   "cond": "(await loc('timeoutBox').inputValue()) === '300'",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Cache TTL default is 300",
+   "cond": "(await loc('ttlBox').inputValue()) === '300'",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Enable Caching is checked by default",
+   "cond": "await loc('caching').isChecked()",
+   "defect": "D3"
+  },
+  {
+   "step": "1",
+   "name": "Verify TLS is checked by default",
+   "cond": "await loc('tls').isChecked()",
+   "defect": "D3"
+  },
+  {
+   "step": "2",
+   "name": "\"Field is required\" is shown under the URL field",
+   "cond": "(await loc('required').count()) > 0",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "the page stays on the create form (nothing is saved)",
+   "cond": "/\\/mcps\\/create/.test(page.url())",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "\"Field is required\" is shown under the name field",
+   "cond": "(await loc('required').count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the page stays on the create form",
+   "cond": "/\\/mcps\\/create/.test(page.url())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the saved MCP opens with its name",
+   "cond": "(await loc('nameBox').inputValue()) === name",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "description is kept",
+   "cond": "(await loc('descBox').inputValue()) === 'Full configuration test MCP'",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "URL is kept",
+   "cond": "(await loc('urlBox').inputValue()) === MCP_URL",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Client ID is kept",
+   "cond": "(await loc('clientBox').inputValue()) === 'test_client_id'",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Scopes are kept",
+   "cond": "/read.*write/.test(await loc('scopesBox').inputValue())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Timeout is 600",
+   "cond": "(await loc('timeoutBox').inputValue()) === '600'",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Cache TTL is 120",
+   "cond": "(await loc('ttlBox').inputValue()) === '120'",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Verify TLS is unchecked",
+   "cond": "!(await loc('tls').isChecked())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Enable Caching is still checked",
+   "cond": "await loc('caching').isChecked()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "JSON has the name",
+   "cond": "txt.includes(name)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "JSON has timeout 600",
+   "cond": "/\"timeout\"\\s*:\\s*\"?600/.test(txt), 'timeout'); await expect('JSON has cache_ttl 120', /\"cache_ttl\"\\s*:\\s*\"?120/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "JSON has cache_ttl 120",
+   "cond": "/\"cache_ttl\"\\s*:\\s*\"?120/.test(txt), 'cache_ttl'); await expect('JSON has the URL', txt.includes(MCP_URL), 'url'); await expect('JSON has client_id', txt.includes('test_client_id'), 'client_id'); }); await step(6, 'Cancel during creation', async () => { await openForm(); const cname = fresh('QA5-mcp-003-cancel'); await loc('nameBox').fill(cname); await loc('urlBox').fill(MCP_URL); await loc('cancel').click(); await loc('dialog').waitFor({ timeout: 10000 }); await shot('6-dialog', page.locator('main')); await expect('a confirmation dialog asks to confirm the cancel', /cancel creation/i.test(await loc('dialog').innerText()), (await loc('dialog').innerText()).slice(0, 80)); await loc('dialog').getByRole('button', { name: 'Discard' }).click(); await page.waitForTimeout(1500); await expect('the form is left', await poll(async () => (await loc('nameBox').count()) === 0, Boolean, 10000, 500), page.url()); await openApp('mcps', loc('newMcp')); await expect('the cancelled MCP is not in the list', (await page.getByText(cname).count()) === 0, 'count ' + await page.getByText(cname).count()); });",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "JSON has the URL",
+   "cond": "txt.includes(MCP_URL)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "JSON has client_id",
+   "cond": "txt.includes('test_client_id')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "a confirmation dialog asks to confirm the cancel",
+   "cond": "/cancel creation/i.test(await loc('dialog').innerText())",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the form is left",
+   "cond": "await poll(async () => (await loc('nameBox').count()) === 0, Boolean, 10000, 500)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the cancelled MCP is not in the list",
+   "cond": "(await page.getByText(cname).count()) === 0",
+   "defect": null
+  }
+ ]
+}

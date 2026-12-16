@@ -6,16 +6,17 @@ One file per journey (`UJ-MCP-NNN-<slug>.md`). Priority 1 = highest. Old app = t
 |---|---|---|---|---|---|---|---|---|---|
 | [UJ-MCP-001](UJ-MCP-001-connect-remote-mcp.md) | Connect a remote MCP server and load its tools | 1 | WORKS | KNOWN | 2026-12-16 07:25 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-001-connect-remote-mcp.js) | [evidence](../../evidence/mcp/UJ-MCP-001.md) | [history](../../history/mcp/UJ-MCP-001.md) | — |
 | [UJ-MCP-002](UJ-MCP-002-prove-tool-test-settings.md) | Prove a tool in Test settings | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-16 07:37 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-002-prove-tool-test-settings.js) | [evidence](../../evidence/mcp/UJ-MCP-002.md) | [history](../../history/mcp/UJ-MCP-002.md) | — |
+| [UJ-MCP-003](UJ-MCP-003-configure-every-field.md) | Configure every field and get validation on missing input | 2 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-16 07:55 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-003-configure-every-field.js) | [evidence](../../evidence/mcp/UJ-MCP-003.md) | [history](../../history/mcp/UJ-MCP-003.md) | — |
 
 ## Why these journeys (round 2026-12-15, factory)
 
-Plan approved on issue #159 (7 journeys, one per session). Env: https://demo.elitea.ai. Built so far: J1, J2.
+Plan approved on issue #159 (7 journeys, one per session). Env: https://demo.elitea.ai. Built so far: J1, J2, J3.
 
 | # | ID | Journey | Priority | Status |
 |---|---|---|---|---|
 | J1 | UJ-MCP-001 | Connect a remote MCP server and load its tools | 1 | built |
 | J2 | UJ-MCP-002 | Prove a tool in Test settings | 1 | built |
-| J3 | UJ-MCP-003 | Configure every field and get validation on missing input | 2 | planned |
+| J3 | UJ-MCP-003 | Configure every field and get validation on missing input | 2 | built |
 | J4 | UJ-MCP-004 | Edit a remote MCP and discard changes | 1 | planned |
 | J5 | UJ-MCP-005 | Recover from an unreachable server | 2 | planned |
 | J6 | UJ-MCP-006 | Give an agent the tools of a remote MCP | 1 | planned |

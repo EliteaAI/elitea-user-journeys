@@ -4,5 +4,6 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 07:55 UTC | round | [UJ-MCP-003](mcp/UJ-MCP-003.md) | configure-every-field | factory | demo.elitea.ai | … | `12160750` | ? | KNOWN | D2, D3 | [report](../reports/mcp/2026-12-15-factory.md) |
 | 2026-12-16 07:37 UTC | round | [UJ-MCP-002](mcp/UJ-MCP-002.md) | prove-tool-test-settings | factory | demo.elitea.ai | … | `12160735` | ? | KNOWN | D1 | [report](../reports/mcp/2026-12-15-factory.md) |
 | 2026-12-16 07:25 UTC | round | [UJ-MCP-001](mcp/UJ-MCP-001.md) | connect-remote-mcp | factory | demo.elitea.ai | … | `12160723` | PASS (KNOWN D1, Low) | KNOWN | D1 | [report](../reports/mcp/2026-12-15-factory.md) |

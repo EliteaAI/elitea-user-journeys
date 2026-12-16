@@ -60,3 +60,4 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 |---|---|---|---|---|---|
 | [UJ-MCP-001](../../journeys/mcp/UJ-MCP-001-connect-remote-mcp.md) | Connect a remote MCP server and load its tools | 1 | [`UJ-MCP-001-connect-remote-mcp.js`](journeys/UJ-MCP-001-connect-remote-mcp.js) | `./run.sh UJ-MCP-001` | [evidence](../../evidence/mcp/UJ-MCP-001.md) |
 | [UJ-MCP-002](../../journeys/mcp/UJ-MCP-002-prove-tool-test-settings.md) | Prove a tool in Test settings | 1 | [`UJ-MCP-002-prove-tool-test-settings.js`](journeys/UJ-MCP-002-prove-tool-test-settings.js) | `./run.sh UJ-MCP-002` | [evidence](../../evidence/mcp/UJ-MCP-002.md) |
+| [UJ-MCP-003](../../journeys/mcp/UJ-MCP-003-configure-every-field.md) | Configure every field and get validation on missing input | 2 | [`UJ-MCP-003-configure-every-field.js`](journeys/UJ-MCP-003-configure-every-field.js) | `./run.sh UJ-MCP-003` | [evidence](../../evidence/mcp/UJ-MCP-003.md) |
