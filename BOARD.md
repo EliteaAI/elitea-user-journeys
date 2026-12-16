@@ -38,8 +38,6 @@ comment and a ⏱️ *Session spend* comment (time, tokens, ≈ money).
 3. In the issue's right sidebar, **Projects** must show *User Journeys*. If not: Projects → ⚙ → *User Journeys*.
 4. On the board, drag the card from **Backlog** to **Approved**. Nothing starts before this.
 
-A Confluence version of this guide: `journey-board-guide.confluence.txt` (kept by the QA team, same content).
-
 ## 3. Design — create and test new journeys
 
 The team flow (`.claude/skills/elitea-ng/e2e-flow.html` §3.1): **plan → you review → one journey per session →
