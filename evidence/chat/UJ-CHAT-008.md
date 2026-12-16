@@ -1,12 +1,12 @@
 # UJ-CHAT-008 — Work on a chat with teammates: latest run
 
-**KNOWN** · run `12141710` · published 2026-12-14 13:19 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
+**FAIL** · run `12161708` · published 2026-12-16 13:15 UTC · marara-h · rerun · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS** · priority 1
 
-Journey: [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) · spec: [UJ-CHAT-008-chat-with-teammates.js](../../specs/chat/journeys/UJ-CHAT-008-chat-with-teammates.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-008.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
+Journey: [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) · spec: [UJ-CHAT-008-chat-with-teammates.js](../../specs/chat/journeys/UJ-CHAT-008-chat-with-teammates.js) · report: [2026-12-16-1315-marara-h-rerun.md](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) · [history](../../history/chat/UJ-CHAT-008.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 
-🎬 **Video of the whole run:** [UJ-CHAT-008-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-CHAT-008-FAIL.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-FAIL.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D19** reproduced · **D21** reproduced
+Known defects: **D19** reproduced · **D21** not reproduced
 
 ## Step 0 ✔ Setup: a private chat with only you in it; read B and C from the project members
 
@@ -15,9 +15,10 @@ Known defects: **D19** reproduced · **D21** reproduced
 
 ## Step 1 ✔ New chat: open + (is there Invite Users?)
 
-- ℹ NG + menu on a new chat (old app: Attach Files … MCPs, Invite Users) → "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Skills"
-- ✔ + menu opens with the participant kinds → "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Skills"
-- ℹ Invite Users in the NG + menu → "absent: users are added in Participants"
+- ℹ project switched in storage → {"from": "19", "to": "21"}
+- ℹ NG + menu on a new chat (old app: Attach Files … MCPs, Invite Users) → "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Invite Users"
+- ✔ + menu opens with the participant kinds → "Attach Files 10 left Modules Agents Pipelines Toolkits MCPs Invite Users"
+- ℹ Invite Users in the NG + menu → "present"
 
 ![UJ-CHAT-008-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1.png)
 ![UJ-CHAT-008-1-plus.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1-plus.png)
@@ -36,8 +37,8 @@ Known defects: **D19** reproduced · **D21** reproduced
 
 ## Step 3.5 ✔ As B (own window, not in the chat): the private chat is not listed and its URL is refused
 
-- ✔ B: private chat not in B's Chats list → "Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived"
-- ✔ B: the private chat's direct URL is refused → "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , 
+- ✔ B: private chat not in B's Chats list → "Pinned hi all, nice purple Previous 7 days 6 Archived"
+- ✔ B: the private chat's direct URL is refused → "url=https://demo.elitea.ai/app/chat/327 · Q Project: QA TEAM Chats Pinned hi all, nice purple Previous 7 days 6 Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats Hello, autotest! What can I do for you today? GPT-5.6-Terra To completion"
 
 ![UJ-CHAT-008-3.5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.5.png)
 ![UJ-CHAT-008-3.5-list-B.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.5-list-B.png)
@@ -55,7 +56,7 @@ Known defects: **D19** reproduced · **D21** reproduced
 ## Step 4.5 ✔ As B: the public chat can be found and opened
 
 - ℹ B: Chats list shows the public chat → "listed"
-- ✔ B: the public chat opens → "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141710 Finished QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Works
+- ✔ B: the public chat opens → "url=https://demo.elitea.ai/app/chat/327 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12161708 Finished Previous 7 days 6 Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats QA5-C8-12161708 Hello, autotest! What can I do for you today? G
 
 ![UJ-CHAT-008-4.5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.5.png)
 ![UJ-CHAT-008-4.5-B.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.5-B.png)
@@ -71,7 +72,7 @@ Known defects: **D19** reproduced · **D21** reproduced
 
 ## Step 5.5 ✔ As B (still not a participant): the restricted chat's URL is refused again
 
-- ✔ B: restricted chat refused → "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , 
+- ✔ B: restricted chat refused → "url=https://demo.elitea.ai/app/chat/327 · Q Project: QA TEAM Chats Pinned hi all, nice purple Previous 7 days 6 Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats Hello, autotest! What can I do for you today? GPT-5.6-Terra To completion"
 
 ![UJ-CHAT-008-5.5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.5.png)
 ![UJ-CHAT-008-5.5-B.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.5-B.png)
@@ -110,7 +111,7 @@ Known defects: **D19** reproduced · **D21** reproduced
 
 ## Step 10 ✔ Send the mention-only message: both mentions in history, no AI answer
 
-- ✔ message with both mentions in history → "Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12141710 less than a minute ago"
+- ✔ message with both mentions in history → "Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12161708 less than a minute ago"
 - ✔ no AI answer for a mention-only message → "messages 0 → 1"
 
 ![UJ-CHAT-008-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-10.png)
@@ -118,7 +119,7 @@ Known defects: **D19** reproduced · **D21** reproduced
 
 ## Step 11 ✔ Your own bell: no notification about your own mention
 
-- ✔ no self-mention notification for this chat → "Run failed A run stopped with an error. Open the conversation 14 minutes ago Run needs you A run waits for your answer. Open the conversation 15 minutes ago Run needs you A run waits for your answer. Open the conversation 17 minutes ago Run failed A run stopped with an error. Open the conversation 
+- ✔ no self-mention notification for this chat → "Run failed A run stopped with an error. Open the conversation 3 minutes ago Run failed A run stopped with an error. Open the conversation 3 minutes ago Run finished A run is done. Open the conversation 4 minutes ago Run failed A run stopped with an error. Open the conversation 5 minutes ago Run fai
 
 ![UJ-CHAT-008-11.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.png)
 ![UJ-CHAT-008-11-bell.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11-bell.png)
@@ -126,11 +127,11 @@ Known defects: **D19** reproduced · **D21** reproduced
 ## Step 11.5 ✘ As B: the bell shows that you added B and mentioned B; the chat opens with history
 
 - ℹ B: unread dot on the bell → "shown"
-- ✔ B: one mention notification arrived for this message → "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all"
-- ✘ B: the mention notification names the sender and the chat (old: "<sender> mentioned you in <chat>") `[D19]` → "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all"
-- ✘ B: a notification that B was added to the chat (chat_user_added) `[D21]` → "Notifications Chat user mentioned less than a minute ago Chat user mentioned 14 minutes ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Chat user mentioned about 1 hour ago Mark all as read View all"
+- ✘ B: one mention notification arrived for this message → "Notifications Mariam Hakobyan mentioned you · Open chat less than a minute ago Mariam Hakobyan added you to QA5-C8-12161708 in the QA TEAM project. 1 minute ago Mariam Hakobyan added you to Greeting Exchange in the QA TEAM project. about 5 hours ago Mariam Hakobyan mentioned you · Open chat 2 days 
+- ✔ B: the mention notification names the sender and the chat (old: "<sender> mentioned you in <chat>") `[D19]` → "Notifications Mariam Hakobyan mentioned you · Open chat less than a minute ago Mariam Hakobyan added you to QA5-C8-12161708 in the QA TEAM project. 1 minute ago Mariam Hakobyan added you to Greeting Exchange in the QA TEAM project. about 5 hours ago Mariam Hakobyan mentioned you · Open chat 2 days 
+- ✔ B: a notification that B was added to the chat (chat_user_added) `[D21]` → "Notifications Mariam Hakobyan mentioned you · Open chat less than a minute ago Mariam Hakobyan added you to QA5-C8-12161708 in the QA TEAM project. 1 minute ago Mariam Hakobyan added you to Greeting Exchange in the QA TEAM project. about 5 hours ago Mariam Hakobyan mentioned you · Open chat 2 days 
 - ✘ B: clicking the mention notification opens the chat `[D19]` → "before https://demo.elitea.ai/app/chat → after https://demo.elitea.ai/app/chat"
-- ✔ B (participant): the chat opens with the mention message → "url=https://demo.elitea.ai/app/chat/316 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12141710 Finished QA5-C8-12141656 Finished QA5-C8-12141606 Finished QA5-C8-12141602 Finished QA5-C8-12141557 Finished QA5-C8-12141548 Finished Archived Applications Artifacts Marketplace Works
+- ✔ B (participant): the chat opens with the mention message → "url=https://demo.elitea.ai/app/chat/327 · Q Project: QA TEAM Chats Pinned hi all, nice purple Today QA5-C8-12161708 Finished Previous 7 days 6 Archived Applications Artifacts Marketplace Workshop AU autotest user_3 , Account menu Chats QA5-C8-12161708 Mariam Hakobyan @autotest user_3 and @Aksana Ba
 - ✔ B can send a message in the shared chat → "sent"
 
 ![UJ-CHAT-008-11.5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-11.5.png)
@@ -142,7 +143,7 @@ Known defects: **D19** reproduced · **D21** reproduced
 ## Step 12 ✔ Reload: you still have the chat, its history and B + C
 
 - ✔ after reload: B and C still participants → "Mention Aksana Bakovets A Aksana Bakovets Mariam Hakobyan M Mariam Hakobyan Mention autotest user_3 A autotest user_3"
-- ✔ after reload: the mention message is in the history → "Chats QA5-C8-12141710 Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12141710 1 minute ago autotest user_3 B was here Ref: QA5-C8B-12141710 less than a minute ago Elitea Writing the brief… GPT-5.6-Terra To completion"
+- ✔ after reload: the mention message is in the history → "Chats QA5-C8-12161708 Mariam Hakobyan @autotest user_3 and @Aksana Bakovets Ref: QA5-C8-12161708 1 minute ago autotest user_3 B was here Ref: QA5-C8B-12161708 less than a minute ago Elitea Writing the brief… GPT-5.6-Terra To completion"
 - ℹ B's message visible to you after reload → "yes"
 
 ![UJ-CHAT-008-12.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-12.png)
