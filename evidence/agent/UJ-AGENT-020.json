@@ -1,0 +1,746 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-020-publish-tree.js",
+ "run": "12151500",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the tree (API): agent with notes, 2 skills, sub-agent, sub-pipeline with a secret toolkit; skill C and an agent without notes",
+   "ok": true,
+   "at": "120043",
+   "shot": "evidence/j20-0.png",
+   "ms": 14612
+  },
+  {
+   "n": "1",
+   "title": "Main agent on a project-specific model (GPT-6-Luna) → Publish → blocked, the message names the model",
+   "ok": false,
+   "at": "120058",
+   "shot": "evidence/j20-1.png",
+   "ms": 82483
+  },
+  {
+   "n": "2",
+   "title": "Main back on Claude Haiku 5.5; the sub-agent on GPT-6-Luna → Publish → blocked, the message names the sub-agent",
+   "ok": false,
+   "at": "120221",
+   "shot": "evidence/j20-2.png",
+   "ms": 88172
+  },
+  {
+   "n": "3",
+   "title": "Sub-agent back on Claude Haiku 5.5 → Publish → Preparation → Validation: passes, nothing about the sub-pipeline",
+   "ok": true,
+   "at": "120349",
+   "shot": "evidence/j20-3.png",
+   "ms": 82115
+  },
+  {
+   "n": "4",
+   "title": "Another tab attaches skill C; back on the first tab → Publish is refused with a reason, nothing reaches the catalog",
+   "ok": false,
+   "at": "120511",
+   "shot": "evidence/j20-4.png",
+   "ms": 86828
+  },
+  {
+   "n": "5",
+   "title": "Restart the wizard → PASS → Publish → the catalog shows the agent, no skill items; its chat answers with SKILL-SHIP-C",
+   "ok": false,
+   "at": "120638",
+   "shot": "evidence/j20-5.png",
+   "ms": 443537
+  },
+  {
+   "n": "6",
+   "title": "Export the published version → the file has the editor notes and no secret",
+   "ok": false,
+   "at": "121401",
+   "shot": "evidence/j20-6.png",
+   "ms": 24438
+  },
+  {
+   "n": "7",
+   "title": "Fork the published agent into a second project → Fork parameters show the editor notes",
+   "ok": false,
+   "at": "121426",
+   "shot": "evidence/j20-7.png",
+   "ms": 25724
+  },
+  {
+   "n": "8",
+   "title": "Open the fork and its toolkits → notes are there, no secret is pre-filled",
+   "ok": true,
+   "at": "121451",
+   "shot": "evidence/j20-8.png",
+   "ms": 17185
+  },
+  {
+   "n": "9",
+   "title": "An agent without editor notes: publish, export → notes empty, no error",
+   "ok": true,
+   "at": "121509",
+   "shot": "evidence/j20-9.png",
+   "ms": 92744
+  },
+  {
+   "n": "10",
+   "title": "Cleanup: unpublish both agents, delete the fork",
+   "ok": true,
+   "at": "121641",
+   "shot": "evidence/j20-10.png",
+   "ms": 112728
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "attach statuses (toolkit→pipe, pipe→main, child→main, skill a, skill b)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "0",
+   "name": "models of the project (Project / Shared indicator)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Claude Haiku 5.5: project 1, shared true",
+    "GPT-5.6-Terra: project 1, shared true",
+    "GPT-6-Luna: project 1, shared true",
+    "GPT-6.1-Sol: project 1, shared true"
+   ]
+  },
+  {
+   "step": "0",
+   "name": "the agent shows the sub-agent and the sub-pipeline under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-ship-pipe-12151500\nQA5-ship-child-12151500\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+  },
+  {
+   "step": "0",
+   "name": "the agent shows its 2 skills",
+   "ok": true,
+   "observed": "attached skills: 2"
+  },
+  {
+   "step": "0",
+   "name": "the editor notes show NOTES-SHIP-20",
+   "ok": true,
+   "observed": "QA5 release tree for the publish journey (UJ-AGENT-020) | x |  | x | NOTES-SHIP-20 editor notes of the author | x |  | x |  | x |  | x |  | x |  | x |  | x |  | x"
+  },
+  {
+   "step": "1",
+   "name": "validation report (private model on the main agent)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 641\nCritical issues\nmodel is not shared and cannot be used in published agents\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-x1-12151500'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish\n\n"
+  },
+  {
+   "step": "1",
+   "name": "publish is refused (FAIL or an error)",
+   "ok": true,
+   "observed": "status=\"FAIL\" err=\"\" blocked=\"\""
+  },
+  {
+   "step": "1",
+   "name": "the message names GPT-6-Luna (old: \"Model '…' used by parent agent is project-specific\")",
+   "ok": false,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 641\nCritical issues\nmodel is not shared and cannot be used in published agents\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-x1-12151500'\nValidation failed. Fix the critical issues above, then run validation again.\nThis ve",
+   "defect": "D22"
+  },
+  {
+   "step": "1",
+   "name": "the message says the model is project-specific / not shared",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 641\nCritical issues\nmodel is not shared and cannot be used in published agents\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-x1-12151500'\nValidation failed. Fix the critical issues above, then run validation again.\nThis ve"
+  },
+  {
+   "step": "2",
+   "name": "validation report (private model on the sub-agent)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 641\nCritical issues\nmodel is not shared and cannot be used in published agents\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-x2-12151500'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish\n\n"
+  },
+  {
+   "step": "2",
+   "name": "CONTROL (API read, not a verdict): publish_validate answer for the same version",
+   "ok": true,
+   "info": true,
+   "observed": "{\"ai_validation_available\":false,\"counts\":{\"critical\":1,\"suggestions\":1,\"warnings\":1},\"critical_issues\":[{\"context\":\"sub-agent: QA5-ship-child-12151500 (base)\",\"field\":\"llm_settings\",\"issue\":\"model is not shared and cannot be used in published agents\",\"source\":\"deterministic\"}],\"recommendations\":[{\"field\":\"version_name\",\"source\":\"deterministic\",\"suggestion\":\"consider a semantic version like 1.0.0 instead of 'qa5-ship-ctl-12151500'\"}],\"status\":\"FAIL\",\"summary\":\"Validation FAIL for version 641\",\"validation_token\":null,\"warnings\":[{\"field\":\"conversation_starters\",\"issue\":\"no conversation starters — users won't know how to begin\",\"source\":\"deterministic\"}]}"
+  },
+  {
+   "step": "2",
+   "name": "publish is refused (FAIL or an error)",
+   "ok": true,
+   "observed": "status=\"FAIL\" err=\"\" blocked=\"\""
+  },
+  {
+   "step": "2",
+   "name": "the message names the sub-agent QA5-ship-child",
+   "ok": false,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 641\nCritical issues\nmodel is not shared and cannot be used in published agents\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-x2-12151500'\nValidation failed. Fix the critical issues above, then run validation again.\nThis ve",
+   "defect": "D22"
+  },
+  {
+   "step": "2",
+   "name": "the agent stays unpublished (not in the catalog)",
+   "ok": true,
+   "observed": "QA5-ship-12151500"
+  },
+  {
+   "step": "3",
+   "name": "validation report (clean tree)",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 641\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-pub-12151500'\nCancel\nPublish\n\n"
+  },
+  {
+   "step": "3",
+   "name": "validation status is PASS or WARN",
+   "ok": true,
+   "observed": "status=\"WARN\" err=\"\""
+  },
+  {
+   "step": "3",
+   "name": "no finding names the sub-pipeline qa5-ship-pipe",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 641\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-pub-12151500'\nCancel\nPublish"
+  },
+  {
+   "step": "3",
+   "name": "no finding quotes the TODO line of the pipeline YAML",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 641\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-pub-12151500'\nCancel\nPublish"
+  },
+  {
+   "step": "3",
+   "name": "the report has at least one entry for the agent itself (old: findings exist for the parent or the sub-agent)",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 641\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-ship-pub-12151500'\nCancel\nPublish"
+  },
+  {
+   "step": "4",
+   "name": "the first tab still shows the Validation step with Publish",
+   "ok": true,
+   "observed": "Publish button in the dialog"
+  },
+  {
+   "step": "4",
+   "name": "answer to the stale Publish",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "dialogOpen": false,
+    "error": "",
+    "body": ""
+   }
+  },
+  {
+   "step": "4",
+   "name": "Publish is refused with a reason (old: \"Agent was modified since validation\")",
+   "ok": false,
+   "observed": "no message",
+   "defect": "D23"
+  },
+  {
+   "step": "4",
+   "name": "nothing was published: the catalog has no QA5-ship",
+   "ok": false,
+   "observed": "catalog has it: true",
+   "defect": "D23"
+  },
+  {
+   "step": "5",
+   "name": "validation passes again with skill C attached",
+   "ok": true,
+   "observed": "status=\"WARN\" err=\"\""
+  },
+  {
+   "step": "5",
+   "name": "the dialog closes after Publish",
+   "ok": true,
+   "observed": "dialog still open"
+  },
+  {
+   "step": "5",
+   "name": "the catalog lists QA5-ship",
+   "ok": true,
+   "observed": "QA5-ship-12151500"
+  },
+  {
+   "step": "5",
+   "name": "the catalog has no separate item for the skills (3801)",
+   "ok": true,
+   "observed": "No listings match\nClear a filter or try different search terms."
+  },
+  {
+   "step": "5",
+   "name": "skills search in the catalog",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "anyOfName": false,
+    "text": "No listings match\nClear a filter or try different search terms."
+   }
+  },
+  {
+   "step": "5",
+   "name": "skills seen in the reply (LLM-dependent)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "A": false,
+    "B": false,
+    "C": false
+   }
+  },
+  {
+   "step": "5",
+   "name": "the catalog agent answers with SKILL-SHIP-C (the skill attached while the first validation was open)",
+   "ok": false,
+   "observed": "A software release is a versioned, packaged set of code that has been tested and made available to users.",
+   "defect": "D26"
+  },
+  {
+   "step": "5",
+   "name": "CONTROL: the editor test chat reply (draft version, same prompt)",
+   "ok": true,
+   "info": true,
+   "observed": "ttached agent qa5-ship-pipe-12151500: this attached agent type is not available as a tool on this worker yet, so it was left out.\n\nThe model returned an incomplete or invalid response. Try again or select another model. Report repeated failures to an administrator.\n\nDetails for support\n2 minutes ago"
+  },
+  {
+   "step": "5",
+   "name": "CONTROL: skills in the editor reply",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "A": false,
+    "B": false,
+    "C": false
+   }
+  },
+  {
+   "step": "6",
+   "name": "published version selected in the editor",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "6",
+   "name": "export file",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "name": "qa5-ship-12151500.qa5-ship-pub-12151500b.agent.md",
+    "bytes": 1409,
+    "entries": [
+     "(single file)"
+    ]
+   }
+  },
+  {
+   "step": "6",
+   "name": "notes line in the file",
+   "ok": true,
+   "info": true,
+   "observed": "no \"notes\" line"
+  },
+  {
+   "step": "6",
+   "name": "PARITY: old app has no pipelines in the export (5008-8); the new file lists",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "(single file)"
+   ]
+  },
+  {
+   "step": "6",
+   "name": "the file carries the editor notes NOTES-SHIP-20 (3758)",
+   "ok": false,
+   "observed": "no \"notes\" line",
+   "defect": "D24"
+  },
+  {
+   "step": "6",
+   "name": "CONTROL: export of the base version",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "name": "qa5-ship-12151500.agent.md",
+    "hasNotes": false,
+    "line": "no \"notes\" line"
+   }
+  },
+  {
+   "step": "6",
+   "name": "no FAKE-SECRET-20 anywhere in the file (5008-8)",
+   "ok": true,
+   "observed": "absent"
+  },
+  {
+   "step": "7",
+   "name": "fork dialog text",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-ship-12151500\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "7",
+   "name": "Fork parameters show the editor notes NOTES-SHIP-20 (3761)",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-ship-12151500\nType: agent\nCancel\nFork",
+   "defect": "D25"
+  },
+  {
+   "step": "7",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "Bugs & Features",
+    "QA TEAM"
+   ]
+  },
+  {
+   "step": "7",
+   "name": "fork notice",
+   "ok": true,
+   "info": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "7",
+   "name": "the fork says a copy was created",
+   "ok": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "8",
+   "name": "newest rows in the fork project",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "117 QA5-ship-child-12151500",
+    "116 QA5-ship-child-12151500",
+    "115 QA5-ship-child-12151500",
+    "114 qa5-ship-pipe-12151500",
+    "113 QA5-ship-12151500",
+    "112 QA5-team-child-12151456"
+   ]
+  },
+  {
+   "step": "8",
+   "name": "fork tools",
+   "ok": true,
+   "info": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-ship-pipe-12151500\nQA5-ship-child-12151500\nQA5-ship-child-12151500\nQA5-ship-child-12151500\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+  },
+  {
+   "step": "8",
+   "name": "the fork has the editor notes NOTES-SHIP-20 (3762)",
+   "ok": true,
+   "observed": "QA5 release tree for the publish journey (UJ-AGENT-020) | x |  | x | NOTES-SHIP-20 editor notes of the author | x |  | x |  | x |  | x |  | x |  | x |  | x |  | x"
+  },
+  {
+   "step": "8",
+   "name": "toolkits copied to the fork project",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "84 qa5-ship-tk-12151500",
+    "75 qa5-ship-tk-12151116",
+    "70 qa5-ship-tk-12142107"
+   ]
+  },
+  {
+   "step": "8",
+   "name": "toolkit copy: text and input values",
+   "ok": true,
+   "info": true,
+   "observed": "Toolkits & Indexes\nEdit Toolkit\nConfiguration\nSave\nCancel || "
+  },
+  {
+   "step": "8",
+   "name": "no FAKE-SECRET-20 on the copied toolkit (5008-6)",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "9",
+   "name": "validation passes for the agent without notes",
+   "ok": true,
+   "observed": "status=\"WARN\" err=\"\""
+  },
+  {
+   "step": "9",
+   "name": "export of the agent without notes",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "name": "qa5-ship-empty-12151500.qa5-ship-empty-pub-12151500.agent.md",
+    "entries": [
+     "(single file)"
+    ],
+    "noteLine": "description: QA5 agent without editor notes (UJ-AGENT-020 step 9)"
+   }
+  },
+  {
+   "step": "9",
+   "name": "the export downloads without an error",
+   "ok": true,
+   "observed": "qa5-ship-empty-12151500.qa5-ship-empty-pub-12151500.agent.md, 501 bytes"
+  },
+  {
+   "step": "9",
+   "name": "the notes field is empty or null (3759)",
+   "ok": true,
+   "observed": "description: QA5 agent without editor notes (UJ-AGENT-020 step 9)"
+  },
+  {
+   "step": "10",
+   "name": "published versions of agent 493",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5-ship-pub-12151500b – 15.12.2026",
+    "qa5-ship-pub-12151500 – 15.12.2026"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "unpublished",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-ship-pub-12151500b – 15.12.2026"
+  },
+  {
+   "step": "10",
+   "name": "unpublished",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-ship-pub-12151500 – 15.12.2026"
+  },
+  {
+   "step": "10",
+   "name": "published versions of agent 494",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5-ship-empty-pub-12151500 – 15.12.2026"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "unpublished",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-ship-empty-pub-12151500 – 15.12.2026"
+  },
+  {
+   "step": "10",
+   "name": "published versions of agent 415",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5-ship-pub-12141918b-withdrawn-1 – 14.12.2026",
+    "qa5-ship-pub-12141918-withdrawn-1 – 14.12.2026"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "published versions of agent 428",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "qa5-ship-pub-12142000b-withdrawn-1 – 14.12.2026",
+    "qa5-ship-pub-12142000-withdrawn-1 – 14.12.2026"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "the catalog has neither QA5-ship nor QA5-ship-empty",
+   "ok": true,
+   "observed": "catalog search"
+  },
+  {
+   "step": "10",
+   "name": "fork deleted",
+   "ok": true,
+   "info": true,
+   "observed": 204
+  }
+ ],
+ "defects": {
+  "D22": "reproduced",
+  "D23": "reproduced",
+  "D26": "reproduced",
+  "D24": "reproduced",
+  "D25": "reproduced"
+ },
+ "fixtures": {
+  "QA5-ship-child-12151500": {
+   "kind": "agent",
+   "id": "492",
+   "versions": [
+    {
+     "name": "base",
+     "id": "640"
+    }
+   ]
+  },
+  "QA5-ship-12151500": {
+   "kind": "agent",
+   "id": "493",
+   "versions": [
+    {
+     "name": "base",
+     "id": "641"
+    }
+   ]
+  },
+  "QA5-ship-empty-12151500": {
+   "kind": "agent",
+   "id": "494",
+   "versions": [
+    {
+     "name": "base",
+     "id": "642"
+    }
+   ]
+  },
+  "qa5-ship-pipe-12151500": {
+   "kind": "pipeline",
+   "id": "495",
+   "versions": [
+    {
+     "name": "base",
+     "id": "643"
+    }
+   ]
+  },
+  "toolkit qa5-ship-tk-12151500": {
+   "kind": "toolkit",
+   "id": "181"
+  },
+  "qa5-ship-a-12151500": {
+   "kind": "skill",
+   "id": "53",
+   "versions": [
+    {
+     "name": "base",
+     "id": "55"
+    }
+   ]
+  },
+  "qa5-ship-b-12151500": {
+   "kind": "skill",
+   "id": "54",
+   "versions": [
+    {
+     "name": "base",
+     "id": "56"
+    }
+   ]
+  },
+  "qa5-ship-c-12151500": {
+   "kind": "skill",
+   "id": "55",
+   "versions": [
+    {
+     "name": "base",
+     "id": "57"
+    }
+   ]
+  },
+  "exported": {
+   "kind": "file",
+   "id": "qa5-ship-12151500.qa5-ship-pub-12151500b.agent.md"
+  },
+  "fork": {
+   "kind": "agent",
+   "id": "113"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-020",
+ "slug": "publish-tree",
+ "n": 20,
+ "title": "Publish exactly what was checked: an agent with skills and a sub-pipeline reaches the catalog clean",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "Version 7.10.0 · Server 7.10 (J19), otherwise not exposed",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-15T13:42Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-020-publish-tree.md",
+ "assets": [
+  "UJ-AGENT-020-0.png",
+  "UJ-AGENT-020-1-report.png",
+  "UJ-AGENT-020-1.png",
+  "UJ-AGENT-020-10.png",
+  "UJ-AGENT-020-2-report.png",
+  "UJ-AGENT-020-2.png",
+  "UJ-AGENT-020-3-report.png",
+  "UJ-AGENT-020-3.png",
+  "UJ-AGENT-020-4-answer.png",
+  "UJ-AGENT-020-4-tab2.png",
+  "UJ-AGENT-020-4.png",
+  "UJ-AGENT-020-5-catalog.png",
+  "UJ-AGENT-020-5.png",
+  "UJ-AGENT-020-6.png",
+  "UJ-AGENT-020-7-dialog.png",
+  "UJ-AGENT-020-7.png",
+  "UJ-AGENT-020-8-fork.png",
+  "UJ-AGENT-020-8-toolkit.png",
+  "UJ-AGENT-020-8.png",
+  "UJ-AGENT-020-9.png",
+  "UJ-AGENT-020-ctrl-5-editor-chat.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-020-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-0.png",
+  "UJ-AGENT-020-1-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-1-report.png",
+  "UJ-AGENT-020-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-1.png",
+  "UJ-AGENT-020-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-10.png",
+  "UJ-AGENT-020-2-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-2-report.png",
+  "UJ-AGENT-020-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-2.png",
+  "UJ-AGENT-020-3-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-3-report.png",
+  "UJ-AGENT-020-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-3.png",
+  "UJ-AGENT-020-4-answer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-4-answer.png",
+  "UJ-AGENT-020-4-tab2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-4-tab2.png",
+  "UJ-AGENT-020-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-4.png",
+  "UJ-AGENT-020-5-catalog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-5-catalog.png",
+  "UJ-AGENT-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-5.png",
+  "UJ-AGENT-020-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-6.png",
+  "UJ-AGENT-020-7-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-7-dialog.png",
+  "UJ-AGENT-020-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-7.png",
+  "UJ-AGENT-020-8-fork.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-8-fork.png",
+  "UJ-AGENT-020-8-toolkit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-8-toolkit.png",
+  "UJ-AGENT-020-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-8.png",
+  "UJ-AGENT-020-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-9.png",
+  "UJ-AGENT-020-ctrl-5-editor-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-ctrl-5-editor-chat.png"
+ }
+}

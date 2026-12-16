@@ -50,31 +50,31 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | ELITEA-0829 | Run chip after a run | WORKS | SAME | none ("Run 1 details", Completed) | none |
 | ELITEA-0830 | Run status / History icon | WORKS | SAME | second run and History icon not run | none |
 | ELITEA-0916 | Editors active after first save | WORKS | SAME | none (no case file) | none |
-| ELITEA-0917 | Editing existing pipeline, all sections | WORKS | DIFFERS | NG has no Editor notes | Editor notes missing |
+| ELITEA-0917 | Editing existing pipeline, all sections | WORKS | DIFFERS | NG has no Editor notes | [#3547](https://github.com/elitea-ng/elitea-platform/issues/3547) |
 | ELITEA-0785 | Empty System, Claude | WORKS | SAME | none | none |
 | ELITEA-0784 | Mixed empty / non-empty System, 2 nodes | WORKS | SAME | none | none |
 | ELITEA-0786 | Non-empty System, Claude | WORKS | SAME | none (UPPERCASE reply on both) | none |
 | ELITEA-0787 | Empty System, GPT | WORKS | SAME | none | none |
-| ELITEA-0803 | LLM node + toolkit, JSON output | WORKS | DIFFERS | NG blocks save of a `json` state type; list/dict work. Picker needs toolkit pre-added | Node pickers list only attached tools; Create form needs Description; json state blocks save |
-| ELITEA-0793 | LLM node + toolkit, List output | WORKS | SAME | runs after toolkit linked through Tools section | Node pickers list only attached tools |
-| ELITEA-0795 | Add toolkit to LLM node | WORKS | DIFFERS | node picker says "No toolkits in this project yet" until added via Tools | Node pickers list only attached tools |
-| ELITEA-0797 | Toolkit tools counts / buttons | WORKS | DIFFERS | same picker difference; chip shows 3/3 tools | Node pickers list only attached tools |
-| ELITEA-0798 | Remove toolkit from LLM node | WORKS | DIFFERS | NG keeps toolkit in Tools section after save | Clearing a toolkit leaves it in Tools |
-| ELITEA-0788 | YAML clean after toolkit removal | WORKS | DIFFERS | YAML clean (`tool_names: {}`) on both; Tools entry stays on NG. Sharepoint toolkit not available, artifact toolkit used | Clearing a toolkit leaves it in Tools |
+| ELITEA-0803 | LLM node + toolkit, JSON output | WORKS | DIFFERS | NG blocks save of a `json` state type; list/dict work. Picker needs toolkit pre-added | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541); [#3548](https://github.com/elitea-ng/elitea-platform/issues/3548); [#3549](https://github.com/elitea-ng/elitea-platform/issues/3549) |
+| ELITEA-0793 | LLM node + toolkit, List output | WORKS | SAME | runs after toolkit linked through Tools section | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0795 | Add toolkit to LLM node | WORKS | DIFFERS | node picker says "No toolkits in this project yet" until added via Tools | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0797 | Toolkit tools counts / buttons | WORKS | DIFFERS | same picker difference; chip shows 3/3 tools | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0798 | Remove toolkit from LLM node | WORKS | DIFFERS | NG keeps toolkit in Tools section after save | [#3545](https://github.com/elitea-ng/elitea-platform/issues/3545) |
+| ELITEA-0788 | YAML clean after toolkit removal | WORKS | DIFFERS | YAML clean (`tool_names: {}`) on both; Tools entry stays on NG. Sharepoint toolkit not available, artifact toolkit used | [#3545](https://github.com/elitea-ng/elitea-platform/issues/3545) |
 | ELITEA-2004 | Configure System/Task/Chat history, persist | WORKS | SAME | layout only | none |
 | ELITEA-2045 | Structured output into 4 state vars | WORKS | SAME | NG UI offers Json state type; saves JSON keys (run 2 returned name/age/hobbies/metadata). Dev final text is rewritten summary | none |
 | ELITEA-0913 | Editors locked before first save | WORKS (Test Pipeline disabled) | DIFFERS | no case file; NG create page is a YAML box only, no canvas | none (see notes) |
-| ELITEA-0914 | Toolkit buttons hidden before save | WORKS (no add buttons) | DIFFERS | no case file; NG shows + Toolkit/MCP/Agent/Pipeline after save | Node pickers list only attached tools |
-| ELITEA-0915 | Save blocked when name empty | WORKS | DIFFERS | NG also requires Description; dev Name only | Create form needs Description; json state blocks save |
-| ELITEA-0926 | Pipeline create/edit regression | WORKS | DIFFERS | Tools add buttons on NG, Editor notes missing | Editor notes missing; Node pickers list only attached tools |
-| ELITEA-0929 | New pipeline form basic fields | WORKS | DIFFERS | no case file; NG: YAML box, no Tools/Editor notes | Editor notes missing |
+| ELITEA-0914 | Toolkit buttons hidden before save | WORKS (no add buttons) | DIFFERS | no case file; NG shows + Toolkit/MCP/Agent/Pipeline after save | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0915 | Save blocked when name empty | WORKS | DIFFERS | NG also requires Description; dev Name only | [#3548](https://github.com/elitea-ng/elitea-platform/issues/3548); [#3549](https://github.com/elitea-ng/elitea-platform/issues/3549) |
+| ELITEA-0926 | Pipeline create/edit regression | WORKS | DIFFERS | Tools add buttons on NG, Editor notes missing | [#3547](https://github.com/elitea-ng/elitea-platform/issues/3547); [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0929 | New pipeline form basic fields | WORKS | DIFFERS | no case file; NG: YAML box, no Tools/Editor notes | [#3547](https://github.com/elitea-ng/elitea-platform/issues/3547) |
 | (extra) | Edit/Build with AI | WORKS | DIFFERS | NG node AI button disabled | none (see notes) |
-| (known) | Node id with space `LLM 1` | WORKS | DIFFERS | cannot be saved on NG | existing #2930 |
+| (known) | Node id with space `LLM 1` | WORKS | DIFFERS | cannot be saved on NG | [#2930](https://github.com/elitea-ng/elitea-platform/issues/2930) (closed, still reproduces) |
 
 #### J1 — Extra features in NG and notes (not defects)
 - Output contract on the LLM node (None / JSON Schema / Regex / Format).
 - Interrupt before/after on the LLM node; pre-filled node defaults (`LLM_1`, system "You are a helpful assistant.").
 - YAML box and model picker on the create/editor page; node id `LLM_1` instead of `LLM 1` (cosmetic).
 - Build with AI / Edit with AI: NG's node button reads "Coming soon" and the toolbar has no Edit with AI. Judged not a defect (feature not released yet).
-- Node id with a space (`LLM 1`) cannot be saved in NG. Already tracked as #2930 (closed, still reproduces). Minor.
+- Node id with a space (`LLM 1`) cannot be saved in NG. Already tracked as [#2930](https://github.com/elitea-ng/elitea-platform/issues/2930) (closed, still reproduces). Minor.
 - TMS 0913, 0914, 0916, 0917 and 0929 have no case file in the TMS repository; their rows follow the case titles.

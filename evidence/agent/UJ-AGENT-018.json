@@ -1,0 +1,377 @@
+{
+ "spec": "specs/agent/journeys/UJ-AGENT-018-publish-team-refork.js",
+ "run": "12151456",
+ "base": "https://demo.elitea.ai",
+ "project": "18",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the team, its sub-agent and the skill (API)",
+   "ok": true,
+   "at": "115609",
+   "shot": "evidence/j18-0.png",
+   "ms": 8686
+  },
+  {
+   "n": "1",
+   "title": "Publish → Preparation → Continue → Validation covers the team and passes",
+   "ok": true,
+   "at": "115618",
+   "shot": "evidence/j18-1.png",
+   "ms": 20344
+  },
+  {
+   "n": "2",
+   "title": "Publish → the version is published",
+   "ok": true,
+   "at": "115638",
+   "shot": "evidence/j18-2.png",
+   "ms": 71405
+  },
+  {
+   "n": "3",
+   "title": "Agent Hub → the team card shows a clamped welcome with Show more",
+   "ok": false,
+   "at": "115750",
+   "shot": "evidence/j18-3.png",
+   "ms": 11039
+  },
+  {
+   "n": "4",
+   "title": "Show more → the full welcome text, then Show less",
+   "ok": false,
+   "at": "115801",
+   "shot": "evidence/j18-4.png",
+   "ms": 4778
+  },
+  {
+   "n": "5",
+   "title": "Open Fork → the dialog offers a project (the own project is not listed: parity)",
+   "ok": true,
+   "at": "115806",
+   "shot": "evidence/j18-5.png",
+   "ms": 12795
+  },
+  {
+   "n": "6",
+   "title": "Fork into the second project (twice) → the copies are listed there",
+   "ok": true,
+   "at": "115818",
+   "shot": "evidence/j18-6.png",
+   "ms": 31749
+  },
+  {
+   "n": "7",
+   "title": "Rename the first fork; ask the second \"Who are you? use your sub-agent\"",
+   "ok": true,
+   "at": "115850",
+   "shot": "evidence/j18-7.png",
+   "ms": 25294
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "skill → child · child → team",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201 · 201"
+  },
+  {
+   "step": "0",
+   "name": "the skill attaches to the sub-agent and the sub-agent to the team (API)",
+   "ok": true,
+   "observed": "201 / 201"
+  },
+  {
+   "step": "0",
+   "name": "the team shows its sub-agent under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-team-child-12151456\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+  },
+  {
+   "step": "1",
+   "name": "Publish item disabled while the block is on",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "1",
+   "name": "validation report",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 637\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-team-pub-12151456'\nCancel\nPublish"
+  },
+  {
+   "step": "1",
+   "name": "validation reports no critical finding (sub-agent included)",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 637\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-team-pub-12151456'\nCancel\nPublish"
+  },
+  {
+   "step": "1",
+   "name": "no model finding",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 637\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-team-pub-12151456'\nCancel\nPublish"
+  },
+  {
+   "step": "2",
+   "name": "Publish is enabled after validation",
+   "ok": true,
+   "observed": "Publish button"
+  },
+  {
+   "step": "2",
+   "name": "publish answer",
+   "ok": true,
+   "info": true,
+   "observed": ""
+  },
+  {
+   "step": "2",
+   "name": "the dialog closes and the version is listed",
+   "ok": true,
+   "observed": "closed"
+  },
+  {
+   "step": "3",
+   "name": "a 13-line welcome is clamped and offers Show more (old app, TMS 4120)",
+   "ok": false,
+   "observed": "no Show more: the lines are joined into one short paragraph",
+   "defect": "D21"
+  },
+  {
+   "step": "4",
+   "name": "Show more is there to open the full welcome (see step 3, D21)",
+   "ok": false,
+   "observed": "no Show more button",
+   "defect": "D21"
+  },
+  {
+   "step": "4",
+   "name": "the full welcome already ends with its last line",
+   "ok": true,
+   "observed": "end marker"
+  },
+  {
+   "step": "5",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-team-12151456\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "5",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "Bugs & Features",
+    "QA TEAM"
+   ]
+  },
+  {
+   "step": "5",
+   "name": "PARITY: the own project is not offered (useForkTargetProjects.ts, #954); old app forks into the same project",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "preselected": "",
+    "options": [
+     "Select project",
+     "Bugs & Features",
+     "QA TEAM"
+    ]
+   }
+  },
+  {
+   "step": "5",
+   "name": "PARITY: no nested sub-agent / \"Include skill\" choice in the dialog; the fork carries them (step 6)",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-team-12151456\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "5",
+   "name": "the dialog offers another project to fork into",
+   "ok": true,
+   "observed": "Select project | Bugs & Features | QA TEAM"
+  },
+  {
+   "step": "6",
+   "name": "fork 1 notice",
+   "ok": true,
+   "info": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "fork 1 says a copy was created",
+   "ok": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "fork 2 notice",
+   "ok": true,
+   "info": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "fork 2 says a copy was created",
+   "ok": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "newest rows in the second project (API read, ids)",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "112 QA5-team-child-12151456",
+    "111 QA5-team-child-12151456",
+    "110 QA5-team-12151456",
+    "109 QA5-team-child-12151456",
+    "108 QA5-team-child-12151456",
+    "107 QA5-team-12151456",
+    "106 QA5-ship-child-12151116",
+    "105 QA5-ship-child-12151116"
+   ]
+  },
+  {
+   "step": "6",
+   "name": "two forks of the team are in the list",
+   "ok": true,
+   "observed": "rows named QA5-team-12151456: 2"
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent travelled with the fork",
+   "ok": true,
+   "observed": "Agents\nQ\nQA5-team-child-12151456\nDraft\nQA5 specialist sub-agent of the team (UJ-AGENT-018): answers factual questions briefly.\nAB\nUpdated less than a minute ago\nForked from\nChat\nQ\nQA5-team-child-12151"
+  },
+  {
+   "step": "7",
+   "name": "the second fork's name is unchanged",
+   "ok": true,
+   "observed": "\"QA5-team-12151456\" vs \"QA5-team-12151456\""
+  },
+  {
+   "step": "7",
+   "name": "the reply carries a sub-agent marker (TCHILD or TSKILL)",
+   "ok": true,
+   "observed": "I am an AI assistant and cannot consult a sub-agent in this chat. Ref: TCHILD-12151456\nRef: TEAM-12151456"
+  },
+  {
+   "step": "7",
+   "name": "the reply carries the team marker",
+   "ok": true,
+   "observed": "I am an AI assistant and cannot consult a sub-agent in this chat. Ref: TCHILD-12151456\nRef: TEAM-12151456"
+  },
+  {
+   "step": "7",
+   "name": "sub-agent skill marker in the reply (LLM-dependent, parity: old app never)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  }
+ ],
+ "defects": {
+  "D21": "reproduced"
+ },
+ "fixtures": {
+  "QA5-team-child-12151456": {
+   "kind": "agent",
+   "id": "489",
+   "versions": [
+    {
+     "name": "base",
+     "id": "636"
+    }
+   ]
+  },
+  "QA5-team-12151456": {
+   "kind": "agent",
+   "id": "490",
+   "versions": [
+    {
+     "name": "base",
+     "id": "637"
+    }
+   ]
+  },
+  "qa5-team-skill-12151456": {
+   "kind": "skill",
+   "id": "52",
+   "versions": [
+    {
+     "name": "base",
+     "id": "54"
+    }
+   ]
+  },
+  "forks": {
+   "kind": "agent",
+   "id": "110,107"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-AGENT-018",
+ "slug": "publish-team-refork",
+ "n": 18,
+ "title": "Ship a multi-agent team: publish it with its sub-agent's skills, let colleagues read it in Agent Hub and fork it as often as they need",
+ "priority": "1",
+ "area": "agent",
+ "old_status": "DIFFERS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "AksanaBakovets",
+  "build": "Version 7.10.0 · Server 7.10 (J19), otherwise not exposed",
+  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
+  "kind": "round",
+  "at": "2026-12-15T13:42Z"
+ },
+ "journey_doc": "journeys/agent/UJ-AGENT-018-publish-team-refork.md",
+ "assets": [
+  "UJ-AGENT-018-0.png",
+  "UJ-AGENT-018-1-report.png",
+  "UJ-AGENT-018-1.png",
+  "UJ-AGENT-018-2-answer.png",
+  "UJ-AGENT-018-2.png",
+  "UJ-AGENT-018-3-listing.png",
+  "UJ-AGENT-018-3.png",
+  "UJ-AGENT-018-4.png",
+  "UJ-AGENT-018-5-dialog.png",
+  "UJ-AGENT-018-5.png",
+  "UJ-AGENT-018-6-fork1.png",
+  "UJ-AGENT-018-6-fork2.png",
+  "UJ-AGENT-018-6.png",
+  "UJ-AGENT-018-7.png"
+ ],
+ "asset_urls": {
+  "UJ-AGENT-018-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-0.png",
+  "UJ-AGENT-018-1-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-1-report.png",
+  "UJ-AGENT-018-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-1.png",
+  "UJ-AGENT-018-2-answer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-2-answer.png",
+  "UJ-AGENT-018-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-2.png",
+  "UJ-AGENT-018-3-listing.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-3-listing.png",
+  "UJ-AGENT-018-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-3.png",
+  "UJ-AGENT-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-4.png",
+  "UJ-AGENT-018-5-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-5-dialog.png",
+  "UJ-AGENT-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-5.png",
+  "UJ-AGENT-018-6-fork1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-6-fork1.png",
+  "UJ-AGENT-018-6-fork2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-6-fork2.png",
+  "UJ-AGENT-018-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-6.png",
+  "UJ-AGENT-018-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-018-7.png"
+ }
+}

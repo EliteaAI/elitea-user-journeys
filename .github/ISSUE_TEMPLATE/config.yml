@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: How to use the journey board (step-by-step guide)
+    url: https://github.com/EliteaAI/elitea-user-journeys/blob/main/BOARD.md
+    about: Every form with copy-paste examples, what happens after each step, the board columns and what to do when a card is Blocked.
   - name: Journey board
     url: https://github.com/orgs/EliteaAI/projects/35
     about: Every task on these journeys is a card here. A new issue lands in Backlog; work starts when the card is moved to Approved.

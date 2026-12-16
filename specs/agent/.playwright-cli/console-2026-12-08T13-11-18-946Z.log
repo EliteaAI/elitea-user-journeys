@@ -1,8 +1,0 @@
-[   18471ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/15?limit=1:1
-[   50912ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/15?limit=1:1
-[  107104ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/15?limit=1:1
-[  109451ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/1?limit=1:1
-[  111772ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/2?limit=1:1
-[  114097ms] [ERROR] Failed to load resource: the server responded with a status of 403 () @ https://demo.elitea.ai/api/v2/elitea_core/applications/prompt_lib/3?limit=1:1
-[  198767ms] [ERROR] Failed to load resource: the server responded with a status of 405 () @ https://demo.elitea.ai/api/v2/projects/project/prompt_lib:1
-[  253112ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.elitea.ai/api/v2/elitea_core/marketplace_origin/prompt_lib/35/70:1

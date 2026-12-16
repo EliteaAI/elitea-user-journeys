@@ -6,13 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        This runs in two steps. First the journeys are proposed in a comment here; nothing is built until someone
-        approves or edits that proposal in this thread. Then:
-        1. **dev (old app) first** — the source of truth: each journey is walked, clarified and improved there, with
-           no spec;
-        2. **demo (Elitea NG)** — the journey is replicated and its spec written and run;
-        3. **publish** — a pull request for the area owner adds the journeys and their `MAPPING.md` rows with the
-           NG verdict.
+        The team's e2e flow: plan → review → test each journey.
+        1. **Plan** — the journeys are proposed in a comment here; nothing is built until someone approves or edits
+           that plan in this thread.
+        2. **One journey per session**, in plan order: walked on **dev (old app)** first — the source of truth, no
+           spec — then replicated on **demo (Elitea NG)** with a spec, and published into one pull request for the
+           area owner, which adds its `MAPPING.md` row with the NG verdict.
   - type: input
     id: feature
     attributes:
@@ -30,13 +29,31 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: plan_by
+    attributes:
+      label: Plan by
+      description: '"priority" plans the most critical journeys of the area; "functionality" plans journeys for what Scope names (e.g. file types).'
+      options:
+        - functionality (what Scope names)
+        - priority (most critical first)
+      default: 0
+  - type: dropdown
     id: count
     attributes:
       label: Journeys wanted
+      description: '"Any" creates as many journeys as optimal coverage, sense and readability need (at most 10); the plan says why.'
       options:
-        - "5"
+        - Any
+        - "1"
+        - "2"
         - "3"
+        - "4"
+        - "5"
+        - "6"
+        - "7"
         - "8"
+        - "9"
+        - "10"
       default: 0
   - type: textarea
     id: scope

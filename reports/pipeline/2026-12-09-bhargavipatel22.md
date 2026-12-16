@@ -6,7 +6,7 @@ Scope: does the new platform (elitea-ng/elitea-platform, https://demo.elitea.ai)
 Every verdict was observed in the UI and comes from a recorded run of the journey's spec (`specs/jN-*.js`: video, a screenshot per step, JSON result in `evidence/`). Fixtures carry a marker line (`Ref: QA5-<run>-<WORD>`).
 
 QA: bhargavipatel22 · started 2026-12-09 · Build: demo.elitea.ai (version not shown in the UI)
-Filed: not yet (bug numbers are added after filing)
+Filed: elitea-ng/elitea-platform [#3540](https://github.com/elitea-ng/elitea-platform/issues/3540), [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541), [#3542](https://github.com/elitea-ng/elitea-platform/issues/3542), [#3543](https://github.com/elitea-ng/elitea-platform/issues/3543), [#3544](https://github.com/elitea-ng/elitea-platform/issues/3544), [#3545](https://github.com/elitea-ng/elitea-platform/issues/3545), [#3547](https://github.com/elitea-ng/elitea-platform/issues/3547), [#3548](https://github.com/elitea-ng/elitea-platform/issues/3548), [#3549](https://github.com/elitea-ng/elitea-platform/issues/3549), [#3550](https://github.com/elitea-ng/elitea-platform/issues/3550) (2026-12-11; labels pending, reporter has read access). Existing issues hit: [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020) (open), [#2930](https://github.com/elitea-ng/elitea-platform/issues/2930) (closed, still reproduces), [#3425](https://github.com/elitea-ng/elitea-platform/issues/3425) (closed, same gap in the Agents form)
 
 ## Verdicts
 

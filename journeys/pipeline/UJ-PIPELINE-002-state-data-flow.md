@@ -53,19 +53,19 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | ELITEA-3425 | Switch ON writes the system variable into YAML | WORKS | SAME | none | none |
 | ELITEA-3426 (UI) | Reserved / invalid / duplicate state name | WORKS (name silently dropped, no message) | SAME | none | none |
 | ELITEA-3426 (API) | Save reserved state name through the API | WORKS (201, accepted) | SAME | none (201 for all four names) | none |
-| ELITEA-2453 | Run details: timeline + STATES Before/After | WORKS | DIFFERS | Printer step missing from timeline; "Final state" instead of "After" | Run details gaps |
+| ELITEA-2453 | Run details: timeline + STATES Before/After | WORKS | DIFFERS | Printer step missing from timeline; "Final state" instead of "After" | [#3543](https://github.com/elitea-ng/elitea-platform/issues/3543) |
 | ELITEA-0847 | State carries over between runs in one chat | WORKS (counter 2→3→4, new chat resets) | DIFFERS | NG resets state on every run | none |
 | ELITEA-1332 | 12+ variables in the `{` list | WORKS (14 listed, `{var_12}` inserted) | SAME | none | none |
 | ELITEA-1336 | New variable offered in `{` without reload | WORKS | SAME | none | none |
 | ELITEA-1338 | Manual `{custom_label}` text kept, no suggestion | WORKS | SAME | none; YAML keeps single braces | none |
 | ELITEA-2035 | State modifier configuration (Jinja template, Variables to clean, Input, Output) | WORKS | SAME | none; multiline template accepted, saved without reload | none |
-| ELITEA-0840 | State modifier clears `messages`, NodeB starts empty | WORKS (messages 2 items → `[]` in Run details; NodeB replies) | DIFFERS | NodeB replies on both; NG Run details Clear step shows empty Before values | Run details gaps |
+| ELITEA-0840 | State modifier clears `messages`, NodeB starts empty | WORKS (messages 2 items → `[]` in Run details; NodeB replies) | DIFFERS | NodeB replies on both; NG Run details Clear step shows empty Before values | [#3543](https://github.com/elitea-ng/elitea-platform/issues/3543) |
 | ELITEA-2039 | Printer configuration (F-String, Final message) | WORKS | SAME | none | none |
-| ELITEA-2443 | Subgraph state sharing (parent Agent node → child pipeline) | WORKS (child `state_2` 1→11 seen by parent; timeline Init, one child entry, Show) | BLOCKED | Run stops with "This agent turn requires the current execution path." (spec failed twice, no FORCE) | existing #2020 |
+| ELITEA-2443 | Subgraph state sharing (parent Agent node → child pipeline) | WORKS (child `state_2` 1→11 seen by parent; timeline Init, one child entry, Show) | BLOCKED | Run stops with "This agent turn requires the current execution path." (spec failed twice, no FORCE) | [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020) (open) |
 
 #### J2 — Extra features in NG and notes (not defects)
 - State modifier with a number variable and `|length` and no default gives `n=18` in NG; dev gives `None`.
 - `{` dropdown filters as you type and keeps manual `{text}` literally, same as dev.
 - TMS 0847 expects each run to start with clean state. NG does (state resets on every run). Dev carries state over inside one chat (counter 2, 3, 4), so dev does not meet its own case. Not an NG bug.
 - `split_by_words` result printed through an f-string shows as JSON in NG and as a Python list on dev. Minor, not filed.
-- TMS 2443 (subgraph state sharing) is blocked on NG by the open issue #2020 ("requires the current execution path").
+- TMS 2443 (subgraph state sharing) is blocked on NG by the open issue [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020) ("requires the current execution path").

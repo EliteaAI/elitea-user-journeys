@@ -2,7 +2,7 @@
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
 a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (AksanaBakovets) on
-https://demo.elitea.ai project 18.
+https://demo.elitea.ai.
 
 ## Layout
 
@@ -13,7 +13,7 @@ https://demo.elitea.ai project 18.
 | `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
 | `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
 | `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
-| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+| `round.env` | target env: `BASE`, `PW_SESSION`; no project: run with your own private project, `RUN_PID=<id>` |
 
 ## Re-run a journey
 
@@ -24,12 +24,15 @@ https://demo.elitea.ai project 18.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-AGENT-002   # → evidence/UJ-AGENT-002-<VERDICT>.webm, UJ-AGENT-002-<step>.png, UJ-AGENT-002.json
+   ./run.sh UJ-AGENT-018   # → evidence/UJ-AGENT-018-<VERDICT>.webm, UJ-AGENT-018-<step>.png, UJ-AGENT-018.json
    ```
-   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
+   Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
+   Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
-defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
+defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN · DRIFT (a locator/navigation broke before any check of
+its step ran: heal with the `heal-journey-spec` skill) · UNAPPROVED (the spec's checks differ from `.baseline/`: run
+refused until the area owner approves). A fixed defect prints `known Dn: not reproduced`.
 
 ## Publish a re-run
 
@@ -49,6 +52,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
+| [UJ-AGENT-001](../../journeys/agent/UJ-AGENT-001-build-prove-version.md) | Build an agent, prove it, evolve it safely | 1 | [`UJ-AGENT-001-build-prove-version.js`](journeys/UJ-AGENT-001-build-prove-version.js) | `./run.sh UJ-AGENT-001` | [evidence](../../evidence/agent/UJ-AGENT-001.md) |
 | [UJ-AGENT-002](../../journeys/agent/UJ-AGENT-002-delegate-subagent.md) | Orchestrate: one agent delegates work to a sub-agent and a sub-pipeline | 1 | [`UJ-AGENT-002-delegate-subagent.js`](journeys/UJ-AGENT-002-delegate-subagent.js) | `./run.sh UJ-AGENT-002` | [evidence](../../evidence/agent/UJ-AGENT-002.md) |
 | [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md) | Prove quality: evaluate the agent and read the run's analytics | 1 | [`UJ-AGENT-003-evaluate-analytics.js`](journeys/UJ-AGENT-003-evaluate-analytics.js) | `./run.sh UJ-AGENT-003` | [evidence](../../evidence/agent/UJ-AGENT-003.md) |
 | [UJ-AGENT-004](../../journeys/agent/UJ-AGENT-004-publish-catalog-unpublish.md) | Release: publish an agent through validation, find it in the catalog, take it back | 1 | [`UJ-AGENT-004-publish-catalog-unpublish.js`](journeys/UJ-AGENT-004-publish-catalog-unpublish.js) | `./run.sh UJ-AGENT-004` | [evidence](../../evidence/agent/UJ-AGENT-004.md) |
@@ -66,6 +70,9 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-AGENT-016](../../journeys/agent/UJ-AGENT-016-instructions-as-written.md) | Write instructions that run exactly as written: Preview/Edit, `/` offers only working tools, frontmatter stays out of the prompt | 1 | [`UJ-AGENT-016-instructions-as-written.js`](journeys/UJ-AGENT-016-instructions-as-written.js) | `./run.sh UJ-AGENT-016` | [evidence](../../evidence/agent/UJ-AGENT-016.md) |
 | [UJ-AGENT-017](../../journeys/agent/UJ-AGENT-017-edit-agent-with-history.md) | Keep improving an agent people already chat with: save, version and switch without errors, keep its model | 1 | [`UJ-AGENT-017-edit-agent-with-history.js`](journeys/UJ-AGENT-017-edit-agent-with-history.js) | `./run.sh UJ-AGENT-017` | [evidence](../../evidence/agent/UJ-AGENT-017.md) |
 | [UJ-AGENT-018](../../journeys/agent/UJ-AGENT-018-publish-team-refork.md) | Ship a multi-agent team: publish it with its sub-agent's skills, let colleagues read it in Agent Hub and fork it as often as they need | 1 | [`UJ-AGENT-018-publish-team-refork.js`](journeys/UJ-AGENT-018-publish-team-refork.js) | `./run.sh UJ-AGENT-018` | [evidence](../../evidence/agent/UJ-AGENT-018.md) |
+| [UJ-AGENT-019](../../journeys/agent/UJ-AGENT-019-modules-builder.md) | Give the agent built-in abilities per version, see them work, and let the Builder module change it safely | 1 | [`UJ-AGENT-019-modules-builder.js`](journeys/UJ-AGENT-019-modules-builder.js) | `./run.sh UJ-AGENT-019` | [evidence](../../evidence/agent/UJ-AGENT-019.md) |
+| [UJ-AGENT-020](../../journeys/agent/UJ-AGENT-020-publish-tree.md) | Publish exactly what was checked: an agent with skills and a sub-pipeline reaches the catalog clean | 1 | [`UJ-AGENT-020-publish-tree.js`](journeys/UJ-AGENT-020-publish-tree.js) | `./run.sh UJ-AGENT-020` | [evidence](../../evidence/agent/UJ-AGENT-020.md) |
+| [UJ-AGENT-021](../../journeys/agent/UJ-AGENT-021-project-context-ai.md) | Let AI draft the project brief within the limit, then rely on it everywhere | 1 | [`UJ-AGENT-021-project-context-ai.js`](journeys/UJ-AGENT-021-project-context-ai.js) | `./run.sh UJ-AGENT-021` | [evidence](../../evidence/agent/UJ-AGENT-021.md) |
 
 ## Controls
 
@@ -87,4 +94,5 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-j9-existing-agent.js`](controls/ctrl-j9-existing-agent.js) | `./run.sh ctrl-j9-existing-agent` |
 | [`ctrl-j9-unpublish-251.js`](controls/ctrl-j9-unpublish-251.js) | `./run.sh ctrl-j9-unpublish-251` |
 | [`ctrl-pipeline-direct.js`](controls/ctrl-pipeline-direct.js) | `./run.sh ctrl-pipeline-direct` |
+| [`ctrl-set-default.js`](controls/ctrl-set-default.js) | `./run.sh ctrl-set-default` |
 | [`ctrl-viewer-owner.js`](controls/ctrl-viewer-owner.js) | `./run.sh ctrl-viewer-owner` |
