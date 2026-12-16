@@ -21,6 +21,7 @@ Filed: elitea-ng/elitea-platform #3428 (D1, D2; filed by the user)
 | J5 | Save vs Save & Reindex | not run | | |
 | J6 | Indexing summary and history | **PARTIAL (known D5, D6)** | Mostly: History lists runs with a categorised summary and reports renamed files as failed, but files are not named, a new index logs two entries (empty Created + run), and the run message shows raw JSON with `undefined`. | `KNOWN` · `evidence/j6-KNOWN.webm` (run 12141109) |
 | J7 | Chunk size follows the per-type config | **PASS** | Yes. The Chunking Config is accepted and saved, and one index run chunks each type by its own limit: docx 13-16 words (limit 100 tokens), md 38-58 (300), xlsx 73-93 (600). The ordering docx < md < xlsx holds. Earlier D7 (docx/xlsx skipped) no longer reproduces. | `PASS` · `evidence/j7-PASS.webm` (run 12161520) |
+| J8 | A schedule really runs, unattended, and the result is searchable | **FAIL (known D8)** | **No.** The schedule can be set (Advanced cron, Apply, switch on) but it never runs: 6 minutes after the set time the counter is still 0 / 1, History has no second run and Search does not find the new file `qa5-sched.txt`. A manual Reindex finds it, so the index is fine; only the schedule does not fire. Apply also saves the schedule switched off (parity difference). | `evidence/j8-KNOWN.webm` (run 12161327) |
 
 ## Evidence per journey
 

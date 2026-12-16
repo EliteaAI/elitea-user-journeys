@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 14:13 UTC | round | [UJ-INDEX-008](index/UJ-INDEX-008.md) | scheduled-run | Sshchornyi | demo.elitea.ai | not shown in the UI | `12161327` | FAIL (known D8) | KNOWN | D8 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
 | 2026-12-16 13:27 UTC | round | [UJ-INDEX-007](index/UJ-INDEX-007.md) | chunking-config | Sshchornyi | demo.elitea.ai | not shown in the UI | `12161520` | PASS | Corresponds to Old app | — | [report](../reports/index/2026-12-09-Sshchornyi.md) |
 | 2026-12-14 10:40 UTC | round | [UJ-INDEX-006](index/UJ-INDEX-006.md) | summary-history | Sshchornyi | demo.elitea.ai | not shown in the UI | `12141109` | PARTIAL (known D5, D6) | KNOWN | D5, D6 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
 | 2026-12-14 08:47 UTC | round | [UJ-INDEX-005](index/UJ-INDEX-005.md) | save-reindex | Sshchornyi | demo.elitea.ai | not shown in the UI | `12141041` | not run | KNOWN | D4 | [report](../reports/index/2026-12-09-Sshchornyi.md) |
