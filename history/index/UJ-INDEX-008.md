@@ -6,4 +6,4 @@ Journey: [UJ-INDEX-008](../../journeys/index/UJ-INDEX-008-scheduled-run.md) · l
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 14:13 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12161327` | KNOWN | ? | D8 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-16 14:13 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12161327` | KNOWN | FAIL (known D8) | D8 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |

@@ -1,6 +1,6 @@
 # UJ-INDEX-008 — A schedule really runs, unattended, and the result is searchable: latest run
 
-**KNOWN** · run `12161327` · published 2026-12-16 14:13 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **?** · old app **WORKS** · priority 1
+**KNOWN** · run `12161327` · published 2026-12-16 14:13 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **FAIL (known D8)** · old app **WORKS** · priority 1
 
 Journey: [UJ-INDEX-008](../../journeys/index/UJ-INDEX-008-scheduled-run.md) · spec: [UJ-INDEX-008-scheduled-run.js](../../specs/index/journeys/UJ-INDEX-008-scheduled-run.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-008.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

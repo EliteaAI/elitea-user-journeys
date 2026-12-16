@@ -261,7 +261,7 @@
  "priority": "1",
  "area": "index",
  "old_status": "WORKS",
- "report_verdict": "?",
+ "report_verdict": "FAIL (known D8)",
  "published": {
   "date": "2026-12-09",
   "qa": "Sshchornyi",
