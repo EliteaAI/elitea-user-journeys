@@ -10,4 +10,4 @@ Re-run of the published specs (`specs/toolkit/`), published 2026-12-16 15:31 UTC
 
 | # | Skill / step | What happened | Cost | Type | Change → file | Status |
 |---|---|---|---|---|---|---|
-| F1 | — | none | — | — | — | — |
+| F1 | Toolkit rerun startup | Tracked helpers `envcheck.sh`, `api.sh`, and `pw` are mode 100644 but invoked directly. The first startup failed with `Permission denied`; restoring executable bits only in the staging copy let the retry pass. | 1 blocked start and retry | tool | `specs/toolkit/harness/{envcheck.sh,api.sh,pw}`: fix executable modes or invoke through interpreters | open |
