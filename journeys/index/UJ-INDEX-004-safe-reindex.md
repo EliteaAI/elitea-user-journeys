@@ -30,8 +30,8 @@ Priority **1** · old app **NOT OBSERVED**
 
 | Step | Action (UI) | Old app — observed | New app — expected | Evidence |
 |---|---|---|---|---|
-| 1 | Configuration view → Reindex, confirm | confirm dialog, new run, state back to completed | confirm dialog, new run, counters back to `0 / 2` (Reindex is disabled on Run/History) | [j4-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-1.png) |
-| 2 | Search during/after | not walked | marker still found | [j4-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-2.png) |
-| 3 | Failed reindex (delete the bucket, then Reindex) | not observed | status Failed with reason; old content still searchable | [j4-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-004-3.png) |
+| 1 | Configuration view → Reindex, confirm | confirm dialog, new run, state back to completed | confirm dialog, new run, counters back to `0 / 2` (Reindex is disabled on Run/History) | `evidence/j4-1.png` |
+| 2 | Search during/after | not walked | marker still found | `evidence/j4-2.png` |
+| 3 | Failed reindex (delete the bucket, then Reindex) | not observed | status Failed with reason; old content still searchable | `evidence/j4-3.png` |
 
 Control run: same search before the reindex.
