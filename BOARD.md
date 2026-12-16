@@ -38,6 +38,8 @@ comment and a ⏱️ *Session spend* comment (time, tokens, ≈ money).
 3. In the issue's right sidebar, **Projects** must show *User Journeys*. If not: Projects → ⚙ → *User Journeys*.
 4. On the board, drag the card from **Backlog** to **Approved**. Nothing starts before this.
 
+A Confluence version of this guide: `journey-board-guide.confluence.txt` (kept by the QA team, same content).
+
 ## 3. Design — create and test new journeys
 
 The team flow (`.claude/skills/elitea-ng/e2e-flow.html` §3.1): **plan → you review → one journey per session →
@@ -80,7 +82,15 @@ The card goes to **Blocked** with `Waiting on: journey approval`. **This is by d
 person reviews the plan.
 
 ### Step D3 — review and approve
-Read the plan. Then comment on the ticket — the first line exactly `✅ Journeys approved`, edits below it:
+Read the plan, then comment on the ticket and drag the card back to **Approved**.
+
+> [!IMPORTANT]
+> **The approval text is exact.** The plan is approved only by a comment whose **first line** is
+> **`✅ Journeys approved`**
+> - the ✅ is optional; letter case and surrounding spaces are ignored (`Journeys approved`, `journeys approved` work);
+> - it must be the first line of a comment posted **after** the plan comment;
+> - lines below it in the same comment, and any later comment, are **edits** to the plan;
+> - nothing else approves: not "approved", "LGTM", "ok", a 👍 reaction, nor the line placed below other text.
 
 ```
 ✅ Journeys approved
@@ -93,8 +103,12 @@ Edits:
 - drop UJ-MCP-007 (for a later design).
 ```
 
-Then drag the card back to **Approved**. (Not happy with the plan at all? Comment what to change *without* the
-approval line and drag it to Approved: the next plan session reads your comment and posts a new plan.)
+Ask for a new plan instead — a comment **without** the approval line, then drag the card to Approved; the next
+session reads it as feedback and posts a revised plan:
+
+```
+Please re-plan: merge UJ-MCP-003 into UJ-MCP-001 and add a journey for deleting an MCP.
+```
 
 ### Step D4 — one journey per session (≈ 15–40 min each) → card stays **In Progress**
 For each approved journey, in plan order, one fresh session:
