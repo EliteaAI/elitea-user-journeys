@@ -4,7 +4,7 @@
 // Repro:    ./run.sh 7            (from the round folder; ./envcheck.sh first)
 // Needs:    project with embedding model text-embedding-3-small and PgVector
 // Fixtures: step 0: bucket qa5-chunk-<stamp> with qa5-chunk.docx / .md / .xlsx (embedded below), artifact toolkit with index tools
-// Known:    none
+// Known:    D7 = elitea-ng/elitea-platform#3796 (docx/xlsx skipped as Unsupported format; fixed 2026-12-16, kept tagged as regression guard)
 // Evidence: evidence/j7-<VERDICT>.webm · evidence/j7-<step>.png · evidence/j7.json
 
 const BUCKET = fresh('qa5-chunk');

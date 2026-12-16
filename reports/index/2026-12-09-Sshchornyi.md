@@ -169,6 +169,11 @@ Business value: **yes, mostly** — a user can see what ran, when, how many file
 
 Old app (`notes/chunks-old.json`): docx 13-23, md 39-68, xlsx 94 words. The new app matches within the same limits. xlsx chunks are smaller than in v1 (73-93 vs 94), still below the 600-token limit.
 
+### Defects
+| # | Sev | Defect | Status |
+|---|---|---|---|
+| D7 | High | `.docx` and `.xlsx` skipped as "Unsupported format" in the new app (v1 indexed both). Filed as [elitea-ng/elitea-platform#3796](https://github.com/elitea-ng/elitea-platform/issues/3796). | **Fixed** (not reproduced on 2026-12-16, run 12161520). The issue is open; the owners close it. |
+
 ### History of this journey (same spec, same project)
 | Date | Run | Result |
 |---|---|---|

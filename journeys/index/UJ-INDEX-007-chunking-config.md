@@ -60,3 +60,5 @@ Notes:
 Docs vs observed: none. (TMS 5361/5362 name 512 as the default for .xlsx/.xls; the form here showed 512 for text types and the saved xlsx default had `max_tokens` 512.)
 Control run: same files indexed with the default config (512 for all): docx and md chunks must then be about equal in size. This isolates "config honoured" from "chunker always the same size".
 New app: unknown. Check the editor accepts and keeps the JSON, and that `index_configuration` is sent on the run. The Search UI in the new app is a chat pane, so the result text may be a formatted reply; read the chunk text from it.
+
+**Defects:** D7 — [elitea-ng/elitea-platform#3796](https://github.com/elitea-ng/elitea-platform/issues/3796) — `.docx` and `.xlsx` skipped as "Unsupported format" (High, reproduced 3 of 3 runs on 2026-12-15, steps 3, 5 and 6). **Fixed:** no longer reproduces on 2026-12-16 (run 12161520, `D7: not reproduced`). The cause of the fix is not known; the issue is still open.
