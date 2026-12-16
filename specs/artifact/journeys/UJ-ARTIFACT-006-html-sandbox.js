@@ -34,7 +34,7 @@ const TK = fresh('QA5-art-tk');
 const AG = fresh('QA5-art-writer');
 let agent, toolkit, chat;
 const vis = async l => l.isVisible().catch(() => false);
-const frame = () => page.frames().find(f => f.url() === 'about:srcdoc' || f.url() === 'about:blank' && f !== page.mainFrame());
+const frame = () => page.frames().find(f => f !== page.mainFrame() && (f.url() === 'about:srcdoc' || f.url() === 'about:blank' || /\/preview-sandbox\.html/.test(f.url())));
 const probe = () => frame().evaluate(() => Object.fromEntries(['js', 'c', 'm', 'tick', 'fetch', 'par', 'ext', 'fs'].map(i => [i, (document.getElementById(i) || {}).textContent])));
 const editor = () => page.getByRole('textbox', { name: `Edit ${FILE}` });
 const mode = (...names) => ({ click: async () => { for (const n of names) { const b = page.getByRole('button', { name: n, exact: true }); if (await b.isVisible().catch(() => false)) return b.click(); } throw new Error('no mode button: ' + names.join('/')); } });
