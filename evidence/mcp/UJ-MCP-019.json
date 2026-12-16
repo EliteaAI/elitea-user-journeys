@@ -1,0 +1,314 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-019-add-mcp-node-to-pipeline.js",
+ "run": "12161517",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures: a Remote MCP with tools loaded (UI), an empty pipeline (API)",
+   "ok": true,
+   "at": "094802",
+   "shot": "evidence/j12-0.png",
+   "ms": 18875
+  },
+  {
+   "n": "1",
+   "title": "Open the pipeline, add an MCP node, open the picker (1955 steps 1-4)",
+   "ok": true,
+   "at": "094821",
+   "loc": [
+    "addNode",
+    "menuMcp",
+    "search"
+   ],
+   "shot": "evidence/j12-1.png",
+   "ms": 19723
+  },
+  {
+   "n": "2",
+   "title": "Search, pick the MCP: it is the node value and appears in TOOLS (1955 steps 5-8, 2037 4-6)",
+   "ok": true,
+   "at": "094841",
+   "loc": [
+    "search"
+   ],
+   "shot": "evidence/j12-2.png",
+   "ms": 16295
+  },
+  {
+   "n": "3",
+   "title": "Select a tool: INPUT MAPPING shows one block per parameter (2037 steps 7-8, 1953)",
+   "ok": false,
+   "at": "094857",
+   "loc": [
+    "yamlTab",
+    "flowTab"
+   ],
+   "shot": "evidence/j12-3.png",
+   "ms": 17954
+  },
+  {
+   "n": "4",
+   "title": "Fill a mapping and change a Fixed parameter to Variable `input` (2037 steps 8-10)",
+   "ok": false,
+   "at": "094915",
+   "shot": "evidence/j12-4.png",
+   "ms": 3452
+  },
+  {
+   "n": "5",
+   "title": "Change the tool: the mapping follows the new tool (1954 steps 5-8)",
+   "ok": false,
+   "at": "094918",
+   "shot": "evidence/j12-5.png",
+   "ms": 11944
+  },
+  {
+   "n": "6",
+   "title": "Save, reload: MCP, tool and mapping persist; TOOLS still lists the MCP (2037 11-13, 1954 9-11, 1955 9)",
+   "ok": false,
+   "at": "094930",
+   "loc": [
+    "save",
+    "entry",
+    "yamlTab",
+    "flowTab"
+   ],
+   "shot": "evidence/j12-6.png",
+   "ms": 32150
+  },
+  {
+   "n": "7",
+   "title": "Run the pipeline: the MCP tool is called and its output comes back (2037 14-15; no case file: run, output reaches next node)",
+   "ok": false,
+   "at": "095002",
+   "loc": [
+    "entry",
+    "save",
+    "test",
+    "composer"
+   ],
+   "shot": "evidence/j12-7.png",
+   "ms": 24921
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "before the node, TOOLS has no attached MCP",
+   "ok": true,
+   "observed": "TOOLS | Tools you select in nodes will appear here. | INTERNAL TOOLS | Attachments | WELCOME MESSAGE | CHAT STARTERS | + Starter | TRIGGERS & SCHEDULES | An ext"
+  },
+  {
+   "step": "1",
+   "name": "an MCP node is added: it shows \"Not configured\" or an empty MCP field",
+   "ok": true,
+   "observed": "P | Project: | Private | Chats | Today | 3 needs you | Schedule: QA5-pj12-sched-12151512 | Finished, unread | QA5-J8-parent-12161509 | Finished | QA5-J8-agent-12161509 | Finished | QA5-J8-agent-121615"
+  },
+  {
+   "step": "1",
+   "name": "the picker has a search box, \"Create new\" and the project MCPs (nothing attached first)",
+   "ok": true,
+   "observed": "P | Project: | Private | Chats | Today | 3 needs you | Schedule: QA5-pj12-sched-12151512 | Finished, unread | QA5-J8-parent-12161509 | Finished | QA5-J8-agent-12161509 | Finished | QA5-J8-agent-12161509 | Finished | Sche"
+  },
+  {
+   "step": "2",
+   "name": "searching \"QA5-J12\" leaves only matching MCPs",
+   "ok": true,
+   "observed": "matches: 5"
+  },
+  {
+   "step": "2",
+   "name": "the MCP is the node's selected value",
+   "ok": true,
+   "observed": "P | Project: | Private | Chats | Today | 3 needs you | Schedule: QA5-pj12-sched-12151512 | Finished, unread | QA5-J8-parent-12161509 | Finished | QA5-J8-agent-12161509 | Finished | QA5-J8-agent-121615"
+  },
+  {
+   "step": "2",
+   "name": "the MCP appears in the left TOOLS section without any \"+ MCP\" click (auto-attach)",
+   "ok": true,
+   "observed": "TOOLS | QA5-J12-ctx-12161517 | Show tools | Used by | MCP_1 | INTERNAL TOOLS | Attachments | WELCOME MESSAGE | CHAT STARTERS | + Starter | TRIGGERS & SCHEDULES | An external system can start this pipeline version by calling this URL with its secret. | This pip"
+  },
+  {
+   "step": "2",
+   "name": "the TOOLS card says \"Used by MCP 1\"",
+   "ok": true,
+   "observed": "TOOLS | QA5-J12-ctx-12161517 | Show tools | Used by | MCP_1 | INTERNAL TOOLS | Attachments | WELCOME MESSAGE | CHAT STARTERS | + Starter | TRIGGERS & SCHEDULES | An external system can start this pipeline version by calling this URL with its secret. | This pip",
+   "defect": "#3783"
+  },
+  {
+   "step": "3",
+   "name": "the node card shows <MCP> > resolve-library-id",
+   "ok": true,
+   "observed": "P | Project: | Private | Chats | Today | 3 needs you | Schedule: QA5-pj12-sched-12151512 | Finished, unread | QA5-J8-parent-12161509 | Finished | QA5-J8-agent-12161509 | Finished | QA5-J8-agent-121615"
+  },
+  {
+   "step": "3",
+   "name": "INPUT MAPPING lists the tool parameters (LIBRARYNAME, QUERY), each with Type and Value",
+   "ok": false,
+   "observed": "BASIC | MCP | QA5-J12-ctx-12161517 | The QA5-J12-ctx-12161517 server is disconnected. Log in to use it. | Tool | Tool | resolve-library-id | ADVANCED | Make Entrypoint | J12 · step 3: Select a tool: INPUT MAPPING shows one block per parameter (2037 steps 7-8, 1953)",
+   "defect": "#3783"
+  },
+  {
+   "step": "3",
+   "name": "the YAML node has tool, toolkit_name and a non-empty input_mapping",
+   "ok": false,
+   "observed": "nodes:\n  - id: MCP_1\n    type: mcp\n    input: []\n    input_mapping: {}\n    output: []\n    structured_output: false\n    tool: resolve-library-id\n    toolkit_name: QA5-J12-ctx-12161517\n    transition: END\nname: QA5 J12\n\n",
+   "defect": "#3783"
+  },
+  {
+   "step": "4",
+   "name": "there are Value fields to fill (one per parameter)",
+   "ok": false,
+   "observed": "value fields: 0",
+   "defect": "#3783"
+  },
+  {
+   "step": "5",
+   "name": "the Tool field now shows query-docs",
+   "ok": true,
+   "observed": "BASIC | MCP | QA5-J12-ctx-12161517 | The QA5-J12-ctx-12161517 server is disconnected. Log in to use it. | Tool | Tool | query-docs | ADVANCED | Make Entrypoint | J12 · step 5: Change the tool: the mapping follows the new tool (1954 steps 5-8)"
+  },
+  {
+   "step": "5",
+   "name": "INPUT MAPPING now lists the new tool's parameters (LIBRARYID, QUERY)",
+   "ok": false,
+   "observed": "BASIC | MCP | QA5-J12-ctx-12161517 | The QA5-J12-ctx-12161517 server is disconnected. Log in to use it. | Tool | Tool | query-docs | ADVANCED | Make Entrypoint | J12 · step 5: Change the tool: the mapping follows the new tool (1954 steps 5-8)",
+   "defect": "#3783"
+  },
+  {
+   "step": "6",
+   "name": "Save is enabled after configuring the node, without setting an entry point first (dev saves it)",
+   "ok": false,
+   "observed": "enabled=false",
+   "defect": "minor-save-needs-entry-point"
+  },
+  {
+   "step": "6",
+   "name": "after reload the node still has the MCP and tool query-docs",
+   "ok": true,
+   "observed": "BASIC | MCP | QA5-J12-ctx-12161517 | The QA5-J12-ctx-12161517 server is disconnected. Log in to use it. | Tool | Tool | query-docs | ADVANCED | Entrypoint"
+  },
+  {
+   "step": "6",
+   "name": "TOOLS still lists the MCP",
+   "ok": true,
+   "observed": "TOOLS | QA5-J12-ctx-12161517 | Show tools | Used by | MCP_1 | INTERNAL TOOLS | Attachments | WELCOME MESSAGE | CHAT STARTERS | + Starter | TRIGGERS & SCHEDULES | An external system can start this pipeline version by calling this URL with its secret. | This pip"
+  },
+  {
+   "step": "6",
+   "name": "TOOLS says \"Used by MCP 1\" and offers \"Show tools\"",
+   "ok": true,
+   "observed": "TOOLS | QA5-J12-ctx-12161517 | Show tools | Used by | MCP_1 | INTERNAL TOOLS | Attachments | WELCOME MESSAGE | CHAT STARTERS | + Starter | TRIGGERS & SCHEDULES | An external system can start this pipeline version by calling this URL with its secret. | This pip",
+   "defect": "#3783"
+  },
+  {
+   "step": "6",
+   "name": "the saved YAML keeps input_mapping with the parameters",
+   "ok": false,
+   "observed": "nodes:\n  - id: MCP_1\n    type: mcp\n    input: []\n    input_mapping: {}\n    output: []\n    structured_output: false\n    tool: query-docs\n    toolkit_name: QA5-J12-ctx-12161517\n    transition: END\nname: QA5 J12\n\n",
+   "defect": "#3783"
+  },
+  {
+   "step": "7",
+   "name": "Test Pipeline opens a chat to send a message to",
+   "ok": true,
+   "observed": "chat open"
+  },
+  {
+   "step": "7",
+   "name": "the thinking steps show the MCP tool call (query-docs)",
+   "ok": false,
+   "observed": " | less than a minute ago | QA5-J12-pipe-12161517 | Request refused | The execution input is invalid. | INVALID_INPUT | Details for support | less than a minute ago | Runs (1) | Claude Haiku 5.5 | J12 · step 7: Run the pipeline: the MCP tool is called and its "
+  },
+  {
+   "step": "7",
+   "name": "the MCP node returns its output (documentation text) and the run has no error",
+   "ok": false,
+   "observed": " | less than a minute ago | QA5-J12-pipe-12161517 | Request refused | The execution input is invalid. | INVALID_INPUT | Details for support | less than a minute ago | Runs (1) | Claude Haiku 5.5 | J12 · step 7: Run the pipeline: the MCP tool is called and its output comes back (2037 14-15; no case f",
+   "defect": "#3783"
+  }
+ ],
+ "defects": {
+  "#3783": "reproduced",
+  "minor-save-needs-entry-point": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J12-ctx-12161517": {
+   "kind": "mcp",
+   "id": "237",
+   "versions": []
+  },
+  "QA5-J12-pipe-12161517": {
+   "kind": "pipeline",
+   "id": "595",
+   "versions": [
+    {
+     "name": "base",
+     "id": "662"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-MCP-019",
+ "slug": "add-mcp-node-to-pipeline",
+ "n": 12,
+ "title": "Add an MCP node to a pipeline: MCP, tool, input mapping, change tool, run",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-019-add-mcp-node-to-pipeline.md",
+ "assets": [
+  "UJ-MCP-019-0.png",
+  "UJ-MCP-019-1-picker.png",
+  "UJ-MCP-019-1.png",
+  "UJ-MCP-019-2-picked.png",
+  "UJ-MCP-019-2.png",
+  "UJ-MCP-019-3-tool.png",
+  "UJ-MCP-019-3.png",
+  "UJ-MCP-019-4-mapping.png",
+  "UJ-MCP-019-4.png",
+  "UJ-MCP-019-5-changed.png",
+  "UJ-MCP-019-5.png",
+  "UJ-MCP-019-6-reloaded.png",
+  "UJ-MCP-019-6.png",
+  "UJ-MCP-019-7-run.png",
+  "UJ-MCP-019-7.png",
+  "UJ-MCP-019-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-019-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-0.png",
+  "UJ-MCP-019-1-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-1-picker.png",
+  "UJ-MCP-019-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-1.png",
+  "UJ-MCP-019-2-picked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-2-picked.png",
+  "UJ-MCP-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-2.png",
+  "UJ-MCP-019-3-tool.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-3-tool.png",
+  "UJ-MCP-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-3.png",
+  "UJ-MCP-019-4-mapping.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-4-mapping.png",
+  "UJ-MCP-019-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-4.png",
+  "UJ-MCP-019-5-changed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-5-changed.png",
+  "UJ-MCP-019-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-5.png",
+  "UJ-MCP-019-6-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-6-reloaded.png",
+  "UJ-MCP-019-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-6.png",
+  "UJ-MCP-019-7-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-7-run.png",
+  "UJ-MCP-019-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-7.png",
+  "UJ-MCP-019-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-019-FAIL.webm"
+ }
+}

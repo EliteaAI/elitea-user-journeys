@@ -1,0 +1,278 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-020-pipeline-authorize-mcp-names-toolkit.js",
+ "run": "12161700",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): OAuth MCP, pipeline with an MCP node, agent with the MCP, nested pipelines",
+   "ok": true,
+   "at": "113007",
+   "shot": "evidence/j13-0.png",
+   "ms": 11448
+  },
+  {
+   "n": "1",
+   "title": "2749 steps 1-5: pipeline page: MCP shows Log in; chat names the toolkit",
+   "ok": false,
+   "at": "113019",
+   "loc": [
+    "testPipeline"
+   ],
+   "shot": "evidence/j13-1.png",
+   "ms": 178923
+  },
+  {
+   "n": "2",
+   "title": "2749 steps 6-11: the same pipeline from the Chat page",
+   "ok": false,
+   "at": "113317",
+   "shot": "evidence/j13-2.png",
+   "ms": 173561
+  },
+  {
+   "n": "3",
+   "title": "2749 steps 12-17: nested pipeline on the pipeline page",
+   "ok": false,
+   "at": "113611",
+   "loc": [
+    "testPipeline"
+   ],
+   "shot": "evidence/j13-3.png",
+   "ms": 53932
+  },
+  {
+   "n": "4",
+   "title": "2749 steps 18-23: nested pipeline from the Chat page",
+   "ok": false,
+   "at": "113705",
+   "shot": "evidence/j13-4.png",
+   "ms": 53834
+  },
+  {
+   "n": "5",
+   "title": "NO CASE FILE (e): authorise, then the pipeline resumes and the MCP tool runs",
+   "ok": true,
+   "at": "113759",
+   "shot": "evidence/j13-5.png",
+   "ms": 1933
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "TOOLS lists the MCP",
+   "ok": true,
+   "observed": "QA5-J13-gh-12161700"
+  },
+  {
+   "step": "1",
+   "name": "the MCP shows a Log in button (not authorised)",
+   "ok": false,
+   "observed": "Log in buttons=0",
+   "defect": "#3959"
+  },
+  {
+   "step": "1",
+   "name": "the pipeline answers with an authorization card",
+   "ok": false,
+   "observed": "A5-J13-pipe-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
+  },
+  {
+   "step": "1",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "1",
+   "name": "the card has Authorize, Skip and Authorization details",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "1",
+   "name": "the run step names the MCP authorize call",
+   "ok": false,
+   "observed": "ar Test Get my GitHub repositories 3 minutes ago QA5-J13-pipe-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
+  },
+  {
+   "step": "2",
+   "name": "the chat shows an authorization card",
+   "ok": false,
+   "observed": "e-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) QA5-J13-pipe-12161700 base",
+   "defect": "#3960"
+  },
+  {
+   "step": "2",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "2",
+   "name": "the card is readable: Authorize and Skip",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "3",
+   "name": "an authorization card appears for the nested agent's MCP",
+   "ok": false,
+   "observed": "Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
+  },
+  {
+   "step": "3",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "3",
+   "name": "the nested context is clear: the run shows inner pipeline > agent",
+   "ok": false,
+   "observed": "ode State End Agent_1 Agent Entrypoint QA5-J13-inner-12161700 {input} Input Output Clear Test Thota Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
+  },
+  {
+   "step": "4",
+   "name": "the chat shows an authorization card for the nested MCP",
+   "ok": false,
+   "observed": "tel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) QA5-J13-outer-12161700 base",
+   "defect": "#3960"
+  },
+  {
+   "step": "4",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "4",
+   "name": "the nested context is clear: the run shows inner pipeline > agent",
+   "ok": false,
+   "observed": "Chats New Chat Thota Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) QA5-J13-outer-12161700 base",
+   "defect": "#3960"
+  },
+  {
+   "step": "5",
+   "name": "authorise then resume",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: needs a manual GitHub authorise step"
+  }
+ ],
+ "defects": {
+  "#3959": "reproduced",
+  "#3960": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J13-gh-12161700": {
+   "kind": "mcp",
+   "id": "259",
+   "versions": []
+  },
+  "QA5-J13-pipe-12161700": {
+   "kind": "pipeline",
+   "id": "624",
+   "versions": [
+    {
+     "name": "base",
+     "id": "691"
+    }
+   ]
+  },
+  "QA5-J13-agent-12161700": {
+   "kind": "agent",
+   "id": "625",
+   "versions": [
+    {
+     "name": "base",
+     "id": "692"
+    }
+   ]
+  },
+  "QA5-J13-inner-12161700": {
+   "kind": "pipeline",
+   "id": "626",
+   "versions": [
+    {
+     "name": "base",
+     "id": "693"
+    }
+   ]
+  },
+  "QA5-J13-outer-12161700": {
+   "kind": "pipeline",
+   "id": "627",
+   "versions": [
+    {
+     "name": "base",
+     "id": "694"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-020",
+ "slug": "pipeline-authorize-mcp-names-toolkit",
+ "n": 13,
+ "title": "A pipeline run asks me to authorize an MCP and names it",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-020-pipeline-authorize-mcp-names-toolkit.md",
+ "assets": [
+  "UJ-MCP-020-0.png",
+  "UJ-MCP-020-1-card.png",
+  "UJ-MCP-020-1-tools.png",
+  "UJ-MCP-020-1.png",
+  "UJ-MCP-020-2-card.png",
+  "UJ-MCP-020-2.png",
+  "UJ-MCP-020-3-card.png",
+  "UJ-MCP-020-3.png",
+  "UJ-MCP-020-4-card.png",
+  "UJ-MCP-020-4.png",
+  "UJ-MCP-020-5.png",
+  "UJ-MCP-020-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-020-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-0.png",
+  "UJ-MCP-020-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1-card.png",
+  "UJ-MCP-020-1-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1-tools.png",
+  "UJ-MCP-020-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1.png",
+  "UJ-MCP-020-2-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-2-card.png",
+  "UJ-MCP-020-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-2.png",
+  "UJ-MCP-020-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-3-card.png",
+  "UJ-MCP-020-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-3.png",
+  "UJ-MCP-020-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-4-card.png",
+  "UJ-MCP-020-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-4.png",
+  "UJ-MCP-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-5.png",
+  "UJ-MCP-020-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-KNOWN.webm"
+ }
+}
