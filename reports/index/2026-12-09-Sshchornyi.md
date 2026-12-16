@@ -20,6 +20,7 @@ Filed: elitea-ng/elitea-platform #3428 (D1, D2; filed by the user)
 | J4 | Reindex safely | **PARTIAL (known D3)** | Mostly. A normal reindex works: new run, same counters, the marker `IDX-1002` is still found after it. A **failed** reindex is shown clearly (Failed + reason), but the index page then disables the Run/search tab, so nothing in the index can be searched until a reindex succeeds. | `KNOWN` · `evidence/j4-KNOWN.webm` (run 12111130) |
 | J5 | Save vs Save & Reindex | not run | | |
 | J6 | Indexing summary and history | **PARTIAL (known D5, D6)** | Mostly: History lists runs with a categorised summary and reports renamed files as failed, but files are not named, a new index logs two entries (empty Created + run), and the run message shows raw JSON with `undefined`. | `KNOWN` · `evidence/j6-KNOWN.webm` (run 12141109) |
+| J7 | Chunk size follows the per-type config | **PASS** | Yes. The Chunking Config is accepted and saved, and one index run chunks each type by its own limit: docx 13-16 words (limit 100 tokens), md 38-58 (300), xlsx 73-93 (600). The ordering docx < md < xlsx holds. Earlier D7 (docx/xlsx skipped) no longer reproduces. | `PASS` · `evidence/j7-PASS.webm` (run 12161520) |
 
 ## Evidence per journey
 
@@ -151,3 +152,30 @@ Business value: **yes, mostly** — a user can see what ran, when, how many file
 - **Control — renamed files** (`specs/ctrl-j6-renamed.js`, run `12141229` `PASS`, video `evidence/ctrl-j6-renamed-PASS.webm`; one index per file with one good `.txt` beside it): a text file renamed to `.png` → "✅ 1 document indexed / ❌ 1 document failed / Could not be read (1)" (`evidence/ctrl-j6-renamed-a-detail.png`); a PNG renamed to `.txt` → the same "failed / Could not be read (1)" (`…-b-detail.png`); a genuine 1×1 `.png` → "⚠️ 1 document not indexed / The model refused the image (1)" (`…-c-detail.png`). So renamed files are reported as **failed**, and the run is labelled "Partially Indexed". They are not named (D5), and the same D6 message `indexed: undefined` appears. In this run the first row is "Partially Indexed", not "Reindexed": the label follows the report status. Earlier, one 4-file run (a text-as-png, a png-as-txt, a real png and a good txt in one index) stayed In Progress for 10+ minutes while the server showed `in_progress` with no total; it did not reproduce when each file was indexed on its own (3/3 finished in ~50 s), so I can't pin it on a file type.
 - Not checked: failed-run entry, schedule-initiated entries, toolkit-level run history, Duration. Control via API/`list_indexes` report categories was not run (spec asserts UI only).
 - Test data left: toolkits `QA5-idx-tk-12141106` and `…09` (id 34 and later) with indexes `qa5-j6-*` and buckets `qa5-hs-*`; `specs/diag-hist.js` is a diag, not a verdict.
+
+## J7 — Chunk size follows the per-type config (UJ-INDEX-007) — run 12161520 (2026-12-16)
+
+**Verdict: PASS.** Spec `specs/j7-chunking-config.js`, repro `./run.sh 7`, video `evidence/j7-PASS.webm`, result `evidence/j7.json`. The run verdict is `PASS` and the tagged defect D7 reports `not reproduced`.
+
+| Step | Result | Evidence |
+|---|---|---|
+| 0 Seed bucket with docx/md/xlsx + toolkit | OK, 3 uploads 201 | `evidence/j7-0.png` |
+| 1 Chunking Config defaults | OK, 512 for text types | `evidence/j7-1.png` |
+| 2 Replace config, name, Index | OK, editor holds exactly the 3 types | `evidence/j7-2.png`, `evidence/j7-2-config.png` |
+| 3 Wait for completion | OK, counter `0 / 3`, no Failed state | `evidence/j7-3.png` |
+| 4 Configuration tab | OK, `.docx` 100, `.md` 300, `.xlsx` 600 kept | `evidence/j7-4.png` |
+| 5 Search `docxword10x05` | OK, result from `qa5-chunk.docx` | `evidence/j7-5.png` |
+| 6 Measure chunks (marker words per chunk) | docx 13-16 (avg 15), md 38-58 (avg 56), xlsx 73-93 (avg 80); docx < md < xlsx | `evidence/j7-6.png` |
+
+Old app (`notes/chunks-old.json`): docx 13-23, md 39-68, xlsx 94 words. The new app matches within the same limits. xlsx chunks are smaller than in v1 (73-93 vs 94), still below the 600-token limit.
+
+### History of this journey (same spec, same project)
+| Date | Run | Result |
+|---|---|---|
+| 2026-12-15 | 12151108, 12151117, 12151119 | docx and xlsx skipped as "Unsupported format" (3 of 3 runs); only md indexed. Filed as D7, elitea-ng/elitea-platform#3796. Control with the default config failed the same way. |
+| 2026-12-16 | 12161457 | All 3 files failed: History "Embedding failed (3) - 294 chunk(s) could not be embedded or stored", state "Partially indexed". Looks like an embedding-service fault, not chunking. |
+| 2026-12-16 | 12161520 | PASS. docx and xlsx are indexed and chunked per type. |
+
+D7 was reproduced 3 of 3 times on 2026-12-15 and no longer reproduces on 2026-12-16. I did not find what changed: the build is not shown in the UI, so a deployment between the two days is the likely cause. One passing run is not proof of a stable fix. The embedding failure of run 12161457 shows that the environment is not stable either.
+
+Test data left in project 17: toolkits `QA5-chunk-tk-*` with indexes `qa5-chunk-*`, `qa5-chunkdef-*` and buckets `qa5-chunk-*`.
