@@ -1,57 +1,56 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-020-toolkit-form.js",
- "run": "12071650",
+ "run": "12161605",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Create an empty bucket (API) and open Toolkits & Indexes",
    "ok": true,
-   "at": "135046",
-   "shot": "evidence/j20-0.png",
-   "ms": 6033
+   "at": "130533",
+   "shot": "evidence/UJ-ARTIFACT-020-0.png",
+   "ms": 5996
   },
   {
    "n": "1",
    "title": "Choose the toolkit type: search \"art\" shows only the Artifact toolkit",
    "ok": true,
-   "at": "135052",
-   "shot": "evidence/j20-1.png",
-   "ms": 9046
+   "at": "130539",
+   "shot": "evidence/UJ-ARTIFACT-020-1.png",
+   "ms": 9007
   },
   {
    "n": "2",
    "title": "Open the Artifact form: name, description, embedding model, bucket and 16 tools",
    "ok": true,
-   "at": "135101",
-   "shot": "evidence/j20-2.png",
-   "ms": 11249
+   "at": "130548",
+   "shot": "evidence/UJ-ARTIFACT-020-2.png",
+   "ms": 11257
   },
   {
    "n": "3",
    "title": "Fill the form and Save: the toolkit opens with its name, an id in the address and the two tabs",
    "ok": true,
-   "at": "135112",
-   "shot": "evidence/j20-3.png",
-   "ms": 13552
+   "at": "130559",
+   "shot": "evidence/UJ-ARTIFACT-020-3.png",
+   "ms": 13545
   },
   {
    "n": "4",
    "title": "Test settings: run List files and get a result for the empty bucket",
    "ok": true,
-   "at": "135126",
-   "shot": "evidence/j20-4.png",
-   "ms": 8576
+   "at": "130612",
+   "shot": "evidence/UJ-ARTIFACT-020-4.png",
+   "ms": 8534
   },
   {
    "n": "5",
    "title": "Cancel in a new form creates nothing",
    "ok": true,
-   "at": "135134",
-   "shot": "evidence/j20-5.png",
-   "ms": 19417
+   "at": "130621",
+   "shot": "evidence/UJ-ARTIFACT-020-5.png",
+   "ms": 19437
   }
  ],
  "checks": [
@@ -114,7 +113,7 @@
    "name": "tool buttons",
    "ok": true,
    "info": true,
-   "observed": "P\nProject:\nPrivate | Chats | Previous 7 days\n1 | Archived | Workshop | DS\nDzianis Slava\n, Account menu | Save | Cancel | CONFIGURATION | TOOLS 0/16 | Get file metadata | Grep file | List files | List indexes | Read file | Read multiple files | Search index | Stepback search index | Stepback summary index | Append data | Create file | Create new bucket | Edit file | Index data | Delete file | Remove index"
+   "observed": "P\nProject:\nPrivate | Chats | Previous 30 days\n19 | Archived | Workshop | DS\nDzianis Slava\n, Account menu | Save | Cancel | CONFIGURATION | TOOLS 0/16 | Get file metadata | Grep file | List files | List indexes | Read file | Read multiple files | Search index | Stepback search index | Stepback summary index | Append data | Create file | Create new bucket | Edit file | Index data | Delete file | Remove index"
   },
   {
    "step": "2",
@@ -132,13 +131,13 @@
    "step": "3",
    "name": "the address holds the toolkit id",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/toolkits/all/61"
+   "observed": "https://demo.elitea.ai/app/toolkits/all/199"
   },
   {
    "step": "3",
    "name": "the header shows the toolkit name",
    "ok": true,
-   "observed": "qa5-tk-12071650"
+   "observed": "qa5-tk-12161605"
   },
   {
    "step": "3",
@@ -150,13 +149,13 @@
    "step": "3",
    "name": "the saved toolkit keeps the bucket name",
    "ok": true,
-   "observed": "qa5-tkf-12071650"
+   "observed": "qa5-tkf-12161605"
   },
   {
    "step": "4",
    "name": "the tool runs and does not report a missing bucket",
    "ok": true,
-   "observed": "et Name Folder Include 1 [] Recursive Skip 1 [] RUN TOOL The tool ran and returned: { \"bucket\": \"qa5-tkf-12071650\", \"rows\": [], \"total\": 0, \"truncated\": false }"
+   "observed": "et Name Folder Include 1 [] Recursive Skip 1 [] RUN TOOL The tool ran and returned: { \"bucket\": \"qa5-tkf-12161605\", \"rows\": [], \"total\": 0, \"truncated\": false }"
   },
   {
    "step": "5",
@@ -174,13 +173,13 @@
    "step": "5",
    "name": "no toolkit with that name was created",
    "ok": true,
-   "observed": "qa5-cancelled-12071650"
+   "observed": "qa5-cancelled-12161605"
   },
   {
    "step": "5",
    "name": "no bucket with that name was created",
    "ok": true,
-   "observed": "qa5-cancelled-12071650"
+   "observed": "qa5-cancelled-12161605"
   }
  ],
  "defects": {},
@@ -199,17 +198,18 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-07T14:00Z"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-020-toolkit-form.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
-  "UJ-ARTIFACT-020-0-list.png",
   "UJ-ARTIFACT-020-0.png",
   "UJ-ARTIFACT-020-1-search.png",
   "UJ-ARTIFACT-020-1.png",
@@ -222,11 +222,9 @@
   "UJ-ARTIFACT-020-4.png",
   "UJ-ARTIFACT-020-5-cancelled.png",
   "UJ-ARTIFACT-020-5-warning.png",
-  "UJ-ARTIFACT-020-5.png",
-  "UJ-ARTIFACT-020-PASS.webm"
+  "UJ-ARTIFACT-020-5.png"
  ],
  "asset_urls": {
-  "UJ-ARTIFACT-020-0-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-0-list.png",
   "UJ-ARTIFACT-020-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-0.png",
   "UJ-ARTIFACT-020-1-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-1-search.png",
   "UJ-ARTIFACT-020-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-1.png",
@@ -239,7 +237,6 @@
   "UJ-ARTIFACT-020-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-4.png",
   "UJ-ARTIFACT-020-5-cancelled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5-cancelled.png",
   "UJ-ARTIFACT-020-5-warning.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5-warning.png",
-  "UJ-ARTIFACT-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5.png",
-  "UJ-ARTIFACT-020-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-PASS.webm"
+  "UJ-ARTIFACT-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-020-5.png"
  }
 }

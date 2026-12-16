@@ -6,5 +6,6 @@ Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 15:14 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12161528` | Corresponds to Old app | PASS | — | [report](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
 | 2026-12-02 13:28 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12021608` | Corresponds to Old app | PASS | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
 | 2026-12-02 12:07 UTC | round | dzianisslava | demo.elitea.ai | … | `12021500` | Corresponds to Old app | PASS / PARTIAL / FAIL / BLOCKED | — | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

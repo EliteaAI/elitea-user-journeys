@@ -1,73 +1,72 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js",
- "run": "12021608",
+ "run": "12161528",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Open the Artifacts page",
    "ok": true,
-   "at": "130838",
-   "shot": "evidence/j1-0.png",
-   "ms": 5530
+   "at": "122834",
+   "shot": "evidence/UJ-ARTIFACT-001-0.png",
+   "ms": 4539
   },
   {
    "n": "1",
    "title": "Invalid bucket names are refused",
    "ok": true,
-   "at": "130844",
-   "shot": "evidence/j1-1.png",
-   "ms": 7279
+   "at": "122838",
+   "shot": "evidence/UJ-ARTIFACT-001-1.png",
+   "ms": 9596
   },
   {
    "n": "2",
    "title": "Create the bucket",
    "ok": true,
-   "at": "130851",
-   "shot": "evidence/j1-2.png",
-   "ms": 6242
+   "at": "122848",
+   "shot": "evidence/UJ-ARTIFACT-001-2.png",
+   "ms": 7800
   },
   {
    "n": "3",
    "title": "The same name is refused",
    "ok": true,
-   "at": "130857",
-   "shot": "evidence/j1-3.png",
-   "ms": 8013
+   "at": "122856",
+   "shot": "evidence/UJ-ARTIFACT-001-3.png",
+   "ms": 12861
   },
   {
    "n": "4",
    "title": "Upload one file to the bucket root",
    "ok": true,
-   "at": "130905",
-   "shot": "evidence/j1-4.png",
-   "ms": 6322
+   "at": "122909",
+   "shot": "evidence/UJ-ARTIFACT-001-4.png",
+   "ms": 7439
   },
   {
    "n": "5",
    "title": "Upload two files into docs/sub",
    "ok": true,
-   "at": "130912",
-   "shot": "evidence/j1-5.png",
-   "ms": 6833
+   "at": "122916",
+   "shot": "evidence/UJ-ARTIFACT-001-5.png",
+   "ms": 10814
   },
   {
    "n": "6",
    "title": "Uploading a colliding file shows the duplicate dialog",
    "ok": true,
-   "at": "130918",
-   "shot": "evidence/j1-6.png",
-   "ms": 11316
+   "at": "122927",
+   "shot": "evidence/UJ-ARTIFACT-001-6.png",
+   "ms": 12909
   },
   {
    "n": "7",
    "title": "Replace overwrites the file",
    "ok": true,
-   "at": "130930",
-   "shot": "evidence/j1-7.png",
-   "ms": 9604
+   "at": "122940",
+   "shot": "evidence/UJ-ARTIFACT-001-7.png",
+   "ms": 11173
   }
  ],
  "checks": [
@@ -99,13 +98,13 @@
    "step": "2",
    "name": "the new bucket is listed and selected",
    "ok": true,
-   "observed": "qa5-art-12021608"
+   "observed": "qa5-art-12161528"
   },
   {
    "step": "2",
    "name": "its heading shows the name",
    "ok": true,
-   "observed": "qa5-art-12021608"
+   "observed": "qa5-art-12161528"
   },
   {
    "step": "3",
@@ -196,15 +195,17 @@
  "area": "artifact",
  "old_status": "DIFFERS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-02T13:28Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
   "UJ-ARTIFACT-001-0.png",
   "UJ-ARTIFACT-001-1-invalid.png",

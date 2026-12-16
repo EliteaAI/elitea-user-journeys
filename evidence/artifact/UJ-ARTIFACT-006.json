@@ -1,55 +1,56 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-006-html-sandbox.js",
- "run": "12141200",
+ "run": "12161535",
  "base": "https://demo.elitea.ai",
- "project": "35",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "090017",
-   "ms": 7911
+   "at": "123544",
+   "shot": "evidence/UJ-ARTIFACT-006-0.png",
+   "ms": 7901
   },
   {
    "n": "1",
    "title": "Ask the agent to build the HTML mini-app",
    "ok": true,
-   "at": "090025",
-   "ms": 37614
+   "at": "123552",
+   "shot": "evidence/UJ-ARTIFACT-006-1.png",
+   "ms": 34542
   },
   {
    "n": "2",
    "title": "Open the file: the page renders and its JavaScript runs",
-   "ok": false,
-   "at": "090102",
+   "ok": true,
+   "at": "123626",
    "shot": "evidence/UJ-ARTIFACT-006-2.png",
-   "ms": 7188
+   "ms": 12192
   },
   {
    "n": "3",
    "title": "Interact with the page inside the preview",
    "ok": true,
-   "at": "090110",
+   "at": "123638",
    "shot": "evidence/UJ-ARTIFACT-006-3.png",
-   "ms": 1848
+   "ms": 7183
   },
   {
    "n": "4",
    "title": "The sandbox holds: no network, no parent access, no navigation",
    "ok": true,
-   "at": "090111",
+   "at": "123646",
    "shot": "evidence/UJ-ARTIFACT-006-4.png",
-   "ms": 1872
+   "ms": 11204
   },
   {
    "n": "5",
    "title": "Edit the HTML and save: the new script runs",
    "ok": true,
-   "at": "090113",
+   "at": "123657",
    "shot": "evidence/UJ-ARTIFACT-006-5.png",
-   "ms": 42677
+   "ms": 65847
   }
  ],
  "checks": [
@@ -76,35 +77,88 @@
    "name": "mode buttons offered for the HTML file",
    "ok": true,
    "info": true,
-   "observed": "(none: code editor only)"
+   "observed": "Code, Rendered"
   },
   {
    "step": "2",
    "name": "the preview offers a rendered mode for HTML (the old app had Preview/Raw)",
-   "ok": false,
-   "observed": "code editor only",
+   "ok": true,
+   "observed": "Code, Rendered",
    "defect": "D1"
   },
   {
    "step": "2",
-   "name": "steps 3-4 skipped",
+   "name": "the script wrote this run's marker into the page",
+   "ok": true,
+   "observed": "JS-OK Ref: ART-12161535"
+  },
+  {
+   "step": "2",
+   "name": "a timer fired",
+   "ok": true,
+   "observed": "TICK"
+  },
+  {
+   "step": "2",
+   "name": "iframe sandbox attribute",
    "ok": true,
    "info": true,
-   "observed": "no rendered page to interact with (D1)"
+   "observed": "allow-scripts"
+  },
+  {
+   "step": "2",
+   "name": "the frame is sandboxed without allow-same-origin",
+   "ok": true,
+   "observed": "allow-scripts"
   },
   {
    "step": "3",
-   "name": "skipped",
+   "name": "two clicks counted by the page's own handler",
    "ok": true,
-   "info": true,
-   "observed": "no rendered mode (D1)"
+   "observed": "2"
+  },
+  {
+   "step": "3",
+   "name": "typed text is echoed by the page's own handler",
+   "ok": true,
+   "observed": "echo:hello"
   },
   {
    "step": "4",
-   "name": "skipped",
+   "name": "fetch to an external site is blocked",
+   "ok": true,
+   "observed": "FETCH-BLOCKED"
+  },
+  {
+   "step": "4",
+   "name": "the page cannot read the platform window (parent)",
+   "ok": true,
+   "observed": "PARENT-BLOCKED"
+  },
+  {
+   "step": "4",
+   "name": "an external script does not load",
+   "ok": true,
+   "observed": "EXT-BLOCKED"
+  },
+  {
+   "step": "4",
+   "name": "submitting the form does not navigate the preview away (page state kept)",
+   "ok": true,
+   "observed": "c=2 fs=FORM-IDLE"
+  },
+  {
+   "step": "4",
+   "name": "the app URL did not change",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-app-12161535&file=qa5-app.html"
+  },
+  {
+   "step": "4",
+   "name": "form probe",
    "ok": true,
    "info": true,
-   "observed": "no rendered mode (D1)"
+   "observed": "FORM-IDLE"
   },
   {
    "step": "5",
@@ -134,13 +188,19 @@
   },
   {
    "step": "5",
+   "name": "the preview runs the edited script",
+   "ok": true,
+   "observed": "JS-V2 Ref: ART-12161535"
+  },
+  {
+   "step": "5",
    "name": "the stored file still contains the script and the edit",
    "ok": true,
    "observed": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf"
   }
  ],
  "defects": {
-  "D1": "reproduced",
+  "D1": "not reproduced",
   "D2": "not reproduced"
  },
  "fixtures": {},
@@ -149,7 +209,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-006",
  "slug": "html-sandbox",
  "n": 6,
@@ -160,31 +220,35 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-006-html-sandbox.md",
  "published": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-15-0611-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-15T06:11Z",
+  "at": "2026-12-16T15:14Z",
   "reason": "regression",
-  "note": "Cloudflare WAF no longer refuses HTML tags, PNGs or <script> bodies on demo (2026-12-14)"
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
  },
  "assets": [
+  "UJ-ARTIFACT-006-0.png",
+  "UJ-ARTIFACT-006-1.png",
   "UJ-ARTIFACT-006-2-preview.png",
   "UJ-ARTIFACT-006-2.png",
+  "UJ-ARTIFACT-006-3-interact.png",
   "UJ-ARTIFACT-006-3.png",
   "UJ-ARTIFACT-006-4.png",
   "UJ-ARTIFACT-006-5-edited.png",
-  "UJ-ARTIFACT-006-5.png",
-  "UJ-ARTIFACT-006-KNOWN.webm"
+  "UJ-ARTIFACT-006-5.png"
  ],
  "asset_urls": {
+  "UJ-ARTIFACT-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-0.png",
+  "UJ-ARTIFACT-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-1.png",
   "UJ-ARTIFACT-006-2-preview.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-2-preview.png",
   "UJ-ARTIFACT-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-2.png",
+  "UJ-ARTIFACT-006-3-interact.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-3-interact.png",
   "UJ-ARTIFACT-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-3.png",
   "UJ-ARTIFACT-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-4.png",
   "UJ-ARTIFACT-006-5-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5-edited.png",
-  "UJ-ARTIFACT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png",
-  "UJ-ARTIFACT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-KNOWN.webm"
+  "UJ-ARTIFACT-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-006-5.png"
  }
 }

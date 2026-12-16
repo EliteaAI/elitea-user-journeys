@@ -1,12 +1,10 @@
 # UJ-ARTIFACT-012 — Upload hygiene: latest run
 
-**KNOWN** · run `12031305` · published 2026-12-03 10:36 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**Corresponds to Old app** · run `12161546` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-012](../../journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md) · spec: [UJ-ARTIFACT-012-upload-hygiene.js](../../specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-012.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-012](../../journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md) · spec: [UJ-ARTIFACT-012-upload-hygiene.js](../../specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-012.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
-🎬 **Video of the whole run:** [UJ-ARTIFACT-012-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-KNOWN.webm) (download; GitHub doesn't play release videos inline)
-
-Known defects: **D6** reproduced
+Known defects: **D6** not reproduced
 
 ## Step 0 ✔ Seed an empty bucket (API)
 
@@ -28,11 +26,11 @@ Known defects: **D6** reproduced
 ## Step 2 ✔ The folder path is validated in the upload dialog
 
 - ✔ "/invalid" is refused (absolute path) → "nal folder path Absolute paths are not allowed. Path must be relative to the current location. Cancel Continue"
-- ✔ "invalid//folder" is refused (double slash) → "05 Additional folder path Additional folder path Path must not contain consecutive separators. Cancel Continue"
+- ✔ "invalid//folder" is refused (double slash) → "46 Additional folder path Additional folder path Path must not contain consecutive separators. Cancel Continue"
 - ✔ "a/../b" is refused (path traversal) → "th Additional folder path Path contains forbidden pattern \"..\". Path traversal is not allowed. Cancel Continue"
-- ✔ "a#b" is refused (forbidden character) → "12031305 Additional folder path Additional folder path \"a#b\" contains forbidden character \"#\". Cancel Continue"
+- ✔ "a#b" is refused (forbidden character) → "12161546 Additional folder path Additional folder path \"a#b\" contains forbidden character \"#\". Cancel Continue"
 - ✔ "a b/c" is refused (space in a folder name) → "ontains invalid characters. Only letters, numbers, dots, hyphens, and underscores are allowed. Cancel Continue"
-- ✔ "l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10" is refused (11 levels) → "-hyg-12031305 Additional folder path Additional folder path Maximum folder depth is 10 levels. Cancel Continue"
+- ✔ "l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10" is refused (11 levels) → "-hyg-12161546 Additional folder path Additional folder path Maximum folder depth is 10 levels. Cancel Continue"
 - ✔ "valid/path" is accepted → "itional folder path Leave empty to upload to the current folder. Cancel Continue"
 - ✔ "trail/" is accepted (the trailing slash is dropped) → "itional folder path Leave empty to upload to the current folder. Cancel Continue"
 - ✔ 10 levels are accepted → "itional folder path Leave empty to upload to the current folder. Cancel Continue"
@@ -47,15 +45,14 @@ Known defects: **D6** reproduced
 ![UJ-ARTIFACT-012-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3.png)
 ![UJ-ARTIFACT-012-3-listed.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3-listed.png)
 
-## Step 4 ✘ Each of them opens in the preview
+## Step 4 ✔ Each of them opens in the preview
 
 - ✔ test-file_v2.txt opens and shows its content → "content"
 - ✔ New Text 子.txt opens and shows its content → "content"
-- ✘ report (final).txt opens and shows its content `[D6]` → "Failed to load file content"
-- ✘ ts uplo@ad @!.txt opens and shows its content `[D6]` → "Failed to load file content"
+- ✔ report (final).txt opens and shows its content `[D6]` → "content"
+- ✔ ts uplo@ad @!.txt opens and shows its content `[D6]` → "content"
 
 ![UJ-ARTIFACT-012-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4.png)
-![UJ-ARTIFACT-012-4-failed.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4-failed.png)
 
 ## Step 5 ✔ Uploading into an existing folder does not duplicate it
 

@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-010 — Find and open things fast in a bucket with many files: latest run
 
-**Corresponds to Old app** · run `12031152` · published 2026-12-03 09:07 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
+**Corresponds to Old app** · run `12161543` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-010.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-010.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Seed a bucket with 12 files and a folder, and an empty bucket (API)
 
@@ -47,7 +47,7 @@ Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md)
 
 ## Step 5 ✔ Search the bucket list
 
-- ✔ the list narrows to the one matching bucket → "qa5-empty-12031152"
+- ✔ the list narrows to the one matching bucket → "qa5-empty-12161543"
 - ✔ a bucket search with no match says so → "No buckets found"
 
 ![UJ-ARTIFACT-010-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-5.png)

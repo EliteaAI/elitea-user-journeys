@@ -1,65 +1,64 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-003-organise-export.js",
- "run": "12071623",
+ "run": "12161531",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed two buckets (API)",
    "ok": true,
-   "at": "132325",
+   "at": "123133",
    "shot": "evidence/UJ-ARTIFACT-003-0.png",
-   "ms": 10550
+   "ms": 10446
   },
   {
    "n": "1",
    "title": "Pin the second bucket",
    "ok": true,
-   "at": "132335",
+   "at": "123143",
    "shot": "evidence/UJ-ARTIFACT-003-1.png",
-   "ms": 6408
+   "ms": 6419
   },
   {
    "n": "2",
    "title": "Reload: the pin survives",
    "ok": true,
-   "at": "132341",
+   "at": "123149",
    "shot": "evidence/UJ-ARTIFACT-003-2.png",
-   "ms": 5903
+   "ms": 5907
   },
   {
    "n": "3",
    "title": "Navigate into docs/sub and back through the breadcrumb, then switch buckets",
    "ok": true,
-   "at": "132347",
+   "at": "123155",
    "shot": "evidence/UJ-ARTIFACT-003-3.png",
-   "ms": 25903
+   "ms": 25755
   },
   {
    "n": "4",
    "title": "Rename a file: a taken name is refused, a free name works",
    "ok": true,
-   "at": "132413",
+   "at": "123221",
    "shot": "evidence/UJ-ARTIFACT-003-4.png",
-   "ms": 18898
+   "ms": 18933
   },
   {
    "n": "5",
    "title": "Download two files as a ZIP",
    "ok": true,
-   "at": "132432",
+   "at": "123240",
    "shot": "evidence/UJ-ARTIFACT-003-5.png",
-   "ms": 7851
+   "ms": 7778
   },
   {
    "n": "6",
    "title": "Delete a file, then the docs folder",
    "ok": true,
-   "at": "132440",
+   "at": "123248",
    "shot": "evidence/UJ-ARTIFACT-003-6.png",
-   "ms": 12941
+   "ms": 12864
   }
  ],
  "checks": [
@@ -67,38 +66,38 @@
    "step": "0",
    "name": "both buckets are listed in the sidebar",
    "ok": true,
-   "observed": "qa5-org-12071623, qa5-pin-12071623"
+   "observed": "qa5-org-12161531, qa5-pin-12161531"
   },
   {
    "step": "1",
    "name": "the bucket moves to the top of the list",
    "ok": true,
-   "observed": "qa5-pin-12071623, qa5-org-12071623"
+   "observed": "qa5-pin-12161531, qa5-org-12161531"
   },
   {
    "step": "1",
    "name": "its pin button now offers Unpin",
    "ok": true,
-   "observed": "Unpin qa5-pin-12071623"
+   "observed": "Unpin qa5-pin-12161531"
   },
   {
    "step": "1",
    "name": "order before",
    "ok": true,
    "info": true,
-   "observed": "qa5-org-12071623, qa5-pin-12071623"
+   "observed": "qa5-org-12161531, qa5-pin-12161531"
   },
   {
    "step": "2",
    "name": "the pinned bucket is still first",
    "ok": true,
-   "observed": "qa5-pin-12071623, qa5-org-12071623"
+   "observed": "qa5-pin-12161531, qa5-org-12161531"
   },
   {
    "step": "2",
    "name": "and still offers Unpin",
    "ok": true,
-   "observed": "Unpin qa5-pin-12071623"
+   "observed": "Unpin qa5-pin-12161531"
   },
   {
    "step": "3",
@@ -116,13 +115,13 @@
    "step": "3",
    "name": "the address contains the bucket and the folder",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12071623&folder=docs%2Fsub"
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12161531&folder=docs%2Fsub"
   },
   {
    "step": "3",
    "name": "the bucket name is a link in the header",
    "ok": true,
-   "observed": "qa5-org-12071623"
+   "observed": "qa5-org-12161531"
   },
   {
    "step": "3",
@@ -134,7 +133,7 @@
    "step": "3",
    "name": "the address has no folder any more",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12071623"
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-org-12161531"
   },
   {
    "step": "3",
@@ -146,7 +145,7 @@
    "step": "3",
    "name": "the address names the other bucket",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-pin-12071623"
+   "observed": "https://demo.elitea.ai/app/artifacts?bucket=qa5-pin-12161531"
   },
   {
    "step": "3",
@@ -188,7 +187,7 @@
    "step": "5",
    "name": "the browser receives a .zip",
    "ok": true,
-   "observed": "qa5-org-12071623.zip"
+   "observed": "qa5-org-12161531.zip"
   },
   {
    "step": "6",
@@ -227,14 +226,14 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-003-organise-export.md",
  "published": {
-  "date": "2026-12-07",
+  "date": "2026-12-16",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-07-1327-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-07T13:27Z",
-  "reason": "retest",
-  "note": "re-run after PR 23: J3 checks the address, the header link and the bucket switch; J7 has the new steps 9-10 (xlsx, zip; D15)"
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
  },
  "assets": [
   "UJ-ARTIFACT-003-0.png",
@@ -251,8 +250,7 @@
   "UJ-ARTIFACT-003-5.png",
   "UJ-ARTIFACT-003-6-after.png",
   "UJ-ARTIFACT-003-6-confirm.png",
-  "UJ-ARTIFACT-003-6.png",
-  "UJ-ARTIFACT-003-PASS.webm"
+  "UJ-ARTIFACT-003-6.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-0.png",
@@ -269,7 +267,6 @@
   "UJ-ARTIFACT-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-5.png",
   "UJ-ARTIFACT-003-6-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6-after.png",
   "UJ-ARTIFACT-003-6-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6-confirm.png",
-  "UJ-ARTIFACT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6.png",
-  "UJ-ARTIFACT-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-PASS.webm"
+  "UJ-ARTIFACT-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-003-6.png"
  }
 }
