@@ -185,3 +185,35 @@ Old app (`notes/chunks-old.json`): docx 13-23, md 39-68, xlsx 94 words. The new 
 D7 was reproduced 3 of 3 times on 2026-12-15 and no longer reproduces on 2026-12-16. I did not find what changed: the build is not shown in the UI, so a deployment between the two days is the likely cause. One passing run is not proof of a stable fix. The embedding failure of run 12161457 shows that the environment is not stable either.
 
 Test data left in project 17: toolkits `QA5-chunk-tk-*` with indexes `qa5-chunk-*`, `qa5-chunkdef-*` and buckets `qa5-chunk-*`.
+
+## J8 — A schedule really runs, unattended, and the result is searchable (UJ-INDEX-008): KNOWN (D8 reproduces)
+
+Spec `specs/j8-scheduled-run.js` · video `evidence/j8-KNOWN.webm` · result `evidence/j8.json` · run 12161327 (2026-12-16). Control `specs/ctrl-j8-manual.js` (PASS, `evidence/ctrl-j8-manual-PASS.webm`). Repro `./run.sh 8` (about 6 min). Bug filed: [elitea-ng/elitea-platform#3940](https://github.com/elitea-ng/elitea-platform/issues/3940).
+Attempts: 4 FAIL runs while the spec was fixed (spec bugs, listed under Corrected), then run 12161305 (FAIL on the product) and run 12161327 (KNOWN). The runs after the 3-run cap were done at the user's request.
+
+| Step | Result | Evidence |
+|---|---|---|
+| 0 Seed; first run completes; `qa5-sched.txt` uploaded after it; marker not searchable | PASS (1 file indexed, marker absent) | `evidence/j8-0.png` |
+| 1 Configuration sub-tab: switch and cog enabled, cog opens "Schedule settings" | PASS (also enabled on Run, disabled on History) | `evidence/j8-1.png` |
+| 2 Advanced cron = now + 3 min (Europe/Kiev, same as the browser) | PASS | `evidence/j8-2.png` |
+| 3 Apply, then turn the switch on | PASS; **Apply saves the schedule switched off** | `evidence/j8-3.png`, `evidence/j8-3-reopened.png` |
+| 4 Away to Chat, wait past the time | PASS | `evidence/j8-4.png` |
+| 5 Back on the index: reindexed by the schedule, "Last run … Success" | **FAIL, D8**: counter stays `0 / 1`, no last-run info | `evidence/j8-5.png` |
+| 6 History lists a run by the schedule | **FAIL, D8**: only the first run's `Reindexed` and `Created` rows | `evidence/j8-6.png` |
+| 7 Search the marker | **FAIL, D8**: only `qa5-alpha.txt` returned | `evidence/j8-7.png` |
+
+Control (same index, manual Reindex): counter `0 / 2`, marker found from `qa5-sched.txt` (`evidence/ctrl-j8-manual-3.png`). The index can pick up the file; only the schedule did not run.
+
+### Defect
+| ID | Severity | Finding |
+|---|---|---|
+| D8 | High | **A schedule that is on and past its time never runs.** Filed as [#3940](https://github.com/elitea-ng/elitea-platform/issues/3940). Repro 2/2 (runs 12161305, 12161327): cron set to now + 3 min, switch on, waited about 6 min; no run in History, no change in the counter, marker not searchable. Old app: ran 26 s after the minute, "Last run … Success", marker found (`old/j11-3.png`, `old/j11-5.png`, `old/j11-6.png`). Root cause **not found**: the tick code looks right (`elitea_core/rpc/index_scheduling.py`; `utils/cron_utils.py:14` `is_cron_due`; `config.yml:64` `toolkit_index_scheduling_enabled: true`). To check on the server: tick logs for these indexes. |
+
+### Parity differences and corrections
+- **Apply leaves the schedule off.** Old: saving made the schedule Active. New: Apply saves `enabled:false`; the user must turn the switch on.
+- **Modal:** Default / Advanced only. No name field and no card with "Last run / Next run" (old app had both).
+- **Controls by sub-tab:** switch and cog are enabled on Run and Configuration, disabled on History (JOURNEYS.md said disabled on Run too). Reindex is enabled only on Configuration.
+- Time zone: the modal saved `Europe/Kiev` (the browser's zone).
+- Corrected in the spec: switch locator `input[role=switch]` (was a sibling checkbox); cron typed with `keyboard.type` (`fill()` left `__custom__`); step 2 checks the typed cron, not an "At HH:MM" preview; step 3 clicks the switch after Apply.
+
+Test data left (project 17, `qa5-` names): toolkits `QA5-sch-tk-12151330`..`12161327` (ids 43-51), each with one `qa5-sch-*` index and bucket.
