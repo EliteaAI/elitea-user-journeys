@@ -23,7 +23,7 @@ Two environments, two roles:
 | **Approved** | Go signal: the loop picks it up within 15 min | **You** |
 | **In Progress** | The loop is working on it, or a design is between two journey sessions | Loop |
 | **Blocked** | A real blocker (env, login, a question, a privacy doubt): the last comment ends with `Waiting on: …` | Loop |
-| **Plan Review** | A design plan is posted; approve it on the ticket (`✅ Journeys approved`), then move the card to Approved | Loop |
+| **Plan Review** | A design plan is posted; approve it in a comment on the ticket (any wording), then move the card to Approved | Loop |
 | **PR Review** | The loop opened PRs; review and merge them. Each PR says `Closes #<ticket>`, so merging it closes the ticket | Loop |
 | **Ready** | Result posted in the final comment; no PR to review. Read it, then close the ticket | Loop |
 | **Done** | Accepted and closed | **You** (or GitHub, when the ticket is closed by a merged PR) |
@@ -107,26 +107,25 @@ person reviews the plan. (Blocked is only for real blockers.)
 ### Step D3 — review and approve
 Read the plan, then comment on the ticket and drag the card from **Plan Review** back to **Approved**.
 
-> [!IMPORTANT]
-> **The approval text is exact.** The plan is approved only by a comment whose **first line** is
-> **`✅ Journeys approved`**
-> - the ✅ is optional; letter case and surrounding spaces are ignored (`Journeys approved`, `journeys approved` work);
-> - it must be the first line of a comment posted **after** the plan comment;
-> - lines below it in the same comment, and any later comment, are **edits** to the plan;
-> - nothing else approves: not "approved", "LGTM", "ok", a 👍 reaction, nor the line placed below other text.
+Write the approval **in your own words** — any wording or language, typos are fine: "approved", "LGTM, go",
+"ok with the edits below". Add edits in the same comment or a later one; they are applied to the plan.
 
 ```
-✅ Journeys approved
+Approved
 ```
 
 ```
-✅ Journeys approved
-Edits:
+Approved with edits:
 - UJ-MCP-004: add ELITEA-1947 (delete the remote MCP) as the last step.
 - drop UJ-MCP-007 (for a later design).
 ```
 
-Ask for a new plan instead — a comment **without** the approval line, then drag the card to Approved; the next
+> [!NOTE]
+> A question, a request for a different plan, or an unclear comment is **not** an approval; when in doubt the loop
+> treats it as feedback and posts a revised plan. A 👍 reaction alone does not count. The first journey session
+> quotes the comment it read as your approval.
+
+Ask for a new plan instead — say what to change, then drag the card to Approved; the next
 session reads it as feedback and posts a revised plan:
 
 ```
@@ -243,7 +242,7 @@ the only way to restart it.
 
 ```
 Create  → issues/new/choose → form → Submit → card to Approved
-Design  → Plan Review (plan) → comment "✅ Journeys approved" → Approved
+Design  → Plan Review (plan) → approve in a comment (any words) → Approved
         → In Progress (one journey per session, "Journey built" comments)
         → PR Review → you merge the PR (closes the ticket) → Done
 Regression / Heal / Bugs → Approved → PR Review → merge every PR (closes the ticket) → Done
