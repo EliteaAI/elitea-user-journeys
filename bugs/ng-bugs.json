@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-16T14:00Z",
+ "synced_at": "2026-12-16T15:31Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -654,12 +654,12 @@
    "number": 3539,
    "title": "[BUG] Chat: + → Skills applies the skill to one message only; it does not add the skill to the chat as in v1",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3539",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "",
    "author": "marara-h",
    "created_at": "2026-12-11T07:09:56Z",
-   "closed_at": "",
+   "closed_at": "2026-12-16T14:44:05Z",
    "journeys": [
     "UJ-CHAT-002"
    ]
@@ -1721,7 +1721,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3778",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "SamvelSimonyan",
    "created_at": "2026-12-15T06:33:49Z",
    "closed_at": "",
@@ -1792,12 +1792,12 @@
    "number": 3783,
    "title": "[BUG] Pipelines: Toolkit and MCP nodes: clearing the toolkit blocks Save, MCP tool has no input mapping, no \"Used by\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3783",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "bhargavipatel22",
    "created_at": "2026-12-15T08:13:12Z",
-   "closed_at": "",
+   "closed_at": "2026-12-16T14:43:55Z",
    "journeys": [
     "UJ-PIPELINE-007"
    ]
@@ -1806,12 +1806,12 @@
    "number": 3784,
    "title": "[BUG] Pipelines: editor closes on Discard and has no run chip or run history entry",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3784",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "bhargavipatel22",
    "created_at": "2026-12-15T08:13:15Z",
-   "closed_at": "",
+   "closed_at": "2026-12-16T14:43:58Z",
    "journeys": [
     "UJ-PIPELINE-009",
     "UJ-PIPELINE-015"
@@ -1835,12 +1835,12 @@
    "number": 3786,
    "title": "[BUG] Pipelines: run history shows no input or response, has no filters, and closing it clears the chat",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3786",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "bhargavipatel22",
    "created_at": "2026-12-15T08:13:22Z",
-   "closed_at": "",
+   "closed_at": "2026-12-16T14:44:01Z",
    "journeys": [
     "UJ-PIPELINE-014"
    ]
@@ -1877,12 +1877,12 @@
    "number": 3789,
    "title": "[BUG] Pipelines: versions: Agent node has no Version field; default version has no pin and no per-row Set as default",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3789",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "bhargavipatel22",
    "created_at": "2026-12-15T08:13:31Z",
-   "closed_at": "",
+   "closed_at": "2026-12-16T14:43:52Z",
    "journeys": [
     "UJ-PIPELINE-008",
     "UJ-PIPELINE-016"
@@ -1971,6 +1971,323 @@
    "closed_at": "",
    "journeys": [
     "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3931,
+   "title": "[BUG] Chat: a # or @ mention does not pick who answers; another participant answers (regression of #3535)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3931",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:33Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 3932,
+   "title": "[BUG] Chat: pressing Esc twice still does not stop a running reply (regression of #3555)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3932",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-004"
+   ]
+  },
+  {
+   "number": 3933,
+   "title": "[BUG] Chat: a follow-up question about an attached PDF answers \"Unknown\" (regression of #3560)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3933",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-005"
+   ]
+  },
+  {
+   "number": 3934,
+   "title": "[BUG] Chat: a click on the mention notification does not open the chat (regression of #3705)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3934",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:46Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3935,
+   "title": "[BUG] Chat: a new chat starts with Ask User off although the project default is on (regression of #3717)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3935",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:50Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3936,
+   "title": "[BUG] Chat: the builder reply still has no chip for the agent it created (regression of #3743)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3936",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:55Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3937,
+   "title": "[BUG] Chat: + > Agents still does not list an agent the builder just created (regression of #3744)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3937",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:59Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3938,
+   "title": "[BUG] Chat: an image from another site still loads in an answer instead of a link (regression of #3758)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3938",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:24:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 3940,
+   "title": "[BUG] Toolkits: a schedule that is on never runs at its time, so the new file is not indexed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3940",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-16T14:35:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-008"
+   ]
+  },
+  {
+   "number": 3949,
+   "title": "[BUG] MCPs: OAuth Login never completes: token exchange (mcp_oauth_proxy) answers 502, MCP stays Not Connected",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3949",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-009",
+    "UJ-MCP-010"
+   ]
+  },
+  {
+   "number": 3950,
+   "title": "[BUG] MCPs: Remote MCP create form saves an MCP with an empty URL; Save is enabled on the empty form",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3950",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-001"
+   ]
+  },
+  {
+   "number": 3951,
+   "title": "[BUG] MCPs: Remote MCP create form hides the saved defaults and loses the Client Secret and the description",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3951",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-002"
+   ]
+  },
+  {
+   "number": 3952,
+   "title": "[BUG] MCPs: Remote MCP has no \"Max Tool Description Length\" field in the form or in Raw Json",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3952",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:16Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-002",
+    "UJ-MCP-004"
+   ]
+  },
+  {
+   "number": 3953,
+   "title": "[BUG] MCPs: after Discard of unsaved changes, Raw Json still shows the discarded edit",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3953",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:21Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-002"
+   ]
+  },
+  {
+   "number": 3954,
+   "title": "[BUG] MCPs: tool loading answers 500 on toolkit_available_tools, and Load Tools on a bad URL shows a generic error",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3954",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-001",
+    "UJ-MCP-003",
+    "UJ-MCP-004",
+    "UJ-MCP-007"
+   ]
+  },
+  {
+   "number": 3955,
+   "title": "[BUG] MCPs: Test settings have no Model selector, show raw JSON, and the test run is not in Run history",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3955",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:29Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-005"
+   ]
+  },
+  {
+   "number": 3956,
+   "title": "[BUG] MCPs list: the Types filter has only \"mcp\", no Local / Remote; every card shows \"mcp\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3956",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:33Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-006"
+   ]
+  },
+  {
+   "number": 3957,
+   "title": "[BUG] MCPs list: Pin to top marks the MCP as pinned but it does not move to the top of the list",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3957",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:36Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-006",
+    "UJ-MCP-007"
+   ]
+  },
+  {
+   "number": 3958,
+   "title": "[BUG] MCPs: after Delete the page stays on the deleted MCP with no notice; folder actions show no confirmation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3958",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-007"
+   ]
+  },
+  {
+   "number": 3959,
+   "title": "[BUG] MCPs: no Log in and no connection status where an MCP is used (agent Tools, chat Participants)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3959",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:45Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-008",
+    "UJ-MCP-009",
+    "UJ-MCP-011"
+   ]
+  },
+  {
+   "number": 3960,
+   "title": "[BUG] Chat: no MCP authorization card in 3 cases (two MCPs, nested agent, pipeline MCP node); errors show",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3960",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:49Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-009",
+    "UJ-MCP-013"
+   ]
+  },
+  {
+   "number": 3961,
+   "title": "[BUG] Pipelines: MCP node shows \"server is disconnected. Log in\" for a connected no-auth MCP",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3961",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-16T15:24:53Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-012"
    ]
   }
  ]
