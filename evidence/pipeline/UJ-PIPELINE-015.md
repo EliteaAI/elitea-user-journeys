@@ -1,6 +1,6 @@
 # UJ-PIPELINE-015 — Find pipelines on the dashboard and edit nodes and edges on the canvas: latest run
 
-**FAIL** · run `12151612` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**FAIL** · run `12151612` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-015](../../journeys/pipeline/UJ-PIPELINE-015-dashboard-canvas-operations.md) · spec: [UJ-PIPELINE-015-dashboard-canvas-operations.js](../../specs/pipeline/journeys/UJ-PIPELINE-015-dashboard-canvas-operations.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-015.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

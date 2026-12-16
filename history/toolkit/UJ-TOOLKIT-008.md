@@ -6,4 +6,4 @@ Journey: [UJ-TOOLKIT-008](../../journeys/toolkit/UJ-TOOLKIT-008-index-search.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 14:32 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141800` | KNOWN | KNOWN (D6) | D6 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
+| 2026-12-14 14:32 UTC | round | SamvelSimonyan | demo.elitea.ai 16 | … | `12141800` | KNOWN | KNOWN (D6) | D6 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

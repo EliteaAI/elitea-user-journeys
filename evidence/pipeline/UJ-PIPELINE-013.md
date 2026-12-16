@@ -1,6 +1,6 @@
 # UJ-PIPELINE-013 — Run Python inside a pipeline and read and write state: latest run
 
-**KNOWN** · run `12151518` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151518` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-013](../../journeys/pipeline/UJ-PIPELINE-013-code-node-run-debug-state.md) · spec: [UJ-PIPELINE-013-code-node-run-debug-state.js](../../specs/pipeline/journeys/UJ-PIPELINE-013-code-node-run-debug-state.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-013.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

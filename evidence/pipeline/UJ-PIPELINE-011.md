@@ -1,6 +1,6 @@
 # UJ-PIPELINE-011 — Choose how a pipeline starts: chat, schedule or webhook, and what resets the trigger: latest run
 
-**KNOWN** · run `12151608` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151608` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-011](../../journeys/pipeline/UJ-PIPELINE-011-triggers-types-defaults-resets.md) · spec: [UJ-PIPELINE-011-triggers-types-defaults-resets.js](../../specs/pipeline/journeys/UJ-PIPELINE-011-triggers-types-defaults-resets.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-011.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

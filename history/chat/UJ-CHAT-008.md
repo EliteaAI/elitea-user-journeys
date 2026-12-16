@@ -6,4 +6,4 @@ Journey: [UJ-CHAT-008](../../journeys/chat/UJ-CHAT-008-chat-with-teammates.md) �
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 13:19 UTC | round | marara-h | demo.elitea.ai | … | `12141710` | KNOWN | PASS with defects | D19, D21 | [report](../../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-14 13:19 UTC | round | marara-h | demo.elitea.ai 21 | … | `12141710` | KNOWN | PASS with defects | D19, D21 | [report](../../reports/chat/2026-12-09-marara-h.md) |

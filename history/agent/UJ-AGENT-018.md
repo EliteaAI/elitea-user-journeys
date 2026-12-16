@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-018](../../journeys/agent/UJ-AGENT-018-publish-team-refork.md
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 13:42 UTC | round | AksanaBakovets | demo.elitea.ai | Version 7.10.0 · Server 7.10 (J19), otherwise not exposed | `12151456` | KNOWN | PASS with defects | D21 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
+| 2026-12-15 13:42 UTC | round | AksanaBakovets | demo.elitea.ai 18 | Version 7.10.0 · Server 7.10 (J19), otherwise not exposed | `12151456` | KNOWN | PASS with defects | D21 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |

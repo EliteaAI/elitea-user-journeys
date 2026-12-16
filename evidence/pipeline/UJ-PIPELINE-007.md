@@ -1,6 +1,6 @@
 # UJ-PIPELINE-007 — Call a toolkit or an MCP tool from a pipeline node and map its inputs: latest run
 
-**FAIL** · run `12151635` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**FAIL** · run `12151635` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-007](../../journeys/pipeline/UJ-PIPELINE-007-toolkit-mcp-node.md) · spec: [UJ-PIPELINE-007-toolkit-mcp-node.js](../../specs/pipeline/journeys/UJ-PIPELINE-007-toolkit-mcp-node.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-007.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

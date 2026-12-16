@@ -1,6 +1,6 @@
 # UJ-TOOLKIT-012 — Create a toolkit: the form refuses a missing Toolkit Name: latest run
 
-**KNOWN** · run `12151006` · published 2026-12-15 10:36 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12151006` · published 2026-12-15 10:36 UTC · dzianisslava · round · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-TOOLKIT-012](../../journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-required.md) · spec: [UJ-TOOLKIT-012-toolkit-name-required.js](../../specs/toolkit/journeys/UJ-TOOLKIT-012-toolkit-name-required.js) · report: [2026-12-15-dzianisslava.md](../../reports/toolkit/2026-12-15-dzianisslava.md) · [history](../../history/toolkit/UJ-TOOLKIT-012.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 

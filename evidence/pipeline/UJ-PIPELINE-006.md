@@ -1,6 +1,6 @@
 # UJ-PIPELINE-006 — Finish the HITL editor cases, Swarm + HITL and subgraph state left from Plan 1: latest run
 
-**KNOWN** · run `12151519` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151519` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-006](../../journeys/pipeline/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.md) · spec: [UJ-PIPELINE-006-hitl-editor-swarm-subgraph.js](../../specs/pipeline/journeys/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-006.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 
@@ -44,7 +44,7 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced
 
 - ✔ Flow shows "Please verify" after the YAML edit → ["Please verify", "node_a", "node_b", "node_c", "hitl_edit"]
 - ✔ after Save and reload: user message, three routes and edit state key are restored → ["Please verify", "node_a", "node_b", "node_c", "hitl_edit"]
-- ℹ Input field location (dev: top of the panel; NG: ADVANCED section) → 1
+- ℹ Input field location (dev: top of the panel; NG: ADVANCED section, minor difference) → 1
 
 ![UJ-PIPELINE-006-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3.png)
 ![UJ-PIPELINE-006-3-reloaded.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3-reloaded.png)

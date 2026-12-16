@@ -9,7 +9,7 @@ if ! npx @playwright/cli list 2>/dev/null | grep -q "^- ${PW_SESSION:-demo}:"; t
   echo "run: ./pw open $BASE/app --persistent --headed   then ask the user to log in"; exit 5
 fi
 for try in 1 2 3; do
-  URL=$(./pw eval "location.href" 2>&1 | sed -n 2p | tr -d '"')
+  URL=$(./pw eval "location.href" 2>&1 | awk '/^### Result/{getline; print; exit}' | tr -d '"')
   case "$URL" in
     *login*|*auth*|*keycloak*|*signin*) echo "NEEDS_LOGIN: page is $URL — ask the user to log in in the headed browser"; exit 4 ;;
     "$BASE"*) ;;

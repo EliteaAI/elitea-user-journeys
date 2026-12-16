@@ -1,6 +1,6 @@
 # UJ-ARTIFACT-015 — Agent works with files through the other Artifact tools: latest run
 
-**KNOWN** · run `12071335` · published 2026-12-07 10:44 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**KNOWN** · run `12071335` · published 2026-12-07 10:44 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
 Journey: [UJ-ARTIFACT-015](../../journeys/artifact/UJ-ARTIFACT-015-agent-tools.md) · spec: [UJ-ARTIFACT-015-agent-tools.js](../../specs/artifact/journeys/UJ-ARTIFACT-015-agent-tools.js) · report: [2026-12-07-1044-dzianisslava-rerun.md](../../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-015.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 

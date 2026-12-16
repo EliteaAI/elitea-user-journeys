@@ -1,6 +1,6 @@
 # UJ-AGENT-021 — Let AI draft the project brief within the limit, then rely on it everywhere: latest run
 
-**KNOWN** · run `12151412` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12151412` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-021](../../journeys/agent/UJ-AGENT-021-project-context-ai.md) · spec: [UJ-AGENT-021-project-context-ai.js](../../specs/agent/journeys/UJ-AGENT-021-project-context-ai.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-021.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

@@ -1,6 +1,6 @@
 # UJ-PIPELINE-014 — See what each run did and look up earlier runs: latest run
 
-**KNOWN** · run `12151648` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151648` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-014](../../journeys/pipeline/UJ-PIPELINE-014-run-details-history.md) · spec: [UJ-PIPELINE-014-run-details-history.js](../../specs/pipeline/journeys/UJ-PIPELINE-014-run-details-history.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-014.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

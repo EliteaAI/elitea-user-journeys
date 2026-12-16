@@ -1,6 +1,6 @@
 # UJ-AGENT-001 — Build an agent, prove it, evolve it safely: latest run
 
-**KNOWN** · run `12081615` · published 2026-12-08 13:23 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS with defect (D1 Low)** · old app **WORKS** · priority 1
+**KNOWN** · run `12081615` · published 2026-12-08 13:23 UTC · dzianisslava · rerun · demo.elitea.ai 35 · journey verdict **PASS with defect (D1 Low)** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-001](../../journeys/agent/UJ-AGENT-001-build-prove-version.md) · spec: [UJ-AGENT-001-build-prove-version.js](../../specs/agent/journeys/UJ-AGENT-001-build-prove-version.js) · report: [2026-12-08-1323-dzianisslava-rerun.md](../../reports/agent/2026-12-08-1323-dzianisslava-rerun.md) · [history](../../history/agent/UJ-AGENT-001.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

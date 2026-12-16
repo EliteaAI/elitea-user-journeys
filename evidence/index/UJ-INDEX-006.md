@@ -1,6 +1,6 @@
 # UJ-INDEX-006 — Read the indexing summary and history: latest run
 
-**KNOWN** · run `12141109` · published 2026-12-14 10:40 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **PARTIAL (known D5, D6)** · old app **WORKS** · priority 1
+**KNOWN** · run `12141109` · published 2026-12-14 10:40 UTC · Sshchornyi · round · demo.elitea.ai 17 · journey verdict **PARTIAL (known D5, D6)** · old app **WORKS** · priority 1
 
 Journey: [UJ-INDEX-006](../../journeys/index/UJ-INDEX-006-summary-history.md) · spec: [UJ-INDEX-006-summary-history.js](../../specs/index/journeys/UJ-INDEX-006-summary-history.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-006.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

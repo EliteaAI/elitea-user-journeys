@@ -6,4 +6,4 @@ Journey: [UJ-TOOLKIT-012](../../journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-req
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 10:36 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai, 2026-12-15 | `12151006` | KNOWN | PARTIAL | D1 | [report](../../reports/toolkit/2026-12-15-dzianisslava.md) |
+| 2026-12-15 10:36 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai, 2026-12-15 | `12151006` | KNOWN | PARTIAL | D1 | [report](../../reports/toolkit/2026-12-15-dzianisslava.md) |

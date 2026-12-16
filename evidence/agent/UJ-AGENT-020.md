@@ -1,6 +1,6 @@
 # UJ-AGENT-020 — Publish exactly what was checked: an agent with skills and a sub-pipeline reaches the catalog clean: latest run
 
-**KNOWN** · run `12151500` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12151500` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-020](../../journeys/agent/UJ-AGENT-020-publish-tree.md) · spec: [UJ-AGENT-020-publish-tree.js](../../specs/agent/journeys/UJ-AGENT-020-publish-tree.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-020.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

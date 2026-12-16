@@ -6,4 +6,4 @@ Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-to
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-10 08:01 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12101053` | FAIL | FAIL (run 12091620, one check) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-10 08:01 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12101053` | FAIL | FAIL (run 12091620, one check) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |

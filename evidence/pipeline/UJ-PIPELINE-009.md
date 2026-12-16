@@ -1,6 +1,6 @@
 # UJ-PIPELINE-009 — Edit a pipeline in YAML and keep the Flow view in sync: latest run
 
-**KNOWN** · run `12151608` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151608` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-009](../../journeys/pipeline/UJ-PIPELINE-009-yaml-view-sync.md) · spec: [UJ-PIPELINE-009-yaml-view-sync.js](../../specs/pipeline/journeys/UJ-PIPELINE-009-yaml-view-sync.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-009.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

@@ -55,6 +55,8 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-INDEX-004](../../journeys/index/UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | [`UJ-INDEX-004-safe-reindex.js`](journeys/UJ-INDEX-004-safe-reindex.js) | `./run.sh UJ-INDEX-004` | [evidence](../../evidence/index/UJ-INDEX-004.md) |
 | [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | [`UJ-INDEX-005-save-reindex.js`](journeys/UJ-INDEX-005-save-reindex.js) | `./run.sh UJ-INDEX-005` | [evidence](../../evidence/index/UJ-INDEX-005.md) |
 | [UJ-INDEX-006](../../journeys/index/UJ-INDEX-006-summary-history.md) | Read the indexing summary and history | 1 | [`UJ-INDEX-006-summary-history.js`](journeys/UJ-INDEX-006-summary-history.js) | `./run.sh UJ-INDEX-006` | [evidence](../../evidence/index/UJ-INDEX-006.md) |
+| [UJ-INDEX-007](../../journeys/index/UJ-INDEX-007-chunking-config.md) | Chunk size follows the per-type config | 1 | [`UJ-INDEX-007-chunking-config.js`](journeys/UJ-INDEX-007-chunking-config.js) | `./run.sh UJ-INDEX-007` | [evidence](../../evidence/index/UJ-INDEX-007.md) |
+| [UJ-INDEX-008](../../journeys/index/UJ-INDEX-008-scheduled-run.md) | A schedule really runs, unattended, and the result is searchable | 1 | [`UJ-INDEX-008-scheduled-run.js`](journeys/UJ-INDEX-008-scheduled-run.js) | `./run.sh UJ-INDEX-008` | [evidence](../../evidence/index/UJ-INDEX-008.md) |
 
 ## Controls
 
@@ -62,3 +64,5 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 |---|---|
 | [`ctrl-j2-finish.js`](controls/ctrl-j2-finish.js) | `./run.sh ctrl-j2-finish` |
 | [`ctrl-j6-renamed.js`](controls/ctrl-j6-renamed.js) | `./run.sh ctrl-j6-renamed` |
+| [`ctrl-j7-default.js`](controls/ctrl-j7-default.js) | `./run.sh ctrl-j7-default` |
+| [`ctrl-j8-manual.js`](controls/ctrl-j8-manual.js) | `./run.sh ctrl-j8-manual` |

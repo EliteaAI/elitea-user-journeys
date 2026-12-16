@@ -1,6 +1,6 @@
 # UJ-AGENT-006 — Reuse elsewhere: export an agent, import it into a project, fork a published one: latest run
 
-**KNOWN** · run `12101210` · published 2026-12-10 09:55 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**KNOWN** · run `12101210` · published 2026-12-10 09:55 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
 Journey: [UJ-AGENT-006](../../journeys/agent/UJ-AGENT-006-export-import-fork.md) · spec: [UJ-AGENT-006-export-import-fork.js](../../specs/agent/journeys/UJ-AGENT-006-export-import-fork.js) · report: [2026-12-10-AksanaBakovets-j6.md](../../reports/agent/2026-12-10-AksanaBakovets-j6.md) · [history](../../history/agent/UJ-AGENT-006.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

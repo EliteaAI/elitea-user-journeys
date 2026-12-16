@@ -39,7 +39,7 @@ are kept for every run.
 | NG verdict | PASS · PARTIAL · FAIL | the journey verdict in the round's report |
 | NG Last run | **Corresponds to Old app** (every check passed; stored as `PASS`) · KNOWN (only known defects reproduce) · FAIL | the latest published NG spec run, round or rerun (`evidence/…json`) |
 | Published | `YYYY-MM-DD HH:MM UTC · <qa> · round\|rerun` | when that run was published (PR time) |
-| Related NG Bugs | every bug of elitea-ng/elitea-platform that names the journey, open first, then by priority: `#3540 (P2) open`, `#3541 closed`, `#3544 (P2) closed, but reproduced` (the journey's latest run failed after the bug was closed); the priority shows only when the bug has one; hover a link for the title | `bugs/ng-bugs.json`; GitHub is the source of truth, the snapshot is refreshed on every publish |
+| Related NG Bugs | open bugs of elitea-ng/elitea-platform, P0 first; hover a link for the title | `bugs/ng-bugs.json`; GitHub is the source of truth, the snapshot is refreshed on every publish |
 
 ## Re-run a journey
 

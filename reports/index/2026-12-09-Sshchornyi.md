@@ -151,3 +151,80 @@ Business value: **yes, mostly** — a user can see what ran, when, how many file
 - **Control — renamed files** (`specs/ctrl-j6-renamed.js`, run `12141229` `PASS`, video `evidence/ctrl-j6-renamed-PASS.webm`; one index per file with one good `.txt` beside it): a text file renamed to `.png` → "✅ 1 document indexed / ❌ 1 document failed / Could not be read (1)" (`evidence/ctrl-j6-renamed-a-detail.png`); a PNG renamed to `.txt` → the same "failed / Could not be read (1)" (`…-b-detail.png`); a genuine 1×1 `.png` → "⚠️ 1 document not indexed / The model refused the image (1)" (`…-c-detail.png`). So renamed files are reported as **failed**, and the run is labelled "Partially Indexed". They are not named (D5), and the same D6 message `indexed: undefined` appears. In this run the first row is "Partially Indexed", not "Reindexed": the label follows the report status. Earlier, one 4-file run (a text-as-png, a png-as-txt, a real png and a good txt in one index) stayed In Progress for 10+ minutes while the server showed `in_progress` with no total; it did not reproduce when each file was indexed on its own (3/3 finished in ~50 s), so I can't pin it on a file type.
 - Not checked: failed-run entry, schedule-initiated entries, toolkit-level run history, Duration. Control via API/`list_indexes` report categories was not run (spec asserts UI only).
 - Test data left: toolkits `QA5-idx-tk-12141106` and `…09` (id 34 and later) with indexes `qa5-j6-*` and buckets `qa5-hs-*`; `specs/diag-hist.js` is a diag, not a verdict.
+
+## J7 — Chunk size follows the per-type config (UJ-INDEX-007) — run 12151119 (2026-12-15)
+
+**Verdict: FAIL.** The run verdict is `KNOWN` (`evidence/j7-KNOWN.webm`, spec `specs/j7-chunking-config.js`, repro `./run.sh 7`). The config is accepted, saved and applied to `.md`. But `.docx` and `.xlsx` are not indexed, so the per-type comparison cannot be made, and the journey goal (docx < md < xlsx) is not reachable.
+
+| Step | Result | Evidence |
+|---|---|---|
+| 0 Seed bucket with docx/md/xlsx + toolkit | OK, 3 uploads 201; stored sizes equal to the originals | `evidence/j7-0.png` |
+| 1 Chunking Config defaults | OK, editor shows 512 for text types | `evidence/j7-1.png` |
+| 2 Replace config, name, Index | OK, editor holds exactly the 3 types | `evidence/j7-2.png` |
+| 3 Wait for completion | **✘** card `0 / 1`, 2 skipped. History: "1 document indexed, 2 documents not indexed, Unsupported format (2)" (old: 3 of 3) | `evidence/j7-3.png`, `evidence/diag-j7-hist-Reindexed.png` |
+| 4 Configuration tab | OK, saved config shows `.docx` 100, `.md` 300, `.xlsx` 600 (+ `header_row_number` 1) | `evidence/j7-4.png` |
+| 5 Search `docxword10x05` | **✘** only `qa5-chunk.md` chunks come back; no `qa5-chunk.docx` | `evidence/j7-5.png` |
+| 6 Measure chunks | md: 90 chunks, 38–58 marker words each (limit 300 tokens; old app: 39–68). docx, xlsx: no chunks, no comparison | `evidence/j7-6.png` |
+
+**Control** (`specs/ctrl-j7-default.js`, `evidence/ctrl-j7-default-1.png`): the same bucket indexed with the untouched default config also gives `0 / 1`, 2 not indexed. The custom config is therefore not the cause. Stored bytes were checked (`notes/diag-j7b.json`: docx 42457 B, xlsx 27355 B, `PK` header), so the upload is not the cause either.
+
+### Defects
+| # | Sev | Defect |
+|---|---|---|
+| D7 | High | **.docx and .xlsx are skipped as "Unsupported format" in the new app** (repro 3/3 runs, plus the default-config control). Old app indexed both (308 chunks, `old/j10-4.png`). The journey's core value is blocked, with no workaround in the UI. Root cause not confirmed: `elitea-sdk` registers loaders for `.docx` (`document_loaders/constants.py:226`) and `.xlsx` (`:194`), and "Unsupported format" is reported when a parse result starts with "Unsupported extension…" (`base_indexer_toolkit.py:2622`, from `content_parser.py:429`). So the deployed demo runtime likely differs from this checkout (missing loader or dependency). Check the demo pylon_indexer logs. |
+
+Also observed, no verdict impact: History row shows "Successfully reindexed by schedule { "reindexed": 0, "indexed": undefined }" for a manual first run (raw JSON with `undefined`, as in J6); one `504` on `/elitea_core/test_tool/prompt_lib/17/42` during a search (env/slow).
+
+### Parity
+- Config editor, defaults, save and per-type persistence behave like the old app. The `.md` limit is honoured (max 58 words vs 300-token limit).
+- Not testable until D7 is fixed: the docx 100 vs md 300 vs xlsx 600 ordering. The spec already asserts it, tagged `D7`, so a re-run after the fix will show `D7: not reproduced` and the real comparison.
+
+Test data left: toolkits 40, 41… `QA5-chunk-tk-*` (id 40 has indexes `qa5-chunk-*`, `qa5-chunkdef-*`) and buckets `qa5-chunk-*` in project 17.
+
+## J8 — A schedule really runs, unattended, and the result is searchable (UJ-INDEX-008): KNOWN (D8 reproduces)
+
+Spec `specs/j8-scheduled-run.js` · video `evidence/j8-KNOWN.webm` · result `evidence/j8.json` · run 12161327 (2026-12-16). Control `specs/ctrl-j8-manual.js` (PASS, `evidence/ctrl-j8-manual-PASS.webm`). Repro `./run.sh 8` (about 6 min).
+Attempts: 5 FAIL runs while the spec was fixed (spec bugs, listed under Corrected), then run 12161305 (FAIL on the product) and run 12161327 (KNOWN). The user allowed the re-runs after the 3-run cap.
+
+| Step | Result | Evidence |
+|---|---|---|
+| 0 Seed; first run completes; `qa5-sched.txt` uploaded after it; marker not searchable | PASS (1 file indexed, marker absent) | `evidence/j8-0.png` |
+| 1 Configuration sub-tab: switch and cog enabled, cog opens "Schedule settings" | PASS (also enabled on Run, disabled on History) | `evidence/j8-1.png` |
+| 2 Advanced cron = now + 3 min (Europe/Kiev, same as the browser) | PASS | `evidence/j8-2.png` |
+| 3 Apply, then turn the switch on | PASS; **Apply saves the schedule switched off** | `evidence/j8-3.png`, `evidence/j8-3-reopened.png` |
+| 4 Away to Chat, wait past the time | PASS | `evidence/j8-4.png` |
+| 5 Back on the index: reindexed by the schedule, "Last run … Success" | **FAIL, D8**: counter stays `0 / 1`, no last-run info | `evidence/j8-5.png` |
+| 6 History lists a run by the schedule | **FAIL, D8**: only the first run's `Reindexed` and `Created` rows | `evidence/j8-6.png` |
+| 7 Search the marker | **FAIL, D8**: only `qa5-alpha.txt` returned | `evidence/j8-7.png` |
+
+Control (same index, manual Reindex): counter `0 / 2`, marker found from `qa5-sched.txt` (`evidence/ctrl-j8-manual-3.png`). The index can pick up the file; only the schedule did not run.
+
+### Defect
+| ID | Severity | Finding |
+|---|---|---|
+| D8 | High | **A schedule that is on and past its time never runs.** Repro 2/2 (runs 12161305, 12161327): cron set to now + 3 min, switch on, waited about 6 min; no run in History, no change in the counter, marker not searchable. Old app: ran 26 s after the minute, "Last run … Success", marker found (`old/j11-3.png`, `old/j11-5.png`, `old/j11-6.png`). Root cause **not found**: the tick code looks right (`elitea_core/rpc/index_scheduling.py` reads `index_meta.schedules`; `utils/cron_utils.py:14` `is_cron_due` compares the cron to `last_run`; `config.yml:64` `toolkit_index_scheduling_enabled: true`). To check on the server: tick logs for these indexes, and whether `last_run`, which the UI writes as the save time, or the scheduler cadence on demo explains it. Not a UI-only difference. |
+
+### Parity differences and corrections
+- **Apply leaves the schedule off.** Old: saving made the schedule Active. New: Apply saves `enabled:false` (PATCH body seen in the browser); the user must turn the switch on. A parity difference (expectation changed in JOURNEYS.md step 3), and easy to miss: the first three runs failed because of it.
+- **Cron entry:** the modal is Default (presets) / Advanced (one cron field). No name field and no card with "Last run / Next run" (old app had both). After save the modal reopens in Default with "Custom" preset and the saved time.
+- **Controls by sub-tab:** switch and cog are enabled on Run and Configuration, disabled on History (JOURNEYS.md said disabled on Run too). **Reindex** is enabled only on Configuration; its tooltip says to switch to Configuration.
+- Time zone: the modal saved `Europe/Kiev` (the browser's zone), so the target time is computed in browser time.
+
+### Corrected along the way
+| Spec/JOURNEYS item | Was | Is | Why |
+|---|---|---|---|
+| Switch locator | `index-schedule-settings` sibling checkbox | `input[role=switch]` | the old locator hit nothing, so "enabled on Run" read false |
+| Typing the cron | `fill()` | click, select all, type with delay | `fill()` left the hidden value `__custom__` |
+| Step 2 preview | "At HH:MM" in the Advanced tab | cron field holds the typed text | Advanced shows no preview; the "At HH:MM" text appears in Default after reopening |
+| Step 3 | Apply makes it Active | Apply, then switch on | PATCH after Apply sends `enabled:false` |
+
+Fixtures left (project 17, `qa5-` names): toolkits `QA5-sch-tk-12151330`..`12161327` (ids 43-51 incl. diag probes), each with one `qa5-sch-*` index and bucket.
+
+### Skill feedback
+| Kind | Row |
+|---|---|
+| gotcha | In the new app Apply in "Schedule settings" saves the schedule **disabled**; turn the switch on afterwards (PATCH `index_meta/prompt_lib/<pid>/<toolkit>/<index>` with `schedules.-1.enabled`). |
+| gotcha | Advanced cron input: `fill()` does not register; click, Ctrl+A, Delete, then `keyboard.type` with delay. |
+| gotcha | Reindex button is enabled only on the index's Configuration sub-tab. |
+| tool | On Windows `run.sh` crashes printing ✔ unless `PYTHONIOENCODING=utf-8` is set. |
+| mapping | Scheduler code: `elitea_core/rpc/entity_schedules_check.py` (tick) → `rpc/index_scheduling.py` → `utils/cron_utils.py:is_cron_due`. |

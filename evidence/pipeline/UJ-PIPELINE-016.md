@@ -1,6 +1,6 @@
 # UJ-PIPELINE-016 — Use an agent inside a pipeline, and create agents and pipelines from chat: latest run
 
-**FAIL** · run `12151628` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**FAIL** · run `12151628` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-016](../../journeys/pipeline/UJ-PIPELINE-016-agent-node-regression.md) · spec: [UJ-PIPELINE-016-agent-node-regression.js](../../specs/pipeline/journeys/UJ-PIPELINE-016-agent-node-regression.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-016.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

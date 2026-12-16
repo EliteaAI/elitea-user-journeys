@@ -1,0 +1,294 @@
+{
+ "spec": "specs/index/journeys/UJ-INDEX-007-chunking-config.js",
+ "run": "12151119",
+ "base": "https://demo.elitea.ai",
+ "project": "17",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the bucket with docx, md, xlsx and a toolkit",
+   "ok": true,
+   "at": "091931",
+   "shot": "evidence/j7-0.png",
+   "ms": 5780
+  },
+  {
+   "n": "1",
+   "title": "Add index → Chunking Config shows the defaults",
+   "ok": true,
+   "at": "091937",
+   "shot": "evidence/j7-1.png",
+   "ms": 8350
+  },
+  {
+   "n": "2",
+   "title": "Replace the config with per-type limits; name the index; Index",
+   "ok": true,
+   "at": "091946",
+   "shot": "evidence/j7-2.png",
+   "ms": 12196
+  },
+  {
+   "n": "3",
+   "title": "Wait for completion: 3 files indexed",
+   "ok": false,
+   "at": "091958",
+   "shot": "evidence/j7-3.png",
+   "ms": 10875
+  },
+  {
+   "n": "4",
+   "title": "Configuration tab shows the entered config",
+   "ok": true,
+   "at": "092009",
+   "shot": "evidence/j7-4.png",
+   "ms": 6822
+  },
+  {
+   "n": "5",
+   "title": "Search the marker words (Cut Off 0, Search Top 100)",
+   "ok": false,
+   "at": "092015",
+   "shot": "evidence/j7-5.png",
+   "ms": 107935
+  },
+  {
+   "n": "6",
+   "title": "Measure chunks per type: docx < md < xlsx",
+   "ok": false,
+   "at": "092203",
+   "shot": "evidence/j7-6.png",
+   "ms": 191463
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "upload statuses",
+   "ok": true,
+   "info": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "0",
+   "name": "3 fixture files uploaded",
+   "ok": true,
+   "observed": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "step": "1",
+   "name": "editor start",
+   "ok": true,
+   "info": true,
+   "observed": "{ \".asm\": { \"max_tokens\": 512 }, \".bash\": { \"max_tokens\": 512 }, \".bat\": { \"max_tokens\": 512 }, \".bmp\": { \"max_tokens\": 512, \"prompt\": \"\", \"use_default_prompt\": true, \"use_llm\": true }, \".c\": { \"max_t"
+  },
+  {
+   "step": "1",
+   "name": "Chunking Config editor shows 512 defaults for text types",
+   "ok": true,
+   "observed": "{ \".asm\": { \"max_tokens\": 512 }, \".bash\": { \"max_tokens\": 512 }, \".bat\": { \"max_tokens\": 512 }, \".bmp\": { \"max_tokens\": 512, \"prompt\": \"\", \"use_default_prompt\":"
+  },
+  {
+   "step": "2",
+   "name": "editor after",
+   "ok": true,
+   "info": true,
+   "observed": "{\".docx\":{\"max_tokens\":100},\".md\":{\"max_tokens\":300},\".xlsx\":{\"max_tokens\":600,\"header_row_number\":1}}"
+  },
+  {
+   "step": "2",
+   "name": "editor holds exactly the three types",
+   "ok": true,
+   "observed": "{\".docx\":{\"max_tokens\":100},\".md\":{\"max_tokens\":300},\".xlsx\":{\"max_tokens\":600,\"header_row_number\":1}}"
+  },
+  {
+   "step": "3",
+   "name": "page",
+   "ok": true,
+   "info": true,
+   "observed": "Toolkits & Indexes QA5-chunk-tk-12151119 Configuration Indexes Save Cancel INDEXES qa5-chunk-12151119 15.12.2026 0 / 1 2 qa5-chunk-12151119 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 ["
+  },
+  {
+   "step": "3",
+   "name": "no Failed state",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-chunk-tk-12151119 Configuration Indexes Save Cancel INDEXES qa5-chunk-12151119 15.12.2026 0 / 1 2 qa5-chunk-12151119 Schedule Reindex Delete Run Configuration History Tool Searc"
+  },
+  {
+   "step": "3",
+   "name": "3 files indexed (docx, md, xlsx)",
+   "ok": false,
+   "observed": "counter=\"0 / 1\"",
+   "defect": "D7"
+  },
+  {
+   "step": "4",
+   "name": "saved config",
+   "ok": true,
+   "info": true,
+   "observed": "{\".docx\":{\"max_tokens\":100},\".md\":{\"max_tokens\":300},\".xlsx\":{\"header_row_number\":1,\"max_tokens\":600}}"
+  },
+  {
+   "step": "4",
+   "name": "saved config has .docx 100, .md 300, .xlsx 600",
+   "ok": true,
+   "observed": "{\".docx\":{\"max_tokens\":100},\".md\":{\"max_tokens\":300},\".xlsx\":{\"header_row_number\":1,\"max_tokens\":600}}"
+  },
+  {
+   "step": "4",
+   "name": "defaults (.png) not kept",
+   "ok": true,
+   "observed": "{\".docx\":{\"max_tokens\":100},\".md\":{\"max_tokens\":300},\".xlsx\":{\"header_row_number\":1,\"max_tokens\":600}}"
+  },
+  {
+   "step": "5",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "4x06 mdword14x07 mdword14x08 mdword14x09 mdword14x10 mdword14x11 mdword14x12 mdword14x13 mdword14x14 mdword14x15 mdword14x16 mdword14x17 mdword14x18 mdword14x19 mdword14x20 mdword14x21 mdword14x22 mdword14x23 mdword14x24 mdword14x25 mdword14x26 mdword14x27 mdword14x28 mdword14x29 mdword14x30 mdword14x31 mdword14x32 mdword14x33 mdword14x34 mdword14x35 mdword14x36 mdword14x37 mdword14x38 mdword14x39 mdword14x40 \\nMD paragraph 15: mdword15x01 mdword15\", \"score\": 0.4492473602294922 } ] 2 minutes ago"
+  },
+  {
+   "step": "5",
+   "name": "docx marker found, from qa5-chunk.docx",
+   "ok": false,
+   "observed": "ord14x23 mdword14x24 mdword14x25 mdword14x26 mdword14x27 mdword14x28 mdword14x29 mdword14x30 mdword14x31 mdword14x32 mdword14x33 mdword14x34 mdword14x35 mdword14x36 mdword14x37 mdword14x38 mdword14x39 mdword14x40 \\nMD paragraph 15: mdword15x01 mdword15\", \"score\": 0.4492473602294922 } ] 2 minutes ago",
+   "defect": "D7"
+  },
+  {
+   "step": "6",
+   "name": "stats (marker words per chunk)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "docx": null,
+    "md": {
+     "n": 90,
+     "min": 38,
+     "max": 58,
+     "avg": 57
+    },
+    "xlsx": null
+   }
+  },
+  {
+   "step": "6",
+   "name": "md chunks respect max_tokens 300 (<= ~70 words)",
+   "ok": true,
+   "observed": {
+    "n": 90,
+    "min": 38,
+    "max": 58,
+    "avg": 57
+   }
+  },
+  {
+   "step": "6",
+   "name": "docx chunks respect max_tokens 100 (<= ~25 words)",
+   "ok": false,
+   "observed": null,
+   "defect": "D7"
+  },
+  {
+   "step": "6",
+   "name": "docx chunks smaller than md chunks",
+   "ok": false,
+   "observed": {
+    "docx": null,
+    "md": {
+     "n": 90,
+     "min": 38,
+     "max": 58,
+     "avg": 57
+    },
+    "xlsx": null
+   },
+   "defect": "D7"
+  },
+  {
+   "step": "6",
+   "name": "md chunks smaller than xlsx chunks",
+   "ok": false,
+   "observed": {
+    "docx": null,
+    "md": {
+     "n": 90,
+     "min": 38,
+     "max": 58,
+     "avg": 57
+    },
+    "xlsx": null
+   },
+   "defect": "D7"
+  }
+ ],
+ "defects": {
+  "D7": "reproduced"
+ },
+ "fixtures": {
+  "QA5-chunk-tk-12151119": {
+   "kind": "toolkit",
+   "id": "42",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "092432",
+   "status": 504,
+   "url": "/api/v2/elitea_core/test_tool/prompt_lib/17/42"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": true,
+ "verdict": "KNOWN",
+ "id": "UJ-INDEX-007",
+ "slug": "chunking-config",
+ "n": 7,
+ "title": "Chunk size follows the per-type config",
+ "priority": "1",
+ "area": "index",
+ "old_status": "WORKS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "Sshchornyi",
+  "build": "not shown in the UI",
+  "report": "reports/index/2026-12-09-Sshchornyi.md",
+  "kind": "round",
+  "at": "2026-12-16T12:17Z"
+ },
+ "journey_doc": "journeys/index/UJ-INDEX-007-chunking-config.md",
+ "assets": [
+  "UJ-INDEX-007-0.png",
+  "UJ-INDEX-007-1.png",
+  "UJ-INDEX-007-2-config.png",
+  "UJ-INDEX-007-2.png",
+  "UJ-INDEX-007-3.png",
+  "UJ-INDEX-007-4.png",
+  "UJ-INDEX-007-5.png",
+  "UJ-INDEX-007-6.png",
+  "UJ-INDEX-007-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-INDEX-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-0.png",
+  "UJ-INDEX-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-1.png",
+  "UJ-INDEX-007-2-config.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-2-config.png",
+  "UJ-INDEX-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-2.png",
+  "UJ-INDEX-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-3.png",
+  "UJ-INDEX-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-4.png",
+  "UJ-INDEX-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-5.png",
+  "UJ-INDEX-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-6.png",
+  "UJ-INDEX-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-KNOWN.webm"
+ }
+}

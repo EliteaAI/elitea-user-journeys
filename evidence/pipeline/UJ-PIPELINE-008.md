@@ -1,6 +1,6 @@
 # UJ-PIPELINE-008 — Keep versions of a pipeline, pick the default, compare the selector with Agents and Skills: latest run
 
-**KNOWN** · run `12151514` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151514` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-008](../../journeys/pipeline/UJ-PIPELINE-008-versions-selector.md) · spec: [UJ-PIPELINE-008-versions-selector.js](../../specs/pipeline/journeys/UJ-PIPELINE-008-versions-selector.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-008.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

@@ -6,5 +6,5 @@ Journey: [UJ-ARTIFACT-009](../../journeys/artifact/UJ-ARTIFACT-009-pipeline-writ
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 06:01 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12041429` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
-| 2026-12-03 08:12 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12031104` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-07 06:01 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12041429` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
+| 2026-12-03 08:12 UTC | round | dzianisslava | demo.elitea.ai 35 | demo.elitea.ai (version not shown in the UI) | `12031104` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |

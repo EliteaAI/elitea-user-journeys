@@ -1,6 +1,6 @@
 # UJ-PIPELINE-010 — Move a pipeline between projects: export, import, fork: latest run
 
-**KNOWN** · run `12151620` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12151620` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai 20 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
 
 Journey: [UJ-PIPELINE-010](../../journeys/pipeline/UJ-PIPELINE-010-export-import-fork.md) · spec: [UJ-PIPELINE-010-export-import-fork.js](../../specs/pipeline/journeys/UJ-PIPELINE-010-export-import-fork.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-010.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 

@@ -6,4 +6,4 @@ Journey: [UJ-PIPELINE-006](../../journeys/pipeline/UJ-PIPELINE-006-hitl-editor-s
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 12:45 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12151519` | KNOWN | PARTIAL | D1, D2, D3 | [report](../../reports/pipeline/2026-12-14-bhargavipatel22.md) |
+| 2026-12-15 12:45 UTC | round | bhargavipatel22 | demo.elitea.ai 20 | demo.elitea.ai (version not shown in the UI) | `12151519` | KNOWN | PARTIAL | D1, D2, D3 | [report](../../reports/pipeline/2026-12-14-bhargavipatel22.md) |

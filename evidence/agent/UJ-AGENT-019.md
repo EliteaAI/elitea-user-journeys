@@ -1,6 +1,6 @@
 # UJ-AGENT-019 — Give the agent built-in abilities per version, see them work, and let the Builder module change it safely: latest run
 
-**KNOWN** · run `12151303` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12151303` · published 2026-12-15 13:42 UTC · AksanaBakovets · round · demo.elitea.ai 18 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-AGENT-019](../../journeys/agent/UJ-AGENT-019-modules-builder.md) · spec: [UJ-AGENT-019-modules-builder.js](../../specs/agent/journeys/UJ-AGENT-019-modules-builder.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-019.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 

@@ -6,4 +6,4 @@ Journey: [UJ-GUARDRAIL-003](../../journeys/guardrail/UJ-GUARDRAIL-003-block-with
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-09 13:11 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12091507` | Corresponds to Old app | PASS (run 12091507) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
+| 2026-12-09 13:11 UTC | round | dzianisslava | demo.elitea.ai 35 | not shown in the UI | `12091507` | Corresponds to Old app | PASS (run 12091507) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |

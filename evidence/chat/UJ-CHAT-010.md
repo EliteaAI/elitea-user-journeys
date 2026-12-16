@@ -1,6 +1,6 @@
 # UJ-CHAT-010 — Build an entity from chat and finish it in Canvas: latest run
 
-**KNOWN** · run `12150046` · published 2026-12-14 21:25 UTC · marara-h · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12150046` · published 2026-12-14 21:25 UTC · marara-h · round · demo.elitea.ai 19 · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
 Journey: [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md) · spec: [UJ-CHAT-010-build-entity-from-chat.js](../../specs/chat/journeys/UJ-CHAT-010-build-entity-from-chat.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-010.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 

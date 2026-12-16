@@ -6,4 +6,4 @@ Journey: [UJ-INDEX-006](../../journeys/index/UJ-INDEX-006-summary-history.md) ·
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 10:40 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12141109` | KNOWN | PARTIAL (known D5, D6) | D5, D6 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |
+| 2026-12-14 10:40 UTC | round | Sshchornyi | demo.elitea.ai 17 | not shown in the UI | `12141109` | KNOWN | PARTIAL (known D5, D6) | D5, D6 | [report](../../reports/index/2026-12-09-Sshchornyi.md) |

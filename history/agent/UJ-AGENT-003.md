@@ -6,4 +6,4 @@ Journey: [UJ-AGENT-003](../../journeys/agent/UJ-AGENT-003-evaluate-analytics.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-09 20:40 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092219` | KNOWN | PASS with defects | D5 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
+| 2026-12-09 20:40 UTC | round | AksanaBakovets | demo.elitea.ai 18 | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092219` | KNOWN | PASS with defects | D5 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
