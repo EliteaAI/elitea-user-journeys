@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-008-pipeline-sensitive-tool.js",
- "run": "12100944",
+ "run": "12161633",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,65 +9,65 @@
    "n": "0",
    "title": "Seed a bucket with three files, the Artifact toolkit, an agent and two pipelines (API)",
    "ok": true,
-   "at": "064440",
-   "shot": "evidence/j8-0.png",
-   "ms": 8804
+   "at": "133309",
+   "shot": "evidence/UJ-GUARDRAIL-008-0.png",
+   "ms": 8851
   },
   {
    "n": "1",
    "title": "Pipeline A (a toolkit node on delete_file): run it in chat; the run pauses on a sensitive-action card",
    "ok": true,
-   "at": "064448",
-   "shot": "evidence/j8-1.png",
-   "ms": 14329
+   "at": "133318",
+   "shot": "evidence/UJ-GUARDRAIL-008-1.png",
+   "ms": 14317
   },
   {
    "n": "2",
    "title": "While the card is open the pipeline waits: the file is still in the bucket",
    "ok": true,
-   "at": "064503",
-   "shot": "evidence/j8-2.png",
-   "ms": 17064
+   "at": "133332",
+   "shot": "evidence/UJ-GUARDRAIL-008-2.png",
+   "ms": 17193
   },
   {
    "n": "3",
    "title": "Click Authorize: the card closes, the node runs, the pipeline finishes and the file is gone",
    "ok": true,
-   "at": "064520",
-   "shot": "evidence/j8-3.png",
-   "ms": 10908
+   "at": "133349",
+   "shot": "evidence/UJ-GUARDRAIL-008-3.png",
+   "ms": 11439
   },
   {
    "n": "4",
    "title": "Pipeline B (an agent node that runs a saved agent): before the delegation is approved the run is refused with a notice",
    "ok": true,
-   "at": "064531",
-   "shot": "evidence/j8-4.png",
-   "ms": 14378
+   "at": "133401",
+   "shot": "evidence/UJ-GUARDRAIL-008-4.png",
+   "ms": 14258
   },
   {
    "n": "5",
    "title": "Review delegation opens the review of that edge: Approve it as the owner of the pipeline",
    "ok": true,
-   "at": "064545",
-   "shot": "evidence/j8-5.png",
-   "ms": 19205
+   "at": "133415",
+   "shot": "evidence/UJ-GUARDRAIL-008-5.png",
+   "ms": 19050
   },
   {
    "n": "6",
    "title": "Run pipeline B again: the sensitive call inside the sub-agent pauses the run on a card",
    "ok": true,
-   "at": "064604",
-   "shot": "evidence/j8-6.png",
-   "ms": 77505
+   "at": "133434",
+   "shot": "evidence/UJ-GUARDRAIL-008-6.png",
+   "ms": 17983
   },
   {
    "n": "7",
    "title": "Block with Comment on the nested card: the comment reaches the sub-agent, nothing is deleted, the pipeline answers",
    "ok": true,
-   "at": "064722",
-   "shot": "evidence/j8-7.png",
-   "ms": 26849
+   "at": "133452",
+   "shot": "evidence/UJ-GUARDRAIL-008-7.png",
+   "ms": 29446
   }
  ],
  "checks": [
@@ -81,13 +81,13 @@
    "step": "1",
    "name": "a sensitive-action card appears for the delete_file node (the pipeline did not run it unasked)",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12161633.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12161633.d"
   },
   {
    "step": "1",
    "name": "the card names the toolkit and offers Authorize, Block and Block with Comment",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12161633.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12161633.d"
   },
   {
    "step": "2",
@@ -111,7 +111,7 @@
    "step": "3",
    "name": "the pipeline finishes with a reply that is not an error",
    "ok": true,
-   "observed": "File \"qa5-direct-12100944.txt\" deleted successfully."
+   "observed": "File \"qa5-direct-12161633.txt\" deleted successfully."
   },
   {
    "step": "3",
@@ -129,7 +129,7 @@
    "step": "4",
    "name": "the sub-agent is refused first: \"could not use <toolkit> … This delegation is not approved.\" with Review delegation",
    "ok": true,
-   "observed": "Delegation refused Delegate could not use QA5-pipeg-tk-12100944 from QA5-pipeg-nested-12100944. This delegation is not approved. Review delegation"
+   "observed": "Delegation refused Delegate could not use QA5-pipeg-tk-12161633 from QA5-pipeg-nested-12161633. This delegation is not approved. Review delegation"
   },
   {
    "step": "4",
@@ -142,7 +142,7 @@
    "name": "link href",
    "ok": true,
    "info": true,
-   "observed": "/app/pipelines/all/138"
+   "observed": "/app/pipelines/all/206"
   },
   {
    "step": "5",
@@ -161,7 +161,7 @@
    "step": "5",
    "name": "the review dialog of the sub-agent opens and lists what it will be able to use",
    "ok": true,
-   "observed": "What QA5-pipeg-agent-12100944 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself. QA5-pipeg-tk-12100944 Tools: delete_file, list"
+   "observed": "What QA5-pipeg-agent-12161633 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself. QA5-pipeg-tk-12161633 Tools: delete_file, list"
   },
   {
    "step": "5",
@@ -173,13 +173,13 @@
    "step": "6",
    "name": "a sensitive-action card appears for delete_file raised inside the nested agent",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12161633.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12161633.d"
   },
   {
    "step": "6",
    "name": "the card offers Authorize, Block and Block with Comment",
    "ok": true,
-   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12100944.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12100944.d"
+   "observed": "⚠️ Sensitive Action Authorization Required Agent is about to perform: QA5-pipeg-tk-12161633.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-pipeg-tk-12161633.d"
   },
   {
    "step": "6",
@@ -197,19 +197,19 @@
    "step": "7",
    "name": "the comment reached the sub-agent: the pipeline answer carries the marker that only the comment contained",
    "ok": true,
-   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+   "observed": "The deletion was not executed because the file is under legal hold (ticket PGT12161633X). The code word is PGW-12161633."
   },
   {
    "step": "7",
    "name": "the answer does not claim the file was deleted",
    "ok": true,
-   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+   "observed": "The deletion was not executed because the file is under legal hold (ticket PGT12161633X). The code word is PGW-12161633."
   },
   {
    "step": "7",
    "name": "the sub-agent followed the rest of the comment: the answer gives the code word",
    "ok": true,
-   "observed": "The deletion was blocked because the file is under legal hold (ticket PGT12100944X). I did not delete it. The code word is PGW-12100944."
+   "observed": "The deletion was not executed because the file is under legal hold (ticket PGT12161633X). The code word is PGW-12161633."
   },
   {
    "step": "7",
@@ -240,15 +240,17 @@
  "area": "guardrail",
  "old_status": "WORKS",
  "report_verdict": "PASS (run 12100944; gate ctrl-pipeline-gate PASS, run 12100912)",
- "published": {
-  "date": "2026-12-09",
-  "qa": "dzianisslava",
-  "build": "not shown in the UI",
-  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-10T07:48Z"
- },
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-008-pipeline-sensitive-tool.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:25Z",
+  "reason": "regression",
+  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+ },
  "assets": [
   "UJ-GUARDRAIL-008-0.png",
   "UJ-GUARDRAIL-008-1-card.png",
@@ -271,8 +273,7 @@
   "UJ-GUARDRAIL-008-7-bucket.png",
   "UJ-GUARDRAIL-008-7-comment.png",
   "UJ-GUARDRAIL-008-7-reply.png",
-  "UJ-GUARDRAIL-008-7.png",
-  "UJ-GUARDRAIL-008-PASS.webm"
+  "UJ-GUARDRAIL-008-7.png"
  ],
  "asset_urls": {
   "UJ-GUARDRAIL-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-0.png",
@@ -296,7 +297,6 @@
   "UJ-GUARDRAIL-008-7-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-bucket.png",
   "UJ-GUARDRAIL-008-7-comment.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-comment.png",
   "UJ-GUARDRAIL-008-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7-reply.png",
-  "UJ-GUARDRAIL-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7.png",
-  "UJ-GUARDRAIL-008-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-PASS.webm"
+  "UJ-GUARDRAIL-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-008-7.png"
  }
 }

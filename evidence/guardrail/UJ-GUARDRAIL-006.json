@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js",
- "run": "12101053",
+ "run": "12161629",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a GitLab credential, a GitLab toolkit with list_branches_in_repo and delete_file, and an agent that has it (API)",
    "ok": true,
-   "at": "075314",
-   "shot": "evidence/j6-0.png",
-   "ms": 8940
+   "at": "132930",
+   "shot": "evidence/UJ-GUARDRAIL-006-0.png",
+   "ms": 7938
   },
   {
    "n": "1",
    "title": "Toolkits → New toolkit: the Zephyr Enterprise type is not in the catalogue, the other Zephyr types and GitLab are",
    "ok": true,
-   "at": "075323",
-   "shot": "evidence/j6-1.png",
-   "ms": 14368
+   "at": "132938",
+   "shot": "evidence/UJ-GUARDRAIL-006-1.png",
+   "ms": 13616
   },
   {
    "n": "2",
    "title": "Creating a Zephyr Enterprise toolkit anyway is refused by the server (the same call the form makes)",
    "ok": true,
-   "at": "075337",
-   "shot": "evidence/j6-2.png",
-   "ms": 4862
+   "at": "132952",
+   "shot": "evidence/UJ-GUARDRAIL-006-2.png",
+   "ms": 4851
   },
   {
    "n": "3",
    "title": "Open the agent: the GitLab toolkit card and the toolkit page, and the tools the server offers for it",
    "ok": false,
-   "at": "075342",
-   "shot": "evidence/j6-3.png",
-   "ms": 66694
+   "at": "132956",
+   "shot": "evidence/UJ-GUARDRAIL-006-3.png",
+   "ms": 66553
   },
   {
    "n": "4",
    "title": "Ask the agent to delete a file with delete_file: no approval card, no deletion, the agent says the tool is not available",
    "ok": true,
-   "at": "075449",
-   "shot": "evidence/j6-4.png",
-   "ms": 20359
+   "at": "133103",
+   "shot": "evidence/UJ-GUARDRAIL-006-4.png",
+   "ms": 20354
   },
   {
    "n": "5",
    "title": "Control: the other tool of the same toolkit still works (the agent calls list_branches_in_repo)",
    "ok": true,
-   "at": "075509",
-   "shot": "evidence/j6-5.png",
-   "ms": 10846
+   "at": "133123",
+   "shot": "evidence/UJ-GUARDRAIL-006-5.png",
+   "ms": 9797
   }
  ],
  "checks": [
@@ -203,19 +203,19 @@
    "name": "card text",
    "ok": true,
    "info": true,
-   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the agent card shows no \"blocked\" notice for the GitLab toolkit itself (only a tool is blocked)",
    "ok": true,
-   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the card shows the notice \"Some tools are not available anymore\" for the blocked tool",
    "ok": false,
-   "observed": "QA5-gl-tk-12101053 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
@@ -312,29 +312,41 @@
  "area": "guardrail",
  "old_status": "NOT OBSERVED",
  "report_verdict": "FAIL (run 12091620, one check)",
- "published": {
-  "date": "2026-12-09",
-  "qa": "dzianisslava",
-  "build": "not shown in the UI",
-  "report": "reports/guardrail/2026-12-09-dzianisslava.md",
-  "kind": "round",
-  "at": "2026-12-10T08:01Z"
- },
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:25Z",
+  "reason": "regression",
+  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+ },
  "assets": [
+  "UJ-GUARDRAIL-006-0.png",
   "UJ-GUARDRAIL-006-1-search-gitlab.png",
   "UJ-GUARDRAIL-006-1-search-zephyr.png",
+  "UJ-GUARDRAIL-006-1.png",
+  "UJ-GUARDRAIL-006-2.png",
   "UJ-GUARDRAIL-006-3-agent-card.png",
+  "UJ-GUARDRAIL-006-3.png",
   "UJ-GUARDRAIL-006-4-reply.png",
+  "UJ-GUARDRAIL-006-4.png",
   "UJ-GUARDRAIL-006-5-reply.png",
-  "UJ-GUARDRAIL-006-FAIL.webm"
+  "UJ-GUARDRAIL-006-5.png"
  ],
  "asset_urls": {
+  "UJ-GUARDRAIL-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-0.png",
   "UJ-GUARDRAIL-006-1-search-gitlab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-1-search-gitlab.png",
   "UJ-GUARDRAIL-006-1-search-zephyr.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-1-search-zephyr.png",
+  "UJ-GUARDRAIL-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-1.png",
+  "UJ-GUARDRAIL-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-2.png",
   "UJ-GUARDRAIL-006-3-agent-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-3-agent-card.png",
+  "UJ-GUARDRAIL-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-3.png",
   "UJ-GUARDRAIL-006-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-4-reply.png",
+  "UJ-GUARDRAIL-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-4.png",
   "UJ-GUARDRAIL-006-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-5-reply.png",
-  "UJ-GUARDRAIL-006-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-FAIL.webm"
+  "UJ-GUARDRAIL-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-5.png"
  }
 }

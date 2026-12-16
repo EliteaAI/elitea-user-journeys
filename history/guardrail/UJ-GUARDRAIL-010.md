@@ -6,4 +6,5 @@ Journey: [UJ-GUARDRAIL-010](../../journeys/guardrail/UJ-GUARDRAIL-010-scheduled-
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 15:25 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12161636` | FAIL | PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences) | — | [report](../../reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md) |
 | 2026-12-10 10:19 UTC | round | dzianisslava | demo.elitea.ai | not shown in the UI | `12101253` | Corresponds to Old app | PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences) | — | [report](../../reports/guardrail/2026-12-09-dzianisslava.md) |
