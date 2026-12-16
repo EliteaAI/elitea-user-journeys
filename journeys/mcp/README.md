@@ -10,6 +10,7 @@ One file per journey (`UJ-MCP-NNN-<slug>.md`). Priority 1 = highest. Old app = t
 | [UJ-MCP-006](UJ-MCP-006-agent-uses-remote-mcp.md) | Give an agent the tools of a remote MCP | 1 | WORKS | Corresponds to Old app | 2026-12-16 08:42 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-006-agent-uses-remote-mcp.js) | [evidence](../../evidence/mcp/UJ-MCP-006.md) | [history](../../history/mcp/UJ-MCP-006.md) | — |
 | [UJ-MCP-003](UJ-MCP-003-configure-every-field.md) | Configure every field and get validation on missing input | 2 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-16 07:55 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-003-configure-every-field.js) | [evidence](../../evidence/mcp/UJ-MCP-003.md) | [history](../../history/mcp/UJ-MCP-003.md) | — |
 | [UJ-MCP-005](UJ-MCP-005-recover-unreachable-server.md) | Recover from an unreachable server | 2 | WORKS | Corresponds to Old app | 2026-12-16 08:15 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-005-recover-unreachable-server.js) | [evidence](../../evidence/mcp/UJ-MCP-005.md) | [history](../../history/mcp/UJ-MCP-005.md) | — |
+| [UJ-MCP-007](UJ-MCP-007-pipeline-mcp-node.md) | Call a remote MCP from a pipeline MCP node | 2 | WORKS | FAIL | 2026-12-16 09:06 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-007-pipeline-mcp-node.js) | [evidence](../../evidence/mcp/UJ-MCP-007.md) | [history](../../history/mcp/UJ-MCP-007.md) | — |
 
 ## Why these journeys (round 2026-12-15, factory)
 

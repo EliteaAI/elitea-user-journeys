@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 09:06 UTC | round | [UJ-MCP-007](mcp/UJ-MCP-007.md) | pipeline-mcp-node | factory | demo.elitea.ai | … | `12160858` |  | FAIL | — | [report](../reports/mcp/2026-12-15-factory.md) |
 | 2026-12-16 08:42 UTC | round | [UJ-MCP-006](mcp/UJ-MCP-006.md) | agent-uses-remote-mcp | factory | demo.elitea.ai | … | `12160839` | PASS | Corresponds to Old app | — | [report](../reports/mcp/2026-12-15-factory.md) |
 | 2026-12-16 08:15 UTC | round | [UJ-MCP-005](mcp/UJ-MCP-005.md) | recover-unreachable-server | factory | demo.elitea.ai | … | `12160814` | ? | Corresponds to Old app | — | [report](../reports/mcp/2026-12-15-factory.md) |
 | 2026-12-16 08:08 UTC | round | [UJ-MCP-004](mcp/UJ-MCP-004.md) | edit-and-discard | factory | demo.elitea.ai | … | `12160805` | ? | Corresponds to Old app | — | [report](../reports/mcp/2026-12-15-factory.md) |
