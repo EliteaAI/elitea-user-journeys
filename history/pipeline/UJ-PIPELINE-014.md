@@ -1,0 +1,9 @@
+# UJ-PIPELINE-014 — See what each run did and look up earlier runs: published runs
+
+Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = published by a parity round, rerun = the published spec re-run later (regression or retest).
+
+Journey: [UJ-PIPELINE-014](../../journeys/pipeline/UJ-PIPELINE-014-run-details-history.md) · latest evidence: [UJ-PIPELINE-014](../../evidence/pipeline/UJ-PIPELINE-014.md) · spec: [UJ-PIPELINE-014-run-details-history.js](../../specs/pipeline/journeys/UJ-PIPELINE-014-run-details-history.js) · all pipeline runs: [pipeline.md](../pipeline.md)
+
+| Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 12:45 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12151648` | KNOWN | PARTIAL | D1, D2, D3, D4 | [report](../../reports/pipeline/2026-12-14-bhargavipatel22.md) |

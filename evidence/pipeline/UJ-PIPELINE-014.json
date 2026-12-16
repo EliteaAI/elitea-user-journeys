@@ -1,0 +1,525 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-014-run-details-history.js",
+ "run": "12151648",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the pipelines (API)",
+   "ok": true,
+   "at": "111827",
+   "shot": "evidence/j14-0.png",
+   "ms": 8405
+  },
+  {
+   "n": "2011",
+   "title": "Run history: view executions (three runs, open the history, click a run)",
+   "ok": false,
+   "at": "111835",
+   "shot": "evidence/j14-2011.png",
+   "ms": 316435
+  },
+  {
+   "n": "2070",
+   "title": "Run history panel: timestamps, details, close",
+   "ok": false,
+   "at": "112352",
+   "shot": "evidence/j14-2070.png",
+   "ms": 10091
+  },
+  {
+   "n": "2450",
+   "title": "Run details: open the panel after a run",
+   "ok": true,
+   "at": "112402",
+   "shot": "evidence/j14-2450.png",
+   "ms": 115290
+  },
+  {
+   "n": "2451",
+   "title": "Run details: timeline steps (3 nodes, order, time)",
+   "ok": true,
+   "at": "112557",
+   "shot": "evidence/j14-2451.png",
+   "ms": 112494
+  },
+  {
+   "n": "2452",
+   "title": "Run details: state Before/After per node",
+   "ok": false,
+   "at": "112750",
+   "shot": "evidence/j14-2452.png",
+   "ms": 20352
+  },
+  {
+   "n": "2453",
+   "title": "Run details: several state variable types",
+   "ok": false,
+   "at": "112810",
+   "shot": "evidence/j14-2453.png",
+   "ms": 135242
+  },
+  {
+   "n": "2454",
+   "title": "Run details: delete a run from the history",
+   "ok": true,
+   "at": "113025",
+   "shot": "evidence/j14-2454.png",
+   "ms": 212613
+  },
+  {
+   "n": "0856",
+   "title": "Message flow and history: five messages, leave the page, return and send again",
+   "ok": true,
+   "at": "113358",
+   "shot": "evidence/j14-0856.png",
+   "ms": 603866
+  },
+  {
+   "n": "0830",
+   "title": "Run chipset: spinner, green check, stop, no stale state (steps 1-7)",
+   "ok": true,
+   "at": "114402",
+   "shot": "evidence/j14-0830.png",
+   "ms": 100339
+  }
+ ],
+ "checks": [
+  {
+   "step": "2011",
+   "name": "the chat panel is open and empty before the first message",
+   "ok": true,
+   "observed": "panel expanded"
+  },
+  {
+   "step": "2011",
+   "name": "the run chip counts three runs",
+   "ok": true,
+   "observed": [
+    "Run 3 details"
+   ]
+  },
+  {
+   "step": "2011",
+   "name": "the Run history panel opens",
+   "ok": true,
+   "observed": "EDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nSelect a run to see its trace.\n\nPrevious\nNext"
+  },
+  {
+   "step": "2011",
+   "name": "the history lists an entry per run (at least 3)",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "2011",
+   "name": "the selected run shows its input message",
+   "ok": false,
+   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext",
+   "defect": "D2"
+  },
+  {
+   "step": "2070",
+   "name": "entries carry a timestamp",
+   "ok": true,
+   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1"
+  },
+  {
+   "step": "2070",
+   "name": "the run details show a status",
+   "ok": true,
+   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1"
+  },
+  {
+   "step": "2070",
+   "name": "the run details show the input and the response",
+   "ok": false,
+   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1",
+   "defect": "D2"
+  },
+  {
+   "step": "2070",
+   "name": "the history panel closes",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "2450",
+   "name": "header reads \"Run 1 details\"",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES"
+  },
+  {
+   "step": "2450",
+   "name": "a Completed badge is shown",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES"
+  },
+  {
+   "step": "2450",
+   "name": "a delete (trash) button is shown",
+   "ok": true,
+   "observed": 1
+  },
+  {
+   "step": "2450",
+   "name": "TIMELINE STEP and STATES sections exist",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES | INPUT | Before | \"\" | Final state | MESSAGES"
+  },
+  {
+   "step": "2451",
+   "name": "the timeline lists Prep, Bump and Answer, in execution order (top to bottom = first to last)",
+   "ok": true,
+   "observed": [
+    "Prep",
+    "Bump",
+    "Answer"
+   ]
+  },
+  {
+   "step": "2451",
+   "name": "each step shows a HH:MM:SS time",
+   "ok": true,
+   "observed": [
+    "16:56:12",
+    "16:56:12",
+    "16:56:13"
+   ]
+  },
+  {
+   "step": "2451",
+   "name": "the timeline has one dot per executed node (3)",
+   "ok": true,
+   "observed": 3
+  },
+  {
+   "step": "2452",
+   "name": "every state variable has a row (input, messages, topic, counter)",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After "
+  },
+  {
+   "step": "2452",
+   "name": "the Prep step shows the topic Before and After",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Prep | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"\" | After | \"second multi\" | MESSAGES | Before | \"\" | After | TOPIC | Before | \"\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | \"\" | After | 1"
+  },
+  {
+   "step": "2452",
+   "name": "the Bump step changes counter from 1 to 2",
+   "ok": true,
+   "observed": "S | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After | 2"
+  },
+  {
+   "step": "2452",
+   "name": "the last column is named \"After\"",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After ",
+   "defect": "D1"
+  },
+  {
+   "step": "2452",
+   "name": "after the Answer step the messages hold the reply",
+   "ok": false,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | Final state | \"second multi\" | MESSAGES | Before | Final state | TOPIC | Before | \"QA5 SECOND MULTI\" | Final state | \"QA5 SECOND MULTI\" | COUNTER | Before | 2 | Final state | 2",
+   "defect": "D1"
+  },
+  {
+   "step": "2453",
+   "name": "all variables are listed upper case (input, messages, custom_text, custom_num, custom_list)",
+   "ok": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Fill | Fill | 16:58:26 | STATES | INPUT | Before | \"\" | Final state | MESSAGES | Before | \"\" | Final state | CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final state"
+  },
+  {
+   "step": "2453",
+   "name": "CUSTOM_TEXT shows a string value",
+   "ok": false,
+   "observed": "CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final sta",
+   "defect": "D1"
+  },
+  {
+   "step": "2453",
+   "name": "CUSTOM_NUM shows 7",
+   "ok": false,
+   "observed": "CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final state",
+   "defect": "D1"
+  },
+  {
+   "step": "2453",
+   "name": "CUSTOM_LIST shows a list",
+   "ok": false,
+   "observed": "CUSTOM_LIST | Before | \"\" | Final state",
+   "defect": "D1"
+  },
+  {
+   "step": "2453",
+   "name": "a pipeline with a json state variable can be saved and run",
+   "ok": false,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-",
+   "defect": "D3"
+  },
+  {
+   "step": "2453",
+   "name": "an LLM node with 3 outputs and no Structured output is accepted",
+   "ok": false,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-",
+   "defect": "D4"
+  },
+  {
+   "step": "2454",
+   "name": "two runs exist, the chip shows Run 2",
+   "ok": true,
+   "observed": [
+    "Run 2 details"
+   ]
+  },
+  {
+   "step": "2454",
+   "name": "Run 2 is gone and Run 1 remains",
+   "ok": true,
+   "observed": [
+    "Run 1 details"
+   ]
+  },
+  {
+   "step": "2454",
+   "name": "the Run details dialog is closed",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "0856",
+   "name": "the embedded chat starts without messages",
+   "ok": true,
+   "observed": "Clear Test\n\nHello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5"
+  },
+  {
+   "step": "0856",
+   "name": "the first user message is visible in the list",
+   "ok": true,
+   "observed": "Clear Test\nThota Bhargavi Patel\nHello\n8 minutes ago\nQA5-j14-run-12151648\n\nHello! How can I help you today?\n\n8 minutes ago\nThota Bhargavi Patel\nSecond message\n6 minutes ago\nQA5-j14-run-12151648\nThought"
+  },
+  {
+   "step": "0856",
+   "name": "five messages were answered (Run 5 chip)",
+   "ok": true,
+   "observed": [
+    "Run 5 details"
+   ]
+  },
+  {
+   "step": "0856",
+   "name": "the pipeline re-runs after returning, no \"unexpected error\"",
+   "ok": true,
+   "observed": [
+    "Run 1 details"
+   ]
+  },
+  {
+   "step": "0830",
+   "name": "run 1: a Stop control is available while it runs (spinner state)",
+   "ok": true,
+   "observed": {
+    "stop": 1,
+    "spinning": true
+   }
+  },
+  {
+   "step": "0830",
+   "name": "run 1: the chip shows \"Run 1\" while the run is in progress",
+   "ok": true,
+   "observed": [
+    "Run 1 details"
+   ]
+  },
+  {
+   "step": "0830",
+   "name": "run 1 ends: the Stop control is gone and the chip stays \"Run 1\"",
+   "ok": true,
+   "observed": {
+    "stop": 0,
+    "chips": [
+     "Run 1 details"
+    ]
+   }
+  },
+  {
+   "step": "0830",
+   "name": "chip markup after run 1 (icon check is read from the screenshot j14-0830-run1-done.png)",
+   "ok": true,
+   "info": true,
+   "observed": "<div class=\"MuiBox-root css-1qs9dvy\" aria-label=\"Run is completed\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.0733 6.00365C11.1233 6.05366 11.1631 6.11305 11.1901 6.17842C11.2172 6.24378 11.2312 6.31385 11.2312 6.38461C11.2312 6.45538 "
+  },
+  {
+   "step": "0830",
+   "name": "run 2: the chip starts a new run (Run 2), not the check of run 1",
+   "ok": true,
+   "observed": [
+    "Run 2 details"
+   ]
+  },
+  {
+   "step": "0830",
+   "name": "run 2 stopped: the Stop control is gone",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "0830",
+   "name": "run 3: the chip starts a new run and does not keep the stop state of run 2",
+   "ok": true,
+   "observed": [
+    "Run 3 details"
+   ]
+  },
+  {
+   "step": "0830",
+   "name": "run 3 ends with a completed chip",
+   "ok": true,
+   "observed": [
+    "Run 3 details"
+   ]
+  },
+  {
+   "step": "0830",
+   "name": "0830 step 8 (error chip): not run, Code nodes are refused on NG (BUG-pj9-1)",
+   "ok": true,
+   "info": true,
+   "observed": "PARTLY RUN"
+  }
+ ],
+ "defects": {
+  "D2": "reproduced",
+  "D1": "reproduced",
+  "D3": "reproduced",
+  "D4": "reproduced"
+ },
+ "fixtures": {
+  "QA5-j14-run-12151648": {
+   "kind": "pipeline",
+   "id": "527",
+   "versions": [
+    {
+     "name": "base",
+     "id": "574"
+    }
+   ]
+  },
+  "QA5-j14-multi-12151648": {
+   "kind": "pipeline",
+   "id": "528",
+   "versions": [
+    {
+     "name": "base",
+     "id": "575"
+    }
+   ]
+  },
+  "QA5-j14-types-12151648": {
+   "kind": "pipeline",
+   "id": "529",
+   "versions": [
+    {
+     "name": "base",
+     "id": "576"
+    }
+   ]
+  },
+  "QA5-j14-slow-12151648": {
+   "kind": "pipeline",
+   "id": "530",
+   "versions": [
+    {
+     "name": "base",
+     "id": "577"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-014",
+ "slug": "run-details-history",
+ "n": 14,
+ "title": "See what each run did and look up earlier runs",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-014-run-details-history.md",
+ "assets": [
+  "UJ-PIPELINE-014-0.png",
+  "UJ-PIPELINE-014-0830-run1-done.png",
+  "UJ-PIPELINE-014-0830-run1-running.png",
+  "UJ-PIPELINE-014-0830-run2-running.png",
+  "UJ-PIPELINE-014-0830-run2-stopped.png",
+  "UJ-PIPELINE-014-0830-run3-done.png",
+  "UJ-PIPELINE-014-0830-run3-running.png",
+  "UJ-PIPELINE-014-0830.png",
+  "UJ-PIPELINE-014-0856-five.png",
+  "UJ-PIPELINE-014-0856.png",
+  "UJ-PIPELINE-014-2011-history.png",
+  "UJ-PIPELINE-014-2011-selected.png",
+  "UJ-PIPELINE-014-2011.png",
+  "UJ-PIPELINE-014-2070.png",
+  "UJ-PIPELINE-014-2450-details.png",
+  "UJ-PIPELINE-014-2450.png",
+  "UJ-PIPELINE-014-2451-timeline.png",
+  "UJ-PIPELINE-014-2451.png",
+  "UJ-PIPELINE-014-2452-answer.png",
+  "UJ-PIPELINE-014-2452-bump.png",
+  "UJ-PIPELINE-014-2452.png",
+  "UJ-PIPELINE-014-2453-3out.png",
+  "UJ-PIPELINE-014-2453-json.png",
+  "UJ-PIPELINE-014-2453-types.png",
+  "UJ-PIPELINE-014-2453.png",
+  "UJ-PIPELINE-014-2454-after.png",
+  "UJ-PIPELINE-014-2454.png",
+  "UJ-PIPELINE-014-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0.png",
+  "UJ-PIPELINE-014-0830-run1-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run1-done.png",
+  "UJ-PIPELINE-014-0830-run1-running.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run1-running.png",
+  "UJ-PIPELINE-014-0830-run2-running.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run2-running.png",
+  "UJ-PIPELINE-014-0830-run2-stopped.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run2-stopped.png",
+  "UJ-PIPELINE-014-0830-run3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run3-done.png",
+  "UJ-PIPELINE-014-0830-run3-running.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830-run3-running.png",
+  "UJ-PIPELINE-014-0830.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0830.png",
+  "UJ-PIPELINE-014-0856-five.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0856-five.png",
+  "UJ-PIPELINE-014-0856.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0856.png",
+  "UJ-PIPELINE-014-2011-history.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2011-history.png",
+  "UJ-PIPELINE-014-2011-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2011-selected.png",
+  "UJ-PIPELINE-014-2011.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2011.png",
+  "UJ-PIPELINE-014-2070.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2070.png",
+  "UJ-PIPELINE-014-2450-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2450-details.png",
+  "UJ-PIPELINE-014-2450.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2450.png",
+  "UJ-PIPELINE-014-2451-timeline.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2451-timeline.png",
+  "UJ-PIPELINE-014-2451.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2451.png",
+  "UJ-PIPELINE-014-2452-answer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2452-answer.png",
+  "UJ-PIPELINE-014-2452-bump.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2452-bump.png",
+  "UJ-PIPELINE-014-2452.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2452.png",
+  "UJ-PIPELINE-014-2453-3out.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2453-3out.png",
+  "UJ-PIPELINE-014-2453-json.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2453-json.png",
+  "UJ-PIPELINE-014-2453-types.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2453-types.png",
+  "UJ-PIPELINE-014-2453.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2453.png",
+  "UJ-PIPELINE-014-2454-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2454-after.png",
+  "UJ-PIPELINE-014-2454.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2454.png",
+  "UJ-PIPELINE-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-KNOWN.webm"
+ }
+}

@@ -1,0 +1,584 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-012-webhooks-schedules.js",
+ "run": "12151522",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "095303",
+   "shot": "evidence/j12-0.png",
+   "ms": 8597
+  },
+  {
+   "n": "1",
+   "title": "0883 Webhook trigger: create the URL, look for the type choice",
+   "ok": false,
+   "at": "095312",
+   "shot": "evidence/j12-1.png",
+   "ms": 26905
+  },
+  {
+   "n": "2",
+   "title": "0874 The trigger is stored: type and secret reference",
+   "ok": false,
+   "at": "095339",
+   "shot": "evidence/j12-2.png",
+   "ms": 6603
+  },
+  {
+   "n": "3",
+   "title": "0869 Two pipelines have different URLs; each call starts only its own pipeline",
+   "ok": true,
+   "at": "095345",
+   "shot": "evidence/j12-3.png",
+   "ms": 67168
+  },
+  {
+   "n": "4",
+   "title": "0878/0879 GitLab and GitHub types: URL suffix, token and HMAC validation",
+   "ok": false,
+   "at": "095453",
+   "shot": "evidence/j12-4.png",
+   "ms": 23254
+  },
+  {
+   "n": "5",
+   "title": "0880 Custom webhook: authentication failures and methods",
+   "ok": true,
+   "at": "095516",
+   "shot": "evidence/j12-5.png",
+   "ms": 28991
+  },
+  {
+   "n": "6",
+   "title": "0881 Custom webhook: valid call, raw body as the run input",
+   "ok": false,
+   "at": "095545",
+   "shot": "evidence/j12-6.png",
+   "ms": 100426
+  },
+  {
+   "n": "7",
+   "title": "0873 Run history: the webhook run shows a trigger notification",
+   "ok": false,
+   "at": "095725",
+   "shot": "evidence/j12-7.png",
+   "ms": 20219
+  },
+  {
+   "n": "8",
+   "title": "0886/0884 Schedule modal: modes, validation, an automatic run",
+   "ok": false,
+   "at": "095745",
+   "shot": "evidence/j12-8.png",
+   "ms": 118738
+  },
+  {
+   "n": "9",
+   "title": "0873/0872 The schedule run notification and the Information panel",
+   "ok": false,
+   "at": "095944",
+   "shot": "evidence/j12-9.png",
+   "ms": 22268
+  },
+  {
+   "n": "10",
+   "title": "0885/0886/3231-3233 Change the cron, Cancel, reload; times and timezone",
+   "ok": false,
+   "at": "100007",
+   "shot": "evidence/j12-10.png",
+   "ms": 40177
+  },
+  {
+   "n": "11",
+   "title": "Cleanup: stop the schedule so it creates no more runs",
+   "ok": true,
+   "at": "100047",
+   "shot": "evidence/j12-11.png",
+   "ms": 2313
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "a trigger URL is shown after Create trigger URL",
+   "ok": true,
+   "observed": "/api/v2/pipeline_trigger/20/<id>"
+  },
+  {
+   "step": "1",
+   "name": "the URL has a secret (copyable, shown)",
+   "ok": true,
+   "observed": "token present"
+  },
+  {
+   "step": "1",
+   "name": "a Webhook Type choice offers GitHub, GitLab and Custom",
+   "ok": false,
+   "observed": "type words in the panel: GitHub=false GitLab=false Custom=false",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "the URL of a custom webhook shows no /github or /gitlab suffix",
+   "ok": true,
+   "observed": "d264c093e73f"
+  },
+  {
+   "step": "1",
+   "name": "the Entrypoint Trigger dropdown offers Webhook and Schedule",
+   "ok": true,
+   "observed": [
+    "Chat Message",
+    "Schedule",
+    "Webhook"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "the saved trigger is a custom webhook",
+   "ok": true,
+   "observed": "{\"c\":true,\"p\":\"custom\"}"
+  },
+  {
+   "step": "2",
+   "name": "the secret is not returned by a read",
+   "ok": true,
+   "observed": "configured,token_id,url,auth_mode,provider,target_kind,created_by,created_at,on_approval_required"
+  },
+  {
+   "step": "2",
+   "name": "the webhook type can be changed to GitHub in the UI",
+   "ok": false,
+   "observed": "no Type control (see step 1)",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the two URLs are different",
+   "ok": true,
+   "observed": "differ: true"
+  },
+  {
+   "step": "3",
+   "name": "a call to X is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "3",
+   "name": "only X has a new run chat; Y has none",
+   "ok": true,
+   "observed": {
+    "X": 1,
+    "Y": 0
+   }
+  },
+  {
+   "step": "3",
+   "name": "a call to Y is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "3",
+   "name": "now Y has a run chat and X still has the same number",
+   "ok": true,
+   "observed": {
+    "X": 1,
+    "Y": 1
+   }
+  },
+  {
+   "step": "4",
+   "name": "the GitHub URL ends in /github",
+   "ok": true,
+   "observed": "4/github"
+  },
+  {
+   "step": "4",
+   "name": "GitHub: a correct HMAC is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "4",
+   "name": "GitHub: a tampered HMAC is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "4",
+   "name": "GitHub: no signature header is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "4",
+   "name": "the GitLab URL ends in /gitlab",
+   "ok": true,
+   "observed": "e/gitlab"
+  },
+  {
+   "step": "4",
+   "name": "GitLab: the correct token is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "4",
+   "name": "GitLab: a wrong token is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "4",
+   "name": "GitLab: no token is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "4",
+   "name": "GitHub and GitLab can be chosen as a Type in the UI",
+   "ok": false,
+   "observed": "only created over the API",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "POST without a token is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "5",
+   "name": "POST with a wrong token is refused",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "5",
+   "name": "GET is not accepted",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "5",
+   "name": "PUT is not accepted",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "5",
+   "name": "DELETE is not accepted",
+   "ok": true,
+   "observed": 401
+  },
+  {
+   "step": "5",
+   "name": "no run chat was added by the rejected calls",
+   "ok": true,
+   "observed": 1
+  },
+  {
+   "step": "6",
+   "name": "X-Webhook-Token with the secret is accepted (2xx)",
+   "ok": false,
+   "observed": 401,
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "POST with the secret is accepted (2xx) at once",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "6",
+   "name": "an empty body is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "6",
+   "name": "a 12 KB body is accepted (2xx)",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "6",
+   "name": "the raw POST body is the run input: the reply repeats the marker",
+   "ok": false,
+   "observed": "marker not found",
+   "defect": "D4"
+  },
+  {
+   "step": "7",
+   "name": "the first message reads \"[Webhook triggered: custom]\" with the payload",
+   "ok": false,
+   "observed": "text not found; first message is empty",
+   "defect": "D3"
+  },
+  {
+   "step": "8",
+   "name": "a Schedule settings dialog opens with Cancel and Apply",
+   "ok": true,
+   "observed": "Schedule settings\nDefault\nAdvanced\nPreset\nEvery Saturday at "
+  },
+  {
+   "step": "8",
+   "name": "Default mode is active with Preset and Minute/Hour/Day of month fields",
+   "ok": true,
+   "observed": "Default fields"
+  },
+  {
+   "step": "8",
+   "name": "Advanced shows a cron text field pre-filled from the Default mode",
+   "ok": true,
+   "observed": "0 0 * * 6"
+  },
+  {
+   "step": "8",
+   "name": "an empty cron blocks Apply with a \"required\" message",
+   "ok": true,
+   "observed": "Schedule settings\nCron expression is required\nDefault\nAdvanced\nminute - hour - d"
+  },
+  {
+   "step": "8",
+   "name": "an invalid cron blocks Apply with a message",
+   "ok": true,
+   "observed": "Schedule settings\nInvalid minute value: \"99\"\nDefault\nAdvanced\nminute - hour - da"
+  },
+  {
+   "step": "8",
+   "name": "a schedule that runs more often than every 5 minutes is refused",
+   "ok": false,
+   "observed": "Apply enabled; text: Schedule settings\nEvery 1 minutes\nDefaul",
+   "defect": "D5"
+  },
+  {
+   "step": "8",
+   "name": "the Entrypoint node shows the configured schedule",
+   "ok": true,
+   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+  },
+  {
+   "step": "8",
+   "name": "the scheduled run started without user input and completed",
+   "ok": true,
+   "observed": "waited 84 s"
+  },
+  {
+   "step": "9",
+   "name": "the schedule run chat reads \"[Scheduled execution triggered]\"",
+   "ok": false,
+   "observed": "text not found; first message is empty",
+   "defect": "D3"
+  },
+  {
+   "step": "9",
+   "name": "Information shows Trigger: Schedule",
+   "ok": true,
+   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flo"
+  },
+  {
+   "step": "9",
+   "name": "Information shows the Schedule cron",
+   "ok": true,
+   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flo"
+  },
+  {
+   "step": "9",
+   "name": "Information shows the Last run",
+   "ok": true,
+   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flow | YAML | Node | State | End | Answer | LLM | Entrypo"
+  },
+  {
+   "step": "9",
+   "name": "Information shows the Timezone (the browser timezone)",
+   "ok": false,
+   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flow | YAML | Node | State | End | Answer | LLM | Entrypo",
+   "defect": "D6"
+  },
+  {
+   "step": "10",
+   "name": "Cancel after a change keeps the previous cron",
+   "ok": true,
+   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+  },
+  {
+   "step": "10",
+   "name": "Cancel without a change keeps the schedule",
+   "ok": true,
+   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+  },
+  {
+   "step": "10",
+   "name": "the summary reads \"At 09:30, only on Monday\"",
+   "ok": true,
+   "observed": "Schedule settings\nAt 09:30, only on Monday\nDefault\nAdvanced\n"
+  },
+  {
+   "step": "10",
+   "name": "after a reload the cron 30 9 * * 1 is still set",
+   "ok": true,
+   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | 30 9 * * 1 | Last run: | 12/15/26, 3:30 PM | Pipeline: | Show | Flow"
+  },
+  {
+   "step": "10",
+   "name": "the schedule keeps the browser timezone (Asia/Calcutta) and runs at 09:30 local",
+   "ok": false,
+   "observed": "no timezone shown; next run is read in UTC",
+   "defect": "D6"
+  },
+  {
+   "step": "10",
+   "name": "3231/3232/3233 second-viewer part not run: one account, one timezone (PARTLY RUN)",
+   "ok": true,
+   "info": true,
+   "observed": "3231/3232/3233 second-viewer part not run: one account, one timezone (PARTLY RUN)"
+  },
+  {
+   "step": "10",
+   "name": "Information and the schedule card show a last-run time in the local timezone",
+   "ok": true,
+   "observed": "12/15/26, 3:30 PM"
+  },
+  {
+   "step": "11",
+   "name": "schedule removed (HTTP 200)",
+   "ok": true,
+   "info": true,
+   "observed": 200
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D4": "reproduced",
+  "D3": "reproduced",
+  "D5": "reproduced",
+  "D6": "reproduced"
+ },
+ "fixtures": {
+  "QA5-pj12-hookX-12151522": {
+   "kind": "pipeline",
+   "id": "376",
+   "versions": [
+    {
+     "name": "base",
+     "id": "411"
+    }
+   ]
+  },
+  "QA5-pj12-hookY-12151522": {
+   "kind": "pipeline",
+   "id": "377",
+   "versions": [
+    {
+     "name": "base",
+     "id": "412"
+    }
+   ]
+  },
+  "QA5-pj12-hookG-12151522": {
+   "kind": "pipeline",
+   "id": "378",
+   "versions": [
+    {
+     "name": "base",
+     "id": "413"
+    }
+   ]
+  },
+  "QA5-pj12-sched-12151522": {
+   "kind": "pipeline",
+   "id": "379",
+   "versions": [
+    {
+     "name": "base",
+     "id": "414"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-012",
+ "slug": "webhooks-schedules",
+ "n": 12,
+ "title": "Start a pipeline from an external call or on a schedule",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-012-webhooks-schedules.md",
+ "assets": [
+  "UJ-PIPELINE-012-0.png",
+  "UJ-PIPELINE-012-1-error.png",
+  "UJ-PIPELINE-012-1-triggers.png",
+  "UJ-PIPELINE-012-1.png",
+  "UJ-PIPELINE-012-10-error.png",
+  "UJ-PIPELINE-012-10-reload.png",
+  "UJ-PIPELINE-012-10.png",
+  "UJ-PIPELINE-012-11.png",
+  "UJ-PIPELINE-012-2.png",
+  "UJ-PIPELINE-012-3-chats.png",
+  "UJ-PIPELINE-012-3.png",
+  "UJ-PIPELINE-012-4-ghgl-panel.png",
+  "UJ-PIPELINE-012-4.png",
+  "UJ-PIPELINE-012-5.png",
+  "UJ-PIPELINE-012-6-runchat.png",
+  "UJ-PIPELINE-012-6.png",
+  "UJ-PIPELINE-012-7-webhook-chat.png",
+  "UJ-PIPELINE-012-7.png",
+  "UJ-PIPELINE-012-8-invalid.png",
+  "UJ-PIPELINE-012-8-sched-run.png",
+  "UJ-PIPELINE-012-8.png",
+  "UJ-PIPELINE-012-9-info.png",
+  "UJ-PIPELINE-012-9.png",
+  "UJ-PIPELINE-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-0.png",
+  "UJ-PIPELINE-012-1-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1-error.png",
+  "UJ-PIPELINE-012-1-triggers.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1-triggers.png",
+  "UJ-PIPELINE-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1.png",
+  "UJ-PIPELINE-012-10-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10-error.png",
+  "UJ-PIPELINE-012-10-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10-reload.png",
+  "UJ-PIPELINE-012-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10.png",
+  "UJ-PIPELINE-012-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-11.png",
+  "UJ-PIPELINE-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-2.png",
+  "UJ-PIPELINE-012-3-chats.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-3-chats.png",
+  "UJ-PIPELINE-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-3.png",
+  "UJ-PIPELINE-012-4-ghgl-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-4-ghgl-panel.png",
+  "UJ-PIPELINE-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-4.png",
+  "UJ-PIPELINE-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-5.png",
+  "UJ-PIPELINE-012-6-runchat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-6-runchat.png",
+  "UJ-PIPELINE-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-6.png",
+  "UJ-PIPELINE-012-7-webhook-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-7-webhook-chat.png",
+  "UJ-PIPELINE-012-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-7.png",
+  "UJ-PIPELINE-012-8-invalid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-8-invalid.png",
+  "UJ-PIPELINE-012-8-sched-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-8-sched-run.png",
+  "UJ-PIPELINE-012-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-8.png",
+  "UJ-PIPELINE-012-9-info.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-9-info.png",
+  "UJ-PIPELINE-012-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-9.png",
+  "UJ-PIPELINE-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-KNOWN.webm"
+ }
+}

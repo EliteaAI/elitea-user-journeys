@@ -1,0 +1,569 @@
+{
+ "spec": "specs/pipeline/journeys/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.js",
+ "run": "12151519",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "094911",
+   "shot": "evidence/j6-0.png",
+   "ms": 16892
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-1352: HITL node panel offers Entrypoint, Duplicate and Delete; Delete removes an added node",
+   "ok": false,
+   "at": "094928",
+   "shot": "evidence/j6-1.png",
+   "ms": 34292
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-1354 / 1344 / 1345 / 1359: HITL YAML, user message type switch and router mapping",
+   "ok": true,
+   "at": "095002",
+   "shot": "evidence/j6-2.png",
+   "ms": 44827
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-1361 / 2014: edit USER MESSAGE in YAML, Flow shows it, Save and reload keep the HITL configuration",
+   "ok": true,
+   "at": "095047",
+   "shot": "evidence/j6-3.png",
+   "ms": 42432
+  },
+  {
+   "n": "4",
+   "title": "ELITEA-1356: HITL as entry point pauses at once and Approve runs the Approve node",
+   "ok": true,
+   "at": "095130",
+   "shot": "evidence/j6-4.png",
+   "ms": 40235
+  },
+  {
+   "n": "5",
+   "title": "ELITEA-1331: \"{\" in the State Modifier template and the Router condition opens no dropdown",
+   "ok": true,
+   "at": "095210",
+   "shot": "evidence/j6-5.png",
+   "ms": 44572
+  },
+  {
+   "n": "6",
+   "title": "(no ID) Router and Decision fallbacks: no route matches, route to END, no fitting step",
+   "ok": false,
+   "at": "095254",
+   "shot": "evidence/j6-6.png",
+   "ms": 70655
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-1363 / 1367: Swarm agent runs the HITL pipeline, pauses with Approve / Edit / Reject and Approve completes",
+   "ok": false,
+   "at": "095405",
+   "shot": "evidence/j6-7.png",
+   "ms": 106655
+  },
+  {
+   "n": "8",
+   "title": "ELITEA-1364: Swarm agent with two HITL nodes pauses twice and completes",
+   "ok": false,
+   "at": "095552",
+   "shot": "evidence/j6-8.png",
+   "ms": 102183
+  },
+  {
+   "n": "9",
+   "title": "ELITEA-1365: from the Chat page, pick the Swarm agent with # and reach the HITL pause",
+   "ok": false,
+   "at": "095734",
+   "shot": "evidence/j6-9.png",
+   "ms": 107949
+  },
+  {
+   "n": "10",
+   "title": "ELITEA-2443: parent pipeline with an Agent node shares state_1 and state_2 with the child pipeline",
+   "ok": false,
+   "at": "095922",
+   "shot": "evidence/j6-10.png",
+   "ms": 56685
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "panel has the \"Make Entrypoint\" button",
+   "ok": true,
+   "observed": "Make Entrypoint"
+  },
+  {
+   "step": "1",
+   "name": "panel has the \"Duplicate node\" button",
+   "ok": true,
+   "observed": "Duplicate node"
+  },
+  {
+   "step": "1",
+   "name": "panel has the \"Delete node\" button",
+   "ok": true,
+   "observed": "Delete node"
+  },
+  {
+   "step": "1",
+   "name": "Gate is the entrypoint after Make Entrypoint (Start loses the badge)",
+   "ok": true,
+   "observed": [
+    "Gate"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "Duplicate adds one node (Gate_copy)",
+   "ok": true,
+   "observed": [
+    "End",
+    "Start",
+    "Gate",
+    "node_a",
+    "node_c",
+    "Gate_copy"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "Delete removes the added node from the canvas",
+   "ok": false,
+   "observed": [
+    "End",
+    "Start",
+    "Gate",
+    "node_a",
+    "node_c",
+    "Gate_copy"
+   ],
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "YAML has the hitl node with the fstring user_message",
+   "ok": true,
+   "observed": "state: input: type: str hitl_edit: type: str messages: type: list entry_point: Review nodes: - id: Review type: hitl input: [input] user_message: type: fstring value: 'Review: {input}' routes: approve: node_a edit: node_b reject: node_c edit_state_key: hitl_edit - id: node_a type: llm input: [input,"
+  },
+  {
+   "step": "2",
+   "name": "YAML has the three routes",
+   "ok": true,
+   "observed": "state: input: type: str hitl_edit: type: str messages: type: list entry_point: Review nodes: - id: Review type: hitl input: [input] user_message: type: fstring value: 'Review: {input}' routes: approve: node_a edit: node_b reject: node_c edit_state_key: hitl_edit - id: node_a type: llm input: [input, hitl_edit] input_mapping: system: type: fixed value: 'Reply with exactly one line and nothing else:"
+  },
+  {
+   "step": "2",
+   "name": "YAML has edit_state_key: hitl_edit",
+   "ok": true,
+   "observed": "state: input: type: str hitl_edit: type: str messages: type: list entry_point: Review nodes: - id: Review type: hitl input: [input] user_message: type: fstring value: 'Review: {input}' routes: approve: node_a edit: node_b reject: node_c edit_state_key: hitl_edit - id: node_a type: llm input: [input, hitl_edit] input_mapping: system: type: fixed value: 'Reply with exactly one line and nothing else:"
+  },
+  {
+   "step": "2",
+   "name": "USER MESSAGE starts as F-String with the fstring text",
+   "ok": true,
+   "observed": [
+    "Review",
+    "Review: {input}"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "type options are F-String, Variable and Fixed",
+   "ok": true,
+   "observed": [
+    "F-String",
+    "Variable",
+    "Fixed"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "F-String to Fixed keeps the text (dev behaviour)",
+   "ok": true,
+   "observed": [
+    "Review",
+    "Review: {input}"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "Fixed to Variable clears the text (dev behaviour)",
+   "ok": true,
+   "observed": [
+    "Review"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "Variable shows a Value picker (combobox)",
+   "ok": true,
+   "observed": 12
+  },
+  {
+   "step": "2",
+   "name": "route values are the same after collapse and expand",
+   "ok": true,
+   "observed": {
+    "before": [
+     "node_a",
+     "node_a",
+     "node_b",
+     "node_b",
+     "node_c",
+     "node_c"
+    ],
+    "after": [
+     "node_a",
+     "node_a",
+     "node_b",
+     "node_b",
+     "node_c",
+     "node_c"
+    ]
+   }
+  },
+  {
+   "step": "3",
+   "name": "Flow shows \"Please verify\" after the YAML edit",
+   "ok": true,
+   "observed": [
+    "Please verify",
+    "node_a",
+    "node_b",
+    "node_c",
+    "hitl_edit"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "after Save and reload: user message, three routes and edit state key are restored",
+   "ok": true,
+   "observed": [
+    "Please verify",
+    "node_a",
+    "node_b",
+    "node_c",
+    "hitl_edit"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "Input field location (dev: top of the panel; NG: ADVANCED section, minor difference)",
+   "ok": true,
+   "info": true,
+   "observed": 1
+  },
+  {
+   "step": "4",
+   "name": "Review carries the Entrypoint badge",
+   "ok": true,
+   "observed": [
+    "End",
+    "Review/Human-in-the-loop/Entrypoint",
+    "node_a/LLM",
+    "node_b/LLM",
+    "node_c/LLM"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "the run pauses with the review message (the Fixed text saved in step 3) and three buttons",
+   "ok": true,
+   "observed": "Please verify\n\nApprove\nEdit\nReject"
+  },
+  {
+   "step": "4",
+   "name": "Approve runs node_a (marker APPROVE only)",
+   "ok": true,
+   "observed": "Ref: QA5-12151519-APPROVE"
+  },
+  {
+   "step": "5",
+   "name": "State Modifier: \"{\" shows no state-variable dropdown",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "5",
+   "name": "State Modifier: \"{{ project_id }}\" is accepted literally",
+   "ok": true,
+   "observed": "{{ state_2 + 10 }}{{ project_id }}"
+  },
+  {
+   "step": "5",
+   "name": "Router: \"{\" shows no dropdown and is typed literally",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "6",
+   "name": "Router with no matching route goes to the default node (General)",
+   "ok": true,
+   "observed": "Ref: QA5-12151519-GENERAL\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "6",
+   "name": "Router route to END ends the run with no node reply",
+   "ok": true,
+   "observed": "argavi Patel\nhello there\nless than a minute ago\nElitea\nGoal: Respond to the greeting.\n\nPipeline completed.\n\nless than a minute ago\n\nGPT-5.6-Terra\n\nTo completion"
+  },
+  {
+   "step": "6",
+   "name": "dev shows a reply bubble \"END\" for the route to END (NG shows \"Pipeline completed.\")",
+   "ok": false,
+   "observed": "argavi Patel\nhello there\nless than a minute ago\nElitea\nGoal: Respond to the greeting.\n\nPipeline completed.\n\nless than a minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "Decision with no fitting step goes to the default output (General)",
+   "ok": true,
+   "observed": "Ref: QA5-12151519-GENERAL"
+  },
+  {
+   "step": "7",
+   "name": "the Swarm agent turn does not stop with the \"current execution path\" error (#2020)",
+   "ok": false,
+   "observed": "Chats\nQA5-J6-swarm-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "the run pauses at the HITL node with Approve, Edit and Reject",
+   "ok": false,
+   "observed": "Chats\nQA5-J6-swarm-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "the first HITL pause shows Approve and Reject (#2020 stops it on NG)",
+   "ok": false,
+   "observed": "Chats\nQA5-J6-swarm2-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 6001 for 30 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "9",
+   "name": "the # picker lists the Swarm agent",
+   "ok": true,
+   "observed": "Chats\n\nHello, Thota!\n\nWhat can I do for you today?\n\nAGENTS AND PIPELINES\nQA5-J6-swarm-12151504\nAgent\nQA5-J6-swarm-12151519\nAgent\nQA5-J6-swarm-141259\nAgent\n\nGPT-5.6-Terra\n\nTo completion"
+  },
+  {
+   "step": "9",
+   "name": "the Chat page run pauses at the HITL node instead of the \"current execution path\" error",
+   "ok": false,
+   "observed": "Chats\nNew Chat\nThota Bhargavi Patel\n#QA5-J6-swarm-1\n2 minutes ago\nQA5-J6-swarm-12151519\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\nQA5-J6-swarm-12151519\nbase\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "10",
+   "name": "the run is not stopped by the \"current execution path\" error (#2020)",
+   "ok": false,
+   "observed": "Chats\nQA5-J6-parent-12151519\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  },
+  {
+   "step": "10",
+   "name": "parent prints state_1=from-parent and state_2=11 after the child ran",
+   "ok": false,
+   "observed": "Chats\nQA5-J6-parent-12151519\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D2": "reproduced",
+  "D3": "reproduced",
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J6-hitl-12151519": {
+   "kind": "pipeline",
+   "id": "349",
+   "versions": [
+    {
+     "name": "base",
+     "id": "382"
+    }
+   ]
+  },
+  "QA5-J6-notentry-12151519": {
+   "kind": "pipeline",
+   "id": "350",
+   "versions": [
+    {
+     "name": "base",
+     "id": "383"
+    }
+   ]
+  },
+  "QA5-J6-two-12151519": {
+   "kind": "pipeline",
+   "id": "351",
+   "versions": [
+    {
+     "name": "base",
+     "id": "384"
+    }
+   ]
+  },
+  "QA5-J6-nomatch-12151519": {
+   "kind": "pipeline",
+   "id": "352",
+   "versions": [
+    {
+     "name": "base",
+     "id": "385"
+    }
+   ]
+  },
+  "QA5-J6-toend-12151519": {
+   "kind": "pipeline",
+   "id": "353",
+   "versions": [
+    {
+     "name": "base",
+     "id": "386"
+    }
+   ]
+  },
+  "QA5-J6-decnofit-12151519": {
+   "kind": "pipeline",
+   "id": "354",
+   "versions": [
+    {
+     "name": "base",
+     "id": "387"
+    }
+   ]
+  },
+  "QA5-J6-child-12151519": {
+   "kind": "pipeline",
+   "id": "355",
+   "versions": [
+    {
+     "name": "base",
+     "id": "388"
+    }
+   ]
+  },
+  "QA5-J6-parent-12151519": {
+   "kind": "pipeline",
+   "id": "356",
+   "versions": [
+    {
+     "name": "base",
+     "id": "389"
+    }
+   ]
+  },
+  "QA5-J6-swarm-12151519": {
+   "kind": "agent",
+   "id": "357",
+   "versions": [
+    {
+     "name": "base",
+     "id": "390"
+    }
+   ]
+  },
+  "QA5-J6-swarm2-12151519": {
+   "kind": "agent",
+   "id": "358",
+   "versions": [
+    {
+     "name": "base",
+     "id": "391"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "095926",
+   "status": 503,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/94"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": true,
+ "verdict": "KNOWN",
+ "id": "UJ-PIPELINE-006",
+ "slug": "hitl-editor-swarm-subgraph",
+ "n": 6,
+ "title": "Finish the HITL editor cases, Swarm + HITL and subgraph state left from Plan 1",
+ "priority": "2",
+ "area": "pipeline",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-14",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-15T12:45Z"
+ },
+ "journey_doc": "journeys/pipeline/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.md",
+ "assets": [
+  "UJ-PIPELINE-006-0.png",
+  "UJ-PIPELINE-006-1-after-delete.png",
+  "UJ-PIPELINE-006-1.png",
+  "UJ-PIPELINE-006-10-parent.png",
+  "UJ-PIPELINE-006-10.png",
+  "UJ-PIPELINE-006-2-variable.png",
+  "UJ-PIPELINE-006-2.png",
+  "UJ-PIPELINE-006-3-reloaded.png",
+  "UJ-PIPELINE-006-3.png",
+  "UJ-PIPELINE-006-4.png",
+  "UJ-PIPELINE-006-5-router.png",
+  "UJ-PIPELINE-006-5-state-modifier.png",
+  "UJ-PIPELINE-006-5.png",
+  "UJ-PIPELINE-006-6-decnofit.png",
+  "UJ-PIPELINE-006-6-nomatch.png",
+  "UJ-PIPELINE-006-6-toend.png",
+  "UJ-PIPELINE-006-6.png",
+  "UJ-PIPELINE-006-7-swarm.png",
+  "UJ-PIPELINE-006-7.png",
+  "UJ-PIPELINE-006-8-swarm2.png",
+  "UJ-PIPELINE-006-8.png",
+  "UJ-PIPELINE-006-9-chat.png",
+  "UJ-PIPELINE-006-9.png",
+  "UJ-PIPELINE-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-PIPELINE-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-0.png",
+  "UJ-PIPELINE-006-1-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-1-after-delete.png",
+  "UJ-PIPELINE-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-1.png",
+  "UJ-PIPELINE-006-10-parent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-10-parent.png",
+  "UJ-PIPELINE-006-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-10.png",
+  "UJ-PIPELINE-006-2-variable.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-2-variable.png",
+  "UJ-PIPELINE-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-2.png",
+  "UJ-PIPELINE-006-3-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3-reloaded.png",
+  "UJ-PIPELINE-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-3.png",
+  "UJ-PIPELINE-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-4.png",
+  "UJ-PIPELINE-006-5-router.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-5-router.png",
+  "UJ-PIPELINE-006-5-state-modifier.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-5-state-modifier.png",
+  "UJ-PIPELINE-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-5.png",
+  "UJ-PIPELINE-006-6-decnofit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-6-decnofit.png",
+  "UJ-PIPELINE-006-6-nomatch.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-6-nomatch.png",
+  "UJ-PIPELINE-006-6-toend.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-6-toend.png",
+  "UJ-PIPELINE-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-6.png",
+  "UJ-PIPELINE-006-7-swarm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-7-swarm.png",
+  "UJ-PIPELINE-006-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-7.png",
+  "UJ-PIPELINE-006-8-swarm2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-8-swarm2.png",
+  "UJ-PIPELINE-006-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-8.png",
+  "UJ-PIPELINE-006-9-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-9-chat.png",
+  "UJ-PIPELINE-006-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-9.png",
+  "UJ-PIPELINE-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-006-KNOWN.webm"
+ }
+}
