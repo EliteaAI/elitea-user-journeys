@@ -5,15 +5,16 @@ One file per journey (`UJ-MCP-NNN-<slug>.md`). Priority 1 = highest. Old app = t
 | ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
 |---|---|---|---|---|---|---|---|---|---|
 | [UJ-MCP-001](UJ-MCP-001-connect-remote-mcp.md) | Connect a remote MCP server and load its tools | 1 | WORKS | KNOWN | 2026-12-16 07:25 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-001-connect-remote-mcp.js) | [evidence](../../evidence/mcp/UJ-MCP-001.md) | [history](../../history/mcp/UJ-MCP-001.md) | — |
+| [UJ-MCP-002](UJ-MCP-002-prove-tool-test-settings.md) | Prove a tool in Test settings | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-16 07:37 UTC · factory · round | [spec](../../specs/mcp/journeys/UJ-MCP-002-prove-tool-test-settings.js) | [evidence](../../evidence/mcp/UJ-MCP-002.md) | [history](../../history/mcp/UJ-MCP-002.md) | — |
 
 ## Why these journeys (round 2026-12-15, factory)
 
-Plan approved on issue #159 (7 journeys, one per session). Env: https://demo.elitea.ai. Built so far: J1.
+Plan approved on issue #159 (7 journeys, one per session). Env: https://demo.elitea.ai. Built so far: J1, J2.
 
 | # | ID | Journey | Priority | Status |
 |---|---|---|---|---|
 | J1 | UJ-MCP-001 | Connect a remote MCP server and load its tools | 1 | built |
-| J2 | UJ-MCP-002 | Prove a tool in Test settings | 1 | planned |
+| J2 | UJ-MCP-002 | Prove a tool in Test settings | 1 | built |
 | J3 | UJ-MCP-003 | Configure every field and get validation on missing input | 2 | planned |
 | J4 | UJ-MCP-004 | Edit a remote MCP and discard changes | 1 | planned |
 | J5 | UJ-MCP-005 | Recover from an unreachable server | 2 | planned |
