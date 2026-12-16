@@ -1,57 +1,56 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js",
- "run": "12071144",
+ "run": "12161603",
  "base": "https://demo.elitea.ai",
- "project": "35",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed the bucket and open it",
    "ok": true,
-   "at": "084409",
-   "shot": "evidence/j18-0.png",
-   "ms": 7305
+   "at": "130310",
+   "shot": "evidence/UJ-ARTIFACT-018-0.png",
+   "ms": 7190
   },
   {
    "n": "1",
    "title": "Cancel in the upload dialog uploads nothing",
    "ok": true,
-   "at": "084416",
-   "shot": "evidence/j18-1.png",
-   "ms": 9375
+   "at": "130318",
+   "shot": "evidence/UJ-ARTIFACT-018-1.png",
+   "ms": 9340
   },
   {
    "n": "2",
    "title": "Closing the duplicate dialog with X uploads nothing",
-   "ok": false,
-   "at": "084425",
-   "shot": "evidence/j18-2.png",
-   "ms": 13054
+   "ok": true,
+   "at": "130327",
+   "shot": "evidence/UJ-ARTIFACT-018-2.png",
+   "ms": 12988
   },
   {
    "n": "3",
    "title": "Cancel in the duplicate dialog stops the whole upload",
    "ok": true,
-   "at": "084438",
-   "shot": "evidence/j18-3.png",
-   "ms": 10245
+   "at": "130340",
+   "shot": "evidence/UJ-ARTIFACT-018-3.png",
+   "ms": 10190
   },
   {
    "n": "4",
    "title": "Skip uploads only the new file and leaves the original",
    "ok": true,
-   "at": "084449",
-   "shot": "evidence/j18-4.png",
-   "ms": 10713
+   "at": "130350",
+   "shot": "evidence/UJ-ARTIFACT-018-4.png",
+   "ms": 11185
   },
   {
    "n": "5",
    "title": "Keep both stores a copy next to the original",
    "ok": true,
-   "at": "084459",
-   "shot": "evidence/j18-5.png",
-   "ms": 13996
+   "at": "130401",
+   "shot": "evidence/UJ-ARTIFACT-018-5.png",
+   "ms": 13918
   }
  ],
  "checks": [
@@ -94,8 +93,8 @@
   {
    "step": "2",
    "name": "the dialog has a close (X) control",
-   "ok": false,
-   "observed": "no X in the dialog",
+   "ok": true,
+   "observed": "Close",
    "defect": "D12"
   },
   {
@@ -179,7 +178,7 @@
   }
  ],
  "defects": {
-  "D12": "reproduced"
+  "D12": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -187,7 +186,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-018",
  "slug": "upload-conflicts",
  "n": 18,
@@ -196,15 +195,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "?",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-07T08:58Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
   "UJ-ARTIFACT-018-0-bucket.png",
   "UJ-ARTIFACT-018-0.png",
@@ -218,8 +219,7 @@
   "UJ-ARTIFACT-018-4-original-kept.png",
   "UJ-ARTIFACT-018-4.png",
   "UJ-ARTIFACT-018-5-keep-both.png",
-  "UJ-ARTIFACT-018-5.png",
-  "UJ-ARTIFACT-018-KNOWN.webm"
+  "UJ-ARTIFACT-018-5.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-018-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-0-bucket.png",
@@ -234,7 +234,6 @@
   "UJ-ARTIFACT-018-4-original-kept.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-4-original-kept.png",
   "UJ-ARTIFACT-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-4.png",
   "UJ-ARTIFACT-018-5-keep-both.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-5-keep-both.png",
-  "UJ-ARTIFACT-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-5.png",
-  "UJ-ARTIFACT-018-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-KNOWN.webm"
+  "UJ-ARTIFACT-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-5.png"
  }
 }

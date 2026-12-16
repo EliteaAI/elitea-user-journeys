@@ -1,41 +1,40 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js",
- "run": "12071334",
+ "run": "12161552",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed an empty bucket, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "103412",
+   "at": "125229",
    "shot": "evidence/UJ-ARTIFACT-014-0.png",
-   "ms": 8955
+   "ms": 7929
   },
   {
    "n": "1",
    "title": "The agent creates a markdown file in chat",
-   "ok": true,
-   "at": "103421",
+   "ok": false,
+   "at": "125237",
    "shot": "evidence/UJ-ARTIFACT-014-1.png",
-   "ms": 22029
+   "ms": 200672
   },
   {
    "n": "2",
    "title": "The chat shows the created file as a file item with the file name",
    "ok": false,
-   "at": "103443",
+   "at": "125558",
    "shot": "evidence/UJ-ARTIFACT-014-2.png",
-   "ms": 11398
+   "ms": 11350
   },
   {
    "n": "3",
    "title": "View/Edit on the file item opens the file in the canvas",
    "ok": false,
-   "at": "103455",
+   "at": "125609",
    "shot": "evidence/UJ-ARTIFACT-014-3.png",
-   "ms": 6275
+   "ms": 6272
   }
  ],
  "checks": [
@@ -48,14 +47,14 @@
   {
    "step": "1",
    "name": "the reply names the file",
-   "ok": true,
-   "observed": "Created qa5-note.md."
+   "ok": false,
+   "observed": "no reply"
   },
   {
    "step": "1",
    "name": "the file is in the bucket with the requested content",
-   "ok": true,
-   "observed": "# QA5 note\nRef: ART-12071334"
+   "ok": false,
+   "observed": "null"
   },
   {
    "step": "2",
@@ -81,7 +80,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-ARTIFACT-014",
  "slug": "chat-output",
  "n": 14,
@@ -92,31 +91,27 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-014-chat-output.md",
  "published": {
-  "date": "2026-12-07",
+  "date": "2026-12-16",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-07-1044-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-07T10:44Z",
-  "reason": "retest",
-  "note": "re-run after the spec fixes of PR 20: known defects tagged (D7-D11), duplicate steps removed"
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
  },
  "assets": [
   "UJ-ARTIFACT-014-0.png",
-  "UJ-ARTIFACT-014-1-reply.png",
   "UJ-ARTIFACT-014-1.png",
   "UJ-ARTIFACT-014-2-chat.png",
   "UJ-ARTIFACT-014-2.png",
-  "UJ-ARTIFACT-014-3.png",
-  "UJ-ARTIFACT-014-KNOWN.webm"
+  "UJ-ARTIFACT-014-3.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-0.png",
-  "UJ-ARTIFACT-014-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1-reply.png",
   "UJ-ARTIFACT-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1.png",
   "UJ-ARTIFACT-014-2-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-2-chat.png",
   "UJ-ARTIFACT-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-2.png",
-  "UJ-ARTIFACT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-3.png",
-  "UJ-ARTIFACT-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-KNOWN.webm"
+  "UJ-ARTIFACT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-3.png"
  }
 }

@@ -1,87 +1,26 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-016-confluence-attach.js",
- "run": "12041226",
+ "run": "12161602",
  "base": "https://demo.elitea.ai",
- "project": "35",
- "ok": true,
- "steps": [
-  {
-   "n": "0",
-   "title": "Seed a bucket with a text file, a Confluence toolkit and an agent (API)",
-   "ok": true,
-   "at": "092605",
-   "shot": "evidence/j16-0.png",
-   "ms": 9105
-  },
-  {
-   "n": "1",
-   "title": "The agent attaches the stored file to the Confluence page",
-   "ok": true,
-   "at": "092614",
-   "shot": "evidence/j16-1.png",
-   "ms": 45807
-  },
-  {
-   "n": "2",
-   "title": "The page lists the file as an attachment",
-   "ok": true,
-   "at": "092659",
-   "shot": "evidence/j16-2.png",
-   "ms": 46541
-  }
- ],
+ "ok": false,
+ "steps": [],
  "checks": [
   {
-   "step": "0",
-   "name": "bucket, file, Confluence toolkit and agent exist",
-   "ok": true,
-   "observed": "200,201,201,201,201"
-  },
-  {
-   "step": "1",
-   "name": "the agent answers",
-   "ok": true,
-   "observed": "File 'qa5-conf-12041226.txt' uploaded and added to page 3024971670 as file. View at: <link to the Confluence page>"
-  },
-  {
-   "step": "1",
-   "name": "the reply reports the file as added",
-   "ok": true,
-   "observed": "File 'qa5-conf-12041226.txt' uploaded and added to page 3024971670 as file. View at: <link to the Confluence page>"
-  },
-  {
-   "step": "2",
-   "name": "the reply lists the file name",
-   "ok": true,
-   "observed": "qa5-conf-12041226.txt"
-  },
-  {
-   "step": "2",
-   "name": "left on the Confluence page",
-   "ok": true,
-   "info": true,
-   "observed": "attachment qa5-conf-12041226.txt on page 3024971670: delete it by hand"
+   "step": null,
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "TypeError: Cannot read properties of undefined (reading 'CRED')"
   }
  ],
  "defects": {},
  "fixtures": {},
  "watched": {},
  "server_errors": [],
- "req_failed": [
-  {
-   "at": "092701",
-   "err": "net::ERR_NETWORK_CHANGED",
-   "url": "/api/v2/events/prompt_lib/35"
-  },
-  {
-   "at": "092701",
-   "err": "net::ERR_NETWORK_CHANGED",
-   "url": "/api/v2/notifications/events/prompt_lib/35"
-  }
- ],
+ "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "PASS",
+ "error": "TypeError: Cannot read properties of undefined (reading 'CRED')\n    at evalmachine.<anonymous>:390:28\n    at evalmachine.<anonymous>:3:26\n    at evalmachine.<anonymous>:8:3\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70188:51\n    at waitForCompletion (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:66316:21)\n    at <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67488:50\n    at _Tab._raceAgainstModalStates (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67481:38)\n    at _Tab.waitForCompletion (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67488:20)",
+ "verdict": "FAIL",
  "id": "UJ-ARTIFACT-016",
  "slug": "confluence-attach",
  "n": 16,
@@ -90,27 +29,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-04T11:41Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-016-confluence-attach.md",
- "assets": [
-  "UJ-ARTIFACT-016-0.png",
-  "UJ-ARTIFACT-016-1-reply.png",
-  "UJ-ARTIFACT-016-1.png",
-  "UJ-ARTIFACT-016-2-reply.png",
-  "UJ-ARTIFACT-016-2.png"
- ],
- "asset_urls": {
-  "UJ-ARTIFACT-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-0.png",
-  "UJ-ARTIFACT-016-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1-reply.png",
-  "UJ-ARTIFACT-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1.png",
-  "UJ-ARTIFACT-016-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-2-reply.png",
-  "UJ-ARTIFACT-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-2.png"
- }
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
+ "assets": [],
+ "asset_urls": {}
 }

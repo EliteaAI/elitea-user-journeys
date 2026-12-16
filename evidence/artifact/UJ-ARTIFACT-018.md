@@ -1,12 +1,10 @@
 # UJ-ARTIFACT-018 — Resolve upload conflicts (cancel, close, Skip, Keep both): latest run
 
-**KNOWN** · run `12071144` · published 2026-12-07 08:58 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **?** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12161603` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **?** · old app **WORKS** · priority 1
 
-Journey: [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) · spec: [UJ-ARTIFACT-018-upload-conflicts.js](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-018.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-018](../../journeys/artifact/UJ-ARTIFACT-018-upload-conflicts.md) · spec: [UJ-ARTIFACT-018-upload-conflicts.js](../../specs/artifact/journeys/UJ-ARTIFACT-018-upload-conflicts.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-018.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
-🎬 **Video of the whole run:** [UJ-ARTIFACT-018-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-KNOWN.webm) (download; GitHub doesn't play release videos inline)
-
-Known defects: **D12** reproduced
+Known defects: **D12** not reproduced
 
 ## Step 0 ✔ Seed the bucket and open it
 
@@ -25,10 +23,10 @@ Known defects: **D12** reproduced
 ![UJ-ARTIFACT-018-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-1.png)
 ![UJ-ARTIFACT-018-1-upload-dialog.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-018-1-upload-dialog.png)
 
-## Step 2 ✘ Closing the duplicate dialog with X uploads nothing
+## Step 2 ✔ Closing the duplicate dialog with X uploads nothing
 
 - ✔ only the colliding file is listed → "qa5-a.txt"
-- ✘ the dialog has a close (X) control `[D12]` → "no X in the dialog"
+- ✔ the dialog has a close (X) control `[D12]` → "Close"
 - ✔ the dialog is closed → "0"
 - ✔ qa5-new.txt was not uploaded → "qa5-new.txt"
 - ✔ still one qa5-a.txt row → "1"

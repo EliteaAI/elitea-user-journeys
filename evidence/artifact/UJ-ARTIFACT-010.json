@@ -1,73 +1,72 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js",
- "run": "12031152",
+ "run": "12161543",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with 12 files and a folder, and an empty bucket (API)",
    "ok": true,
-   "at": "085259",
-   "shot": "evidence/j10-0.png",
-   "ms": 9649
+   "at": "124333",
+   "shot": "evidence/UJ-ARTIFACT-010-0.png",
+   "ms": 9648
   },
   {
    "n": "1",
    "title": "Open the big bucket: the first page shows 10 of 13 rows",
    "ok": true,
-   "at": "085308",
-   "shot": "evidence/j10-1.png",
-   "ms": 9786
+   "at": "124343",
+   "shot": "evidence/UJ-ARTIFACT-010-1.png",
+   "ms": 9711
   },
   {
    "n": "2",
    "title": "Go to the next page and back",
    "ok": true,
-   "at": "085318",
-   "shot": "evidence/j10-2.png",
-   "ms": 6294
+   "at": "124352",
+   "shot": "evidence/UJ-ARTIFACT-010-2.png",
+   "ms": 7771
   },
   {
    "n": "3",
    "title": "Show more rows per page",
    "ok": true,
-   "at": "085325",
-   "shot": "evidence/j10-3.png",
-   "ms": 4883
+   "at": "124400",
+   "shot": "evidence/UJ-ARTIFACT-010-3.png",
+   "ms": 6389
   },
   {
    "n": "4",
    "title": "Search inside the bucket",
    "ok": true,
-   "at": "085329",
-   "shot": "evidence/j10-4.png",
-   "ms": 6265
+   "at": "124407",
+   "shot": "evidence/UJ-ARTIFACT-010-4.png",
+   "ms": 8560
   },
   {
    "n": "5",
    "title": "Search the bucket list",
    "ok": true,
-   "at": "085336",
-   "shot": "evidence/j10-5.png",
-   "ms": 4783
+   "at": "124415",
+   "shot": "evidence/UJ-ARTIFACT-010-5.png",
+   "ms": 7158
   },
   {
    "n": "6",
    "title": "Open the empty bucket",
    "ok": true,
-   "at": "085340",
-   "shot": "evidence/j10-6.png",
-   "ms": 5547
+   "at": "124422",
+   "shot": "evidence/UJ-ARTIFACT-010-6.png",
+   "ms": 5473
   },
   {
    "n": "7",
    "title": "Open a folder, a file and a missing bucket straight from a link",
    "ok": true,
-   "at": "085346",
-   "shot": "evidence/j10-7.png",
-   "ms": 12881
+   "at": "124428",
+   "shot": "evidence/UJ-ARTIFACT-010-7.png",
+   "ms": 12806
   }
  ],
  "checks": [
@@ -153,7 +152,7 @@
    "step": "5",
    "name": "the list narrows to the one matching bucket",
    "ok": true,
-   "observed": "qa5-empty-12031152"
+   "observed": "qa5-empty-12161543"
   },
   {
    "step": "5",
@@ -202,15 +201,17 @@
  "area": "artifact",
  "old_status": "DIFFERS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-03T09:07Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-010-find-fast.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
   "UJ-ARTIFACT-010-0.png",
   "UJ-ARTIFACT-010-1.png",

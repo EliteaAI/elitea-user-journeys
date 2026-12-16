@@ -1,89 +1,88 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12141210",
+ "run": "12161606",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
    "ok": true,
-   "at": "091004",
+   "at": "130652",
    "shot": "evidence/UJ-ARTIFACT-021-0.png",
-   "ms": 24620
+   "ms": 25380
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
-   "ok": false,
-   "at": "091028",
+   "ok": true,
+   "at": "130717",
    "shot": "evidence/UJ-ARTIFACT-021-1.png",
-   "ms": 48173
+   "ms": 48087
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "091117",
+   "at": "130805",
    "shot": "evidence/UJ-ARTIFACT-021-2.png",
-   "ms": 25020
+   "ms": 24927
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
-   "ok": false,
-   "at": "091142",
+   "ok": true,
+   "at": "130830",
    "shot": "evidence/UJ-ARTIFACT-021-3.png",
-   "ms": 25132
+   "ms": 24970
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
-   "ok": false,
-   "at": "091207",
+   "ok": true,
+   "at": "130855",
    "shot": "evidence/UJ-ARTIFACT-021-4.png",
-   "ms": 338750
+   "ms": 336956
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
-   "ok": false,
-   "at": "091745",
+   "ok": true,
+   "at": "131432",
    "shot": "evidence/UJ-ARTIFACT-021-5.png",
-   "ms": 13367
+   "ms": 13363
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "091759",
+   "at": "131445",
    "shot": "evidence/UJ-ARTIFACT-021-6.png",
-   "ms": 129349
+   "ms": 128840
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "092008",
+   "at": "131654",
    "shot": "evidence/UJ-ARTIFACT-021-7.png",
-   "ms": 25115
+   "ms": 24944
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
-   "ok": false,
-   "at": "092033",
+   "ok": true,
+   "at": "131719",
    "shot": "evidence/UJ-ARTIFACT-021-8.png",
-   "ms": 67046
+   "ms": 66991
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "092140",
+   "at": "131826",
    "shot": "evidence/UJ-ARTIFACT-021-9.png",
-   "ms": 53445
+   "ms": 53283
   }
  ],
  "checks": [
@@ -182,13 +181,13 @@
    "name": "README observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
   },
   {
    "step": "1",
    "name": "README: a rendered view with two modes",
-   "ok": false,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
    "defect": "D17"
   },
   {
@@ -240,13 +239,13 @@
    "name": "a.mmd observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":true,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
   },
   {
    "step": "3",
    "name": "a.mmd: a drawn diagram",
-   "ok": false,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":true,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
    "defect": "D4"
   },
   {
@@ -260,13 +259,13 @@
    "name": "a.mermaid observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":true,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
   },
   {
    "step": "3",
    "name": "a.mermaid: a drawn diagram",
-   "ok": false,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":true,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
    "defect": "D4"
   },
   {
@@ -709,8 +708,8 @@
   {
    "step": "4",
    "name": ".gitignore: the Type column says \"Git Ignore\"",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "Git Ignore",
    "defect": "D18"
   },
   {
@@ -729,8 +728,8 @@
   {
    "step": "4",
    "name": ".env: the Type column says \"Environment\"",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "Environment",
    "defect": "D18"
   },
   {
@@ -749,8 +748,8 @@
   {
    "step": "4",
    "name": ".dockerignore: the Type column says \"Docker Ignore\"",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "Docker Ignore",
    "defect": "D18"
   },
   {
@@ -769,8 +768,8 @@
   {
    "step": "4",
    "name": ".editorconfig: the Type column says \"Editor Config\"",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "Editor Config",
    "defect": "D18"
   },
   {
@@ -789,8 +788,8 @@
   {
    "step": "4",
    "name": ".npmrc: the Type column says \"NPM Config\"",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "NPM Config",
    "defect": "D18"
   },
   {
@@ -836,13 +835,13 @@
    "name": "a.html observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}"
   },
   {
    "step": "5",
    "name": "a.html: a rendered view with two modes",
-   "ok": false,
-   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":true,\"modes\":[],\"markers\":[]}",
+   "ok": true,
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[\"Code\",\"Rendered\"],\"markers\":[]}",
    "defect": "D1"
   },
   {
@@ -1065,13 +1064,13 @@
    "name": "a.docx observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
   },
   {
    "step": "7",
    "name": "a.docx: the text of the document",
    "ok": false,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
    "defect": "D16"
   },
   {
@@ -1085,13 +1084,13 @@
    "name": "a.doc observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
   },
   {
    "step": "7",
    "name": "a.doc: the text of the document",
    "ok": false,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
    "defect": "D16"
   },
   {
@@ -1103,8 +1102,8 @@
   {
    "step": "8",
    "name": "a.xlsx: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1122,8 +1121,8 @@
   {
    "step": "8",
    "name": "a.zip: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1141,8 +1140,8 @@
   {
    "step": "8",
    "name": "a.tar: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1160,8 +1159,8 @@
   {
    "step": "8",
    "name": "a.gz: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1179,8 +1178,8 @@
   {
    "step": "8",
    "name": "a.rar: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1198,8 +1197,8 @@
   {
    "step": "8",
    "name": "a.7z: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1217,8 +1216,8 @@
   {
    "step": "8",
    "name": "a.mp3: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1236,8 +1235,8 @@
   {
    "step": "8",
    "name": "a.mp4: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1255,8 +1254,8 @@
   {
    "step": "8",
    "name": "a.pptx: no preview icon in the row",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1292,8 +1291,8 @@
   {
    "step": "9",
    "name": "big.txt: a file over 2 MB has no preview icon",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1311,8 +1310,8 @@
   {
    "step": "9",
    "name": "big.csv: a file over 2 MB has no preview icon",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1330,8 +1329,8 @@
   {
    "step": "9",
    "name": "big.md: a file over 2 MB has no preview icon",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1349,8 +1348,8 @@
   {
    "step": "9",
    "name": "big.png: a file over 2 MB has no preview icon",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1368,8 +1367,8 @@
   {
    "step": "9",
    "name": "big.pdf: a file over 2 MB has no preview icon",
-   "ok": false,
-   "observed": "the row has a preview icon",
+   "ok": true,
+   "observed": "no preview icon",
    "defect": "D15"
   },
   {
@@ -1389,24 +1388,24 @@
    "name": "big.docx observed",
    "ok": true,
    "info": true,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}"
   },
   {
    "step": "9",
    "name": "big.docx: a Word document over 2 MB still shows its text (the size limit does not apply)",
    "ok": false,
-   "observed": "{\"unavailable\":\"Preview unavailable\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
+   "observed": "{\"unavailable\":\"\",\"images\":0,\"canvas\":0,\"pdfIndicator\":false,\"columnHeaders\":0,\"diagram\":false,\"editor\":false,\"modes\":[],\"markers\":[]}",
    "defect": "D16"
   }
  ],
  "defects": {
   "D7": "not reproduced",
-  "D17": "reproduced",
-  "D4": "reproduced",
-  "D18": "reproduced",
-  "D1": "reproduced",
+  "D17": "not reproduced",
+  "D4": "not reproduced",
+  "D18": "not reproduced",
+  "D1": "not reproduced",
   "D16": "reproduced",
-  "D15": "reproduced"
+  "D15": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -1425,14 +1424,14 @@
  "report_verdict": "KNOWN (D4, D7, D15, D16, D17, D18)",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
  "published": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-15-0611-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-15T06:11Z",
+  "at": "2026-12-16T15:14Z",
   "reason": "regression",
-  "note": "Cloudflare WAF no longer refuses HTML tags, PNGs or <script> bodies on demo (2026-12-14)"
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
  },
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",
@@ -1448,7 +1447,6 @@
   "UJ-ARTIFACT-021-9-big.png",
   "UJ-ARTIFACT-021-9-empty.png",
   "UJ-ARTIFACT-021-9.png",
-  "UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png",
   "UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png",
@@ -1515,7 +1513,6 @@
   "UJ-ARTIFACT-021-9-big.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-big.png",
   "UJ-ARTIFACT-021-9-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-empty.png",
   "UJ-ARTIFACT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9.png",
-  "UJ-ARTIFACT-021-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Dockerfile.png",
   "UJ-ARTIFACT-021-g-LICENSE.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Makefile.png",

@@ -6,4 +6,5 @@ Journey: [UJ-ARTIFACT-012](../../journeys/artifact/UJ-ARTIFACT-012-upload-hygien
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 15:14 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12161546` | Corresponds to Old app | PARTIAL | — | [report](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
 | 2026-12-03 10:36 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12031305` | KNOWN | PARTIAL | D6 | [report](../../reports/artifact/2026-12-02-dzianisslava.md) |
