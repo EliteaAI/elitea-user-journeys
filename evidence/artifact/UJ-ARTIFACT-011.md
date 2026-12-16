@@ -1,10 +1,8 @@
 # UJ-ARTIFACT-011 — Keep storage tidy with retention: latest run
 
-**Corresponds to Old app** · run `12031227` · published 2026-12-03 09:35 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
+**Corresponds to Old app** · run `12161544` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
-
-🎬 **Video of the whole run:** [UJ-ARTIFACT-011-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-PASS.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Seed a bucket with a 10 day retention (API)
 
@@ -60,8 +58,8 @@ Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md)
 
 ## Step 7 ✔ Editing the retention of a pinned bucket keeps it pinned
 
-- ✔ the bucket is pinned (Unpin is offered) → "Unpin qa5-ret-12031227"
-- ✔ the bucket is still pinned → "Unpin qa5-ret-12031227"
+- ✔ the bucket is pinned (Unpin is offered) → "Unpin qa5-ret-12161544"
+- ✔ the bucket is still pinned → "Unpin qa5-ret-12161544"
 - ✔ the pinned bucket now says 30 days → "Retention Policy: 30 days"
 
 ![UJ-ARTIFACT-011-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7.png)

@@ -1,73 +1,72 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-011-retention.js",
- "run": "12031227",
+ "run": "12161544",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with a 10 day retention (API)",
    "ok": true,
-   "at": "092723",
-   "shot": "evidence/j11-0.png",
-   "ms": 7567
+   "at": "124452",
+   "shot": "evidence/UJ-ARTIFACT-011-0.png",
+   "ms": 7603
   },
   {
    "n": "1",
    "title": "Bucket info shows the retention policy",
    "ok": true,
-   "at": "092731",
-   "shot": "evidence/j11-1.png",
-   "ms": 9062
+   "at": "124500",
+   "shot": "evidence/UJ-ARTIFACT-011-1.png",
+   "ms": 9089
   },
   {
    "n": "2",
    "title": "Edit: the name is read-only and a zero retention is refused",
    "ok": true,
-   "at": "092740",
-   "shot": "evidence/j11-2.png",
-   "ms": 9217
+   "at": "124509",
+   "shot": "evidence/UJ-ARTIFACT-011-2.png",
+   "ms": 9197
   },
   {
    "n": "3",
    "title": "Cancel keeps the old retention",
    "ok": true,
-   "at": "092749",
-   "shot": "evidence/j11-3.png",
-   "ms": 10816
+   "at": "124518",
+   "shot": "evidence/UJ-ARTIFACT-011-3.png",
+   "ms": 10765
   },
   {
    "n": "4",
    "title": "Save a new retention",
    "ok": true,
-   "at": "092800",
-   "shot": "evidence/j11-4.png",
-   "ms": 12216
+   "at": "124529",
+   "shot": "evidence/UJ-ARTIFACT-011-4.png",
+   "ms": 12169
   },
   {
    "n": "5",
    "title": "Create a bucket with a retention in the form",
    "ok": true,
-   "at": "092812",
-   "shot": "evidence/j11-5.png",
-   "ms": 14703
+   "at": "124541",
+   "shot": "evidence/UJ-ARTIFACT-011-5.png",
+   "ms": 13669
   },
   {
    "n": "6",
    "title": "A bucket without retention says \"No expiration\"",
    "ok": true,
-   "at": "092827",
-   "shot": "evidence/j11-6.png",
-   "ms": 13787
+   "at": "124555",
+   "shot": "evidence/UJ-ARTIFACT-011-6.png",
+   "ms": 12913
   },
   {
    "n": "7",
    "title": "Editing the retention of a pinned bucket keeps it pinned",
    "ok": true,
-   "at": "092841",
-   "shot": "evidence/j11-7.png",
-   "ms": 18896
+   "at": "124608",
+   "shot": "evidence/UJ-ARTIFACT-011-7.png",
+   "ms": 18851
   }
  ],
  "checks": [
@@ -148,13 +147,13 @@
    "step": "7",
    "name": "the bucket is pinned (Unpin is offered)",
    "ok": true,
-   "observed": "Unpin qa5-ret-12031227"
+   "observed": "Unpin qa5-ret-12161544"
   },
   {
    "step": "7",
    "name": "the bucket is still pinned",
    "ok": true,
-   "observed": "Unpin qa5-ret-12031227"
+   "observed": "Unpin qa5-ret-12161544"
   },
   {
    "step": "7",
@@ -179,15 +178,17 @@
  "area": "artifact",
  "old_status": "DIFFERS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-03T09:35Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-011-retention.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
   "UJ-ARTIFACT-011-0.png",
   "UJ-ARTIFACT-011-1-info.png",
@@ -202,8 +203,7 @@
   "UJ-ARTIFACT-011-6-none.png",
   "UJ-ARTIFACT-011-6.png",
   "UJ-ARTIFACT-011-7-pinned.png",
-  "UJ-ARTIFACT-011-7.png",
-  "UJ-ARTIFACT-011-PASS.webm"
+  "UJ-ARTIFACT-011-7.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-0.png",
@@ -219,7 +219,6 @@
   "UJ-ARTIFACT-011-6-none.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-6-none.png",
   "UJ-ARTIFACT-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-6.png",
   "UJ-ARTIFACT-011-7-pinned.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7-pinned.png",
-  "UJ-ARTIFACT-011-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7.png",
-  "UJ-ARTIFACT-011-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-PASS.webm"
+  "UJ-ARTIFACT-011-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7.png"
  }
 }
