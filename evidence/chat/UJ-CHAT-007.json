@@ -1,52 +1,52 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-007-organise-chats.js",
- "run": "12141415",
+ "run": "12161644",
  "base": "https://demo.elitea.ai",
- "project": "21",
- "ok": false,
+ "project": "19",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Setup: chats A–E and a toolkit over the API; an older chat as the search target",
    "ok": true,
-   "at": "101556",
+   "at": "124406",
    "loc": [
     "rail",
     "group",
     "groupLi"
    ],
-   "shot": "evidence/j7-0.png",
-   "ms": 12504
+   "shot": "evidence/UJ-CHAT-007-0.png",
+   "ms": 11305
   },
   {
    "n": "1",
    "title": "The Chats list: date groups, and Show more loads the rest of a long group",
    "ok": true,
-   "at": "101608",
+   "at": "124417",
    "loc": [
     "group",
     "groupLi"
    ],
-   "shot": "evidence/j7-1.png",
-   "ms": 6774
+   "shot": "evidence/UJ-CHAT-007-1.png",
+   "ms": 6562
   },
   {
    "n": "2",
    "title": "Search finds an older chat that is not on screen; clearing brings the list back",
    "ok": true,
-   "at": "101615",
+   "at": "124424",
    "loc": [
     "searchInput",
     "searchBtn"
    ],
-   "shot": "evidence/j7-2.png",
-   "ms": 14187
+   "shot": "evidence/UJ-CHAT-007-2.png",
+   "ms": 13808
   },
   {
    "n": "3",
    "title": "Pin chat A: shown once, in Pinned only; the menu offers Unpin",
    "ok": true,
-   "at": "101629",
+   "at": "124438",
    "loc": [
     "rowAny",
     "rowMore",
@@ -54,14 +54,14 @@
     "group",
     "groupLi"
    ],
-   "shot": "evidence/j7-3.png",
-   "ms": 15562
+   "shot": "evidence/UJ-CHAT-007-3.png",
+   "ms": 15200
   },
   {
    "n": "4",
    "title": "Reload keeps A pinned once; Unpin returns it to Today",
    "ok": true,
-   "at": "101645",
+   "at": "124453",
    "loc": [
     "rail",
     "group",
@@ -70,14 +70,14 @@
     "rowMore",
     "menuItem"
    ],
-   "shot": "evidence/j7-4.png",
-   "ms": 15735
+   "shot": "evidence/UJ-CHAT-007-4.png",
+   "ms": 14797
   },
   {
    "n": "5",
    "title": "Rename chat B; the name stays after reload and search finds it",
    "ok": true,
-   "at": "101701",
+   "at": "124508",
    "loc": [
     "rowAny",
     "rowMore",
@@ -88,27 +88,27 @@
     "searchInput",
     "searchBtn"
    ],
-   "shot": "evidence/j7-5.png",
-   "ms": 23301
+   "shot": "evidence/UJ-CHAT-007-5.png",
+   "ms": 22277
   },
   {
    "n": "6",
    "title": "New folder from the Chats header",
    "ok": true,
-   "at": "101724",
+   "at": "124530",
    "loc": [
     "newFolder",
     "newFolderName",
     "folder"
    ],
-   "shot": "evidence/j7-6.png",
-   "ms": 6451
+   "shot": "evidence/UJ-CHAT-007-6.png",
+   "ms": 6180
   },
   {
    "n": "7",
    "title": "Move chat C into the folder from its menu (Move to folder…)",
    "ok": true,
-   "at": "101730",
+   "at": "124536",
    "loc": [
     "rowAny",
     "rowMore",
@@ -117,14 +117,14 @@
     "folderLi",
     "groupLi"
    ],
-   "shot": "evidence/j7-7.png",
-   "ms": 14690
+   "shot": "evidence/UJ-CHAT-007-7.png",
+   "ms": 14281
   },
   {
    "n": "8",
    "title": "Create a folder while moving chat D (old: Move to › Create folder)",
    "ok": true,
-   "at": "101745",
+   "at": "124550",
    "loc": [
     "rowAny",
     "rowMore",
@@ -135,28 +135,28 @@
     "folder",
     "folderLi"
    ],
-   "shot": "evidence/j7-8.png",
-   "ms": 20705
+   "shot": "evidence/UJ-CHAT-007-8.png",
+   "ms": 20172
   },
   {
    "n": "9",
    "title": "Drag chat E onto the (closed) folder",
    "ok": true,
-   "at": "101806",
+   "at": "124611",
    "loc": [
     "folder",
     "rowAny",
     "folderLi",
     "groupLi"
    ],
-   "shot": "evidence/j7-9.png",
-   "ms": 15769
+   "shot": "evidence/UJ-CHAT-007-9.png",
+   "ms": 15181
   },
   {
    "n": "10",
    "title": "Move C out of the folder: (a) drag to the drop-out area, (b) menu → No folder",
    "ok": true,
-   "at": "101822",
+   "at": "124626",
    "loc": [
     "rowAny",
     "dropOut",
@@ -166,14 +166,14 @@
     "moveDialog",
     "folderLi"
    ],
-   "shot": "evidence/j7-10.png",
-   "ms": 30367
+   "shot": "evidence/UJ-CHAT-007-10.png",
+   "ms": 29456
   },
   {
    "n": "11",
    "title": "Pin the folder, reload, unpin it",
-   "ok": false,
-   "at": "101852",
+   "ok": true,
+   "at": "124655",
    "loc": [
     "folder",
     "folderMore",
@@ -182,14 +182,14 @@
     "group",
     "folderLi"
    ],
-   "shot": "evidence/j7-11.png",
-   "ms": 36647
+   "shot": "evidence/UJ-CHAT-007-11.png",
+   "ms": 31380
   },
   {
    "n": "12",
    "title": "Rename the folder; the name stays after reload and E stays inside",
    "ok": true,
-   "at": "101929",
+   "at": "124727",
    "loc": [
     "folder",
     "folderMore",
@@ -199,28 +199,28 @@
     "group",
     "folderLi"
    ],
-   "shot": "evidence/j7-12.png",
-   "ms": 16660
+   "shot": "evidence/UJ-CHAT-007-12.png",
+   "ms": 16232
   },
   {
    "n": "13",
    "title": "Reload: everything is kept and the order is unchanged",
    "ok": true,
-   "at": "101945",
+   "at": "124743",
    "loc": [
     "groupLi",
     "rail",
     "group",
     "folderLi"
    ],
-   "shot": "evidence/j7-13.png",
-   "ms": 12634
+   "shot": "evidence/UJ-CHAT-007-13.png",
+   "ms": 12096
   },
   {
    "n": "14",
    "title": "Delete chat A: confirm, gone from the list, from search and after reload",
    "ok": true,
-   "at": "101958",
+   "at": "124755",
    "loc": [
     "rowAny",
     "rowMore",
@@ -231,14 +231,14 @@
     "rail",
     "group"
    ],
-   "shot": "evidence/j7-14.png",
-   "ms": 25124
+   "shot": "evidence/UJ-CHAT-007-14.png",
+   "ms": 24170
   },
   {
    "n": "15",
    "title": "A toolkit run adds no \"Toolkit conversation\" row (NG #3432)",
    "ok": true,
-   "at": "102023",
+   "at": "124819",
    "loc": [
     "tkPane",
     "tkResult",
@@ -246,14 +246,14 @@
     "searchInput",
     "searchBtn"
    ],
-   "shot": "evidence/j7-15.png",
-   "ms": 23158
+   "shot": "evidence/UJ-CHAT-007-15.png",
+   "ms": 22034
   },
   {
    "n": "16",
    "title": "Cleanup: delete both folders; what happens to their chats",
-   "ok": false,
-   "at": "102046",
+   "ok": true,
+   "at": "124841",
    "loc": [
     "group",
     "folder",
@@ -263,8 +263,8 @@
     "rail",
     "groupLi"
    ],
-   "shot": "evidence/j7-16.png",
-   "ms": 20382
+   "shot": "evidence/UJ-CHAT-007-16.png",
+   "ms": 30551
   }
  ],
  "checks": [
@@ -280,20 +280,20 @@
    "ok": true,
    "info": true,
    "observed": {
-    "visible": 1
+    "visible": 0
    }
   },
   {
    "step": "1",
    "name": "the list is grouped by date (Today plus older groups)",
    "ok": true,
-   "observed": "Pinned, Today, Previous 7 days, Previous 30 days, Older"
+   "observed": "Pinned, Today, Previous 7 days, Older"
   },
   {
    "step": "1",
    "name": "Show more in \"Previous 7 days\" loads more rows",
    "ok": true,
-   "observed": "10 → 18"
+   "observed": "10 → 20"
   },
   {
    "step": "2",
@@ -302,7 +302,7 @@
    "info": true,
    "observed": [
     {
-     "text": "Older",
+     "text": "Previous 7 days",
      "expanded": "true"
     }
    ]
@@ -311,7 +311,7 @@
    "step": "2",
    "name": "search shows the older chat",
    "ok": true,
-   "observed": "\"hi theredsfsddddfonwrenfrjenfiernfoiwejfweioriowejrriowejnfweifoiwepr\" (id 4, 2026-11-12): 1 row(s)"
+   "observed": "\"Remember my code word: QA5-LYNX-12101307. Write an\" (id 5, 2026-12-10): 1 row(s)"
   },
   {
    "step": "2",
@@ -377,13 +377,13 @@
    "step": "5",
    "name": "the row shows the new name",
    "ok": true,
-   "observed": "QA5-C7-REN-12141415"
+   "observed": "QA5-C7-REN-12161644"
   },
   {
    "step": "5",
    "name": "the new name is kept after reload",
    "ok": true,
-   "observed": "QA5-C7-REN-12141415"
+   "observed": "QA5-C7-REN-12161644"
   },
   {
    "step": "5",
@@ -395,13 +395,13 @@
    "step": "6",
    "name": "the folder row appears",
    "ok": true,
-   "observed": "qa5-f7-12141415"
+   "observed": "qa5-f7-12161644"
   },
   {
    "step": "7",
    "name": "the dialog lists the folder and \"No folder\"",
    "ok": true,
-   "observed": "qa5-f7-12141415 | test pin | random | No folder"
+   "observed": "qa5-f7-12161644 | test2 | test | No folder"
   },
   {
    "step": "7",
@@ -432,9 +432,9 @@
    "observed": {
     "present": false,
     "options": [
-     "qa5-f7-12141415",
-     "test pin",
-     "random",
+     "qa5-f7-12161644",
+     "test2",
+     "test",
      "No folder"
     ]
    }
@@ -499,14 +499,14 @@
    "ok": true,
    "info": true,
    "observed": {
-    "top": "qa5-f7-12141415"
+    "top": "qa5-f7-12161644"
    }
   },
   {
    "step": "11",
    "name": "after reload the folder is still pinned (menu offers Unpin)",
-   "ok": false,
-   "observed": "Rename | Pin | Delete…",
+   "ok": true,
+   "observed": "Rename | Unpin | Delete…",
    "defect": "D17"
   },
   {
@@ -525,7 +525,7 @@
    "step": "12",
    "name": "the folder shows the new name after reload",
    "ok": true,
-   "observed": "qa5-f7-ren-12141415"
+   "observed": "qa5-f7-ren-12161644"
   },
   {
    "step": "12",
@@ -549,13 +549,13 @@
    "step": "13",
    "name": "the order of the run's chats in Today is unchanged",
    "ok": true,
-   "observed": "305,304,303 → 305,304,303"
+   "observed": "238,237,236 → 238,237,236"
   },
   {
    "step": "14",
    "name": "a confirm dialog names the chat",
    "ok": true,
-   "observed": "Delete chat This can't be undone. Delete QA5-C7-A-12141415? Cancel Delete"
+   "observed": "Delete chat This can't be undone. Delete QA5-C7-A-12161644? Cancel Delete"
   },
   {
    "step": "14",
@@ -586,29 +586,29 @@
   },
   {
    "step": "15",
-   "name": "no \"Toolkit conversation: 65\" row in the list or in search",
+   "name": "no \"Toolkit conversation: 120\" row in the list or in search",
    "ok": true,
    "observed": "0 row(s)"
   },
   {
    "step": "16",
-   "name": "folder delete dialog (qa5-f7-ren-12141415)",
+   "name": "folder delete dialog (qa5-f7-ren-12161644)",
    "ok": true,
    "info": true,
-   "observed": "Delete folder This can't be undone. Delete qa5-f7-ren-12141415? Cancel Delete"
+   "observed": "Delete folder This can't be undone. Delete qa5-f7-ren-12161644? Cancel Delete"
   },
   {
    "step": "16",
-   "name": "folder delete dialog (qa5-f7b-12141415)",
+   "name": "folder delete dialog (qa5-f7b-12161644)",
    "ok": true,
    "info": true,
-   "observed": "Delete folder This can't be undone. Delete qa5-f7b-12141415? Cancel Delete"
+   "observed": "Delete folder This can't be undone. Delete qa5-f7b-12161644? Cancel Delete"
   },
   {
    "step": "16",
    "name": "deleting a folder that holds a chat removes the folder",
-   "ok": false,
-   "observed": "folders left after reload: 2",
+   "ok": true,
+   "observed": "folders left after reload: 0",
    "defect": "D18"
   },
   {
@@ -617,61 +617,50 @@
    "ok": true,
    "info": true,
    "observed": {
-    "E_inToday": false,
-    "E_rows": 0,
-    "D_inToday": false,
-    "D_rows": 0
+    "E_inToday": true,
+    "E_rows": 1,
+    "D_inToday": true,
+    "D_rows": 1
    }
   }
  ],
  "defects": {
-  "D17": "reproduced",
-  "D18": "reproduced"
+  "D17": "not reproduced",
+  "D18": "not reproduced"
  },
  "fixtures": {
-  "QA5-C7-A-12141415": {
+  "QA5-C7-A-12161644": {
    "kind": "conversation",
-   "id": "303"
+   "id": "236"
   },
-  "QA5-C7-B-12141415": {
+  "QA5-C7-B-12161644": {
    "kind": "conversation",
-   "id": "304"
+   "id": "237"
   },
-  "QA5-C7-C-12141415": {
+  "QA5-C7-C-12161644": {
    "kind": "conversation",
-   "id": "305"
+   "id": "238"
   },
-  "QA5-C7-D-12141415": {
+  "QA5-C7-D-12161644": {
    "kind": "conversation",
-   "id": "306"
+   "id": "239"
   },
-  "QA5-C7-E-12141415": {
+  "QA5-C7-E-12161644": {
    "kind": "conversation",
-   "id": "307"
+   "id": "240"
   },
-  "qa5-c7-tk-12141415": {
+  "qa5-c7-tk-12161644": {
    "kind": "toolkit",
-   "id": "65",
+   "id": "120",
    "versions": []
   }
  },
  "watched": {},
- "server_errors": [
-  {
-   "at": "102052",
-   "status": 500,
-   "url": "/api/v2/elitea_core/folder/prompt_lib/21/22"
-  },
-  {
-   "at": "102059",
-   "status": 500,
-   "url": "/api/v2/elitea_core/folder/prompt_lib/21/23"
-  }
- ],
+ "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-CHAT-007",
  "slug": "organise-chats",
  "n": 7,
@@ -680,15 +669,17 @@
  "area": "chat",
  "old_status": "NOT OBSERVED",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-09",
-  "qa": "marara-h",
-  "build": "…",
-  "report": "reports/chat/2026-12-09-marara-h.md",
-  "kind": "round",
-  "at": "2026-12-14T11:15Z"
- },
  "journey_doc": "journeys/chat/UJ-CHAT-007-organise-chats.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "marara-h",
+  "build": "?",
+  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T13:15Z",
+  "reason": "retest",
+  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+ },
  "assets": [
   "UJ-CHAT-007-0.png",
   "UJ-CHAT-007-1-show-more.png",
@@ -723,7 +714,7 @@
   "UJ-CHAT-007-8-dialog.png",
   "UJ-CHAT-007-8.png",
   "UJ-CHAT-007-9.png",
-  "UJ-CHAT-007-KNOWN.webm"
+  "UJ-CHAT-007-PASS.webm"
  ],
  "asset_urls": {
   "UJ-CHAT-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-0.png",
@@ -759,6 +750,6 @@
   "UJ-CHAT-007-8-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-8-dialog.png",
   "UJ-CHAT-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-8.png",
   "UJ-CHAT-007-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-9.png",
-  "UJ-CHAT-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-KNOWN.webm"
+  "UJ-CHAT-007-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-PASS.webm"
  }
 }

@@ -1,32 +1,32 @@
 # UJ-CHAT-007 — Keep many chats organised and find one fast: latest run
 
-**KNOWN** · run `12141415` · published 2026-12-14 11:15 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
+**Corresponds to Old app** · run `12161644` · published 2026-12-16 13:15 UTC · marara-h · rerun · demo.elitea.ai · journey verdict **PASS with defects** · old app **NOT OBSERVED** · priority 1
 
-Journey: [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) · spec: [UJ-CHAT-007-organise-chats.js](../../specs/chat/journeys/UJ-CHAT-007-organise-chats.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-007.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
+Journey: [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) · spec: [UJ-CHAT-007-organise-chats.js](../../specs/chat/journeys/UJ-CHAT-007-organise-chats.js) · report: [2026-12-16-1315-marara-h-rerun.md](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) · [history](../../history/chat/UJ-CHAT-007.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 
-🎬 **Video of the whole run:** [UJ-CHAT-007-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-CHAT-007-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-PASS.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D17** reproduced · **D18** reproduced
+Known defects: **D17** not reproduced · **D18** not reproduced
 
 ## Step 0 ✔ Setup: chats A–E and a toolkit over the API; an older chat as the search target
 
 - ✔ the five new chats are listed under Today → "5/5 visible"
-- ℹ older chat is not on screen before searching → {"visible": 1}
+- ℹ older chat is not on screen before searching → {"visible": 0}
 
 ![UJ-CHAT-007-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-0.png)
 
 ## Step 1 ✔ The Chats list: date groups, and Show more loads the rest of a long group
 
-- ✔ the list is grouped by date (Today plus older groups) → "Pinned, Today, Previous 7 days, Previous 30 days, Older"
-- ✔ Show more in "Previous 7 days" loads more rows → "10 → 18"
+- ✔ the list is grouped by date (Today plus older groups) → "Pinned, Today, Previous 7 days, Older"
+- ✔ Show more in "Previous 7 days" loads more rows → "10 → 20"
 
 ![UJ-CHAT-007-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-1.png)
 ![UJ-CHAT-007-1-show-more.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-1-show-more.png)
 
 ## Step 2 ✔ Search finds an older chat that is not on screen; clearing brings the list back
 
-- ℹ search result groups as shown (UX: a match inside a collapsed group shows only a count) → [{"text": "Older", "expanded": "true"}]
-- ✔ search shows the older chat → "\"hi theredsfsddddfonwrenfrjenfiernfoiwejfweioriowejrriowejnfweifoiwepr\" (id 4, 2026-11-12): 1 row(s)"
+- ℹ search result groups as shown (UX: a match inside a collapsed group shows only a count) → [{"text": "Previous 7 days", "expanded": "true"}]
+- ✔ search shows the older chat → "\"Remember my code word: QA5-LYNX-12101307. Write an\" (id 5, 2026-12-10): 1 row(s)"
 - ✔ search hides chats that do not match → "A visible: 0"
 - ✔ clearing the search brings the full list back → ""
 
@@ -56,21 +56,21 @@ Known defects: **D17** reproduced · **D18** reproduced
 
 ## Step 5 ✔ Rename chat B; the name stays after reload and search finds it
 
-- ✔ the row shows the new name → "QA5-C7-REN-12141415"
-- ✔ the new name is kept after reload → "QA5-C7-REN-12141415"
+- ✔ the row shows the new name → "QA5-C7-REN-12161644"
+- ✔ the new name is kept after reload → "QA5-C7-REN-12161644"
 - ✔ search finds the renamed chat → ""
 
 ![UJ-CHAT-007-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-5.png)
 
 ## Step 6 ✔ New folder from the Chats header
 
-- ✔ the folder row appears → "qa5-f7-12141415"
+- ✔ the folder row appears → "qa5-f7-12161644"
 
 ![UJ-CHAT-007-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-6.png)
 
 ## Step 7 ✔ Move chat C into the folder from its menu (Move to folder…)
 
-- ✔ the dialog lists the folder and "No folder" → "qa5-f7-12141415 | test pin | random | No folder"
+- ✔ the dialog lists the folder and "No folder" → "qa5-f7-12161644 | test2 | test | No folder"
 - ℹ Move to dialog offers "Create folder" → {"present": false}
 - ✔ C sits under the folder → ""
 - ✔ C has left Today → ""
@@ -80,7 +80,7 @@ Known defects: **D17** reproduced · **D18** reproduced
 
 ## Step 8 ✔ Create a folder while moving chat D (old: Move to › Create folder)
 
-- ℹ parity: the Move to dialog offers Create folder (old app does) → {"present": false, "options": ["qa5-f7-12141415", "test pin", "random", "No folder"]}
+- ℹ parity: the Move to dialog offers Create folder (old app does) → {"present": false, "options": ["qa5-f7-12161644", "test2", "test", "No folder"]}
 - ✔ the second folder holds D → ""
 
 ![UJ-CHAT-007-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-8.png)
@@ -102,12 +102,12 @@ Known defects: **D17** reproduced · **D18** reproduced
 
 ![UJ-CHAT-007-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-10.png)
 
-## Step 11 ✘ Pin the folder, reload, unpin it
+## Step 11 ✔ Pin the folder, reload, unpin it
 
 - ✔ the folder shows the pin mark after Pin → ""
 - ✔ the folder menu now offers Unpin (folder is pinned) → "Rename | Unpin | Delete…"
-- ℹ pinned folder placement: above the other folders, not inside the Pinned group → {"top": "qa5-f7-12141415"}
-- ✘ after reload the folder is still pinned (menu offers Unpin) `[D17]` → "Rename | Pin | Delete…"
+- ℹ pinned folder placement: above the other folders, not inside the Pinned group → {"top": "qa5-f7-12161644"}
+- ✔ after reload the folder is still pinned (menu offers Unpin) `[D17]` → "Rename | Unpin | Delete…"
 - ✔ after Unpin the folder menu offers Pin again and the pin mark is gone → "Rename | Pin | Delete…"
 - ✔ the folder still holds E → ""
 
@@ -117,7 +117,7 @@ Known defects: **D17** reproduced · **D18** reproduced
 
 ## Step 12 ✔ Rename the folder; the name stays after reload and E stays inside
 
-- ✔ the folder shows the new name after reload → "qa5-f7-ren-12141415"
+- ✔ the folder shows the new name after reload → "qa5-f7-ren-12161644"
 - ✔ E is still inside the renamed folder → ""
 
 ![UJ-CHAT-007-12.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-12.png)
@@ -126,13 +126,13 @@ Known defects: **D17** reproduced · **D18** reproduced
 
 - ✔ the folder holds E, the second folder holds D → ""
 - ✔ C, A and B are in Today, A is not pinned → ""
-- ✔ the order of the run's chats in Today is unchanged → "305,304,303 → 305,304,303"
+- ✔ the order of the run's chats in Today is unchanged → "238,237,236 → 238,237,236"
 
 ![UJ-CHAT-007-13.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-13.png)
 
 ## Step 14 ✔ Delete chat A: confirm, gone from the list, from search and after reload
 
-- ✔ a confirm dialog names the chat → "Delete chat This can't be undone. Delete QA5-C7-A-12141415? Cancel Delete"
+- ✔ a confirm dialog names the chat → "Delete chat This can't be undone. Delete QA5-C7-A-12161644? Cancel Delete"
 - ✔ A is gone from the list → ""
 - ✔ search finds no match for A → ""
 - ✔ A is still gone after reload → ""
@@ -143,17 +143,17 @@ Known defects: **D17** reproduced · **D18** reproduced
 ## Step 15 ✔ A toolkit run adds no "Toolkit conversation" row (NG #3432)
 
 - ℹ toolkit run result → {"status": "ok"}
-- ✔ no "Toolkit conversation: 65" row in the list or in search → "0 row(s)"
+- ✔ no "Toolkit conversation: 120" row in the list or in search → "0 row(s)"
 
 ![UJ-CHAT-007-15.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-15.png)
 ![UJ-CHAT-007-15-run.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-15-run.png)
 
-## Step 16 ✘ Cleanup: delete both folders; what happens to their chats
+## Step 16 ✔ Cleanup: delete both folders; what happens to their chats
 
-- ℹ folder delete dialog (qa5-f7-ren-12141415) → "Delete folder This can't be undone. Delete qa5-f7-ren-12141415? Cancel Delete"
-- ℹ folder delete dialog (qa5-f7b-12141415) → "Delete folder This can't be undone. Delete qa5-f7b-12141415? Cancel Delete"
-- ✘ deleting a folder that holds a chat removes the folder `[D18]` → "folders left after reload: 2"
-- ℹ chats of the deleted folders → {"E_inToday": false, "E_rows": 0, "D_inToday": false, "D_rows": 0}
+- ℹ folder delete dialog (qa5-f7-ren-12161644) → "Delete folder This can't be undone. Delete qa5-f7-ren-12161644? Cancel Delete"
+- ℹ folder delete dialog (qa5-f7b-12161644) → "Delete folder This can't be undone. Delete qa5-f7b-12161644? Cancel Delete"
+- ✔ deleting a folder that holds a chat removes the folder `[D18]` → "folders left after reload: 0"
+- ℹ chats of the deleted folders → {"E_inToday": true, "E_rows": 1, "D_inToday": true, "D_rows": 1}
 
 ![UJ-CHAT-007-16.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-16.png)
 ![UJ-CHAT-007-16-confirm-a.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-007-16-confirm-a.png)

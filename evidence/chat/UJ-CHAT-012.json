@@ -1,6 +1,6 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-012-image-and-file-in-chat.js",
- "run": "12150120",
+ "run": "12161703",
  "base": "https://demo.elitea.ai",
  "project": "19",
  "ok": false,
@@ -9,18 +9,18 @@
    "n": "0",
    "title": "Setup: agent QA5-Painter-<run> with Image creation on (API); markers carry the run stamp",
    "ok": true,
-   "at": "212009",
+   "at": "130323",
    "loc": [
     "composer"
    ],
-   "shot": "evidence/j12-0.png",
-   "ms": 4700
+   "shot": "evidence/UJ-CHAT-012-0.png",
+   "ms": 3697
   },
   {
    "n": "1",
    "title": "New chat → + → Modules: Image creation and Data Analysis are listed; Image creation is on",
    "ok": false,
-   "at": "212014",
+   "at": "130327",
    "loc": [
     "newChat",
     "composer",
@@ -29,53 +29,53 @@
     "modules",
     "moduleRow"
    ],
-   "shot": "evidence/j12-1.png",
-   "ms": 16966
+   "shot": "evidence/UJ-CHAT-012-1.png",
+   "ms": 12507
   },
   {
    "n": "2",
    "title": "Send the image prompt: the reply shows the generated image inline and the marker",
    "ok": false,
-   "at": "212031",
+   "at": "130339",
    "loc": [
     "composer",
     "skipped"
    ],
-   "shot": "evidence/j12-2.png",
-   "ms": 18337
+   "shot": "evidence/UJ-CHAT-012-2.png",
+   "ms": 58295
   },
   {
    "n": "3",
    "title": "Click the image: it opens full size with its file name, Download and Delete",
    "ok": false,
-   "at": "212049",
-   "shot": "evidence/j12-3.png",
-   "ms": 6405
+   "at": "130437",
+   "shot": "evidence/UJ-CHAT-012-3.png",
+   "ms": 5769
   },
   {
    "n": "4",
    "title": "Download the image: a PNG file is saved",
    "ok": false,
-   "at": "212055",
-   "shot": "evidence/j12-4.png",
-   "ms": 3986
+   "at": "130443",
+   "shot": "evidence/UJ-CHAT-012-4.png",
+   "ms": 3543
   },
   {
    "n": "5",
    "title": "Artifacts: the chat's folder in the attachments bucket holds the image",
    "ok": false,
-   "at": "212059",
+   "at": "130447",
    "loc": [
     "bucketLink"
    ],
-   "shot": "evidence/j12-5.png",
-   "ms": 9732
+   "shot": "evidence/UJ-CHAT-012-5.png",
+   "ms": 8907
   },
   {
    "n": "6",
    "title": "Agent: add QA5-Painter-<run> to a new chat and ask for an image: the image and the agent's marker",
    "ok": false,
-   "at": "212109",
+   "at": "130456",
    "loc": [
     "composer",
     "newChat",
@@ -87,22 +87,22 @@
     "shareStart",
     "skipped"
    ],
-   "shot": "evidence/j12-6.png",
-   "ms": 262045
+   "shot": "evidence/UJ-CHAT-012-6.png",
+   "ms": 60793
   },
   {
    "n": "7",
    "title": "Delete the image from the chat (Also delete from attachment storage left off): it is gone, also after a reload",
    "ok": false,
-   "at": "212531",
-   "shot": "evidence/j12-7.png",
-   "ms": 4903
+   "at": "130556",
+   "shot": "evidence/UJ-CHAT-012-7.png",
+   "ms": 4949
   },
   {
    "n": "8",
    "title": "Data Analysis: new chat, module on, attach a CSV and ask for a table and a bar chart PNG",
    "ok": true,
-   "at": "212536",
+   "at": "130601",
    "loc": [
     "newChat",
     "composer",
@@ -112,26 +112,26 @@
     "moduleRow",
     "fileInput"
    ],
-   "shot": "evidence/j12-8.png",
-   "ms": 43829
+   "shot": "evidence/UJ-CHAT-012-8.png",
+   "ms": 38008
   },
   {
    "n": "9",
    "title": "An image from another site in an answer shows as a link, not loaded (NG docs \"Images in answers\")",
    "ok": false,
-   "at": "212620",
+   "at": "130639",
    "loc": [
     "newChat",
     "composer"
    ],
-   "shot": "evidence/j12-9.png",
-   "ms": 15900
+   "shot": "evidence/UJ-CHAT-012-9.png",
+   "ms": 21088
   },
   {
    "n": "10",
    "title": "Back in the image chat: switch the model twice, each follow-up about the image is answered with no error",
    "ok": true,
-   "at": "212636",
+   "at": "130700",
    "loc": [
     "composer",
     "chip",
@@ -139,8 +139,8 @@
     "modelOption",
     "lastAnswer"
    ],
-   "shot": "evidence/j12-10.png",
-   "ms": 46035
+   "shot": "evidence/UJ-CHAT-012-10.png",
+   "ms": 53728
   }
  ],
  "checks": [
@@ -150,8 +150,8 @@
    "ok": true,
    "info": true,
    "observed": {
-    "id": "106",
-    "name": "QA5-Painter-12150120"
+    "id": "169",
+    "name": "QA5-Painter-12161703"
    }
   },
   {
@@ -160,13 +160,13 @@
    "ok": true,
    "info": true,
    "observed": {
-    "MARK": "Ref: QA5-C12-12150120",
-    "MARKA": "Ref: QA5-C12A-12150120",
-    "MARKD": "Ref: QA5-C12D-12150120",
-    "MARKX": "Ref: QA5-C12X-12150120",
-    "MARKF": "Ref: QA5-C12F-12150120",
-    "MARKM1": "Ref: QA5-C12M1-12150120",
-    "MARKM2": "Ref: QA5-C12M2-12150120"
+    "MARK": "Ref: QA5-C12-12161703",
+    "MARKA": "Ref: QA5-C12A-12161703",
+    "MARKD": "Ref: QA5-C12D-12161703",
+    "MARKX": "Ref: QA5-C12X-12161703",
+    "MARKF": "Ref: QA5-C12F-12161703",
+    "MARKM1": "Ref: QA5-C12M1-12161703",
+    "MARKM2": "Ref: QA5-C12M2-12161703"
    }
   },
   {
@@ -175,9 +175,9 @@
    "ok": true,
    "info": true,
    "observed": {
-    "text": "Image creation",
+    "text": "Image creation No image model is configured for this deployment",
     "checked": false,
-    "disabled": false
+    "disabled": true
    }
   },
   {
@@ -195,7 +195,7 @@
    "step": "1",
    "name": "Modules lists Image creation and Data Analysis",
    "ok": true,
-   "observed": "Image creation | Data Analysis"
+   "observed": "Image creation No image model is configured for this deployment | Data Analysis"
   },
   {
    "step": "1",
@@ -206,7 +206,7 @@
     "attachments": true,
     "data_analysis": true,
     "image_generation": false,
-    "internal_mcp": false,
+    "internal_mcp": true,
     "lazy_tools_mode": true,
     "planner": true,
     "project_context_builder": true,
@@ -220,7 +220,7 @@
    "step": "1",
    "name": "Image creation is on and the deployment can run it (old app: on, generates images)",
    "ok": false,
-   "observed": "checked=true disabled=false worker image_generation=false · \"Image creation\"",
+   "observed": "checked=false disabled=true worker image_generation=false · \"Image creation No image model is configured for this deployment\"",
    "defect": "D36"
   },
   {
@@ -229,8 +229,8 @@
    "ok": true,
    "info": true,
    "observed": {
-    "disabled": false,
-    "text": "Image creation"
+    "disabled": true,
+    "text": "Image creation No image model is configured for this deployment"
    }
   },
   {
@@ -238,26 +238,26 @@
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "170"
+   "observed": "245"
   },
   {
    "step": "2",
    "name": "the reply carries the marker",
    "ok": true,
-   "observed": " less than a minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style, then provide the required reference line. · Done when: 2 checks Some tool"
+   "observed": " 1 minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style. · Done when: 3 checks I can’t generate an image in this workspace. Ref: QA5-C12-1"
   },
   {
    "step": "2",
    "name": "the reply shows the generated image (old app: a 1024x1024 PNG thumbnail under the reply, chip \"ImageGen: generate_image\")",
    "ok": false,
-   "observed": "[] · notice: Some tools were not available in this reply Built-in capability image_generation: this built-in capability is not available on this worker yet, so it was turned off for this agent. · reply:  less than a minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style, then provide the required reference line. · Done when: 2 checks Some tool",
+   "observed": "[] · reply:  1 minute ago Elitea Goal: Generate one 1024x1024 image of a red lighthouse on a green hill in a flat cartoon style. · Done when: 3 checks I can’t generate an image in this workspace. Ref: QA5-C12-1",
    "defect": "D36"
   },
   {
    "step": "2",
    "name": "no \"tools were not available\" notice under the reply",
-   "ok": false,
-   "observed": "Some tools were not available in this reply Built-in capability image_generation: this built-in capability is not available on this worker yet, so it was turned off for this agent.",
+   "ok": true,
+   "observed": "(none)",
    "defect": "D36"
   },
   {
@@ -289,14 +289,14 @@
    "step": "5",
    "name": "the chat's folder lists a .png image (old app: attachments/<chat uuid>/image_<stamp>.png)",
    "ok": false,
-   "observed": "(no folder 2631d77a…)",
+   "observed": "(no folder 715d5fac…)",
    "defect": "D36"
   },
   {
    "step": "6",
    "name": "the agent answers with its marker",
    "ok": true,
-   "observed": "\n4 minutes ago\nQA5-Painter-12150120\nGoal: 生成一张蓝色水面上的黄色帆船图片，采用扁平卡通风格。 · Done when: 1 check\nSome tools were not available in this reply\n\nBuilt-in capability image"
+   "observed": "\n1 minute ago\nQA5-Painter-12161703\nGoal: Generate one image of a yellow sailboat on blue water in a flat cartoon style. · Done when: 1 check\nSome tools were not"
   },
   {
    "step": "6",
@@ -335,14 +335,14 @@
    "step": "8",
    "name": "the chart is offered as a PNG file (link or image) in the reply (old app: an image whose address is internal, so it does not load)",
    "ok": true,
-   "observed": "{\"links\":[\"total_sales_by_region.png -> https://demo.elitea.ai/api/v2/artifacts/artifact/default/19/chat-attachments/93f72267-190f-4080-9b1c-c080de7339e4/total_\"],\"imgs\":[]}"
+   "observed": "{\"links\":[\"total_sales_by_region.png -> https://demo.elitea.ai/api/v2/artifacts/artifact/default/19/chat-attachments/e29318b0-6f0b-445b-a4ff-9ab037ac3b48/total_\"],\"imgs\":[]}"
   },
   {
    "step": "9",
    "name": "platform settings: markdown_image_mode (absent → open)",
    "ok": true,
    "info": true,
-   "observed": "(absent)"
+   "observed": "open"
   },
   {
    "step": "9",
@@ -386,13 +386,13 @@
     {
      "model": "Claude Haiku 5.5",
      "ok": true,
-     "reply": "The dominant colors are sky blue and several shades of green from the layered hills, with the red lighthouse as the main accent. Ref: QA5-C12M1-12150120",
+     "reply": "There is no image in this conversation, so I can't identify its dominant colors, and my earlier description of a red lighthouse scene was not based on a real im",
      "err": false
     },
     {
      "model": "GPT-6-Luna",
      "ok": true,
-     "reply": "Lighthouse Ref: QA5-C12M2-12150120",
+     "reply": "Lighthouse Ref: QA5-C12M2-12161703",
      "err": false
     }
    ]
@@ -407,13 +407,13 @@
    "step": "10",
    "name": "the follow-up after model 1 is answered with its marker",
    "ok": true,
-   "observed": "Claude Haiku 5.5: The dominant colors are sky blue and several shades of green from the layered hills, with the red lighthouse as the main accent. Ref: QA5-C12M1-12150120"
+   "observed": "Claude Haiku 5.5: There is no image in this conversation, so I can't identify its dominant colors, and my earlier description of a red lighthouse scene was not based on a real im"
   },
   {
    "step": "10",
    "name": "the follow-up after model 2 is answered with its marker",
    "ok": true,
-   "observed": "GPT-6-Luna: Lighthouse Ref: QA5-C12M2-12150120"
+   "observed": "GPT-6-Luna: Lighthouse Ref: QA5-C12M2-12161703"
   },
   {
    "step": "10",
@@ -427,13 +427,13 @@
   "D37": "reproduced"
  },
  "fixtures": {
-  "QA5-Painter-12150120": {
+  "QA5-Painter-12161703": {
    "kind": "agent",
-   "id": "106",
+   "id": "169",
    "versions": [
     {
      "name": "base",
-     "id": "125"
+     "id": "198"
     }
    ]
   }
@@ -452,15 +452,17 @@
  "area": "chat",
  "old_status": "WORKS",
  "report_verdict": "FAIL",
- "published": {
-  "date": "2026-12-09",
-  "qa": "marara-h",
-  "build": "…",
-  "report": "reports/chat/2026-12-09-marara-h.md",
-  "kind": "round",
-  "at": "2026-12-14T21:35Z"
- },
  "journey_doc": "journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "marara-h",
+  "build": "?",
+  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T13:15Z",
+  "reason": "retest",
+  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+ },
  "assets": [
   "UJ-CHAT-012-0.png",
   "UJ-CHAT-012-1-modules.png",

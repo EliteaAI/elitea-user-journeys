@@ -1,6 +1,6 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-003-fix-a-reply.js",
- "run": "12111405",
+ "run": "12161630",
  "base": "https://demo.elitea.ai",
  "project": "19",
  "ok": true,
@@ -9,39 +9,39 @@
    "n": "0",
    "title": "Setup: none (the chat is the journey, created in the UI)",
    "ok": true,
-   "at": "100517",
-   "shot": "evidence/j3-0.png",
-   "ms": 4947
+   "at": "123038",
+   "shot": "evidence/UJ-CHAT-003-0.png",
+   "ms": 4928
   },
   {
    "n": "1",
    "title": "New chat; turn 1 (sea) then turn 2 (moon), both with markers",
    "ok": true,
-   "at": "100522",
+   "at": "123043",
    "loc": [
     "autoTurns"
    ],
-   "shot": "evidence/j3-1.png",
-   "ms": 23528
+   "shot": "evidence/UJ-CHAT-003-1.png",
+   "ms": 21161
   },
   {
    "n": "2",
    "title": "While turn 2 streams: no Edit and no Regenerate",
    "ok": true,
-   "at": "100546",
+   "at": "123104",
    "loc": [
     "userItems",
     "edit",
     "regen"
    ],
-   "shot": "evidence/j3-2.png",
-   "ms": 8261
+   "shot": "evidence/UJ-CHAT-003-2.png",
+   "ms": 8025
   },
   {
    "n": "3",
    "title": "Settled: Edit only on my last message; Regenerate and Delete only on the last reply",
    "ok": true,
-   "at": "100554",
+   "at": "123112",
    "loc": [
     "userItems",
     "edit",
@@ -51,14 +51,14 @@
     "menuDelete",
     "userDelete"
    ],
-   "shot": "evidence/j3-3.png",
-   "ms": 21900
+   "shot": "evidence/UJ-CHAT-003-3.png",
+   "ms": 21811
   },
   {
    "n": "4",
    "title": "Edit my last message → Save and apply: new answer, old turn replaced",
    "ok": true,
-   "at": "100616",
+   "at": "123134",
    "loc": [
     "userItems",
     "edit",
@@ -66,39 +66,39 @@
     "saveApply",
     "replyItems"
    ],
-   "shot": "evidence/j3-4.png",
-   "ms": 17558
+   "shot": "evidence/UJ-CHAT-003-4.png",
+   "ms": 14291
   },
   {
    "n": "5",
    "title": "Regenerate the last reply: a new reply to the same question, no extra turn",
    "ok": true,
-   "at": "100634",
+   "at": "123148",
    "loc": [
     "replyItems",
     "regen",
     "userItems"
    ],
-   "shot": "evidence/j3-5.png",
-   "ms": 10112
+   "shot": "evidence/UJ-CHAT-003-5.png",
+   "ms": 11043
   },
   {
    "n": "6",
    "title": "Copy the last reply: clipboard holds its text",
    "ok": true,
-   "at": "100644",
+   "at": "123159",
    "loc": [
     "replyItems",
     "copy"
    ],
-   "shot": "evidence/j3-6.png",
-   "ms": 5918
+   "shot": "evidence/UJ-CHAT-003-6.png",
+   "ms": 5886
   },
   {
    "n": "7",
    "title": "NG only: ⋯ › Fork from here on the first reply opens a new chat with \"Forked from\"",
    "ok": true,
-   "at": "100650",
+   "at": "123205",
    "loc": [
     "row",
     "replyItems",
@@ -107,46 +107,46 @@
     "forkedFrom",
     "userItems"
    ],
-   "shot": "evidence/j3-7.png",
-   "ms": 9830
+   "shot": "evidence/UJ-CHAT-003-7.png",
+   "ms": 9849
   },
   {
    "n": "8",
    "title": "NG only: the Chats list has the fork row \"<source> (fork)\"",
    "ok": true,
-   "at": "100659",
+   "at": "123215",
    "loc": [
     "row"
    ],
-   "shot": "evidence/j3-8.png",
-   "ms": 3496
+   "shot": "evidence/UJ-CHAT-003-8.png",
+   "ms": 3396
   },
   {
    "n": "9",
    "title": "NG only: continue in the fork, the reply uses the copied history",
    "ok": true,
-   "at": "100703",
-   "shot": "evidence/j3-9.png",
-   "ms": 8235
+   "at": "123218",
+   "shot": "evidence/UJ-CHAT-003-9.png",
+   "ms": 8068
   },
   {
    "n": "10",
    "title": "NG only: \"Forked from\" opens the source, unchanged",
    "ok": true,
-   "at": "100711",
+   "at": "123226",
    "loc": [
     "forkedFrom",
     "replyItems",
     "userItems"
    ],
-   "shot": "evidence/j3-10.png",
-   "ms": 22463
+   "shot": "evidence/UJ-CHAT-003-10.png",
+   "ms": 21532
   },
   {
    "n": "11",
    "title": "Delete the last reply → confirm: the reply and its question are gone",
    "ok": true,
-   "at": "100734",
+   "at": "123248",
    "loc": [
     "replyItems",
     "more",
@@ -154,20 +154,20 @@
     "delDialog",
     "userItems"
    ],
-   "shot": "evidence/j3-11.png",
-   "ms": 11081
+   "shot": "evidence/UJ-CHAT-003-11.png",
+   "ms": 10838
   },
   {
    "n": "12",
    "title": "Reload the source: still 1 turn",
    "ok": true,
-   "at": "100745",
+   "at": "123259",
    "loc": [
     "replyItems",
     "userItems"
    ],
-   "shot": "evidence/j3-12.png",
-   "ms": 6836
+   "shot": "evidence/UJ-CHAT-003-12.png",
+   "ms": 6028
   }
  ],
  "checks": [
@@ -175,7 +175,7 @@
    "step": "1",
    "name": "turn 1 reply ends with its marker",
    "ok": true,
-   "observed": "Silver waves whisper over moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+   "observed": "The sea hums blue beneath the moon’s soft gleam,\nWaves stitch silver threads through every dream.\nRef: QA5-C3A-12161630"
   },
   {
    "step": "1",
@@ -207,7 +207,7 @@
    "step": "2",
    "name": "turn 2 reply ends with its marker",
    "ok": true,
-   "observed": "flame,\nEach one a spark without a name.\nTides lift to its hidden tune,\nHearts turn softly toward the moon.\nBy dawn, it fades from waking skies,\nYet lingers where our wonder lies.\nRef: QA5-C3B-12111405"
+   "observed": " her secret near.\nFrosted fields lie low.\nThe midnight hour is clear.\nShe watches roofs and streams.\nShe brightens every stone.\nDawn loosens all her beams.\nThe sky returns alone.\nRef: QA5-C3B-12161630"
   },
   {
    "step": "3",
@@ -256,13 +256,13 @@
    "step": "4",
    "name": "the new reply answers the edited message (marker C3E)",
    "ok": true,
-   "observed": "Stars bloom softly in the velvet night,\nEach one a lantern, trembling with light.\nRef: QA5-C3E-12111405"
+   "observed": "Stars scatter lanterns across the velvet night,\nEach one a whisper burning bright.\nRef: QA5-C3E-12161630"
   },
   {
    "step": "4",
    "name": "my last message now shows the edited text",
    "ok": true,
-   "observed": "Now write a short poem about the stars: two poem lines, then a third line that is exactly: Ref: QA5-C3E-12111405"
+   "observed": "Now write a short poem about the stars: two poem lines, then a third line that is exactly: Ref: QA5-C3E-12161630"
   },
   {
    "step": "4",
@@ -286,7 +286,7 @@
    "step": "5",
    "name": "the regenerated reply still answers the same question (marker C3E)",
    "ok": true,
-   "observed": "Stars scatter silver across the night,\nDreams drift softly in their distant light.\nRef: QA5-C3E-12111405"
+   "observed": "Stars bloom softly in the velvet night,\nEach one a whisper made of ancient light.\nRef: QA5-C3E-12161630"
   },
   {
    "step": "5",
@@ -295,51 +295,51 @@
    "info": true,
    "observed": {
     "changed": true,
-    "before": "Stars bloom softly in the velvet night,\nEach one a lantern, trembling with light.\nRef: QA5-C3E-12111405",
-    "after": "Stars scatter silver across the night,\nDreams drift softly in their distant light.\nRef: QA5-C3E-12111405"
+    "before": "Stars scatter lanterns across the velvet night,\nEach one a whisper burning bright.\nRef: QA5-C3E-12161630",
+    "after": "Stars bloom softly in the velvet night,\nEach one a whisper made of ancient light.\nRef: QA5-C3E-12161630"
    }
   },
   {
    "step": "6",
    "name": "the clipboard holds the reply with its marker",
    "ok": true,
-   "observed": "Stars scatter silver across the night,  \r\nDreams drift softly in their distant light.  \r\nRef: QA5-C3E-12111405"
+   "observed": "Stars bloom softly in the velvet night,  \r\nEach one a whisper made of ancient light.  \r\nRef: QA5-C3E-12161630"
   },
   {
    "step": "7",
    "name": "a new chat opens (different URL)",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/83"
+   "observed": "https://demo.elitea.ai/app/chat/229"
   },
   {
    "step": "7",
    "name": "the fork shows \"Forked from <source>\"",
    "ok": true,
-   "observed": "Forked from Write a short poem about the sea: two poem lines,"
+   "observed": "Forked from Sea Poem Reference"
   },
   {
    "step": "7",
    "name": "the fork holds only turn 1 (up to the forked reply)",
    "ok": true,
-   "observed": "{\"user\":1,\"reply\":1} ·  moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+   "observed": "{\"user\":1,\"reply\":1} · ft gleam,\nWaves stitch silver threads through every dream.\nRef: QA5-C3A-12161630"
   },
   {
    "step": "8",
    "name": "the fork row is named \"<source name> (fork)\"",
    "ok": true,
-   "observed": "source \"Write a short poem about the sea: two poem lines,\" · fork \"Write a short poem about the sea: two poem lines, (fork)\""
+   "observed": "source \"Sea Poem Reference\" · fork \"Sea Poem Reference (fork)\""
   },
   {
    "step": "9",
    "name": "the fork answers from the copied turn 1 (marker C3A)",
    "ok": true,
-   "observed": "Ref: QA5-C3A-12111405"
+   "observed": "Ref: QA5-C3A-12161630"
   },
   {
    "step": "10",
    "name": "the source opens",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/82"
+   "observed": "https://demo.elitea.ai/app/chat/228"
   },
   {
    "step": "10",
@@ -389,7 +389,7 @@
    "step": "12",
    "name": "after reload: 1 turn, the first reply with its marker",
    "ok": true,
-   "observed": "{\"user\":1,\"reply\":1} ·  moonlit sand,\nThe sea keeps secrets in its restless hand.\nRef: QA5-C3A-12111405"
+   "observed": "{\"user\":1,\"reply\":1} · ft gleam,\nWaves stitch silver threads through every dream.\nRef: QA5-C3A-12161630"
   }
  ],
  "defects": {
@@ -410,15 +410,17 @@
  "area": "chat",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-09",
-  "qa": "marara-h",
-  "build": "…",
-  "report": "reports/chat/2026-12-09-marara-h.md",
-  "kind": "round",
-  "at": "2026-12-11T10:25Z"
- },
  "journey_doc": "journeys/chat/UJ-CHAT-003-fix-a-reply.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "marara-h",
+  "build": "?",
+  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T13:15Z",
+  "reason": "retest",
+  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+ },
  "assets": [
   "UJ-CHAT-003-0.png",
   "UJ-CHAT-003-1.png",

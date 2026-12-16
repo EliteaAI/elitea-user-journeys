@@ -1,89 +1,89 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-001-keep-talking-to-a-model.js",
- "run": "12101617",
+ "run": "12161618",
  "base": "https://demo.elitea.ai",
  "project": "19",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Setup: the project default model (reference value only)",
    "ok": true,
-   "at": "121715",
-   "shot": "evidence/j1-0.png",
-   "ms": 5065
+   "at": "121817",
+   "shot": "evidence/UJ-CHAT-001-0.png",
+   "ms": 5159
   },
   {
    "n": "1",
    "title": "New chat: blank conversation with the default model",
    "ok": true,
-   "at": "121720",
+   "at": "121822",
    "loc": [
     "composer",
     "newChat",
     "userMsgs",
     "modelName"
    ],
-   "shot": "evidence/j1-1.png",
-   "ms": 9534
+   "shot": "evidence/UJ-CHAT-001-1.png",
+   "ms": 9137
   },
   {
    "n": "2",
    "title": "Send the first message: the reply streams in and ends with the marker",
    "ok": true,
-   "at": "121729",
+   "at": "121832",
    "loc": [
     "composer",
     "stop",
     "answers"
    ],
-   "shot": "evidence/j1-2.png",
-   "ms": 17632
+   "shot": "evidence/UJ-CHAT-001-2.png",
+   "ms": 17039
   },
   {
    "n": "3",
    "title": "Follow-up: the answer uses the earlier context",
    "ok": true,
-   "at": "121747",
+   "at": "121849",
    "loc": [
     "typedMsgs",
     "autoTurns"
    ],
-   "shot": "evidence/j1-3.png",
-   "ms": 10652
+   "shot": "evidence/UJ-CHAT-001-3.png",
+   "ms": 16052
   },
   {
    "n": "4",
    "title": "Auto-name: the conversation appears in the Chats list with a name taken from the exchange",
-   "ok": false,
-   "at": "121758",
+   "ok": true,
+   "at": "121905",
    "loc": [
     "rail",
     "todayCaption",
     "row"
    ],
-   "shot": "evidence/j1-4.png",
-   "ms": 51822
+   "shot": "evidence/UJ-CHAT-001-4.png",
+   "ms": 6444
   },
   {
    "n": "5",
    "title": "Reload: the whole conversation is still there",
    "ok": true,
-   "at": "121849",
+   "at": "121911",
    "loc": [
     "row",
     "composer",
     "answers",
     "typedMsgs"
    ],
-   "shot": "evidence/j1-5.png",
-   "ms": 9796
+   "shot": "evidence/UJ-CHAT-001-5.png",
+   "ms": 9311
   },
   {
    "n": "6",
    "title": "Reopen from the Chats list: leave for a new chat, select the row, the history is back",
    "ok": true,
-   "at": "121859",
+   "at": "121920",
    "loc": [
     "newChat",
     "composer",
@@ -93,8 +93,8 @@
     "row",
     "answers"
    ],
-   "shot": "evidence/j1-6.png",
-   "ms": 9713
+   "shot": "evidence/UJ-CHAT-001-6.png",
+   "ms": 9779
   }
  ],
  "checks": [
@@ -126,19 +126,19 @@
    "step": "2",
    "name": "the reply text appears progressively (streamed)",
    "ok": true,
-   "observed": "answer lengths: 37,111,203,270,304,338,338… (14 samples)"
+   "observed": "answer lengths: 111,249,329,329… (12 samples)"
   },
   {
    "step": "2",
    "name": "the reply ends with this run's marker",
    "ok": true,
-   "observed": "its flame,\nIts beam sweeps silver over restless seas.\nLYNX12101617 stands watch without a name,\nA steadfast guardian in the salted breeze.\nThe gulls wheel high above the foaming tide,\nWhile distant ships find comfort in its gleam.\nThrough darkest hours, it turns the night aside.\nRef: QA5-C1-12101617"
+   "observed": " above the sea,\nIts silver beam untangles drifting mist.\nLYNX12161618 stands watch upon the stone,\nA steadfast star where storm-dark waters twist.\nGulls wheel like letters through the salted air,\nOld bells remember every sailor’s plea.\nBy dawn, its lantern crowns the quiet foam,\nRef: QA5-C1-12161618"
   },
   {
    "step": "2",
    "name": "the chat is saved: URL is /chat/<id>",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/19"
+   "observed": "https://demo.elitea.ai/app/chat/226"
   },
   {
    "step": "2",
@@ -150,7 +150,7 @@
    "step": "3",
    "name": "the follow-up reply recalls the name from the first reply (conversation context)",
    "ok": true,
-   "observed": "LYNX12101617"
+   "observed": "LYNX12161618"
   },
   {
    "step": "3",
@@ -171,26 +171,26 @@
    "step": "4",
    "name": "the conversation has a row in the Chats list (Today)",
    "ok": true,
-   "observed": "row 19"
+   "observed": "row 226"
   },
   {
    "step": "4",
    "name": "the row has an automatic name (not empty, not \"New Chat\")",
    "ok": true,
-   "observed": "Write an eight-line poem about a lighthouse. Name"
+   "observed": "Lighthouse Poem With Identifier"
   },
   {
    "step": "4",
    "name": "the chat is retitled from its first exchange (not left as the cut of the first message)",
-   "ok": false,
-   "observed": "first \"Write an eight-line poem about a lighthouse. Name\" · after 45 s \"Write an eight-line poem about a lighthouse. Name\"",
+   "ok": true,
+   "observed": "first \"Lighthouse Poem With Identifier\" · after 45 s \"Lighthouse Poem With Identifier\"",
    "defect": "D1"
   },
   {
    "step": "5",
    "name": "URL still points at the same chat",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/19"
+   "observed": "https://demo.elitea.ai/app/chat/226"
   },
   {
    "step": "5",
@@ -202,13 +202,13 @@
    "step": "5",
    "name": "the first reply with its marker is shown after reload",
    "ok": true,
-   "observed": "de,\nWhile distant ships find comfort in its gleam.\nThrough darkest hours, it turns the night aside.\nRef: QA5-C1-12101617 | LYNX12101617"
+   "observed": "the salted air,\nOld bells remember every sailor’s plea.\nBy dawn, its lantern crowns the quiet foam,\nRef: QA5-C1-12161618 | LYNX12161618"
   },
   {
    "step": "5",
    "name": "the follow-up reply is shown after reload",
    "ok": true,
-   "observed": "LYNX12101617"
+   "observed": "LYNX12161618"
   },
   {
    "step": "6",
@@ -220,23 +220,23 @@
    "step": "6",
    "name": "the row keeps its name",
    "ok": true,
-   "observed": "before \"Write an eight-line poem about a lighthouse. Name\" · now \"Write an eight-line poem about a lighthouse. Name\""
+   "observed": "before \"Lighthouse Poem With Identifier\" · now \"Lighthouse Poem With Identifier\""
   },
   {
    "step": "6",
    "name": "the selected row opens the same chat",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/19"
+   "observed": "https://demo.elitea.ai/app/chat/226"
   },
   {
    "step": "6",
    "name": "the history is back: first reply with marker, follow-up with the name",
    "ok": true,
-   "observed": "de,\nWhile distant ships find comfort in its gleam.\nThrough darkest hours, it turns the night aside.\nRef: QA5-C1-12101617 | LYNX12101617"
+   "observed": "the salted air,\nOld bells remember every sailor’s plea.\nBy dawn, its lantern crowns the quiet foam,\nRef: QA5-C1-12161618 | LYNX12161618"
   }
  ],
  "defects": {
-  "D1": "reproduced"
+  "D1": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -244,7 +244,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-CHAT-001",
  "slug": "keep-talking-to-a-model",
  "n": 1,
@@ -253,15 +253,17 @@
  "area": "chat",
  "old_status": "WORKS",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-09",
-  "qa": "marara-h",
-  "build": "…",
-  "report": "reports/chat/2026-12-09-marara-h.md",
-  "kind": "round",
-  "at": "2026-12-10T12:34Z"
- },
  "journey_doc": "journeys/chat/UJ-CHAT-001-keep-talking-to-a-model.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "marara-h",
+  "build": "?",
+  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T13:15Z",
+  "reason": "retest",
+  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+ },
  "assets": [
   "UJ-CHAT-001-0.png",
   "UJ-CHAT-001-1.png",
@@ -275,7 +277,7 @@
   "UJ-CHAT-001-4.png",
   "UJ-CHAT-001-5.png",
   "UJ-CHAT-001-6.png",
-  "UJ-CHAT-001-KNOWN.webm"
+  "UJ-CHAT-001-PASS.webm"
  ],
  "asset_urls": {
   "UJ-CHAT-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-0.png",
@@ -290,6 +292,6 @@
   "UJ-CHAT-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-4.png",
   "UJ-CHAT-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-5.png",
   "UJ-CHAT-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-6.png",
-  "UJ-CHAT-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-KNOWN.webm"
+  "UJ-CHAT-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-001-PASS.webm"
  }
 }

@@ -6,4 +6,5 @@ Journey: [UJ-CHAT-007](../../journeys/chat/UJ-CHAT-007-organise-chats.md) · lat
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 13:15 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12161644` | Corresponds to Old app | PASS with defects | — | [report](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) |
 | 2026-12-14 11:15 UTC | round | marara-h | demo.elitea.ai | … | `12141415` | KNOWN | PASS with defects | D17, D18 | [report](../../reports/chat/2026-12-09-marara-h.md) |
