@@ -1,0 +1,7 @@
+# mcp: run history
+
+Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; one page per journey under [`mcp/`](mcp/). Only the latest run's video and screenshots are kept (Release `evidence-mcp`); older runs keep their verdicts and reports here.
+
+| Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 07:25 UTC | round | [UJ-MCP-001](mcp/UJ-MCP-001.md) | connect-remote-mcp | factory | demo.elitea.ai | … | `12160723` | PASS (KNOWN D1, Low) | KNOWN | D1 | [report](../reports/mcp/2026-12-15-factory.md) |
