@@ -1,0 +1,222 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-001-connect-remote-mcp.js",
+ "run": "12160723",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Choose a unique name",
+   "ok": true,
+   "at": "072304",
+   "shot": "evidence/j1-0.png",
+   "ms": 6279
+  },
+  {
+   "n": "1",
+   "title": "MCPs → New MCP → Remote → Remote MCP",
+   "ok": true,
+   "at": "072310",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "urlBox",
+    "load",
+    "counter"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 9900
+  },
+  {
+   "n": "2",
+   "title": "Type name and URL",
+   "ok": true,
+   "at": "072320",
+   "loc": [
+    "nameBox",
+    "urlBox",
+    "load"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 4980
+  },
+  {
+   "n": "3",
+   "title": "Click Load Tools",
+   "ok": false,
+   "at": "072325",
+   "loc": [
+    "load",
+    "tool",
+    "counter",
+    "status"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 8104
+  },
+  {
+   "n": "4",
+   "title": "Deselect a tool",
+   "ok": true,
+   "at": "072333",
+   "loc": [
+    "tool",
+    "counter"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 4152
+  },
+  {
+   "n": "5",
+   "title": "Select it again",
+   "ok": true,
+   "at": "072338",
+   "loc": [
+    "tool",
+    "counter"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 4131
+  },
+  {
+   "n": "6",
+   "title": "Save",
+   "ok": true,
+   "at": "072342",
+   "loc": [
+    "save",
+    "nameBox",
+    "status",
+    "counter"
+   ],
+   "shot": "evidence/j1-6.png",
+   "ms": 7470
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "name chosen",
+   "ok": true,
+   "observed": "QA5-mcp-001-12160723"
+  },
+  {
+   "step": "1",
+   "name": "the form shows name and URL fields",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/mcps/create"
+  },
+  {
+   "step": "1",
+   "name": "Load Tools is disabled and Tools is 0/0",
+   "ok": true,
+   "observed": "TOOLS 0/0"
+  },
+  {
+   "step": "2",
+   "name": "Load Tools becomes enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "Tools counter is 3/3",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  },
+  {
+   "step": "3",
+   "name": "the three tool names are listed",
+   "ok": true,
+   "observed": "ask/read contents/read structure"
+  },
+  {
+   "step": "3",
+   "name": "connection status \"Connected!\" is shown after loading",
+   "ok": false,
+   "observed": "status badge count: 0",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "counter is 2/3",
+   "ok": true,
+   "observed": "TOOLS 2/3"
+  },
+  {
+   "step": "5",
+   "name": "counter is 3/3",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  },
+  {
+   "step": "6",
+   "name": "the saved MCP opens with its name",
+   "ok": true,
+   "observed": "QA5-mcp-001-12160723"
+  },
+  {
+   "step": "6",
+   "name": "connection status \"Connected!\" is shown on the saved MCP",
+   "ok": true,
+   "observed": "status shown"
+  },
+  {
+   "step": "6",
+   "name": "Tools is 3/3 after save",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-001",
+ "slug": "connect-remote-mcp",
+ "n": 1,
+ "title": "Connect a remote MCP server and load its tools",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "WORKS",
+ "report_verdict": "PASS (KNOWN D1, Low)",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T07:25Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-001-connect-remote-mcp.md",
+ "assets": [
+  "UJ-MCP-001-0.png",
+  "UJ-MCP-001-1.png",
+  "UJ-MCP-001-2.png",
+  "UJ-MCP-001-3-tools.png",
+  "UJ-MCP-001-3.png",
+  "UJ-MCP-001-4.png",
+  "UJ-MCP-001-5.png",
+  "UJ-MCP-001-6.png",
+  "UJ-MCP-001-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-0.png",
+  "UJ-MCP-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-1.png",
+  "UJ-MCP-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-2.png",
+  "UJ-MCP-001-3-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-3-tools.png",
+  "UJ-MCP-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-3.png",
+  "UJ-MCP-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-4.png",
+  "UJ-MCP-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-5.png",
+  "UJ-MCP-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-6.png",
+  "UJ-MCP-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-001-KNOWN.webm"
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-006-agent-uses-remote-mcp.js",
+ "run": "12160839",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed an MCP and an agent (API)",
+   "ok": true,
+   "at": "083905",
+   "shot": "evidence/j6-0.png",
+   "ms": 6458
+  },
+  {
+   "n": "1",
+   "title": "Open the agent: Tools section with its four tabs",
+   "ok": true,
+   "at": "083912",
+   "loc": [
+    "addMcp",
+    "tabs",
+    "card"
+   ],
+   "shot": "evidence/j6-1.png",
+   "ms": 11295
+  },
+  {
+   "n": "2",
+   "title": "Attach the MCP from the MCP tab",
+   "ok": true,
+   "at": "083923",
+   "loc": [
+    "addMcp",
+    "menuItem",
+    "card"
+   ],
+   "shot": "evidence/j6-2.png",
+   "ms": 5487
+  },
+  {
+   "n": "3",
+   "title": "Show its tools, then save the agent",
+   "ok": true,
+   "at": "083929",
+   "loc": [
+    "showTools",
+    "card",
+    "save"
+   ],
+   "shot": "evidence/j6-3.png",
+   "ms": 5705
+  },
+  {
+   "n": "4",
+   "title": "Reload: the MCP is still attached",
+   "ok": true,
+   "at": "083934",
+   "loc": [
+    "addMcp",
+    "card"
+   ],
+   "shot": "evidence/j6-4.png",
+   "ms": 5576
+  },
+  {
+   "n": "5",
+   "title": "Chat with the agent: it calls the MCP tool",
+   "ok": true,
+   "at": "083940",
+   "loc": [
+    "card"
+   ],
+   "shot": "evidence/j6-5.png",
+   "ms": 29878
+  },
+  {
+   "n": "6",
+   "title": "Remove the MCP from the agent",
+   "ok": true,
+   "at": "084010",
+   "loc": [
+    "addMcp",
+    "card",
+    "del",
+    "confirm",
+    "save"
+   ],
+   "shot": "evidence/j6-6.png",
+   "ms": 11496
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures exist",
+   "ok": true,
+   "observed": "mcp 22, agent 29"
+  },
+  {
+   "step": "1",
+   "name": "tab Toolkit is visible",
+   "ok": true,
+   "observed": "Toolkit"
+  },
+  {
+   "step": "1",
+   "name": "tab MCP is visible",
+   "ok": true,
+   "observed": "MCP"
+  },
+  {
+   "step": "1",
+   "name": "tab Agent is visible",
+   "ok": true,
+   "observed": "Agent"
+  },
+  {
+   "step": "1",
+   "name": "tab Pipeline is visible",
+   "ok": true,
+   "observed": "Pipeline"
+  },
+  {
+   "step": "1",
+   "name": "no MCP is attached yet",
+   "ok": true,
+   "observed": "no card"
+  },
+  {
+   "step": "2",
+   "name": "the MCP card shows the MCP name",
+   "ok": true,
+   "observed": "QA5-mcp-006-12160839"
+  },
+  {
+   "step": "3",
+   "name": "the three tools are listed",
+   "ok": true,
+   "observed": "ask / read contents / read structure"
+  },
+  {
+   "step": "3",
+   "name": "Save is disabled when nothing is pending",
+   "ok": true,
+   "observed": "saved"
+  },
+  {
+   "step": "4",
+   "name": "the MCP card is still there",
+   "ok": true,
+   "observed": "QA5-mcp-006-12160839"
+  },
+  {
+   "step": "5",
+   "name": "the reply names the MCP tool that was called",
+   "ok": true,
+   "observed": "Elitea\nGoal: List the first 3 documentation page titles from the GitHub repository facebook/react using the MCP tool. · Done when: 1 check\nWorked for <1s\nMCP ca"
+  },
+  {
+   "step": "5",
+   "name": "the reply lists page titles of the repository",
+   "ok": true,
+   "observed": "React Repository Overview  \nRepository Structure and Packages  \nFeature Flags System"
+  },
+  {
+   "step": "6",
+   "name": "the MCP card is gone",
+   "ok": true,
+   "observed": "no card"
+  },
+  {
+   "step": "6",
+   "name": "after reload no MCP is attached",
+   "ok": true,
+   "observed": "no card"
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-mcp-006-12160839": {
+   "kind": "mcp",
+   "id": "22",
+   "versions": []
+  },
+  "QA5-agent-006-12160839": {
+   "kind": "agent",
+   "id": "29",
+   "versions": [
+    {
+     "name": "base",
+     "id": "29"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-MCP-006",
+ "slug": "agent-uses-remote-mcp",
+ "n": 6,
+ "title": "Give an agent the tools of a remote MCP",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T08:42Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-006-agent-uses-remote-mcp.md",
+ "assets": [
+  "UJ-MCP-006-0.png",
+  "UJ-MCP-006-1.png",
+  "UJ-MCP-006-2.png",
+  "UJ-MCP-006-3-tools.png",
+  "UJ-MCP-006-3.png",
+  "UJ-MCP-006-4.png",
+  "UJ-MCP-006-5-reply.png",
+  "UJ-MCP-006-5.png",
+  "UJ-MCP-006-6.png",
+  "UJ-MCP-006-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-0.png",
+  "UJ-MCP-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-1.png",
+  "UJ-MCP-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-2.png",
+  "UJ-MCP-006-3-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-3-tools.png",
+  "UJ-MCP-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-3.png",
+  "UJ-MCP-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-4.png",
+  "UJ-MCP-006-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-5-reply.png",
+  "UJ-MCP-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-5.png",
+  "UJ-MCP-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-6.png",
+  "UJ-MCP-006-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-006-PASS.webm"
+ }
+}

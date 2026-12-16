@@ -1,0 +1,180 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-002-prove-tool-test-settings.js",
+ "run": "12160735",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Create and save a remote MCP with 3 tools (precondition, UI)",
+   "ok": true,
+   "at": "073529",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "urlBox",
+    "load",
+    "save",
+    "counter"
+   ],
+   "shot": "evidence/j2-0.png",
+   "ms": 13569
+  },
+  {
+   "n": "1",
+   "title": "Open the saved MCP: Test settings panel with a tool list",
+   "ok": true,
+   "at": "073542",
+   "loc": [
+    "pane"
+   ],
+   "shot": "evidence/j2-1.png",
+   "ms": 7836
+  },
+  {
+   "n": "2",
+   "title": "Run the tool",
+   "ok": false,
+   "at": "073550",
+   "loc": [
+    "pane",
+    "run",
+    "result"
+   ],
+   "shot": "evidence/j2-2.png",
+   "ms": 7087
+  },
+  {
+   "n": "3",
+   "title": "Copy icons below the result",
+   "ok": false,
+   "at": "073557",
+   "shot": "evidence/j2-3.png",
+   "ms": 3296
+  },
+  {
+   "n": "4",
+   "title": "Clear the chat",
+   "ok": false,
+   "at": "073601",
+   "shot": "evidence/j2-4.png",
+   "ms": 3282
+  },
+  {
+   "n": "5",
+   "title": "Run history lists the run",
+   "ok": false,
+   "at": "073604",
+   "loc": [
+    "history"
+   ],
+   "shot": "evidence/j2-5.png",
+   "ms": 6716
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the MCP is saved with 3/3 tools",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  },
+  {
+   "step": "1",
+   "name": "the Test settings panel is shown",
+   "ok": true,
+   "observed": "pane visible"
+  },
+  {
+   "step": "1",
+   "name": "the dropdown lists the three tools",
+   "ok": true,
+   "observed": "ask/contents/structure"
+  },
+  {
+   "step": "1",
+   "name": "the tool is selected and its parameter repoName is shown",
+   "ok": true,
+   "observed": "repoName field"
+  },
+  {
+   "step": "2",
+   "name": "the result lists the repository pages (\"Available pages\")",
+   "ok": false,
+   "observed": "The tool \"read_wiki_structure\" changes data, and this route only runs read-only tools.",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "Copy markdown and Copy text icons are visible",
+   "ok": false,
+   "observed": "markdown 0, text 0",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "a clear-chat control exists after a run",
+   "ok": false,
+   "observed": "count 0",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "a history entry for read_wiki_structure with status Success is listed",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/mcps/all/10",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-002",
+ "slug": "prove-tool-test-settings",
+ "n": 2,
+ "title": "Prove a tool in Test settings",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T07:37Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-002-prove-tool-test-settings.md",
+ "assets": [
+  "UJ-MCP-002-0.png",
+  "UJ-MCP-002-1.png",
+  "UJ-MCP-002-2-result.png",
+  "UJ-MCP-002-2.png",
+  "UJ-MCP-002-3.png",
+  "UJ-MCP-002-4.png",
+  "UJ-MCP-002-5-history.png",
+  "UJ-MCP-002-5.png",
+  "UJ-MCP-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-0.png",
+  "UJ-MCP-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-1.png",
+  "UJ-MCP-002-2-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-2-result.png",
+  "UJ-MCP-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-2.png",
+  "UJ-MCP-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-3.png",
+  "UJ-MCP-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-4.png",
+  "UJ-MCP-002-5-history.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-5-history.png",
+  "UJ-MCP-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-5.png",
+  "UJ-MCP-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-002-KNOWN.webm"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "spec": "j2-prove-tool-test-settings.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the MCP is saved with 3/3 tools",
+   "cond": "await poll(async () => (await loc('counter').innerText()).includes('3/3'), Boolean, 15000, 500)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Test settings panel is shown",
+   "cond": "(await loc('pane').innerText()).toUpperCase().includes('TEST SETTINGS')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the dropdown lists the three tools",
+   "cond": "(await page.getByTestId('select-option-ask_wiki_question').count()) && (await page.getByTestId('select-option-read_wiki_contents').count()) && (await page.getByTestId('select-option-read_wiki_structure').count())",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the tool is selected and its parameter repoName is shown",
+   "cond": "(await loc('pane').getByRole('textbox', { name: 'repoName' }).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the result lists the repository pages (\"Available pages\")",
+   "cond": "/Available pages|React Repository Overview/.test(txt)",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "Copy markdown and Copy text icons are visible",
+   "cond": "(await mk.count()) > 0 && (await tx.count()) > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "a clear-chat control exists after a run",
+   "cond": "(await clear.count()) > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "a history entry for read_wiki_structure with status Success is listed",
+   "cond": "(await pageText(/read_wiki_structure/)) > 0 && (await pageText(/Success/)) > 0",
+   "defect": "D1"
+  }
+ ]
+}

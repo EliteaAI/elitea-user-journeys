@@ -1,0 +1,77 @@
+{
+ "spec": "j1-connect-remote-mcp.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "name chosen",
+   "cond": "!!name",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the form shows name and URL fields",
+   "cond": "(await loc('nameBox').isVisible()) && (await loc('urlBox').isVisible())",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Load Tools is disabled and Tools is 0/0",
+   "cond": "(await loc('load').isDisabled()) && (await loc('counter').innerText()).includes('0/0')",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Load Tools becomes enabled",
+   "cond": "await poll(() => loc('load').isEnabled(), Boolean, 10000, 300)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Tools counter is 3/3",
+   "cond": "(await loc('counter').innerText()).includes('3/3')",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the three tool names are listed",
+   "cond": "(await loc('tool', 'Ask wiki question').count()) && (await loc('tool', 'Read wiki contents').count()) && (await loc('tool', 'Read wiki structure').count())",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "connection status \"Connected!\" is shown after loading",
+   "cond": "await loc('status').filter({ hasText: 'Connected' }).count() > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "counter is 2/3",
+   "cond": "await poll(async () => (await loc('counter').innerText()).includes('2/3'), Boolean, 8000, 300)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "counter is 3/3",
+   "cond": "await poll(async () => (await loc('counter').innerText()).includes('3/3'), Boolean, 8000, 300)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the saved MCP opens with its name",
+   "cond": "(await loc('nameBox').inputValue()) === name",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "connection status \"Connected!\" is shown on the saved MCP",
+   "cond": "await poll(async () => (await loc('status').filter({ hasText: 'Connected' }).count()) > 0, Boolean, 10000, 500)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Tools is 3/3 after save",
+   "cond": "await poll(async () => (await loc('counter').innerText()).includes('3/3'), Boolean, 15000, 500)",
+   "defect": null
+  }
+ ]
+}

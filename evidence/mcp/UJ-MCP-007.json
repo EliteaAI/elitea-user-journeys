@@ -1,0 +1,292 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-007-pipeline-mcp-node.js",
+ "run": "12160858",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed an MCP and a pipeline (API)",
+   "ok": true,
+   "at": "085822",
+   "shot": "evidence/j7-0.png",
+   "ms": 6485
+  },
+  {
+   "n": "1",
+   "title": "Open the pipeline and add an MCP node",
+   "ok": true,
+   "at": "085828",
+   "loc": [
+    "addNode",
+    "menuMcp",
+    "card",
+    "picker"
+   ],
+   "shot": "evidence/j7-1.png",
+   "ms": 13760
+  },
+  {
+   "n": "2",
+   "title": "Pick the MCP in the node",
+   "ok": true,
+   "at": "085842",
+   "loc": [
+    "picker",
+    "option",
+    "panel"
+   ],
+   "shot": "evidence/j7-2.png",
+   "ms": 9249
+  },
+  {
+   "n": "3",
+   "title": "Choose the tool read_wiki_structure",
+   "ok": true,
+   "at": "085851",
+   "loc": [
+    "panel",
+    "card"
+   ],
+   "shot": "evidence/j7-3.png",
+   "ms": 12324
+  },
+  {
+   "n": "4",
+   "title": "Make it the entrypoint, map the input in YAML, save",
+   "ok": true,
+   "at": "085904",
+   "loc": [
+    "entry",
+    "yaml",
+    "panel",
+    "flow",
+    "card",
+    "save"
+   ],
+   "shot": "evidence/j7-4.png",
+   "ms": 14907
+  },
+  {
+   "n": "5",
+   "title": "Reload: the node and the attached MCP are kept",
+   "ok": false,
+   "at": "085919",
+   "loc": [
+    "addNode",
+    "card"
+   ],
+   "shot": "evidence/j7-5.png",
+   "ms": 6617
+  },
+  {
+   "n": "6",
+   "title": "Test Pipeline: the run calls the MCP tool",
+   "ok": false,
+   "at": "085925",
+   "loc": [
+    "test"
+   ],
+   "shot": "evidence/j7-6.png",
+   "ms": 160631
+  },
+  {
+   "n": "7",
+   "title": "Change the node tool to read_wiki_contents",
+   "ok": false,
+   "at": "090206",
+   "loc": [
+    "card"
+   ],
+   "error": "locator.click: Timeout 30000ms exceeded.",
+   "kind": "locator",
+   "shot": "evidence/j7-7-error.png",
+   "ms": 31878
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures exist",
+   "ok": true,
+   "observed": "mcp 26, pipeline 33"
+  },
+  {
+   "step": "1",
+   "name": "exactly one MCP node was added",
+   "ok": true,
+   "observed": "one node"
+  },
+  {
+   "step": "1",
+   "name": "the MCP node is on the canvas, not configured",
+   "ok": true,
+   "observed": "MCP_1"
+  },
+  {
+   "step": "1",
+   "name": "the node panel asks for an MCP",
+   "ok": true,
+   "observed": "picker"
+  },
+  {
+   "step": "2",
+   "name": "the node panel shows the MCP name",
+   "ok": true,
+   "observed": "QA5-mcp-007-12160858"
+  },
+  {
+   "step": "2",
+   "name": "a Tool field appears",
+   "ok": true,
+   "observed": "Tool"
+  },
+  {
+   "step": "3",
+   "name": "tool ask_wiki_question is offered",
+   "ok": true,
+   "observed": "ask_wiki_question"
+  },
+  {
+   "step": "3",
+   "name": "tool read_wiki_contents is offered",
+   "ok": true,
+   "observed": "read_wiki_contents"
+  },
+  {
+   "step": "3",
+   "name": "tool read_wiki_structure is offered",
+   "ok": true,
+   "observed": "read_wiki_structure"
+  },
+  {
+   "step": "3",
+   "name": "the card shows MCP › tool",
+   "ok": true,
+   "observed": "MCP_1 MCP QA5-mcp-007-12160858 › read_wiki_structure Input Output"
+  },
+  {
+   "step": "3",
+   "name": "no admission warning is left",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "the node is the entrypoint",
+   "ok": true,
+   "observed": "Entrypoint"
+  },
+  {
+   "step": "4",
+   "name": "Save is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "4",
+   "name": "Save is disabled after saving",
+   "ok": true,
+   "observed": "saved"
+  },
+  {
+   "step": "5",
+   "name": "the card keeps the MCP and the tool",
+   "ok": false,
+   "observed": "MCP_1 MCP Entrypoint"
+  },
+  {
+   "step": "5",
+   "name": "the MCP is listed in the pipeline Tools",
+   "ok": true,
+   "observed": "TOOLS QA5-mcp-007-12160858 Show tools Used by MCP_1 INTERNAL TOOLS Attachments"
+  },
+  {
+   "step": "6",
+   "name": "the run shows the MCP tool call",
+   "ok": false,
+   "observed": "QA5-pipe-007-12160858\nFinal Pipeline State JSON (2 keys)\nTree\nRaw JSON\nShow internal keys\nCopy JSON\noutput\ndict\n{\"result\":\"Available pages for facebook/react:\\n"
+  },
+  {
+   "step": "6",
+   "name": "the run lists page titles of the repository",
+   "ok": true,
+   "observed": "l\\n  - 3.5 React Native Renderer (Fabric)\\n  - 3.6 View Transitions and Gesture Scheduling\\n- 4 React Compiler\\n  - 4.1 Compiler Pipeline and HIR\\n  - 4.2 Compi"
+  },
+  {
+   "step": "7",
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "locator.click: Timeout 30000ms exceeded."
+  }
+ ],
+ "defects": {},
+ "fixtures": {
+  "QA5-mcp-007-12160858": {
+   "kind": "mcp",
+   "id": "26",
+   "versions": []
+  },
+  "QA5-pipe-007-12160858": {
+   "kind": "pipeline",
+   "id": "33",
+   "versions": [
+    {
+     "name": "base",
+     "id": "33"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('pipeline-node-v2-card-mcp-1')\n    - locator resolved to <div data-mini=\"true\" data-performing=\"false\" class=\"MuiBox-root css-jsh6bp\" data-testid=\"pipeline-node-v2-card-mcp-1\">…</div>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"react-flow__pane draggable\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"react-flow__pane draggable\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    20 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"react-flow__pane draggable\">…</div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n\n    at evalmachine.<anonymous>:515:21\n    at step (evalmachine.<anonymous>:74:15)\n    at async evalmachine.<anonymous>:514:1\n    at asyn",
+ "verdict": "FAIL",
+ "id": "UJ-MCP-007",
+ "slug": "pipeline-mcp-node",
+ "n": 7,
+ "title": "Call a remote MCP from a pipeline MCP node",
+ "priority": "2",
+ "area": "mcp",
+ "old_status": "WORKS",
+ "report_verdict": "",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T09:06Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-007-pipeline-mcp-node.md",
+ "assets": [
+  "UJ-MCP-007-0.png",
+  "UJ-MCP-007-1.png",
+  "UJ-MCP-007-2.png",
+  "UJ-MCP-007-3-node.png",
+  "UJ-MCP-007-3.png",
+  "UJ-MCP-007-4.png",
+  "UJ-MCP-007-5.png",
+  "UJ-MCP-007-6-run.png",
+  "UJ-MCP-007-6.png",
+  "UJ-MCP-007-7-error.png",
+  "UJ-MCP-007-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-0.png",
+  "UJ-MCP-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-1.png",
+  "UJ-MCP-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-2.png",
+  "UJ-MCP-007-3-node.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-3-node.png",
+  "UJ-MCP-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-3.png",
+  "UJ-MCP-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-4.png",
+  "UJ-MCP-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-5.png",
+  "UJ-MCP-007-6-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-6-run.png",
+  "UJ-MCP-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-6.png",
+  "UJ-MCP-007-7-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-7-error.png",
+  "UJ-MCP-007-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-007-FAIL.webm"
+ }
+}
