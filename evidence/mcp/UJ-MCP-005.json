@@ -1,0 +1,190 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-005-recover-unreachable-server.js",
+ "run": "12160814",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Choose a unique name",
+   "ok": true,
+   "at": "081408",
+   "shot": "evidence/j5-0.png",
+   "ms": 6286
+  },
+  {
+   "n": "1",
+   "title": "New Remote MCP with an unreachable URL",
+   "ok": true,
+   "at": "081415",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "urlBox",
+    "load"
+   ],
+   "shot": "evidence/j5-1.png",
+   "ms": 11145
+  },
+  {
+   "n": "2",
+   "title": "Load Tools fails with a clear error and no tools",
+   "ok": true,
+   "at": "081426",
+   "loc": [
+    "load",
+    "counter",
+    "tool"
+   ],
+   "shot": "evidence/j5-2.png",
+   "ms": 7085
+  },
+  {
+   "n": "3",
+   "title": "Fix the URL and load the tools",
+   "ok": true,
+   "at": "081433",
+   "loc": [
+    "urlBox",
+    "load",
+    "tool",
+    "counter"
+   ],
+   "shot": "evidence/j5-3.png",
+   "ms": 10535
+  },
+  {
+   "n": "4",
+   "title": "Save: the MCP opens connected with its tools",
+   "ok": true,
+   "at": "081443",
+   "loc": [
+    "save",
+    "nameBox",
+    "status",
+    "counter"
+   ],
+   "shot": "evidence/j5-4.png",
+   "ms": 7463
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "name chosen",
+   "ok": true,
+   "observed": "QA5-mcp-005-12160814"
+  },
+  {
+   "step": "1",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": null,
+    "to": "44"
+   }
+  },
+  {
+   "step": "1",
+   "name": "Load Tools is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "2",
+   "name": "an error about the failed tool sync is shown",
+   "ok": true,
+   "observed": "P Project: Private Chats Yesterday 28 Previous 7 days 5 Archived Applications Artifacts Marketplace Workshop Agents Pipe"
+  },
+  {
+   "step": "2",
+   "name": "Tools stays 0/0",
+   "ok": true,
+   "observed": "TOOLS 0/0"
+  },
+  {
+   "step": "2",
+   "name": "no tool is listed",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "3",
+   "name": "Tools counter is 3/3",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  },
+  {
+   "step": "3",
+   "name": "the three tool names are listed",
+   "ok": true,
+   "observed": "ask/read contents/read structure"
+  },
+  {
+   "step": "4",
+   "name": "the saved MCP opens with its name",
+   "ok": true,
+   "observed": "QA5-mcp-005-12160814"
+  },
+  {
+   "step": "4",
+   "name": "connection status \"Connected!\" is shown",
+   "ok": true,
+   "observed": "status shown"
+  },
+  {
+   "step": "4",
+   "name": "Tools is 3/3 after save",
+   "ok": true,
+   "observed": "TOOLS 3/3"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-MCP-005",
+ "slug": "recover-unreachable-server",
+ "n": 5,
+ "title": "Recover from an unreachable server",
+ "priority": "2",
+ "area": "mcp",
+ "old_status": "WORKS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T08:15Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-005-recover-unreachable-server.md",
+ "assets": [
+  "UJ-MCP-005-0.png",
+  "UJ-MCP-005-1.png",
+  "UJ-MCP-005-2-error.png",
+  "UJ-MCP-005-2.png",
+  "UJ-MCP-005-3-tools.png",
+  "UJ-MCP-005-3.png",
+  "UJ-MCP-005-4.png",
+  "UJ-MCP-005-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-0.png",
+  "UJ-MCP-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-1.png",
+  "UJ-MCP-005-2-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-2-error.png",
+  "UJ-MCP-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-2.png",
+  "UJ-MCP-005-3-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-3-tools.png",
+  "UJ-MCP-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-3.png",
+  "UJ-MCP-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-4.png",
+  "UJ-MCP-005-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-005-PASS.webm"
+ }
+}
