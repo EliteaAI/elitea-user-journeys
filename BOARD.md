@@ -22,10 +22,11 @@ Two environments, two roles:
 | **Backlog** | New ticket; nothing happens | GitHub (new issue) |
 | **Approved** | Go signal: the loop picks it up within 15 min | **You** |
 | **In Progress** | The loop is working on it, or a design is between two journey sessions | Loop |
-| **Blocked** | Waiting for a person: the last comment ends with `Waiting on: …` | Loop |
-| **In Review** | The loop opened PRs; they wait for your review | Loop |
+| **Blocked** | A real blocker (env, login, a question, a privacy doubt): the last comment ends with `Waiting on: …` | Loop |
+| **Plan Review** | A design plan is posted; approve it on the ticket (`✅ Journeys approved`), then move the card to Approved | Loop |
+| **PR Review** | The loop opened PRs; review and merge them. Each PR says `Closes #<ticket>`, so merging it closes the ticket | Loop |
 | **Ready** | Result posted; nothing to review | Loop |
-| **Done** | Closed after you merged / accepted | **You** |
+| **Done** | Accepted and closed | **You** (or GitHub, when the ticket is closed by a merged PR) |
 
 The loop never moves a card to **Approved** or **Done**, and never merges a PR. Every session ends with a result
 comment and a ⏱️ *Session spend* comment (time, tokens, ≈ money).
@@ -71,16 +72,16 @@ Field guide:
 
 Then drag the card to **Approved**.
 
-### Step D2 — the plan session (≈ 3 min) → card in **Blocked**
+### Step D2 — the plan session (≈ 3 min) → card in **Plan Review**
 The loop investigates the feature from docs, OneTest cases, automated tests and the old and new code. **It opens no
 environment** — no dev walk, no NG run yet. It posts a comment **`## Proposed journeys`**: a table of journeys with
 new IDs (`UJ-<AREA>-NNN`), priority, TMS cases and why; what is out of scope; blocking questions, if any.
 
-The card goes to **Blocked** with `Waiting on: journey approval`. **This is by design**: nothing is built until a
-person reviews the plan.
+The card goes to **Plan Review** with `Waiting on: plan review`. **This is by design**: nothing is built until a
+person reviews the plan. (Blocked is only for real blockers.)
 
 ### Step D3 — review and approve
-Read the plan, then comment on the ticket and drag the card back to **Approved**.
+Read the plan, then comment on the ticket and drag the card from **Plan Review** back to **Approved**.
 
 > [!IMPORTANT]
 > **The approval text is exact.** The plan is approved only by a comment whose **first line** is
@@ -121,7 +122,7 @@ For each approved journey, in plan order, one fresh session:
 
 The card stays **In Progress** between journeys and the next session starts by itself — no action from you.
 
-### Step D5 — last journey done → card in **In Review**
+### Step D5 — last journey done → card in **PR Review**
 The final comment lists every journey with its verdict, the PR, the bugs, and decisions left to you (deviations not
 filed, lessons for the skills).
 
@@ -132,7 +133,8 @@ Open the PR linked in the final comment and check:
 - **the screenshots — the repo is public**: no person's name or e-mail;
 - the journeys are under the right `journeys/<area>/` folder.
 
-Ask for changes in a PR comment (or fix it yourself), then **merge it yourself**. Close the ticket → card to **Done**.
+Ask for changes in a PR comment (or fix it yourself), then **merge it yourself**. The PR says `Closes #<ticket>`, so
+the merge closes the ticket; move the card to **Done** if the board did not do it.
 
 ## 4. Regression — re-run published journeys on DEMO
 
@@ -159,18 +161,18 @@ Form **Regression — run journeys**. Examples:
 
 Then drag the card to **Approved**.
 
-### Step R2 — the run → card in **In Review** or **Ready**
+### Step R2 — the run → card in **PR Review** or **Ready**
 Each journey runs once on DEMO. Verdicts: **PASS** · **KNOWN** (a known defect reproduced) · **FAIL** (new defect,
 confirmed by a control run) · **DRIFT** (the UI moved; repaired when *Repair specs* = yes) · **ENV** (env down) ·
 **LOGIN** · **UNAPPROVED** (a spec's checks changed; needs the area owner).
-- PRs opened (re-run publish, heal) → **In Review**.
+- PRs opened (re-run publish, heal) → **PR Review**.
 - Publish off and nothing to review → **Ready**.
 - A long selection that does not fit one session publishes what it finished and stays **In Progress**; the next
   session continues by itself.
 
 ### Step R3 — review and merge (you)
 Merge the re-run PR (and any heal PR: it may change only locators, routes and waits — never what a journey checks).
-Close the ticket → **Done**.
+The merge closes the ticket (`Closes #<ticket>`) → **Done**.
 
 ## 5. Heal — repair one spec after UI drift
 
@@ -181,7 +183,7 @@ Close the ticket → **Done**.
 | What changed in the UI | `The Save button moved into a menu` *(optional)* |
 
 Drag to **Approved**. The journey runs once on DEMO:
-- **DRIFT** → the spec is repaired and re-run → heal PR + re-run PR → **In Review** → you review and merge.
+- **DRIFT** → the spec is repaired and re-run → heal PR + re-run PR → **PR Review** → you review and merge.
 - Any other verdict → reported, nothing to heal, no PR → **Ready**.
 
 ## 6. NG bugs — file one, or sync the snapshot
@@ -195,7 +197,7 @@ Drag to **Approved**. The journey runs once on DEMO:
 
 - **File** — uses the journey's latest published run as evidence; checks for duplicates first (a duplicate is
   linked, not filed again); files in elitea-ng/elitea-platform → **Ready**.
-- **Sync** — refreshes `bugs/` and the *Related NG Bugs* column → a small PR → **In Review** → you merge.
+- **Sync** — refreshes `bugs/` and the *Related NG Bugs* column → a small PR → **PR Review** → you merge.
 
 ## 7. When a card is Blocked
 
@@ -204,10 +206,9 @@ the only way to restart it.
 
 | Waiting on | What to do |
 |---|---|
-| `journey approval` | Design step D3 |
 | `#<n>` with a `question` label | Answer in that issue, then drag the card back |
 | `#<n>` with a `bug` label | A problem in this repo (spec harness, files): fix or comment there, then drag back |
-| `#<other design>` | Two designs of one area can't run at once; drag back when the other one is in review |
+| `#<other design>` | Two designs of one area can't run at once; drag back when the other one is in PR Review |
 | LOGIN / ENV | The env or the test user is down: check the env, then drag back |
 | a privacy finding | Something in a screenshot or text looked personal: check the round, then drag back |
 | *3 sessions ended without a published result* | Crashes or gateway errors: read the comments, then drag back |
@@ -217,9 +218,9 @@ the only way to restart it.
 
 ```
 Create  → issues/new/choose → form → Submit → card to Approved
-Design  → Blocked (plan) → comment "✅ Journeys approved" → Approved
+Design  → Plan Review (plan) → comment "✅ Journeys approved" → Approved
         → In Progress (one journey per session, "Journey built" comments)
-        → In Review → you merge the PR → close → Done
-Regression / Heal / Bugs → Approved → In Review (merge the PRs) or Ready → close → Done
+        → PR Review → you merge the PR (closes the ticket) → Done
+Regression / Heal / Bugs → Approved → PR Review (merge the PRs) or Ready → close → Done
 Blocked → do what "Waiting on" says → Approved
 ```
