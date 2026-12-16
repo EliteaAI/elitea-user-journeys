@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-001 — Create a bucket and get files into it: latest run
 
-**Corresponds to Old app** · run `12021608` · published 2026-12-02 13:28 UTC · dzianisslava · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 1
+**Corresponds to Old app** · run `12161528` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 1
 
-Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md) · spec: [UJ-ARTIFACT-001-bucket-upload.js](../../specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js) · report: [2026-12-02-dzianisslava.md](../../reports/artifact/2026-12-02-dzianisslava.md) · [history](../../history/artifact/UJ-ARTIFACT-001.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md) · spec: [UJ-ARTIFACT-001-bucket-upload.js](../../specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-001.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 ## Step 0 ✔ Open the Artifacts page
 
@@ -21,8 +21,8 @@ Journey: [UJ-ARTIFACT-001](../../journeys/artifact/UJ-ARTIFACT-001-bucket-upload
 
 ## Step 2 ✔ Create the bucket
 
-- ✔ the new bucket is listed and selected → "qa5-art-12021608"
-- ✔ its heading shows the name → "qa5-art-12021608"
+- ✔ the new bucket is listed and selected → "qa5-art-12161528"
+- ✔ its heading shows the name → "qa5-art-12161528"
 
 ![UJ-ARTIFACT-001-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-2.png)
 

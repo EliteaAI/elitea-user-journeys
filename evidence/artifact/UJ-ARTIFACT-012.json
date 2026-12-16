@@ -1,65 +1,64 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-012-upload-hygiene.js",
- "run": "12031305",
+ "run": "12161546",
  "base": "https://demo.elitea.ai",
- "project": "35",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed an empty bucket (API)",
    "ok": true,
-   "at": "100511",
-   "shot": "evidence/j12-0.png",
-   "ms": 6781
+   "at": "124634",
+   "shot": "evidence/UJ-ARTIFACT-012-0.png",
+   "ms": 6889
   },
   {
    "n": "1",
    "title": "Files with forbidden characters in the name are refused",
    "ok": true,
-   "at": "100518",
-   "shot": "evidence/j12-1.png",
-   "ms": 16222
+   "at": "124641",
+   "shot": "evidence/UJ-ARTIFACT-012-1.png",
+   "ms": 16184
   },
   {
    "n": "2",
    "title": "The folder path is validated in the upload dialog",
    "ok": true,
-   "at": "100534",
-   "shot": "evidence/j12-2.png",
-   "ms": 27193
+   "at": "124657",
+   "shot": "evidence/UJ-ARTIFACT-012-2.png",
+   "ms": 27204
   },
   {
    "n": "3",
    "title": "Valid names with spaces, @, !, parentheses and non-Latin letters upload",
    "ok": true,
-   "at": "100601",
-   "shot": "evidence/j12-3.png",
-   "ms": 18897
+   "at": "124725",
+   "shot": "evidence/UJ-ARTIFACT-012-3.png",
+   "ms": 18831
   },
   {
    "n": "4",
    "title": "Each of them opens in the preview",
-   "ok": false,
-   "at": "100620",
-   "shot": "evidence/j12-4.png",
-   "ms": 34140
+   "ok": true,
+   "at": "124744",
+   "shot": "evidence/UJ-ARTIFACT-012-4.png",
+   "ms": 19532
   },
   {
    "n": "5",
    "title": "Uploading into an existing folder does not duplicate it",
    "ok": true,
-   "at": "100655",
-   "shot": "evidence/j12-5.png",
-   "ms": 15059
+   "at": "124803",
+   "shot": "evidence/UJ-ARTIFACT-012-5.png",
+   "ms": 14963
   },
   {
    "n": "6",
    "title": "A path of 10 levels uploads",
    "ok": true,
-   "at": "100710",
-   "shot": "evidence/j12-6.png",
-   "ms": 10253
+   "at": "124818",
+   "shot": "evidence/UJ-ARTIFACT-012-6.png",
+   "ms": 10192
   }
  ],
  "checks": [
@@ -110,7 +109,7 @@
    "step": "2",
    "name": "\"invalid//folder\" is refused (double slash)",
    "ok": true,
-   "observed": "05 Additional folder path Additional folder path Path must not contain consecutive separators. Cancel Continue"
+   "observed": "46 Additional folder path Additional folder path Path must not contain consecutive separators. Cancel Continue"
   },
   {
    "step": "2",
@@ -122,7 +121,7 @@
    "step": "2",
    "name": "\"a#b\" is refused (forbidden character)",
    "ok": true,
-   "observed": "12031305 Additional folder path Additional folder path \"a#b\" contains forbidden character \"#\". Cancel Continue"
+   "observed": "12161546 Additional folder path Additional folder path \"a#b\" contains forbidden character \"#\". Cancel Continue"
   },
   {
    "step": "2",
@@ -134,7 +133,7 @@
    "step": "2",
    "name": "\"l0/l1/l2/l3/l4/l5/l6/l7/l8/l9/l10\" is refused (11 levels)",
    "ok": true,
-   "observed": "-hyg-12031305 Additional folder path Additional folder path Maximum folder depth is 10 levels. Cancel Continue"
+   "observed": "-hyg-12161546 Additional folder path Additional folder path Maximum folder depth is 10 levels. Cancel Continue"
   },
   {
    "step": "2",
@@ -175,15 +174,15 @@
   {
    "step": "4",
    "name": "report (final).txt opens and shows its content",
-   "ok": false,
-   "observed": "Failed to load file content",
+   "ok": true,
+   "observed": "content",
    "defect": "D6"
   },
   {
    "step": "4",
    "name": "ts uplo@ad @!.txt opens and shows its content",
-   "ok": false,
-   "observed": "Failed to load file content",
+   "ok": true,
+   "observed": "content",
    "defect": "D6"
   },
   {
@@ -206,7 +205,7 @@
   }
  ],
  "defects": {
-  "D6": "reproduced"
+  "D6": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -214,7 +213,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-012",
  "slug": "upload-hygiene",
  "n": 12,
@@ -223,15 +222,17 @@
  "area": "artifact",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-02",
-  "qa": "dzianisslava",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/artifact/2026-12-02-dzianisslava.md",
-  "at": "2026-12-03T10:36Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-012-upload-hygiene.md",
+ "published": {
+  "date": "2026-12-16",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+ },
  "assets": [
   "UJ-ARTIFACT-012-0.png",
   "UJ-ARTIFACT-012-1-refused.png",
@@ -240,13 +241,11 @@
   "UJ-ARTIFACT-012-2.png",
   "UJ-ARTIFACT-012-3-listed.png",
   "UJ-ARTIFACT-012-3.png",
-  "UJ-ARTIFACT-012-4-failed.png",
   "UJ-ARTIFACT-012-4.png",
   "UJ-ARTIFACT-012-5-docs.png",
   "UJ-ARTIFACT-012-5.png",
   "UJ-ARTIFACT-012-6-deep.png",
-  "UJ-ARTIFACT-012-6.png",
-  "UJ-ARTIFACT-012-KNOWN.webm"
+  "UJ-ARTIFACT-012-6.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-0.png",
@@ -256,12 +255,10 @@
   "UJ-ARTIFACT-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-2.png",
   "UJ-ARTIFACT-012-3-listed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3-listed.png",
   "UJ-ARTIFACT-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-3.png",
-  "UJ-ARTIFACT-012-4-failed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4-failed.png",
   "UJ-ARTIFACT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-4.png",
   "UJ-ARTIFACT-012-5-docs.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-5-docs.png",
   "UJ-ARTIFACT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-5.png",
   "UJ-ARTIFACT-012-6-deep.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-6-deep.png",
-  "UJ-ARTIFACT-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-6.png",
-  "UJ-ARTIFACT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-KNOWN.webm"
+  "UJ-ARTIFACT-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-012-6.png"
  }
 }

@@ -1,41 +1,40 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-004-toolkit-writes.js",
- "run": "12071330",
+ "run": "12161533",
  "base": "https://demo.elitea.ai",
- "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed bucket, Artifact toolkit and agent (API)",
    "ok": true,
-   "at": "103026",
+   "at": "123312",
    "shot": "evidence/UJ-ARTIFACT-004-0.png",
-   "ms": 11775
+   "ms": 11706
   },
   {
    "n": "1",
    "title": "Ask the agent to create two files",
    "ok": true,
-   "at": "103038",
+   "at": "123324",
    "shot": "evidence/UJ-ARTIFACT-004-1.png",
-   "ms": 20426
+   "ms": 15820
   },
   {
    "n": "2",
    "title": "Both files are in the bucket",
    "ok": true,
-   "at": "103058",
+   "at": "123339",
    "shot": "evidence/UJ-ARTIFACT-004-2.png",
-   "ms": 9209
+   "ms": 9172
   },
   {
    "n": "3",
    "title": "The file content matches",
    "ok": true,
-   "at": "103107",
+   "at": "123349",
    "shot": "evidence/UJ-ARTIFACT-004-3.png",
-   "ms": 7129
+   "ms": 7157
   }
  ],
  "checks": [
@@ -43,13 +42,13 @@
    "step": "0",
    "name": "the agent opens",
    "ok": true,
-   "observed": "QA5-art-writer-12071330"
+   "observed": "QA5-art-writer-12161533"
   },
   {
    "step": "0",
    "name": "its Artifact toolkit is attached",
    "ok": true,
-   "observed": "QA5-art-tk-12071330"
+   "observed": "QA5-art-tk-12161533"
   },
   {
    "step": "1",
@@ -86,7 +85,7 @@
    "step": "3",
    "name": "the preview shows the marker",
    "ok": true,
-   "observed": "Ref: ART-12071330"
+   "observed": "Ref: ART-12161533"
   }
  ],
  "defects": {},
@@ -107,31 +106,27 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-004-toolkit-writes.md",
  "published": {
-  "date": "2026-12-07",
+  "date": "2026-12-16",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-07-1044-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-07T10:44Z",
-  "reason": "retest",
-  "note": "re-run after the spec fixes of PR 20: known defects tagged (D7-D11), duplicate steps removed"
+  "at": "2026-12-16T15:14Z",
+  "reason": "regression",
+  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
  },
  "assets": [
   "UJ-ARTIFACT-004-0.png",
-  "UJ-ARTIFACT-004-1-reply.png",
   "UJ-ARTIFACT-004-1.png",
   "UJ-ARTIFACT-004-2-reports.png",
   "UJ-ARTIFACT-004-2.png",
-  "UJ-ARTIFACT-004-3.png",
-  "UJ-ARTIFACT-004-PASS.webm"
+  "UJ-ARTIFACT-004-3.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-0.png",
-  "UJ-ARTIFACT-004-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-1-reply.png",
   "UJ-ARTIFACT-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-1.png",
   "UJ-ARTIFACT-004-2-reports.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-2-reports.png",
   "UJ-ARTIFACT-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-2.png",
-  "UJ-ARTIFACT-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-3.png",
-  "UJ-ARTIFACT-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-PASS.webm"
+  "UJ-ARTIFACT-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-004-3.png"
  }
 }

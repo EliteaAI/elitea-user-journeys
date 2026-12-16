@@ -1,10 +1,8 @@
 # UJ-ARTIFACT-014 — Chat output becomes an artifact: latest run
 
-**KNOWN** · run `12071334` · published 2026-12-07 10:44 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
+**FAIL** · run `12161552` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 2
 
-Journey: [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.md) · spec: [UJ-ARTIFACT-014-chat-output.js](../../specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js) · report: [2026-12-07-1044-dzianisslava-rerun.md](../../reports/artifact/2026-12-07-1044-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-014.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
-
-🎬 **Video of the whole run:** [UJ-ARTIFACT-014-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-ARTIFACT-014](../../journeys/artifact/UJ-ARTIFACT-014-chat-output.md) · spec: [UJ-ARTIFACT-014-chat-output.js](../../specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-014.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 Known defects: **D9** reproduced
 
@@ -14,13 +12,12 @@ Known defects: **D9** reproduced
 
 ![UJ-ARTIFACT-014-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-0.png)
 
-## Step 1 ✔ The agent creates a markdown file in chat
+## Step 1 ✘ The agent creates a markdown file in chat
 
-- ✔ the reply names the file → "Created qa5-note.md."
-- ✔ the file is in the bucket with the requested content → "# QA5 note\nRef: ART-12071334"
+- ✘ the reply names the file → "no reply"
+- ✘ the file is in the bucket with the requested content → "null"
 
 ![UJ-ARTIFACT-014-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1.png)
-![UJ-ARTIFACT-014-1-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1-reply.png)
 
 ## Step 2 ✘ The chat shows the created file as a file item with the file name
 
