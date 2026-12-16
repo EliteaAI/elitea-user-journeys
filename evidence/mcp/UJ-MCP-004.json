@@ -1,0 +1,343 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-004-edit-and-discard.js",
+ "run": "12160805",
+ "base": "https://demo.elitea.ai",
+ "project": "44",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Create and save a remote MCP",
+   "ok": true,
+   "at": "080558",
+   "loc": [
+    "newMcp",
+    "remoteMcp",
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "timeoutBox",
+    "ttlBox",
+    "caching",
+    "tls",
+    "save"
+   ],
+   "shot": "evidence/j4-0.png",
+   "ms": 19181
+  },
+  {
+   "n": "1",
+   "title": "Untouched MCP: Save and Cancel are disabled",
+   "ok": true,
+   "at": "080617",
+   "loc": [
+    "save",
+    "cancelEdit"
+   ],
+   "shot": "evidence/j4-1.png",
+   "ms": 6199
+  },
+  {
+   "n": "2",
+   "title": "Change name, description, URL, Timeout, caching and TLS",
+   "ok": true,
+   "at": "080624",
+   "loc": [
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "timeoutBox",
+    "caching",
+    "tls",
+    "save",
+    "cancelEdit"
+   ],
+   "shot": "evidence/j4-2.png",
+   "ms": 9998
+  },
+  {
+   "n": "3",
+   "title": "Cancel and confirm Discard: every field is back",
+   "ok": true,
+   "at": "080634",
+   "loc": [
+    "cancelEdit",
+    "dialog",
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "timeoutBox",
+    "caching",
+    "tls",
+    "save"
+   ],
+   "shot": "evidence/j4-3.png",
+   "ms": 17915
+  },
+  {
+   "n": "4",
+   "title": "Change the fields again and Save",
+   "ok": true,
+   "at": "080651",
+   "loc": [
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "timeoutBox",
+    "caching",
+    "tls",
+    "save"
+   ],
+   "shot": "evidence/j4-4.png",
+   "ms": 14721
+  },
+  {
+   "n": "5",
+   "title": "Reload: the saved values are kept",
+   "ok": true,
+   "at": "080706",
+   "loc": [
+    "nameBox",
+    "descBox",
+    "urlBox",
+    "timeoutBox",
+    "caching",
+    "tls"
+   ],
+   "shot": "evidence/j4-5.png",
+   "ms": 13616
+  },
+  {
+   "n": "6",
+   "title": "Raw Json shows the saved values",
+   "ok": true,
+   "at": "080720",
+   "loc": [
+    "rawJson"
+   ],
+   "shot": "evidence/j4-6.png",
+   "ms": 8602
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the saved MCP opens with its name",
+   "ok": true,
+   "observed": "QA5-mcp-004-12160805"
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "1",
+   "name": "Cancel is disabled",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "2",
+   "name": "Save is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "2",
+   "name": "Cancel is enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "a dialog asks to confirm discarding",
+   "ok": true,
+   "observed": "Warning Are you sure you want to discard changes? Cancel Discard"
+  },
+  {
+   "step": "3",
+   "name": "name is the original",
+   "ok": true,
+   "observed": "QA5-mcp-004-12160805"
+  },
+  {
+   "step": "3",
+   "name": "description is the original",
+   "ok": true,
+   "observed": "Edit test MCP"
+  },
+  {
+   "step": "3",
+   "name": "URL is the original",
+   "ok": true,
+   "observed": "https://mcp.example.com/mcp"
+  },
+  {
+   "step": "3",
+   "name": "Timeout is the original 300",
+   "ok": true,
+   "observed": "300"
+  },
+  {
+   "step": "3",
+   "name": "Enable Caching is checked again",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "3",
+   "name": "Verify TLS is checked again",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "3",
+   "name": "Save is disabled again",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "3",
+   "name": "Cancel is disabled again",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "4",
+   "name": "the new name is in the header",
+   "ok": true,
+   "observed": "QA5-mcp-004-12160805-edited"
+  },
+  {
+   "step": "4",
+   "name": "Save is disabled after saving",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "5",
+   "name": "name is kept",
+   "ok": true,
+   "observed": "QA5-mcp-004-12160805-edited"
+  },
+  {
+   "step": "5",
+   "name": "description is kept",
+   "ok": true,
+   "observed": "Edited description"
+  },
+  {
+   "step": "5",
+   "name": "URL is kept",
+   "ok": true,
+   "observed": "https://new-mcp.example.com/mcp"
+  },
+  {
+   "step": "5",
+   "name": "Timeout is 600",
+   "ok": true,
+   "observed": "600"
+  },
+  {
+   "step": "5",
+   "name": "Enable Caching is unchecked",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "5",
+   "name": "Verify TLS is unchecked",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "6",
+   "name": "JSON has the new name",
+   "ok": true,
+   "observed": "name"
+  },
+  {
+   "step": "6",
+   "name": "JSON has the new URL",
+   "ok": true,
+   "observed": "url"
+  },
+  {
+   "step": "6",
+   "name": "JSON has timeout 600",
+   "ok": true,
+   "observed": "timeout"
+  }
+ ],
+ "defects": {},
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "080616",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/18"
+  },
+  {
+   "at": "080701",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/18"
+  },
+  {
+   "at": "080710",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/44/18"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-MCP-004",
+ "slug": "edit-and-discard",
+ "n": 4,
+ "title": "Edit a remote MCP and discard changes",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "?",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "factory",
+  "build": "…",
+  "report": "reports/mcp/2026-12-15-factory.md",
+  "kind": "round",
+  "at": "2026-12-16T08:08Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-004-edit-and-discard.md",
+ "assets": [
+  "UJ-MCP-004-0.png",
+  "UJ-MCP-004-1.png",
+  "UJ-MCP-004-2-edited.png",
+  "UJ-MCP-004-2.png",
+  "UJ-MCP-004-3-dialog.png",
+  "UJ-MCP-004-3.png",
+  "UJ-MCP-004-4-saved.png",
+  "UJ-MCP-004-4.png",
+  "UJ-MCP-004-5.png",
+  "UJ-MCP-004-6-raw.png",
+  "UJ-MCP-004-6.png",
+  "UJ-MCP-004-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-0.png",
+  "UJ-MCP-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-1.png",
+  "UJ-MCP-004-2-edited.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-2-edited.png",
+  "UJ-MCP-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-2.png",
+  "UJ-MCP-004-3-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-3-dialog.png",
+  "UJ-MCP-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-3.png",
+  "UJ-MCP-004-4-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-4-saved.png",
+  "UJ-MCP-004-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-4.png",
+  "UJ-MCP-004-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-5.png",
+  "UJ-MCP-004-6-raw.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-6-raw.png",
+  "UJ-MCP-004-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-6.png",
+  "UJ-MCP-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-004-PASS.webm"
+ }
+}

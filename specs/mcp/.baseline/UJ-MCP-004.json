@@ -1,0 +1,155 @@
+{
+ "spec": "j4-edit-and-discard.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the saved MCP opens with its name",
+   "cond": "(await loc('nameBox').inputValue()) === name",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled",
+   "cond": "await loc('save').isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Cancel is disabled",
+   "cond": "await gone()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Save is enabled",
+   "cond": "await loc('save').isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Cancel is enabled",
+   "cond": "!(await gone())",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a dialog asks to confirm discarding",
+   "cond": "/discard changes/i.test(await loc('dialog').innerText())",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "name is the original",
+   "cond": "v.name === name",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "description is the original",
+   "cond": "v.desc === 'Edit test MCP'",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "URL is the original",
+   "cond": "v.url === MCP_URL",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Timeout is the original 300",
+   "cond": "v.timeout === '300'",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Enable Caching is checked again",
+   "cond": "v.caching",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Verify TLS is checked again",
+   "cond": "v.tls",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save is disabled again",
+   "cond": "await loc('save').isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Cancel is disabled again",
+   "cond": "await gone()",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the new name is in the header",
+   "cond": "(await page.getByText(newName).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Save is disabled after saving",
+   "cond": "await loc('save').isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "name is kept",
+   "cond": "v.name === newName",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "description is kept",
+   "cond": "v.desc === 'Edited description'",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "URL is kept",
+   "cond": "v.url === NEW_URL",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Timeout is 600",
+   "cond": "v.timeout === '600'",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Enable Caching is unchecked",
+   "cond": "!v.caching",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Verify TLS is unchecked",
+   "cond": "!v.tls",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "JSON has the new name",
+   "cond": "txt.includes(newName)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "JSON has the new URL",
+   "cond": "txt.includes(NEW_URL)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "JSON has timeout 600",
+   "cond": "/\"timeout\"\\s*:\\s*\"?600/.test(txt), 'timeout'); });",
+   "defect": null
+  }
+ ]
+}
