@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-16T14:00Z",
+ "synced_at": "2026-12-16T14:27Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1971,6 +1971,118 @@
    "closed_at": "",
    "journeys": [
     "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3931,
+   "title": "[BUG] Chat: a # or @ mention does not pick who answers; another participant answers (regression of #3535)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3931",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:33Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 3932,
+   "title": "[BUG] Chat: pressing Esc twice still does not stop a running reply (regression of #3555)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3932",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-004"
+   ]
+  },
+  {
+   "number": 3933,
+   "title": "[BUG] Chat: a follow-up question about an attached PDF answers \"Unknown\" (regression of #3560)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3933",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-005"
+   ]
+  },
+  {
+   "number": 3934,
+   "title": "[BUG] Chat: a click on the mention notification does not open the chat (regression of #3705)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3934",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:46Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3935,
+   "title": "[BUG] Chat: a new chat starts with Ask User off although the project default is on (regression of #3717)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3935",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:50Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 3936,
+   "title": "[BUG] Chat: the builder reply still has no chip for the agent it created (regression of #3743)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3936",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:55Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3937,
+   "title": "[BUG] Chat: + > Agents still does not list an agent the builder just created (regression of #3744)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3937",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:23:59Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 3938,
+   "title": "[BUG] Chat: an image from another site still loads in an answer instead of a link (regression of #3758)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3938",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:24:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-012"
    ]
   }
  ]
