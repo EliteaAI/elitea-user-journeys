@@ -44,7 +44,7 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
 |---|---|---|---|---|---|
 | ELITEA-2033 | Router node configuration | WORKS | DIFFERS | Same fields and values. Dev shows full node cards; NG hides the card text at the default zoom. New node is `Router_1` (dev `Router 1`) | none (see notes) |
-| ELITEA-2034 | Decision node configuration | WORKS | DIFFERS | NG panel has no Default output field (dev has one). NG calls "Decision criteria" "Description". Both handles are on the card | Decision: no Default output field |
+| ELITEA-2034 | Decision node configuration | WORKS | DIFFERS | NG panel has no Default output field (dev has one). NG calls "Decision criteria" "Description". Both handles are on the card | [#3540](https://github.com/elitea-ng/elitea-platform/issues/3540) |
 | ELITEA-2016 | Decision routes to the right branch | WORKS | SAME | Billing text goes to Billing, other text to Support, on both | none |
 | (no ID) | Router routes to the right branch ("refund" / default) | WORKS | SAME | Only the right marker in the reply | none |
 | ELITEA-2030 | Add Node menu: list, add LLM, Escape closes | WORKS | SAME | Menu opens, Escape adds no node, LLM is added and its panel opens on both. NG lists 13 types, dev 9; the case lists 11 incl. Custom, neither has Custom. LLM panel layout differs | none (see notes) |

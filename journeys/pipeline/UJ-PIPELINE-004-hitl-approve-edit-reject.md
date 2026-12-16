@@ -55,7 +55,7 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 1347 | F-String user message interpolates state | WORKS | SAME | `Review: Test document`, no raw braces | none |
 | 1348 | Fixed user message shown verbatim | WORKS | SAME | fixed message verbatim | none |
 | 1357 | Two HITL nodes in one run | WORKS | SAME | two HITL pauses in sequence, fresh buttons | none |
-| 1360 | Run chip in progress and Stop during a pause | WORKS | DIFFERS | Dev: "Run N details" chip + paused bar. NG: only "Needs your input", no In progress, no Stop | No run details while HITL is paused |
+| 1360 | Run chip in progress and Stop during a pause | WORKS | DIFFERS | Dev: "Run N details" chip + paused bar. NG: only "Needs your input", no In progress, no Stop | [#3544](https://github.com/elitea-ng/elitea-platform/issues/3544) |
 | 1340/1358 card (canvas handles) | Card handles on the canvas | WORKS (Approve/Edit/Reject handles on card) | DIFFERS | NG card shows only name/type at default zoom | none (see notes) |
 | 1349 | User message type dropdown options | WORKS | SAME | type options F-String/Variable/Fixed | none |
 | 1344 | Input clears when type changes from F-String | WORKS | SAME | old text gone after type switch (NG run; dev only type list read) | none |
@@ -63,11 +63,11 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 1362 | Field tooltips on the HITL panel | WORKS | DIFFERS | NG 1 ⓘ icon, dev 9 | none (see notes) |
 | 1351 | End node absent from the Edit route menu | WORKS | SAME | Edit route has no END, Approve route has END | none |
 | 1350 | Edit state key stores reviewer feedback | WORKS | SAME | edit state key stored; Edit run in first pass | none |
-| 1363–1367 | Swarm Mode + HITL | pause + 3 buttons WORK through Swarm agent; branch after Approve inconclusive (model called transfer_to_main_agent) | BLOCKED | NG Swarm agent chat fails: "This agent turn requires the current execution path" before any pause | existing #2020 |
+| 1363–1367 | Swarm Mode + HITL | pause + 3 buttons WORK through Swarm agent; branch after Approve inconclusive (model called transfer_to_main_agent) | BLOCKED | NG Swarm agent chat fails: "This agent turn requires the current execution path" before any pause | [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020) (open) |
 
 #### J4 — Extra features in NG and notes (not defects)
 - Add Node menu also offers Aggregate, Map, Parallel and SplitOut (old app: Agent, MCP, Code, Printer, Decision, Router, Human-in-the-loop, State modifier, LLM, Toolkit).
 - A paused HITL run survives a browser refresh and Approve still resumes it (old app: the test panel is empty after refresh).
 - A "Goal / Done when" strip sits above the HITL card in the chat.
 - The HITL node panel has one info (i) tooltip in NG and nine on dev (Trigger, Input, User message, Type, Approve, Edit, Edit state key, Reject). Minor, not filed.
-- Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue #2020.
+- Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020).
