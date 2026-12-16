@@ -25,11 +25,35 @@ Two environments, two roles:
 | **Blocked** | A real blocker (env, login, a question, a privacy doubt): the last comment ends with `Waiting on: …` | Loop |
 | **Plan Review** | A design plan is posted; approve it on the ticket (`✅ Journeys approved`), then move the card to Approved | Loop |
 | **PR Review** | The loop opened PRs; review and merge them. Each PR says `Closes #<ticket>`, so merging it closes the ticket | Loop |
-| **Ready** | Result posted; nothing to review | Loop |
+| **Ready** | Result posted in the final comment; no PR to review. Read it, then close the ticket | Loop |
 | **Done** | Accepted and closed | **You** (or GitHub, when the ticket is closed by a merged PR) |
 
 The loop never moves a card to **Approved** or **Done**, and never merges a PR. Every session ends with a result
 comment and a ⏱️ *Session spend* comment (time, tokens, ≈ money).
+
+### Ready vs Done — when a card goes where
+
+**Ready** = the loop finished and there is **no PR**: the whole result is the final comment. **Done** = a person
+accepted the result and the ticket is closed. A card never goes to Done by itself from Ready.
+
+| Ticket | Goes to **Ready** when | Goes to **PR Review** when |
+|---|---|---|
+| Design | never (a design always ends with a PR) | the last journey is published |
+| Regression | *Publish the results* = `no` (run and report only) | publish on: the re-run PR (and heal PRs) |
+| Heal | the verdict is not DRIFT: nothing to heal, no PR | DRIFT repaired: heal PR + re-run PR |
+| Bugs — file | the bug is filed (or linked to a duplicate) | never |
+| Bugs — sync | never | the `bugs/` snapshot PR |
+
+**Move to Done:**
+- **From Ready** — read the final comment, act on it if needed (e.g. a FAIL without a bug: file one with a Bugs
+  ticket; DRIFT with repair off: open a Heal ticket), then **close the issue** and move the card to **Done**.
+- **From PR Review** — merge every PR of the ticket. The PRs say `Closes #<ticket>`, so the first merge closes the
+  ticket; merge the others too (a heal PR and its re-run PR come in pairs). Move the card to **Done** if the board
+  did not move it on close.
+- **Not accepted** — close the PR(s) without merging, close the issue as *not planned*, move the card to **Done**.
+  To try again instead, comment what to change and drag the card to **Approved**.
+
+Don't close a ticket that is in **In Progress**, **Plan Review** or **Blocked**: it is not finished.
 
 ## 2. Create any ticket (the same 4 steps)
 
@@ -166,7 +190,7 @@ Each journey runs once on DEMO. Verdicts: **PASS** · **KNOWN** (a known defect 
 confirmed by a control run) · **DRIFT** (the UI moved; repaired when *Repair specs* = yes) · **ENV** (env down) ·
 **LOGIN** · **UNAPPROVED** (a spec's checks changed; needs the area owner).
 - PRs opened (re-run publish, heal) → **PR Review**.
-- Publish off and nothing to review → **Ready**.
+- Publish off (run and report only) → **Ready** → read the report, close the ticket → **Done**.
 - A long selection that does not fit one session publishes what it finished and stays **In Progress**; the next
   session continues by itself.
 
@@ -184,7 +208,7 @@ The merge closes the ticket (`Closes #<ticket>`) → **Done**.
 
 Drag to **Approved**. The journey runs once on DEMO:
 - **DRIFT** → the spec is repaired and re-run → heal PR + re-run PR → **PR Review** → you review and merge.
-- Any other verdict → reported, nothing to heal, no PR → **Ready**.
+- Any other verdict → reported, nothing to heal, no PR → **Ready** → read it, close the ticket → **Done**.
 
 ## 6. NG bugs — file one, or sync the snapshot
 
@@ -196,7 +220,8 @@ Drag to **Approved**. The journey runs once on DEMO:
 | Notes | *(optional)* | *(optional)* |
 
 - **File** — uses the journey's latest published run as evidence; checks for duplicates first (a duplicate is
-  linked, not filed again); files in elitea-ng/elitea-platform → **Ready**.
+  linked, not filed again); files in elitea-ng/elitea-platform → **Ready** → check the
+  bug link in the comment, close the ticket → **Done**.
 - **Sync** — refreshes `bugs/` and the *Related NG Bugs* column → a small PR → **PR Review** → you merge.
 
 ## 7. When a card is Blocked
@@ -221,6 +246,7 @@ Create  → issues/new/choose → form → Submit → card to Approved
 Design  → Plan Review (plan) → comment "✅ Journeys approved" → Approved
         → In Progress (one journey per session, "Journey built" comments)
         → PR Review → you merge the PR (closes the ticket) → Done
-Regression / Heal / Bugs → Approved → PR Review (merge the PRs) or Ready → close → Done
+Regression / Heal / Bugs → Approved → PR Review → merge every PR (closes the ticket) → Done
+                         → or Ready (no PR) → read the result → close the ticket → Done
 Blocked → do what "Waiting on" says → Approved
 ```
