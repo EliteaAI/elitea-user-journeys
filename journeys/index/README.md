@@ -10,6 +10,8 @@ One file per journey (`UJ-INDEX-NNN-<slug>.md`). Priority 1 = highest. Old app =
 | [UJ-INDEX-004](UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | NOT OBSERVED | KNOWN | 2026-12-11 10:39 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-004-safe-reindex.js) | [evidence](../../evidence/index/UJ-INDEX-004.md) | [history](../../history/index/UJ-INDEX-004.md) | [#3562](https://github.com/elitea-ng/elitea-platform/issues/3562 "[BUG] Indexes: after a failed reindex the Run tab is disabled and the index cannot be searched") (P1) closed |
 | [UJ-INDEX-005](UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-14 08:47 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-005-save-reindex.js) | [evidence](../../evidence/index/UJ-INDEX-005.md) | [history](../../history/index/UJ-INDEX-005.md) | [#3689](https://github.com/elitea-ng/elitea-platform/issues/3689 "[BUG] Indexes: Save & Reindex starts the reindex without the confirmation dialog") (P2) closed |
 | [UJ-INDEX-006](UJ-INDEX-006-summary-history.md) | Read the indexing summary and history | 1 | WORKS | KNOWN | 2026-12-14 10:40 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-006-summary-history.js) | [evidence](../../evidence/index/UJ-INDEX-006.md) | [history](../../history/index/UJ-INDEX-006.md) | — |
+| [UJ-INDEX-007](UJ-INDEX-007-chunking-config.md) | Chunk size follows the per-type config | 1 | WORKS | Corresponds to Old app | 2026-12-16 13:27 UTC · Sshchornyi · round | [spec](../../specs/index/journeys/UJ-INDEX-007-chunking-config.js) | [evidence](../../evidence/index/UJ-INDEX-007.md) | [history](../../history/index/UJ-INDEX-007.md) | [#3796](https://github.com/elitea-ng/elitea-platform/issues/3796 "[BUG] Indexes: .docx and .xlsx files are skipped as 'Unsupported format'") closed |
+| [UJ-INDEX-008](UJ-INDEX-008-scheduled-run.md) | A schedule really runs, unattended, and the result is searchable | 1 | WORKS | — | — | [spec](../../specs/index/journeys/UJ-INDEX-008-scheduled-run.js) | [evidence](../../evidence/index/UJ-INDEX-008.md) | [history](../../history/index/UJ-INDEX-008.md) | — |
 
 ## Why these journeys (round 2026-12-09, Sshchornyi)
 
@@ -25,6 +27,8 @@ Business value of Indexes: *turn external content (repos, wikis, issues, files, 
 | J4 | **Reindex safely** (active index stays usable) | PARTLY OBSERVED | 3074–3077, 3091, 3092, 3094 | Reindex button; e2e re-index spec |
 | J5 | **Save vs Save & Reindex** | DIFFERS (confirm dialog) | 2833, 2880–2883 | Configuration tab; `indexes.save-reindex.spec` |
 | J6 | **Read the indexing summary and history** | WORKS | 3717, 3983–3985 | History tab; `indexes.indexing-summaries.spec` |
+| J7 | **Chunk size follows the per-type config** (docx / md / xlsx) | WORKS | 5361, 5362, 5368, 5369 | New Index form → Chunking Config; Search |
+| J8 | **A schedule really runs, unattended, and the result is searchable** | WORKS | 2884, 3396 | Index → Schedule (switch + gear modal) |
 
 Selection rationale: see `JOURNEYS-PLAN.md`. Left out: per-source guides (J1 control), DOCX image descriptions, toolkit "Copy" icons, delete index (end step of J1/J4).
 

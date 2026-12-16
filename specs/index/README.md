@@ -2,7 +2,7 @@
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
 a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (Sshchornyi) on
-https://demo.elitea.ai project 17.
+https://demo.elitea.ai.
 
 ## Layout
 
@@ -13,7 +13,7 @@ https://demo.elitea.ai project 17.
 | `harness/lib/` | spec helpers (`_helpers.js` core, `_ng.js` NG UI), prepended to every spec by `run.sh` |
 | `harness/envcheck.sh`, `harness/api.sh`, `harness/pw` | env/login probe · `/api/v2` fetch inside the logged-in page · playwright-cli on the session |
 | `run.sh` | the runner: `check`, `<ID>…`, `ctrl-<x>`, `list` |
-| `round.env` | target env: `BASE`, `PID`, `PW_SESSION` |
+| `round.env` | target env: `BASE`, `PW_SESSION`; no project: run with your own private project, `RUN_PID=<id>` |
 
 ## Re-run a journey
 
@@ -26,10 +26,13 @@ https://demo.elitea.ai project 17.
    ./run.sh check           # syntax gate
    ./run.sh UJ-INDEX-001   # → evidence/UJ-INDEX-001-<VERDICT>.webm, UJ-INDEX-001-<step>.png, UJ-INDEX-001.json
    ```
-   Another env or project: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
+   Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
+   Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
 
 Each spec creates its own run-stamped fixtures in step 0. Verdicts: PASS · KNOWN (only checks tagged with a known
-defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN. A fixed defect prints `known Dn: not reproduced`.
+defect failed: `known Dn: reproduced`) · FAIL · ENV · LOGIN · DRIFT (a locator/navigation broke before any check of
+its step ran: heal with the `heal-journey-spec` skill) · UNAPPROVED (the spec's checks differ from `.baseline/`: run
+refused until the area owner approves). A fixed defect prints `known Dn: not reproduced`.
 
 ## Publish a re-run
 
@@ -45,6 +48,12 @@ It publishes only the journeys whose `evidence/<ID>.json` has a new run stamp (E
 PR: their latest evidence, a history row each (`kind: rerun`), a short report `reports/index/<date-time>-<qa>-rerun.md`
 and the regenerated indexes. Journey docs and specs are not changed. `evidence/` here is ignored by git.
 
+**Lessons of the re-run** (pod or laptop, the same way): before publishing, put this session's friction in
+`LESSONS.md` here, the 7-column table of a round report's §Skill feedback
+(`| # | Skill / step | What happened | Cost | Type | Change → file | Status |`, rows `F1`, `F2`…; nothing → no file).
+It becomes the re-run report's §Skill feedback (the single `none` row without it); the `consolidate-lessons` skill
+takes it into the skills' shared memory from there. `LESSONS.md` is ignored by git.
+
 ## Journeys
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
@@ -55,6 +64,8 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-INDEX-004](../../journeys/index/UJ-INDEX-004-safe-reindex.md) | Reindex safely | 1 | [`UJ-INDEX-004-safe-reindex.js`](journeys/UJ-INDEX-004-safe-reindex.js) | `./run.sh UJ-INDEX-004` | [evidence](../../evidence/index/UJ-INDEX-004.md) |
 | [UJ-INDEX-005](../../journeys/index/UJ-INDEX-005-save-reindex.md) | Save vs Save & Reindex | 1 | [`UJ-INDEX-005-save-reindex.js`](journeys/UJ-INDEX-005-save-reindex.js) | `./run.sh UJ-INDEX-005` | [evidence](../../evidence/index/UJ-INDEX-005.md) |
 | [UJ-INDEX-006](../../journeys/index/UJ-INDEX-006-summary-history.md) | Read the indexing summary and history | 1 | [`UJ-INDEX-006-summary-history.js`](journeys/UJ-INDEX-006-summary-history.js) | `./run.sh UJ-INDEX-006` | [evidence](../../evidence/index/UJ-INDEX-006.md) |
+| [UJ-INDEX-007](../../journeys/index/UJ-INDEX-007-chunking-config.md) | Chunk size follows the per-type config | 1 | [`UJ-INDEX-007-chunking-config.js`](journeys/UJ-INDEX-007-chunking-config.js) | `./run.sh UJ-INDEX-007` | [evidence](../../evidence/index/UJ-INDEX-007.md) |
+| [UJ-INDEX-008](../../journeys/index/UJ-INDEX-008-scheduled-run.md) | A schedule really runs, unattended, and the result is searchable | 1 | [`UJ-INDEX-008-scheduled-run.js`](journeys/UJ-INDEX-008-scheduled-run.js) | `./run.sh UJ-INDEX-008` | [evidence](../../evidence/index/UJ-INDEX-008.md) |
 
 ## Controls
 
@@ -62,3 +73,5 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 |---|---|
 | [`ctrl-j2-finish.js`](controls/ctrl-j2-finish.js) | `./run.sh ctrl-j2-finish` |
 | [`ctrl-j6-renamed.js`](controls/ctrl-j6-renamed.js) | `./run.sh ctrl-j6-renamed` |
+| [`ctrl-j7-default.js`](controls/ctrl-j7-default.js) | `./run.sh ctrl-j7-default` |
+| [`ctrl-j8-manual.js`](controls/ctrl-j8-manual.js) | `./run.sh ctrl-j8-manual` |
