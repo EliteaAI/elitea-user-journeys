@@ -1,0 +1,347 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-015-use-mcp-in-agent-and-chat.js",
+ "run": "12161509",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): two MCPs with the same tools, agents QA5-J8-agent / -sub / -parent",
+   "ok": true,
+   "at": "093909",
+   "shot": "evidence/j8-0.png",
+   "ms": 10285
+  },
+  {
+   "n": "1",
+   "title": "Agent editor → Tools: the MCP button opens the list of project MCPs (1950)",
+   "ok": true,
+   "at": "093919",
+   "shot": "evidence/j8-1.png",
+   "ms": 14360
+  },
+  {
+   "n": "2",
+   "title": "Pick the MCP: it shows in the Tools list and is still there after a reload (1950)",
+   "ok": false,
+   "at": "093933",
+   "shot": "evidence/j8-2.png",
+   "ms": 19230
+  },
+  {
+   "n": "3",
+   "title": "Ask the agent to use the MCP: the tool is called, the call is marked in the reply (tool call in chat, tool reply marker)",
+   "ok": true,
+   "at": "093953",
+   "shot": "evidence/j8-3.png",
+   "ms": 30406
+  },
+  {
+   "n": "4",
+   "title": "A second MCP with the same tool names on the same agent: chat still calls a tool and answers (same-name tools)",
+   "ok": true,
+   "at": "094023",
+   "shot": "evidence/j8-4.png",
+   "ms": 41934
+  },
+  {
+   "n": "5",
+   "title": "Nested agent: attach QA5-J8-sub (which has the MCP) to the parent agent under Tools → Agent (1951)",
+   "ok": false,
+   "at": "094105",
+   "shot": "evidence/j8-5.png",
+   "ms": 30202
+  },
+  {
+   "n": "6",
+   "title": "Run the parent: it invokes the sub agent and the answer carries the MCP tool result (1951)",
+   "ok": true,
+   "at": "094135",
+   "shot": "evidence/j8-6.png",
+   "ms": 32691
+  },
+  {
+   "n": "7",
+   "title": "Chat: + → MCPs → Create MCP → Remote MCP → Client Secret in Secret mode → CREATE shows the new-secret shortcut (0725)",
+   "ok": false,
+   "at": "094208",
+   "shot": "evidence/j8-7.png",
+   "ms": 36637
+  },
+  {
+   "n": "8",
+   "title": "Remove the MCP from the agent: confirm dialog, gone after reload (1950)",
+   "ok": true,
+   "at": "094244",
+   "shot": "evidence/j8-8.png",
+   "ms": 21671
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "sub agent gets the MCP over the API",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "1",
+   "name": "Tools section shows the Toolkit, MCP, Agent and Pipeline buttons",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow a"
+  },
+  {
+   "step": "1",
+   "name": "the MCP list opens with a search box, a Create new entry and the project MCPs",
+   "ok": true,
+   "observed": "Create new\nQA5-J10-oauth-12161438\n\nQA5 J10 fixture\n\nQA5-J10-oauth-12161446\n\nQA5 J10 fixture\n\nQA5-J12-ctx-12161436\n\nQA5 J12\n\nQA5-J12-ctx-12161454\n\nQA5 J12 fixtur"
+  },
+  {
+   "step": "2",
+   "name": "the picked MCP appears as a card under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  },
+  {
+   "step": "2",
+   "name": "after a reload the MCP is still attached",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  },
+  {
+   "step": "2",
+   "name": "the MCP card offers a \"Log in\" action (dev shows it on a not-yet-connected MCP)",
+   "ok": false,
+   "observed": "QA5-J8-ctx-12161509 | Show tools",
+   "defect": "#3959"
+  },
+  {
+   "step": "3",
+   "name": "the reply answers with a React library id",
+   "ok": true,
+   "observed": "React's Context7 library ID is /react/react (alternative: /reactjs/react.dev for the official docs site)."
+  },
+  {
+   "step": "3",
+   "name": "the reply shows a tool call marker naming the MCP and resolve-library-id",
+   "ok": true,
+   "observed": "[\"MCP call: QA5-J8-ctx-12161509 · resolve-library-id\"]"
+  },
+  {
+   "step": "4",
+   "name": "both MCPs are attached",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nQA5-J8-ctx2-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  },
+  {
+   "step": "4",
+   "name": "with two MCPs exposing the same tool names the chat answers, no error",
+   "ok": true,
+   "observed": "The Context7-compatible library ID for Vue is /vuejs/vue."
+  },
+  {
+   "step": "4",
+   "name": "a tool call marker from one of the two MCPs is shown",
+   "ok": true,
+   "observed": "[\"MCP call: QA5-J8-ctx-12161509 · QA5-J8-ctx-12161509__resolve-library-id\"]"
+  },
+  {
+   "step": "5",
+   "name": "the sub agent is added at once, with no extra approval step (dev)",
+   "ok": false,
+   "observed": "NG shows \"What <agent> will be able to use\" with Approve and attach",
+   "defect": "minor-subagent-approve-step"
+  },
+  {
+   "step": "5",
+   "name": "the sub agent appears under Tools",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-sub-12161509\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  },
+  {
+   "step": "5",
+   "name": "the sub agent card shows a version selector (base), as on dev",
+   "ok": false,
+   "observed": "TOOLS | Toolkit | MCP | Agent | Pipeline | QA5-J8-sub-12161509 | Delegation approved | Review delegation | INTERNAL TOOLS | Attachments | Image creation | Data Analysis | Agent & Pipeline Builder | Sh",
+   "defect": "minor-subagent-no-version-selector"
+  },
+  {
+   "step": "5",
+   "name": "after a reload the sub agent is still attached",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-sub-12161509\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  },
+  {
+   "step": "6",
+   "name": "the parent answer contains the React library id from the MCP",
+   "ok": true,
+   "observed": "The Context7 library ID for React is /react/react."
+  },
+  {
+   "step": "6",
+   "name": "the reply shows the sub agent being called (dev: a call line naming it; NG: \"Called saved <agent>\")",
+   "ok": true,
+   "observed": "[] | Elitea Goal: Ask sub agent QA5-J8-sub-12161509 to use Context7 resolve-library-id for React and report the library ID in one line. · Done when: 2 checks Worked "
+  },
+  {
+   "step": "7",
+   "name": "the MCPs submenu has a Create MCP entry",
+   "ok": true,
+   "observed": "submenu"
+  },
+  {
+   "step": "7",
+   "name": "the Remote MCP form opens inside the chat page with a Client Secret field",
+   "ok": true,
+   "observed": "TTL\nClient ID\nClient Secret\nSecret\nPassword\nEnable Caching\nHEADERS\n1\n{}\nScopes\n\nEnter scopes separated by commas or spaces\n\nVerify TLS Certificates\nTimeout\nURL\n *\nTOOLS 0/0\nNo tools to display for now. To get tools from MCP press button \"Load Tools\"\nLoad Tools\nAdd files, agents, toolkits and more..."
+  },
+  {
+   "step": "7",
+   "name": "the dropdown has a CREATE section whose entry is labelled \"New Private Secret\" (private project)",
+   "ok": false,
+   "observed": "Create new secret | Saved secrets | git_secret | secrets_header_value",
+   "defect": "minor-secret-dropdown-labels"
+  },
+  {
+   "step": "7",
+   "name": "the dropdown has a SAVED SECRETS section listing the project secrets",
+   "ok": true,
+   "observed": "Create new secret | Saved secrets | git_secret | secrets_header_value"
+  },
+  {
+   "step": "7",
+   "name": "Settings → Secrets opens in a new tab with ?createSecret=1",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/settings/secrets?createSecret=1"
+  },
+  {
+   "step": "7",
+   "name": "the chat tab stays on the chat page",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat"
+  },
+  {
+   "step": "8",
+   "name": "a \"Remove MCP?\" confirm names the MCP",
+   "ok": true,
+   "observed": "Remove toolkit?\nAre you sure to remove the QA5-J8-ctx-12161509 toolkit?\nCancel\nRemove"
+  },
+  {
+   "step": "8",
+   "name": "after reload one MCP is left (the removed one is gone)",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx2-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+  }
+ ],
+ "defects": {
+  "#3959": "reproduced",
+  "minor-subagent-approve-step": "reproduced",
+  "minor-subagent-no-version-selector": "reproduced",
+  "minor-secret-dropdown-labels": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J8-ctx-12161509": {
+   "kind": "mcp",
+   "id": "234",
+   "versions": []
+  },
+  "QA5-J8-ctx2-12161509": {
+   "kind": "mcp",
+   "id": "235",
+   "versions": []
+  },
+  "QA5-J8-agent-12161509": {
+   "kind": "agent",
+   "id": "592",
+   "versions": [
+    {
+     "name": "base",
+     "id": "659"
+    }
+   ]
+  },
+  "QA5-J8-sub-12161509": {
+   "kind": "agent",
+   "id": "593",
+   "versions": [
+    {
+     "name": "base",
+     "id": "660"
+    }
+   ]
+  },
+  "QA5-J8-parent-12161509": {
+   "kind": "agent",
+   "id": "594",
+   "versions": [
+    {
+     "name": "base",
+     "id": "661"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-015",
+ "slug": "use-mcp-in-agent-and-chat",
+ "n": 8,
+ "title": "Use an MCP in an agent and in chat",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-015-use-mcp-in-agent-and-chat.md",
+ "assets": [
+  "UJ-MCP-015-0.png",
+  "UJ-MCP-015-1.png",
+  "UJ-MCP-015-2.png",
+  "UJ-MCP-015-3.png",
+  "UJ-MCP-015-4.png",
+  "UJ-MCP-015-5.png",
+  "UJ-MCP-015-6.png",
+  "UJ-MCP-015-7.png",
+  "UJ-MCP-015-8.png",
+  "UJ-MCP-015-approve-dialog.png",
+  "UJ-MCP-015-chat-toolcall.png",
+  "UJ-MCP-015-KNOWN.webm",
+  "UJ-MCP-015-mcp-menu.png",
+  "UJ-MCP-015-nested-run.png",
+  "UJ-MCP-015-remove-confirm.png",
+  "UJ-MCP-015-same-name.png",
+  "UJ-MCP-015-secret-dropdown.png"
+ ],
+ "asset_urls": {
+  "UJ-MCP-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-0.png",
+  "UJ-MCP-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-1.png",
+  "UJ-MCP-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-2.png",
+  "UJ-MCP-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-3.png",
+  "UJ-MCP-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-4.png",
+  "UJ-MCP-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-5.png",
+  "UJ-MCP-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-6.png",
+  "UJ-MCP-015-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-7.png",
+  "UJ-MCP-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-8.png",
+  "UJ-MCP-015-approve-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-approve-dialog.png",
+  "UJ-MCP-015-chat-toolcall.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-chat-toolcall.png",
+  "UJ-MCP-015-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-KNOWN.webm",
+  "UJ-MCP-015-mcp-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-mcp-menu.png",
+  "UJ-MCP-015-nested-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-nested-run.png",
+  "UJ-MCP-015-remove-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-remove-confirm.png",
+  "UJ-MCP-015-same-name.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-same-name.png",
+  "UJ-MCP-015-secret-dropdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-secret-dropdown.png"
+ }
+}

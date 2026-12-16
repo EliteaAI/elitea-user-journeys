@@ -1,0 +1,284 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-011-connect-discover-tools.js",
+ "run": "12161358",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): a reachable and an unresolvable Remote MCP",
+   "ok": true,
+   "at": "082820",
+   "shot": "evidence/j4-0.png",
+   "ms": 6859
+  },
+  {
+   "n": "1",
+   "title": "Load Tools: empty state, tools appear, status Connected, Raw JSON (1933)",
+   "ok": false,
+   "at": "082827",
+   "loc": [
+    "loadTools",
+    "chip",
+    "rawBtn",
+    "formBtn"
+   ],
+   "shot": "evidence/j4-1.png",
+   "ms": 62113
+  },
+  {
+   "n": "2",
+   "title": "Load Tools on an unresolvable URL: DNS error toast, status stays Not Connected (1934)",
+   "ok": false,
+   "at": "082929",
+   "loc": [
+    "loadTools"
+   ],
+   "shot": "evidence/j4-2.png",
+   "ms": 14255
+  },
+  {
+   "n": "3",
+   "title": "Deselect a tool, save, reload, then select it again (1935)",
+   "ok": true,
+   "at": "082943",
+   "loc": [
+    "loadTools",
+    "save",
+    "chip"
+   ],
+   "shot": "evidence/j4-3.png",
+   "ms": 106120
+  },
+  {
+   "n": "4",
+   "title": "Connection status in the list and on the detail page (1936)",
+   "ok": true,
+   "at": "083129",
+   "shot": "evidence/j4-4.png",
+   "ms": 15759
+  },
+  {
+   "n": "5",
+   "title": "Status is accurate after a reload (0728, UI half)",
+   "ok": true,
+   "at": "083145",
+   "shot": "evidence/j4-5.png",
+   "ms": 9347
+  },
+  {
+   "n": "6",
+   "title": "Max Tool Description Length: field exists, accepts 240, persists, clears (3183, 3184, 3185, 3189)",
+   "ok": false,
+   "at": "083154",
+   "loc": [
+    "maxField"
+   ],
+   "shot": "evidence/j4-6.png",
+   "ms": 10308
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "before loading the Tools section says \"No tools to display for now\"",
+   "ok": false,
+   "observed": "0/2 | s\n\nEnter scopes separated by commas or spaces\n\nVerify TLS Certificates\nTimeout\nURL\n *\nTOOLS 0/2\nResolve-library-id\nQuery-docs\nLoad Tools\nTEST SETTINGS\nTool\nNone",
+   "defect": "#3954"
+  },
+  {
+   "step": "1",
+   "name": "the status before loading is \"Not Connected\" with a Login button",
+   "ok": false,
+   "observed": "Connected",
+   "defect": "#3954"
+  },
+  {
+   "step": "1",
+   "name": "Load Tools finds 2 tools, both selected (2/2)",
+   "ok": true,
+   "observed": "2/2"
+  },
+  {
+   "step": "1",
+   "name": "both tool names show as chips",
+   "ok": true,
+   "observed": "chips"
+  },
+  {
+   "step": "1",
+   "name": "status becomes Connected",
+   "ok": true,
+   "observed": "Connected"
+  },
+  {
+   "step": "1",
+   "name": "Raw JSON has available_mcp_tools objects with label, value and args_schema",
+   "ok": false,
+   "observed": "keys: name,settings,cache_ttl,enable_caching,selected_tools,ssl_verify,timeout,url,available_mcp_tools,available_mcp_tool_schemas",
+   "defect": "#3953"
+  },
+  {
+   "step": "1",
+   "name": "Raw JSON selected_tools lists both tools",
+   "ok": true,
+   "observed": "selected"
+  },
+  {
+   "step": "2",
+   "name": "the toast says \"Failed to sync MCP tools: DNS resolution failed. Please check the server hostname in the URL.\"",
+   "ok": false,
+   "observed": "Could not load the tools of this MCP server: MCP tool discovery failed",
+   "defect": "#3954"
+  },
+  {
+   "step": "2",
+   "name": "status stays \"Not Connected\"",
+   "ok": true,
+   "observed": "Not Connected"
+  },
+  {
+   "step": "3",
+   "name": "start: 2/2 selected",
+   "ok": true,
+   "observed": "2/2"
+  },
+  {
+   "step": "3",
+   "name": "after the click the counter is 1/2",
+   "ok": true,
+   "observed": "1/2"
+  },
+  {
+   "step": "3",
+   "name": "after save and reload the tool is still deselected (1/2)",
+   "ok": true,
+   "observed": "1/2"
+  },
+  {
+   "step": "3",
+   "name": "after re-selecting, saving and reloading it is 2/2 again",
+   "ok": true,
+   "observed": "2/2"
+  },
+  {
+   "step": "4",
+   "name": "list status words (dev shows none; TMS 1936 expects \"Disconnected\" badges)",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "detail page shows \"Not Connected\" and a Login button",
+   "ok": true,
+   "observed": "detail"
+  },
+  {
+   "step": "4",
+   "name": "Login flow (1936 steps 5-7)",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN here: needs an OAuth MCP and a manual authorise, covered by J10"
+  },
+  {
+   "step": "5",
+   "name": "a connected MCP is still Connected after a page reload",
+   "ok": true,
+   "observed": "Connected"
+  },
+  {
+   "step": "5",
+   "name": "0728 steps 3-4, 9, 11-12 (disconnect/reconnect, rapid toggling, agent section, chat)",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: no Disconnect control on a no-auth MCP; agent/chat part needs a callable tool (J8)"
+  },
+  {
+   "step": "6",
+   "name": "the form has a \"Max Tool Description Length\" field, empty by default",
+   "ok": false,
+   "observed": "field not on the form",
+   "defect": "#3952"
+  },
+  {
+   "step": "6",
+   "name": "3183/3184/3185/3189 effect on tool descriptions",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: the cap applies when an agent/chat discovers tools (Load Tools list is not capped on dev); needs an agent chat reciting descriptions"
+  }
+ ],
+ "defects": {
+  "#3954": "reproduced",
+  "#3953": "reproduced",
+  "#3952": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J4-ctx-12161358": {
+   "kind": "mcp",
+   "id": "202",
+   "versions": []
+  },
+  "QA5-J4-bad-12161358": {
+   "kind": "mcp",
+   "id": "203",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "082934",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/203"
+  },
+  {
+   "at": "083142",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/203"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-011",
+ "slug": "connect-discover-tools",
+ "n": 4,
+ "title": "Connect to the server and discover its tools",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-011-connect-discover-tools.md",
+ "assets": [
+  "UJ-MCP-011-0.png",
+  "UJ-MCP-011-1.png",
+  "UJ-MCP-011-2.png",
+  "UJ-MCP-011-3.png",
+  "UJ-MCP-011-4.png",
+  "UJ-MCP-011-5.png",
+  "UJ-MCP-011-6.png",
+  "UJ-MCP-011-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-0.png",
+  "UJ-MCP-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-1.png",
+  "UJ-MCP-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-2.png",
+  "UJ-MCP-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-3.png",
+  "UJ-MCP-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-4.png",
+  "UJ-MCP-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-5.png",
+  "UJ-MCP-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-6.png",
+  "UJ-MCP-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-KNOWN.webm"
+ }
+}

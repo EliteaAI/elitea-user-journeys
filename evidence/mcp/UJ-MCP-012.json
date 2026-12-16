@@ -1,0 +1,252 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-012-test-tool-run-history.js",
+ "run": "12161429",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): a reachable Remote MCP and one with Timeout 1",
+   "ok": true,
+   "at": "085909",
+   "shot": "evidence/j5-0.png",
+   "ms": 6936
+  },
+  {
+   "n": "1",
+   "title": "Open the MCP: Test Settings with Tool dropdown and Model selector (1937)",
+   "ok": false,
+   "at": "085916",
+   "loc": [
+    "tool",
+    "option",
+    "model",
+    "libName",
+    "query"
+   ],
+   "shot": "evidence/j5-1.png",
+   "ms": 15784
+  },
+  {
+   "n": "2",
+   "title": "Fill the arguments and run the tool; the reply appears in Results (1937)",
+   "ok": false,
+   "at": "085932",
+   "loc": [
+    "tool",
+    "option",
+    "libName",
+    "query",
+    "run"
+   ],
+   "shot": "evidence/j5-2.png",
+   "ms": 18371
+  },
+  {
+   "n": "3",
+   "title": "Clear the chat empties the results (1938)",
+   "ok": false,
+   "at": "085950",
+   "loc": [
+    "clear"
+   ],
+   "shot": "evidence/j5-3.png",
+   "ms": 3341
+  },
+  {
+   "n": "4",
+   "title": "Fullscreen toggle of the test panel (1939)",
+   "ok": true,
+   "at": "085953",
+   "shot": "evidence/j5-4.png",
+   "ms": 1927
+  },
+  {
+   "n": "5",
+   "title": "Run History lists the run with date, event, status, duration (1940)",
+   "ok": false,
+   "at": "085955",
+   "loc": [
+    "history"
+   ],
+   "shot": "evidence/j5-5.png",
+   "ms": 11923
+  },
+  {
+   "n": "6",
+   "title": "Timeout is shown, saved, and enforced (0727)",
+   "ok": true,
+   "at": "090007",
+   "loc": [
+    "timeout",
+    "tool",
+    "option",
+    "libName",
+    "query",
+    "run"
+   ],
+   "shot": "evidence/j5-6.png",
+   "ms": 19135
+  },
+  {
+   "n": "7",
+   "title": "delete_project_context twice is idempotent (2803)",
+   "ok": true,
+   "at": "090026",
+   "shot": "evidence/j5-7.png",
+   "ms": 1909
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the Test Settings area shows a Tool dropdown",
+   "ok": true,
+   "observed": "tool combobox"
+  },
+  {
+   "step": "1",
+   "name": "the dropdown lists both tools of the MCP",
+   "ok": true,
+   "observed": "Query-docs | Resolve-library-id"
+  },
+  {
+   "step": "1",
+   "name": "the Test Settings show a Model selector (default model) and a settings button",
+   "ok": false,
+   "observed": "no Model selector",
+   "defect": "#3955"
+  },
+  {
+   "step": "1",
+   "name": "one input per tool argument (libraryName, query)",
+   "ok": true,
+   "observed": "inputs"
+  },
+  {
+   "step": "2",
+   "name": "the tool reply is shown (Available Libraries)",
+   "ok": true,
+   "observed": "clarative, component-based architectures.\\n- Code Snippets: 5837\\n- Source Reputation: High\\n- Benchmark Score: 66.09\"\n}"
+  },
+  {
+   "step": "2",
+   "name": "the reply sits in a Results list with the tool name and duration (e.g. \"resolve-library-id (3.859s)\")",
+   "ok": false,
+   "observed": "raw JSON \"The tool ran and returned\"",
+   "defect": "#3955"
+  },
+  {
+   "step": "3",
+   "name": "a \"clear the chat\" button exists next to Results",
+   "ok": false,
+   "observed": "no clear button",
+   "defect": "#3955"
+  },
+  {
+   "step": "4",
+   "name": "1939 fullscreen button of the test panel",
+   "ok": true,
+   "info": true,
+   "observed": "dev has none either (its Test view is already a full page): TMS OUTDATED, nothing to compare"
+  },
+  {
+   "step": "5",
+   "name": "Run History lists the run just made: event resolve-library-id, status Success, a duration",
+   "ok": false,
+   "observed": "\"No runs yet\"",
+   "defect": "#3955"
+  },
+  {
+   "step": "6",
+   "name": "the Timeout field shows the saved value 1",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "6",
+   "name": "with Timeout 1 the 4 s tool call is stopped with an error",
+   "ok": true,
+   "observed": "ficates\nTimeout\nURL\n *\nTOOLS 2/2\nResolve-library-id\nQuery-docs\nLoad Tools\nTEST SETTINGS\nTool\nResolve-library-id\nlibraryName *\nquery *\nRUN TOOL\nRunning the tool…"
+  },
+  {
+   "step": "6",
+   "name": "0727 steps 4, 6, 8 (invalid values, longer timeout, per-tool override)",
+   "ok": true,
+   "info": true,
+   "observed": "dev has no validation on Timeout (0, -5, 999999 accepted) and no per-tool timeout: nothing to compare; the 120 s rerun was not repeated"
+  },
+  {
+   "step": "7",
+   "name": "2803",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: an internal project-context tool with no UI in the MCP Test panel, needs project_id 13 which is not our project"
+  }
+ ],
+ "defects": {
+  "#3955": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J5-ctx-12161429": {
+   "kind": "mcp",
+   "id": "207",
+   "versions": []
+  },
+  "QA5-J5-slow-12161429": {
+   "kind": "mcp",
+   "id": "208",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-012",
+ "slug": "test-tool-run-history",
+ "n": 5,
+ "title": "Try a tool from the Test panel and read the run history",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-012-test-tool-run-history.md",
+ "assets": [
+  "UJ-MCP-012-0.png",
+  "UJ-MCP-012-1.png",
+  "UJ-MCP-012-2-reply.png",
+  "UJ-MCP-012-2.png",
+  "UJ-MCP-012-3.png",
+  "UJ-MCP-012-4.png",
+  "UJ-MCP-012-5-history.png",
+  "UJ-MCP-012-5.png",
+  "UJ-MCP-012-6.png",
+  "UJ-MCP-012-7.png",
+  "UJ-MCP-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-0.png",
+  "UJ-MCP-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-1.png",
+  "UJ-MCP-012-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-2-reply.png",
+  "UJ-MCP-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-2.png",
+  "UJ-MCP-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-3.png",
+  "UJ-MCP-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-4.png",
+  "UJ-MCP-012-5-history.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-5-history.png",
+  "UJ-MCP-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-5.png",
+  "UJ-MCP-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-6.png",
+  "UJ-MCP-012-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-7.png",
+  "UJ-MCP-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-012-KNOWN.webm"
+ }
+}
