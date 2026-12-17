@@ -1,0 +1,837 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-022-see-what-the-agent-did.js",
+ "run": "12171455",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup (API): buckets, three artifact toolkits, Reader, Plain, Brief, Hub with its sub-entities, Flow; delegation grants approved",
+   "ok": true,
+   "at": "105553",
+   "loc": [
+    "composer"
+   ],
+   "shot": "evidence/j13-0.png",
+   "ms": 12064
+  },
+  {
+   "n": "1",
+   "title": "New chat, + → Agents → QA5-Hub-<run>: Hub is the participant",
+   "ok": true,
+   "at": "105605",
+   "loc": [
+    "plus",
+    "category",
+    "submenuSearch",
+    "submenuItem",
+    "shareStart"
+   ],
+   "shot": "evidence/j13-1.png",
+   "ms": 12897
+  },
+  {
+   "n": "2",
+   "title": "Send the four-call prompt: Hub toolkit steps, a Reader and a Brief section, the reply has the markers",
+   "ok": true,
+   "at": "105618",
+   "loc": [
+    "items",
+    "composer"
+   ],
+   "shot": "evidence/j13-2.png",
+   "ms": 53859
+  },
+  {
+   "n": "3",
+   "title": "Expand the Reader and Brief sections: Reader's read_file is inside Reader, not at Hub level or under Brief",
+   "ok": true,
+   "at": "105712",
+   "shot": "evidence/j13-3.png",
+   "ms": 6401
+  },
+  {
+   "n": "4",
+   "title": "Open Hub's read_file step after the run: the full input and output",
+   "ok": true,
+   "at": "105718",
+   "loc": [
+    "action",
+    "dialog"
+   ],
+   "shot": "evidence/j13-4.png",
+   "ms": 8135
+  },
+  {
+   "n": "5",
+   "title": "Reload the chat and open the same step: the steps are kept, the content is the same",
+   "ok": true,
+   "at": "105726",
+   "loc": [
+    "items",
+    "action",
+    "dialog"
+   ],
+   "shot": "evidence/j13-5.png",
+   "ms": 27289
+  },
+  {
+   "n": "6",
+   "title": "Wrong-type input: read_multiple_files with file_paths as a plain string; the step shows the input and the full error",
+   "ok": true,
+   "at": "105753",
+   "loc": [
+    "items",
+    "composer",
+    "action",
+    "dialog"
+   ],
+   "shot": "evidence/j13-6.png",
+   "ms": 30775
+  },
+  {
+   "n": "7",
+   "title": "Large input: read_multiple_files with 30 names; the step input and output hold all of them",
+   "ok": true,
+   "at": "105824",
+   "loc": [
+    "items",
+    "composer",
+    "action",
+    "dialog"
+   ],
+   "shot": "evidence/j13-7.png",
+   "ms": 61182
+  },
+  {
+   "n": "8",
+   "title": "Team project: in one chat ask Plain, then Reader, three times; read_file is always inside Reader, never inside Plain",
+   "ok": true,
+   "at": "105925",
+   "loc": [
+    "composer",
+    "plus",
+    "category",
+    "submenuSearch",
+    "submenuItem",
+    "shareStart",
+    "items"
+   ],
+   "shot": "evidence/j13-8.png",
+   "ms": 182243
+  },
+  {
+   "n": "9",
+   "title": "New chat, + → Pipelines → QA5-Flow-<run>, run it: the agent node's Reader section holds its read_file (ELITEA-0549)",
+   "ok": true,
+   "at": "110228",
+   "loc": [
+    "composer",
+    "plus",
+    "category",
+    "submenuSearch",
+    "submenuItem",
+    "shareStart",
+    "items"
+   ],
+   "shot": "evidence/j13-9.png",
+   "ms": 39325
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixtures",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "tag": "12171455",
+    "notes": "127",
+    "notesBucket": {
+     "status": 200,
+     "upload": 201
+    },
+    "log": "128",
+    "logBucket": {
+     "status": 200,
+     "upload": 201
+    },
+    "shelf": "129",
+    "shelfBucket": {
+     "status": 200,
+     "upload": 201
+    },
+    "reader": {
+     "id": "174",
+     "version": "205",
+     "name": "QA5-Reader-12171455"
+    },
+    "plain": {
+     "id": "175",
+     "version": "206",
+     "name": "QA5-Plain-12171455"
+    },
+    "brief": {
+     "id": "176",
+     "version": "207",
+     "name": "QA5-Brief-12171455"
+    },
+    "hub": {
+     "id": "177",
+     "version": "208",
+     "name": "QA5-Hub-12171455"
+    },
+    "flow": {
+     "id": "178",
+     "version": "209",
+     "name": "QA5-Flow-12171455"
+    },
+    "links": {
+     "shelfReader": 201,
+     "notesHub": 201,
+     "logHub": 201,
+     "readerHub": 201,
+     "plainHub": 201,
+     "briefHub": 201,
+     "readerFlow": 201
+    },
+    "grants": {
+     "QA5-Hub-12171455->174": 200,
+     "QA5-Flow-12171455->174": 200
+    }
+   }
+  },
+  {
+   "step": "0",
+   "name": "setup: toolkits linked, sub-entities linked, grants approved (API, not a UI check)",
+   "ok": true,
+   "observed": "{\"links\":{\"shelfReader\":201,\"notesHub\":201,\"logHub\":201,\"readerHub\":201,\"plainHub\":201,\"briefHub\":201,\"readerFlow\":201},\"grants\":{\"QA5-Hub-12171455->174\":200,\"QA5-Flow-12171455->174\":200}}"
+  },
+  {
+   "step": "0",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "21",
+    "to": "19"
+   }
+  },
+  {
+   "step": "1",
+   "name": "Hub is chosen as the chat participant",
+   "ok": true,
+   "observed": "Chats\nNew Chat\n\nHello, Mariam!\n\nWhat can I do for you today?\n\nQA5-Hub-12171455\nbase\nTo completion"
+  },
+  {
+   "step": "2",
+   "name": "while running",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "stop": true,
+    "actions": [
+     "qa5-notes-12171455__list_files",
+     "qa5-log-12171455__read_file"
+    ],
+    "sections": [
+     "QA5-Reader-12171455"
+    ]
+   }
+  },
+  {
+   "step": "2",
+   "name": "chat",
+   "ok": true,
+   "info": true,
+   "observed": "252"
+  },
+  {
+   "step": "2",
+   "name": "the run finishes",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/252"
+  },
+  {
+   "step": "2",
+   "name": "tree",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "name": "qa5-notes-12171455__list_files",
+     "under": "top",
+     "text": "Toolkit call:qa5-notes-12171455 · qa5-notes-12171455__list_files193ms · Complete · qa5-notes-12171455__list_filesView de"
+    },
+    {
+     "name": "qa5-log-12171455__read_file",
+     "under": "top",
+     "text": "Toolkit call:qa5-log-12171455 · qa5-log-12171455__read_file193ms · Complete · qa5-log-12171455__read_fileView details\"lo"
+    },
+    {
+     "name": "read_file",
+     "under": "QA5-Reader-12171455",
+     "text": "Toolkit call:read_file57ms · CompleteView details\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\""
+    }
+   ]
+  },
+  {
+   "step": "2",
+   "name": "sections",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "QA5-Reader-12171455",
+    "QA5-Brief-12171455"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "Hub-level steps: list_files on qa5-notes and read_file on qa5-log (old app: chips \"qa5-notes-old: list_files\", \"qa5-log-old: read_file\")",
+   "ok": true,
+   "observed": "[\"qa5-notes-12171455__list_files\",\"qa5-log-12171455__read_file\"]"
+  },
+  {
+   "step": "2",
+   "name": "a section for the sub-agent Reader and one for the sub-pipeline Brief (old app: groups QA5-Reader-OLD, QA5-Brief-OLD)",
+   "ok": true,
+   "observed": "[\"QA5-Reader-12171455\",\"QA5-Brief-12171455\"]"
+  },
+  {
+   "step": "2",
+   "name": "the reply and its sections carry the Ref lines of the log file, the shelf file (read by Reader) and Brief (old app: C13L, C13R, C13P)",
+   "ok": true,
+   "observed": "found L,R,P · t\nToolkit call:\nread_file\n57ms · Complete\nView details\n\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\"\nThought for <1s\nshelf for QA5.\nRef: QA5-C13R-12171455\n\nRef: QA5-C13A-12171455\nOpen full transcript →\nCalled saved\nQA5-Brief-12171455\n↗\nSaved Pipeline\nLLM node: LLM_1\npipeline\n<1s\nHello!  \nRef: QA5-C13P-12171455\nView details\nOpen full transcript →\n\nRef: QA5-C13L-12171455\nRef: QA5-C13R-12171455\nRef: QA5-C13A-12171455\nRef: QA5-C13P-12171455\n\nDone · 5 of 5 checks · model-reviewed\nless than a minute ago\n"
+  },
+  {
+   "step": "2",
+   "name": "Reader end line C13A shown (old app: yes)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "3",
+   "name": "Reader's section holds its read_file step (old app: \"qa5-shelf-old: read_file (QA5-Reader-OLD)\")",
+   "ok": true,
+   "observed": "[{\"name\":\"read_file\",\"under\":\"QA5-Reader-12171455\",\"text\":\"Toolkit call:read_file57ms · CompleteView details\\\"shelf for QA5.\\\\nRef: QA5-C13R-12171455\\\\n\\\"\"}]"
+  },
+  {
+   "step": "3",
+   "name": "the shelf read_file is not shown at Hub level and not under Brief",
+   "ok": true,
+   "observed": "{\"shelfTop\":[],\"inBrief\":[]}"
+  },
+  {
+   "step": "3",
+   "name": "Brief's section shows its LLM node (old app: the Brief model step)",
+   "ok": true,
+   "observed": "LLM node: LLM_1pipeline<1sHello! Ref: QA5-C13P-12171455View detailsOpen full transcript →"
+  },
+  {
+   "step": "3",
+   "name": "Reader step label (old app names the toolkit: \"qa5-shelf-old: read_file\")",
+   "ok": true,
+   "info": true,
+   "observed": "Toolkit call:read_file57ms · CompleteView details\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\""
+  },
+  {
+   "step": "4",
+   "name": "panel",
+   "ok": true,
+   "info": true,
+   "observed": "193ms · Complete · qa5-log-12171455__read_fileView details\"log for QA5.\\nRef: QA5-C13L-12171455\\n\""
+  },
+  {
+   "step": "4",
+   "name": "the step shows the input file log.md and the output with the log Ref line (old app: INPUT {\"filename\":\"log.md\"}, OUTPUT \"Log for QA5. Ref: QA5-C13L-old\")",
+   "ok": true,
+   "observed": "tool - qa5-log-12171455__read_fileINPUTAuto-detect9123›⌄{  \"filename\": \"log.md\"}OUTPUTAuto-detect91›\"log for QA5.\\nRef: QA5-C13L-12171455\\n\""
+  },
+  {
+   "step": "5",
+   "name": "tree after reload",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "name": "qa5-notes-12171455__list_files",
+     "under": "top",
+     "text": "Toolkit call:qa5-notes-12171455 · qa5-notes-12171455__list_files193ms · Complete · qa5-notes-12171455__list_filesView de"
+    },
+    {
+     "name": "qa5-log-12171455__read_file",
+     "under": "top",
+     "text": "Toolkit call:qa5-log-12171455 · qa5-log-12171455__read_file193ms · Complete · qa5-log-12171455__read_fileView details\"lo"
+    },
+    {
+     "name": "read_file",
+     "under": "QA5-Reader-12171455",
+     "text": "Toolkit call:read_file57ms · CompleteView details\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\""
+    }
+   ]
+  },
+  {
+   "step": "5",
+   "name": "after a reload the Hub steps and the Reader read_file step are still shown",
+   "ok": true,
+   "observed": "[{\"name\":\"qa5-notes-12171455__list_files\",\"under\":\"top\",\"text\":\"Toolkit call:qa5-notes-12171455 · qa5-notes-12171455__list_files193ms · Complete · qa5-notes-12171455__list_filesView de\"},{\"name\":\"qa5-log-12171455__read_file\",\"under\":\"top\",\"text\":\"Toolkit call:qa5-log-12171455 · qa5-log-12171455__read_file193ms · Complete · qa5-log-12171455__read_fileView details\\\"lo\"},{\"name\":\"read_file\",\"under\":\"QA5-Reader-12171455\",\"text\":\"Toolkit call:read_file57ms · CompleteView details\\\"shelf for QA5.\\\\nRef: QA5-C13R-12171455\\\\n\\\"\"}]"
+  },
+  {
+   "step": "5",
+   "name": "the same full input and output after the reload",
+   "ok": true,
+   "observed": "tool - qa5-log-12171455__read_fileINPUTAuto-detect9123›⌄{  \"filename\": \"log.md\"}OUTPUTAuto-detect91›\"log for QA5.\\nRef: QA5-C13L-12171455\\n\""
+  },
+  {
+   "step": "6",
+   "name": "the run finishes",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/252"
+  },
+  {
+   "step": "6",
+   "name": "tree",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "name": "qa5-notes-12171455__read_multiple_files",
+     "under": "top",
+     "text": "Toolkit call:qa5-notes-12171455 · qa5-notes-12171455__read_multiple_files159ms · Complete · qa5-notes-12171455__read_mul"
+    }
+   ]
+  },
+  {
+   "step": "6",
+   "name": "a read_multiple_files step on qa5-notes is shown (old app: chip \"qa5-notes-old: read_multiple_files\")",
+   "ok": true,
+   "observed": "[\"qa5-notes-12171455__read_multiple_files\"]"
+  },
+  {
+   "step": "6",
+   "name": "panel",
+   "ok": true,
+   "info": true,
+   "observed": "159ms · Complete · qa5-notes-12171455__read_multiple_filesView details\"Could not read the files: file_paths needs at least one non-empty path.\""
+  },
+  {
+   "step": "6",
+   "name": "the step shows the string input and the error text (old app: INPUT {\"file_paths\":\"note.md\"} and the full error, 1429 chars)",
+   "ok": true,
+   "observed": "188 chars · tool - qa5-notes-12171455__read_multiple_filesINPUTAuto-detect9123›⌄{  \"file_paths\": \"note.md\"}OUTPUTAuto-detect91›\"Could not read the files: file_paths needs at least one non-empty path.\""
+  },
+  {
+   "step": "6",
+   "name": "the reply reports the error",
+   "ok": true,
+   "observed": "e.md\". · Done when: 2 checks\nWorked for <1s\nToolkit call:\nqa5-notes-12171455 · qa5-notes-12171455__read_multiple_files\n159ms · Complete · qa5-notes-12171455__read_multiple_files\nView details\n\"Could not read the files: file_paths needs at least one non-empty path.\"\n\nCould not read the files: file_paths needs at least one non-empty path.\n\nDone · 2 of 2 checks · model-reviewed\nless than a minute ago\n"
+  },
+  {
+   "step": "7",
+   "name": "the run finishes",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/252"
+  },
+  {
+   "step": "7",
+   "name": "tree",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "name": "qa5-log-12171455__read_multiple_files",
+     "under": "top",
+     "text": "Toolkit call:qa5-log-12171455 · qa5-log-12171455__read_multiple_files823ms · Complete · qa5-log-12171455__read_multiple_"
+    }
+   ]
+  },
+  {
+   "step": "7",
+   "name": "sizes",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "details": 3886,
+    "nIn": 30,
+    "nOut": 30,
+    "panel": "823ms · Complete · qa5-log-12171455__read_multiple_filesView details{\"qa5-missing-001.md\":\"Error reading file: no such file or bucket. Check the name with list_files.\",\"qa5-missing-002.md\":\"Error reading file: no such file or bucket. Check the name with list_files.\",\"qa5-missing-003.md\":\"Error readi"
+   }
+  },
+  {
+   "step": "7",
+   "name": "the step input holds every name, first and last (old app: the full 60-path INPUT)",
+   "ok": true,
+   "observed": "input names 30/30 · tool - qa5-log-12171455__read_multiple_files INPUT Auto-detect 99 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 › ⌄ { \"file_paths\" : [ \"qa5-missing-001.m … 021.md\" \"qa5-missing-022.md\" \"qa5-missing-023.md\" \"qa5-missing-024.md\" \"qa5-missing-025.md\" \"qa5-missing-026.md\" \"qa5-missing-027.md\" \"qa5-missing-028.md\" \"qa5-missing-029.md\" \"qa5-missing-030.md\" ] }"
+  },
+  {
+   "step": "7",
+   "name": "the step output holds a result for every file, nothing cut (old app: \"File '…' not found.\" per file, 8479 chars)",
+   "ok": true,
+   "observed": "output names 30/30 · .md\" \"qa5-missing-017.md\" \"qa5-missing-018.md\" \"qa5-missing-019.md\" \"qa5-missing-020.md\" \"qa5-missing-021.md\" \"qa5-missing-022.md\" \"qa5-missing-023.md\" \"qa5-missing-024.md\" \"qa5-missing-025.md\" \"qa5-missing-026.md\" \"qa5-missing-027.md\" \"qa5-missing-028.md\" \"qa5-missing-029.md\" \"qa5-missing-030.md\" }"
+  },
+  {
+   "step": "8",
+   "name": "team fixtures",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "hub": {
+     "id": "86",
+     "version": "151",
+     "name": "QA5-Hub-12171455T"
+    },
+    "links": {
+     "shelfReader": 201,
+     "notesHub": 201,
+     "logHub": 201,
+     "readerHub": 201,
+     "plainHub": 201,
+     "briefHub": 201,
+     "readerFlow": 201
+    },
+    "grants": {
+     "QA5-Hub-12171455T->83": 200,
+     "QA5-Flow-12171455T->83": 200
+    }
+   }
+  },
+  {
+   "step": "8",
+   "name": "team chat",
+   "ok": true,
+   "info": true,
+   "observed": "331"
+  },
+  {
+   "step": "8",
+   "name": "runs",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "run": 1,
+     "reader": [
+      "read_file"
+     ],
+     "plain": [],
+     "top": [],
+     "sections": [
+      "QA5-Plain-12171455T",
+      "QA5-Reader-12171455T"
+     ],
+     "marks": [
+      "B",
+      "R"
+     ]
+    },
+    {
+     "run": 2,
+     "reader": [
+      "read_file"
+     ],
+     "plain": [],
+     "top": [],
+     "sections": [
+      "QA5-Plain-12171455T",
+      "QA5-Reader-12171455T"
+     ],
+     "marks": [
+      "B",
+      "R"
+     ]
+    },
+    {
+     "run": 3,
+     "reader": [
+      "read_file"
+     ],
+     "plain": [],
+     "top": [],
+     "sections": [
+      "QA5-Plain-12171455T",
+      "QA5-Reader-12171455T"
+     ],
+     "marks": [
+      "B",
+      "R"
+     ]
+    }
+   ]
+  },
+  {
+   "step": "8",
+   "name": "every run shows read_file inside Reader (old app: \"qa5-shelf-oldteam: read_file (QA5-Reader-OLDTEAM)\" in each of 3 runs)",
+   "ok": true,
+   "observed": "[{\"run\":1,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]},{\"run\":2,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]},{\"run\":3,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]}]"
+  },
+  {
+   "step": "8",
+   "name": "no run shows the shelf read_file inside Plain or at Hub level",
+   "ok": true,
+   "observed": "[{\"run\":1,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]},{\"run\":2,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]},{\"run\":3,\"reader\":[\"read_file\"],\"plain\":[],\"top\":[],\"sections\":[\"QA5-Plain-12171455T\",\"QA5-Reader-12171455T\"],\"marks\":[\"B\",\"R\"]}]"
+  },
+  {
+   "step": "8",
+   "name": "a sub-agent's section shows no step named by an internal id (elitea_agent_<id>_v_<ver>)",
+   "ok": true,
+   "observed": "[[],[],[]]",
+   "defect": "D38"
+  },
+  {
+   "step": "9",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "21",
+    "to": "19"
+   }
+  },
+  {
+   "step": "9",
+   "name": "the run finishes",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat/253"
+  },
+  {
+   "step": "9",
+   "name": "tree",
+   "ok": true,
+   "info": true,
+   "observed": [
+    {
+     "name": "read_file",
+     "under": "QA5-Reader-12171455",
+     "text": "Toolkit call:read_file100ms · CompleteView details\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\""
+    }
+   ]
+  },
+  {
+   "step": "9",
+   "name": "sections",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "QA5-Reader-12171455"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "the pipeline's agent node shows a Reader section holding its read_file (old app: group \"QA5-Reader-OLD\" with \"qa5-shelf-old: read_file (QA5-Reader-OLD)\")",
+   "ok": true,
+   "observed": "{\"actions\":[{\"name\":\"read_file\",\"under\":\"QA5-Reader-12171455\",\"text\":\"Toolkit call:read_file100ms · CompleteView details\\\"shelf for QA5.\\\\nRef: QA5-C13R-12171455\\\\n\\\"\"}],\"sections\":[\"QA5-Reader-12171455\"]}"
+  },
+  {
+   "step": "9",
+   "name": "the reply has the shelf Ref line",
+   "ok": true,
+   "observed": "Mariam Hakobyan\nRun.\nless than a minute ago\nQA5-Flow-12171455\nWorked for 3s\nCalled saved\nQA5-Reader-12171455\n↗\nSaved Agent\nToolkit call:\nread_file\n100ms · Complete\nView details\n\"shelf for QA5.\\nRef: QA5-C13R-12171455\\n\"\nOpen full transcript →\n\nRef: QA5-C13R-12171455\nRef: QA5-C13A-12171455\n\nFinal state (2 keys)\nless than a minute ago\n"
+  }
+ ],
+ "defects": {
+  "D38": "not reproduced"
+ },
+ "fixtures": {
+  "qa5-notes-12171455": {
+   "kind": "toolkit",
+   "id": "127",
+   "versions": []
+  },
+  "qa5-log-12171455": {
+   "kind": "toolkit",
+   "id": "128",
+   "versions": []
+  },
+  "qa5-shelf-12171455": {
+   "kind": "toolkit",
+   "id": "129",
+   "versions": []
+  },
+  "QA5-Reader-12171455": {
+   "kind": "agent",
+   "id": "174",
+   "versions": [
+    {
+     "name": "base",
+     "id": "205"
+    }
+   ]
+  },
+  "QA5-Plain-12171455": {
+   "kind": "agent",
+   "id": "175",
+   "versions": [
+    {
+     "name": "base",
+     "id": "206"
+    }
+   ]
+  },
+  "QA5-Brief-12171455": {
+   "kind": "pipeline",
+   "id": "176",
+   "versions": [
+    {
+     "name": "base",
+     "id": "207"
+    }
+   ]
+  },
+  "QA5-Hub-12171455": {
+   "kind": "agent",
+   "id": "177",
+   "versions": [
+    {
+     "name": "base",
+     "id": "208"
+    }
+   ]
+  },
+  "QA5-Flow-12171455": {
+   "kind": "pipeline",
+   "id": "178",
+   "versions": [
+    {
+     "name": "base",
+     "id": "209"
+    }
+   ]
+  },
+  "qa5-notes-12171455t": {
+   "kind": "toolkit",
+   "id": "87",
+   "versions": []
+  },
+  "qa5-log-12171455t": {
+   "kind": "toolkit",
+   "id": "88",
+   "versions": []
+  },
+  "qa5-shelf-12171455t": {
+   "kind": "toolkit",
+   "id": "89",
+   "versions": []
+  },
+  "QA5-Reader-12171455T": {
+   "kind": "agent",
+   "id": "83",
+   "versions": [
+    {
+     "name": "base",
+     "id": "148"
+    }
+   ]
+  },
+  "QA5-Plain-12171455T": {
+   "kind": "agent",
+   "id": "84",
+   "versions": [
+    {
+     "name": "base",
+     "id": "149"
+    }
+   ]
+  },
+  "QA5-Brief-12171455T": {
+   "kind": "pipeline",
+   "id": "85",
+   "versions": [
+    {
+     "name": "base",
+     "id": "150"
+    }
+   ]
+  },
+  "QA5-Hub-12171455T": {
+   "kind": "agent",
+   "id": "86",
+   "versions": [
+    {
+     "name": "base",
+     "id": "151"
+    }
+   ]
+  },
+  "QA5-Flow-12171455T": {
+   "kind": "pipeline",
+   "id": "87",
+   "versions": [
+    {
+     "name": "base",
+     "id": "152"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "PASS",
+ "id": "UJ-CHAT-022",
+ "slug": "see-what-the-agent-did",
+ "n": 13,
+ "title": "See what the agent did",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "?",
+ "report_verdict": "PASS (D38 intermittent)",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-17T18:51Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-022-see-what-the-agent-did.md",
+ "assets": [
+  "UJ-CHAT-022-0.png",
+  "UJ-CHAT-022-1.png",
+  "UJ-CHAT-022-2-running.png",
+  "UJ-CHAT-022-2.png",
+  "UJ-CHAT-022-3-sections.png",
+  "UJ-CHAT-022-3.png",
+  "UJ-CHAT-022-4-details.png",
+  "UJ-CHAT-022-4.png",
+  "UJ-CHAT-022-5-details.png",
+  "UJ-CHAT-022-5.png",
+  "UJ-CHAT-022-6-details.png",
+  "UJ-CHAT-022-6.png",
+  "UJ-CHAT-022-7-details.png",
+  "UJ-CHAT-022-7.png",
+  "UJ-CHAT-022-8-run1.png",
+  "UJ-CHAT-022-8-run2.png",
+  "UJ-CHAT-022-8-run3.png",
+  "UJ-CHAT-022-8.png",
+  "UJ-CHAT-022-9-flow.png",
+  "UJ-CHAT-022-9.png",
+  "UJ-CHAT-022-PASS.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-022-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-0.png",
+  "UJ-CHAT-022-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-1.png",
+  "UJ-CHAT-022-2-running.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-2-running.png",
+  "UJ-CHAT-022-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-2.png",
+  "UJ-CHAT-022-3-sections.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-3-sections.png",
+  "UJ-CHAT-022-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-3.png",
+  "UJ-CHAT-022-4-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-4-details.png",
+  "UJ-CHAT-022-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-4.png",
+  "UJ-CHAT-022-5-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-5-details.png",
+  "UJ-CHAT-022-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-5.png",
+  "UJ-CHAT-022-6-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-6-details.png",
+  "UJ-CHAT-022-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-6.png",
+  "UJ-CHAT-022-7-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-7-details.png",
+  "UJ-CHAT-022-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-7.png",
+  "UJ-CHAT-022-8-run1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-8-run1.png",
+  "UJ-CHAT-022-8-run2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-8-run2.png",
+  "UJ-CHAT-022-8-run3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-8-run3.png",
+  "UJ-CHAT-022-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-8.png",
+  "UJ-CHAT-022-9-flow.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-9-flow.png",
+  "UJ-CHAT-022-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-9.png",
+  "UJ-CHAT-022-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-022-PASS.webm"
+ }
+}
