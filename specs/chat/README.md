@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-012   # → evidence/UJ-CHAT-012-<VERDICT>.webm, UJ-CHAT-012-<step>.png, UJ-CHAT-012.json
+   ./run.sh UJ-CHAT-016   # → evidence/UJ-CHAT-016-<VERDICT>.webm, UJ-CHAT-016-<step>.png, UJ-CHAT-016.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -48,6 +48,12 @@ It publishes only the journeys whose `evidence/<ID>.json` has a new run stamp (E
 PR: their latest evidence, a history row each (`kind: rerun`), a short report `reports/chat/<date-time>-<qa>-rerun.md`
 and the regenerated indexes. Journey docs and specs are not changed. `evidence/` here is ignored by git.
 
+**Lessons of the re-run** (pod or laptop, the same way): before publishing, put this session's friction in
+`LESSONS.md` here, the 7-column table of a round report's §Skill feedback
+(`| # | Skill / step | What happened | Cost | Type | Change → file | Status |`, rows `F1`, `F2`…; nothing → no file).
+It becomes the re-run report's §Skill feedback (the single `none` row without it); the `consolidate-lessons` skill
+takes it into the skills' shared memory from there. `LESSONS.md` is ignored by git.
+
 ## Journeys
 
 | ID | Journey | Priority | Spec | Run | Latest evidence |
@@ -64,6 +70,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md) | Build an entity from chat and finish it in Canvas | 1 | [`UJ-CHAT-010-build-entity-from-chat.js`](journeys/UJ-CHAT-010-build-entity-from-chat.js) | `./run.sh UJ-CHAT-010` | [evidence](../../evidence/chat/UJ-CHAT-010.md) |
 | [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
 | [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) | Make an image and a file in chat | 1 | [`UJ-CHAT-012-image-and-file-in-chat.js`](journeys/UJ-CHAT-012-image-and-file-in-chat.js) | `./run.sh UJ-CHAT-012` | [evidence](../../evidence/chat/UJ-CHAT-012.md) |
+| [UJ-CHAT-016](../../journeys/chat/UJ-CHAT-016-toolkit-health-in-chat.md) | Add a toolkit to a chat, and fix it when it breaks | 1 | [`UJ-CHAT-016-toolkit-health-in-chat.js`](journeys/UJ-CHAT-016-toolkit-health-in-chat.js) | `./run.sh UJ-CHAT-016` | [evidence](../../evidence/chat/UJ-CHAT-016.md) |
 
 ## Controls
 
@@ -76,6 +83,7 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [`ctrl-folder-pin.js`](controls/ctrl-folder-pin.js) | `./run.sh ctrl-folder-pin` |
 | [`ctrl-fork-return.js`](controls/ctrl-fork-return.js) | `./run.sh ctrl-fork-return` |
 | [`ctrl-j10-react.js`](controls/ctrl-j10-react.js) | `./run.sh ctrl-j10-react` |
+| [`ctrl-j14-broken-toolkit.js`](controls/ctrl-j14-broken-toolkit.js) | `./run.sh ctrl-j14-broken-toolkit` |
 | [`ctrl-j6-agent-llm.js`](controls/ctrl-j6-agent-llm.js) | `./run.sh ctrl-j6-agent-llm` |
 | [`ctrl-j6-dep.js`](controls/ctrl-j6-dep.js) | `./run.sh ctrl-j6-dep` |
 | [`ctrl-j6-reasoning-save.js`](controls/ctrl-j6-reasoning-save.js) | `./run.sh ctrl-j6-reasoning-save` |
