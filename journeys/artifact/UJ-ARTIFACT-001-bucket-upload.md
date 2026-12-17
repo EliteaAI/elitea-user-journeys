@@ -51,6 +51,15 @@ Observed in the old app (dev.elitea.ai, run 12021308):
 - Duplicate: dialog **Resolve duplicates** — "This file already exists in this bucket. Choose how to handle duplicates." — buttons Cancel / Skip / Replace / Keep both. Replace left one `qa5-a.txt` (18 B).
 - Friction: the old UI shows "Could not load your projects." after every `goto`; fix = click the sidebar **Artifacts** link, then **Retry** (logged in REPORT.md).
 
+Differences between the old and the new app (checked 2026-12-17, new-app run `12171736`; old-app frame from run 12021308). None is a failed check; the journey passes.
+
+| Where | Old app (dev.elitea.ai) | New app (demo.elitea.ai) | Frames |
+|---|---|---|---|
+| Step 1, invalid name `qa5_bad` | The field turns red with "Name should start with a letter and contain only letters, numbers, and hyphen". Save stays enabled. TMS and the old docs say Save is disabled, so the old app deviates from TMS. | Create bucket is disabled. The helper line is neutral: "Bucket names can contain letters, numbers, and hyphens." It does not say that the name starts with a letter (the journey expects that rule). | [old](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-bugs/UJ-ARTIFACT-001-v1-invalid-name.png) · [new](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-1-invalid.png) |
+| Step 1, retention | A unit list (Years) and a number, default 1 year. | One field "Retention (days)", empty. Helper: "Leave empty to use the project's default retention." | same two frames |
+
+Open for the area owner: whether the missing "starts with a letter" in the new helper line is a deviation to file (P3) or a design choice. Nothing is filed.
+
 Docs vs code (not UI):
 - ⚠ old docs: the create form has a **required Retention Policy** (Days/Weeks/Months/Years, min 1, default **1 year**). New docs: no retention at creation, set later in whole days only. Check what the new form shows.
 - old duplicate-name error text: `Bucket with name [bucket-name] already exists`.

@@ -1,72 +1,73 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-001-bucket-upload.js",
- "run": "12161528",
+ "run": "12171736",
  "base": "https://demo.elitea.ai",
+ "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Open the Artifacts page",
    "ok": true,
-   "at": "122834",
+   "at": "143630",
    "shot": "evidence/UJ-ARTIFACT-001-0.png",
-   "ms": 4539
+   "ms": 5539
   },
   {
    "n": "1",
    "title": "Invalid bucket names are refused",
    "ok": true,
-   "at": "122838",
+   "at": "143636",
    "shot": "evidence/UJ-ARTIFACT-001-1.png",
-   "ms": 9596
+   "ms": 9911
   },
   {
    "n": "2",
    "title": "Create the bucket",
    "ok": true,
-   "at": "122848",
+   "at": "143646",
    "shot": "evidence/UJ-ARTIFACT-001-2.png",
-   "ms": 7800
+   "ms": 7881
   },
   {
    "n": "3",
    "title": "The same name is refused",
    "ok": true,
-   "at": "122856",
+   "at": "143654",
    "shot": "evidence/UJ-ARTIFACT-001-3.png",
-   "ms": 12861
+   "ms": 13009
   },
   {
    "n": "4",
    "title": "Upload one file to the bucket root",
    "ok": true,
-   "at": "122909",
+   "at": "143707",
    "shot": "evidence/UJ-ARTIFACT-001-4.png",
-   "ms": 7439
+   "ms": 8061
   },
   {
    "n": "5",
    "title": "Upload two files into docs/sub",
    "ok": true,
-   "at": "122916",
+   "at": "143715",
    "shot": "evidence/UJ-ARTIFACT-001-5.png",
-   "ms": 10814
+   "ms": 11462
   },
   {
    "n": "6",
    "title": "Uploading a colliding file shows the duplicate dialog",
    "ok": true,
-   "at": "122927",
+   "at": "143726",
    "shot": "evidence/UJ-ARTIFACT-001-6.png",
-   "ms": 12909
+   "ms": 12941
   },
   {
    "n": "7",
    "title": "Replace overwrites the file",
    "ok": true,
-   "at": "122940",
+   "at": "143739",
    "shot": "evidence/UJ-ARTIFACT-001-7.png",
-   "ms": 11173
+   "ms": 11280
   }
  ],
  "checks": [
@@ -98,13 +99,13 @@
    "step": "2",
    "name": "the new bucket is listed and selected",
    "ok": true,
-   "observed": "qa5-art-12161528"
+   "observed": "qa5-art-12171736"
   },
   {
    "step": "2",
    "name": "its heading shows the name",
    "ok": true,
-   "observed": "qa5-art-12161528"
+   "observed": "qa5-art-12171736"
   },
   {
    "step": "3",
@@ -197,14 +198,14 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-001-bucket-upload.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-17-1444-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-17T14:44Z",
+  "reason": "retest",
+  "note": "UJ-ARTIFACT-001 re-run on 2026-12-17: PASS. Differences between the old and the new app (invalid-name feedback, retention field) are written in the journey doc with an old and a new frame. Video withheld; frames redacted (sidebar, name, other buckets)."
  },
  "assets": [
   "UJ-ARTIFACT-001-0.png",
