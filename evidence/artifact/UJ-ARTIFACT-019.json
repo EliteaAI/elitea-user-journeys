@@ -1,49 +1,73 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-019-take-out-delete.js",
- "run": "12161604",
+ "run": "12171655",
  "base": "https://demo.elitea.ai",
- "ok": false,
+ "project": "35",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed the bucket and open it",
    "ok": true,
-   "at": "130423",
+   "at": "135539",
    "shot": "evidence/UJ-ARTIFACT-019-0.png",
-   "ms": 9137
+   "ms": 10164
   },
   {
    "n": "1",
    "title": "Download one file from its row",
    "ok": true,
-   "at": "130432",
+   "at": "135550",
    "shot": "evidence/UJ-ARTIFACT-019-1.png",
-   "ms": 7160
+   "ms": 7252
   },
   {
    "n": "2",
    "title": "Download all files as a ZIP with the header checkbox",
    "ok": true,
-   "at": "130439",
+   "at": "135557",
    "shot": "evidence/UJ-ARTIFACT-019-2.png",
-   "ms": 15459
+   "ms": 15873
   },
   {
    "n": "3",
    "title": "Editor header: Copy Content and Download",
    "ok": true,
-   "at": "130455",
+   "at": "135613",
    "shot": "evidence/UJ-ARTIFACT-019-3.png",
-   "ms": 14603
+   "ms": 14895
   },
   {
    "n": "4",
    "title": "Delete one file from its row: Cancel and close keep it, Delete removes it",
-   "ok": false,
-   "at": "130509",
-   "error": "locator.waitFor: Timeout 10000ms exceeded.",
-   "shot": "evidence/UJ-ARTIFACT-019-4-error.png",
-   "ms": 14924
+   "ok": true,
+   "at": "135628",
+   "shot": "evidence/UJ-ARTIFACT-019-4.png",
+   "ms": 20639
+  },
+  {
+   "n": "5",
+   "title": "Delete two selected files",
+   "ok": true,
+   "at": "135648",
+   "shot": "evidence/UJ-ARTIFACT-019-5.png",
+   "ms": 11199
+  },
+  {
+   "n": "6",
+   "title": "Delete a folder with its checkbox",
+   "ok": true,
+   "at": "135659",
+   "shot": "evidence/UJ-ARTIFACT-019-6.png",
+   "ms": 8979
+  },
+  {
+   "n": "7",
+   "title": "Delete the last file from the editor",
+   "ok": true,
+   "at": "135708",
+   "shot": "evidence/UJ-ARTIFACT-019-7.png",
+   "ms": 12800
   }
  ],
  "checks": [
@@ -69,7 +93,7 @@
    "step": "1",
    "name": "the saved file has the original text",
    "ok": true,
-   "observed": "Ref: ART-12161604 file qa5-a.txt\n"
+   "observed": "Ref: ART-12171655 file qa5-a.txt\n"
   },
   {
    "step": "1",
@@ -81,7 +105,7 @@
    "step": "2",
    "name": "a .zip is saved",
    "ok": true,
-   "observed": "qa5-out-12161604.zip"
+   "observed": "qa5-out-12171655.zip"
   },
   {
    "step": "2",
@@ -131,7 +155,7 @@
    "name": "editor buttons",
    "ok": true,
    "info": true,
-   "observed": "Toggle sidebar | Notifications | Collapse sidebar | P\nProject:\nPrivate | Chats | Search chats | New folder | New chat | More chat options | Hide chats | Previous 30 days\n19 | Archived | New application | New bucket | Workshop | New agent | New pipeline | New skill | New toolkit | New MCP | DS\nDzianis Slava\n, Account menu | Create bucket | Search buckets | Collapse buckets panel | Storage:\nPlatform storage | chat-attachments | Pin chat-attachments | Edit chat-attachments | Delete chat-attachments | excel | Pin excel | Edit excel | Delete excel | qa5-out-12161604 | Pin qa5-out-12161604 | Edit qa5-out-12161604 | Delete qa5-out-12161604 | docs | qa5-a.txt | qa5-b.txt | qa5-c.txt | qa5-d.txt | Discard | Save | Copy content | Open in canvas | Download file | Delete file | Close preview"
+   "observed": "Toggle sidebar | Notifications | Collapse sidebar | P\nProject:\nPrivate | Chats | Search chats | New folder | New chat | More chat options | Hide chats | Today | Toolkit conversation: 219\nFinished | Toolkit conversation: 219\nFinished | Toolkit conversation: 219\nFinished | Previous 30 days\n19 | Archived | New application | New bucket | Workshop | New agent | New pipeline | New skill | New toolkit | New MCP | DS\nDzianis Slava\n, Account menu | Create bucket | Search buckets | Collapse buckets panel | Storage:\nPlatform storage | chat-attachments | Pin chat-attachments | Edit chat-attachments | Delete chat-attachments | excel | Pin excel | Edit excel | Delete excel | qa5-del-test | Pin qa5-del-test | Edit qa5-del-test | Delete qa5-del-test | qa5-multi-12161635 | Pin qa5-multi-12161635 | Edit qa5-multi-12161635 | Delete qa5-multi-12161635 | qa5-out-12171655 | Pin qa5-out-12171655 | Edit qa5-out-12171655 | Delete qa5-out-12171655 | docs | qa5-a.txt | qa5-b.txt | qa5-c.txt | qa5-d.txt | Discard | Save | Copy content | Open in canvas | Download file | Delete file | Close preview"
   },
   {
    "step": "3",
@@ -144,7 +168,7 @@
    "step": "3",
    "name": "the copied text is the file content",
    "ok": true,
-   "observed": "Ref: ART-12161604 file qa5-a.txt\n"
+   "observed": "Ref: ART-12171655 file qa5-a.txt\n"
   },
   {
    "step": "3",
@@ -156,17 +180,98 @@
    "step": "3",
    "name": "and the text",
    "ok": true,
-   "observed": "Ref: ART-12161604 file qa5-a.txt\n"
+   "observed": "Ref: ART-12171655 file qa5-a.txt\n"
   },
   {
    "step": "4",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.waitFor: Timeout 10000ms exceeded."
+   "name": "the dialog names qa5-b.txt",
+   "ok": true,
+   "observed": "Delete qa5-b.txt? This will permanently remove qa5-b.txt. This action cannot be undone. Cancel Delete",
+   "defect": "D14"
+  },
+  {
+   "step": "4",
+   "name": "Cancel keeps qa5-b.txt",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "no X in the delete dialog",
+   "ok": true,
+   "info": true,
+   "observed": "closed with Escape"
+  },
+  {
+   "step": "4",
+   "name": "closing the dialog keeps qa5-b.txt",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "qa5-b.txt is removed from the table",
+   "ok": true,
+   "observed": "qa5-b.txt"
+  },
+  {
+   "step": "4",
+   "name": "qa5-a.txt is still there",
+   "ok": true,
+   "observed": "qa5-a.txt"
+  },
+  {
+   "step": "5",
+   "name": "the dialog speaks about the selected files (by count or by name)",
+   "ok": true,
+   "observed": "Delete 2 items? This will permanently remove qa5-d.txt & qa5-c.txt. This action cannot be undone. Cancel Delete"
+  },
+  {
+   "step": "5",
+   "name": "qa5-c.txt and qa5-d.txt are gone",
+   "ok": true,
+   "observed": "c, d"
+  },
+  {
+   "step": "5",
+   "name": "docs and qa5-a.txt remain",
+   "ok": true,
+   "observed": "docs, a"
+  },
+  {
+   "step": "6",
+   "name": "the docs folder is gone from the table",
+   "ok": true,
+   "observed": "docs"
+  },
+  {
+   "step": "6",
+   "name": "its files are gone as well (only qa5-a.txt is left in the bucket)",
+   "ok": true,
+   "observed": "{\"common_prefixes\":[],\"objects\":[{\"key\":\"qa5-a.txt\",\"size_bytes\":33,\"media_type\":\"text/plain\",\"etag\":\"CPmWnfvL2pgDEAE=\",\"modified_at\":\"2026-12-17T13:55:44.072Z\"}]}\n"
+  },
+  {
+   "step": "7",
+   "name": "the dialog names qa5-a.txt",
+   "ok": true,
+   "observed": "Delete file? This will permanently remove qa5-a.txt. Cancel Delete"
+  },
+  {
+   "step": "7",
+   "name": "the bucket shows its empty state",
+   "ok": true,
+   "observed": "No files in this bucket"
+  },
+  {
+   "step": "7",
+   "name": "the bucket itself is still listed",
+   "ok": true,
+   "observed": "qa5-out-12171655"
   }
  ],
  "defects": {
-  "D13": "not reproduced"
+  "D13": "not reproduced",
+  "D14": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -174,8 +279,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog').filter({ hasText: /Delete (selected |all )?(artifacts|files?)\\?|Delete confirmation/i }) to be visible\n\n    at evalmachine.<anonymous>:471:34\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:468:3\n    at async evalmachine.<anonymous>:3:20\n    at async <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70189:13",
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-019",
  "slug": "take-out-delete",
  "n": 19,
@@ -186,14 +290,14 @@
  "report_verdict": "KNOWN (D13, D14)",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-019-take-out-delete.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-17-1400-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-17T14:00Z",
+  "reason": "retest",
+  "note": "UJ-ARTIFACT-007, 008, 019 re-run on 2026-12-17 after their specs were updated. 007: step 9 follows the fixed preview-icon bug (#3385), D3/D4/D15 no longer reproduce. 019: the row delete dialog now names the file (#3384), the bulk dialog says '2 items'. 008: PASS in 3 of 7 runs today; 4 runs failed at step 4 with the product message 'This agent turn cannot start: the previous answer of this conversation is still being written; wait for it to finish' - NOT reproduced by hand (4 plain messages, and a failed edit followed by a delete); cause unknown (guess: a race after the failed edit of step 3 when the spec leaves the chat for other pages and returns). The sensitive-action card appeared in all manual tries. Videos withheld; screenshots cropped to the content pane."
  },
  "assets": [
   "UJ-ARTIFACT-019-0-bucket.png",
@@ -204,7 +308,16 @@
   "UJ-ARTIFACT-019-2.png",
   "UJ-ARTIFACT-019-3-editor.png",
   "UJ-ARTIFACT-019-3.png",
-  "UJ-ARTIFACT-019-4-error.png"
+  "UJ-ARTIFACT-019-4-after.png",
+  "UJ-ARTIFACT-019-4-confirm.png",
+  "UJ-ARTIFACT-019-4.png",
+  "UJ-ARTIFACT-019-5-after.png",
+  "UJ-ARTIFACT-019-5-selected.png",
+  "UJ-ARTIFACT-019-5.png",
+  "UJ-ARTIFACT-019-6-after.png",
+  "UJ-ARTIFACT-019-6.png",
+  "UJ-ARTIFACT-019-7-empty.png",
+  "UJ-ARTIFACT-019-7.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-019-0-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-0-bucket.png",
@@ -215,6 +328,15 @@
   "UJ-ARTIFACT-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-2.png",
   "UJ-ARTIFACT-019-3-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-3-editor.png",
   "UJ-ARTIFACT-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-3.png",
-  "UJ-ARTIFACT-019-4-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4-error.png"
+  "UJ-ARTIFACT-019-4-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4-after.png",
+  "UJ-ARTIFACT-019-4-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4-confirm.png",
+  "UJ-ARTIFACT-019-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-4.png",
+  "UJ-ARTIFACT-019-5-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5-after.png",
+  "UJ-ARTIFACT-019-5-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5-selected.png",
+  "UJ-ARTIFACT-019-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-5.png",
+  "UJ-ARTIFACT-019-6-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-6-after.png",
+  "UJ-ARTIFACT-019-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-6.png",
+  "UJ-ARTIFACT-019-7-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-7-empty.png",
+  "UJ-ARTIFACT-019-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-019-7.png"
  }
 }

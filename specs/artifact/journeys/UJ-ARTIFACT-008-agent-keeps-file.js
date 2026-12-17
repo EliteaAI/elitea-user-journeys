@@ -31,7 +31,11 @@ async function ask(text) {
     const ok = page.getByRole('button', { name: /^(Authorize|Approve|Allow|Allow once)$/ }).first();
     if (await vis(ok)) { approvals++; await ok.click().catch(() => {}); await wait(1500); continue; }
     const l = await lastReply();
-    if (!l.user && l.done && l.text.trim()) { r = l; break; }
+    if (!l.user && l.done && l.text.trim()) {
+      await wait(3000); // the approval card can arrive just after the reply text; look once more before stopping
+      if (await vis(ok)) continue;
+      r = l; break;
+    }
     await wait(1500);
   }
   return r;
@@ -44,7 +48,7 @@ async function fileText() {   // what the user sees when opening the file
   await ed.waitFor({ timeout: 20000 });
   return ed.innerText();
 }
-async function backToChat() { await openApp(`chat/${chat}`, page.getByTestId('chat-message-input').first()); }
+async function backToChat() { await openApp(`chat/${chat}`, page.getByTestId('chat-message-input').first()); await wait(8000); } // right after a reply the server may still be finalising it: "This agent turn cannot start: the previous answer … is still being written"
 
 try {
   await step(0, 'Seed a bucket with a notes file, the Artifact toolkit and an agent (API)', async () => {
@@ -95,7 +99,17 @@ try {
 
   await step(4, 'The agent deletes the file', async () => {
     await backToChat();
-    const r = await ask(`Delete ${FILE} using delete_file.`);
+    let r = await ask(`Delete ${FILE} using delete_file.`);
+    // diagnosis: the server may refuse a new turn while the previous one is still finishing; measure how long, then resend once
+    const busy = t => /still being written/i.test(t || '');
+    if (r && busy(r.text)) {
+      const t0 = Date.now();
+      info('turn refused: previous answer still being written (first send)', String(r.text).slice(-160));
+      await wait(60000);
+      info('waited before resending (s)', String(Math.round((Date.now() - t0) / 1000)));
+      r = await ask(`Delete ${FILE} using delete_file.`);
+      info('second send refused again', String(busy(r && r.text)));
+    }
     await shot('4-reply', await lastMessage());
     info('approval prompts clicked in the whole journey', String(approvals));
     await openApp(`artifacts?bucket=${BUCKET}`, page.getByRole('heading', { name: BUCKET }).first());
