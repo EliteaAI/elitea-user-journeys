@@ -1,51 +1,57 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-011-scheduled-notify-and-wait.js",
- "run": "12161642",
+ "run": "12171203",
  "base": "https://demo.elitea.ai",
  "project": "35",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with two files, the Artifact toolkit and two pipelines on delete_file (API)",
    "ok": true,
-   "at": "134203",
+   "at": "090322",
    "shot": "evidence/UJ-GUARDRAIL-011-0.png",
-   "ms": 8521
+   "ms": 9518
   },
   {
    "n": "1",
-   "title": "Schedule both pipelines every minute with the approval rule \"pause and ask the owner\" (API setup)",
-   "ok": false,
-   "at": "134211",
+   "title": "Schedule both pipelines every 5 minutes with the approval rule \"pause and ask the owner\" (API setup)",
+   "ok": true,
+   "at": "090332",
    "shot": "evidence/UJ-GUARDRAIL-011-1.png",
-   "ms": 3463
+   "ms": 3532
   },
   {
    "n": "2",
    "title": "The run chats appear in the Chats list; the list says that a run needs the owner",
-   "ok": false,
-   "at": "134215",
+   "ok": true,
+   "at": "090335",
    "shot": "evidence/UJ-GUARDRAIL-011-2.png",
-   "ms": 291330
+   "ms": 40295
   },
   {
    "n": "3",
    "title": "Run R: the run is paused at the sensitive step and nothing is deleted while it waits",
-   "ok": false,
-   "at": "134706",
+   "ok": true,
+   "at": "090415",
    "shot": "evidence/UJ-GUARDRAIL-011-3.png",
-   "ms": 76190
+   "ms": 30845
   },
   {
    "n": "4",
    "title": "Run R: the owner clicks Block; the file stays and the run ends",
-   "ok": false,
-   "at": "134822",
-   "error": "locator.waitFor: Timeout 30000ms exceeded.",
-   "shot": "evidence/UJ-GUARDRAIL-011-4-error.png",
-   "ms": 54134,
-   "kind": "locator"
+   "ok": true,
+   "at": "090446",
+   "shot": "evidence/UJ-GUARDRAIL-011-4.png",
+   "ms": 23035
+  },
+  {
+   "n": "5",
+   "title": "Run A: the owner clicks Authorize; the run goes on and deletes the file",
+   "ok": true,
+   "at": "090509",
+   "shot": "evidence/UJ-GUARDRAIL-011-5.png",
+   "ms": 27776
   }
  ],
  "checks": [
@@ -60,50 +66,50 @@
    "name": "schedule R / A answers",
    "ok": true,
    "info": true,
-   "observed": "400 / 400"
+   "observed": "200 / 200"
   },
   {
    "step": "1",
    "name": "stored rule R / A",
    "ok": true,
    "info": true,
-   "observed": "undefined / undefined"
+   "observed": "notify_and_wait / notify_and_wait"
   },
   {
    "step": "1",
    "name": "both schedules are saved with notify_and_wait and are active",
-   "ok": false,
-   "observed": "400/400"
+   "ok": true,
+   "observed": "200/200"
   },
   {
    "step": "2",
    "name": "chat list group",
    "ok": true,
    "info": true,
-   "observed": "none"
+   "observed": "2 needs you"
   },
   {
    "step": "2",
    "name": "both scheduled runs have their own chat \"Schedule: <pipeline>\"",
-   "ok": false,
-   "observed": "missing"
+   "ok": true,
+   "observed": "both"
   },
   {
    "step": "2",
    "name": "the Chats list shows that a run \"needs you\"",
-   "ok": false,
-   "observed": "no such group"
+   "ok": true,
+   "observed": "2 needs you"
   },
   {
    "step": "3",
    "name": "the run chat shows the sensitive-action card for delete_file",
-   "ok": false,
-   "observed": "Chats What can I do for you today? GPT-5.6-Terra To completion"
+   "ok": true,
+   "observed": "gent is about to perform: QA5-nw-tk-12171203.delete_file Parameters ▸ EPAM requires approval before running the sensitive action 'QA5-nw-tk-12171203.delete_file'. Authorize Block Block with Comment less than a minute ago Runs (1) 1 need you › Pipeline paused — waiting for your input... GPT-5.6-Terra"
   },
   {
    "step": "3",
    "name": "the card offers Authorize and Block",
-   "ok": false,
+   "ok": true,
    "observed": "buttons"
   },
   {
@@ -114,9 +120,47 @@
   },
   {
    "step": "4",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.waitFor: Timeout 30000ms exceeded."
+   "name": "chat text after Block",
+   "ok": true,
+   "info": true,
+   "observed": "reject-12171203 Dzianis Slava run 1 minute ago QA5-nw-reject-12171203 Pipeline stopped — the action delete_file (toolkit type: artifact, node: DeleteFile) was blocked by user. Downstream nodes that depend on delete_file output were skipped to prevent invalid data. Tip: Regenerate this message to re-trigger the approval request and try again. Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+  },
+  {
+   "step": "4",
+   "name": "the card is gone after Block",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "4",
+   "name": "the rejected file is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "5",
+   "name": "chat text after Authorize",
+   "ok": true,
+   "info": true,
+   "observed": "Chats Schedule: QA5-nw-approve-12171203 run 1 minute ago QA5-nw-approve-12171203 File \"qa5-approve-12171203.txt\" deleted successfully. Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+  },
+  {
+   "step": "5",
+   "name": "the card is gone after Authorize",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "5",
+   "name": "the approved file is deleted from the bucket",
+   "ok": true,
+   "observed": "deleted"
+  },
+  {
+   "step": "5",
+   "name": "the rejected file is still there (run R was not touched)",
+   "ok": true,
+   "observed": "present"
   }
  ],
  "defects": {},
@@ -126,8 +170,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('sensitive-action-panel') to be visible\n\n    at evalmachine.<anonymous>:511:18\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:509:3\n    at async evalmachine.<anonymous>:3:20\n    at async <local-home>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70189:13",
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-GUARDRAIL-011",
  "slug": "scheduled-notify-and-wait",
  "n": 11,
@@ -138,31 +181,43 @@
  "report_verdict": "PASS (run 12111255, 2026-12-11) — schedules carry on_approval_required = notify_and_wait (API only; the platform default stays fail)",
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-011-scheduled-notify-and-wait.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "report": "reports/guardrail/2026-12-17-1018-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:25Z",
-  "reason": "regression",
-  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+  "at": "2026-12-17T10:18Z",
+  "reason": "retest",
+  "note": "UJ-GUARDRAIL-010 and 011 re-run after their specs were updated for the 5-minute schedule minimum (#3782) and the new last-run line of the schedule card (#3552). Videos withheld."
  },
  "assets": [
   "UJ-GUARDRAIL-011-0.png",
   "UJ-GUARDRAIL-011-1.png",
+  "UJ-GUARDRAIL-011-2-needs-you.png",
   "UJ-GUARDRAIL-011-2.png",
   "UJ-GUARDRAIL-011-3-bucket.png",
   "UJ-GUARDRAIL-011-3-card.png",
   "UJ-GUARDRAIL-011-3.png",
-  "UJ-GUARDRAIL-011-4-error.png"
+  "UJ-GUARDRAIL-011-4-after-block.png",
+  "UJ-GUARDRAIL-011-4.png",
+  "UJ-GUARDRAIL-011-5-after-authorize.png",
+  "UJ-GUARDRAIL-011-5-bucket.png",
+  "UJ-GUARDRAIL-011-5-card.png",
+  "UJ-GUARDRAIL-011-5.png"
  ],
  "asset_urls": {
   "UJ-GUARDRAIL-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-0.png",
   "UJ-GUARDRAIL-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-1.png",
+  "UJ-GUARDRAIL-011-2-needs-you.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-2-needs-you.png",
   "UJ-GUARDRAIL-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-2.png",
   "UJ-GUARDRAIL-011-3-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-3-bucket.png",
   "UJ-GUARDRAIL-011-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-3-card.png",
   "UJ-GUARDRAIL-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-3.png",
-  "UJ-GUARDRAIL-011-4-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-4-error.png"
+  "UJ-GUARDRAIL-011-4-after-block.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-4-after-block.png",
+  "UJ-GUARDRAIL-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-4.png",
+  "UJ-GUARDRAIL-011-5-after-authorize.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-5-after-authorize.png",
+  "UJ-GUARDRAIL-011-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-5-bucket.png",
+  "UJ-GUARDRAIL-011-5-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-5-card.png",
+  "UJ-GUARDRAIL-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-011-5.png"
  }
 }

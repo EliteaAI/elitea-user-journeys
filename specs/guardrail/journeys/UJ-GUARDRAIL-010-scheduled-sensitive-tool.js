@@ -8,10 +8,10 @@
 // Needs:    the environment's Guardrails policy lists artifact → delete_file as a sensitive action and not read_file (an administrator
 //           sets it in Admin portal → Guardrails; this spec does not change it); the platform's unattended default is the shipped one
 //           (fail; Configuration › Approvals); the user may create buckets, toolkits, pipelines and pipeline schedules in the
-//           project; the platform's schedule tick runs (a schedule fires within about a minute); English UI
+//           project; the platform's schedule tick runs (a 5-minute schedule fires within about 5 minutes; the platform refuses a shorter interval); English UI
 // Fixtures: step 0 seeds a bucket with two text files (TARGET, which the sensitive pipeline would delete, and KEEP holding a code word),
 //           an Artifact toolkit (list_files, read_file, delete_file) and two one-node pipelines over it: PS (delete_file on TARGET)
-//           and PC (read_file on KEEP), all over the API. The schedules are made in the UI (Triggers & schedules → Every minute →
+//           and PC (read_file on KEEP), all over the API. The schedules are made in the UI (Triggers & schedules → Every minute → Minute: Every N (5) →
 //           Enabled → Save schedule) and removed in the UI. Everything, including the "Schedule: <pipeline>" run chats, is deleted at the end.
 // Known:    none
 // Evidence: evidence/j10-<VERDICT>.webm · evidence/j10-<step>.png (cropped: the schedule card, the run chat, the files table) · evidence/j10.json
@@ -60,24 +60,25 @@ const inBucket = async frame => {
 };
 const closeTab = async () => { if (tab && !tab.isClosed()) await tab.close().catch(() => {}); tab = null; await page.bringToFront(); };
 
-// the schedule card of a pipeline: Every minute, Enabled, Save schedule
-const saveEveryMinute = async p => {
+// the schedule card of a pipeline: preset Every minute, Minute → Every N (5 minutes: the platform refuses a shorter interval), Enabled, Save schedule
+const saveEveryFiveMinutes = async p => {
   await openApp(`pipelines/all/${p.id}`, card());
   await card().scrollIntoViewIfNeeded().catch(() => {});
   await card().getByRole('combobox').first().click();
   await page.getByRole('option', { name: 'Every minute' }).click();
+  await card().getByRole('button', { name: /^Every\s*N$/ }).first().click();
   await card().getByRole('switch', { name: 'Enabled' }).check();
   await shot('card-set', card());
   await page.getByTestId('pipeline-schedule-save').click();
   await page.getByTestId('pipeline-schedule-next-run').waitFor({ timeout: 20000 }).catch(() => {});
   await wait(1000);
 };
-// reopen the editor until the card says the schedule fired (the platform's tick runs about once a minute)
+// reopen the editor until the card shows the outcome of the run the schedule started (the line of the run itself, not the dispatch line "The last run started.")
 const waitFired = async p => poll(async () => {
   await openApp(`pipelines/all/${p.id}`, card());
   await card().scrollIntoViewIfNeeded().catch(() => {});
-  return (await page.getByTestId('pipeline-schedule-last-result').innerText().catch(() => '')).trim();
-}, Boolean, 200000, 12000).catch(() => '');
+  return (await page.getByTestId('pipeline-schedule-last-run').innerText().catch(() => '')).trim();
+}, Boolean, 600000, 12000).catch(() => '');
 const removeSchedule = async () => {
   await card().scrollIntoViewIfNeeded().catch(() => {});
   await page.getByTestId('pipeline-schedule-remove').click();
@@ -118,8 +119,8 @@ try {
     await expect('bucket, files, toolkit and both pipelines exist and are wired', st.every(s => String(s).split('/').every(x => Number(x) < 300)), st.join(','));
   });
 
-  await step(1, 'Pipeline S (delete_file, listed): open Triggers & schedules, choose Every minute, turn it on and save', async () => {
-    await saveEveryMinute(ps);
+  await step(1, 'Pipeline S (delete_file, listed): open Triggers & schedules, choose Every minute, then Every N (5 minutes), turn it on and save', async () => {
+    await saveEveryFiveMinutes(ps);
     const next = await vis(page.getByTestId('pipeline-schedule-next-run'));
     const t = (await card().innerText().catch(() => '')).replace(/\s+/g, ' ');
     await shot('1-saved', card());
@@ -127,10 +128,10 @@ try {
     info('approval rule control on the schedule card', /approval|pause and ask|run without asking/i.test(t) ? 'present' : 'none (v1 has Approval Rule: Pause and ask me / Run without asking)');
   });
 
-  await step(2, 'The platform fires the schedule: the card says the last run started', async () => {
+  await step(2, 'The platform fires the schedule: the card says the last run stopped for the approval', async () => {
     const last = await waitFired(ps);
     await shot('2-fired', card());
-    await expect('the card reports that the scheduled run started', /last run started/i.test(last), last || '(no last-run line within 200 s)');
+    await expect('the card reports that the scheduled run stopped for the approval', /last run stopped.*approval/i.test(last), last || '(no last-run line within 600 s)');
   });
 
   await step(3, 'Stop the schedule (Remove schedule) so it does not fire again', async () => {
@@ -158,10 +159,10 @@ try {
   });
 
   await step(6, 'Control, pipeline C (read_file, same toolkit, not listed): the same schedule fires and the run does not stop', async () => {
-    await saveEveryMinute(pc);
+    await saveEveryFiveMinutes(pc);
     const last = await waitFired(pc);
     await shot('6-fired', card());
-    await expect('the card reports that the scheduled run started', /last run started/i.test(last), last || '(no last-run line within 200 s)');
+    await expect('the card reports that the scheduled run finished', /last run finished/i.test(last), last || '(no last-run line within 600 s)');
     await removeSchedule();
   });
 

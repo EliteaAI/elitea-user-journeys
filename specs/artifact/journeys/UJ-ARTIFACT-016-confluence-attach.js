@@ -22,7 +22,7 @@ const CONF_PAGE = ENV.CONF.PAGE;      // RUN_CONF_PAGE  id of a page you may att
 const CONF_SPACE = ENV.CONF.SPACE;    // RUN_CONF_SPACE key of the space that holds the page
 // ---------------------------------------------------------------------------------------------------------------------
 
-if (!CONF_PAGE || !CONF_SPACE) throw new Error('set RUN_CONF_PAGE and RUN_CONF_SPACE (and RUN_CONF_CRED if your credential is not named qa5-kb-epam)');
+if (!CONF_PAGE || !CONF_SPACE) throw new Error('ENV_OUTAGE: prerequisite missing - set RUN_CONF_PAGE and RUN_CONF_SPACE (and RUN_CONF_CRED if your credential is not named qa5-kb-epam); the journey was not run');
 const BUCKET = fresh('qa5-conf');
 const TK = fresh('QA5-conf-tk');
 const AG = fresh('QA5-confluencer');

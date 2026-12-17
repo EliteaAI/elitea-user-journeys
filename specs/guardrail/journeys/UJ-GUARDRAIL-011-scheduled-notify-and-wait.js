@@ -7,13 +7,13 @@
 //           RUN_BASE / RUN_PID / RUN_SESSION; every name is created at run time (fresh() adds the run stamp) and deleted at the end.
 // Needs:    the environment's Guardrails policy lists artifact → delete_file as a sensitive action (an administrator sets it in
 //           Configuration › Guardrails; this spec does not change it); the user may create buckets, toolkits, pipelines and
-//           pipeline schedules in the project; the platform's schedule tick runs (a schedule fires within about a minute); English UI.
+//           pipeline schedules in the project; the platform's schedule tick runs (a 5-minute schedule fires within about 5 minutes; the platform refuses a shorter interval); English UI.
 //           The platform default for unattended runs is NOT changed: the schedules here carry their own setting
 //           on_approval_required = notify_and_wait (PUT /pipeline_schedules/prompt_lib/{project}/{version}, documented in
 //           runtime-safety.mdx, "Per schedule and per trigger"). The schedule card of the UI has no control for it.
 // Fixtures: step 0 seeds a bucket with TARGET-R and TARGET-A, an Artifact toolkit (list_files, read_file, delete_file) and two one-node
 //           pipelines over it: PR (delete_file on TARGET-R, the owner will reject) and PA (delete_file on TARGET-A, the owner will approve),
-//           and writes an every-minute schedule for each, all over the API (setup only). Every verdict is read in the UI.
+//           and writes a 5-minute schedule for each, all over the API (setup only). Every verdict is read in the UI.
 //           The schedules are removed as soon as both runs have started; the run chats "Schedule: <pipeline>", pipelines, toolkit and bucket are deleted at the end.
 // Known:    none
 // Evidence: evidence/j11-<VERDICT>.webm · evidence/j11-<step>.png (clipped: no sidebar, name, project) · evidence/j11.json
@@ -63,7 +63,7 @@ const inBucket = async frame => {
   return r;
 };
 const closeTab = async () => { if (tab && !tab.isClosed()) await tab.close().catch(() => {}); tab = null; await page.bringToFront(); };
-const schedule = p => api('PUT', `/pipeline_schedules/prompt_lib/${PID}/${p.versionId}`, { cron: '* * * * *', active: true, input: 'run', on_approval_required: 'notify_and_wait' });
+const schedule = p => api('PUT', `/pipeline_schedules/prompt_lib/${PID}/${p.versionId}`, { cron: '*/5 * * * *', active: true, input: 'run', on_approval_required: 'notify_and_wait' });
 const chatItem = name => page.getByText(`Schedule: ${name}`, { exact: true }).first();
 const openRunChat = async name => {
   await openApp('chat', page.getByRole('button', { name: 'New chat' }));
@@ -101,7 +101,7 @@ try {
     await expect('bucket, files, toolkit and both pipelines exist and are wired', st.every(s => String(s).split('/').every(x => Number(x) < 300)), st.join(','));
   });
 
-  await step(1, 'Schedule both pipelines every minute with the approval rule "pause and ask the owner" (API setup)', async () => {
+  await step(1, 'Schedule both pipelines every 5 minutes with the approval rule "pause and ask the owner" (API setup)', async () => {
     const a = await schedule(pr), b = await schedule(pa);
     info('schedule R / A answers', `${a.status} / ${b.status}`);
     info('stored rule R / A', `${a.json && a.json.on_approval_required} / ${b.json && b.json.on_approval_required}`);
@@ -110,7 +110,7 @@ try {
 
   await step(2, 'The run chats appear in the Chats list; the list says that a run needs the owner', async () => {
     await openApp('chat', page.getByRole('button', { name: 'New chat' }));
-    const found = await poll(async () => { await page.reload(); await wait(2500); return (await vis(chatItem(PR))) && (await vis(chatItem(PA))); }, Boolean, 240000, 5000).catch(() => false);
+    const found = await poll(async () => { await page.reload(); await wait(2500); return (await vis(chatItem(PR))) && (await vis(chatItem(PA))); }, Boolean, 600000, 5000).catch(() => false);
     // the schedules did their job: stop them so they do not fire again
     for (const p of [pr, pa]) await api('DELETE', `/pipeline_schedules/prompt_lib/${PID}/${p.versionId}`).catch(() => {});
     const needs = await vis(page.getByText(/\d+ needs you/).first());
