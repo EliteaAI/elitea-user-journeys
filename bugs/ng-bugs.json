@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-17T10:19Z",
+ "synced_at": "2026-12-17T10:42Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2342,12 +2342,68 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4019",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-17T07:52:49Z",
    "closed_at": "",
    "journeys": [
     "UJ-CHAT-013"
+   ]
+  },
+  {
+   "number": 4028,
+   "title": "[BUG] Chat: a toolkit with a deleted credential makes every turn fail with \"requires the current execution path\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4028",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "marara-h",
+   "created_at": "2026-12-17T10:24:24Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-014"
+   ]
+  },
+  {
+   "number": 4029,
+   "title": "[BUG] Chat: a toolkit with a broken credential shows no warning and no \"Check the toolkit\" link in the panel",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4029",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-17T10:24:27Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-014"
+   ]
+  },
+  {
+   "number": 4030,
+   "title": "[BUG] Chat: when Regenerate fails, no error is shown and the old answer comes back",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4030",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-17T10:24:31Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-014"
+   ]
+  },
+  {
+   "number": 4031,
+   "title": "[BUG] Chat: + › Toolkits does not find a toolkit by name when the project has more than 100 toolkits",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4031",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-17T10:24:34Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-014"
    ]
   }
  ]

@@ -1,15 +1,66 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-016-confluence-attach.js",
- "run": "12161602",
+ "run": "12171330",
  "base": "https://demo.elitea.ai",
- "ok": false,
- "steps": [],
+ "project": "35",
+ "ok": true,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed a bucket with a text file, a Confluence toolkit and an agent (API)",
+   "ok": true,
+   "at": "103020",
+   "shot": "evidence/UJ-ARTIFACT-016-0.png",
+   "ms": 8024
+  },
+  {
+   "n": "1",
+   "title": "The agent attaches the stored file to the Confluence page",
+   "ok": true,
+   "at": "103028",
+   "shot": "evidence/UJ-ARTIFACT-016-1.png",
+   "ms": 47396
+  },
+  {
+   "n": "2",
+   "title": "The page lists the file as an attachment",
+   "ok": true,
+   "at": "103115",
+   "shot": "evidence/UJ-ARTIFACT-016-2.png",
+   "ms": 28387
+  }
+ ],
  "checks": [
   {
-   "step": null,
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "TypeError: Cannot read properties of undefined (reading 'CRED')"
+   "step": "0",
+   "name": "bucket, file, Confluence toolkit and agent exist",
+   "ok": true,
+   "observed": "200,201,201,201,201"
+  },
+  {
+   "step": "1",
+   "name": "the agent answers",
+   "ok": true,
+   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
+  },
+  {
+   "step": "1",
+   "name": "the reply reports the file as added",
+   "ok": true,
+   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
+  },
+  {
+   "step": "2",
+   "name": "the reply lists the file name",
+   "ok": true,
+   "observed": "qa5-conf-12171330.txt"
+  },
+  {
+   "step": "2",
+   "name": "left on the Confluence page",
+   "ok": true,
+   "info": true,
+   "observed": "attachment qa5-conf-12171330.txt on page 3024971670: delete it by hand"
   }
  ],
  "defects": {},
@@ -19,8 +70,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "TypeError: Cannot read properties of undefined (reading 'CRED')\n    at evalmachine.<anonymous>:390:28\n    at evalmachine.<anonymous>:3:26\n    at evalmachine.<anonymous>:8:3\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70188:51\n    at waitForCompletion (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:66316:21)\n    at <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67488:50\n    at _Tab._raceAgainstModalStates (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67481:38)\n    at _Tab.waitForCompletion (<local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:67488:20)",
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-016",
  "slug": "confluence-attach",
  "n": 16,
@@ -31,15 +81,23 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-016-confluence-attach.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-17-1041-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-17T10:41Z",
+  "reason": "retest",
+  "note": "UJ-ARTIFACT-016 re-run with a Confluence page configured (the 2026-12-16 FAIL was a missing RUN_CONF_PAGE/RUN_CONF_SPACE and a runner without CONF, see #181). Video withheld; screenshots cropped."
  },
- "assets": [],
- "asset_urls": {}
+ "assets": [
+  "UJ-ARTIFACT-016-1-reply.png",
+  "UJ-ARTIFACT-016-1.png",
+  "UJ-ARTIFACT-016-2-reply.png"
+ ],
+ "asset_urls": {
+  "UJ-ARTIFACT-016-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1-reply.png",
+  "UJ-ARTIFACT-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1.png",
+  "UJ-ARTIFACT-016-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-2-reply.png"
+ }
 }
