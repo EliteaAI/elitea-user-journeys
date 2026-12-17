@@ -70,6 +70,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [UJ-CHAT-010](../../journeys/chat/UJ-CHAT-010-build-entity-from-chat.md) | Build an entity from chat and finish it in Canvas | 1 | [`UJ-CHAT-010-build-entity-from-chat.js`](journeys/UJ-CHAT-010-build-entity-from-chat.js) | `./run.sh UJ-CHAT-010` | [evidence](../../evidence/chat/UJ-CHAT-010.md) |
 | [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
 | [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) | Make an image and a file in chat | 1 | [`UJ-CHAT-012-image-and-file-in-chat.js`](journeys/UJ-CHAT-012-image-and-file-in-chat.js) | `./run.sh UJ-CHAT-012` | [evidence](../../evidence/chat/UJ-CHAT-012.md) |
+| [UJ-CHAT-016](../../journeys/chat/UJ-CHAT-016-toolkit-health-in-chat.md) | Add a toolkit to a chat, and fix it when it breaks | 1 | [`UJ-CHAT-016-toolkit-health-in-chat.js`](journeys/UJ-CHAT-016-toolkit-health-in-chat.js) | `./run.sh UJ-CHAT-016` | [evidence](../../evidence/chat/UJ-CHAT-016.md) |
 | [UJ-CHAT-022](../../journeys/chat/UJ-CHAT-022-see-what-the-agent-did.md) | See what the agent did | 1 | [`UJ-CHAT-022-see-what-the-agent-did.js`](journeys/UJ-CHAT-022-see-what-the-agent-did.js) | `./run.sh UJ-CHAT-022` | [evidence](../../evidence/chat/UJ-CHAT-022.md) |
 
 ## Controls
@@ -85,6 +86,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [`ctrl-j10-react.js`](controls/ctrl-j10-react.js) | `./run.sh ctrl-j10-react` |
 | [`ctrl-j13-reader.js`](controls/ctrl-j13-reader.js) | `./run.sh ctrl-j13-reader` |
 | [`ctrl-j13-reader2.js`](controls/ctrl-j13-reader2.js) | `./run.sh ctrl-j13-reader2` |
+| [`ctrl-j14-broken-toolkit.js`](controls/ctrl-j14-broken-toolkit.js) | `./run.sh ctrl-j14-broken-toolkit` |
 | [`ctrl-j6-agent-llm.js`](controls/ctrl-j6-agent-llm.js) | `./run.sh ctrl-j6-agent-llm` |
 | [`ctrl-j6-dep.js`](controls/ctrl-j6-dep.js) | `./run.sh ctrl-j6-dep` |
 | [`ctrl-j6-reasoning-save.js`](controls/ctrl-j6-reasoning-save.js) | `./run.sh ctrl-j6-reasoning-save` |
