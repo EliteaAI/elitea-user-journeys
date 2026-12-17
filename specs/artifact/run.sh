@@ -31,7 +31,7 @@ label_of() { case "$1" in ctrl-*|UJ-*) echo "$1" ;; *) echo "j$1" ;; esac; }   #
 
 build() {  # build <spec> <label> <out.js>
   { echo 'async page => {'
-    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)' };"
+    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)', CONF: { CRED: '${RUN_CONF_CRED:-qa5-kb-epam}', PAGE: '${RUN_CONF_PAGE:-}', SPACE: '${RUN_CONF_SPACE:-}' } };"
     cat "$LIB/_helpers.js" "$LIB/_ng.js"
     echo 'try {'; cat "$1"; echo; echo 'return finish();'; echo '} catch (e) { return crash(e); }'
     echo '}'; } > "$3"
