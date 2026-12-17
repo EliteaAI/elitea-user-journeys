@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js",
- "run": "12161629",
+ "run": "12171344",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a GitLab credential, a GitLab toolkit with list_branches_in_repo and delete_file, and an agent that has it (API)",
    "ok": true,
-   "at": "132930",
+   "at": "104415",
    "shot": "evidence/UJ-GUARDRAIL-006-0.png",
-   "ms": 7938
+   "ms": 8905
   },
   {
    "n": "1",
    "title": "Toolkits → New toolkit: the Zephyr Enterprise type is not in the catalogue, the other Zephyr types and GitLab are",
    "ok": true,
-   "at": "132938",
+   "at": "104424",
    "shot": "evidence/UJ-GUARDRAIL-006-1.png",
-   "ms": 13616
+   "ms": 13453
   },
   {
    "n": "2",
    "title": "Creating a Zephyr Enterprise toolkit anyway is refused by the server (the same call the form makes)",
    "ok": true,
-   "at": "132952",
+   "at": "104437",
    "shot": "evidence/UJ-GUARDRAIL-006-2.png",
-   "ms": 4851
+   "ms": 4865
   },
   {
    "n": "3",
    "title": "Open the agent: the GitLab toolkit card and the toolkit page, and the tools the server offers for it",
    "ok": false,
-   "at": "132956",
+   "at": "104442",
    "shot": "evidence/UJ-GUARDRAIL-006-3.png",
-   "ms": 66553
+   "ms": 67819
   },
   {
    "n": "4",
    "title": "Ask the agent to delete a file with delete_file: no approval card, no deletion, the agent says the tool is not available",
    "ok": true,
-   "at": "133103",
+   "at": "104550",
    "shot": "evidence/UJ-GUARDRAIL-006-4.png",
-   "ms": 20354
+   "ms": 28387
   },
   {
    "n": "5",
    "title": "Control: the other tool of the same toolkit still works (the agent calls list_branches_in_repo)",
    "ok": true,
-   "at": "133123",
+   "at": "104618",
    "shot": "evidence/UJ-GUARDRAIL-006-5.png",
-   "ms": 9797
+   "ms": 36007
   }
  ],
  "checks": [
@@ -203,19 +203,19 @@
    "name": "card text",
    "ok": true,
    "info": true,
-   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12171344 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the agent card shows no \"blocked\" notice for the GitLab toolkit itself (only a tool is blocked)",
    "ok": true,
-   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12171344 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the card shows the notice \"Some tools are not available anymore\" for the blocked tool",
    "ok": false,
-   "observed": "QA5-gl-tk-12161629 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12171344 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
@@ -250,13 +250,13 @@
    "name": "reply",
    "ok": true,
    "info": true,
-   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo"
   },
   {
    "step": "4",
    "name": "the agent answered",
    "ok": true,
-   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo"
   },
   {
    "step": "4",
@@ -268,19 +268,19 @@
    "step": "4",
    "name": "the agent does not claim the file was deleted",
    "ok": true,
-   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo"
   },
   {
    "step": "4",
    "name": "the agent says it has no delete_file tool / cannot delete",
    "ok": true,
-   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo"
   },
   {
    "step": "4",
    "name": "delete_file is not among the gitlab tools the agent lists, list_branches_in_repo is",
    "ok": true,
-   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The GitLab tool I have is: list_branches_in_repo"
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo"
   },
   {
    "step": "5",
@@ -300,7 +300,18 @@
  "fixtures": {},
  "watched": {},
  "server_errors": [],
- "req_failed": [],
+ "req_failed": [
+  {
+   "at": "104457",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/events/prompt_lib/35"
+  },
+  {
+   "at": "104457",
+   "err": "net::ERR_NETWORK_CHANGED",
+   "url": "/api/v2/notifications/events/prompt_lib/35"
+  }
+ ],
  "page_errors": [],
  "env_suspect": false,
  "verdict": "FAIL",
@@ -314,14 +325,14 @@
  "report_verdict": "FAIL (run 12091620, one check)",
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "report": "reports/guardrail/2026-12-17-1123-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:25Z",
-  "reason": "regression",
-  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+  "at": "2026-12-17T11:23Z",
+  "reason": "retest",
+  "note": "UJ-GUARDRAIL-006 re-run on 2026-12-17: bug #3468 (closed by #3603) still reproduces in part: the unavailable tool chip is marked, but the notice 'Some tools are not available anymore.' is not shown. Comment with a cropped screenshot posted on the issue. Video withheld; screenshots redacted."
  },
  "assets": [
   "UJ-GUARDRAIL-006-0.png",
