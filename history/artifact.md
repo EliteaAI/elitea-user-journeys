@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 10:41 UTC | rerun (retest) | [UJ-ARTIFACT-016](artifact/UJ-ARTIFACT-016.md) | confluence-attach | dzianisslava | demo.elitea.ai | ? | `12171330` | PASS | Corresponds to Old app | — | [report](../reports/artifact/2026-12-17-1041-dzianisslava-rerun.md) |
 | 2026-12-16 15:14 UTC | rerun (regression) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | ? | `12161606` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D16 | [report](../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
 | 2026-12-16 15:14 UTC | rerun (regression) | [UJ-ARTIFACT-020](artifact/UJ-ARTIFACT-020.md) | toolkit-form | dzianisslava | demo.elitea.ai | ? | `12161605` | PASS | Corresponds to Old app | — | [report](../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
 | 2026-12-16 15:14 UTC | rerun (regression) | [UJ-ARTIFACT-019](artifact/UJ-ARTIFACT-019.md) | take-out-delete | dzianisslava | demo.elitea.ai | ? | `12161604` | KNOWN (D13, D14) | FAIL | — | [report](../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
