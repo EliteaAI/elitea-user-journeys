@@ -32,7 +32,8 @@ BASE="${RUN_BASE:-${BASE:-https://demo.elitea.ai}}"; PID="${RUN_PID:-${PID:-}}";
 export RUN_BASE="$BASE" RUN_PID="$PID" RUN_SESSION="$SES"   # envcheck.sh / api.sh / pw honour them too
 # Windows: pwd -W gives C:/…; a /c/… path makes the browser write screenshots to C:\c\… (run had video + JSON, no PNGs)
 OUT="$(pwd -W 2>/dev/null || pwd)"; MAX_FAILS=3; MAX_HEALS=3; TMP="${TMPDIR:-/tmp}/elitea-ng-run-$$"
-shopt -s nullglob
+RUN_VARS="${RUN_VARS:-${SPEC_VARS:-}}"   # optional JS object body for specs (ENV.VARS), e.g. SPEC_VARS="REPO:'o/r'" in round.env — never secrets
+shopt -s nullglob; export PYTHONIOENCODING=utf-8 PYTHONUTF8=1   # Windows: console and open() default to cp1252
 mkdir -p evidence/attempts notes "$TMP"; trap 'rm -rf "$TMP"' EXIT
 P() { npx @playwright/cli -s="$SES" "$@"; }
 lock_session() {   # one spec run per browser session at a time: a second run.sh on the same session would share its page
@@ -52,7 +53,7 @@ label_of() { case "$1" in ctrl-*|UJ-*) echo "$1" ;; *) echo "j$1" ;; esac; }   #
 
 build() {  # build <spec> <label> <out.js> [upto-step] [scope]   (upto = heal-dump: stop before that step)
   { echo 'async page => {'
-    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)'${4:+, UPTO: $4, SCOPE: '${5:-body}'} };"
+    echo "const ENV = { BASE: '$BASE', PID: '$PID', J: '$2', OUT: '$OUT', RUN: '$(date +%m%d%H%M)', VARS: { ${RUN_VARS:-} }${4:+, UPTO: $4, SCOPE: '${5:-body}'} };"
     cat "$LIB/_helpers.js" "$LIB/_ng.js"
     echo 'try {'; cat "$1"; echo; echo 'return finish();'; echo '} catch (e) { return crash(e); }'
     echo '}'; } > "$3"
