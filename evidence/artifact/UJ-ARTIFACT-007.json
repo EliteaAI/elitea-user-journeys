@@ -1,89 +1,97 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-007-preview-types.js",
- "run": "12161538",
+ "run": "12171648",
  "base": "https://demo.elitea.ai",
- "ok": false,
+ "project": "35",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with one file of each kind (API)",
    "ok": true,
-   "at": "123820",
+   "at": "134846",
    "shot": "evidence/UJ-ARTIFACT-007-0.png",
-   "ms": 11206
+   "ms": 12240
   },
   {
    "n": "1",
    "title": "CSV opens as a table, Code shows the source",
    "ok": true,
-   "at": "123831",
+   "at": "134858",
    "shot": "evidence/UJ-ARTIFACT-007-1.png",
-   "ms": 9758
+   "ms": 9863
   },
   {
    "n": "2",
    "title": "TSV opens as a table too",
    "ok": true,
-   "at": "123841",
+   "at": "134908",
    "shot": "evidence/UJ-ARTIFACT-007-2.png",
-   "ms": 8070
+   "ms": 8112
   },
   {
    "n": "3",
    "title": "Mermaid opens as a diagram, Code shows the source",
    "ok": true,
-   "at": "123849",
+   "at": "134916",
    "shot": "evidence/UJ-ARTIFACT-007-3.png",
-   "ms": 15353
+   "ms": 15468
   },
   {
    "n": "4",
    "title": "MDX renders; its import line does not run",
    "ok": true,
-   "at": "123905",
+   "at": "134932",
    "shot": "evidence/UJ-ARTIFACT-007-4.png",
-   "ms": 13950
+   "ms": 14096
   },
   {
    "n": "5",
    "title": "JSON opens as code",
    "ok": true,
-   "at": "123919",
+   "at": "134946",
    "shot": "evidence/UJ-ARTIFACT-007-5.png",
-   "ms": 8106
+   "ms": 8158
   },
   {
    "n": "6",
    "title": "PNG opens as an image",
    "ok": true,
-   "at": "123927",
+   "at": "134954",
    "shot": "evidence/UJ-ARTIFACT-007-6.png",
-   "ms": 9587
+   "ms": 9649
   },
   {
    "n": "7",
    "title": "PDF opens as pages",
    "ok": true,
-   "at": "123936",
+   "at": "135003",
    "shot": "evidence/UJ-ARTIFACT-007-7.png",
-   "ms": 8143
+   "ms": 8217
   },
   {
    "n": "8",
    "title": "An empty file opens without an error",
    "ok": true,
-   "at": "123944",
+   "at": "135012",
    "shot": "evidence/UJ-ARTIFACT-007-8.png",
-   "ms": 11098
+   "ms": 11169
   },
   {
    "n": "9",
-   "title": "A spreadsheet opens with \"Preview not available\" and a Download button",
-   "ok": false,
-   "at": "123955",
-   "error": "locator.click: Timeout 30000ms exceeded.",
-   "shot": "evidence/UJ-ARTIFACT-007-9-error.png",
-   "ms": 33314
+   "title": "A spreadsheet has no preview: no preview icon (or a \"Preview not available\" page with a Download button)",
+   "ok": true,
+   "at": "135023",
+   "shot": "evidence/UJ-ARTIFACT-007-9.png",
+   "ms": 7939
+  },
+  {
+   "n": "10",
+   "title": "An archive has no preview, only Download and Delete",
+   "ok": true,
+   "at": "135031",
+   "shot": "evidence/UJ-ARTIFACT-007-10.png",
+   "ms": 6273
   }
  ],
  "checks": [
@@ -193,14 +201,46 @@
   },
   {
    "step": "9",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.click: Timeout 30000ms exceeded."
+   "name": "the xlsx row has no preview icon (as in the old app)",
+   "ok": true,
+   "observed": "no Preview a.xlsx"
+  },
+  {
+   "step": "9",
+   "name": "the xlsx row offers Download",
+   "ok": true,
+   "observed": "Download a.xlsx"
+  },
+  {
+   "step": "9",
+   "name": "the xlsx row offers Delete",
+   "ok": true,
+   "observed": "Delete a.xlsx"
+  },
+  {
+   "step": "10",
+   "name": "the zip row has no preview icon",
+   "ok": true,
+   "observed": "no Preview a.zip",
+   "defect": "D15"
+  },
+  {
+   "step": "10",
+   "name": "the zip row offers Download",
+   "ok": true,
+   "observed": "Download a.zip"
+  },
+  {
+   "step": "10",
+   "name": "the zip row offers Delete",
+   "ok": true,
+   "observed": "Delete a.zip"
   }
  ],
  "defects": {
   "D4": "not reproduced",
-  "D3": "not reproduced"
+  "D3": "not reproduced",
+  "D15": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -208,8 +248,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Preview a.xlsx' })\n\n    at openFile (evalmachine.<anonymous>:405:63)\n    at async evalmachine.<anonymous>:493:5\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:492:3\n    at async evalmachine.<anonymous>:3:20\n    at async <local-path>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70189:13",
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-007",
  "slug": "preview-types",
  "n": 7,
@@ -220,19 +259,21 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-007-preview-types.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-17-1400-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-17T14:00Z",
+  "reason": "retest",
+  "note": "UJ-ARTIFACT-007, 008, 019 re-run on 2026-12-17 after their specs were updated. 007: step 9 follows the fixed preview-icon bug (#3385), D3/D4/D15 no longer reproduce. 019: the row delete dialog now names the file (#3384), the bulk dialog says '2 items'. 008: PASS in 3 of 7 runs today; 4 runs failed at step 4 with the product message 'This agent turn cannot start: the previous answer of this conversation is still being written; wait for it to finish' - NOT reproduced by hand (4 plain messages, and a failed edit followed by a delete); cause unknown (guess: a race after the failed edit of step 3 when the spec leaves the chat for other pages and returns). The sensitive-action card appeared in all manual tries. Videos withheld; screenshots cropped to the content pane."
  },
  "assets": [
   "UJ-ARTIFACT-007-0.png",
   "UJ-ARTIFACT-007-1-table.png",
   "UJ-ARTIFACT-007-1.png",
+  "UJ-ARTIFACT-007-10-zip.png",
+  "UJ-ARTIFACT-007-10.png",
   "UJ-ARTIFACT-007-2.png",
   "UJ-ARTIFACT-007-3-canvas.png",
   "UJ-ARTIFACT-007-3-rendered.png",
@@ -245,12 +286,15 @@
   "UJ-ARTIFACT-007-7-pdf.png",
   "UJ-ARTIFACT-007-7.png",
   "UJ-ARTIFACT-007-8.png",
-  "UJ-ARTIFACT-007-9-error.png"
+  "UJ-ARTIFACT-007-9-xlsx.png",
+  "UJ-ARTIFACT-007-9.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-0.png",
   "UJ-ARTIFACT-007-1-table.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-1-table.png",
   "UJ-ARTIFACT-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-1.png",
+  "UJ-ARTIFACT-007-10-zip.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-10-zip.png",
+  "UJ-ARTIFACT-007-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-10.png",
   "UJ-ARTIFACT-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-2.png",
   "UJ-ARTIFACT-007-3-canvas.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-3-canvas.png",
   "UJ-ARTIFACT-007-3-rendered.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-3-rendered.png",
@@ -263,6 +307,7 @@
   "UJ-ARTIFACT-007-7-pdf.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-7-pdf.png",
   "UJ-ARTIFACT-007-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-7.png",
   "UJ-ARTIFACT-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-8.png",
-  "UJ-ARTIFACT-007-9-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9-error.png"
+  "UJ-ARTIFACT-007-9-xlsx.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9-xlsx.png",
+  "UJ-ARTIFACT-007-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9.png"
  }
 }

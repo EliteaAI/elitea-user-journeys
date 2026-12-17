@@ -1,10 +1,10 @@
 # UJ-ARTIFACT-007 — Open files of different kinds in a suitable view: latest run
 
-**FAIL** · run `12161538` · published 2026-12-16 15:14 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12171648` · published 2026-12-17 14:00 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
-Journey: [UJ-ARTIFACT-007](../../journeys/artifact/UJ-ARTIFACT-007-preview-types.md) · spec: [UJ-ARTIFACT-007-preview-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-007-preview-types.js) · report: [2026-12-16-1514-dzianisslava-rerun.md](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-007.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-007](../../journeys/artifact/UJ-ARTIFACT-007-preview-types.md) · spec: [UJ-ARTIFACT-007-preview-types.js](../../specs/artifact/journeys/UJ-ARTIFACT-007-preview-types.js) · report: [2026-12-17-1400-dzianisslava-rerun.md](../../reports/artifact/2026-12-17-1400-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-007.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
-Known defects: **D3** not reproduced · **D4** not reproduced
+Known defects: **D15** not reproduced · **D3** not reproduced · **D4** not reproduced
 
 ## Step 0 ✔ Seed a bucket with one file of each kind (API)
 
@@ -74,10 +74,21 @@ Known defects: **D3** not reproduced · **D4** not reproduced
 
 ![UJ-ARTIFACT-007-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-8.png)
 
-## Step 9 ✘ A spreadsheet opens with "Preview not available" and a Download button
+## Step 9 ✔ A spreadsheet has no preview: no preview icon (or a "Preview not available" page with a Download button)
 
-- ✘ spec ran to the end (no exception) → "locator.click: Timeout 30000ms exceeded."
-- error: locator.click: Timeout 30000ms exceeded.
+- ✔ the xlsx row has no preview icon (as in the old app) → "no Preview a.xlsx"
+- ✔ the xlsx row offers Download → "Download a.xlsx"
+- ✔ the xlsx row offers Delete → "Delete a.xlsx"
 
-![UJ-ARTIFACT-007-9-error.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9-error.png)
+![UJ-ARTIFACT-007-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9.png)
+![UJ-ARTIFACT-007-9-xlsx.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-9-xlsx.png)
+
+## Step 10 ✔ An archive has no preview, only Download and Delete
+
+- ✔ the zip row has no preview icon `[D15]` → "no Preview a.zip"
+- ✔ the zip row offers Download → "Download a.zip"
+- ✔ the zip row offers Delete → "Delete a.zip"
+
+![UJ-ARTIFACT-007-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-10.png)
+![UJ-ARTIFACT-007-10-zip.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-007-10-zip.png)
 

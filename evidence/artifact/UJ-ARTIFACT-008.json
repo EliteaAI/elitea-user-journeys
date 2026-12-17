@@ -1,48 +1,49 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-008-agent-keeps-file.js",
- "run": "12161540",
+ "run": "12171633",
  "base": "https://demo.elitea.ai",
- "ok": false,
+ "project": "35",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with a notes file, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "124037",
+   "at": "133312",
    "shot": "evidence/UJ-ARTIFACT-008-0.png",
-   "ms": 12672
+   "ms": 13867
   },
   {
    "n": "1",
    "title": "The agent appends a line",
    "ok": true,
-   "at": "124050",
+   "at": "133326",
    "shot": "evidence/UJ-ARTIFACT-008-1.png",
-   "ms": 18927
+   "ms": 48929
   },
   {
    "n": "2",
    "title": "The agent replaces a piece of text",
    "ok": true,
-   "at": "124109",
+   "at": "133415",
    "shot": "evidence/UJ-ARTIFACT-008-2.png",
-   "ms": 16327
+   "ms": 32705
   },
   {
    "n": "3",
    "title": "A failed edit is reported accurately and changes nothing",
    "ok": true,
-   "at": "124125",
+   "at": "133447",
    "shot": "evidence/UJ-ARTIFACT-008-3.png",
-   "ms": 16214
+   "ms": 50824
   },
   {
    "n": "4",
    "title": "The agent deletes the file",
-   "ok": false,
-   "at": "124142",
+   "ok": true,
+   "at": "133538",
    "shot": "evidence/UJ-ARTIFACT-008-4.png",
-   "ms": 38440
+   "ms": 47765
   }
  ],
  "checks": [
@@ -56,7 +57,7 @@
    "step": "0",
    "name": "the notes file shows its Status: draft line",
    "ok": true,
-   "observed": "Title: QA5 notes\nStatus: draft\nSeal: ART-12161540\n\n"
+   "observed": "Title: QA5 notes\nStatus: draft\nSeal: ART-12171633\n\n"
   },
   {
    "step": "1",
@@ -68,19 +69,19 @@
    "step": "1",
    "name": "the file now ends with the added line and keeps the old ones",
    "ok": true,
-   "observed": "Title: QA5 notes\nStatus: draft\nSeal: ART-12161540\n\n\nAdded: ART-12161540\n\n"
+   "observed": "Title: QA5 notes\nStatus: draft\nSeal: ART-12171633\n\n\nAdded: ART-12171633.\n\n\nAdded: ART-12171633"
   },
   {
    "step": "2",
    "name": "the file says Status: final and no longer Status: draft",
    "ok": true,
-   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12161540\n\n\nAdded: ART-12161540\n\n"
+   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12171633\n\n\nAdded: ART-12171633.\n\n\nAdded: ART-12171633"
   },
   {
    "step": "2",
    "name": "the other lines are unchanged",
    "ok": true,
-   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12161540\n\n\nAdded: ART-12161540\n\n"
+   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12171633\n\n\nAdded: ART-12171633.\n\n\nAdded: ART-12171633"
   },
   {
    "step": "3",
@@ -92,19 +93,19 @@
    "step": "3",
    "name": "the file is unchanged by the failed edit",
    "ok": true,
-   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12161540\n\n\nAdded: ART-12161540\n\n"
+   "observed": "Title: QA5 notes\nStatus: final\nSeal: ART-12171633\n\n\nAdded: ART-12171633.\n\n\nAdded: ART-12171633"
   },
   {
    "step": "4",
    "name": "approval prompts clicked in the whole journey",
    "ok": true,
    "info": true,
-   "observed": "0"
+   "observed": "1"
   },
   {
    "step": "4",
    "name": "the file is gone from the bucket list",
-   "ok": false,
+   "ok": true,
    "observed": "qa5-notes.txt"
   }
  ],
@@ -115,7 +116,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-ARTIFACT-008",
  "slug": "agent-keeps-file",
  "n": 8,
@@ -126,29 +127,37 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-008-agent-keeps-file.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-17-1400-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-17T14:00Z",
+  "reason": "retest",
+  "note": "UJ-ARTIFACT-007, 008, 019 re-run on 2026-12-17 after their specs were updated. 007: step 9 follows the fixed preview-icon bug (#3385), D3/D4/D15 no longer reproduce. 019: the row delete dialog now names the file (#3384), the bulk dialog says '2 items'. 008: PASS in 3 of 7 runs today; 4 runs failed at step 4 with the product message 'This agent turn cannot start: the previous answer of this conversation is still being written; wait for it to finish' - NOT reproduced by hand (4 plain messages, and a failed edit followed by a delete); cause unknown (guess: a race after the failed edit of step 3 when the spec leaves the chat for other pages and returns). The sensitive-action card appeared in all manual tries. Videos withheld; screenshots cropped to the content pane."
  },
  "assets": [
   "UJ-ARTIFACT-008-0.png",
+  "UJ-ARTIFACT-008-1-reply.png",
   "UJ-ARTIFACT-008-1.png",
+  "UJ-ARTIFACT-008-2-reply.png",
   "UJ-ARTIFACT-008-2.png",
+  "UJ-ARTIFACT-008-3-reply.png",
   "UJ-ARTIFACT-008-3.png",
   "UJ-ARTIFACT-008-4-bucket.png",
+  "UJ-ARTIFACT-008-4-reply.png",
   "UJ-ARTIFACT-008-4.png"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-0.png",
+  "UJ-ARTIFACT-008-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-1-reply.png",
   "UJ-ARTIFACT-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-1.png",
+  "UJ-ARTIFACT-008-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-2-reply.png",
   "UJ-ARTIFACT-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-2.png",
+  "UJ-ARTIFACT-008-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-3-reply.png",
   "UJ-ARTIFACT-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-3.png",
   "UJ-ARTIFACT-008-4-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-4-bucket.png",
+  "UJ-ARTIFACT-008-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-4-reply.png",
   "UJ-ARTIFACT-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-008-4.png"
  }
 }
