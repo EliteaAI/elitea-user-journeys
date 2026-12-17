@@ -16,7 +16,7 @@ const BUCKET = fresh('qa5-out');
 const FILES = ['qa5-a.txt', 'qa5-b.txt', 'qa5-c.txt', 'qa5-d.txt', 'docs/qa5-x.txt', 'docs/qa5-y.txt'];
 const vis = async l => l.isVisible().catch(() => false);
 const cell = n => page.getByRole('cell', { name: n, exact: true });
-const confirm = () => page.getByRole('dialog').filter({ hasText: /Delete (selected |all )?(artifacts|files?)\?|Delete confirmation/i });
+const confirm = () => page.getByRole('dialog').filter({ hasText: /Delete [^?\n]+\?|Delete confirmation/i }); // since #3384 a row's dialog is titled "Delete <file name>?"
 const confirmWith = async label => {
   const d = confirm(); await d.waitFor({ timeout: 10000 });
   await d.getByRole('button', { name: label, exact: true }).click(); await wait(1500);
@@ -122,7 +122,7 @@ try {
     await page.getByRole('button', { name: /^Delete (selected|files)/i }).click();
     const d = confirm(); await d.waitFor({ timeout: 10000 });
     const text = await d.innerText();
-    await expect('the dialog speaks about the selected files', /selected/i.test(text), text.replace(/\s+/g, ' '));
+    await expect('the dialog speaks about the selected files (by count or by name)', /selected|\b2 items\b|qa5-d\.txt.*qa5-c\.txt|qa5-c\.txt.*qa5-d\.txt/i.test(text), text.replace(/\s+/g, ' '));
     await confirmWith('Delete');
     await shot('5-after', page.locator('main'));
     await expect('qa5-c.txt and qa5-d.txt are gone', !(await vis(cell('qa5-c.txt'))) && !(await vis(cell('qa5-d.txt'))), 'c, d');

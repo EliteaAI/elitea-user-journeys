@@ -119,12 +119,23 @@ try {
     await expect('no error text is shown', !(await waitText(/error|failed|could not/i, 1500)), 'no error');
   });
 
-  await step(9, 'A spreadsheet opens with "Preview not available" and a Download button', async () => {
-    await openFile('a.xlsx');
-    await shot('9-xlsx', page.locator('body'));
-    await expect('a message says the preview is not available', await vis(page.getByText(/preview (is )?(not available|unavailable)/i).first()), 'Preview unavailable');
-    await expect('a Download button is offered', await vis(page.getByRole('button', { name: /^download/i }).last()), 'Download');
-    await expect('no Preview/Raw tabs are shown', !(await vis(page.getByRole('button', { name: /^(Raw|Code)$/ }).first())), 'no tabs');
+  await step(9, 'A spreadsheet has no preview: no preview icon (or a "Preview not available" page with a Download button)', async () => {
+    // since the fix of the preview-icon bug (#3385) the row of a file the viewer cannot show has no Preview icon, as in the old app
+    const close = page.getByRole('button', { name: 'Close preview' });
+    if (await vis(close)) { await close.click(); await wait(800); }
+    const hasPreview = await vis(page.getByRole('button', { name: 'Preview a.xlsx' }));
+    if (!hasPreview) {
+      await shot('9-xlsx', page.locator('main'));
+      await expect('the xlsx row has no preview icon (as in the old app)', true, 'no Preview a.xlsx');
+      await expect('the xlsx row offers Download', await vis(page.getByRole('button', { name: 'Download a.xlsx' })), 'Download a.xlsx');
+      await expect('the xlsx row offers Delete', await vis(page.getByRole('button', { name: 'Delete a.xlsx' })), 'Delete a.xlsx');
+    } else {
+      await openFile('a.xlsx');
+      await shot('9-xlsx', page.locator('body'));
+      await expect('a message says the preview is not available', await vis(page.getByText(/preview (is )?(not available|unavailable)/i).first()), 'Preview unavailable');
+      await expect('a Download button is offered', await vis(page.getByRole('button', { name: /^download/i }).last()), 'Download');
+      await expect('no Preview/Raw tabs are shown', !(await vis(page.getByRole('button', { name: /^(Raw|Code)$/ }).first())), 'no tabs');
+    }
   });
 
   await step(10, 'An archive has no preview, only Download and Delete', async () => {

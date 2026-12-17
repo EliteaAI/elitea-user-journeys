@@ -40,7 +40,7 @@ Priority **1** · old app **WORKS**
 | 6 | Open `a.png` | The picture is shown and no editor controls are offered | as expected |
 | 7 | Open `a.pdf` | The PDF opens in a viewer with pages | the old app offers no preview for a PDF (the TMS says "Preview Not Available" with Download) |
 | 8 | Open the empty `e.md` | The preview opens without an error text | as expected |
-| 9 | Open `a.xlsx` (a spreadsheet the viewer cannot show) | The file is not previewed: no preview icon, or a page that says the preview is not available with a Download button, and no Preview / Raw tabs | no preview icon (TMS 1863: a "Preview Not Available" page) |
+| 9 | Look at the row of `a.xlsx` (a spreadsheet the viewer cannot show; since #3385 the row has no preview icon, so there is nothing to open) | The file is not previewed: no preview icon, or a page that says the preview is not available with a Download button, and no Preview / Raw tabs | no preview icon (TMS 1863: a "Preview Not Available" page) |
 | 10 | Look at the row of `a.zip` | The row offers only Download and Delete, no preview icon | no preview icon |
 
 Differences in the new app (known defects, not part of the expected result): **D4** step 3: the rendered mode shows only the source (the canvas draws the diagram). **D3** step 4: an MDX file opens as "Preview unavailable". **D15** steps 9 and 10: the rows of `a.xlsx` and `a.zip` show a preview icon that opens "Preview unavailable".
