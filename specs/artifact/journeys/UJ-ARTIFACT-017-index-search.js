@@ -20,7 +20,7 @@ const IDX = 'idx1';
 const M = `IDX-${RUN}`;
 const FILES = [['subfolder/file1.txt', `hello from subfolder\nSeal: ${M}-A\n`], ['subfolder/file2.txt', `index test content\nSeal: ${M}-B\n`], ['qa5-root.txt', `pineapple pizza\nSeal: ${M}-R\n`]];
 const LATE = ['subfolder/deep/qa5-late.txt', `late file\nSeal: ${M}-L\n`];
-const TOOLS = ['list_files', 'read_file', 'list_indexes', 'search_index', 'remove_index']; // no index_data: see step 5
+const TOOLS = ['list_files', 'read_file', 'list_indexes', 'search_index', 'remove_index', 'index_data']; // index_data: since 2026-12-11 (#3474) the Indexes tab refuses to index a toolkit whose tool selection lacks it
 const vis = async l => l.isVisible().catch(() => false);
 let agent, toolkit, chat, agent2, toolkit2, chat2;
 
