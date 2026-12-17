@@ -58,7 +58,7 @@ Differences between the old and the new app (checked 2026-12-17, new-app run `12
 | Step 1, invalid name `qa5_bad` | The field turns red with "Name should start with a letter and contain only letters, numbers, and hyphen". Save stays enabled. TMS and the old docs say Save is disabled, so the old app deviates from TMS. | Create bucket is disabled. The helper line is neutral: "Bucket names can contain letters, numbers, and hyphens." It does not say that the name starts with a letter (the journey expects that rule). | [old](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-bugs/UJ-ARTIFACT-001-v1-invalid-name.png) · [new](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-001-1-invalid.png) |
 | Step 1, retention | A unit list (Years) and a number, default 1 year. | One field "Retention (days)", empty. Helper: "Leave empty to use the project's default retention." | same two frames |
 
-Open for the area owner: whether the missing "starts with a letter" in the new helper line is a deviation to file (P3) or a design choice. Nothing is filed.
+Filed: the missing "starts with a letter" in the new helper line is bug [elitea-ng/elitea-platform#4052](https://github.com/elitea-ng/elitea-platform/issues/4052) (P3, step 1).
 
 Docs vs code (not UI):
 - ⚠ old docs: the create form has a **required Retention Policy** (Days/Weeks/Months/Years, min 1, default **1 year**). New docs: no retention at creation, set later in whole days only. Check what the new form shows.
