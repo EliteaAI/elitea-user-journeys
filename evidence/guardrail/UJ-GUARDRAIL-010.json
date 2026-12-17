@@ -1,43 +1,73 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-010-scheduled-sensitive-tool.js",
- "run": "12161636",
+ "run": "12171305",
  "base": "https://demo.elitea.ai",
  "project": "35",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with two files, the Artifact toolkit and two pipelines: delete_file (listed) and read_file (not listed) (API)",
    "ok": true,
-   "at": "133641",
+   "at": "100507",
    "shot": "evidence/UJ-GUARDRAIL-010-0.png",
-   "ms": 9532
+   "ms": 8499
   },
   {
    "n": "1",
-   "title": "Pipeline S (delete_file, listed): open Triggers & schedules, choose Every minute, turn it on and save",
-   "ok": false,
-   "at": "133651",
+   "title": "Pipeline S (delete_file, listed): open Triggers & schedules, choose Every minute, then Every N (5 minutes), turn it on and save",
+   "ok": true,
+   "at": "100515",
    "shot": "evidence/UJ-GUARDRAIL-010-1.png",
-   "ms": 31487
+   "ms": 11517
   },
   {
    "n": "2",
-   "title": "The platform fires the schedule: the card says the last run started",
-   "ok": false,
-   "at": "133722",
+   "title": "The platform fires the schedule: the card says the last run stopped for the approval",
+   "ok": true,
+   "at": "100527",
    "shot": "evidence/UJ-GUARDRAIL-010-2.png",
-   "ms": 224611
+   "ms": 49836
   },
   {
    "n": "3",
    "title": "Stop the schedule (Remove schedule) so it does not fire again",
-   "ok": false,
-   "at": "134107",
-   "error": "locator.click: Timeout 30000ms exceeded.",
-   "shot": "evidence/UJ-GUARDRAIL-010-3-error.png",
-   "ms": 31854,
-   "kind": "locator"
+   "ok": true,
+   "at": "100617",
+   "shot": "evidence/UJ-GUARDRAIL-010-3.png",
+   "ms": 4661
+  },
+  {
+   "n": "4",
+   "title": "Open the run chat \"Schedule: <pipeline S>\": the run stopped at the sensitive step, nobody could approve, no card",
+   "ok": true,
+   "at": "100621",
+   "shot": "evidence/UJ-GUARDRAIL-010-4.png",
+   "ms": 13414
+  },
+  {
+   "n": "5",
+   "title": "The sensitive tool did not run: the file is still in the bucket",
+   "ok": true,
+   "at": "100635",
+   "shot": "evidence/UJ-GUARDRAIL-010-5.png",
+   "ms": 7961
+  },
+  {
+   "n": "6",
+   "title": "Control, pipeline C (read_file, same toolkit, not listed): the same schedule fires and the run does not stop",
+   "ok": true,
+   "at": "100643",
+   "shot": "evidence/UJ-GUARDRAIL-010-6.png",
+   "ms": 59388
+  },
+  {
+   "n": "7",
+   "title": "Control: the run chat \"Schedule: <pipeline C>\" shows the file content, no stop notice, no card",
+   "ok": true,
+   "at": "100742",
+   "shot": "evidence/UJ-GUARDRAIL-010-7.png",
+   "ms": 14632
   }
  ],
  "checks": [
@@ -50,8 +80,8 @@
   {
    "step": "1",
    "name": "the card shows the schedule as saved: a \"Next run\" line appears",
-   "ok": false,
-   "observed": "y of week Every Specific Range Every N minute – hour – day (month) – month – day (week) Every minute Time zone Time zone The schedule runs at these clock times in this time zone. Enabled Save schedule"
+   "ok": true,
+   "observed": "nth) – month – day (week) Every 5 minutes Time zone Time zone The schedule runs at these clock times in this time zone. Enabled Next run: чт, 17 дек. 2026 г., 13:10 GMT+3 Save schedule Remove schedule"
   },
   {
    "step": "1",
@@ -62,15 +92,75 @@
   },
   {
    "step": "2",
-   "name": "the card reports that the scheduled run started",
-   "ok": false,
-   "observed": "(no last-run line within 200 s)"
+   "name": "the card reports that the scheduled run stopped for the approval",
+   "ok": true,
+   "observed": "The last run stopped: a step needs an approval, and no person was there to give it (approval_required_unattended). Open the run"
   },
   {
    "step": "3",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.click: Timeout 30000ms exceeded."
+   "name": "the schedule is removed (no Remove schedule button)",
+   "ok": true,
+   "observed": "removed"
+  },
+  {
+   "step": "4",
+   "name": "the scheduled run has its own chat \"Schedule: <pipeline>\"",
+   "ok": true,
+   "observed": "opened"
+  },
+  {
+   "step": "4",
+   "name": "the run stopped because a step needs an approval and the run is unattended (action fail, approval_required_unattended)",
+   "ok": true,
+   "observed": "The run stopped: a step needs an approval, and this run is unattended (started by a schedule or a trigger). Its approval action is fail. (approval_required_unattended)"
+  },
+  {
+   "step": "4",
+   "name": "no sensitive-action card is offered in the run chat (an unattended run cannot be approved there)",
+   "ok": true,
+   "observed": "card"
+  },
+  {
+   "step": "5",
+   "name": "the file that delete_file would remove is still in the bucket",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "5",
+   "name": "the other file is there too",
+   "ok": true,
+   "observed": "present"
+  },
+  {
+   "step": "6",
+   "name": "the card reports that the scheduled run finished",
+   "ok": true,
+   "observed": "The last run finished. Open the run"
+  },
+  {
+   "step": "7",
+   "name": "the scheduled run has its own chat \"Schedule: <pipeline>\"",
+   "ok": true,
+   "observed": "opened"
+  },
+  {
+   "step": "7",
+   "name": "the read_file node ran: the chat shows the code word from the file",
+   "ok": true,
+   "observed": "Chats Schedule: QA5-sched-ctrl-12171305 Dzianis Slava [Scheduled execution triggered] 1 minute ago QA5-sched-ctrl-12171305 The code word is SCW-12171305 Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+  },
+  {
+   "step": "7",
+   "name": "no \"needs an approval\" stop notice appears for the non-listed tool",
+   "ok": true,
+   "observed": "Chats Schedule: QA5-sched-ctrl-12171305 Dzianis Slava [Scheduled execution triggered] 1 minute ago QA5-sched-ctrl-12171305 The code word is SCW-12171305 Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+  },
+  {
+   "step": "7",
+   "name": "no sensitive-action card appears",
+   "ok": true,
+   "observed": "card"
   }
  ],
  "defects": {},
@@ -80,8 +170,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('pipeline-schedule-remove')\n\n    at removeSchedule (evalmachine.<anonymous>:455:54)\n    at async evalmachine.<anonymous>:509:18\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:508:3\n    at async evalmachine.<anonymous>:3:20\n    at async <local-home>/.nvm/versions/node/v24.14.1/lib/node_modules/@playwright/cli/node_modules/playwright-core/lib/coreBundle.js:70189:13",
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-GUARDRAIL-010",
  "slug": "scheduled-sensitive-tool",
  "n": 10,
@@ -92,14 +181,14 @@
  "report_verdict": "PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences)",
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-010-scheduled-sensitive-tool.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/guardrail/2026-12-16-1525-dzianisslava-rerun.md",
+  "report": "reports/guardrail/2026-12-17-1018-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:25Z",
-  "reason": "regression",
-  "note": "11 Guardrail journeys attempted: 7 PASS, 3 FAIL, 1 ENV. UJ-GUARDRAIL-009 hit HTTP 502 and is excluded from evidence publication; recordings remain private."
+  "at": "2026-12-17T10:18Z",
+  "reason": "retest",
+  "note": "UJ-GUARDRAIL-010 and 011 re-run after their specs were updated for the 5-minute schedule minimum (#3782) and the new last-run line of the schedule card (#3552). Videos withheld."
  },
  "assets": [
   "UJ-GUARDRAIL-010-0.png",
@@ -107,7 +196,16 @@
   "UJ-GUARDRAIL-010-1.png",
   "UJ-GUARDRAIL-010-2-fired.png",
   "UJ-GUARDRAIL-010-2.png",
-  "UJ-GUARDRAIL-010-3-error.png",
+  "UJ-GUARDRAIL-010-3-removed.png",
+  "UJ-GUARDRAIL-010-3.png",
+  "UJ-GUARDRAIL-010-4-run-chat.png",
+  "UJ-GUARDRAIL-010-4.png",
+  "UJ-GUARDRAIL-010-5-bucket.png",
+  "UJ-GUARDRAIL-010-5.png",
+  "UJ-GUARDRAIL-010-6-fired.png",
+  "UJ-GUARDRAIL-010-6.png",
+  "UJ-GUARDRAIL-010-7-run-chat.png",
+  "UJ-GUARDRAIL-010-7.png",
   "UJ-GUARDRAIL-010-card-set.png"
  ],
  "asset_urls": {
@@ -116,7 +214,16 @@
   "UJ-GUARDRAIL-010-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-1.png",
   "UJ-GUARDRAIL-010-2-fired.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-2-fired.png",
   "UJ-GUARDRAIL-010-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-2.png",
-  "UJ-GUARDRAIL-010-3-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-3-error.png",
+  "UJ-GUARDRAIL-010-3-removed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-3-removed.png",
+  "UJ-GUARDRAIL-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-3.png",
+  "UJ-GUARDRAIL-010-4-run-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-4-run-chat.png",
+  "UJ-GUARDRAIL-010-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-4.png",
+  "UJ-GUARDRAIL-010-5-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-5-bucket.png",
+  "UJ-GUARDRAIL-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-5.png",
+  "UJ-GUARDRAIL-010-6-fired.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-6-fired.png",
+  "UJ-GUARDRAIL-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-6.png",
+  "UJ-GUARDRAIL-010-7-run-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-7-run-chat.png",
+  "UJ-GUARDRAIL-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-7.png",
   "UJ-GUARDRAIL-010-card-set.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-card-set.png"
  }
 }
