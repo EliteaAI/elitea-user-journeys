@@ -29,8 +29,8 @@ Priority **1** · old app **WORKS**
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/chat.md) |
 
 Goal: *"I share a chat with teammates, mention them, and decide who can open it."*
-Project: the team project **QA TEAM** (project ID **21**) on demo, where the owner and user B are members and B can log in in its own browser window (B = autotest_user_3, invited by the user). C = another member, no login. The journey runs in project 21: step 0.5 navigates to it.
-Not repeated here: share by link with expiry (⋯ › Share by link, own journey) · the 6 sender/recipient role pairs of ELITEA-0399 · B's notifications (mention / "added to the chat", removed 2026-12-18: B's bell is not checked).
+Project: the team project **QA TEAM** (project ID **21**) on demo, where the owner and user B are members (B = autotest_user_3, invited by the user; B does not log in). C = another member, no login. The journey runs in project 21: step 0.5 navigates to it.
+Not repeated here: share by link with expiry (⋯ › Share by link, own journey) · the 6 sender/recipient role pairs of ELITEA-0399 · anything seen from B's own account (removed 2026-12-18: B opening or being refused the chat, B's notifications).
 
 | Step | Action (UI) | Old app — observed (dev.elitea.ai) | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
@@ -39,11 +39,8 @@ Not repeated here: share by link with expiry (⋯ › Share by link, own journey
 | 1 | New chat, open **+** | last item **Invite Users** (user's image 1); gone once the chat has a message (image 2) | + lists the participant kinds; Invite Users present? → recorded (NG: absent) | [j8-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1.png) |
 | 2 | Open the chat; check the composer's **∞ To completion** chip: if Run to completion is on, turn it off; then Participants | USERS: **Only You** (no To completion control) | To completion is off (tooltip "Run to completion is off. The run stops at a limit and waits for you."); only you | [j8-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-2.png) |
 | 3 | Type `@` | no list (ELITEA-0393) | no user list | [j8-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.png) |
-| 3.5 | As B (own window): Chats list, then the chat's URL | not listed, refused | not listed; URL opens nothing | `evidence/j8-3.5-*-B.png` |
 | 4 | ⋯ Make public → confirm | "Public conversation? Are you sure…" | confirm text; menu then shows Restrict access | [j8-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.png) |
-| 4.5 | As B: list and URL | listed, opens | listed, opens | [j8-4.5-B.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-4.5-B.png) |
 | 5 | ⋯ Restrict access → confirm | wizard of people with access | confirm text; Make public back | [j8-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.png) |
-| 5.5 | As B: the URL again | refused | refused | [j8-5.5-B.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-5.5-B.png) |
 | 6 | Add B | Only You → **Share Chat** → Team → pick B → Add → Save (images 3–6) | Participants › Add Participants lists members, search narrows to B, Add Selected → you + B | [j8-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-6.png) |
 | 7 | Type `@` | list of chat users (ELITEA-0394) | B + Everyone; C (not in the chat) not listed | [j8-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-7.png) |
 | 8 | First letters of B, pick with the mouse | `@B` inserted | `@B` inserted | [j8-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-8.png) |

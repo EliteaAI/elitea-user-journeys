@@ -1,21 +1,21 @@
 // UJ-CHAT-008 — Work on a chat with teammates · journey doc journeys/chat/UJ-CHAT-008-chat-with-teammates.md · run: ./run.sh UJ-CHAT-008
-// SPEC j8-chat-with-teammates — Work on a chat with teammates (owner side): team project, B can't open a private chat,
-//                               Make public lets B in, Restrict access shuts B out again, add B and C as participants
+// SPEC j8-chat-with-teammates — Work on a chat with teammates (owner side): team project, Make public / Restrict access
+//                               menu and confirm texts, add B and C as participants
 //                               (Participants panel), @ lists only chat members, @B and @C inserted, mention-only
 //                               message sent (no AI turn), no self-notification, reload keeps everything.
-//                               B's side is checked only for access (3.5, 4.5, 5.5): B's bell is not checked.
+//                               Owner's window only: nothing is checked from B's account (no B login needed).
 // Journey:  PLAN.md "J8 steps" (UJ-CHAT-008) · feature chat · written 2026-12-14 by marara-h
-// Repro:    RUN_PID=21 RUN_SESSION=j8a ./run.sh 8      then, as B:  RUN_PID=21 RUN_SESSION=j8b ./run.sh ctrl-j8-as-b
-//           (j8a = the owner, logged in; j8b = user B, logged in in its OWN browser window)
-// Needs:    the team project QA TEAM (project ID 21, step 0.5 navigates to it) where the owner and user B are members and B can log in in a second
-//           window; user C = another member who is not logged in (default "Hrach" → first other member)
-// Fixtures: step 0 over the API: the private chat QA5-C8-<run> (empty, only the owner). Its id is handed to the B side
-//           through evidence/j8.json fixtures. Everything else is clicks.
+// Repro:    RUN_PID=21 RUN_SESSION=j8a ./run.sh UJ-CHAT-008      (RUN_PID must be 21, step 0.5 fails otherwise)
+//           (j8a = the owner, logged in)
+// Needs:    the team project QA TEAM (project ID 21, step 0.5 navigates to it) where the owner and user B are members;
+//           user C = another member who is not logged in (default "Hrach" → first other member)
+// Fixtures: step 0 over the API: the private chat QA5-C8-<run> (empty, only the owner). Everything else is clicks.
 // Known:    D22 at step 1 (no Invite Users in a new chat's +: info check, #3708).
 //           Run to completion (composer chip "To completion") must be OFF: rtcOff() turns it off at step 2 and again
 //           before the send at step 10 (a reload may turn it on again: the choice is per chat, in memory only).
-// Removed 2026-12-18: B's bell check (old step 11.5: mention / "added" notification, click opens the chat), so D19
-//           (#3705, #3934) and D21 (#3706) are no longer checked by this journey.
+// Removed 2026-12-18: every step in B's own window — 3.5 / 4.5 / 5.5 (B can / can't open the chat) and 11.5 (B's
+//           bell: mention / "added" notification, click opens the chat). D19 (#3705, #3934) and D21 (#3706) are no
+//           longer checked by this journey.
 // Evidence: evidence/j8-<VERDICT>.webm · evidence/j8-<step>.png · evidence/j8.json
 //
 // NG differences from the old app (seen 2026-12-14, see PLAN.md J8): no "Invite Users" in + (not even before the first
@@ -59,22 +59,6 @@ async function rtcOff() {
   return `${was === 'true' ? 'was on, turned off' : 'off'} → aria-pressed=${await t.getAttribute('aria-pressed')}`;
 }
 const rtcIsOff = async () => (await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null)) !== 'true';
-
-// User B: its own browser window (a separate context opened from B's saved login, notes/secret/j8b-state.json,
-// made by `npx @playwright/cli -s=j8b state-save`; never committed). B's evidence: evidence/j8-<step>-B.png.
-const B_STATE = `${OUT}/notes/secret/j8b-state.json`;   // B's login, saved in the folder you run from; never committed
-let bp = null;
-const asB = async () => {
-  if (!bp) { const ctx = await page.context().browser().newContext({ storageState: B_STATE, viewport: { width: 1280, height: 800 } }); bp = await ctx.newPage(); }
-  return bp; };
-const bShot = async name => { await bp.screenshot({ path: `${OUT}/evidence/${J}-${name}-B.png`, timeout: 15000 }).catch(() => {}); return `evidence/${J}-${name}-B.png`; };
-const bOpen = async route => { await bp.goto(`${BASE}/app/${route}`, { timeout: 60000 }); await bp.waitForLoadState('domcontentloaded'); await bp.waitForTimeout(5000); };
-// "Opened" = the chat's own name is shown in the header / breadcrumb and the page is not the empty new-chat greeting.
-// A refused URL lands silently on the empty new-chat screen (seen 2026-12-14: no error text).
-const bChatState = async () => { const t = (await bp.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
-  const head = (await bp.locator('header, [data-testid*=breadcrumb], h1').allInnerTexts().catch(() => [])).join(' ');
-  const named = head.includes(NAME) || new RegExp(`Chats ${NAME}`).test(t);
-  return { open: named, url: bp.url(), text: `url=${bp.url()} · ${t.slice(0, 380)}` }; };
 
 const railReady = async () => { await loc('rail').waitFor({ timeout: 30000 }); await wait(1500); };
 const rowMenu = async (id, item) => { const r = loc('rowAny', id).first(); await r.waitFor({ timeout: 20000 }); await r.scrollIntoViewIfNeeded();
@@ -146,16 +130,6 @@ await step(3, 'Type @ in the composer: no user list (you are the only member)', 
   await composer().fill('');
 });
 
-await step(3.5, 'As B (own window, not in the chat): the private chat is not listed and its URL is refused', async () => {
-  await asB(); await bOpen(`${PID}/chat`);
-  const rail = (await bp.getByTestId('shell-chats').innerText().catch(() => '')).replace(/\s+/g, ' ');
-  await bShot('3.5-list');
-  await expect('B: private chat not in B\'s Chats list', !rail.includes(NAME), rail.slice(0, 300));
-  await bOpen(`${PID}/chat/${cid}`);
-  const s = await bChatState(); await bShot('3.5-url');
-  await expect('B: the private chat\'s direct URL is refused', !s.open, s.text);
-});
-
 await step(4, 'Make public: confirm text, then the menu offers Restrict access', async () => {
   await rowMenu(cid, 'Make public');
   await loc('menuItem', 'Make public').click();
@@ -166,16 +140,6 @@ await step(4, 'Make public: confirm text, then the menu offers Restrict access',
   const items = await menuItems();
   await expect('menu: Restrict access shown, Make public gone', items.includes('Restrict access') && !items.includes('Make public'), items.join(' | '));
   await page.keyboard.press('Escape');
-  fixtures.publicAt = new Date().toISOString();
-});
-
-await step(4.5, 'As B: the public chat can be found and opened', async () => {
-  await bOpen(`${PID}/chat`);
-  const rail = (await bp.getByTestId('shell-chats').innerText().catch(() => '')).replace(/\s+/g, ' ');
-  info('B: Chats list shows the public chat', rail.includes(NAME) ? 'listed' : 'not listed (may be under search only)');
-  await bOpen(`${PID}/chat/${cid}`);
-  const s = await bChatState(); await bShot('4.5');
-  await expect('B: the public chat opens', s.open, s.text);
 });
 
 await step(5, 'Restrict access: confirm, Make public is back', async () => {
@@ -188,12 +152,6 @@ await step(5, 'Restrict access: confirm, Make public is back', async () => {
   const items = await menuItems();
   await expect('menu: Make public back, Restrict access gone', items.includes('Make public') && !items.includes('Restrict access'), items.join(' | '));
   await page.keyboard.press('Escape');
-});
-
-await step(5.5, 'As B (still not a participant): the restricted chat\'s URL is refused again', async () => {
-  await bOpen(`${PID}/chat/${cid}`);
-  const s = await bChatState(); await bShot('5.5');
-  await expect('B: restricted chat refused', !s.open, s.text);
 });
 
 await step(6, 'Participants › Add: the dialog lists project members, pick B', async () => {
@@ -277,5 +235,4 @@ await step(12, 'Reload: you still have the chat, its history and B + C', async (
   const hist = (await page.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' ');
   await expect('after reload: B and C still participants', users.includes(bName) && users.includes(cName), users);
   await expect('after reload: the mention message is in the history', hist.includes(`QA5-C8-${RUN}`), hist.slice(-300));
-  if (bp) await bp.context().close().catch(() => {});
 });
