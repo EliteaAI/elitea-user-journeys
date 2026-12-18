@@ -11,7 +11,7 @@
 // Fixtures: step 0 seeds bucket qa5-pipe-<run>, an Artifact toolkit on it (create_file only) and a pipeline QA5-pipe-<run>
 //           with one toolkit node, over the API; the toolkit is attached to the pipeline the same way J4/J8 attach it to an
 //           agent (PATCH .../tool/.../{id} with entity_type:'pipeline'); all deleted at the end
-// Known:    D5 (step 2): the pipeline's chat run answers with "… toolkit, which is not attached to this pipeline …" even
+// Known:    none now. D5 (step 2; elitea-ng/elitea-platform#3349, fixed, run 12181220 PASS): the pipeline's chat run answers with "… toolkit, which is not attached to this pipeline …" even
 //           though step 0/1 show the toolkit genuinely attached (GET application, the Flow node's own Toolkit dropdown, the
 //           Tools panel). No file is ever written, so step 3 is skipped while D5 reproduces.
 // Evidence: evidence/j9-<VERDICT>.webm · evidence/j9-<step>.png · evidence/j9.json

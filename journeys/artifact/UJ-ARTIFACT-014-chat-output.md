@@ -42,3 +42,5 @@ New app (observed): D9 the agent creates the file (the reply says "Created qa5-n
 Control run for J14: the same prompt was sent by hand in the chat and the file card was looked for after a reload; the bucket was read back over the API and in the UI; the old app was walked with the same prompt.
 
 Note 2026-12-07: the former step 4 (edit and save) was removed as a duplicate of J2 step 5 (open in canvas, edit, save). Old app: Save in the canvas wrote the new line to the bucket file ([j14-5-saved.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/old-j14-5-saved.png)).
+
+Note 2026-12-18: run 12181247 (still D9). The DOM has no `chat-artifact-file-card` under the reply: the file name is inline code in the answer text. Bug #3376 was closed by PR #3416 (merged 2026-12-09); a comment asks the owner to reopen it or check the deploy, with the cropped reply screenshot. The #3375 and #3381 fixes from the same PR are verified on demo (see UJ-ARTIFACT-015).
