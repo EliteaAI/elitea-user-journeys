@@ -1,0 +1,155 @@
+{
+ "spec": "j13-see-what-the-agent-did.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "setup: toolkits linked, sub-entities linked, grants approved (API, not a UI check)",
+   "cond": "Object.values(ids.links).every(s => s < 300) && Object.values(ids.grants).every(s => s < 300)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Hub is chosen as the chat participant",
+   "cond": "txt.includes(ids.hub.name)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the run finishes",
+   "cond": "await waitDone()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Hub-level steps: list_files on qa5-notes and read_file on qa5-log (old app: chips \"qa5-notes-old: list_files\", \"qa5-log-old: read_file\")",
+   "cond": "top.includes(`qa5-notes-${T}__list_files`) && top.includes(`qa5-log-${T}__read_file`)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a section for the sub-agent Reader and one for the sub-pipeline Brief (old app: groups QA5-Reader-OLD, QA5-Brief-OLD)",
+   "cond": "tr.sections.includes(ids.reader.name) && tr.sections.includes(ids.brief.name)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the reply and its sections carry the Ref lines of the log file, the shelf file (read by Reader) and Brief (old app: C13L, C13R, C13P)",
+   "cond": "marks.length === 3",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Reader\\'s section holds its read_file step (old app: \"qa5-shelf-old: read_file (QA5-Reader-OLD)\")",
+   "cond": "inReader.some(a => /read_file/.test(a.name))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the shelf read_file is not shown at Hub level and not under Brief",
+   "cond": "!shelfTop.length && !inBrief.some(a => /read_file/.test(a.name))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Brief\\'s section shows its LLM node (old app: the Brief model step)",
+   "cond": "/LLM/i.test(brief)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the step shows the input file log.md and the output with the log Ref line (old app: INPUT {\"filename\":\"log.md\"}, OUTPUT \"Log for QA5. Ref: QA5-C13L-old\")",
+   "cond": "/log\\.md/.test(s.details) && s.details.includes(`QA5-C13L-${T}`)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after a reload the Hub steps and the Reader read_file step are still shown",
+   "cond": "tr.actions.some(a => a.name === `qa5-log-${T}__read_file`) && tr.actions.some(a => a.under === ids.reader.name && /read_file/.test(a.name))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the same full input and output after the reload",
+   "cond": "/log\\.md/.test(s.details) && s.details.includes(`QA5-C13L-${T}`)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the run finishes",
+   "cond": "await waitDone()",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "a read_multiple_files step on qa5-notes is shown (old app: chip \"qa5-notes-old: read_multiple_files\")",
+   "cond": "!!name && /qa5-notes/.test(name)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the step shows the string input and the error text (old app: INPUT {\"file_paths\":\"note.md\"} and the full error, 1429 chars)",
+   "cond": "/note\\.md/.test(s.panes.input) && /error|invalid|fail|could not|not found|needs|list/i.test(s.panes.output)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the reply reports the error",
+   "cond": "/error|fail|invalid|not (a )?list|could not|needs/i.test(tr.text.slice(-1500))",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the run finishes",
+   "cond": "await waitDone()",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the step input holds every name, first and last (old app: the full 60-path INPUT)",
+   "cond": "nIn === N_FILES",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the step output holds a result for every file, nothing cut (old app: \"File \\'…\\' not found.\" per file, 8479 chars)",
+   "cond": "nOut === N_FILES",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "every run shows read_file inside Reader (old app: \"qa5-shelf-oldteam: read_file (QA5-Reader-OLDTEAM)\" in each of 3 runs)",
+   "cond": "res.every(x => x.reader.some(n => /read_file/.test(n)))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "no run shows the shelf read_file inside Plain or at Hub level",
+   "cond": "res.every(x => !x.plain.some(n => /read_file/.test(n || '')) && !x.top.some(n => /qa5-shelf|read_file/.test(n || '')))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "a sub-agent\\'s section shows no step named by an internal id (elitea_agent_<id>_v_<ver>)",
+   "cond": "res.every(x => !x.plain.concat(x.reader, x.top).some(n => /^elitea_agent_\\d+_v_\\d+$/.test(n || '')))",
+   "defect": "D38"
+  },
+  {
+   "step": "9",
+   "name": "the run finishes",
+   "cond": "await waitDone()",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the pipeline\\'s agent node shows a Reader section holding its read_file (old app: group \"QA5-Reader-OLD\" with \"qa5-shelf-old: read_file (QA5-Reader-OLD)\")",
+   "cond": "tr.actions.some(a => a.under === ids.reader.name && /read_file/.test(a.name))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the reply has the shelf Ref line",
+   "cond": "tr.text.includes(`QA5-C13R-${T}`)",
+   "defect": null
+  }
+ ]
+}
