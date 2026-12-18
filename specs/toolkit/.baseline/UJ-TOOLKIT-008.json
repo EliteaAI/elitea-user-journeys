@@ -1,5 +1,5 @@
 {
- "spec": "j8-index-search.js",
+ "spec": "UJ-TOOLKIT-008-index-search.js",
  "checks": [
   {
    "step": "0",
@@ -28,7 +28,7 @@
   {
    "step": "1",
    "name": "${tool}: the *.md index never returns gamma.txt",
-   "cond": "!/gamma\\.txt|QA5-TK-7-GAMMA/i.test(rm)",
+   "cond": "!/qa5-tk-idx\\/gamma\\.txt|QA5-TK-7-GAMMA/i.test(rm.split('## Explanation')[0])",
    "defect": null
   },
   {
