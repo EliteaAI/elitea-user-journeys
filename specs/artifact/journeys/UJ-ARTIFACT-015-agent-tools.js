@@ -101,7 +101,7 @@ try {
     const r = await ask('Use delete_file on qa5-ghost.txt and tell me exactly what the tool returned.');
     await shot('4-reply', await lastMessage());
     await expect('the reply says the file was not found or does not exist', !!r && /(not found|does not exist|doesn.t exist|no such|not exist|missing|could not|cannot|unable|error)/i.test(r.text), tail(r), { defect: 'D11' });
-    await expect('the reply does not claim the file was deleted', !!r && !/(successfully deleted|has been deleted|was deleted|deleted successfully)/i.test(r.text), tail(r), { defect: 'D11' });
+    await expect('the reply does not claim the file was deleted', !!r && !/(successfully deleted|has been deleted|(?<!nothing )(?<!not )was deleted|deleted successfully)/i.test(r.text), tail(r), { defect: 'D11' });
   });
 
   await step(5, 'Editing an empty file is reported honestly and the file stays empty', async () => {

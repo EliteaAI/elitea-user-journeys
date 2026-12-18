@@ -71,7 +71,7 @@ try {
   });
 
   await step(2, 'The chat shows the created file as a file item with the file name', async () => {
-    await expect('a file item with the file name is shown under the reply', await poll(async () => (await card().filter({ hasText: FILE }).count()) > 0, Boolean, 8000).catch(() => false), `file items: ${await card().count()}`, { defect: 'D9' });
+    await expect('a file item with the file name is shown under the reply', await poll(async () => (await card().filter({ hasText: FILE }).count()) > 0, Boolean, 8000).catch(() => false), `file items: ${await card().count()}; dom: ${await page.evaluate(n => { const e=[...document.querySelectorAll('*')].filter(x => !x.children.length && x.textContent.trim()===n).pop(); if(!e) return 'text not found'; const o=[]; let q=e; for(let i=0;i<6&&q;i++){ o.push(q.tagName+'['+(q.getAttribute('data-testid')||'')+']'); q=q.parentElement; } return o.join('<'); }, FILE).catch(() => 'n/a')}`, { defect: 'D9' });
     await shot('2-chat', page.locator('body'));
   });
 
