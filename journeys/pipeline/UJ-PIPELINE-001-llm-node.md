@@ -44,6 +44,7 @@ Env note: NG run in the QA user's **Private project (id 20)** on demo.elitea.ai 
 | 9 | Run finished, no error | `Run 1 details` Completed, timeline LLM1 ([j1-5-old-run-details.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j1-5-old-run-details.png)) | no error in the reply | [j1-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-9.png) |
 
 #### J1 — TMS cases checked (dev = source of truth)
+Cases in plan: 22 · Run: 22 · Same: 20 · Differs: 2 · Blocked: 0 · Not run: 0
 Re-run 2026-12-18: 22 cases run: 20 same, 2 differ, 0 blocked. Spec run `12180050` FAIL (5 runs; steps 0-15 ran, step 16 failed, 17-18 never ran: rows marked MANUAL, evidence/j1-manual-*.png).
 
 | TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
@@ -74,5 +75,5 @@ Re-run 2026-12-18: 22 cases run: 20 same, 2 differ, 0 blocked. Spec run `1218005
 | (known) | Node id with a space `LLM 1` | WORKS | DIFFERS | NG refuses: "Only letters, numbers and _ - . : are allowed — no spaces." (spec step 18 not run; manual [j1-manual-d6-space-name.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-d6-space-name.png)) | [#2930](https://github.com/elitea-ng/elitea-platform/issues/2930) STILL REPRODUCES (closed), bugs/reopen-candidates.md |
 
 #### J1 — Corrected / changed in the re-run
-- Steps 10-18 were added to the spec (fixtures `QA5-J1-R-*`, run chip, 0784-0787 runs, toolkit steps, structured output, Build with AI). Details: work/J1/rerun-notes.md.
+- Steps 10-18 were added to the spec (run chip, 0784-0787 runs, toolkit steps, structured output, Build with AI). Details: work/J1/rerun-notes.md.
 - Fixed since last run: #3541, #3545, #3547 (editor), #3548, #3549. Still reproduces: #2930. New: BUG-rr1-1, BUG-rr1-2.
