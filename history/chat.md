@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 20:48 UTC | rerun (retest) | [UJ-CHAT-002](chat/UJ-CHAT-002.md) | team-of-participants | marara-h | demo.elitea.ai | ? | `12190034` | FAIL | FAIL | D3, D5 | [report](../reports/chat/2026-12-18-2048-marara-h-rerun.md) |
 | 2026-12-18 16:43 UTC | rerun (retest) | [UJ-CHAT-006](chat/UJ-CHAT-006.md) | choose-who-answers | marara-h | demo.elitea.ai | ? | `12182032` | PASS with defects | Corresponds to Old app | — | [report](../reports/chat/2026-12-18-1643-marara-h-rerun.md) |
 | 2026-12-18 16:10 UTC | rerun (retest) | [UJ-CHAT-008](chat/UJ-CHAT-008.md) | chat-with-teammates | marara-h | demo.elitea.ai | ? | `12182006` | PASS with defects | Corresponds to Old app | — | [report](../reports/chat/2026-12-18-1610-marara-h-rerun.md) |
 | 2026-12-18 15:03 UTC | rerun (retest) | [UJ-CHAT-004](chat/UJ-CHAT-004.md) | control-a-running-reply | marara-h | demo.elitea.ai | ? | `12181852` | PASS with defects | Corresponds to Old app | — | [report](../reports/chat/2026-12-18-1503-marara-h-rerun.md) |

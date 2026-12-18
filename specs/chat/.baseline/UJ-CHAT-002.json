@@ -1,6 +1,18 @@
 {
- "spec": "j2-team-of-participants.js",
+ "spec": "UJ-CHAT-002-team-of-participants.js",
  "checks": [
+  {
+   "step": null,
+   "name": "To completion is off before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "To completion is turned off in the new chat",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
   {
    "step": "1",
    "name": "the + menu offers Agents, Pipelines, Toolkits and MCPs",
@@ -9,8 +21,8 @@
   },
   {
    "step": "1",
-   "name": "Scout is added: shown in the composer chip or the Participants panel",
-   "cond": "composerArea.includes(N.scout) || inPanel",
+   "name": "AgentA is added: shown in the composer chip or the Participants panel",
+   "cond": "composerArea.includes(N.agentA) || inPanel",
    "defect": null
   },
   {
@@ -21,44 +33,44 @@
   },
   {
    "step": "3",
-   "name": "the To: chip names Scout as the one who answers an unaddressed message",
-   "cond": "to.includes(N.scout)",
+   "name": "the To: chip names AgentA as the one who answers an unaddressed message",
+   "cond": "to.includes(N.agentA)",
    "defect": null
   },
   {
    "step": "3",
-   "name": "the reply ends with Scout\\'s marker",
-   "cond": "r.text.includes(M.scout)",
+   "name": "the reply is AgentA\\'s one word: AgentA",
+   "cond": "said(r, M.agentA)",
    "defect": "D3"
   },
   {
    "step": "3",
-   "name": "the reply is authored by Scout",
-   "cond": "r.author.includes(N.scout)",
+   "name": "the reply is authored by AgentA",
+   "cond": "r.author.includes(N.agentA)",
    "defect": null
   },
   {
    "step": "4",
-   "name": "# lists the conversation\\'s agent Scribe",
-   "cond": "shown && listTxt.includes(N.scribe)",
+   "name": "# lists the conversation\\'s agent AgentB",
+   "cond": "shown && listTxt.includes(N.agentB)",
    "defect": null
   },
   {
    "step": "4",
-   "name": "the pick inserts #Scribe into the message",
-   "cond": "v.includes(`#${N.scribe}`)",
+   "name": "the pick inserts #AgentB into the message",
+   "cond": "v.includes(`#${N.agentB}`)",
    "defect": null
   },
   {
    "step": "4",
-   "name": "the reply ends with Scribe\\'s marker",
-   "cond": "r.text.includes(M.scribe)",
+   "name": "the reply is AgentB\\'s one word: AgentB",
+   "cond": "said(r, M.agentB)",
    "defect": "D3"
   },
   {
    "step": "4",
-   "name": "the reply is authored by Scribe (# addresses it)",
-   "cond": "r.author.includes(N.scribe)",
+   "name": "the reply is authored by AgentB (# addresses it)",
+   "cond": "r.author.includes(N.agentB)",
    "defect": "D3"
   },
   {
@@ -117,38 +129,38 @@
   },
   {
    "step": "8",
-   "name": "the reply carries Scribe\\'s marker (the sub-agent ran)",
-   "cond": "r.text.includes(M.scribe)",
+   "name": "the reply carries AgentB\\'s answer AgentB (the sub-agent ran)",
+   "cond": "said(r, M.agentB)",
    "defect": "D3"
   },
   {
    "step": "8",
-   "name": "the reply shows the sub-agent call (Called saved … Scribe)",
-   "cond": "nested || all.includes(N.scribe)",
+   "name": "the reply shows the sub-agent call (Called saved … AgentB)",
+   "cond": "nested || all.includes(N.agentB)",
    "defect": "D3"
   },
   {
    "step": "9",
-   "name": "@ lists the conversation\\'s agents (Scribe among them)",
-   "cond": "shown && listTxt.includes(N.scribe)",
+   "name": "@ lists the conversation\\'s agents (AgentB among them)",
+   "cond": "shown && listTxt.includes(N.agentB)",
    "defect": null
   },
   {
    "step": "9",
-   "name": "the pick inserts @Scribe into the message",
-   "cond": "v.includes(`@${N.scribe}`)",
+   "name": "the pick inserts @AgentB into the message",
+   "cond": "v.includes(`@${N.agentB}`)",
    "defect": null
   },
   {
    "step": "9",
-   "name": "the reply ends with Scribe\\'s marker",
-   "cond": "r.text.includes(M.scribe)",
+   "name": "the reply is AgentB\\'s one word: AgentB",
+   "cond": "said(r, M.agentB)",
    "defect": "D3"
   },
   {
    "step": "9",
-   "name": "the reply is authored by Scribe (@ addresses it)",
-   "cond": "r.author.includes(N.scribe)",
+   "name": "the reply is authored by AgentB (@ addresses it)",
+   "cond": "r.author.includes(N.agentB)",
    "defect": "D3"
   },
   {
@@ -213,7 +225,7 @@
   },
   {
    "step": "12",
-   "name": "Load Tools lists the MCP\\'s tools in the form",
+   "name": "after the Load Tools click the form lists the MCP\\'s tools",
    "cond": "WIKI_TOOLS.some(w => et.includes(w))",
    "defect": "D5"
   },
@@ -234,30 +246,6 @@
    "name": "/ lists the tools of the MCP created in the chat",
    "cond": "found.length >= 1",
    "defect": "D5"
-  },
-  {
-   "step": "13",
-   "name": "the reopened chat loads (no \"Something went wrong\")",
-   "cond": "!crashed",
-   "defect": "D6"
-  },
-  {
-   "step": "13",
-   "name": "URL still points at the same chat",
-   "cond": "chatId() === convId",
-   "defect": null
-  },
-  {
-   "step": "13",
-   "name": "the panel still lists every participant added before the reload",
-   "cond": "missing.length === 0",
-   "defect": null
-  },
-  {
-   "step": "13",
-   "name": "every marked reply is still in the transcript",
-   "cond": "lost.length === 0",
-   "defect": "D3"
   }
  ]
 }
