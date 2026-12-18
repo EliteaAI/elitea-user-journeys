@@ -1,5 +1,5 @@
 {
- "spec": "j6-choose-who-answers.js",
+ "spec": "UJ-CHAT-006-choose-who-answers.js",
  "checks": [
   {
    "step": "1",
@@ -29,6 +29,12 @@
    "step": "2",
    "name": "the version list offers base and v2",
    "cond": "opts.some(o => /^base/.test(o)) && opts.some(o => /^v2/.test(o))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "To completion is off",
+   "cond": "await rtcIsOff()",
    "defect": null
   },
   {
@@ -89,6 +95,12 @@
    "step": "7",
    "name": "the chip still shows model B",
    "cond": "(await chipText()).includes(model.B)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "To completion is off before the next send",
+   "cond": "await rtcIsOff()",
    "defect": null
   },
   {

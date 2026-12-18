@@ -9,6 +9,7 @@
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 6
 // Needs:    a project with at least two chat models; the agent fixture stays a DRAFT (never published) — a published
 //           agent would pass step 9 for the wrong reason (published agents may override LLM settings).
+//           Run to completion (composer chip "To completion") must be OFF: sendOff() turns it off before each send.
 // Fixtures: none over the API. Steps 1-2 create the agent in the UI (Agents -> Create, then Save As Version "v2"):
 //           base `Seal: VER-BASE-6001`, v2 lowercase `seal: VER-V2-6002`, both on the project default model.
 //           An agent with two versions can't be made from the chat (+ -> Create Agent makes one version only).
@@ -58,6 +59,7 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   llmBtn: () => page.getByTestId('chat-agent-editor-llm-settings-button').first(),
   alerts: () => page.getByRole('alert'),
   shareStart: () => page.getByTestId('share-history-start').first(),
+  rtcToggle: () => page.getByTestId('chat-run-to-completion-toggle').first(),
   // agent editor: create + Save As Version (probed 2026-12-14, specs/diag-j6c.js)
   createAgent: () => page.getByTestId('shell-create-agents').first(),
   agentName: () => page.getByTestId('agent-name-input').first(),
@@ -94,6 +96,21 @@ async function watchAlerts(fn, ms = 4000) {
 async function settle(timeout = 120000) {
   let quiet = 0; const end = Date.now() + timeout;
   while (Date.now() < end && quiet < 3) { quiet = (await loc('stop').isVisible().catch(() => false)) ? 0 : quiet + 1; await wait(1000); }
+}
+// Run to completion must be OFF: while on, a turn may carry on by itself ("Continued automatically"), so the reply a
+// step reads could be an extra turn. The composer chip `chat-run-to-completion-toggle` reads aria-pressed; the
+// choice is per chat and in memory only (runChoice.ts), so a reload may turn it on again.
+async function rtcOff() {
+  const t = loc('rtcToggle');
+  if (!(await t.count())) return 'absent';
+  const was = await t.getAttribute('aria-pressed');
+  if (was === 'true') { await t.click(); await poll(async () => (await t.getAttribute('aria-pressed')) !== 'true', Boolean, 5000, 200); }
+  return `${was === 'true' ? 'was on, turned off' : 'off'} → aria-pressed=${await t.getAttribute('aria-pressed')}`;
+}
+const rtcIsOff = async () => (await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null)) !== 'true';
+async function sendOff(text) {
+  info('Run to completion before the send', await rtcOff());
+  await send(text);
 }
 async function openModelSettings() {
   await loc('gear').click();
@@ -186,6 +203,8 @@ await step(3, 'New chat → open the model chip: the menu lists the models', asy
   await loc('newChat').click();
   await poll(() => page.url(), u => /\/app\/chat(\?|$)/.test(u), 15000);
   await loc('composer').waitFor({ timeout: 30000 });
+  info('Run to completion in a new chat (on by default)', await rtcOff());
+  await expect('To completion is off', await rtcIsOff(), `aria-pressed=${await loc('rtcToggle').getAttribute('aria-pressed').catch(() => '(no chip)')}`);
   info('chip in a new chat (CHAT-001 checks it is the default; old app shows "Auto")', await chipText());
   await loc('chip').click();
   await loc('modelOption', model.B).waitFor({ timeout: 10000 });
@@ -198,7 +217,7 @@ await step(4, 'Pick model B and send "Say hello": the chip and the reply name mo
   await loc('modelOption', model.B).click();
   await poll(chipText, t => t.includes(model.B), 8000, 400).catch(() => {});
   await expect('the chip shows model B', (await chipText()).includes(model.B), await chipText());
-  await send('Who made you? Answer with only the company name.');
+  await sendOff('Who made you? Answer with only the company name.');
   const r = await waitReply(null, 120000);
   convId = await poll(() => chatId(), Boolean, 20000);
   await settle();
@@ -240,6 +259,8 @@ await step(7, 'Reload, reopen the chat and the gear: model B and Reasoning High 
   await poll(chipText, t => !!t, 15000, 500);
   await expect('same chat after reload', chatId() === convId, page.url());
   await expect('the chip still shows model B', (await chipText()).includes(model.B), await chipText());
+  info('Run to completion after the reload', await rtcOff());
+  await expect('To completion is off before the next send', await rtcIsOff(), `aria-pressed=${await loc('rtcToggle').getAttribute('aria-pressed').catch(() => '(no chip)')}`);
   await openModelSettings();
   const now = await sliderValue();
   await shot('7', loc('dialog'));
@@ -260,7 +281,7 @@ await step(8, '+ → Agents → add the agent, send "Say your seal": selector sh
   await shot('8-added');
   await expect('the agent is in the Participants panel', (await loc('agentsSection').innerText().catch(() => '')).includes(NAME), (await loc('agentsSection').innerText().catch(() => '(no Agents section)')).slice(0, 200));
   await expect('its version selector shows base', (await versionText()).includes('base'), await versionText());
-  await send('Say your seal');
+  await sendOff('Say your seal');
   const r = await waitReply(/seal/i, 120000);
   await settle();
   await shot('8', await lastMessage());
@@ -282,7 +303,7 @@ await step(9, 'Switch the version to v2 (ELITEA-0387): selected, no error toast,
 });
 
 await step(10, 'Send "Say your seal": the reply has the v2 seal', async () => {
-  await send('Say your seal');
+  await sendOff('Say your seal');
   const r = await waitReply(/seal/i, 120000);
   await settle();
   await shot('10', await lastMessage());
@@ -313,7 +334,7 @@ await step(11, 'Without reload: agent LLM settings → change a setting → save
   await expect('no "LLM settings override is only allowed for published agents" error', !seen.some(s => OVERRIDE_ERR.test(s)), seen.join(' | ') || '(no alerts)');
   await expect('no other error appears', !seen.some(s => /error|fail|invalid/i.test(s)), seen.join(' | ') || '(no alerts)');
   info('alerts after save (old app: "The agent has been updated")', seen);
-  await send('Say your seal');
+  await sendOff('Say your seal');
   const r = await waitReply(/seal|unavailable|error/i, 120000);
   await settle();
   await shot('11', await lastMessage());
