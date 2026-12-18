@@ -41,13 +41,13 @@
    "step": "1",
    "name": "the agent answers",
    "ok": true,
-   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
+   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~<user>@<domain>/pages/3024971670/Page+for+journeys"
   },
   {
    "step": "1",
    "name": "the reply reports the file as added",
    "ok": true,
-   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
+   "observed": "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~<user>@<domain>/pages/3024971670/Page+for+journeys"
   },
   {
    "step": "2",
