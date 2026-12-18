@@ -9,7 +9,7 @@
 // Needs:    a project where you may create and delete artifact buckets; English UI; no chat model, no second user
 // Fixtures: step 0 seeds bucket qa5-many-<run> (f01.txt … f12.txt at the root, docs/d1.txt and docs/d2.txt) and an empty
 //           bucket qa5-empty-<run> over the API; both deleted at the end
-// Known:    none
+// Known:    D1 (step 4): a file search with no match shows the empty-bucket state "No files in this bucket" (the old app shows an empty table and no message); elitea-ng/elitea-platform#4075
 // Evidence: evidence/j10-<VERDICT>.webm · evidence/j10-<step>.png · evidence/j10.json
 
 const MANY = fresh('qa5-many');
@@ -72,7 +72,9 @@ try {
     await expect('searching "f1" leaves f10, f11 and f12', (await pager()) === '1 - 3 of 3' && (await vis(cell('f10.txt'))) && (await vis(cell('f11.txt'))) && (await vis(cell('f12.txt'))), `${await pager()}`);
     await shot('4-search', page.locator('main'));
     await tableSearch().fill('zzz-nothing');
-    await expect('a search with no match says no files are shown', await waitText(/No files in this bucket/, 8000), 'No files in this bucket');
+    await page.waitForTimeout(3000);
+    const emptyState = await vis(page.getByText('No files in this bucket'));
+    await expect('a search with no match leaves an empty table and does not say the bucket is empty', !emptyState, emptyState ? 'No files in this bucket' : 'empty table', { defect: 'D1' });
     await tableSearch().fill('');
     await poll(pager, t => /of 13$/.test(t), 10000).catch(() => {});
     await expect('clearing the search brings all 13 rows back', /of 13$/.test(await pager()), await pager());
