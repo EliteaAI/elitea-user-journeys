@@ -5,6 +5,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-17 19:52 UTC | round | [UJ-CHAT-023](chat/UJ-CHAT-023.md) | skill-in-chat-modes | marara-h | demo.elitea.ai | … | `12172332` | KNOWN | KNOWN | D44, D45 | [report](../reports/chat/2026-12-09-marara-h.md) |
+| 2026-12-17 19:51 UTC | round | [UJ-CHAT-024](chat/UJ-CHAT-024.md) | agent-in-chat-modes | marara-h | demo.elitea.ai | … | `12172329` | PASS with defects | KNOWN | D43 | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-17 18:51 UTC | round | [UJ-CHAT-022](chat/UJ-CHAT-022.md) | see-what-the-agent-did | marara-h | demo.elitea.ai | … | `12171455` | PASS (D38 intermittent) | Corresponds to Old app | — | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-17 18:25 UTC | round | [UJ-CHAT-016](chat/UJ-CHAT-016.md) | toolkit-health-in-chat | marara-h | demo.elitea.ai | … | `12171448` | FAIL | FAIL | D39, D40, D41, D42 | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-16 13:15 UTC | rerun (retest) | [UJ-CHAT-002](chat/UJ-CHAT-002.md) | team-of-participants | marara-h | demo.elitea.ai | ? | `?` | FAIL | FAIL | — | [report](../reports/chat/2026-12-16-1315-marara-h-rerun.md) |

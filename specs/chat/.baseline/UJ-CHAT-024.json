@@ -1,0 +1,209 @@
+{
+ "spec": "j15-agent-in-chat-modes.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "Orchestrator chip is shown next to the model picker",
+   "cond": "await visible('orch')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Orchestrator is on by default",
+   "cond": "await pressed('orch')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "To completion chip is shown and on by default",
+   "cond": "await pressed('rtc')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "To completion settings: Continue until the goal is met, Change limits, Check the goal before finishing",
+   "cond": "/Continue until the goal is met/.test(dlg) && /Change limits/.test(dlg) && /Check the goal before finishing/.test(dlg)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "# opens the agents list and it offers agent A",
+   "cond": "list.includes(N.a)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the agent panel under the field names agent A, with Switch to model (X)",
+   "cond": "chip && (await visible('switchToModel'))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the empty field says \"Reply to <agent A>…\"",
+   "cond": "new RegExp(`Reply to ${esc(N.a)}`).test(ph || '')",
+   "defect": "D43"
+  },
+  {
+   "step": "2",
+   "name": "the agent\\'s 2 starters are offered",
+   "cond": "(await loc('starter', STARTERS[0]).isVisible().catch(() => false)) && (await loc('starter', STARTERS[1]).isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "agent A answers with its marker",
+   "cond": "RX.a.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply is signed by agent A",
+   "cond": "head.includes(N.a)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Participants › Agents lists agent A",
+   "cond": "await loc('agentRow', N.a).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "To completion is off after a click",
+   "cond": "!(await pressed('rtc'))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the follow-up reply names the earlier question and has the marker",
+   "cond": "/marker/i.test(r.text) && RX.a.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "no \"Continued automatically\" turn with To completion off",
+   "cond": "(await loc('continued').count()) === autoBefore",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "To completion is on again",
+   "cond": "await pressed('rtc')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "agent A answers the task with its marker",
+   "cond": "RX.a.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the last answer is still from agent A, not the model",
+   "cond": "lastHead.includes(N.a) || RX.a.test(lastHead)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the model picker is back under the field",
+   "cond": "await visible('modelPicker')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the Orchestrator chip is back",
+   "cond": "await visible('orch')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Orchestrator off: the chip reads Direct LLM",
+   "cond": "!(await pressed('orch')) && /Direct LLM|raw/i.test((await loc('orch').getAttribute('aria-label')) || '')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the model answers \"kiwi\" without agent A\\'s marker",
+   "cond": "/kiwi/i.test(r.text) && !RX.a.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "agent A is still in Participants",
+   "cond": "await loc('agentRow', N.a).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Orchestrator is on",
+   "cond": "await pressed('orch')",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the orchestrated reply carries agent A\\'s marker",
+   "cond": "RXID.a.test(fin.text) || RXID.a.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the agent panel now names agent B",
+   "cond": "await loc('agentChip', N.b).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "agent B answers with its marker",
+   "cond": "RX.b.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "Participants › Agents lists A and B",
+   "cond": "(await loc('agentRow', N.a).isVisible().catch(() => false)) && (await loc('agentRow', N.b).isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "a confirm names agent B and asks to remove it",
+   "cond": "new RegExp(`remove.*${esc(N.b)}`, 'i').test(dlg)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "agent B is gone from Participants",
+   "cond": "!(await loc('agentRow', N.b).isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "agent B\\'s earlier reply stays in the chat",
+   "cond": "(await page.getByText(M.b).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the composer is back on the model picker",
+   "cond": "await visible('modelPicker')",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "agent A is still in Participants after reload",
+   "cond": "await loc('agentRow', N.a).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "agent B stays removed after reload",
+   "cond": "!(await loc('agentRow', N.b).isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "agent A\\'s and B\\'s replies are still in the chat",
+   "cond": "(await page.getByText(M.a).count()) > 0 && (await page.getByText(M.b).count()) > 0",
+   "defect": null
+  }
+ ]
+}
