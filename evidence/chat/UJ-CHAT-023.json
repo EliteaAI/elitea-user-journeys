@@ -1,0 +1,423 @@
+{
+ "spec": "specs/chat/journeys/UJ-CHAT-023-skill-in-chat-modes.js",
+ "run": "12172332",
+ "base": "https://demo.elitea.ai",
+ "project": "19",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Setup (API): a skill with a run marker; an agent with that skill attached",
+   "ok": true,
+   "at": "193216",
+   "shot": "evidence/j19-0.png",
+   "ms": 5611
+  },
+  {
+   "n": "1",
+   "title": "New chat: the composer shows Orchestrator on and To completion on",
+   "ok": true,
+   "at": "193222",
+   "loc": [
+    "newChat",
+    "composer",
+    "orch",
+    "rtcToggle",
+    "rtc",
+    "rtcOpen",
+    "rtcPopover"
+   ],
+   "shot": "evidence/j19-1.png",
+   "ms": 13733
+  },
+  {
+   "n": "2",
+   "title": "Orchestrator on, To completion on: ~ lists the project skill; the pick inserts ~<skill>",
+   "ok": true,
+   "at": "193235",
+   "loc": [
+    "composer",
+    "tildeHeader",
+    "skillOption"
+   ],
+   "shot": "evidence/j19-2.png",
+   "ms": 12586
+  },
+  {
+   "n": "3",
+   "title": "Send \"Write a short poem about the morning.\": the reply follows the skill (marker)",
+   "ok": true,
+   "at": "193248",
+   "loc": [
+    "composer"
+   ],
+   "shot": "evidence/j19-3.png",
+   "ms": 13652
+  },
+  {
+   "n": "4",
+   "title": "Same chat, turn Orchestrator off (Direct LLM): ~skill still answers",
+   "ok": true,
+   "at": "193302",
+   "loc": [
+    "orch",
+    "composer",
+    "skillOption"
+   ],
+   "shot": "evidence/j19-4.png",
+   "ms": 22562
+  },
+  {
+   "n": "5",
+   "title": "Orchestrator off, To completion off: ~skill still answers; the chip reads off",
+   "ok": true,
+   "at": "193324",
+   "loc": [
+    "rtcToggle",
+    "rtc",
+    "composer",
+    "skillOption"
+   ],
+   "shot": "evidence/j19-5.png",
+   "ms": 18346
+  },
+  {
+   "n": "6",
+   "title": "Orchestrator on, To completion off: name the skill without ~",
+   "ok": false,
+   "at": "193343",
+   "loc": [
+    "orch",
+    "rtcToggle",
+    "rtc",
+    "composer"
+   ],
+   "shot": "evidence/j19-6.png",
+   "ms": 18746
+  },
+  {
+   "n": "7",
+   "title": "Orchestrator off, To completion off: name the skill without ~",
+   "ok": true,
+   "at": "193401",
+   "loc": [
+    "orch",
+    "composer"
+   ],
+   "shot": "evidence/j19-7.png",
+   "ms": 19320
+  },
+  {
+   "n": "8",
+   "title": "New chat: both modes are on again (per-chat choices)",
+   "ok": true,
+   "at": "193421",
+   "loc": [
+    "newChat",
+    "composer",
+    "orch",
+    "rtcToggle",
+    "rtc"
+   ],
+   "shot": "evidence/j19-8.png",
+   "ms": 7099
+  },
+  {
+   "n": "9",
+   "title": "Agent chat (agent has the skill): ~ lists it; ~skill answers with the marker",
+   "ok": false,
+   "at": "193428",
+   "loc": [
+    "composer",
+    "orch",
+    "skillOption"
+   ],
+   "shot": "evidence/j19-9.png",
+   "ms": 31196
+  },
+  {
+   "n": "10",
+   "title": "Agent chat, To completion off, plain request (no ~, no name): the agent uses its skill",
+   "ok": false,
+   "at": "193459",
+   "loc": [
+    "rtcToggle",
+    "rtc",
+    "composer"
+   ],
+   "shot": "evidence/j19-10.png",
+   "ms": 15095
+  },
+  {
+   "n": "11",
+   "title": "Reload the agent chat: the history keeps both marked replies",
+   "ok": false,
+   "at": "193514",
+   "loc": [
+    "composer"
+   ],
+   "shot": "evidence/j19-11.png",
+   "ms": 7625
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Orchestrator toggle is on by default (aria-pressed=true)",
+   "ok": true,
+   "observed": "Orchestrator mode is active: routes tasks across project agents, pipelines, skills, and toolkits. Click to switch to raw LLM chat."
+  },
+  {
+   "step": "1",
+   "name": "To completion chip is on by default",
+   "ok": true,
+   "observed": "To completion"
+  },
+  {
+   "step": "1",
+   "name": "the To completion popover explains \"Continue until the goal is met\" and \"Check the goal before finishing\"",
+   "ok": true,
+   "observed": "Run to completion\nContinue until the goal is met\nup to 20 continuations, the spend cap of one run × 10, 12 h\nChange limits\nCheck the goal before finishing\n\nA small model writes the goal and its checks from your request. Before the run ends, it checks them against the answer.\n\nAlso answer for me (off"
+  },
+  {
+   "step": "2",
+   "name": "typing ~ opens the skill list",
+   "ok": true,
+   "observed": "SKILL AVAILABLE TOOLS"
+  },
+  {
+   "step": "2",
+   "name": "the row shows the skill name and its description",
+   "ok": true,
+   "observed": "qa5-tide-12172332\nTide haiku writer. Use when the user asks for a poem about the tide or the sea."
+  },
+  {
+   "step": "2",
+   "name": "the pick inserts ~<skill> into the message",
+   "ok": true,
+   "observed": "~qa5-tide-12172332 "
+  },
+  {
+   "step": "3",
+   "name": "the reply ends with the skill marker",
+   "ok": true,
+   "observed": "Soft dawn lights the sky\nBirdsong opens sleepy dreams\nMorning breathes anew\nRef: QA5-TIDE-12172332"
+  },
+  {
+   "step": "4",
+   "name": "the toggle now reads Direct LLM (raw plain-LLM chat)",
+   "ok": true,
+   "observed": "Orchestrator mode is off (raw plain-LLM chat). Click to enable Orchestrator mode."
+  },
+  {
+   "step": "4",
+   "name": "the reply in Direct LLM mode ends with the skill marker",
+   "ok": true,
+   "observed": "Twilight folds the day\nWindows bloom with amber light\nNight hums softly near\nRef: QA5-TIDE-12172332"
+  },
+  {
+   "step": "5",
+   "name": "the To completion chip is off (aria-pressed=false)",
+   "ok": true,
+   "observed": "off"
+  },
+  {
+   "step": "5",
+   "name": "the reply with both modes off ends with the skill marker",
+   "ok": true,
+   "observed": "Moonlight crowns rooftops\nSilver shadows drift slowly\nDreams cross dark rivers\nRef: QA5-TIDE-12172332"
+  },
+  {
+   "step": "6",
+   "name": "Orchestrator is back on",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "6",
+   "name": "To completion stays off in this chat",
+   "ok": true,
+   "observed": "off"
+  },
+  {
+   "step": "6",
+   "name": "naming the skill (no ~) makes the reply follow it (marker)",
+   "ok": false,
+   "observed": "I couldn’t find a skill named qa5-tide-12172332, but here’s a poem about the rain:\n\nRain taps soft rhythms\nOn the roofs and waiting leaves—\nThe earth drinks silver.",
+   "defect": "D45"
+  },
+  {
+   "step": "7",
+   "name": "Orchestrator is off (Direct LLM)",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "7",
+   "name": "naming the skill in Direct LLM mode makes the reply follow it (marker)",
+   "ok": true,
+   "observed": "Snow hushes the fields\nPale flakes settle without sound\nWinter holds its breath\nRef: QA5-TIDE-12172332"
+  },
+  {
+   "step": "8",
+   "name": "a new chat starts with Orchestrator on",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "8",
+   "name": "a new chat starts with To completion on",
+   "ok": true,
+   "observed": "on"
+  },
+  {
+   "step": "9",
+   "name": "Orchestrator toggle in an agent chat",
+   "ok": true,
+   "info": true,
+   "observed": "not shown (it is offered only when no agent is pinned)"
+  },
+  {
+   "step": "9",
+   "name": "the agent chat ~ list offers the attached skill",
+   "ok": true,
+   "observed": "~qa5-tide-12172332 "
+  },
+  {
+   "step": "9",
+   "name": "the agent reply ends with the skill marker",
+   "ok": false,
+   "observed": "Morning light awakens\nDew clings softly to green leaves\nBirdsong fills the air",
+   "defect": "D44"
+  },
+  {
+   "step": "10",
+   "name": "To completion is off in the agent chat",
+   "ok": true,
+   "observed": "off"
+  },
+  {
+   "step": "10",
+   "name": "the agent applies its attached skill on intent (marker)",
+   "ok": false,
+   "observed": "The tide arrives in silver lace,\nThen slips back softly from the shore,\nLeaving shells and shining space.",
+   "defect": "D44"
+  },
+  {
+   "step": "11",
+   "name": "after reload both agent replies still show the marker",
+   "ok": false,
+   "observed": "0 replies with the marker",
+   "defect": "D44"
+  }
+ ],
+ "defects": {
+  "D45": "reproduced",
+  "D44": "reproduced"
+ },
+ "fixtures": {
+  "qa5-tide-12172332": {
+   "kind": "skill",
+   "id": "16",
+   "versions": [
+    {
+     "name": "base",
+     "id": "16"
+    }
+   ]
+  },
+  "QA5-J19-HOST-12172332": {
+   "kind": "agent",
+   "id": "191",
+   "versions": [
+    {
+     "name": "base",
+     "id": "222"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-CHAT-023",
+ "slug": "skill-in-chat-modes",
+ "n": 19,
+ "title": "Add a skill to a chat and get its answer, with Orchestrator and To completion on or off",
+ "priority": "1",
+ "area": "chat",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN",
+ "published": {
+  "date": "2026-12-09",
+  "qa": "marara-h",
+  "build": "…",
+  "report": "reports/chat/2026-12-09-marara-h.md",
+  "kind": "round",
+  "at": "2026-12-17T19:52Z"
+ },
+ "journey_doc": "journeys/chat/UJ-CHAT-023-skill-in-chat-modes.md",
+ "assets": [
+  "UJ-CHAT-023-0.png",
+  "UJ-CHAT-023-1-composer.png",
+  "UJ-CHAT-023-1-rtc-popover.png",
+  "UJ-CHAT-023-1.png",
+  "UJ-CHAT-023-10-reply.png",
+  "UJ-CHAT-023-10.png",
+  "UJ-CHAT-023-11-reload.png",
+  "UJ-CHAT-023-11.png",
+  "UJ-CHAT-023-2-tilde.png",
+  "UJ-CHAT-023-2.png",
+  "UJ-CHAT-023-3-reply.png",
+  "UJ-CHAT-023-3.png",
+  "UJ-CHAT-023-4-direct.png",
+  "UJ-CHAT-023-4-reply.png",
+  "UJ-CHAT-023-4.png",
+  "UJ-CHAT-023-5-reply.png",
+  "UJ-CHAT-023-5-rtc-off.png",
+  "UJ-CHAT-023-5.png",
+  "UJ-CHAT-023-6-reply.png",
+  "UJ-CHAT-023-6.png",
+  "UJ-CHAT-023-7-reply.png",
+  "UJ-CHAT-023-7.png",
+  "UJ-CHAT-023-8-composer.png",
+  "UJ-CHAT-023-8.png",
+  "UJ-CHAT-023-9-reply.png",
+  "UJ-CHAT-023-9-tilde-agent.png",
+  "UJ-CHAT-023-9.png",
+  "UJ-CHAT-023-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-CHAT-023-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-0.png",
+  "UJ-CHAT-023-1-composer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-1-composer.png",
+  "UJ-CHAT-023-1-rtc-popover.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-1-rtc-popover.png",
+  "UJ-CHAT-023-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-1.png",
+  "UJ-CHAT-023-10-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-10-reply.png",
+  "UJ-CHAT-023-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-10.png",
+  "UJ-CHAT-023-11-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-11-reload.png",
+  "UJ-CHAT-023-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-11.png",
+  "UJ-CHAT-023-2-tilde.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-2-tilde.png",
+  "UJ-CHAT-023-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-2.png",
+  "UJ-CHAT-023-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-3-reply.png",
+  "UJ-CHAT-023-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-3.png",
+  "UJ-CHAT-023-4-direct.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-4-direct.png",
+  "UJ-CHAT-023-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-4-reply.png",
+  "UJ-CHAT-023-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-4.png",
+  "UJ-CHAT-023-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-5-reply.png",
+  "UJ-CHAT-023-5-rtc-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-5-rtc-off.png",
+  "UJ-CHAT-023-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-5.png",
+  "UJ-CHAT-023-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-6-reply.png",
+  "UJ-CHAT-023-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-6.png",
+  "UJ-CHAT-023-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-7-reply.png",
+  "UJ-CHAT-023-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-7.png",
+  "UJ-CHAT-023-8-composer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-8-composer.png",
+  "UJ-CHAT-023-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-8.png",
+  "UJ-CHAT-023-9-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-9-reply.png",
+  "UJ-CHAT-023-9-tilde-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-9-tilde-agent.png",
+  "UJ-CHAT-023-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-9.png",
+  "UJ-CHAT-023-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-023-KNOWN.webm"
+ }
+}
