@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-016   # → evidence/UJ-CHAT-016-<VERDICT>.webm, UJ-CHAT-016-<step>.png, UJ-CHAT-016.json
+   ./run.sh UJ-CHAT-022   # → evidence/UJ-CHAT-022-<VERDICT>.webm, UJ-CHAT-022-<step>.png, UJ-CHAT-022.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
