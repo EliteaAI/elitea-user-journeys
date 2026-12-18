@@ -1,28 +1,40 @@
 {
- "spec": "j9-answer-clarifying-questions.js",
+ "spec": "UJ-CHAT-009-answer-clarifying-questions.js",
  "checks": [
   {
    "step": "1",
    "name": "Settings › General has a Default Modules section with an Ask User row (Chats / Agents switches), as in the old app",
    "cond": "/DEFAULT MODULES/i.test(text) && /Ask User/.test(text)",
-   "defect": "D23"
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Ask User switch under Chats is on",
+   "cond": "await setAskDefault(true)",
+   "defect": null
   },
   {
    "step": "2",
    "name": "after a reload the Ask User (Chats) default is still on",
-   "cond": "/Ask User/.test(text)",
-   "defect": "D23"
+   "cond": "/Ask User/.test(text) && askDefaultNow",
+   "defect": null
   },
   {
    "step": "3",
-   "name": "a new chat starts with Ask User on (inherited from the project default)",
-   "cond": "on",
+   "name": "a new chat starts with Ask User as the Chats default in Settings › General says (on after step 1)",
+   "cond": "on === (askDefaultNow === true)",
    "defect": "D24"
   },
   {
    "step": "3",
    "name": "+ → Modules → Ask User can be switched on for the chat",
    "cond": "await askUserOn()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the To completion chip is off, so the run waits for the card",
+   "cond": "c === 'off'",
    "defect": null
   },
   {
@@ -177,6 +189,12 @@
   },
   {
    "step": "13",
+   "name": "To completion is off in this chat",
+   "cond": "(await completionOff()) === 'off'",
+   "defect": null
+  },
+  {
+   "step": "13",
    "name": "while it waits, the chat row shows the \"needs you\" mark",
    "cond": "kind === 'needs_you'",
    "defect": null
@@ -195,20 +213,38 @@
   },
   {
    "step": "14",
+   "name": "Settings › General › Default Modules › Ask User / Chats is off",
+   "cond": "(await setAskDefault(false)) === false",
+   "defect": null
+  },
+  {
+   "step": "14",
    "name": "+ → Modules shows Ask User off",
    "cond": "s === false",
    "defect": null
   },
   {
    "step": "14",
+   "name": "To completion is off in this chat",
+   "cond": "(await completionOff()) === 'off'",
+   "defect": null
+  },
+  {
+   "step": "14",
    "name": "no question card without Ask User",
    "cond": "(await loc('anyCard').count()) === 0",
-   "defect": null
+   "defect": "D47"
   },
   {
    "step": "14",
    "name": "the model answers in plain text and the chat does not hang",
    "cond": "!r.card && r.done && (r.text || '').trim().length > 0",
+   "defect": "D47"
+  },
+  {
+   "step": "15",
+   "name": "Ask User / Chats is back to its state before step 1",
+   "cond": "(await setAskDefault(back)) === back",
    "defect": null
   }
  ]

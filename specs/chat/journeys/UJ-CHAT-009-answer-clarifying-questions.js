@@ -7,13 +7,13 @@
 // Repro:    ./run.sh 9            (from the round folder; ./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 9
 // Needs:    a project with a default chat model that calls tools (plain model chat, no agent)
-// Fixtures: none seeded. The chats are the journey (UI). Precondition of the old app — Settings › General › Default
-//           Modules › Ask User (Chats) — is checked first; NG has no such section, so the spec turns Ask User on the
-//           way NG offers it: + → Modules → Ask User, in each new chat.
-// Known:    D23 asserted at step 1 (Settings › General has no Default Modules / Ask User (Chats) switch; the old app
-//           has it and a new chat inherits it; NG docs project-settings.mdx:10 still describe it;
-//           apps/elitea-web/src/pages/settings/ProjectGeneral.tsx renders no such section)
-//           D24 asserted at step 3 (a new chat does not start with Ask User on — the consequence of D23)
+// Fixtures: none seeded. The chats are the journey (UI). Step 1 turns Settings › General › Default Modules › Ask User
+//           (Chats) on (NG has the section since #3716); step 15 puts it back to the state it had before step 1.
+//           NG's composer chip "To completion" (Run to completion, on by default) is turned off in every chat before
+//           the trip prompt, so the run stops at the card and waits (user, 2026-12-19).
+// Known:    D23 closed (#3716: Default Modules is in NG Settings › General)
+//           D47 asserted at step 14 (#4109: Ask User off in Settings and in + → Modules, the chat still shows a card)
+//           D24 asserted at step 3 (a new chat does not start with Ask User on although the Chats default is on, #3935)
 //           D25 asserted at step 10 (live answer: the answers summary appears only after a reload; 4/4 live runs;
 //           control diag-j9e — a waiting chat opened from its link shows it at once)
 // Evidence: evidence/j9-<VERDICT>.webm · evidence/j9-<step>.png · evidence/j9.json
@@ -28,6 +28,7 @@ const PROMPT = (tag, mark) => `Plan my trip. Before you answer, call the ask_use
   + `and end with a line that is exactly: ${mark}`;
 let chatA = null, chatW = null;
 
+let askDefaultBefore = null, askDefaultNow = null;
 var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outside it) must see L
   general: () => page.getByTestId('project-general-body'),
   plus: () => page.getByTestId('plus-menu-button'),
@@ -48,6 +49,8 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   row: id => page.locator(`[data-testid="shell-chats"] [data-conversation-id="${id}"]`).first(),
   needsYou: () => page.getByTestId('activity-needs-you').first(),
   newChat: () => page.getByTestId('shell-chats-new'),
+  askDefault: () => page.getByTestId('default-module-ask_user-chat').locator('input').first(),
+  completion: () => page.getByTestId('chat-run-to-completion-toggle').first(),
 };
 const pressed = async (q, o) => /MuiButton-contained/.test((await loc('option', q, o).getAttribute('class')) || '');   // picked = contained variant
 const picks = async (q, n = 3) => { const r = []; for (let o = 0; o < n; o++) r.push(await pressed(q, o) ? 1 : 0); return r.join(''); };
@@ -59,6 +62,13 @@ const setAskUser = async on => { await openModules(); if ((await askUserOn()) !=
 const sendText = async t => { await loc('composer').fill(t); await page.keyboard.press('Enter'); };
 const waitCard = (t = 150000) => poll(() => loc('anyCard').count(), n => n > 0, t, 1500);
 const bodyAfter = async marker => ((await page.locator('main').innerText().catch(() => '')).split(marker).pop() || '');
+const completionOn = async () => (await loc('completion').getAttribute('aria-pressed').catch(() => null)) === 'true';
+const completionOff = async () => {   // the "To completion" chip in the composer toolbar; on by default in NG
+  if (!(await loc('completion').isVisible().catch(() => false))) return 'no chip';
+  if (await completionOn()) { await loc('completion').click(); await wait(600); }
+  return await completionOn() ? 'still on' : 'off';
+};
+const setAskDefault = async on => { if ((await loc('askDefault').isChecked()) !== on) { await loc('askDefault').click({ force: true }); await wait(1500); } return loc('askDefault').isChecked(); };
 const newChat2 = async () => { await loc('newChat').click(); await loc('composer').waitFor({ timeout: 30000 }); await wait(1500); };
 
 await step(0, 'Setup: none (nothing seeded); markers carry the run stamp', async () => {
@@ -72,25 +82,34 @@ await step(1, 'Settings › General › Default Modules › Ask User on under Ch
   const text = await loc('general').innerText();
   info('Settings › General sections', text.split('\n').filter(l => /^[A-Z &()]{6,}$/.test(l.trim())));
   await expect('Settings › General has a Default Modules section with an Ask User row (Chats / Agents switches), as in the old app',
-    /DEFAULT MODULES/i.test(text) && /Ask User/.test(text), text.slice(0, 400), { defect: 'D23' });
+    /DEFAULT MODULES/i.test(text) && /Ask User/.test(text), text.slice(0, 400));
+  askDefaultBefore = await loc('askDefault').isChecked();
+  info('Ask User / Chats before the journey', askDefaultBefore);
+  await expect('the Ask User switch under Chats is on', await setAskDefault(true), await loc('askDefault').isChecked());
+  await shot('1-default', page.getByTestId('default-module-ask_user'));
 });
 
 await step(2, 'Reload Settings › General', async () => {
   await page.reload(); await loc('general').waitFor({ timeout: 30000 }); await wait(1500);
   const text = await loc('general').innerText();
-  await expect('after a reload the Ask User (Chats) default is still on', /Ask User/.test(text), text.slice(0, 200), { defect: 'D23' });
+  askDefaultNow = await loc('askDefault').isChecked();
+  await expect('after a reload the Ask User (Chats) default is still on', /Ask User/.test(text) && askDefaultNow, text.slice(0, 200));
 });
 
-await step(3, 'New chat → + → Modules: Ask User state', async () => {
+await step(3, 'New chat → + → Modules: Ask User state; To completion off', async () => {
   await openApp('chat', loc('composer'));
   await openModules();
   const on = await askUserOn();
   await shot('3-modules', page.getByTestId('plus-submenu-paper'));
-  await expect('a new chat starts with Ask User on (inherited from the project default)', on, { askUser: on }, { defect: 'D24' });
+  // Ask User in a new chat follows Settings › General › Default Modules › Ask User / Chats: on there → on here, off there → off here.
+  await expect('a new chat starts with Ask User as the Chats default in Settings › General says (on after step 1)', on === (askDefaultNow === true), { askUser: on, chatsDefault: askDefaultNow }, { defect: 'D24' });
   // NG way to turn it on for this chat (the flow the rest of the journey uses)
   if (!on) { await loc('moduleRow', 'Ask User').click(); await wait(1200); }
   await expect('+ → Modules → Ask User can be switched on for the chat', await askUserOn(), await askUserOn());
   await closeMenus();
+  const c = await completionOff();
+  await shot('3-completion', loc('completion'));
+  await expect('the To completion chip is off, so the run waits for the card', c === 'off', c);
 });
 
 await step(4, 'Send the trip prompt', async () => {
@@ -186,6 +205,7 @@ await step(12, 'Follow-up: "Repeat my city in one word"', async () => {
 await step(13, 'New chat, same prompt, leave it while it waits, come back and answer', async () => {
   await newChat2();
   await setAskUser(true);
+  await expect('To completion is off in this chat', (await completionOff()) === 'off', await completionOn());
   await sendText(PROMPT(`ASKW-${RUN}`, MARKW));
   await poll(() => page.url(), u => /\/chat\/\d+/.test(u), 30000);
   chatW = (page.url().match(/\/chat\/(\d+)/) || [])[1];
@@ -205,18 +225,27 @@ await step(13, 'New chat, same prompt, leave it while it waits, come back and an
 });
 
 await step(14, 'Control: Ask User off → new chat → same prompt', async () => {
+  // As in the old app: the Chats default in Settings › General goes off first, then a new chat is opened.
+  await openApp('settings/project-general', loc('general'));
+  await loc('askDefault').waitFor({ timeout: 30000 });
+  await expect('Settings › General › Default Modules › Ask User / Chats is off', (await setAskDefault(false)) === false, await loc('askDefault').isChecked());
+  await openApp('chat', loc('composer'));
   await newChat2();
   const s = await setAskUser(false);
   await expect('+ → Modules shows Ask User off', s === false, s);
+  await expect('To completion is off in this chat', (await completionOff()) === 'off', await completionOn());
   await sendText(PROMPT(`ASKC-${RUN}`, MARKC));
   const r = await poll(async () => (await loc('anyCard').count()) ? { card: true } : await lastReply(), x => x.card || (!x.user && x.done), 150000, 1500);
   await wait(3000);
   await shot('14-reply', await lastMessage());
-  await expect('no question card without Ask User', (await loc('anyCard').count()) === 0, r.card ? 'CARD' : (r.text || '').slice(0, 300));
-  await expect('the model answers in plain text and the chat does not hang', !r.card && r.done && (r.text || '').trim().length > 0, (r.text || '').slice(0, 300));
+  await expect('no question card without Ask User', (await loc('anyCard').count()) === 0, r.card ? 'CARD' : (r.text || '').slice(0, 300), { defect: 'D47' });
+  await expect('the model answers in plain text and the chat does not hang', !r.card && r.done && (r.text || '').trim().length > 0, (r.text || '').slice(0, 300), { defect: 'D47' });
 });
 
 await step(15, 'Clean-up: the project default back to its first state', async () => {
-  // NG has no project default to restore (D23); Ask User is a per-chat switch, the journey's chats keep theirs.
-  info('nothing to restore', { chats: [chatA, chatW] });
+  await openApp('settings/project-general', loc('general'));
+  await loc('askDefault').waitFor({ timeout: 30000 });
+  const back = askDefaultBefore ?? true;
+  await expect('Ask User / Chats is back to its state before step 1', (await setAskDefault(back)) === back, { before: askDefaultBefore, now: await loc('askDefault').isChecked() });
+  info('chats of the run', { chats: [chatA, chatW] });
 });
