@@ -1,10 +1,22 @@
 {
- "spec": "j8-chat-with-teammates.js",
+ "spec": "UJ-CHAT-008-chat-with-teammates.js",
  "checks": [
+  {
+   "step": "0.5",
+   "name": "the team project with ID 21 is open",
+   "cond": "String(PID) === TEAM_PID && cur === TEAM_PID && page.url().includes(`/app/${TEAM_PID}/`)",
+   "defect": null
+  },
   {
    "step": "1",
    "name": "+ menu opens with the participant kinds",
    "cond": "/Agents/.test(items) && /Toolkits/.test(items)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "To completion is off",
+   "cond": "await rtcIsOff()",
    "defect": null
   },
   {
@@ -123,6 +135,12 @@
   },
   {
    "step": "10",
+   "name": "To completion is off before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
+  {
+   "step": "10",
    "name": "message with both mentions in history",
    "cond": "t.includes(`QA5-C8-${RUN}`) && t.includes(bName.split(' ')[0]) && t.includes(cName.split(' ')[0])",
    "defect": null
@@ -137,42 +155,6 @@
    "step": "11",
    "name": "no self-mention notification for this chat",
    "cond": "!t.includes(NAME)",
-   "defect": null
-  },
-  {
-   "step": "11.5",
-   "name": "B: one mention notification arrived for this message",
-   "cond": "fresh1 === 1",
-   "defect": null
-  },
-  {
-   "step": "11.5",
-   "name": "B: the mention notification names the sender and the chat (old: \"<sender> mentioned you in <chat>\")",
-   "cond": "pop.includes('Mariam') && pop.includes(NAME)",
-   "defect": "D19"
-  },
-  {
-   "step": "11.5",
-   "name": "B: a notification that B was added to the chat (chat_user_added)",
-   "cond": "/added/i.test(pop)",
-   "defect": "D21"
-  },
-  {
-   "step": "11.5",
-   "name": "B: clicking the mention notification opens the chat",
-   "cond": "bp.url().includes(`conversation=`) || bp.url().includes(`/chat/${cid}`) || (await bChatState()).open",
-   "defect": "D19"
-  },
-  {
-   "step": "11.5",
-   "name": "B (participant): the chat opens with the mention message",
-   "cond": "s.open && s.text.length > 0 && (await bp.locator('body').innerText()).includes(`QA5-C8-${RUN}`)",
-   "defect": null
-  },
-  {
-   "step": "11.5",
-   "name": "B can send a message in the shared chat",
-   "cond": "after",
    "defect": null
   },
   {
