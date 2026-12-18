@@ -6,5 +6,6 @@ Journey: [UJ-CHAT-005](../../journeys/chat/UJ-CHAT-005-ground-answer-in-files.md
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 14:45 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12181840` | Corresponds to Old app | FAIL | — | [report](../../reports/chat/2026-12-18-1445-marara-h-rerun.md) |
 | 2026-12-16 13:15 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12161637` | FAIL | FAIL | D12 | [report](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) |
 | 2026-12-11 11:54 UTC | round | marara-h | demo.elitea.ai | … | `12111523` | KNOWN | FAIL | D11, D12 | [report](../../reports/chat/2026-12-09-marara-h.md) |

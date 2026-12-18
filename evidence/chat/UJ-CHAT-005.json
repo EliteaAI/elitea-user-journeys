@@ -1,37 +1,38 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-005-ground-answer-in-files.js",
- "run": "12161637",
+ "run": "12181840",
  "base": "https://demo.elitea.ai",
  "project": "19",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Setup: build the files in memory (PDF with this run's marker, small red PNG, .exe, 6 MB PNG)",
    "ok": true,
-   "at": "123707",
+   "at": "144051",
    "shot": "evidence/UJ-CHAT-005-0.png",
-   "ms": 4914
+   "ms": 5025
   },
   {
    "n": "1",
-   "title": "New chat, then + → Attach Files",
+   "title": "New chat, turn To completion off, then + → Attach Files",
    "ok": true,
-   "at": "123712",
+   "at": "144056",
    "loc": [
     "composer",
     "newChat",
+    "rtc",
     "plus",
     "attachRow"
    ],
    "shot": "evidence/UJ-CHAT-005-1.png",
-   "ms": 8034
+   "ms": 12462
   },
   {
    "n": "2",
    "title": "Pick the PDF and the PNG: two chips in the composer",
    "ok": true,
-   "at": "123720",
+   "at": "144109",
    "loc": [
     "menu",
     "attachRow",
@@ -41,13 +42,13 @@
     "composer"
    ],
    "shot": "evidence/UJ-CHAT-005-2.png",
-   "ms": 9097
+   "ms": 9402
   },
   {
    "n": "3",
    "title": "Refused files: an .exe and a 6 MB PNG are rejected with a reason",
    "ok": true,
-   "at": "123729",
+   "at": "144118",
    "loc": [
     "menu",
     "plus",
@@ -56,13 +57,13 @@
     "chips"
    ],
    "shot": "evidence/UJ-CHAT-005-3.png",
-   "ms": 18195
+   "ms": 19776
   },
   {
    "n": "4",
    "title": "Remove the PNG chip, then attach it again",
    "ok": true,
-   "at": "123747",
+   "at": "144138",
    "loc": [
     "chipByName",
     "removeIn",
@@ -74,56 +75,51 @@
     "userMsgs"
    ],
    "shot": "evidence/UJ-CHAT-005-4.png",
-   "ms": 12970
+   "ms": 13290
   },
   {
    "n": "5",
    "title": "Send the question: the reply quotes the PDF marker and names the image colour",
    "ok": true,
-   "at": "123800",
+   "at": "144151",
    "loc": [
     "userMsgs"
    ],
    "shot": "evidence/UJ-CHAT-005-5.png",
-   "ms": 14949
+   "ms": 15819
   },
   {
    "n": "6",
    "title": "Follow-up without attachments: the answer still uses the PDF",
-   "ok": false,
-   "at": "123815",
+   "ok": true,
+   "at": "144207",
    "loc": [
     "chips"
    ],
    "shot": "evidence/UJ-CHAT-005-6.png",
-   "ms": 11614
+   "ms": 10971
   },
   {
    "n": "7",
    "title": "Reload: the chat keeps both attachments and both replies",
-   "ok": false,
-   "at": "123826",
+   "ok": true,
+   "at": "144218",
    "loc": [
     "composer",
     "answers",
     "userMsgs"
    ],
    "shot": "evidence/UJ-CHAT-005-7.png",
-   "ms": 8935
-  },
-  {
-   "n": "8",
-   "title": "Artifacts: the chat-attachments bucket lists the files",
-   "ok": true,
-   "at": "123835",
-   "loc": [
-    "bucketLink"
-   ],
-   "shot": "evidence/UJ-CHAT-005-8.png",
-   "ms": 13490
+   "ms": 10093
   }
  ],
  "checks": [
+  {
+   "step": "1",
+   "name": "To completion is off before the first message",
+   "ok": true,
+   "observed": "false"
+  },
   {
    "step": "1",
    "name": "the + menu offers Attach Files with a file allowance",
@@ -140,19 +136,19 @@
    "step": "2",
    "name": "two attachment chips are shown",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "2",
    "name": "the chips carry the PDF and the PNG names",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "3",
    "name": "the .exe is not attached",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "3",
@@ -165,7 +161,7 @@
    "step": "3",
    "name": "the 6 MB image is not attached",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "3",
@@ -178,19 +174,19 @@
    "step": "3",
    "name": "still exactly the two chips",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "4",
    "name": "the PNG chip is gone, the PDF chip stays",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf"
+   "observed": "qa5-brief-12181840.pdf"
   },
   {
    "step": "4",
    "name": "the PNG chip is back next to the PDF",
    "ok": true,
-   "observed": "qa5-brief-12161637.pdf | qa5-red.png"
+   "observed": "qa5-brief-12181840.pdf | qa5-red.png"
   },
   {
    "step": "4",
@@ -202,7 +198,7 @@
    "step": "5",
    "name": "my message shows the PDF attachment",
    "ok": true,
-   "observed": "Mariam Hakobyan Quote the Ref line from the attached PDF exactly, and name the colour of the attached image in one word. qa5-brief-12161637.pdf ↓ qa5-red.png ↓ less than a minute ago"
+   "observed": "Mariam Hakobyan Quote the Ref line from the attached PDF exactly, and name the colour of the attached image in one word. qa5-brief-12181840.pdf ↓ qa5-red.png ↓ less than a minute ago"
   },
   {
    "step": "5",
@@ -214,26 +210,26 @@
    "step": "5",
    "name": "the reply quotes this run's marker from the PDF",
    "ok": true,
-   "observed": "Ref: QA5-PDF-12161637\nRed",
+   "observed": "Ref: QA5-PDF-12181840\nred",
    "defect": "D12"
   },
   {
    "step": "5",
    "name": "the reply names the image colour (red)",
    "ok": true,
-   "observed": "Ref: QA5-PDF-12161637\nRed"
+   "observed": "Ref: QA5-PDF-12181840\nred"
   },
   {
    "step": "5",
    "name": "the chat is saved: URL is /chat/<id>",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/234"
+   "observed": "https://demo.elitea.ai/app/chat/313"
   },
   {
    "step": "6",
    "name": "the follow-up reply names the city from the PDF",
-   "ok": false,
-   "observed": "Unknown",
+   "ok": true,
+   "observed": "Tromso",
    "defect": "D12"
   },
   {
@@ -246,13 +242,13 @@
    "step": "7",
    "name": "URL still points at the same chat",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/234"
+   "observed": "https://demo.elitea.ai/app/chat/313"
   },
   {
    "step": "7",
    "name": "my first message still shows the PDF",
    "ok": true,
-   "observed": "Mariam Hakobyan Quote the Ref line from the attached PDF exactly, and name the colour of the attached image in one word. qa5-brief-12161637.pdf ↓ less than a minute ago"
+   "observed": "Mariam Hakobyan Quote the Ref line from the attached PDF exactly, and name the colour of the attached image in one word. qa5-brief-12181840.pdf ↓ less than a minute ago"
   },
   {
    "step": "7",
@@ -263,50 +259,22 @@
   {
    "step": "7",
    "name": "both replies are shown (marker and city)",
-   "ok": false,
-   "observed": "Ref: QA5-PDF-12161637\nRed | Ref: QA5-PDF-12161637\nRed | Ref: QA5-PDF-12161637\nRed | Unknown | I can’t determine it from the available PDF content.",
+   "ok": true,
+   "observed": "Ref: QA5-PDF-12181840\nred | Tromso",
    "defect": "D12"
-  },
-  {
-   "step": "8",
-   "name": "the chat-attachments bucket lists the PDF",
-   "ok": true,
-   "observed": "Create an agent called QA5-C10-OFF-12150046 that a | Create an agent called QA5-C10-12150046 that answe | chat-attachments | 0071610c-080c-42ec-a98f-8a4a2bb22839 | 0db28295-a4bd-400f-801f-fdd127a541f5 | 17f69be7-bab2-4b36-b161-ea46fe54f2df"
-  },
-  {
-   "step": "8",
-   "name": "the chat-attachments bucket lists the PNG",
-   "ok": true,
-   "observed": "folder b115795d…"
-  },
-  {
-   "step": "8",
-   "name": "bucket name: NG docs vs app",
-   "ok": true,
-   "info": true,
-   "observed": {
-    "docs": "attachments",
-    "app": "chat-attachments"
-   }
   }
  ],
  "defects": {
   "D11": "not reproduced",
-  "D12": "reproduced"
+  "D12": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
- "server_errors": [
-  {
-   "at": "123809",
-   "status": 502,
-   "url": "/api/v2/elitea_core/conversation_name/prompt_lib/19/234"
-  }
- ],
+ "server_errors": [],
  "req_failed": [],
  "page_errors": [],
- "env_suspect": true,
- "verdict": "FAIL",
+ "env_suspect": false,
+ "verdict": "PASS",
  "id": "UJ-CHAT-005",
  "slug": "ground-answer-in-files",
  "n": 5,
@@ -317,18 +285,19 @@
  "report_verdict": "FAIL",
  "journey_doc": "journeys/chat/UJ-CHAT-005-ground-answer-in-files.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-18-1445-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T13:15Z",
+  "at": "2026-12-18T14:45Z",
   "reason": "retest",
-  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+  "note": "Retest after #210 (To completion off, Artifacts step dropped): PASS; D11 and D12 no longer reproduce"
  },
  "assets": [
   "UJ-CHAT-005-0.png",
   "UJ-CHAT-005-1.png",
+  "UJ-CHAT-005-1.webm",
   "UJ-CHAT-005-2-chips.png",
   "UJ-CHAT-005-2.png",
   "UJ-CHAT-005-3-big.png",
@@ -343,13 +312,12 @@
   "UJ-CHAT-005-6.png",
   "UJ-CHAT-005-7-question.png",
   "UJ-CHAT-005-7.png",
-  "UJ-CHAT-005-8-bucket.png",
-  "UJ-CHAT-005-8.png",
-  "UJ-CHAT-005-FAIL.webm"
+  "UJ-CHAT-005-PASS.webm"
  ],
  "asset_urls": {
   "UJ-CHAT-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-0.png",
   "UJ-CHAT-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-1.png",
+  "UJ-CHAT-005-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-1.webm",
   "UJ-CHAT-005-2-chips.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-2-chips.png",
   "UJ-CHAT-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-2.png",
   "UJ-CHAT-005-3-big.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-3-big.png",
@@ -364,8 +332,6 @@
   "UJ-CHAT-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-6.png",
   "UJ-CHAT-005-7-question.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-7-question.png",
   "UJ-CHAT-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-7.png",
-  "UJ-CHAT-005-8-bucket.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-8-bucket.png",
-  "UJ-CHAT-005-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-8.png",
-  "UJ-CHAT-005-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-FAIL.webm"
+  "UJ-CHAT-005-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-PASS.webm"
  }
 }
