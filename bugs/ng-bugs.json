@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T10:36Z",
+ "synced_at": "2026-12-18T12:27Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2518,6 +2518,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-PIPELINE-010"
+   ]
+  },
+  {
+   "number": 4082,
+   "title": "[BUG] Pipelines: the schedule card has no setting for what a scheduled run does at an approval step",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4082",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-18T12:18:53Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GUARDRAIL-010"
    ]
   }
  ]
