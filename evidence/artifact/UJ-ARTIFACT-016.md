@@ -11,8 +11,8 @@ Journey: [UJ-ARTIFACT-016](../../journeys/artifact/UJ-ARTIFACT-016-confluence-at
 
 ## Step 1 ✔ The agent attaches the stored file to the Confluence page
 
-- ✔ the agent answers → "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
-- ✔ the reply reports the file as added → "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~Dzianis_Slava@epam.com/pages/3024971670/Page+for+journeys"
+- ✔ the agent answers → "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~<user>@<domain>/pages/3024971670/Page+for+journeys"
+- ✔ the reply reports the file as added → "File 'qa5-conf-12171330.txt' uploaded and added to page 3024971670 as file. View at: https://kb.epam.com/spaces/~<user>@<domain>/pages/3024971670/Page+for+journeys"
 
 ![UJ-ARTIFACT-016-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1.png)
 ![UJ-ARTIFACT-016-1-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-016-1-reply.png)
