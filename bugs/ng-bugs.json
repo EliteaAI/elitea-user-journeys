@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T20:49Z",
+ "synced_at": "2026-12-18T21:21Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2546,6 +2546,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-MCP-022"
+   ]
+  },
+  {
+   "number": 4108,
+   "title": "[BUG] Chat: with the Participants panel open, the composer hides or cuts the agent's version selector",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4108",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T21:20:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
    ]
   }
  ]

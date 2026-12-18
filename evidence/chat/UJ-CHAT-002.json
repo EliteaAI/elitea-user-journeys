@@ -1,6 +1,6 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-002-team-of-participants.js",
- "run": "12190034",
+ "run": "12190103",
  "base": "https://demo.elitea.ai",
  "project": "19",
  "ok": false,
@@ -9,15 +9,15 @@
    "n": "0",
    "title": "Setup: agents, sub-agent link, pipeline, toolkit and MCP with run markers",
    "ok": true,
-   "at": "203410",
+   "at": "210356",
    "shot": "evidence/UJ-CHAT-002-0.png",
-   "ms": 6115
+   "ms": 6096
   },
   {
    "n": "1",
    "title": "New chat, + → Agents → search → pick AgentA",
    "ok": true,
-   "at": "203416",
+   "at": "210402",
    "loc": [
     "composer",
     "newChat",
@@ -32,13 +32,13 @@
     "panelRow"
    ],
    "shot": "evidence/UJ-CHAT-002-1.png",
-   "ms": 19724
+   "ms": 19703
   },
   {
    "n": "2",
    "title": "Add AgentB, Relay, the toolkit and the MCP; the Participants panel lists all of them",
    "ok": true,
-   "at": "203436",
+   "at": "210422",
    "loc": [
     "plusMenu",
     "plus",
@@ -50,13 +50,13 @@
     "panel"
    ],
    "shot": "evidence/UJ-CHAT-002-2.png",
-   "ms": 38473
+   "ms": 38559
   },
   {
    "n": "3",
    "title": "Select AgentA in the panel, send: AgentA replies \"AgentA\"",
    "ok": true,
-   "at": "203515",
+   "at": "210500",
    "loc": [
     "panel",
     "panelRow",
@@ -64,26 +64,26 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-3.png",
-   "ms": 16969
+   "ms": 16170
   },
   {
    "n": "4",
    "title": "Address AgentB with #: the pick is highlighted and AgentB replies \"AgentB\"",
    "ok": false,
-   "at": "203532",
+   "at": "210516",
    "loc": [
     "composer",
     "agentList",
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-4.png",
-   "ms": 19423
+   "ms": 19627
   },
   {
    "n": "5",
    "title": "Select Relay (pipeline) in the panel, send a task: the pipeline answers with its marker",
    "ok": true,
-   "at": "203551",
+   "at": "210536",
    "loc": [
     "panel",
     "panelRow",
@@ -91,13 +91,13 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-5.png",
-   "ms": 74740
+   "ms": 74524
   },
   {
    "n": "6",
    "title": "Mention a toolkit tool with /toolkit/tool and send: the tool runs and the reply has the marker",
    "ok": false,
-   "at": "203706",
+   "at": "210650",
    "loc": [
     "composer",
     "slashToolkits",
@@ -105,26 +105,26 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-6.png",
-   "ms": 84957
+   "ms": 85474
   },
   {
    "n": "7",
    "title": "Mention the MCP with /: its tools are listed",
    "ok": false,
-   "at": "203831",
+   "at": "210816",
    "loc": [
     "composer",
     "slashToolkits",
     "slashTools"
    ],
    "shot": "evidence/UJ-CHAT-002-7.png",
-   "ms": 29342
+   "ms": 29326
   },
   {
    "n": "8",
    "title": "Add Lead and ask in plain language to use AgentB: the sub-agent runs and \"AgentB\" comes back",
    "ok": false,
-   "at": "203900",
+   "at": "210845",
    "loc": [
     "plusMenu",
     "plus",
@@ -140,26 +140,26 @@
     "nestedAgent"
    ],
    "shot": "evidence/UJ-CHAT-002-8.png",
-   "ms": 30119
+   "ms": 28990
   },
   {
    "n": "9",
    "title": "Address AgentB with @: the Participants list offers the agents, the pick is addressed and AgentB replies \"AgentB\"",
    "ok": false,
-   "at": "203930",
+   "at": "210914",
    "loc": [
     "composer",
     "atList",
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-9.png",
-   "ms": 21664
+   "ms": 21544
   },
   {
    "n": "10",
    "title": "Name a skill: + → Skills puts ~ in the message, pick the skill, send: the reply follows the skill",
    "ok": false,
-   "at": "203952",
+   "at": "210936",
    "loc": [
     "composer",
     "plusMenu",
@@ -168,13 +168,13 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-10.png",
-   "ms": 43371
+   "ms": 183505
   },
   {
    "n": "11",
    "title": "Create an agent on the spot: + → Agents → Create Agent, save: it joins the chat, becomes active and answers",
    "ok": true,
-   "at": "204035",
+   "at": "211239",
    "loc": [
     "plusMenu",
     "plus",
@@ -188,13 +188,13 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-002-11.png",
-   "ms": 37882
+   "ms": 38306
   },
   {
    "n": "12",
    "title": "Create an MCP on the spot: + → MCPs → Create MCP (Remote), fill the URL, click Load Tools, create: it joins the chat and / lists its tools",
    "ok": false,
-   "at": "204113",
+   "at": "211318",
    "loc": [
     "plusMenu",
     "plus",
@@ -209,7 +209,7 @@
     "slashTools"
    ],
    "shot": "evidence/UJ-CHAT-002-12.png",
-   "ms": 211773
+   "ms": 165762
   }
  ],
  "checks": [
@@ -236,37 +236,37 @@
    "step": "1",
    "name": "AgentA is added: shown in the composer chip or the Participants panel",
    "ok": true,
-   "observed": "chip area \"AgentA-12190034 base To completion\" · panel row true"
+   "observed": "chip area \"AgentA-12190103 base To completion\" · panel row true"
   },
   {
    "step": "2",
-   "name": "the Participants panel lists AgentA-12190034",
+   "name": "the Participants panel lists AgentA-12190103",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190034 AgentB-12190034 Pipelines · 1 QA5-Relay-12190034 Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190103 AgentB-12190103 Pipelines · 1 QA5-Relay-12190103 Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget Usage not yet measured —"
   },
   {
    "step": "2",
-   "name": "the Participants panel lists AgentB-12190034",
+   "name": "the Participants panel lists AgentB-12190103",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190034 AgentB-12190034 Pipelines · 1 QA5-Relay-12190034 Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190103 AgentB-12190103 Pipelines · 1 QA5-Relay-12190103 Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget Usage not yet measured —"
   },
   {
    "step": "2",
-   "name": "the Participants panel lists QA5-Relay-12190034",
+   "name": "the Participants panel lists QA5-Relay-12190103",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190034 AgentB-12190034 Pipelines · 1 QA5-Relay-12190034 Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190103 AgentB-12190103 Pipelines · 1 QA5-Relay-12190103 Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget Usage not yet measured —"
   },
   {
    "step": "2",
-   "name": "the Participants panel lists qa5-files-12190034",
+   "name": "the Participants panel lists qa5-files-12190103",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190034 AgentB-12190034 Pipelines · 1 QA5-Relay-12190034 Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190103 AgentB-12190103 Pipelines · 1 QA5-Relay-12190103 Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget Usage not yet measured —"
   },
   {
    "step": "2",
-   "name": "the Participants panel lists qa5-wiki-12190034",
+   "name": "the Participants panel lists qa5-wiki-12190103",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190034 AgentB-12190034 Pipelines · 1 QA5-Relay-12190034 Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 2 AgentA-12190103 AgentB-12190103 Pipelines · 1 QA5-Relay-12190103 Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget Usage not yet measured —"
   },
   {
    "step": "2",
@@ -274,15 +274,15 @@
    "ok": true,
    "info": true,
    "observed": {
-    "id": "328",
-    "url": "https://demo.elitea.ai/app/chat/328"
+    "id": "338",
+    "url": "https://demo.elitea.ai/app/chat/338"
    }
   },
   {
    "step": "3",
    "name": "the To: chip names AgentA as the one who answers an unaddressed message",
    "ok": true,
-   "observed": "To: AgentA-12190034"
+   "observed": "To: AgentA-12190103"
   },
   {
    "step": "3",
@@ -315,19 +315,19 @@
    "step": "3",
    "name": "the reply is authored by AgentA",
    "ok": true,
-   "observed": "AgentA-12190034"
+   "observed": "AgentA-12190103"
   },
   {
    "step": "4",
    "name": "# lists the conversation's agent AgentB",
    "ok": true,
-   "observed": "AGENTS IN THIS CONVERSATION A AgentB-12190034"
+   "observed": "AGENTS IN THIS CONVERSATION A AgentB-12190103"
   },
   {
    "step": "4",
    "name": "the pick inserts #AgentB into the message",
    "ok": true,
-   "observed": "#AgentB-12190034 "
+   "observed": "#AgentB-12190103 "
   },
   {
    "step": "4",
@@ -353,7 +353,7 @@
    "step": "4",
    "name": "the reply is authored by AgentB (# addresses it)",
    "ok": false,
-   "observed": "AgentA-12190034",
+   "observed": "AgentA-12190103",
    "defect": "D3"
   },
   {
@@ -368,7 +368,7 @@
    "name": "To: chip with the pipeline selected",
    "ok": true,
    "info": true,
-   "observed": "To: QA5-Relay-12190034"
+   "observed": "To: QA5-Relay-12190103"
   },
   {
    "step": "5",
@@ -387,7 +387,7 @@
    "step": "5",
    "name": "the reply ends with the pipeline's marker",
    "ok": true,
-   "observed": "The sky appears blue because Earth’s atmosphere scatters shorter blue wavelengths of sunlight more strongly than longer wavelengths.\nRef: QA5-C2P-12190034",
+   "observed": "The sky appears blue because Earth’s atmosphere scatters shorter blue wavelengths of sunlight more strongly than longer red wavelengths.\nRef: QA5-C2P-12190103",
    "defect": "D3"
   },
   {
@@ -401,31 +401,31 @@
    "step": "5",
    "name": "the reply is authored by Relay",
    "ok": true,
-   "observed": "QA5-Relay-12190034"
+   "observed": "QA5-Relay-12190103"
   },
   {
    "step": "6",
    "name": "/ lists the toolkit of the conversation",
    "ok": true,
-   "observed": "MENTION TOOLKIT OR MCP Skills Add a skill to the next message qa5-files-12190034 Toolkit qa5-wiki-12190034 MCP"
+   "observed": "MENTION TOOLKIT OR MCP Skills Add a skill to the next message qa5-files-12190103 Toolkit qa5-wiki-12190103 MCP"
   },
   {
    "step": "6",
    "name": "/ lists the MCP of the conversation",
    "ok": true,
-   "observed": "MENTION TOOLKIT OR MCP Skills Add a skill to the next message qa5-files-12190034 Toolkit qa5-wiki-12190034 MCP"
+   "observed": "MENTION TOOLKIT OR MCP Skills Add a skill to the next message qa5-files-12190103 Toolkit qa5-wiki-12190103 MCP"
   },
   {
    "step": "6",
    "name": "the second phase lists the toolkit's tools (list_files)",
    "ok": true,
-   "observed": "QA5-FILES-12190034 AVAILABLE TOOLS list_files create_file read_file"
+   "observed": "QA5-FILES-12190103 AVAILABLE TOOLS list_files create_file read_file"
   },
   {
    "step": "6",
    "name": "the message carries /<toolkit>/list_files",
    "ok": true,
-   "observed": "/qa5-files-12190034/list_files "
+   "observed": "/qa5-files-12190103/list_files "
   },
   {
    "step": "6",
@@ -444,7 +444,7 @@
    "step": "6",
    "name": "the reply ends with the tool-call marker",
    "ok": false,
-   "observed": "I’m unable to access the bucket contents to list or count the files.\nRef: QA5-C2P-12190034",
+   "observed": "I’m unable to access the bucket contents from this environment, so I cannot list or count its files.\nRef: QA5-C2P-12190103",
    "defect": "D3"
   },
   {
@@ -461,21 +461,21 @@
    "info": true,
    "observed": {
     "mentionsListFiles": false,
-    "excerpt": "QA5-Relay-12190034 Worked for <1s I’m unable to access the bucket contents to list or count the files. Ref: QA5-C2P-12190034 Final state (1 keys) less than a minute ago"
+    "excerpt": "QA5-Relay-12190103 Worked for <1s I’m unable to access the bucket contents from this environment, so I cannot list or count its files. Ref: QA5-C2P-12190103 Final state (1 keys) less than a minute ago"
    }
   },
   {
    "step": "7",
    "name": "the MCP's tools are listed after /<mcp>/",
    "ok": false,
-   "observed": "none · \"QA5-WIKI-12190034 AVAILABLE TOOLS\""
+   "observed": "none · \"QA5-WIKI-12190103 AVAILABLE TOOLS\""
   },
   {
    "step": "8",
    "name": "To: chip",
    "ok": true,
    "info": true,
-   "observed": "To: QA5-Lead-12190034"
+   "observed": "To: QA5-Lead-12190103"
   },
   {
    "step": "8",
@@ -494,7 +494,7 @@
    "step": "8",
    "name": "the reply is authored by Lead",
    "ok": true,
-   "observed": "QA5-Lead-12190034"
+   "observed": "QA5-Lead-12190103"
   },
   {
    "step": "8",
@@ -514,20 +514,20 @@
    "step": "8",
    "name": "the reply shows the sub-agent call (Called saved … AgentB)",
    "ok": false,
-   "observed": "QA5-Lead-12190034 Worked for 2s AgentB less than a minute ago",
+   "observed": "QA5-Lead-12190103 Worked for 1s AgentB less than a minute ago",
    "defect": "D3"
   },
   {
    "step": "9",
    "name": "@ lists the conversation's agents (AgentB among them)",
    "ok": true,
-   "observed": "PARTICIPANTS A AgentB-12190034"
+   "observed": "PARTICIPANTS A AgentB-12190103"
   },
   {
    "step": "9",
    "name": "the pick inserts @AgentB into the message",
    "ok": true,
-   "observed": "@AgentB-12190034 "
+   "observed": "@AgentB-12190103 "
   },
   {
    "step": "9",
@@ -553,7 +553,7 @@
    "step": "9",
    "name": "the reply is authored by AgentB (@ addresses it)",
    "ok": false,
-   "observed": "QA5-Lead-12190034",
+   "observed": "QA5-Lead-12190103",
    "defect": "D3"
   },
   {
@@ -604,7 +604,7 @@
    "step": "10",
    "name": "the reply follows the skill (ends with the skill's marker)",
    "ok": false,
-   "observed": "Moonlight floods still fields\nSilver dreams drift through dark clouds\nOwls call to the night\nRef: QA5-C2K-12111323",
+   "observed": "Moonlight floods still fields\nSilver dreams drift through pine boughs\nNight breathes soft and bright",
    "defect": "D3"
   },
   {
@@ -631,13 +631,13 @@
    "step": "11",
    "name": "the created agent is listed in the Participants panel",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 4 AgentA-12190034 Idle 2% Context 4 873 / 269 280 tokens AgentB-12190034 Idle 2% Context 5 348 / 269 280 tokens QA5-Lead-12190034 Done 3% Context 6 845 / 269 280 tokens QA5-Maker-12190034 Pipelines · 1 QA5-Relay-12190034 Idle Toolkits · 1 Q qa5-files-12190034 MCPs · 1 Q qa5-wiki-12190034 Context Budget 6 845 / 269 280 tokens 3%"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 4 AgentA-12190103 Idle 2% Context 4 873 / 269 280 tokens AgentB-12190103 Idle 2% Context 5 348 / 269 280 tokens QA5-Lead-12190103 Done 2% Context 5 682 / 269 280 tokens QA5-Maker-12190103 Pipelines · 1 QA5-Relay-12190103 Idle Toolkits · 1 Q qa5-files-12190103 MCPs · 1 Q qa5-wiki-12190103 Context Budget 5 682 / 269 280 tokens 2%"
   },
   {
    "step": "11",
    "name": "the created agent is the active one (To: chip)",
    "ok": true,
-   "observed": "To: QA5-Maker-12190034",
+   "observed": "To: QA5-Maker-12190103",
    "defect": "D4"
   },
   {
@@ -657,7 +657,7 @@
    "step": "11",
    "name": "the created agent answers with its marker",
    "ok": true,
-   "observed": "I’m Maker, an AI assistant here to help answer questions and complete tasks.\nRef: QA5-C2M-12190034",
+   "observed": "I’m Maker, an AI assistant here to help answer questions and complete tasks.\nRef: QA5-C2M-12190103",
    "defect": "D3"
   },
   {
@@ -694,7 +694,7 @@
   {
    "step": "12",
    "name": "after the Load Tools click the form lists the MCP's tools",
-   "ok": false,
+   "ok": true,
    "observed": "TOOLS 3/3 Ask wiki question Read wiki contents Read wiki structure Load Tools",
    "defect": "D5"
   },
@@ -712,14 +712,14 @@
    "info": true,
    "observed": {
     "same": true,
-    "url": "https://demo.elitea.ai/app/chat/328"
+    "url": "https://demo.elitea.ai/app/chat/338"
    }
   },
   {
    "step": "12",
    "name": "the created MCP is listed in the Participants panel",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 4 AgentA-12190034 Idle 2% Context 4 873 / 269 280 tokens AgentB-12190034 Idle 2% Context 5 348 / 269 280 tokens QA5-Lead-12190034 Idle 3% Context 6 845 / 269 280 tokens QA5-Maker-12190034 Done 2% Context 5 603 / 269 280 tokens Pipelines · 1 QA5-Relay-12190034 Idle Toolkits · 1 Q qa5-files-12190034 MCPs · 2 Q qa5-wiki-12190034 Q qa5-wiki-ui-12190034 Context Budget 5 603 / 269 280 tokens 2%"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 4 AgentA-12190103 Idle 2% Context 4 873 / 269 280 tokens AgentB-12190103 Idle 2% Context 5 348 / 269 280 tokens QA5-Lead-12190103 Idle 2% Context 5 682 / 269 280 tokens QA5-Maker-12190103 Done 2% Context 5 598 / 269 280 tokens Pipelines · 1 QA5-Relay-12190103 Idle Toolkits · 1 Q qa5-files-12190103 MCPs · 2 Q qa5-wiki-12190103 Q qa5-wiki-ui-12190103 Context Budget 5 598 / 269 280 tokens 2%"
   },
   {
    "step": "12",
@@ -736,63 +736,63 @@
   "D6": "not reproduced"
  },
  "fixtures": {
-  "AgentA-12190034": {
+  "AgentA-12190103": {
    "kind": "agent",
-   "id": "224",
+   "id": "235",
    "versions": [
     {
      "name": "base",
-     "id": "263"
+     "id": "275"
     }
    ]
   },
-  "AgentB-12190034": {
+  "AgentB-12190103": {
    "kind": "agent",
-   "id": "225",
+   "id": "236",
    "versions": [
     {
      "name": "base",
-     "id": "264"
+     "id": "276"
     }
    ]
   },
-  "QA5-Lead-12190034": {
+  "QA5-Lead-12190103": {
    "kind": "agent",
-   "id": "226",
+   "id": "237",
    "versions": [
     {
      "name": "base",
-     "id": "265"
+     "id": "277"
     }
    ]
   },
-  "QA5-Relay-12190034": {
+  "QA5-Relay-12190103": {
    "kind": "pipeline",
-   "id": "227",
+   "id": "238",
    "versions": [
     {
      "name": "base",
-     "id": "266"
+     "id": "278"
     }
    ]
   },
-  "qa5-files-12190034": {
+  "qa5-files-12190103": {
    "kind": "toolkit",
-   "id": "155",
+   "id": "162",
    "versions": []
   },
-  "qa5-wiki-12190034": {
+  "qa5-wiki-12190103": {
    "kind": "mcp",
-   "id": "156",
+   "id": "163",
    "versions": []
   },
-  "qa5-haiku-12190034": {
+  "qa5-haiku-12190103": {
    "kind": "skill",
-   "id": "21",
+   "id": "23",
    "versions": [
     {
      "name": "base",
-     "id": "21"
+     "id": "23"
     }
    ]
   }
@@ -816,11 +816,11 @@
   "date": "2026-12-18",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-18-2048-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-18-2120-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-18T20:48Z",
+  "at": "2026-12-18T21:20Z",
   "reason": "retest",
-  "note": "Journey edited: Scout/Scribe renamed AgentA/AgentB (reply with their own name), To completion turned off before every send, Load Tools clicked in step 12, reload step 13 removed. Step 12 form check is a spec matching gap: the form shows the tools as 'Ask wiki question' etc., the check looks for ask_wiki_question."
+  "note": "Retest after the step 12 tool-name check fix: the Create MCP form shows tools as labels (Ask wiki question), the check now accepts the id or the label."
  },
  "assets": [
   "UJ-CHAT-002-0.png",
@@ -841,6 +841,7 @@
   "UJ-CHAT-002-12.png",
   "UJ-CHAT-002-2-panel.png",
   "UJ-CHAT-002-2.png",
+  "UJ-CHAT-002-3-error.png",
   "UJ-CHAT-002-3-reply.png",
   "UJ-CHAT-002-3.png",
   "UJ-CHAT-002-4-hash.png",
@@ -880,6 +881,7 @@
   "UJ-CHAT-002-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-12.png",
   "UJ-CHAT-002-2-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-2-panel.png",
   "UJ-CHAT-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-2.png",
+  "UJ-CHAT-002-3-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-3-error.png",
   "UJ-CHAT-002-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-3-reply.png",
   "UJ-CHAT-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-3.png",
   "UJ-CHAT-002-4-hash.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-002-4-hash.png",
