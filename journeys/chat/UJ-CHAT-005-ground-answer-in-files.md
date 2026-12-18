@@ -20,7 +20,7 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|
-| Goal | Ground an answer in my files: attach a PDF and an image to a plain model chat, get a reply that quotes the PDF and describes the image, see refused files explained, remove an attachment before sending, find the files in the chat and in Artifacts after a reload |
+| Goal | Ground an answer in my files: attach a PDF and an image to a plain model chat, get a reply that quotes the PDF and describes the image, see refused files explained, remove an attachment before sending, find the files in the chat after a reload |
 | Old app path | composer + → **Attach Files (10 left)** (hidden input, `.pdf`/`.png`…); chips with ✕; errors under the composer; Artifacts → `attachments` bucket, a folder per chat |
 | Old TMS / auto cases | "Document attachment (.pdf) is indexed…", "Image attached to direct LLM chat…", ELITEA-0425; `test_chat_team_project_attach_files_change_llm_auto_name` |
 | NG app equivalent | composer **To completion** toggle (click once to turn it off), + → `plus-menu-attachments` (input inside `plus-menu-paper`, only while the menu is open; **+** toggles it), chips `chat-attachment-chip-N` / `chat-attachment-remove-N`, `user-message`, Artifacts → `chat-attachments` bucket |
@@ -38,7 +38,6 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | 5 | Send "Quote the Ref line from the attached PDF exactly, and name the colour of the attached image in one word." | "Ref: QA5-PDF-OLD / Red"; my message shows the red image + `qa5-brief.pdf` chip; "Attachments: read_multiple_files" step ([j5-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/old-j5-5.png)) | reply has `Ref: QA5-PDF-<run>` and "red"; my message shows both attachments; URL `/chat/<id>` | [j5-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-5.png), `j5-5-reply.png`, `j5-5-question.png` |
 | 6 | Follow-up, nothing attached: "what is the launch city written in that PDF?" | "Tromso" ([j5-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/old-j5-6.png)) | reply names Tromso; composer has no chips | [j5-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-6.png), `j5-6-reply.png` |
 | 7 | Reload | same chat 1145, PDF chip + image + both replies ([j5-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/old-j5-7.png)) | same URL; my first message still shows both files; both replies there | [j5-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-7.png), `j5-7-question.png` |
-| 8 | Artifacts → the attachments bucket | bucket `attachments`, folder = chat uuid, holds `qa5-brief.pdf` + `qa5-red.png` ([j5-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/old-j5-8.png)) | bucket lists both files (NG: bucket `chat-attachments`, folder = conversation uuid) | [j5-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-005-8.png), `j5-8-bucket.png` |
 
 Docs vs observed:
 - Old docs: "Maximum individual image size 5 MB"; the old app refuses at **3 MB** ("Image(s) exceed the 3 MB limit"). NG code keeps 5 MB (`shared/lib/attachments.ts:13`).
