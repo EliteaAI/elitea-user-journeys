@@ -32,6 +32,11 @@ const N = {
 const M = { agentA: "AgentA", agentB: "AgentB", relay: `Ref: QA5-C2P-${RUN}`, tool: `Ref: QA5-C2T-${RUN}`,
   skill: `Ref: QA5-C2K-${RUN}`, maker: `Ref: QA5-C2M-${RUN}` };
 const WIKI_TOOLS = ['ask_wiki_question', 'read_wiki_contents', 'read_wiki_structure'];
+// A tool may show as its id (`ask_wiki_question`, the / popup) or as a label ("Ask wiki question", the Create MCP form
+// after Load Tools, run 12190034). Match either: lower-case, treat _ and spaces alike.
+const norm = t => String(t || '').toLowerCase().replace(/[_\s]+/g, ' ');
+const hasTool = (txt, w) => norm(txt).includes(norm(w));
+const toolsIn = txt => WIKI_TOOLS.filter(w => hasTool(txt, w));
 // The inline editors (steps 11, 12) arm a beforeunload prompt; accept it if one shows (no reload step: removed 2026-12-19).
 page.on('dialog', d => d.accept().catch(() => {}));
 const ids = {};
@@ -299,10 +304,10 @@ await step(7, 'Mention the MCP with /: its tools are listed', async () => {
   await popup.getByText(N.wiki, { exact: true }).first().click().catch(() => {});
   const tl = loc('slashTools', N.wiki);
   await tl.waitFor({ timeout: 15000 }).catch(() => {});
-  await poll(() => tl.innerText().catch(() => ''), t => WIKI_TOOLS.some(w => t.includes(w)), 20000);
+  await poll(() => tl.innerText().catch(() => ''), t => toolsIn(t).length > 0, 20000);
   const toolTxt = ((await tl.innerText().catch(() => '')) || '').replace(/\s+/g, ' ');
   await shot('7-mcp-tools');
-  const found = WIKI_TOOLS.filter(t => toolTxt.includes(t));
+  const found = toolsIn(toolTxt);
   await expect('the MCP\'s tools are listed after /<mcp>/', found.length >= 1, `${found.join(', ') || 'none'} · "${toolTxt.slice(0, 250)}"`);
   await box.fill(''); await page.keyboard.press('Escape');
 });
@@ -429,17 +434,17 @@ await step(12, 'Create an MCP on the spot: + → MCPs → Create MCP (Remote), f
   await lt.scrollIntoViewIfNeeded().catch(() => {});
   const ltOn = await poll(() => lt.isEnabled().catch(() => false), Boolean, 10000).catch(() => false);
   const before = await ed();
-  info('TOOLS section before Load Tools is clicked', { toolsListed: WIKI_TOOLS.filter(w => before.includes(w)), emptyHint: /No tools to display/i.test(before) });
+  info('TOOLS section before Load Tools is clicked', { toolsListed: toolsIn(before), emptyHint: /No tools to display/i.test(before) });
   await shot('12-form', loc('editor'));
   await expect('Load Tools is enabled once the URL is filled', ltOn, String(ltOn), { defect: 'D5' });
   if (ltOn) {
     await lt.click();                                        // the user clicks Load Tools to fetch the MCP's tools
     info('Load Tools clicked', ((await lt.innerText().catch(() => '')) || '').trim());   // "Loading..." while it runs
-    await poll(ed, t => WIKI_TOOLS.some(w => t.includes(w)), 45000).catch(() => {});
+    await poll(ed, t => toolsIn(t).length > 0, 45000).catch(() => {});
   }
   const et = await ed();
   await shot('12-tools', loc('editor'));
-  await expect('after the Load Tools click the form lists the MCP\'s tools', WIKI_TOOLS.some(w => et.includes(w)), et.slice(Math.max(0, et.indexOf('TOOLS')), et.indexOf('TOOLS') + 200), { defect: 'D5' });
+  await expect('after the Load Tools click the form lists the MCP\'s tools', toolsIn(et).length > 0, et.slice(Math.max(0, et.indexOf('TOOLS')), et.indexOf('TOOLS') + 200), { defect: 'D5' });
   await btn('Create', loc('editor')).click();
   await poll(() => loc('editor').isVisible().catch(() => false), v => !v, 30000).catch(() => {});
   await wait(2500);
@@ -461,10 +466,10 @@ await step(12, 'Create an MCP on the spot: + → MCPs → Create MCP (Remote), f
   await popup.getByText(N.wiki2, { exact: true }).first().click().catch(() => {});
   const tl = loc('slashTools', N.wiki2);
   await tl.waitFor({ timeout: 15000 }).catch(() => {});
-  await poll(() => tl.innerText().catch(() => ''), t => WIKI_TOOLS.some(w => t.includes(w)), 20000).catch(() => {});
+  await poll(() => tl.innerText().catch(() => ''), t => toolsIn(t).length > 0, 20000).catch(() => {});
   const toolTxt = ((await tl.innerText().catch(() => '')) || '').replace(/\s+/g, ' ');
   await shot('12-mcp-tools');
-  const found = WIKI_TOOLS.filter(t => toolTxt.includes(t));
+  const found = toolsIn(toolTxt);
   await expect('/ lists the tools of the MCP created in the chat', found.length >= 1, `${found.join(', ') || 'none'} · "${toolTxt.slice(0, 250)}"`, { defect: 'D5' });
   await box.fill(''); await page.keyboard.press('Escape');
 });

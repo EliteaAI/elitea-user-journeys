@@ -226,7 +226,7 @@
   {
    "step": "12",
    "name": "after the Load Tools click the form lists the MCP\\'s tools",
-   "cond": "WIKI_TOOLS.some(w => et.includes(w))",
+   "cond": "toolsIn(et).length > 0",
    "defect": "D5"
   },
   {
