@@ -9,7 +9,7 @@ spec: "specs/chat/journeys/UJ-CHAT-023-skill-in-chat-modes.js"
 old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
-tms_cases: ""
+tms_cases: "ELITEA-4629, 4630, 2607, 4155, 5272"
 written: "2026-12-09 marara-h"
 report: "reports/chat/2026-12-09-marara-h.md"
 ---
@@ -20,6 +20,10 @@ Priority **1** · old app **WORKS**
 
 | | |
 |---|---|
+| Goal | Add a skill to a chat and get its answer, with Orchestrator and To completion on or off: pick a project skill with `~` or name it, in a model chat and in an agent chat that has the skill, across Orchestrator on/off and To completion on/off |
+| Old app path | `~` MENTION SKILL list, skill named in plain words, agent intent, + → Skills |
+| Old TMS / auto cases | ELITEA-4629, 4630, 2607, 4155, 5272 |
+| NG app equivalent | `~` SKILL list, Orchestrator chip (`chat-orchestrator-toggle`), To completion chip (`chat-run-to-completion`) |
 | Spec | [`UJ-CHAT-023-skill-in-chat-modes.js`](../../specs/chat/journeys/UJ-CHAT-023-skill-in-chat-modes.js) · `./run.sh UJ-CHAT-023` from `specs/chat/` |
 | Evidence (latest run) | [UJ-CHAT-023 evidence](../../evidence/chat/UJ-CHAT-023.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/chat.md) |

@@ -9,7 +9,7 @@ spec: "specs/chat/journeys/UJ-CHAT-016-toolkit-health-in-chat.js"
 old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
-tms_cases: ""
+tms_cases: "ELITEA-0385, 0461, 0465, 0466, 0469, 0470, 0381, 0382"
 written: "2026-12-09 marara-h"
 report: "reports/chat/2026-12-09-marara-h.md"
 ---
@@ -20,6 +20,10 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|
+| Goal | Add a toolkit to a chat, and fix it when it breaks: add an older and a newer toolkit from + → Toolkits, call one with `/toolkit/tool`; a toolkit with a broken credential is marked with the reason and "Check the toolkit", the fix clears it; a failed Regenerate says it failed and keeps the answer |
+| Old app path | chat + → Toolkits, `/` mention, Participants panel ⚠ + Check the toolkit, Regenerate |
+| Old TMS / auto cases | ELITEA-0385, 0461, 0465, 0466, 0469, 0470, 0381, 0382 |
+| NG app equivalent | + → Toolkits submenu, `/` popup, Conversation › Toolkits panel, answer Regenerate |
 | Spec | [`UJ-CHAT-016-toolkit-health-in-chat.js`](../../specs/chat/journeys/UJ-CHAT-016-toolkit-health-in-chat.js) · `./run.sh UJ-CHAT-016` from `specs/chat/` |
 | Evidence (latest run) | [UJ-CHAT-016 evidence](../../evidence/chat/UJ-CHAT-016.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/chat.md) |
