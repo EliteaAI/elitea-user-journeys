@@ -28,6 +28,8 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-PIPELINE-004 evidence](../../evidence/pipeline/UJ-PIPELINE-004.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
+Re-run 2026-12-18: run `12180017` PASS (NG, a private project). Dev walk 2026-12-17/18 on QA5-J4-R-dev-hitl (206): paused bar + Run details chip, no Stop; Approve/Edit/Reject markers as before. Other TMS cases: `specs/ctrl-j4-runtime.js`, `ctrl-j4-editor.js`, `ctrl-j4-swarm.js` (KNOWN: #3544/#3894, #2020, #3790). Table: work/J4/table.md. Fixtures: NG pipeline QA5-pj4-hitl-12180017 (id 721).
+Env note: NG run in the QA user's **Private project (id 20)** on demo.elitea.ai, because the account gets 403 on a private project. Model: Claude Haiku 5.5.
 Old-app quirk: the first message sent from the test panel showed no chat text (the HITL card only appeared after I reloaded the page and sent again). Seen once, not isolated.
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
@@ -38,6 +40,8 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 3 | Click Approve | `(Approved)` runs, `…-APPROVE` ([j4-4-approve.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j4-4-approve.png)) | reply carries `…-APPROVE` only | [j4-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-3.png), `j4-3-reply.png` |
 | 4 | New run, click Edit, type feedback, Submit Edit | `(Edited)` runs, `…-EDIT` + typed text ([j4-5-edit.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j4-5-edit.png)) | reply carries `…-EDIT` and the typed text | [j4-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4.png), `j4-4-reply.png` |
 | 5 | New run, click Reject | `(Rejected)` runs, `…-REJECT` ([j4-6-reject.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j4-6-reject.png)) | reply carries `…-REJECT` only | [j4-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5.png), `j4-5-reply.png` |
+
+Control run for J4: not needed, no failure to explain. Two earlier NG runs FAILed with no product result (see REPORT §Corrected along the way).
 
 #### J4 — TMS cases checked (dev = source of truth)
 20 cases run in this round: 16 same, 3 differ, 1 blocked by an existing issue.
@@ -55,7 +59,7 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 1347 | F-String user message interpolates state | WORKS | SAME | `Review: Test document`, no raw braces | none |
 | 1348 | Fixed user message shown verbatim | WORKS | SAME | fixed message verbatim | none |
 | 1357 | Two HITL nodes in one run | WORKS | SAME | two HITL pauses in sequence, fresh buttons | none |
-| 1360 | Run chip in progress and Stop during a pause | WORKS | DIFFERS | Dev: "Run N details" chip + paused bar. NG: only "Needs your input", no In progress, no Stop | [#3544](https://github.com/elitea-ng/elitea-platform/issues/3544) |
+| 1360 | Run chip in progress and Stop during a pause | WORKS | DIFFERS | Dev: "Run N details" chip + paused bar. NG: only "Needs your input", no In progress, no Stop | No run details while HITL is paused |
 | 1340/1358 card (canvas handles) | Card handles on the canvas | WORKS (Approve/Edit/Reject handles on card) | DIFFERS | NG card shows only name/type at default zoom | none (see notes) |
 | 1349 | User message type dropdown options | WORKS | SAME | type options F-String/Variable/Fixed | none |
 | 1344 | Input clears when type changes from F-String | WORKS | SAME | old text gone after type switch (NG run; dev only type list read) | none |
@@ -63,11 +67,18 @@ Old-app quirk: the first message sent from the test panel showed no chat text (t
 | 1362 | Field tooltips on the HITL panel | WORKS | DIFFERS | NG 1 ⓘ icon, dev 9 | none (see notes) |
 | 1351 | End node absent from the Edit route menu | WORKS | SAME | Edit route has no END, Approve route has END | none |
 | 1350 | Edit state key stores reviewer feedback | WORKS | SAME | edit state key stored; Edit run in first pass | none |
-| 1363–1367 | Swarm Mode + HITL | pause + 3 buttons WORK through Swarm agent; branch after Approve inconclusive (model called transfer_to_main_agent) | BLOCKED | NG Swarm agent chat fails: "This agent turn requires the current execution path" before any pause | [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020) (open) |
+| 1363–1367 | Swarm Mode + HITL | pause + 3 buttons WORK through Swarm agent; branch after Approve inconclusive (model called transfer_to_main_agent) | BLOCKED | NG Swarm agent chat fails: "This agent turn requires the current execution path" before any pause | existing #2020 |
 
 #### J4 — Extra features in NG and notes (not defects)
 - Add Node menu also offers Aggregate, Map, Parallel and SplitOut (old app: Agent, MCP, Code, Printer, Decision, Router, Human-in-the-loop, State modifier, LLM, Toolkit).
 - A paused HITL run survives a browser refresh and Approve still resumes it (old app: the test panel is empty after refresh).
 - A "Goal / Done when" strip sits above the HITL card in the chat.
 - The HITL node panel has one info (i) tooltip in NG and nine on dev (Trigger, Input, User message, Type, Approve, Edit, Edit state key, Reject). Minor, not filed.
-- Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue [#2020](https://github.com/elitea-ng/elitea-platform/issues/2020).
+- Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue #2020.
+
+#### J4 fixtures
+| Fixture | Kind | Marker | Id |
+|---|---|---|---|
+| `QA5-pj4-hitl-12091949` (NG, a private project, last run) | pipeline | `Ref: QA5-12091949-APPROVE/-EDIT/-REJECT` | 10 |
+| `QA5-pj4-hitl-12091942` (NG, a private project, failed run 1, left in place) | pipeline | — | 8 |
+| `QA5-pj4-old-hitl-12091951` (dev, the QA's own project) | pipeline | `Ref: QA5-12091951-APPROVE/-EDIT/-REJECT` | 54 |

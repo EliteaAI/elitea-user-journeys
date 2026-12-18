@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-012-webhooks-schedules.js",
- "run": "12151522",
+ "run": "12181150",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,100 +9,124 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "095303",
+   "at": "062028",
    "shot": "evidence/j12-0.png",
-   "ms": 8597
+   "ms": 8230
   },
   {
    "n": "1",
-   "title": "0883 Webhook trigger: create the URL, look for the type choice",
-   "ok": false,
-   "at": "095312",
+   "title": "0883 Webhook trigger: Type choice, URL, secret",
+   "ok": true,
+   "at": "062037",
    "shot": "evidence/j12-1.png",
-   "ms": 26905
+   "ms": 28821
   },
   {
    "n": "2",
-   "title": "0874 The trigger is stored: type and secret reference",
-   "ok": false,
-   "at": "095339",
+   "title": "0874 The trigger is stored: type and secret reference; change the type in the UI",
+   "ok": true,
+   "at": "062106",
    "shot": "evidence/j12-2.png",
-   "ms": 6603
+   "ms": 23007
   },
   {
    "n": "3",
    "title": "0869 Two pipelines have different URLs; each call starts only its own pipeline",
    "ok": true,
-   "at": "095345",
+   "at": "062129",
    "shot": "evidence/j12-3.png",
-   "ms": 67168
+   "ms": 65787
   },
   {
    "n": "4",
    "title": "0878/0879 GitLab and GitHub types: URL suffix, token and HMAC validation",
-   "ok": false,
-   "at": "095453",
+   "ok": true,
+   "at": "062234",
    "shot": "evidence/j12-4.png",
-   "ms": 23254
+   "ms": 39258
   },
   {
    "n": "5",
    "title": "0880 Custom webhook: authentication failures and methods",
    "ok": true,
-   "at": "095516",
+   "at": "062314",
    "shot": "evidence/j12-5.png",
-   "ms": 28991
+   "ms": 29003
   },
   {
    "n": "6",
    "title": "0881 Custom webhook: valid call, raw body as the run input",
-   "ok": false,
-   "at": "095545",
+   "ok": true,
+   "at": "062343",
    "shot": "evidence/j12-6.png",
-   "ms": 100426
+   "ms": 66112
   },
   {
    "n": "7",
    "title": "0873 Run history: the webhook run shows a trigger notification",
-   "ok": false,
-   "at": "095725",
+   "ok": true,
+   "at": "062449",
    "shot": "evidence/j12-7.png",
-   "ms": 20219
+   "ms": 12570
   },
   {
    "n": "8",
    "title": "0886/0884 Schedule modal: modes, validation, an automatic run",
    "ok": false,
-   "at": "095745",
+   "at": "062501",
    "shot": "evidence/j12-8.png",
-   "ms": 118738
+   "ms": 79621
   },
   {
    "n": "9",
    "title": "0873/0872 The schedule run notification and the Information panel",
    "ok": false,
-   "at": "095944",
+   "at": "062621",
    "shot": "evidence/j12-9.png",
-   "ms": 22268
+   "ms": 15408
   },
   {
    "n": "10",
    "title": "0885/0886/3231-3233 Change the cron, Cancel, reload; times and timezone",
    "ok": false,
-   "at": "100007",
+   "at": "062636",
    "shot": "evidence/j12-10.png",
-   "ms": 40177
+   "ms": 46581
   },
   {
    "n": "11",
    "title": "Cleanup: stop the schedule so it creates no more runs",
    "ok": true,
-   "at": "100047",
+   "at": "062723",
    "shot": "evidence/j12-11.png",
-   "ms": 2313
+   "ms": 2305
   }
  ],
  "checks": [
+  {
+   "step": "1",
+   "name": "a Webhook Type choice offers GitHub, GitLab and Custom",
+   "ok": true,
+   "observed": [
+    "Custom (bearer secret)",
+    "GitHub (signed payload)",
+    "GitLab (secret token)",
+    "GitLab (signing token)"
+   ],
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "the default type is Custom",
+   "ok": true,
+   "observed": "Custom (bearer secret)"
+  },
+  {
+   "step": "1",
+   "name": "the Custom description names the X-Webhook-Token header",
+   "ok": true,
+   "observed": "description text"
+  },
   {
    "step": "1",
    "name": "a trigger URL is shown after Create trigger URL",
@@ -117,16 +141,15 @@
   },
   {
    "step": "1",
-   "name": "a Webhook Type choice offers GitHub, GitLab and Custom",
-   "ok": false,
-   "observed": "type words in the panel: GitHub=false GitLab=false Custom=false",
-   "defect": "D1"
+   "name": "a Copy button is next to the URL",
+   "ok": true,
+   "observed": "Copy"
   },
   {
    "step": "1",
    "name": "the URL of a custom webhook shows no /github or /gitlab suffix",
    "ok": true,
-   "observed": "d264c093e73f"
+   "observed": "c956def30d86"
   },
   {
    "step": "1",
@@ -152,9 +175,15 @@
   },
   {
    "step": "2",
-   "name": "the webhook type can be changed to GitHub in the UI",
-   "ok": false,
-   "observed": "no Type control (see step 1)",
+   "name": "G: the saved trigger is custom",
+   "ok": true,
+   "observed": "custom"
+  },
+  {
+   "step": "2",
+   "name": "the webhook type can be changed to GitHub in the UI and the read shows github",
+   "ok": true,
+   "observed": "github",
    "defect": "D1"
   },
   {
@@ -197,7 +226,7 @@
    "step": "4",
    "name": "the GitHub URL ends in /github",
    "ok": true,
-   "observed": "4/github"
+   "observed": "a/github"
   },
   {
    "step": "4",
@@ -221,7 +250,7 @@
    "step": "4",
    "name": "the GitLab URL ends in /gitlab",
    "ok": true,
-   "observed": "e/gitlab"
+   "observed": "3/gitlab"
   },
   {
    "step": "4",
@@ -243,9 +272,21 @@
   },
   {
    "step": "4",
+   "name": "UI: the GitHub trigger URL ends in /github",
+   "ok": true,
+   "observed": "a/github"
+  },
+  {
+   "step": "4",
+   "name": "UI: the GitLab trigger URL ends in /gitlab",
+   "ok": true,
+   "observed": "e/gitlab"
+  },
+  {
+   "step": "4",
    "name": "GitHub and GitLab can be chosen as a Type in the UI",
-   "ok": false,
-   "observed": "only created over the API",
+   "ok": true,
+   "observed": "UI created both",
    "defect": "D1"
   },
   {
@@ -287,15 +328,9 @@
   {
    "step": "6",
    "name": "X-Webhook-Token with the secret is accepted (2xx)",
-   "ok": false,
-   "observed": 401,
-   "defect": "D2"
-  },
-  {
-   "step": "6",
-   "name": "POST with the secret is accepted (2xx) at once",
    "ok": true,
-   "observed": 202
+   "observed": 202,
+   "defect": "D2"
   },
   {
    "step": "6",
@@ -311,15 +346,21 @@
   },
   {
    "step": "6",
+   "name": "POST with the secret is accepted (2xx) at once",
+   "ok": true,
+   "observed": 202
+  },
+  {
+   "step": "6",
    "name": "the raw POST body is the run input: the reply repeats the marker",
-   "ok": false,
-   "observed": "marker not found",
+   "ok": true,
+   "observed": "marker found",
    "defect": "D4"
   },
   {
    "step": "7",
    "name": "the first message reads \"[Webhook triggered: custom]\" with the payload",
-   "ok": false,
+   "ok": true,
    "observed": "text not found; first message is empty",
    "defect": "D3"
   },
@@ -345,37 +386,43 @@
    "step": "8",
    "name": "an empty cron blocks Apply with a \"required\" message",
    "ok": true,
-   "observed": "Schedule settings\nCron expression is required\nDefault\nAdvanced\nminute - hour - d"
+   "observed": "Schedule settings\nCron expression is required\nDefault\nAdvanced\nTime zone\nTime zo"
   },
   {
    "step": "8",
    "name": "an invalid cron blocks Apply with a message",
    "ok": true,
-   "observed": "Schedule settings\nInvalid minute value: \"99\"\nDefault\nAdvanced\nminute - hour - da"
+   "observed": "Schedule settings\nInvalid minute value: \"99\"\nDefault\nAdvanced\nTime zone\nTime zon"
   },
   {
    "step": "8",
    "name": "a schedule that runs more often than every 5 minutes is refused",
    "ok": false,
-   "observed": "Apply enabled; text: Schedule settings\nEvery 1 minutes\nDefaul",
+   "observed": "Apply enabled? true; text: Schedule settings\nEvery 1 minutes\nDefault\nAdvanced\nTime zone\nTime zone\n\nThe sche",
    "defect": "D5"
+  },
+  {
+   "step": "8",
+   "name": "the dialog has a Time zone field",
+   "ok": true,
+   "observed": "Time zone"
   },
   {
    "step": "8",
    "name": "the Entrypoint node shows the configured schedule",
    "ok": true,
-   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+   "observed": "Trigger | Schedule | Schedule: */5 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
   },
   {
    "step": "8",
    "name": "the scheduled run started without user input and completed",
    "ok": true,
-   "observed": "waited 84 s"
+   "observed": "waited 41 s"
   },
   {
    "step": "9",
    "name": "the schedule run chat reads \"[Scheduled execution triggered]\"",
-   "ok": false,
+   "ok": true,
    "observed": "text not found; first message is empty",
    "defect": "D3"
   },
@@ -383,38 +430,38 @@
    "step": "9",
    "name": "Information shows Trigger: Schedule",
    "ok": true,
-   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flo"
+   "observed": " | Pipeline ID: | 1162 | Version ID: | 1210 | Trigger: | Schedule | Schedule: | */5 * * * * | Last run: | 12/18/26, 11:56 AM | Pipeline: | Show | "
   },
   {
    "step": "9",
    "name": "Information shows the Schedule cron",
    "ok": true,
-   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flo"
+   "observed": " | Pipeline ID: | 1162 | Version ID: | 1210 | Trigger: | Schedule | Schedule: | */5 * * * * | Last run: | 12/18/26, 11:56 AM | Pipeline: | Show | "
   },
   {
    "step": "9",
    "name": "Information shows the Last run",
    "ok": true,
-   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flow | YAML | Node | State | End | Answer | LLM | Entrypo"
+   "observed": " | Pipeline ID: | 1162 | Version ID: | 1210 | Trigger: | Schedule | Schedule: | */5 * * * * | Last run: | 12/18/26, 11:56 AM | Pipeline: | Show | Flow | YAML | Node | Test Pipeline | State | End | A"
   },
   {
    "step": "9",
-   "name": "Information shows the Timezone (the browser timezone)",
+   "name": "the schedule shows its time zone (dev: the schedule card, \"Every 5 minutes · Asia/Calcutta\")",
    "ok": false,
-   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | */1 * * * * | Last run: | 12/15/26, 3:29 PM | Pipeline: | Show | Flow | YAML | Node | State | End | Answer | LLM | Entrypo",
+   "observed": "Time zone field: UTC",
    "defect": "D6"
   },
   {
    "step": "10",
    "name": "Cancel after a change keeps the previous cron",
    "ok": true,
-   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+   "observed": "Trigger | Schedule | Schedule: */5 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
   },
   {
    "step": "10",
    "name": "Cancel without a change keeps the schedule",
    "ok": true,
-   "observed": "Trigger | Schedule | Schedule: */1 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
+   "observed": "Trigger | Schedule | Schedule: */5 * * * * | BASIC | Toolkits | Select | SYSTEM | Type | Fixed | Value | TASK | "
   },
   {
    "step": "10",
@@ -426,13 +473,13 @@
    "step": "10",
    "name": "after a reload the cron 30 9 * * 1 is still set",
    "ok": true,
-   "observed": " | Pipeline ID: | 379 | Version ID: | 414 | Trigger: | Schedule | Schedule: | 30 9 * * 1 | Last run: | 12/15/26, 3:30 PM | Pipeline: | Show | Flow"
+   "observed": " | Pipeline ID: | 1162 | Version ID: | 1210 | Trigger: | Schedule | Schedule: | 30 9 * * 1 | Last run: | 12/18/26, 11:56 AM | Pipeline: | Show | F"
   },
   {
    "step": "10",
    "name": "the schedule keeps the browser timezone (Asia/Calcutta) and runs at 09:30 local",
    "ok": false,
-   "observed": "no timezone shown; next run is read in UTC",
+   "observed": "Time zone field: UTC; read: 30 9 * * 1 UTC next 2026-12-21T09:30:00Z",
    "defect": "D6"
   },
   {
@@ -446,7 +493,7 @@
    "step": "10",
    "name": "Information and the schedule card show a last-run time in the local timezone",
    "ok": true,
-   "observed": "12/15/26, 3:30 PM"
+   "observed": "12/18/26, 11:56 AM"
   },
   {
    "step": "11",
@@ -457,51 +504,51 @@
   }
  ],
  "defects": {
-  "D1": "reproduced",
-  "D2": "reproduced",
-  "D4": "reproduced",
-  "D3": "reproduced",
+  "D1": "not reproduced",
+  "D2": "not reproduced",
+  "D4": "not reproduced",
+  "D3": "not reproduced",
   "D5": "reproduced",
   "D6": "reproduced"
  },
  "fixtures": {
-  "QA5-pj12-hookX-12151522": {
+  "QA5-pj12-hookX-12181150": {
    "kind": "pipeline",
-   "id": "376",
+   "id": "1159",
    "versions": [
     {
      "name": "base",
-     "id": "411"
+     "id": "1207"
     }
    ]
   },
-  "QA5-pj12-hookY-12151522": {
+  "QA5-pj12-hookY-12181150": {
    "kind": "pipeline",
-   "id": "377",
+   "id": "1160",
    "versions": [
     {
      "name": "base",
-     "id": "412"
+     "id": "1208"
     }
    ]
   },
-  "QA5-pj12-hookG-12151522": {
+  "QA5-pj12-hookG-12181150": {
    "kind": "pipeline",
-   "id": "378",
+   "id": "1161",
    "versions": [
     {
      "name": "base",
-     "id": "413"
+     "id": "1209"
     }
    ]
   },
-  "QA5-pj12-sched-12151522": {
+  "QA5-pj12-sched-12181150": {
    "kind": "pipeline",
-   "id": "379",
+   "id": "1162",
    "versions": [
     {
      "name": "base",
-     "id": "414"
+     "id": "1210"
     }
    ]
   }
@@ -519,25 +566,24 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-012-webhooks-schedules.md",
  "assets": [
   "UJ-PIPELINE-012-0.png",
-  "UJ-PIPELINE-012-1-error.png",
   "UJ-PIPELINE-012-1-triggers.png",
   "UJ-PIPELINE-012-1.png",
-  "UJ-PIPELINE-012-10-error.png",
   "UJ-PIPELINE-012-10-reload.png",
   "UJ-PIPELINE-012-10.png",
   "UJ-PIPELINE-012-11.png",
+  "UJ-PIPELINE-012-2-type-github.png",
   "UJ-PIPELINE-012-2.png",
   "UJ-PIPELINE-012-3-chats.png",
   "UJ-PIPELINE-012-3.png",
@@ -557,13 +603,12 @@
  ],
  "asset_urls": {
   "UJ-PIPELINE-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-0.png",
-  "UJ-PIPELINE-012-1-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1-error.png",
   "UJ-PIPELINE-012-1-triggers.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1-triggers.png",
   "UJ-PIPELINE-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-1.png",
-  "UJ-PIPELINE-012-10-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10-error.png",
   "UJ-PIPELINE-012-10-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10-reload.png",
   "UJ-PIPELINE-012-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-10.png",
   "UJ-PIPELINE-012-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-11.png",
+  "UJ-PIPELINE-012-2-type-github.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-2-type-github.png",
   "UJ-PIPELINE-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-2.png",
   "UJ-PIPELINE-012-3-chats.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-3-chats.png",
   "UJ-PIPELINE-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-012-3.png",

@@ -1,7 +1,7 @@
 // UJ-PIPELINE-016 — Use an agent inside a pipeline, and create agents and pipelines from chat · journey doc journeys/pipeline/UJ-PIPELINE-016-agent-node-regression.md · run: ./run.sh UJ-PIPELINE-016
 // SPEC j16-agent-node-regression — Agent node (NG side) and create/chat regression (UJ-PIPELINE-016)
 // Journey:  JOURNEYS.md J16 · feature pipelines · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj16 RUN_PID=<your private project> ./run.sh 16     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj16 RUN_PID=20 ./run.sh 16     (./envcheck.sh first: the browser session must be logged in)
 // Needs:    a Private project where the QA user can create agents and pipelines; model global.anthropic.claude-haiku-5-5 (project 1)
 // Fixtures: step 0 over the API, fresh() names QA5-J16-*: sub-agent, sub-pipeline, parent pipelines (nodes bound in the UI),
 //           a 4-tier chain T1..T4 with a shallow version of T1, three pipelines with broken Agent-node input_mapping.
@@ -11,7 +11,7 @@
 // Known:    D1 = #3550 (closed, reproduces) chat_history blocks Save · D2 = #3542 / #3541 (closed, reproduce) 4-tier agent not greyed
 //           with tooltip, picker lists only attached tools · D3 = #3789 Agent node has no Version field
 //           D4 = #3395 (closed, reproduces) agent/pipeline created from the chat does not become a participant
-//           D5 (minor difference, not raised as a bug) missing input_mapping: dev saves it and the run errors, NG blocks Save
+//           D5 (user-call row 46, QA: dropped, not a bug) missing input_mapping: dev saves it and the run errors, NG blocks Save
 // Evidence: evidence/j16-<VERDICT>.webm · evidence/j16-<step>.png · evidence/j16.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = plan cases, every expect() reads the UI; a known defect is asserted
@@ -82,16 +82,18 @@ async function openParent(p) { await noBU(); await openApp(`pipelines/all/${p.id
 async function openNodePicker(nodeId) {
   await page.keyboard.press('Escape'); await wait(400);
   await page.locator(`.react-flow__node[data-id="${nodeId}"]`).click({ force: true }); await wait(1200);
-  await page.getByTestId('pipeline-agent-node-picker').click({ force: true }); await wait(3500);
+  await page.getByTestId('pipeline-agent-node-picker').click({ force: true }); await wait(2500);
+  await page.getByTestId('pipeline-agent-node-picker-menu-search').locator('input').or(page.getByTestId('pipeline-agent-node-picker-menu-search')).first().fill(RUN).catch(() => {}); await wait(2500);   // rerun 1218: >40 rows, filter by run id
   return menu().innerText().catch(() => '');
 }
 // Attach under TOOLS: "+ Agent" / "+ Pipeline" → pick by name (attaching saves at once). Returns the alerts that showed up.
-async function attach(kind, name) {
-  await page.keyboard.press('Escape'); await wait(400);
-  await page.getByRole('button', { name: kind, exact: true }).first().click(); await wait(1500);
-  await page.locator('.MuiPopover-paper, [role="menu"], [role="listbox"]').last().getByText(name, { exact: true }).first().click(); await wait(2500);
-  await page.keyboard.press('Escape'); await wait(500);
+async function attach(kind, name) {   // rerun 1218: NG 7.14 has no "+ Agent"/"+ Pipeline" under TOOLS (#3541 fixed: the node picker lists every project agent); nothing to attach
   return alerts();
+}
+// rerun 1218 (run 3): NG 7.14 Agent node Version select starts at "None"; a node without a version refuses at run (INVALID_INPUT). Pick `base` like a user must.
+async function pickVersion(v = 'base') {
+  const sel = page.getByText('None', { exact: true }).first();
+  if (await sel.count()) { await sel.click(); await wait(800); await page.getByRole('option', { name: v, exact: true }).first().click().catch(() => {}); await wait(800); }
 }
 async function runInChat(pl, text) {
   await noBU();
@@ -153,7 +155,7 @@ await sstep(1, 'ELITEA-0805: the Agent node delegates to a sub-pipeline and the 
   await attach('Pipeline', names.pipe);
   const m = await openNodePicker('AskAgent');
   await expect('the node picker lists the sub-pipeline', m.includes(names.pipe), m);
-  await menu().getByText(names.pipe, { exact: true }).first().click(); await wait(1200);
+  await menu().getByText(names.pipe, { exact: true }).first().click(); await wait(1200); await pickVersion();
   await saveBtn().click({ timeout: 8000 }).catch(() => {}); await wait(2500);
   let t; try { t = await runInChat(parentA, `say hello code ${CODE}`); } catch (e) { throw new Error('runInChat: ' + String(e.message).split('\n')[0]); }
   await shot('1-reply', await lastMessage());
@@ -177,6 +179,18 @@ await sstep(3, 'ELITEA-0823: missing input_mapping fields: saved, and the run sh
     await shot(`3-${k}-editor`);
     await expect(`D5: variant ${k.toUpperCase()} can be saved (dev saves it)`, await saveBtn().isEnabled().catch(() => false), 'save', { defect: 'D5' });
   }
+  // rerun 1218 spec fix: an API-built pipeline has no tool binding ("execution input is invalid"); bind the sub-agent in the UI like the manual run did
+  await openParent(b);
+  await attach('Agent', names.agent);
+  await page.keyboard.press('Escape'); await wait(300);
+  await cardOf('AskAgent').click({ force: true }); await wait(1200);
+  const clr = page.getByTestId('pipeline-agent-node-picker-clear'); if (await clr.count()) { await clr.first().click({ force: true }); await wait(1000); }   // rerun 1218 run 4: YAML already names this agent, so re-picking it is a no-op and never creates the tool binding: clear first
+  const mb = await openNodePicker('AskAgent');
+  const rowB = menu().getByText(names.agent, { exact: true }).first();
+  if (await rowB.count()) { await rowB.click(); await wait(1200); await pickVersion(); }
+  { const tv = page.getByRole('textbox', { name: /^Value/ }).first(); if (await tv.count()) { await tv.fill('Reply to this request: {input}'); await wait(600); } }   // run 5: clearing the node empties TASK; variant B = task only, so refill it
+  info('variant B picker', mb.slice(0, 200));
+  await saveBtn().click({ timeout: 8000 }).catch(() => {}); await wait(2500);
   const tb = await runInChat(b, `say hello code ${CODE}`);
   await shot('3-b-reply', await lastMessage());
   await expect('variant B (task only) runs and answers like dev', /Ref: QA5-/.test(tb), tb.slice(-250));
@@ -191,7 +205,7 @@ await sstep(4, 'ELITEA-4830: a 4-tier agent is disabled with the nesting tooltip
   if (await row.count()) { await row.hover(); await wait(900); tip = await page.getByRole('tooltip').allInnerTexts().catch(() => []); }
   await shot('4-picker', menu());
   await expect('D2: T1 (4 tiers) is greyed with the exact nesting tooltip', tip.join(' ').includes(NEST(names.tT1)), { listed: m.includes(names.tT1), tooltip: tip }, { defect: 'D2' });
-  await menu().getByText(names.tT3, { exact: true }).first().click(); await wait(1200);
+  await menu().getByText(names.tT3, { exact: true }).first().click(); await wait(1200); await pickVersion();
   await saveBtn().click().catch(() => {}); await wait(2500);
   const al = (await alerts()).join(' ');
   await expect('the 3-tier agent T3 saves with no nesting refusal', !/nested more than/i.test(al), al);
@@ -232,12 +246,12 @@ await sstep(6, 'ELITEA-0925: create an agent and edit it, regression after the p
   await page.getByTestId('agent-description-input').fill('QA5 0925');
   await shot('6-form');
   await page.getByTestId('agent-save-button').click(); await wait(3000);
-  await expect('the agent is created and opens', (await page.locator('body').innerText()).includes(nm), nm);
+  await expect('the agent is created and opens', (await page.getByTestId('agent-name-input').inputValue().catch(() => '')) === nm, nm);
   await expect('Toolkit and MCP buttons are enabled', await page.getByRole('button', { name: /^Toolkit/ }).first().isEnabled().catch(() => false), 'toolkit');
   await page.getByTestId('agent-description-input').fill('QA5 0925 edited');
   await page.getByTestId('agent-save-button').click(); await wait(2500);
   await shot('6-edited');
-  await expect('the edit is saved (description persists after reload)', (await (async () => { await page.reload(); await wait(2500); return page.getByTestId('agent-description-input').inputValue(); })()) === 'QA5 0925 edited', 'description');
+  await expect('the edit is saved (description persists after reload)', (await (async () => { await page.reload(); await page.getByTestId('agent-description-input').waitFor({ timeout: 20000 }); await wait(3000); return page.getByTestId('agent-description-input').inputValue(); })()) === 'QA5 0925 edited', 'description');
 });
 
 await sstep(7, 'ELITEA-0927: create an agent from the chat and it joins the chat as a participant', async () => {

@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-010-export-import-fork.js",
- "run": "12151620",
+ "run": "12181049",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,57 +9,57 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "105031",
+   "at": "051904",
    "shot": "evidence/j10-0.png",
-   "ms": 12248
+   "ms": 12362
   },
   {
    "n": "1",
    "title": "ELITEA-2050 Export: a file downloads with the pipeline structure",
    "ok": false,
-   "at": "105043",
+   "at": "051916",
    "shot": "evidence/j10-1.png",
-   "ms": 17711
+   "ms": 17411
   },
   {
    "n": "2",
    "title": "ELITEA-0861 Import the exported file: nodes and connections come back",
    "ok": true,
-   "at": "105101",
+   "at": "051934",
    "shot": "evidence/j10-2.png",
-   "ms": 33999
+   "ms": 31514
   },
   {
    "n": "3",
    "title": "ELITEA-2012 Export, delete the original, import: new id, fields kept, it runs",
    "ok": true,
-   "at": "105135",
+   "at": "052005",
    "shot": "evidence/j10-3.png",
-   "ms": 63075
+   "ms": 51659
   },
   {
    "n": "4",
    "title": "ELITEA-0835 After import the layout of pipeline_settings is applied (no overlap)",
    "ok": false,
-   "at": "105238",
+   "at": "052057",
    "shot": "evidence/j10-4.png",
-   "ms": 57447
+   "ms": 66368
   },
   {
    "n": "5",
    "title": "ELITEA-2051 Fork into another project: a copy appears with attribution and a new id",
    "ok": true,
-   "at": "105335",
+   "at": "052203",
    "shot": "evidence/j10-5.png",
-   "ms": 49226
+   "ms": 48375
   },
   {
    "n": "6",
    "title": "ELITEA-0842 Export and import a pipeline with Agent nodes: the agents come along, once",
-   "ok": false,
-   "at": "105425",
+   "ok": true,
+   "at": "052251",
    "shot": "evidence/j10-6.png",
-   "ms": 225321
+   "ms": 70977
   }
  ],
  "checks": [
@@ -67,17 +67,17 @@
    "step": "1",
    "name": "a file download starts (a .pipeline.md file)",
    "ok": true,
-   "observed": "qa5-j10-multi-12151620.pipeline.md"
+   "observed": "qa5-j10-multi-12181049.pipeline.md"
   },
   {
    "step": "1",
    "name": "the file holds the name",
    "ok": true,
-   "observed": "---\nschema: elitea.agent/v1\nname: QA5-J10-multi-12151620\ndescription: 'QA5 J10 export fixture: router, llm, code, printe"
+   "observed": "---\nschema: elitea.agent/v1\nname: QA5-J10-multi-12181049\ndescription: 'QA5 J10 export fixture: router, llm, code, printe"
   },
   {
    "step": "1",
-   "name": "the file holds the nodes (router, llm, code, printer)",
+   "name": "the file holds the nodes (router, llm, printer)",
    "ok": true,
    "observed": "node types in file"
   },
@@ -99,7 +99,7 @@
    "name": "the import creates a second pipeline with the same name",
    "ok": true,
    "observed": [
-    "475"
+    "975"
    ]
   },
   {
@@ -149,7 +149,7 @@
    "name": "the imported pipeline exists once",
    "ok": true,
    "observed": [
-    "476"
+    "976"
    ]
   },
   {
@@ -157,8 +157,8 @@
    "name": "the imported pipeline has a new id",
    "ok": true,
    "observed": {
-    "original": "471",
-    "copy": "476"
+    "original": "971",
+    "copy": "976"
    }
   },
   {
@@ -166,7 +166,7 @@
    "name": "name and description are kept",
    "ok": true,
    "observed": [
-    "QA5-J10-rt-12151620",
+    "QA5-J10-rt-12181049",
     "QA5 J10 round trip description",
     "x",
     "on"
@@ -185,21 +185,28 @@
    "step": "3",
    "name": "the imported pipeline runs and answers with its marker",
    "ok": true,
-   "observed": "Ref: QA5-12151620-RT"
+   "observed": "Ref: QA5-12181049-RT"
   },
   {
    "step": "4",
    "name": "after a node drag and Save, the export file holds pipeline_settings with the node positions",
-   "ok": false,
-   "observed": "pipeline_settings: false",
+   "ok": true,
+   "observed": "pipeline_settings: true",
    "defect": "D1"
   },
   {
    "step": "4",
-   "name": "import of the file exported after a UI save",
+   "name": "the file exported after a UI save imports (no max_tokens refusal)",
+   "ok": false,
+   "observed": "Import Q AGENTS TO IMPORT QA5-J10-multi-12181049 QA5 J10 export fixture: router, llm, code, printer Agents 1 Toolkits 0 Skills 0 applications[0].versions[0].llm_settings.max_tokens: must be a non-negative number Field: applications[0].versions[0].llm_settings.max_tokens Cancel Import",
+   "defect": "D3"
+  },
+  {
+   "step": "4",
+   "name": "importing the file exported by dev shows no \"Not imported ... pipeline_settings\" warning",
    "ok": true,
-   "info": true,
-   "observed": "Import Q AGENTS TO IMPORT QA5-J10-multi-12151620 QA5 J10 export fixture: router, llm, code, printer Agents 1 Toolkits 0 Skills 0 applications[0].versions[0].llm_settings.max_tokens: must be a non-negative number Field: applications[0].versions[0].llm_settings.max_tokens Cancel Import"
+   "observed": "Import Q AGENTS TO IMPORT QA5-J10-multi QA5 J10 export fixture: router, llm, code, printer Agents 1 Toolkits 0 Skills 0 Cancel Import",
+   "defect": "D1"
   },
   {
    "step": "4",
@@ -207,11 +214,11 @@
    "ok": true,
    "observed": {
     "known": [
-     "475",
-     "470"
+     "975",
+     "970"
     ],
     "copies": [
-     "477"
+     "982"
     ]
    }
   },
@@ -229,7 +236,7 @@
     ],
     "edges": 6,
     "overlap": 0,
-    "rel": "Calc:271,91 END:0,267 Route:0,0 Say:0,94 Show:0,182"
+    "rel": "Calc:329,110 END:0,318 Route:0,0 Say:0,110 Show:0,214"
    }
   },
   {
@@ -246,14 +253,14 @@
     ],
     "edges": 6,
     "overlap": 0,
-    "rel": "Calc:271,91 END:0,267 Route:0,0 Say:0,94 Show:0,182"
+    "rel": "Calc:329,110 END:0,318 Route:0,0 Say:0,110 Show:0,214"
    }
   },
   {
    "step": "5",
    "name": "the Fork dialog opens with the project picker and the pipeline name",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-J10-multi-12151620\nType: pipeline\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nQA5-J10-multi-12181049\nType: pipeline\nCancel\nFork"
   },
   {
    "step": "5",
@@ -278,8 +285,8 @@
    "name": "the forked pipeline has a new id",
    "ok": true,
    "observed": {
-    "original": "470",
-    "fork": "67"
+    "original": "970",
+    "fork": "95"
    }
   },
   {
@@ -296,27 +303,27 @@
     ],
     "edges": 6,
     "overlap": 0,
-    "rel": "Calc:271,91 END:0,267 Route:0,0 Say:0,94 Show:0,182"
+    "rel": "Calc:0,162 END:0,0 Route:0,81 Say:0,323 Show:0,242"
    }
   },
   {
    "step": "6",
-   "name": "the export file names the pipeline",
+   "name": "the export is a ZIP that holds the pipeline file",
    "ok": true,
-   "observed": "---\nschema: elitea.agent/v1\nname: QA5-J10-nested-12151620\ndescription: QA5 J10 nested entities\nmodel"
+   "observed": "qa5-j10-nested-12181049.pipeline.zip"
   },
   {
    "step": "6",
-   "name": "the export carries both nested agents (nested_agents)",
-   "ok": false,
-   "observed": "---\nschema: elitea.agent/v1\nname: QA5-J10-nested-12151620\ndescription: QA5 J10 nested entities\nmodel: global.anthropic.claude-haiku-5-5\nreasoning_effort: auto\nagent_type: pipeline\nstep_limit: 25\nmemory:\n  enabled: true\n  recall:\n    max_entries: 12\n    max_tokens: 1500\n  write: auto_attended\nstate:\n",
+   "name": "the export carries both nested agents (one .agent.md each)",
+   "ok": true,
+   "observed": "qa5-j10-nested-12181049.pipeline.zip",
    "defect": "D2"
   },
   {
    "step": "6",
    "name": "the import dialog lists the two agents as nested entities that will be imported",
-   "ok": false,
-   "observed": "Import Q AGENTS TO IMPORT QA5-J10-nested-12151620 QA5 J10 nested entities Agents 1 Toolkits 0 Skills 0 Before you import Not imported (this file cannot carry them): QA5-J10-nested-12151620: QA5-J10-sub-12151620 (nested agent) QA5-J10-nested-12151620: QA5-J10-sub2-12151620 (nested agent) Cancel Import",
+   "ok": true,
+   "observed": "Import AGENTS TO IMPORT 3 agents Q QA5-J10-nested-12181049 Q QA5-J10-sub-12181049 Model: global.anthropic.claude-haiku-5-5 Q QA5-J10-sub2-12181049 Model: global.anthropic.claude-haiku-5-5 Agents 3 Toolkits 0 Skills 0 Cancel Import",
    "defect": "D2"
   },
   {
@@ -324,21 +331,21 @@
    "name": "the import creates one pipeline copy",
    "ok": true,
    "observed": [
-    "490"
+    "989"
    ]
   },
   {
    "step": "6",
    "name": "the imported pipeline has the agents attached under Tools",
-   "ok": false,
-   "observed": "TOOLS Toolkit MCP Agent Pipeline INTERNAL TOOLS Attachments",
+   "ok": true,
+   "observed": "TOOLS QA5-J10-sub-12181049 base Used by A1 QA5-J10-sub2-12181049 base Not used by any node INTERNAL TOOLS Attachments",
    "defect": "D2"
   },
   {
    "step": "6",
    "name": "the imported pipeline runs and the agent answers with its marker",
-   "ok": false,
-   "observed": "Elitea\nRequest refused\n\nThe execution input is invalid.\n\nDetails for support\n2 minutes ago",
+   "ok": true,
+   "observed": "Ref: QA5-12181049-AGENT",
    "defect": "D2"
   },
   {
@@ -347,17 +354,17 @@
    "ok": true,
    "info": true,
    "observed": [
-    482,
-    499,
-    501
+    959,
+    967,
+    970
    ]
   },
   {
    "step": "6",
-   "name": "importing the file twice leaves one copy of each agent (no duplicates)",
+   "name": "each import creates its own copies of the 2 agents, as on dev (original 2 + 2 per import = 6)",
    "ok": true,
    "observed": {
-    "agents": 2
+    "agents": 6
    }
   },
   {
@@ -369,77 +376,78 @@
  ],
  "defects": {
   "D1": "reproduced",
-  "D2": "reproduced"
+  "D3": "reproduced",
+  "D2": "not reproduced"
  },
  "fixtures": {
-  "QA5-J10-multi-12151620": {
+  "QA5-J10-multi-12181049": {
    "kind": "pipeline",
-   "id": "470",
+   "id": "970",
    "versions": [
     {
      "name": "base",
-     "id": "513"
+     "id": "1057"
     }
    ]
   },
-  "QA5-J10-rt-12151620": {
+  "QA5-J10-rt-12181049": {
    "kind": "pipeline",
-   "id": "471",
+   "id": "971",
    "versions": [
     {
      "name": "base",
-     "id": "514"
+     "id": "1058"
     }
    ]
   },
-  "QA5-J10-sub-12151620": {
+  "QA5-J10-sub-12181049": {
    "kind": "agent",
-   "id": "472",
+   "id": "972",
    "versions": [
     {
      "name": "base",
-     "id": "515"
+     "id": "1059"
     }
    ]
   },
-  "QA5-J10-sub2-12151620": {
+  "QA5-J10-sub2-12181049": {
    "kind": "agent",
-   "id": "473",
+   "id": "973",
    "versions": [
     {
      "name": "base",
-     "id": "516"
+     "id": "1060"
     }
    ]
   },
-  "QA5-J10-nested-12151620": {
+  "QA5-J10-nested-12181049": {
    "kind": "pipeline",
-   "id": "474",
+   "id": "974",
    "versions": [
     {
      "name": "base",
-     "id": "517"
+     "id": "1061"
     }
    ]
   },
-  "QA5-J10-multi-12151620#import": {
+  "QA5-J10-multi-12181049#import": {
    "kind": "pipeline",
-   "id": "475",
+   "id": "975",
    "versions": []
   },
-  "QA5-J10-rt-12151620#import": {
+  "QA5-J10-rt-12181049#import": {
    "kind": "pipeline",
-   "id": "476",
+   "id": "976",
    "versions": []
   },
-  "QA5-J10-multi-12151620#import2": {
+  "QA5-J10-multi-12181049#import2": {
    "kind": "pipeline",
-   "id": "477",
+   "id": "982",
    "versions": []
   },
-  "QA5-J10-nested-12151620#import": {
+  "QA5-J10-nested-12181049#import": {
    "kind": "pipeline",
-   "id": "490",
+   "id": "989",
    "versions": []
   }
  },
@@ -456,14 +464,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-010-export-import-fork.md",
  "assets": [
@@ -476,6 +484,7 @@
   "UJ-PIPELINE-010-3-imported-editor.png",
   "UJ-PIPELINE-010-3-run-reply.png",
   "UJ-PIPELINE-010-3.png",
+  "UJ-PIPELINE-010-4-import-dev-file.png",
   "UJ-PIPELINE-010-4-import-dialog.png",
   "UJ-PIPELINE-010-4-import-saved-file.png",
   "UJ-PIPELINE-010-4-imported-canvas.png",
@@ -502,6 +511,7 @@
   "UJ-PIPELINE-010-3-imported-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-3-imported-editor.png",
   "UJ-PIPELINE-010-3-run-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-3-run-reply.png",
   "UJ-PIPELINE-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-3.png",
+  "UJ-PIPELINE-010-4-import-dev-file.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-4-import-dev-file.png",
   "UJ-PIPELINE-010-4-import-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-4-import-dialog.png",
   "UJ-PIPELINE-010-4-import-saved-file.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-4-import-saved-file.png",
   "UJ-PIPELINE-010-4-imported-canvas.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-010-4-imported-canvas.png",

@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-015-dashboard-canvas-operations.js",
- "run": "12151612",
+ "run": "12181141",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,58 +9,115 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "104207",
+   "at": "061136",
    "shot": "evidence/j15-0.png",
-   "ms": 10286
+   "ms": 10213
   },
   {
    "n": "1",
    "title": "ELITEA-2023 / 0855: dashboard search",
    "ok": true,
-   "at": "104218",
+   "at": "061146",
    "shot": "evidence/j15-1.png",
-   "ms": 29922
+   "ms": 30601
   },
   {
    "n": "2",
    "title": "ELITEA-2024 / 0855: view toggle",
    "ok": true,
-   "at": "104248",
+   "at": "061217",
    "shot": "evidence/j15-2.png",
-   "ms": 13497
+   "ms": 13327
   },
   {
    "n": "3",
    "title": "ELITEA-2013: tags filter",
    "ok": true,
-   "at": "104301",
+   "at": "061230",
    "shot": "evidence/j15-3.png",
-   "ms": 18421
+   "ms": 18813
   },
   {
    "n": "4",
    "title": "ELITEA-2025: pin to top",
-   "ok": false,
-   "at": "104320",
+   "ok": true,
+   "at": "061249",
    "shot": "evidence/j15-4.png",
-   "ms": 20472
+   "ms": 20492
   },
   {
    "n": "5",
    "title": "ELITEA-2049: three-dot menu",
    "ok": false,
-   "at": "104340",
+   "at": "061310",
    "shot": "evidence/j15-5.png",
-   "ms": 49206
+   "ms": 20423
   },
   {
    "n": "6",
    "title": "ELITEA-2057: canvas control panel",
+   "ok": true,
+   "at": "061330",
+   "shot": "evidence/j15-6.png",
+   "ms": 40519
+  },
+  {
+   "n": "7",
+   "title": "ELITEA-2030: add node menu",
    "ok": false,
-   "at": "104429",
+   "at": "061411",
+   "shot": "evidence/j15-7.png",
+   "ms": 9708
+  },
+  {
+   "n": "8",
+   "title": "ELITEA-2061: node auto-increment naming",
+   "ok": false,
+   "at": "061420",
+   "shot": "evidence/j15-8.png",
+   "ms": 16184
+  },
+  {
+   "n": "9",
+   "title": "ELITEA-2060: delete via the panel footer",
+   "ok": true,
+   "at": "061436",
+   "shot": "evidence/j15-9.png",
+   "ms": 18971
+  },
+  {
+   "n": "10",
+   "title": "ELITEA-2018: delete a node (Mid_1 stands for the Code node, see rerun-notes) with the Delete key, save, reload",
+   "ok": true,
+   "at": "061455",
+   "shot": "evidence/j15-10.png",
+   "ms": 29928
+  },
+  {
+   "n": "11",
+   "title": "ELITEA-2031: create an edge by dragging handles",
+   "ok": true,
+   "at": "061525",
+   "shot": "evidence/j15-11.png",
+   "ms": 42324
+  },
+  {
+   "n": "12",
+   "title": "ELITEA-2032: delete an edge",
+   "ok": true,
+   "at": "061608",
+   "shot": "evidence/j15-12.png",
+   "ms": 28031
+  },
+  {
+   "n": "13",
+   "title": "ELITEA-4719 (steps 1-7): duplicate an MCP node",
+   "ok": false,
+   "at": "061636",
    "error": "locator.click: Timeout 30000ms exceeded.",
-   "shot": "evidence/j15-6-error.png",
-   "ms": 72135
+   "shot": "evidence/j15-13-error.png",
+   "ms": 154017,
+   "kind": "locator"
   }
  ],
  "checks": [
@@ -81,25 +138,25 @@
    "step": "1",
    "name": "searching the run stamp lists the 5 fixtures of this run",
    "ok": true,
-   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-edge-12181141, QA5-J15-canvas-12181141, QA5-J15-pin-12181141, QA5-J15-tag2-12181141, QA5-J15-tag1-12181141"
   },
   {
    "step": "1",
    "name": "the search shows only the matching pipelines (tag1, tag2), not canvas / edge / pin",
    "ok": true,
-   "observed": "QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-tag2-12181141, QA5-J15-tag1-12181141"
   },
   {
    "step": "1",
    "name": "a query with no match lists none of the fixtures and says so",
    "ok": true,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-j11-opts-12151608\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-j11-print-12151608\nFinished, unread\nSchedule: QA5-pj12-"
+   "observed": "P\nTP\nThota Bhargavi Patel\n, Account menu\nPipelines\nNothing found.\nCreate yours now!\nCreate pipeline\nList\nNew pipeline\nImport\nSort\nCreated\n​\nView\nFolders\nAll\nPinned\n0\nNo folders yet. Use + to create on"
   },
   {
    "step": "1",
    "name": "clearing the nonsense query restores the list (the fixtures are back)",
    "ok": true,
-   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-edge-12181141, QA5-J15-canvas-12181141, QA5-J15-pin-12181141, QA5-J15-tag2-12181141, QA5-J15-tag1-12181141"
   },
   {
    "step": "2",
@@ -129,76 +186,76 @@
    "step": "3",
    "name": "tag smoke: only tag1",
    "ok": true,
-   "observed": "QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-tag1-12181141"
   },
   {
    "step": "3",
    "name": "tag regression: tag1 and tag2",
    "ok": true,
-   "observed": "QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-tag2-12181141, QA5-J15-tag1-12181141"
   },
   {
    "step": "3",
    "name": "clearing the tag filter restores the list",
    "ok": true,
-   "observed": "QA5-J15-edge-12151612, QA5-J15-canvas-12151612, QA5-J15-pin-12151612, QA5-J15-tag2-12151612, QA5-J15-tag1-12151612"
+   "observed": "QA5-J15-edge-12181141, QA5-J15-canvas-12181141, QA5-J15-pin-12181141, QA5-J15-tag2-12181141, QA5-J15-tag1-12181141"
   },
   {
    "step": "4",
    "name": "precondition: the pin fixture is not first in the list",
    "ok": true,
-   "observed": "index 4"
+   "observed": "index 2"
   },
   {
    "step": "4",
    "name": "D3: the pinned pipeline moves to the top of the list",
-   "ok": false,
-   "observed": "index 4 -> 4",
+   "ok": true,
+   "observed": "index 2 -> 0",
    "defect": "D3"
   },
   {
    "step": "4",
    "name": "the card now offers Unpin",
    "ok": true,
-   "observed": "QA5-J15-pin-12151612"
+   "observed": "QA5-J15-pin-12181141"
   },
   {
    "step": "4",
    "name": "unpinned: the card is back at its original position",
    "ok": true,
-   "observed": "4 -> 4"
+   "observed": "2 -> 2"
   },
   {
    "step": "5",
    "name": "the menu offers Export, Fork and Share (link)",
-   "ok": false,
-   "observed": ""
+   "ok": true,
+   "observed": "VERSION / Share version link / Fork / ENTITY / Share pipeline link / Export / Delete"
   },
   {
    "step": "5",
    "name": "D7: the menu offers Pin to top and Run History (dev has both)",
    "ok": false,
-   "observed": "",
+   "observed": "VERSION / Share version link / Fork / ENTITY / Share pipeline link / Export / Delete",
    "defect": "D7"
   },
   {
    "step": "5",
    "name": "D7: the menu offers Set as default (dev has it)",
    "ok": false,
-   "observed": "",
+   "observed": "VERSION / Share version link / Fork / ENTITY / Share pipeline link / Export / Delete",
    "defect": "D7"
   },
   {
    "step": "5",
    "name": "Share copies the link: toast \"The link has been copied to the clipboard.\"",
-   "ok": false,
-   "observed": "false"
+   "ok": true,
+   "observed": "true"
   },
   {
    "step": "6",
    "name": "Zoom in enlarges and Zoom out shrinks the canvas",
    "ok": true,
-   "observed": "0.232558 -> 0.27907 -> 0.193798"
+   "observed": "0.618086 -> 0.741703 -> 0.515072"
   },
   {
    "step": "6",
@@ -210,19 +267,19 @@
    "step": "6",
    "name": "locked: a node cannot be dragged",
    "ok": true,
-   "observed": "0,-85 -> 0,-85"
+   "observed": "0,-226 -> 0,-226"
   },
   {
    "step": "6",
    "name": "locked: zoom still works",
    "ok": true,
-   "observed": "0.232558 -> 0.27907"
+   "observed": "0.618086 -> 0.741703"
   },
   {
    "step": "6",
    "name": "unlocked: the node can be dragged",
    "ok": true,
-   "observed": "0,-85 -> -203,-1877"
+   "observed": "0,-226 -> 0,-271"
   },
   {
    "step": "6",
@@ -232,9 +289,9 @@
   },
   {
    "step": "6",
-   "name": "re-picking top to bottom restores the dragged node",
-   "ok": false,
-   "observed": "0,-85 -> 0,-86"
+   "name": "re-picking top to bottom restores the dragged node (within 3 px)",
+   "ok": true,
+   "observed": "0,-226 -> 0,-226"
   },
   {
    "step": "6",
@@ -243,64 +300,209 @@
    "observed": "Hide minimap"
   },
   {
-   "step": "6",
+   "step": "7",
+   "name": "the menu \"Select node type\" offers Agent, MCP, Printer, Decision, Router, Human-in-the-loop, State modifier, LLM, Toolkit",
+   "ok": true,
+   "observed": "Select node type / Agent / Executes tasks using predefined goals, tools, and logic. / Aggregate / Groups and summarizes items into aggregated outputs. / DB / Runs parameterized SQL against a project-governed DB action rule. / Decision / Evaluates conditions and selects the next step. / HTTP Request / Calls a project-governed HTTP action rule with typed bindings. / Human-in-the-loop / Pauses flow for human input or approval. / LLM / Generates or processes text using a language model. / Map / Runs a worker step across each item in a collection. / MCP / Connects to external data or services via M"
+  },
+  {
+   "step": "7",
+   "name": "D8: the menu offers a Code node type (dev has it; NG demo has no code sandbox, #3880)",
+   "ok": false,
+   "observed": "Select node type / Agent / Executes tasks using predefined goals, tools, and logic. / Aggregate / Groups and summarizes items into aggregated outputs. / DB / Runs parameterized SQL against a project-governed DB action rule. / Decision / Evaluates conditions and selects the next step. / HTTP Request / Calls a project-governed HTTP action rule with typed bindings. / Human-in-the-loop / Pauses flow for human input or approval. / LLM / Generates or processes text using a language model. / Map / Runs a worker step across each item in a collection. / MCP / Connects to external data or services via M",
+   "defect": "D8"
+  },
+  {
+   "step": "7",
+   "name": "Escape closes the menu and adds no node",
+   "ok": true,
+   "observed": "4 -> 4"
+  },
+  {
+   "step": "8",
+   "name": "D2: the new LLM node is named \"LLM 2\" (per-type counter with a space, as on dev)",
+   "ok": false,
+   "observed": "End, LLM_1, Mid_1, Printer_1, LLM_2",
+   "defect": "D2"
+  },
+  {
+   "step": "8",
+   "name": "D2: the new Printer node is named \"Printer 2\" (space, not underscore; Code is not offered on this NG deployment)",
+   "ok": false,
+   "observed": "End, LLM_1, Mid_1, Printer_1, LLM_2, Printer_2",
+   "defect": "D2"
+  },
+  {
+   "step": "9",
+   "name": "a confirmation dialog names the node",
+   "ok": true,
+   "observed": "Delete node? Are you sure to delete this node Printer_2? Cancel Remove"
+  },
+  {
+   "step": "9",
+   "name": "the node is removed from the canvas",
+   "ok": true,
+   "observed": "End, LLM_1, Mid_1, Printer_1, LLM_2"
+  },
+  {
+   "step": "9",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "10",
+   "name": "the Delete key asks for confirmation naming Mid_1",
+   "ok": true,
+   "observed": "Delete node? Are you sure to delete the selected node Mid_1? Cancel Remove"
+  },
+  {
+   "step": "10",
+   "name": "Mid_1 is gone and its two edges with it",
+   "ok": true,
+   "observed": "End,LLM_1,Mid_1,Printer_1 -> End,LLM_1,Printer_1; edges 3 -> 1"
+  },
+  {
+   "step": "10",
+   "name": "after Save and reload Mid_1 stays deleted",
+   "ok": true,
+   "observed": "End, LLM_1, Printer_1"
+  },
+  {
+   "step": "10",
+   "name": "LLM_1 now continues to End",
+   "ok": true,
+   "observed": "Edge from LLM_1 to END | Edge from Printer_1 to END"
+  },
+  {
+   "step": "11",
+   "name": "start: LLM_1 has an edge to Mid_1",
+   "ok": true,
+   "observed": "Edge from LLM_1 to Mid_1 | Edge from Mid_1 to Printer_1 | Edge from Printer_1 to END"
+  },
+  {
+   "step": "11",
+   "name": "an edge Printer_2 -> LLM_1 appears",
+   "ok": true,
+   "observed": "Edge from LLM_1 to Mid_1 | Edge from Mid_1 to Printer_1 | Edge from Printer_1 to END | Edge from Printer_2 to LLM_1"
+  },
+  {
+   "step": "11",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "11",
+   "name": "the edge persists after Save and reload",
+   "ok": true,
+   "observed": "Edge from LLM_1 to Mid_1 | Edge from Mid_1 to Printer_1 | Edge from Printer_1 to END | Edge from Printer_2 to LLM_1"
+  },
+  {
+   "step": "12",
+   "name": "clicking the edge selects it",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "12",
+   "name": "a confirmation dialog opens",
+   "ok": true,
+   "observed": "Delete node? Are you sure to delete the selected edge ? Cancel Remove"
+  },
+  {
+   "step": "12",
+   "name": "the edge is removed, the nodes stay",
+   "ok": true,
+   "observed": "4 -> 3; End,LLM_1,Mid_1,Printer_1,Printer_2"
+  },
+  {
+   "step": "12",
+   "name": "Save becomes enabled",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "12",
+   "name": "after reload the deleted edge is gone",
+   "ok": true,
+   "observed": "Edge from LLM_1 to Mid_1 | Edge from Mid_1 to Printer_1 | Edge from Printer_1 to END | Edge from Printer_2 to END"
+  },
+  {
+   "step": "13",
+   "name": "D1: the MCP picker lists the project MCP toolkit without attaching it first (dev)",
+   "ok": false,
+   "observed": "",
+   "defect": "D1"
+  },
+  {
+   "step": "13",
+   "name": "an MCP node with tool hf_whoami exists",
+   "ok": true,
+   "observed": "End, LLM_1, Printer_1, MCP_1"
+  },
+  {
+   "step": "13",
    "name": "spec ran to the end (no exception)",
    "ok": false,
    "observed": "locator.click: Timeout 30000ms exceeded."
   }
  ],
  "defects": {
-  "D3": "reproduced",
-  "D7": "reproduced"
+  "D3": "not reproduced",
+  "D7": "reproduced",
+  "D8": "reproduced",
+  "D2": "reproduced",
+  "D1": "reproduced"
  },
  "fixtures": {
-  "QA5-J15-tag1-12151612": {
+  "QA5-J15-tag1-12181141": {
    "kind": "pipeline",
-   "id": "431",
+   "id": "1131",
    "versions": [
     {
      "name": "base",
-     "id": "472"
+     "id": "1187"
     }
    ]
   },
-  "QA5-J15-tag2-12151612": {
+  "QA5-J15-tag2-12181141": {
    "kind": "pipeline",
-   "id": "432",
+   "id": "1132",
    "versions": [
     {
      "name": "base",
-     "id": "473"
+     "id": "1188"
     }
    ]
   },
-  "QA5-J15-pin-12151612": {
+  "QA5-J15-pin-12181141": {
    "kind": "pipeline",
-   "id": "433",
+   "id": "1133",
    "versions": [
     {
      "name": "base",
-     "id": "474"
+     "id": "1189"
     }
    ]
   },
-  "QA5-J15-canvas-12151612": {
+  "QA5-J15-canvas-12181141": {
    "kind": "pipeline",
-   "id": "434",
+   "id": "1134",
    "versions": [
     {
      "name": "base",
-     "id": "475"
+     "id": "1190"
     }
    ]
   },
-  "QA5-J15-edge-12151612": {
+  "QA5-J15-edge-12181141": {
    "kind": "pipeline",
-   "id": "435",
+   "id": "1135",
    "versions": [
     {
      "name": "base",
-     "id": "476"
+     "id": "1191"
     }
    ]
   }
@@ -310,7 +512,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label=\"Hide minimap\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button tabindex=\"0\" type=\"button\" aria-pressed=\"true\" aria-label=\"Hide minimap\" data-testid=\"pipeline-canvas-minimap-toggle\" class=\"MuiButtonBase-root MuiButton-root MuiButton-tertiary MuiButton-sizeMedium MuiButton-colorPrimary css-1dxaye4\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg role=\"img\" width=\"200\" height=\"140\" class=\"react-flow__minimap-svg\" aria-labelledby=\"react-flow__minimap-desc-1\" viewBox=\"-772.0316666666668 -141.30833333333345 1944.0633333333335 1388.6166666666668\">…</svg> from <div data-testid=\"rf__minimap\" class=\"react-flow__panel react-flow__minimap bottom right\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg role=\"img\" width=\"200\" height=\"140\" class=\"react-flow__minimap-svg\" aria-labelledby=\"react-flow__minimap-desc-1\" viewBox=\"-772.0316666666668 -141.30833333333345 1944.0633333333335 1388",
+ "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Duplicate node' })\u001b[22m\n\n    at evalmachine.<anonymous>:641:62\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:627:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\thotabhargavi_patel\\AppData\\Local\\npm-cache\\_npx\\31e32ef8478fbf80\\node_modules\\playwright-core\\lib\\coreBundle.js:71617:13",
  "verdict": "FAIL",
  "id": "UJ-PIPELINE-015",
  "slug": "dashboard-canvas-operations",
@@ -319,14 +521,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run FAIL (6th; steps 1-12 pass, 4719 MANUAL)",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-015-dashboard-canvas-operations.md",
  "assets": [
@@ -334,6 +536,14 @@
   "UJ-PIPELINE-015-1-nomatch.png",
   "UJ-PIPELINE-015-1-search.png",
   "UJ-PIPELINE-015-1.png",
+  "UJ-PIPELINE-015-1.webm",
+  "UJ-PIPELINE-015-10-dialog.png",
+  "UJ-PIPELINE-015-10.png",
+  "UJ-PIPELINE-015-11-dragged.png",
+  "UJ-PIPELINE-015-11.png",
+  "UJ-PIPELINE-015-12-dialog.png",
+  "UJ-PIPELINE-015-12.png",
+  "UJ-PIPELINE-015-13-error.png",
   "UJ-PIPELINE-015-2-table.png",
   "UJ-PIPELINE-015-2.png",
   "UJ-PIPELINE-015-3-regression.png",
@@ -345,15 +555,33 @@
   "UJ-PIPELINE-015-5-menu.png",
   "UJ-PIPELINE-015-5.png",
   "UJ-PIPELINE-015-6-arrange.png",
-  "UJ-PIPELINE-015-6-error.png",
   "UJ-PIPELINE-015-6-minimap.png",
-  "UJ-PIPELINE-015-FAIL.webm"
+  "UJ-PIPELINE-015-6.png",
+  "UJ-PIPELINE-015-7-menu.png",
+  "UJ-PIPELINE-015-7.png",
+  "UJ-PIPELINE-015-8-llm.png",
+  "UJ-PIPELINE-015-8.png",
+  "UJ-PIPELINE-015-9-dialog.png",
+  "UJ-PIPELINE-015-9.png",
+  "UJ-PIPELINE-015-FAIL.webm",
+  "UJ-PIPELINE-015-manual-4719-discard.png",
+  "UJ-PIPELINE-015-manual-4719-dup1.png",
+  "UJ-PIPELINE-015-manual-4719-dup2.png",
+  "UJ-PIPELINE-015-manual-4719-picked.png"
  ],
  "asset_urls": {
   "UJ-PIPELINE-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-0.png",
   "UJ-PIPELINE-015-1-nomatch.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1-nomatch.png",
   "UJ-PIPELINE-015-1-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1-search.png",
   "UJ-PIPELINE-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1.png",
+  "UJ-PIPELINE-015-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-1.webm",
+  "UJ-PIPELINE-015-10-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-10-dialog.png",
+  "UJ-PIPELINE-015-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-10.png",
+  "UJ-PIPELINE-015-11-dragged.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-11-dragged.png",
+  "UJ-PIPELINE-015-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-11.png",
+  "UJ-PIPELINE-015-12-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-12-dialog.png",
+  "UJ-PIPELINE-015-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-12.png",
+  "UJ-PIPELINE-015-13-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-13-error.png",
   "UJ-PIPELINE-015-2-table.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-2-table.png",
   "UJ-PIPELINE-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-2.png",
   "UJ-PIPELINE-015-3-regression.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-3-regression.png",
@@ -365,8 +593,18 @@
   "UJ-PIPELINE-015-5-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-5-menu.png",
   "UJ-PIPELINE-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-5.png",
   "UJ-PIPELINE-015-6-arrange.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-arrange.png",
-  "UJ-PIPELINE-015-6-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-error.png",
   "UJ-PIPELINE-015-6-minimap.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6-minimap.png",
-  "UJ-PIPELINE-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-FAIL.webm"
+  "UJ-PIPELINE-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-6.png",
+  "UJ-PIPELINE-015-7-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-7-menu.png",
+  "UJ-PIPELINE-015-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-7.png",
+  "UJ-PIPELINE-015-8-llm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-8-llm.png",
+  "UJ-PIPELINE-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-8.png",
+  "UJ-PIPELINE-015-9-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-9-dialog.png",
+  "UJ-PIPELINE-015-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-9.png",
+  "UJ-PIPELINE-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-FAIL.webm",
+  "UJ-PIPELINE-015-manual-4719-discard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-manual-4719-discard.png",
+  "UJ-PIPELINE-015-manual-4719-dup1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-manual-4719-dup1.png",
+  "UJ-PIPELINE-015-manual-4719-dup2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-manual-4719-dup2.png",
+  "UJ-PIPELINE-015-manual-4719-picked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-015-manual-4719-picked.png"
  }
 }

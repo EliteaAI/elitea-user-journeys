@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-011-triggers-types-defaults-resets.js",
- "run": "12151608",
+ "run": "12181219",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,84 +9,147 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "103901",
+   "at": "064908",
    "shot": "evidence/j11-0.png",
-   "ms": 9465
+   "ms": 12660
   },
   {
    "n": "1",
    "title": "Trigger dropdown on the Entrypoint node only (0889, 2005, 2041)",
    "ok": false,
-   "at": "103910",
+   "at": "064921",
    "shot": "evidence/j11-1.png",
-   "ms": 24166
+   "ms": 24765
   },
   {
    "n": "2",
    "title": "Trigger field on the node card (0888)",
    "ok": false,
-   "at": "103934",
+   "at": "064945",
    "shot": "evidence/j11-2.png",
-   "ms": 8497
+   "ms": 8507
   },
   {
    "n": "3",
    "title": "Chat Message stays after changes and a new version (0866, 0887 step 2)",
    "ok": true,
-   "at": "103943",
+   "at": "064954",
    "shot": "evidence/j11-3.png",
-   "ms": 16206
+   "ms": 16145
   },
   {
    "n": "4",
    "title": "Printer node on a pipeline with a Schedule trigger (0865)",
    "ok": false,
-   "at": "103959",
+   "at": "065010",
    "shot": "evidence/j11-4.png",
-   "ms": 39638
+   "ms": 40525
   },
   {
    "n": "5",
    "title": "Edits keep a Webhook trigger (0867, 0868)",
    "ok": true,
-   "at": "104039",
+   "at": "065050",
    "shot": "evidence/j11-5.png",
-   "ms": 53986
+   "ms": 61789
   },
   {
    "n": "6",
    "title": "Save as new version resets Schedule (0876)",
    "ok": true,
-   "at": "104133",
+   "at": "065152",
    "shot": "evidence/j11-6.png",
-   "ms": 35259
+   "ms": 35935
   },
   {
    "n": "7",
    "title": "Switch Schedule to Chat Message clears the rows (0877)",
    "ok": true,
-   "at": "104208",
+   "at": "065228",
    "shot": "evidence/j11-7.png",
-   "ms": 23952
+   "ms": 25134
   },
   {
    "n": "8",
    "title": "A pipeline that was never edited shows its trigger (0871)",
    "ok": false,
-   "at": "104232",
+   "at": "065253",
    "shot": "evidence/j11-8.png",
-   "ms": 8106
+   "ms": 9362
   },
   {
    "n": "9",
    "title": "Webhook settings, YAML exclusion (0875, 0882)",
    "ok": true,
-   "at": "104240",
+   "at": "065303",
    "shot": "evidence/j11-9.png",
-   "ms": 45004
+   "ms": 31932
+  },
+  {
+   "n": "10",
+   "title": "Code node as the entry point still has the Trigger dropdown (2005)",
+   "ok": true,
+   "at": "065335",
+   "shot": "evidence/j11-10.png",
+   "ms": 1931
+  },
+  {
+   "n": "11",
+   "title": "Webhook to Chat Message clears the webhook row (0877)",
+   "ok": true,
+   "at": "065337",
+   "shot": "evidence/j11-11.png",
+   "ms": 25482
+  },
+  {
+   "n": "12",
+   "title": "Chat Message stays through the 5 edits (0866)",
+   "ok": true,
+   "at": "065402",
+   "shot": "evidence/j11-12.png",
+   "ms": 76299
+  },
+  {
+   "n": "13",
+   "title": "Schedule trigger stays through the edits (0867)",
+   "ok": true,
+   "at": "065518",
+   "shot": "evidence/j11-13.png",
+   "ms": 72187
+  },
+  {
+   "n": "14",
+   "title": "Entry node name, fields and structured output keep the trigger (0868)",
+   "ok": true,
+   "at": "065631",
+   "shot": "evidence/j11-14.png",
+   "ms": 23244
+  },
+  {
+   "n": "15",
+   "title": "New version, then a new trigger on it (0876)",
+   "ok": true,
+   "at": "065654",
+   "shot": "evidence/j11-15.png",
+   "ms": 42918
+  },
+  {
+   "n": "16",
+   "title": "A pipeline with no Entrypoint (0871)",
+   "ok": false,
+   "at": "065737",
+   "shot": "evidence/j11-16.png",
+   "ms": 10262
   }
  ],
  "checks": [
+  {
+   "step": "0",
+   "name": "Code-node fixture refused by NG (BLOCKED, environment)",
+   "ok": true,
+   "info": true,
+   "observed": "Error: fixture pipeline QA5-j11-code-12181219: HTTP 422 {\"error\":\"Node \\\"CodeA\\\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deploymen"
+  },
   {
    "step": "1",
    "name": "the Entrypoint node has a Trigger field",
@@ -152,7 +215,7 @@
    "step": "4",
    "name": "the editor warns that scheduled runs cannot answer at a person-input step",
    "ok": false,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj",
+   "observed": "P\nProject:\nPrivate\nChats\nToday\n1 needs you\nQA5-J6-swarm2-12181212\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12181121\nFinished, unread\nQA5-J6-swarm-12181212\nF",
    "defect": "D1"
   },
   {
@@ -164,9 +227,10 @@
   },
   {
    "step": "5",
-   "name": "Information shows the Webhook trigger after Save",
+   "name": "Information row right after Save (before reload): not refreshed yet",
    "ok": true,
-   "observed": "Webhook"
+   "info": true,
+   "observed": ""
   },
   {
    "step": "5",
@@ -213,66 +277,214 @@
   },
   {
    "step": "9",
-   "name": "webhook modal did not open",
+   "name": "the Webhook settings modal opens",
+   "ok": true,
+   "observed": "Edit webhook settings"
+  },
+  {
+   "step": "9",
+   "name": "a Payload Format section is shown",
+   "ok": true,
+   "observed": "modal"
+  },
+  {
+   "step": "9",
+   "name": "the Custom example curl names a secret header",
+   "ok": true,
+   "observed": "\ncurl -X POST \"https://demo.elitea.ai/api/v2/pipeline_trigger/20/10c2614d16485c16b70f17c247b761ad\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization"
+  },
+  {
+   "step": "9",
+   "name": "the secret can be revealed again (dev shows it once)",
+   "ok": true,
+   "observed": "Reveal secret button"
+  },
+  {
+   "step": "9",
+   "name": "the GitHub example curl uses X-Hub-Signature-256",
+   "ok": true,
+   "observed": "\nBODY='{\"ref\": \"refs/heads/main\"}'\nSIGNATURE=$(printf '%s' \"$BODY\" | openssl dgst -sha256 -hmac \"<your_secret>\" | awk '{print $2}')\ncurl -X POST \"https://demo.elitea.ai/api/v2/pipeline_trigger/20/a0c8",
+   "defect": "D3"
+  },
+  {
+   "step": "10",
+   "name": "step 10 BLOCKED: demo has no code sandbox, a Code node pipeline cannot be saved",
    "ok": true,
    "info": true,
-   "observed": "step 9"
+   "observed": "HTTP 422"
+  },
+  {
+   "step": "11",
+   "name": "the Webhook row appears",
+   "ok": true,
+   "observed": "row under Trigger"
+  },
+  {
+   "step": "11",
+   "name": "switching back to Chat Message clears the Webhook row",
+   "ok": true,
+   "observed": "rows under Trigger"
+  },
+  {
+   "step": "12",
+   "name": "the new state variable is kept",
+   "ok": true,
+   "observed": "State button"
+  },
+  {
+   "step": "12",
+   "name": "Chat Message trigger is unchanged after the five edits and a reload",
+   "ok": true,
+   "observed": "(no Trigger row, D2)"
+  },
+  {
+   "step": "12",
+   "name": "the entry point switch was kept after reload",
+   "ok": true,
+   "observed": "Make Entrypoint not offered on the entry node"
+  },
+  {
+   "step": "13",
+   "name": "the Schedule trigger survives non-entry edit, new LLM node, state variable, entry switch and reload",
+   "ok": true,
+   "observed": "Schedule"
+  },
+  {
+   "step": "14",
+   "name": "Structured output switch not found in the node panel",
+   "ok": true,
+   "info": true,
+   "observed": "step 14"
+  },
+  {
+   "step": "14",
+   "name": "the Webhook trigger survives entry rename, field edit and structured output toggle after reload",
+   "ok": true,
+   "observed": "Webhook"
+  },
+  {
+   "step": "15",
+   "name": "the new version of a Webhook pipeline starts at Chat Message (webhook config reset)",
+   "ok": true,
+   "observed": "Chat Message"
+  },
+  {
+   "step": "15",
+   "name": "the new version carries no webhook row",
+   "ok": true,
+   "observed": "rows under Trigger"
+  },
+  {
+   "step": "15",
+   "name": "a new Webhook trigger can be saved on the new version",
+   "ok": true,
+   "observed": "row under Trigger"
+  },
+  {
+   "step": "15",
+   "name": "Information shows the Webhook trigger on the new version after reload",
+   "ok": true,
+   "observed": "Webhook"
+  },
+  {
+   "step": "16",
+   "name": "no node is marked Entrypoint",
+   "ok": true,
+   "observed": "canvas"
+  },
+  {
+   "step": "16",
+   "name": "Information shows \"Trigger: Chat Message\" (dev prints it for a pipeline without an Entrypoint)",
+   "ok": false,
+   "observed": "",
+   "defect": "D2"
   }
  ],
  "defects": {
   "D4": "reproduced",
   "D2": "reproduced",
   "D5": "reproduced",
-  "D1": "reproduced"
+  "D1": "reproduced",
+  "D3": "not reproduced"
  },
  "fixtures": {
-  "QA5-j11-opts-12151608": {
+  "QA5-j11-opts-12181219": {
    "kind": "pipeline",
-   "id": "426",
+   "id": "1228",
    "versions": [
     {
      "name": "base",
-     "id": "465"
+     "id": "1279"
     }
    ]
   },
-  "QA5-j11-print-12151608": {
+  "QA5-j11-print-12181219": {
    "kind": "pipeline",
-   "id": "427",
+   "id": "1229",
    "versions": [
     {
      "name": "base",
-     "id": "466"
+     "id": "1280"
     }
    ]
   },
-  "QA5-j11-hook-12151608": {
+  "QA5-j11-hook-12181219": {
    "kind": "pipeline",
-   "id": "428",
+   "id": "1230",
    "versions": [
     {
      "name": "base",
-     "id": "467"
+     "id": "1281"
     }
    ]
   },
-  "QA5-j11-plain-12151608": {
+  "QA5-j11-plain-12181219": {
    "kind": "pipeline",
-   "id": "429",
+   "id": "1231",
    "versions": [
     {
      "name": "base",
-     "id": "468"
+     "id": "1282"
     }
    ]
   },
-  "QA5-j11-switch-12151608": {
+  "QA5-j11-switch-12181219": {
    "kind": "pipeline",
-   "id": "430",
+   "id": "1232",
    "versions": [
     {
      "name": "base",
-     "id": "469"
+     "id": "1283"
+    }
+   ]
+  },
+  "QA5-j11-wsw-12181219": {
+   "kind": "pipeline",
+   "id": "1233",
+   "versions": [
+    {
+     "name": "base",
+     "id": "1284"
+    }
+   ]
+  },
+  "QA5-j11-full-12181219": {
+   "kind": "pipeline",
+   "id": "1235",
+   "versions": [
+    {
+     "name": "base",
+     "id": "1285"
+    }
+   ]
+  },
+  "QA5-j11-noentry-12181219": {
+   "kind": "pipeline",
+   "id": "1236",
+   "versions": [
+    {
+     "name": "base",
+     "id": "1286"
     }
    ]
   }
@@ -290,20 +502,36 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run KNOWN (spec on disk newer; 0868, 0887 by hand)",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-011-triggers-types-defaults-resets.md",
  "assets": [
   "UJ-PIPELINE-011-0.png",
   "UJ-PIPELINE-011-1-options.png",
   "UJ-PIPELINE-011-1.png",
+  "UJ-PIPELINE-011-10.png",
+  "UJ-PIPELINE-011-11-webhook-cleared.png",
+  "UJ-PIPELINE-011-11.png",
+  "UJ-PIPELINE-011-12-edits-done.png",
+  "UJ-PIPELINE-011-12.png",
+  "UJ-PIPELINE-011-13-schedule-edits.png",
+  "UJ-PIPELINE-011-13.png",
+  "UJ-PIPELINE-011-14-entry-edits.png",
+  "UJ-PIPELINE-011-14-structured-on.png",
+  "UJ-PIPELINE-011-14.png",
+  "UJ-PIPELINE-011-15-new-trigger-v4.png",
+  "UJ-PIPELINE-011-15.png",
+  "UJ-PIPELINE-011-16-no-entrypoint.png",
+  "UJ-PIPELINE-011-16.png",
+  "UJ-PIPELINE-011-17-chat-run.png",
+  "UJ-PIPELINE-011-17.png",
   "UJ-PIPELINE-011-2.png",
   "UJ-PIPELINE-011-3.png",
   "UJ-PIPELINE-011-4-after-printer.png",
@@ -313,6 +541,7 @@
   "UJ-PIPELINE-011-6.png",
   "UJ-PIPELINE-011-7.png",
   "UJ-PIPELINE-011-8.png",
+  "UJ-PIPELINE-011-9-github-curl.png",
   "UJ-PIPELINE-011-9.png",
   "UJ-PIPELINE-011-KNOWN.webm"
  ],
@@ -320,6 +549,22 @@
   "UJ-PIPELINE-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-0.png",
   "UJ-PIPELINE-011-1-options.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-1-options.png",
   "UJ-PIPELINE-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-1.png",
+  "UJ-PIPELINE-011-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-10.png",
+  "UJ-PIPELINE-011-11-webhook-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-11-webhook-cleared.png",
+  "UJ-PIPELINE-011-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-11.png",
+  "UJ-PIPELINE-011-12-edits-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-12-edits-done.png",
+  "UJ-PIPELINE-011-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-12.png",
+  "UJ-PIPELINE-011-13-schedule-edits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-13-schedule-edits.png",
+  "UJ-PIPELINE-011-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-13.png",
+  "UJ-PIPELINE-011-14-entry-edits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-14-entry-edits.png",
+  "UJ-PIPELINE-011-14-structured-on.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-14-structured-on.png",
+  "UJ-PIPELINE-011-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-14.png",
+  "UJ-PIPELINE-011-15-new-trigger-v4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-15-new-trigger-v4.png",
+  "UJ-PIPELINE-011-15.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-15.png",
+  "UJ-PIPELINE-011-16-no-entrypoint.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-16-no-entrypoint.png",
+  "UJ-PIPELINE-011-16.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-16.png",
+  "UJ-PIPELINE-011-17-chat-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-17-chat-run.png",
+  "UJ-PIPELINE-011-17.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-17.png",
   "UJ-PIPELINE-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-2.png",
   "UJ-PIPELINE-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-3.png",
   "UJ-PIPELINE-011-4-after-printer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-4-after-printer.png",
@@ -329,6 +574,7 @@
   "UJ-PIPELINE-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-6.png",
   "UJ-PIPELINE-011-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-7.png",
   "UJ-PIPELINE-011-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-8.png",
+  "UJ-PIPELINE-011-9-github-curl.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-9-github-curl.png",
   "UJ-PIPELINE-011-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-9.png",
   "UJ-PIPELINE-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-011-KNOWN.webm"
  }

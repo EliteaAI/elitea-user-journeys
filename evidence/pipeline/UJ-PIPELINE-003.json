@@ -1,65 +1,113 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-003-router-decision.js",
- "run": "12091625",
+ "run": "12180108",
  "base": "https://demo.elitea.ai",
  "project": "20",
- "ok": true,
+ "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "105522",
+   "at": "193818",
    "shot": "evidence/j3-0.png",
-   "ms": 6646
+   "ms": 7853
   },
   {
    "n": "1",
    "title": "Open the Router pipeline: the canvas shows the router and both branches",
    "ok": true,
-   "at": "105529",
+   "at": "193826",
    "shot": "evidence/j3-1.png",
-   "ms": 11534
+   "ms": 12984
   },
   {
    "n": "2",
    "title": "Router: input containing \"refund\" takes only the Refund branch",
    "ok": true,
-   "at": "105540",
+   "at": "193839",
    "shot": "evidence/j3-2.png",
-   "ms": 15627
+   "ms": 17263
   },
   {
    "n": "3",
    "title": "Router: any other input takes the default General branch",
    "ok": true,
-   "at": "105556",
+   "at": "193856",
    "shot": "evidence/j3-3.png",
-   "ms": 18493
+   "ms": 20367
   },
   {
    "n": "4",
    "title": "Open the Decision pipeline: the canvas shows the decision and both branches",
    "ok": true,
-   "at": "105614",
+   "at": "193916",
    "shot": "evidence/j3-4.png",
-   "ms": 11410
+   "ms": 12802
   },
   {
    "n": "5",
    "title": "Decision: a billing question is routed to Billing",
    "ok": true,
-   "at": "105626",
+   "at": "193929",
    "shot": "evidence/j3-5.png",
-   "ms": 16918
+   "ms": 20560
   },
   {
    "n": "6",
    "title": "Decision: any other question is routed to Support",
    "ok": true,
-   "at": "105643",
+   "at": "193950",
    "shot": "evidence/j3-6.png",
-   "ms": 17780
+   "ms": 28661
+  },
+  {
+   "n": "7",
+   "title": "TMS 2033: Router panel shows Condition, Routes and Default output, and keeps them after reload",
+   "ok": true,
+   "at": "194018",
+   "shot": "evidence/j3-7.png",
+   "ms": 26478
+  },
+  {
+   "n": "8",
+   "title": "TMS 2034: Decision panel shows Decision criteria, outputs and a Default output",
+   "ok": true,
+   "at": "194045",
+   "shot": "evidence/j3-8.png",
+   "ms": 13825
+  },
+  {
+   "n": "9",
+   "title": "TMS 2030: Add node menu lists the node types, Escape closes it, LLM adds a node",
+   "ok": false,
+   "at": "194059",
+   "shot": "evidence/j3-9.png",
+   "ms": 23235
+  },
+  {
+   "n": "10",
+   "title": "TMS 2031: draw an edge from the new node to General, save, reload: edge persists",
+   "ok": true,
+   "at": "194122",
+   "shot": "evidence/j3-10.png",
+   "ms": 23139
+  },
+  {
+   "n": "11",
+   "title": "TMS 2032: select the edge, delete it, confirm, save, reload: edge gone",
+   "ok": true,
+   "at": "194145",
+   "shot": "evidence/j3-11.png",
+   "ms": 21937
+  },
+  {
+   "n": "12",
+   "title": "TMS 1331: typing { in the Router condition shows no variable dropdown",
+   "ok": true,
+   "at": "194207",
+   "shot": "evidence/j3-12.png",
+   "ms": 12393
   }
  ],
  "checks": [
@@ -90,25 +138,25 @@
    "step": "2",
    "name": "reply carries the Refund marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-REFUND"
+   "observed": "Ref: QA5-12180108-REFUND"
   },
   {
    "step": "2",
    "name": "reply does not carry the General marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-REFUND"
+   "observed": "Ref: QA5-12180108-REFUND"
   },
   {
    "step": "3",
    "name": "reply carries the General marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-GENERAL"
+   "observed": "Ref: QA5-12180108-GENERAL"
   },
   {
    "step": "3",
    "name": "reply does not carry the Refund marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-GENERAL"
+   "observed": "Ref: QA5-12180108-GENERAL"
   },
   {
    "step": "4",
@@ -137,46 +185,276 @@
    "step": "5",
    "name": "reply carries the Billing marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-BILLING"
+   "observed": "Ref: QA5-12180108-BILLING"
   },
   {
    "step": "5",
    "name": "reply does not carry the Support marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-BILLING"
+   "observed": "Ref: QA5-12180108-BILLING"
   },
   {
    "step": "6",
    "name": "reply carries the Support marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-SUPPORT"
+   "observed": "Ref: QA5-12180108-SUPPORT"
   },
   {
    "step": "6",
    "name": "reply does not carry the Billing marker",
    "ok": true,
-   "observed": "Ref: QA5-12091625-SUPPORT"
+   "observed": "Ref: QA5-12180108-SUPPORT"
+  },
+  {
+   "step": "7",
+   "name": "panel has Condition, Routes and Default output",
+   "ok": true,
+   "observed": "\nSkills\nToolkits & Indexes\nMCPs\nTP\nThota Bhargavi Patel\n, Account menu\nPipelines\nQA5-pj3-router-12180108\nbase\nSave As Version\nSave\nDiscard\nChat\nFlow\nYAML\nNode\nTest Pipeline\nState\nEnd\nRoute\nRouter\nEntrypoint\nRefund\nLLM\nGeneral\nLLM\nRouter\nDirects flow to different paths based on conditions.\nName *\n​\nTrigger\nChat Message\nBASIC\nCondition\nRoutes\nRefund\nGeneral\nDefault output\nGeneral\nADVANCED\nEntrypoint"
+  },
+  {
+   "step": "7",
+   "name": "Condition holds the Jinja template",
+   "ok": true,
+   "observed": "{% if 'refund' in input|lower %}Refund{% else %}General{% endif %}"
+  },
+  {
+   "step": "7",
+   "name": "both routes are chips",
+   "ok": true,
+   "observed": "0108\nbase\nSave As Version\nSave\nDiscard\nChat\nFlow\nYAML\nNode\nTest Pipeline\nState\nEnd\nRoute\nRouter\nEntrypoint\nRefund\nLLM\nGeneral\nLLM\nRouter\nDirects flow to different paths based on conditions.\nName *\n​\nTrigger\nChat Message\nBASIC\nCondition\nRoutes\nRefund\nGeneral\nDefault output\nGeneral\nADVANCED\nEntrypoint"
+  },
+  {
+   "step": "7",
+   "name": "after reload Condition is restored",
+   "ok": true,
+   "observed": "{% if 'refund' in input|lower %}Refund{% else %}General{% endif %}"
+  },
+  {
+   "step": "7",
+   "name": "after reload edges join Route to both branches",
+   "ok": true,
+   "observed": 5
+  },
+  {
+   "step": "8",
+   "name": "panel has Decision criteria and Decision outputs",
+   "ok": true,
+   "observed": "ts\nPipelines\nSkills\nToolkits & Indexes\nMCPs\nTP\nThota Bhargavi Patel\n, Account menu\nPipelines\nQA5-pj3-decision-12180108\nbase\nSave As Version\nSave\nDiscard\nChat\nFlow\nYAML\nNode\nTest Pipeline\nState\nEnd\nPick\nDecision\nBilling\nLLM\nSupport\nLLM\nDecision\nEvaluates conditions and selects the next step.\nName *\n​\nBASIC\nDecision criteria\nDECISION OUTPUTS\nBilling\nSupport\nDefault output\nSupport\nADVANCED\nEntrypoint"
+  },
+  {
+   "step": "8",
+   "name": "panel has a Default output field",
+   "ok": true,
+   "observed": "-decision-12180108\nbase\nSave As Version\nSave\nDiscard\nChat\nFlow\nYAML\nNode\nTest Pipeline\nState\nEnd\nPick\nDecision\nBilling\nLLM\nSupport\nLLM\nDecision\nEvaluates conditions and selects the next step.\nName *\n​\nBASIC\nDecision criteria\nDECISION OUTPUTS\nBilling\nSupport\nDefault output\nSupport\nADVANCED\nEntrypoint",
+   "defect": "D2"
+  },
+  {
+   "step": "9",
+   "name": "menu items",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Agent",
+    "Aggregate",
+    "DB",
+    "Decision",
+    "HTTP Request",
+    "Human-in-the-loop",
+    "LLM",
+    "Map",
+    "MCP",
+    "Parallel",
+    "Printer",
+    "Router",
+    "SplitOut",
+    "State modifier",
+    "Toolkit"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "menu offers Agent, Decision, Human-in-the-loop, LLM, MCP, Printer, Router, State modifier, Toolkit",
+   "ok": true,
+   "observed": [
+    "Agent\nExecutes tasks using predefined goals, tools, and logic.",
+    "Aggregate\nGroups and summarizes items into aggregated outputs.",
+    "DB\nRuns parameterized SQL against a project-governed DB action rule.",
+    "Decision\nEvaluates conditions and selects the next step.",
+    "HTTP Request\nCalls a project-governed HTTP action rule with typed bindings.",
+    "Human-in-the-loop\nPauses flow for human input or approval.",
+    "LLM\nGenerates or processes text using a language model.",
+    "Map\nRuns a worker step across each item in a collection.",
+    "MCP\nConnects to external data or services via MCP protocol.",
+    "Parallel\nExecutes multiple branches concurrently and joins results.",
+    "Printer\nOutputs results for display, logging, or debugging.",
+    "Router\nDirects flow to different paths based on conditions.",
+    "SplitOut\nSplits a collection into individual items for processing.",
+    "State modifier\nUpdates or enriches the pipeline state.",
+    "Toolkit\nProvides access to a set of tools or actions."
+   ]
+  },
+  {
+   "step": "9",
+   "name": "menu offers Code (dev lists it; TMS 2030 lists it; NG listed it on 12-15 in J15)",
+   "ok": false,
+   "observed": [
+    "Agent\nExecutes tasks using predefined goals, tools, and logic.",
+    "Aggregate\nGroups and summarizes items into aggregated outputs.",
+    "DB\nRuns parameterized SQL against a project-governed DB action rule.",
+    "Decision\nEvaluates conditions and selects the next step.",
+    "HTTP Request\nCalls a project-governed HTTP action rule with typed bindings.",
+    "Human-in-the-loop\nPauses flow for human input or approval.",
+    "LLM\nGenerates or processes text using a language model.",
+    "Map\nRuns a worker step across each item in a collection.",
+    "MCP\nConnects to external data or services via MCP protocol.",
+    "Parallel\nExecutes multiple branches concurrently and joins results.",
+    "Printer\nOutputs results for display, logging, or debugging.",
+    "Router\nDirects flow to different paths based on conditions.",
+    "SplitOut\nSplits a collection into individual items for processing.",
+    "State modifier\nUpdates or enriches the pipeline state.",
+    "Toolkit\nProvides access to a set of tools or actions."
+   ],
+   "defect": "D3"
+  },
+  {
+   "step": "9",
+   "name": "Escape closes the menu and adds no node",
+   "ok": true,
+   "observed": 4
+  },
+  {
+   "step": "9",
+   "name": "a new LLM node is on the canvas",
+   "ok": true,
+   "observed": 5
+  },
+  {
+   "step": "9",
+   "name": "its configuration panel is open",
+   "ok": true,
+   "observed": 1
+  },
+  {
+   "step": "10",
+   "name": "edges after drag",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "xy-edge__Route---Refund",
+    "xy-edge__Route---General",
+    "xy-edge__Routedefault_output---General",
+    "xy-edge__General---EliteAPipelineEnd",
+    "xy-edge__Refundsource-Generaltarget"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "an edge Refund -> General is drawn",
+   "ok": true,
+   "observed": [
+    "xy-edge__Route---Refund",
+    "xy-edge__Route---General",
+    "xy-edge__Routedefault_output---General",
+    "xy-edge__General---EliteAPipelineEnd",
+    "xy-edge__Refundsource-Generaltarget"
+   ]
+  },
+  {
+   "step": "10",
+   "name": "after save and reload the edge to General is still there",
+   "ok": true,
+   "observed": [
+    "xy-edge__Route---Refund",
+    "xy-edge__Route---General",
+    "xy-edge__Routedefault_output---General",
+    "xy-edge__Refund---General",
+    "xy-edge__General---EliteAPipelineEnd",
+    "xy-edge__LLM_1---EliteAPipelineEnd"
+   ]
+  },
+  {
+   "step": "11",
+   "name": "delete dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Delete node?\nAre you sure to delete the selected edge ?\nCancel\nRemove"
+  },
+  {
+   "step": "11",
+   "name": "a delete confirmation appears",
+   "ok": true,
+   "observed": "Delete node?\nAre you sure to delete the selected edge ?\nCancel\nRemove"
+  },
+  {
+   "step": "11",
+   "name": "the edge to General is removed from the canvas",
+   "ok": true,
+   "observed": [
+    "xy-edge__Route---Refund",
+    "xy-edge__Route---General",
+    "xy-edge__Routedefault_output---General",
+    "xy-edge__General---EliteAPipelineEnd",
+    "xy-edge__LLM_1---EliteAPipelineEnd"
+   ]
+  },
+  {
+   "step": "11",
+   "name": "after save and reload the edge to General stays removed",
+   "ok": true,
+   "observed": [
+    "xy-edge__Route---Refund",
+    "xy-edge__Route---General",
+    "xy-edge__Routedefault_output---General",
+    "xy-edge__Refund---EliteAPipelineEnd",
+    "xy-edge__General---EliteAPipelineEnd",
+    "xy-edge__LLM_1---EliteAPipelineEnd"
+   ]
+  },
+  {
+   "step": "12",
+   "name": "no dropdown appears",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "12",
+   "name": "the brace is typed literally",
+   "ok": true,
+   "observed": "}General{% endif %}{"
   }
  ],
- "defects": {},
+ "defects": {
+  "D2": "not reproduced",
+  "D3": "reproduced"
+ },
  "fixtures": {
-  "QA5-pj3-router-12091625": {
+  "QA5-pj3-router-12180108": {
    "kind": "pipeline",
-   "id": "4",
+   "id": "873",
    "versions": [
     {
      "name": "base",
-     "id": "4"
+     "id": "940"
     }
    ]
   },
-  "QA5-pj3-decision-12091625": {
+  "QA5-pj3-decision-12180108": {
    "kind": "pipeline",
-   "id": "5",
+   "id": "874",
    "versions": [
     {
      "name": "base",
-     "id": "5"
+     "id": "941"
+    }
+   ]
+  },
+  "QA5-pj3-canvas-12180108": {
+   "kind": "pipeline",
+   "id": "875",
+   "versions": [
+    {
+     "name": "base",
+     "id": "942"
     }
    ]
   }
@@ -186,7 +464,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "PASS",
+ "verdict": "KNOWN",
  "id": "UJ-PIPELINE-003",
  "slug": "router-decision",
  "n": 3,
@@ -194,19 +472,25 @@
  "priority": "1",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL (PASS with 1 defect)",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
   "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
   "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-10T15:10Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-003-router-decision.md",
  "assets": [
   "UJ-PIPELINE-003-0.png",
   "UJ-PIPELINE-003-1.png",
+  "UJ-PIPELINE-003-10-edge-added.png",
+  "UJ-PIPELINE-003-10.png",
+  "UJ-PIPELINE-003-11-edge-selected.png",
+  "UJ-PIPELINE-003-11.png",
+  "UJ-PIPELINE-003-12-router-brace.png",
+  "UJ-PIPELINE-003-12.png",
   "UJ-PIPELINE-003-2-reply.png",
   "UJ-PIPELINE-003-2.png",
   "UJ-PIPELINE-003-3-reply.png",
@@ -214,14 +498,39 @@
   "UJ-PIPELINE-003-4.png",
   "UJ-PIPELINE-003-5-reply.png",
   "UJ-PIPELINE-003-5.png",
-  "UJ-PIPELINE-003-6-exec-details.png",
   "UJ-PIPELINE-003-6-reply.png",
   "UJ-PIPELINE-003-6.png",
-  "UJ-PIPELINE-003-PASS.webm"
+  "UJ-PIPELINE-003-7-router-panel.png",
+  "UJ-PIPELINE-003-7.png",
+  "UJ-PIPELINE-003-8-decision-panel.png",
+  "UJ-PIPELINE-003-8.png",
+  "UJ-PIPELINE-003-9-add-menu.png",
+  "UJ-PIPELINE-003-9-llm-added.png",
+  "UJ-PIPELINE-003-9.png",
+  "UJ-PIPELINE-003-KNOWN.webm",
+  "UJ-PIPELINE-003-rr-dev-1331-router-brace.png",
+  "UJ-PIPELINE-003-rr-dev-2016-billing.png",
+  "UJ-PIPELINE-003-rr-dev-2031-reload.png",
+  "UJ-PIPELINE-003-rr-dev-2032-reload.png",
+  "UJ-PIPELINE-003-rr-dev-addmenu.png",
+  "UJ-PIPELINE-003-rr-dev-decision-panel.png",
+  "UJ-PIPELINE-003-rr-dev-edge-after-reload.png",
+  "UJ-PIPELINE-003-rr-dev-edge-deleted.png",
+  "UJ-PIPELINE-003-rr-dev-router-panel.png",
+  "UJ-PIPELINE-003-rr-ng-addmenu-full.png",
+  "UJ-PIPELINE-003-rr-ng-addmenu.png",
+  "UJ-PIPELINE-003-rr-ng-decision-panel.png",
+  "UJ-PIPELINE-003-rr-ng-router-panel.png"
  ],
  "asset_urls": {
   "UJ-PIPELINE-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png",
   "UJ-PIPELINE-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png",
+  "UJ-PIPELINE-003-10-edge-added.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-10-edge-added.png",
+  "UJ-PIPELINE-003-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-10.png",
+  "UJ-PIPELINE-003-11-edge-selected.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-11-edge-selected.png",
+  "UJ-PIPELINE-003-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-11.png",
+  "UJ-PIPELINE-003-12-router-brace.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-12-router-brace.png",
+  "UJ-PIPELINE-003-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-12.png",
   "UJ-PIPELINE-003-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2-reply.png",
   "UJ-PIPELINE-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png",
   "UJ-PIPELINE-003-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3-reply.png",
@@ -229,9 +538,28 @@
   "UJ-PIPELINE-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png",
   "UJ-PIPELINE-003-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5-reply.png",
   "UJ-PIPELINE-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png",
-  "UJ-PIPELINE-003-6-exec-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6-exec-details.png",
   "UJ-PIPELINE-003-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6-reply.png",
   "UJ-PIPELINE-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png",
-  "UJ-PIPELINE-003-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-PASS.webm"
+  "UJ-PIPELINE-003-7-router-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-7-router-panel.png",
+  "UJ-PIPELINE-003-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-7.png",
+  "UJ-PIPELINE-003-8-decision-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-8-decision-panel.png",
+  "UJ-PIPELINE-003-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-8.png",
+  "UJ-PIPELINE-003-9-add-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-9-add-menu.png",
+  "UJ-PIPELINE-003-9-llm-added.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-9-llm-added.png",
+  "UJ-PIPELINE-003-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-9.png",
+  "UJ-PIPELINE-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-KNOWN.webm",
+  "UJ-PIPELINE-003-rr-dev-1331-router-brace.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-1331-router-brace.png",
+  "UJ-PIPELINE-003-rr-dev-2016-billing.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-2016-billing.png",
+  "UJ-PIPELINE-003-rr-dev-2031-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-2031-reload.png",
+  "UJ-PIPELINE-003-rr-dev-2032-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-2032-reload.png",
+  "UJ-PIPELINE-003-rr-dev-addmenu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-addmenu.png",
+  "UJ-PIPELINE-003-rr-dev-decision-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-decision-panel.png",
+  "UJ-PIPELINE-003-rr-dev-edge-after-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-edge-after-reload.png",
+  "UJ-PIPELINE-003-rr-dev-edge-deleted.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-edge-deleted.png",
+  "UJ-PIPELINE-003-rr-dev-router-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-router-panel.png",
+  "UJ-PIPELINE-003-rr-ng-addmenu-full.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-ng-addmenu-full.png",
+  "UJ-PIPELINE-003-rr-ng-addmenu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-ng-addmenu.png",
+  "UJ-PIPELINE-003-rr-ng-decision-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-ng-decision-panel.png",
+  "UJ-PIPELINE-003-rr-ng-router-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-ng-router-panel.png"
  }
 }

@@ -1,6 +1,6 @@
 # UJ-PIPELINE-004 — Pause for a human: HITL approve / edit / reject: latest run
 
-**Corresponds to Old app** · run `12091949` · published 2026-12-10 15:10 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL (PASS with 1 Low defect)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12180017` · published 2026-12-18 09:25 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL · j4 PASS, controls KNOWN** · old app **WORKS** · priority 1
 
 Journey: [UJ-PIPELINE-004](../../journeys/pipeline/UJ-PIPELINE-004-hitl-approve-edit-reject.md) · spec: [UJ-PIPELINE-004-hitl-approve-edit-reject.js](../../specs/pipeline/journeys/UJ-PIPELINE-004-hitl-approve-edit-reject.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-004.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 
@@ -33,25 +33,25 @@ Journey: [UJ-PIPELINE-004](../../journeys/pipeline/UJ-PIPELINE-004-hitl-approve-
 
 ## Step 3 ✔ Approve: the Approved branch runs and the run completes
 
-- ✔ reply carries the Approve marker → "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
-- ✔ reply carries no Edit or Reject marker → "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
+- ✔ reply carries the Approve marker → "Ref: QA5-12180017-APPROVE\nRefund order 1042 for 30 EUR"
+- ✔ reply carries no Edit or Reject marker → "Ref: QA5-12180017-APPROVE\nRefund order 1042 for 30 EUR"
 
 ![UJ-PIPELINE-004-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-3.png)
 ![UJ-PIPELINE-004-3-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-3-reply.png)
 
 ## Step 4 ✔ Edit: type feedback, submit, the Edited branch runs with the feedback
 
-- ✔ reply carries the Edit marker → "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
-- ✔ reply repeats the reviewer text: the edit was captured in reviewer_feedback → "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
-- ✔ reply carries no Approve or Reject marker → "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+- ✔ reply carries the Edit marker → "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
+- ✔ reply repeats the reviewer text: the edit was captured in reviewer_feedback → "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
+- ✔ reply carries no Approve or Reject marker → "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
 
 ![UJ-PIPELINE-004-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4.png)
 ![UJ-PIPELINE-004-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-4-reply.png)
 
 ## Step 5 ✔ Reject: the Rejected branch runs and the run completes
 
-- ✔ reply carries the Reject marker → "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
-- ✔ reply carries no Approve or Edit marker → "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
+- ✔ reply carries the Reject marker → "Ref: QA5-12180017-REJECT\nRefund order 1044 for 80 EUR"
+- ✔ reply carries no Approve or Edit marker → "Ref: QA5-12180017-REJECT\nRefund order 1044 for 80 EUR"
 
 ![UJ-PIPELINE-004-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5.png)
 ![UJ-PIPELINE-004-5-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-004-5-reply.png)

@@ -1,8 +1,8 @@
 # UJ-PIPELINE-008 — Keep versions of a pipeline, pick the default, compare the selector with Agents and Skills: latest run
 
-**KNOWN** · run `12151514` · published 2026-12-15 12:45 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12181031` · published 2026-12-18 09:25 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL · run KNOWN** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-PIPELINE-008](../../journeys/pipeline/UJ-PIPELINE-008-versions-selector.md) · spec: [UJ-PIPELINE-008-versions-selector.js](../../specs/pipeline/journeys/UJ-PIPELINE-008-versions-selector.js) · report: [2026-12-14-bhargavipatel22.md](../../reports/pipeline/2026-12-14-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-008.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
+Journey: [UJ-PIPELINE-008](../../journeys/pipeline/UJ-PIPELINE-008-versions-selector.md) · spec: [UJ-PIPELINE-008-versions-selector.js](../../specs/pipeline/journeys/UJ-PIPELINE-008-versions-selector.js) · report: [2026-12-09-bhargavipatel22.md](../../reports/pipeline/2026-12-09-bhargavipatel22.md) · [history](../../history/pipeline/UJ-PIPELINE-008.md) · all files: Release [`evidence-pipeline`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-pipeline)
 
 🎬 **Video of the whole run:** [UJ-PIPELINE-008-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -17,7 +17,7 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 
 - ✔ the page opens on the base version and the selector shows it → "base"
 - ✔ a node was added (Save becomes usable) → "2 -> 3"
-- ✔ dialog closed, no error notice → "https://demo.elitea.ai/app/pipelines/latest/317/348"
+- ✔ dialog closed, no error notice → "https://demo.elitea.ai/app/pipelines/latest/937/1025"
 - ✔ redirected to the new version: selector shows test-v2 → "test-v2"
 - ✔ the page is functional: the added node is on the canvas → "3"
 
@@ -48,8 +48,8 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 - ✔ the dropdown lists every version → "v1_test, test-v2, feature/update-v1, dev-test, staging-v2, Production-v1, base"
 - ✔ selected version name appears in the selector → "test-v2"
 - ✔ canvas shows the topology of test-v2 (one more node) → "2 -> 3"
-- ✔ the Version ID in Information changes → "341 -> 348"
-- ✔ base restores the original topology and Version ID → "2 nodes, id 341"
+- ✔ the Version ID in Information changes → "1012 -> 1025"
+- ✔ base restores the original topology and Version ID → "2 nodes, id 1012"
 
 ![UJ-PIPELINE-008-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-4.png)
 
@@ -75,8 +75,8 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 - ✘ the default row (base, not selected) shows a pin icon `[D1]` → "svg 0, text \"base\""
 - ✘ the pin carries the tooltip "Default version" `[D1]` → "label count 0"
 - ✘ every non-default row has its own "Set as default" control `[D1]` → "0 on the staging-v2 row"
-- ✔ Production-v1 is marked as the default and still shows the checkmark (both indicators coexist) → "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=true"
-- ✔ the default stays marked when another version is selected; the checkmark follows the selection → "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=false"
+- ✔ Production-v1 is marked as the default and still shows the checkmark (both indicators coexist) → "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT check=true"
+- ✔ the default stays marked when another version is selected; the checkmark follows the selection → "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT check=false"
 
 ![UJ-PIPELINE-008-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-7.png)
 ![UJ-PIPELINE-008-7-default-row.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-7-default-row.png)
@@ -108,21 +108,21 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 
 ## Step 10 ✘ ELITEA-3279: Version metadata
 
-- ✔ Production-v1: date and time in "Mon DD, YYYY, hh:mm" format → "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
-- ✔ v1_test: date and time in "Mon DD, YYYY, hh:mm" format → "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
-- ✔ test-v2: date and time in "Mon DD, YYYY, hh:mm" format → "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
-- ✔ feature/update-v1: date and time in "Mon DD, YYYY, hh:mm" format → "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
-- ✔ dev-test: date and time in "Mon DD, YYYY, hh:mm" format → "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
-- ✔ staging-v2: date and time in "Mon DD, YYYY, hh:mm" format → "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+- ✔ Production-v1: date and time in "Mon DD, YYYY, hh:mm" format → "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT"
+- ✔ v1_test: date and time in "Mon DD, YYYY, hh:mm" format → "v1_test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:33 AM"
+- ✔ test-v2: date and time in "Mon DD, YYYY, hh:mm" format → "test-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ feature/update-v1: date and time in "Mon DD, YYYY, hh:mm" format → "feature/update-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ dev-test: date and time in "Mon DD, YYYY, hh:mm" format → "dev-test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ staging-v2: date and time in "Mon DD, YYYY, hh:mm" format → "staging-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
 - ✘ base: date and time in "Mon DD, YYYY, hh:mm" format `[D3]` → "base"
-- ✔ Production-v1: the creator is shown ("· by <creator>") → "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
-- ✔ v1_test: the creator is shown ("· by <creator>") → "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
-- ✔ test-v2: the creator is shown ("· by <creator>") → "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
-- ✔ feature/update-v1: the creator is shown ("· by <creator>") → "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
-- ✔ dev-test: the creator is shown ("· by <creator>") → "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
-- ✔ staging-v2: the creator is shown ("· by <creator>") → "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+- ✔ Production-v1: the creator is shown ("· by <creator>") → "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT"
+- ✔ v1_test: the creator is shown ("· by <creator>") → "v1_test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:33 AM"
+- ✔ test-v2: the creator is shown ("· by <creator>") → "test-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ feature/update-v1: the creator is shown ("· by <creator>") → "feature/update-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ dev-test: the creator is shown ("· by <creator>") → "dev-test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
+- ✔ staging-v2: the creator is shown ("· by <creator>") → "staging-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
 - ✘ base: the creator is shown ("· by <creator>") `[D3]` → "base"
-- ✘ the version name is shown without a "– DD.MM.YYYY" suffix `[D3]` → "Production-v1 – 15.12.2026, v1_test – 15.12.2026, test-v2 – 15.12.2026, feature/update-v1 – 15.12.2026, dev-test – 15.12.2026, staging-v2 – 15.12.2026, base"
+- ✘ the version name is shown without a "– DD.MM.YYYY" suffix `[D3]` → "Production-v1 – 18.12.2026, v1_test – 18.12.2026, test-v2 – 18.12.2026, feature/update-v1 – 18.12.2026, dev-test – 18.12.2026, staging-v2 – 18.12.2026, base"
 
 ![UJ-PIPELINE-008-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-10.png)
 ![UJ-PIPELINE-008-10-rows.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-10-rows.png)
@@ -152,9 +152,9 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 
 ## Step 13 ✘ ELITEA-0833: Edit the description in a non-latest version
 
-- ✔ the new version v2-qa-desc-12151514 opens → "v2-qa-desc-12151514"
+- ✔ the new version v2-qa-desc-12181031 opens → "v2-qa-desc-12181031"
 - ✘ Save is disabled while nothing is changed `[D2]` → "disabled=false"
-- ✘ a success notice appears `[D2]` → "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput"
+- ✘ a success notice appears `[D2]` → "Ask\nLLM\nEntrypoint | + Starter | Clear Test | Hello, Thota!What can I do for you today?Claude Haiku 5.5 | + Starter | Ask\nLLM\nEntrypoint"
 - ✘ Save shows the saved state (disabled again) `[D2]` → "disabled=false"
 - ✔ the edited description persists in this version after a reload → "Updated pipeline description v2"
 - ✔ the description is updated in the other versions (base) → "Updated pipeline description v2"
@@ -163,12 +163,12 @@ Known defects: **D1** reproduced · **D2** reproduced · **D3** reproduced · **
 
 ## Step 14 ✘ ELITEA-0834: Edit the name in a non-latest version
 
-- ✔ the new version v2-qa-name-12151514 opens → "v2-qa-name-12151514"
+- ✔ the new version v2-qa-name-12181031 opens → "v2-qa-name-12181031"
 - ✘ Save is disabled while nothing is changed `[D2]` → "disabled=false"
-- ✘ a success notice appears `[D2]` → "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | Updated name 12151514 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput"
+- ✘ a success notice appears `[D2]` → "Ask\nLLM\nEntrypoint | + Starter | Clear Test | Hello, Thota!What can I do for you today?Claude Haiku 5.5 | Ask\nLLM\nEntrypoint | + Starter | Updated name 12181031"
 - ✘ Save shows the saved state (disabled again) `[D2]` → "disabled=false"
-- ✔ the edited name persists in this version after a reload → "Updated name 12151514"
-- ✔ the name is updated in the other versions (base) → "Updated name 12151514"
+- ✔ the edited name persists in this version after a reload → "Updated name 12181031"
+- ✔ the name is updated in the other versions (base) → "Updated name 12181031"
 
 ![UJ-PIPELINE-008-14.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-008-14.png)
 

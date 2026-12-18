@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-013-code-node-run-debug-state.js",
- "run": "12151518",
+ "run": "12181144",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,105 +9,105 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "094852",
+   "at": "061420",
    "shot": "evidence/j13-0.png",
-   "ms": 13242
+   "ms": 12978
   },
   {
    "n": "1",
    "title": "ELITEA-1768 debug:true: run, then the code-debug bucket",
    "ok": false,
-   "at": "094905",
+   "at": "061433",
    "shot": "evidence/j13-1.png",
-   "ms": 21997
+   "ms": 9395
   },
   {
    "n": "2",
    "title": "ELITEA-1769 debug:false: output correct, no code-debug artifact",
    "ok": false,
-   "at": "094927",
+   "at": "061442",
    "shot": "evidence/j13-2.png",
-   "ms": 17506
+   "ms": 4930
   },
   {
    "n": "3",
    "title": "ELITEA-1770 two code nodes with debug:true: a second run adds files",
    "ok": false,
-   "at": "094944",
+   "at": "061447",
    "shot": "evidence/j13-3.png",
-   "ms": 17359
+   "ms": 4903
   },
   {
    "n": "4",
    "title": "ELITEA-5067 / 5071 run details name the code step",
    "ok": false,
-   "at": "095002",
+   "at": "061452",
    "shot": "evidence/j13-4.png",
-   "ms": 23536
+   "ms": 9240
   },
   {
    "n": "5",
    "title": "ELITEA-5068 several code nodes: each step has its own name",
    "ok": false,
-   "at": "095025",
+   "at": "061501",
    "shot": "evidence/j13-5.png",
-   "ms": 19261
+   "ms": 6350
   },
   {
    "n": "6",
    "title": "ELITEA-5069 / 5072 a failing code node keeps its name and shows boom-3513",
    "ok": false,
-   "at": "095045",
+   "at": "061507",
    "shot": "evidence/j13-6.png",
-   "ms": 18483
+   "ms": 6448
   },
   {
    "n": "7",
    "title": "ELITEA-5070 rename the code node to \"Clean Up 3513\"",
    "ok": false,
-   "at": "095103",
+   "at": "061514",
    "shot": "evidence/j13-7.png",
-   "ms": 16007
+   "ms": 16392
   },
   {
    "n": "8",
    "title": "ELITEA-2446 reads elitea_state",
    "ok": false,
-   "at": "095119",
+   "at": "061530",
    "shot": "evidence/j13-8.png",
-   "ms": 17677
+   "ms": 4961
   },
   {
    "n": "9",
    "title": "ELITEA-2447 returns a dict that sets several variables",
    "ok": false,
-   "at": "095137",
+   "at": "061535",
    "shot": "evidence/j13-9.png",
-   "ms": 18688
+   "ms": 5055
   },
   {
    "n": "10",
    "title": "ELITEA-2448 elitea_client.get_user_data()",
    "ok": false,
-   "at": "095155",
+   "at": "061540",
    "shot": "evidence/j13-10.png",
-   "ms": 21893
+   "ms": 4975
   },
   {
    "n": "11",
    "title": "ELITEA-2449 input filtering",
    "ok": false,
-   "at": "095217",
+   "at": "061545",
    "shot": "evidence/j13-11.png",
-   "ms": 21464
+   "ms": 6403
   },
   {
    "n": "12",
    "title": "ELITEA-2009 configure the Code node and keep it after reload",
    "ok": false,
-   "at": "095239",
+   "at": "061552",
    "shot": "evidence/j13-12.png",
-   "ms": 45637
+   "ms": 40411
   }
  ],
  "checks": [
@@ -115,56 +115,56 @@
    "step": "1",
    "name": "the pipeline with debug:true runs (not refused)",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-debug2-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-debug2-12181144: HTTP 422 {\"error\":\"Node \"node_a\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "1",
    "name": "the code-debug bucket is listed in Artifacts",
    "ok": false,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished\nQA5-J16-miss-b-12151517\nFinished\nQA5-J16-parent-12151517\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-J6-parent-12151504\nFinished\nWebhook: QA5-pj12-hookX-12151512\nFinished\nWebhook: QA5-pj12-hookX-121",
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nWebhook: QA5-pj12-hookX-12181139\nFinished\nWebhook: QA5-pj12-hookX-12181139\nFinished, unread\nWebhook: QA5-pj12-hookX-12181139\nFinished, unread\nWebhook: QA5-pj12-hookX-12181139\nFinished, unread\nSchedule: QA5-pj12-sched-1",
    "defect": "D1"
   },
   {
    "step": "2",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-dbgfalse-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-dbgfalse-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "2",
    "name": "output is TRANSFORMED-3513",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-dbgfalse-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-dbgfalse-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "the second run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go again | less than a minute ago | QA5-J13-debug2-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-debug2-12181144: HTTP 422 {\"error\":\"Node \"node_a\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "the chat lists both code steps node_a and node_b",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go again | less than a minute ago | QA5-J13-debug2-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-debug2-12181144: HTTP 422 {\"error\":\"Node \"node_a\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "4",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | Run 3513 | less than a minute ago | QA5-J13-single-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-single-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "4",
    "name": "the chat shows TRANSFORMED-3513",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | Run 3513 | less than a minute ago | QA5-J13-single-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-single-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
@@ -192,7 +192,7 @@
    "step": "5",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | Run 3513 multi | less than a minute ago | QA5-J13-names-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-names-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
@@ -206,14 +206,14 @@
    "step": "5",
    "name": "Summarize_Result output is SUMMARY-3513",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | Run 3513 multi | less than a minute ago | QA5-J13-names-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-names-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "6",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | Run 3513 fail | less than a minute ago | QA5-J13-fail-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-fail-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
@@ -232,6 +232,13 @@
   },
   {
    "step": "7",
+   "name": "the pipeline with Code nodes can be saved (rename needs it)",
+   "ok": false,
+   "observed": "fixture pipeline QA5-J13-names-12181144: HTTP 422 {\"error\":\"Node \"Transform_Data\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
    "name": "the name is accepted (no \"no spaces\" message)",
    "ok": false,
    "observed": "Code | Runs custom code to process or transform data. | Name * | ​ | Only letters, numbers and _ - . : are allowed — no spaces. | BASIC | CODE | Type | Fixed | Value | Language | Python | Debug | Save executable Code source and selected input state in a debug snapshot. Artifact permissions control e",
@@ -241,96 +248,97 @@
    "step": "8",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | hello | less than a minute ago | QA5-J13-s2446-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2446-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "8",
    "name": "the output is \"Processed: John Smith\"",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | hello | less than a minute ago | QA5-J13-s2446-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2446-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "9",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | hello_world_foo | less than a minute ago | QA5-J13-s2447-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2447-12181144: HTTP 422 {\"error\":\"Node \"CODE1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "9",
    "name": "the output shows the processed values",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | hello_world_foo | less than a minute ago | QA5-J13-s2447-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2447-12181144: HTTP 422 {\"error\":\"Node \"CODE1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "10",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-s2448-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2448-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "10",
    "name": "the output holds the user data",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-s2448-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2448-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "11",
    "name": "the run is not refused",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-s2449-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2449-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "11",
    "name": "the output says has_var_c: False",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-s2449-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2449-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "11",
    "name": "keys are only var_a and var_b",
    "ok": false,
-   "observed": "Clear Test | Thota Bhargavi Patel | go | less than a minute ago | QA5-J13-s2449-12151518 | Request refused | Configuration type is not supported. | Details for support | less than a minute ago | Claude Haiku 5.5",
+   "observed": "Request refused on save: fixture pipeline QA5-J13-s2449-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
+   "defect": "D1"
+  },
+  {
+   "step": "12",
+   "name": "the pipeline with a Code node can be saved (configure needs it)",
+   "ok": false,
+   "observed": "fixture pipeline QA5-J13-s2446-12181144: HTTP 422 {\"error\":\"Node \"Code1\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "defect": "D1"
   },
   {
    "step": "12",
    "name": "the panel shows CODE Type and Value, Input, Output and Structured output",
    "ok": true,
-   "observed": "Code | Runs custom code to process or transform data. | Name * | ​ | BASIC | CODE | Type | Fixed | Value | Language | Python | Debug | Save executable Code source and selected input state in a debug snapshot. Artifact permissions control export and download. | ADVANCED | Input | Input | user_info | Output | Output | code_output | Interrupt before | Interrupt after | Structured output | Settings | "
+   "observed": "Code | Runs custom code to process or transform data. | Name * | ​ | BASIC | CODE | Type | Fixed | Value | Language | Python | Debug | Save executable Code source and selected input state in a debug snapshot. Artifact permissions control export and download. | ADVANCED | Input | Input | input | Output | Output | res_out | Package lock | Package lock | Optional. Preparation fails when a resolved pa"
   },
   {
    "step": "12",
    "name": "state name res_out is kept (control)",
    "ok": true,
-   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | user_info | code_output | res_out | Context"
+   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | res_out | result2 | code_output | Result | ​ | Name already exists | Context"
   },
   {
    "step": "12",
-   "name": "state name \"result\" is kept, as in the TMS case",
+   "name": "state name \"result\" is kept, as in the TMS case (no reserved-name message)",
    "ok": false,
-   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | user_info | code_output | res_out | Context",
+   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | res_out | result2 | code_output | Result | ​ | This name is reserved by the pipeline runtime. Choose another. | Context",
    "defect": "D2"
   },
   {
    "step": "12",
-   "name": "state name \"output\" is kept",
+   "name": "state name \"output\" is kept (no reserved-name message)",
    "ok": false,
-   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | user_info | code_output | res_out | Context",
+   "observed": "STATE | input | messages | tool_outcomes | last_tool_outcome | res_out | result2 | code_output | Result | ​ | This name is reserved by the pipeline runtime. Choose another. | Context",
    "defect": "D2"
-  },
-  {
-   "step": "12",
-   "name": "after reload the Code node still shows its Input user_info and Output code_output",
-   "ok": true,
-   "observed": "Code | Runs custom code to process or transform data. | Name * | ​ | BASIC | CODE | Type | Fixed | Value | Language | Python | Debug | Save executable Code source and selected input state in a debug snapshot. Artifact permissions control export and download. | ADVANCED | Input | Input | user_info | Output | Output | code_output | Interrupt before | Interrupt after | Structured output | Settings | "
   }
  ],
  "defects": {
@@ -338,98 +346,7 @@
   "D3": "reproduced",
   "D2": "reproduced"
  },
- "fixtures": {
-  "QA5-J13-single-12151518": {
-   "kind": "pipeline",
-   "id": "340",
-   "versions": [
-    {
-     "name": "base",
-     "id": "373"
-    }
-   ]
-  },
-  "QA5-J13-names-12151518": {
-   "kind": "pipeline",
-   "id": "341",
-   "versions": [
-    {
-     "name": "base",
-     "id": "374"
-    }
-   ]
-  },
-  "QA5-J13-fail-12151518": {
-   "kind": "pipeline",
-   "id": "342",
-   "versions": [
-    {
-     "name": "base",
-     "id": "375"
-    }
-   ]
-  },
-  "QA5-J13-debug2-12151518": {
-   "kind": "pipeline",
-   "id": "343",
-   "versions": [
-    {
-     "name": "base",
-     "id": "376"
-    }
-   ]
-  },
-  "QA5-J13-dbgfalse-12151518": {
-   "kind": "pipeline",
-   "id": "344",
-   "versions": [
-    {
-     "name": "base",
-     "id": "377"
-    }
-   ]
-  },
-  "QA5-J13-s2446-12151518": {
-   "kind": "pipeline",
-   "id": "345",
-   "versions": [
-    {
-     "name": "base",
-     "id": "378"
-    }
-   ]
-  },
-  "QA5-J13-s2447-12151518": {
-   "kind": "pipeline",
-   "id": "346",
-   "versions": [
-    {
-     "name": "base",
-     "id": "379"
-    }
-   ]
-  },
-  "QA5-J13-s2448-12151518": {
-   "kind": "pipeline",
-   "id": "347",
-   "versions": [
-    {
-     "name": "base",
-     "id": "380"
-    }
-   ]
-  },
-  "QA5-J13-s2449-12151518": {
-   "kind": "pipeline",
-   "id": "348",
-   "versions": [
-    {
-     "name": "base",
-     "id": "381"
-    }
-   ]
-  }
- },
+ "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
@@ -443,14 +360,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "FAIL",
+ "report_verdict": "BLOCKED · run KNOWN",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-013-code-node-run-debug-state.md",
  "assets": [
@@ -462,8 +379,8 @@
   "UJ-PIPELINE-013-10.png",
   "UJ-PIPELINE-013-11-run.png",
   "UJ-PIPELINE-013-11.png",
-  "UJ-PIPELINE-013-12-panel.png",
-  "UJ-PIPELINE-013-12-reload.png",
+  "UJ-PIPELINE-013-12-panel-legacy.png",
+  "UJ-PIPELINE-013-12-state-output.png",
   "UJ-PIPELINE-013-12-state.png",
   "UJ-PIPELINE-013-12.png",
   "UJ-PIPELINE-013-2-run.png",
@@ -479,13 +396,22 @@
   "UJ-PIPELINE-013-6-details.png",
   "UJ-PIPELINE-013-6-run.png",
   "UJ-PIPELINE-013-6.png",
-  "UJ-PIPELINE-013-7-rename.png",
+  "UJ-PIPELINE-013-7-rename-legacy.png",
   "UJ-PIPELINE-013-7.png",
   "UJ-PIPELINE-013-8-run.png",
   "UJ-PIPELINE-013-8.png",
   "UJ-PIPELINE-013-9-run.png",
   "UJ-PIPELINE-013-9.png",
-  "UJ-PIPELINE-013-KNOWN.webm"
+  "UJ-PIPELINE-013-KNOWN.webm",
+  "UJ-PIPELINE-013-nofixture-dbgfalse.png",
+  "UJ-PIPELINE-013-nofixture-debug2.png",
+  "UJ-PIPELINE-013-nofixture-fail.png",
+  "UJ-PIPELINE-013-nofixture-names.png",
+  "UJ-PIPELINE-013-nofixture-s2446.png",
+  "UJ-PIPELINE-013-nofixture-s2447.png",
+  "UJ-PIPELINE-013-nofixture-s2448.png",
+  "UJ-PIPELINE-013-nofixture-s2449.png",
+  "UJ-PIPELINE-013-nofixture-single.png"
  ],
  "asset_urls": {
   "UJ-PIPELINE-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-0.png",
@@ -496,8 +422,8 @@
   "UJ-PIPELINE-013-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-10.png",
   "UJ-PIPELINE-013-11-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-11-run.png",
   "UJ-PIPELINE-013-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-11.png",
-  "UJ-PIPELINE-013-12-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12-panel.png",
-  "UJ-PIPELINE-013-12-reload.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12-reload.png",
+  "UJ-PIPELINE-013-12-panel-legacy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12-panel-legacy.png",
+  "UJ-PIPELINE-013-12-state-output.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12-state-output.png",
   "UJ-PIPELINE-013-12-state.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12-state.png",
   "UJ-PIPELINE-013-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-12.png",
   "UJ-PIPELINE-013-2-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-2-run.png",
@@ -513,12 +439,21 @@
   "UJ-PIPELINE-013-6-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-6-details.png",
   "UJ-PIPELINE-013-6-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-6-run.png",
   "UJ-PIPELINE-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-6.png",
-  "UJ-PIPELINE-013-7-rename.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-7-rename.png",
+  "UJ-PIPELINE-013-7-rename-legacy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-7-rename-legacy.png",
   "UJ-PIPELINE-013-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-7.png",
   "UJ-PIPELINE-013-8-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-8-run.png",
   "UJ-PIPELINE-013-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-8.png",
   "UJ-PIPELINE-013-9-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-9-run.png",
   "UJ-PIPELINE-013-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-9.png",
-  "UJ-PIPELINE-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-KNOWN.webm"
+  "UJ-PIPELINE-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-KNOWN.webm",
+  "UJ-PIPELINE-013-nofixture-dbgfalse.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-dbgfalse.png",
+  "UJ-PIPELINE-013-nofixture-debug2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-debug2.png",
+  "UJ-PIPELINE-013-nofixture-fail.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-fail.png",
+  "UJ-PIPELINE-013-nofixture-names.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-names.png",
+  "UJ-PIPELINE-013-nofixture-s2446.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-s2446.png",
+  "UJ-PIPELINE-013-nofixture-s2447.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-s2447.png",
+  "UJ-PIPELINE-013-nofixture-s2448.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-s2448.png",
+  "UJ-PIPELINE-013-nofixture-s2449.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-s2449.png",
+  "UJ-PIPELINE-013-nofixture-single.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-013-nofixture-single.png"
  }
 }

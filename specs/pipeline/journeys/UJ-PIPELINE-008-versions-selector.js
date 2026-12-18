@@ -1,7 +1,7 @@
 // UJ-PIPELINE-008 — Keep versions of a pipeline, pick the default, compare the selector with Agents and Skills · journey doc journeys/pipeline/UJ-PIPELINE-008-versions-selector.md · run: ./run.sh UJ-PIPELINE-008
 // SPEC j8-versions-selector — Save versions of a pipeline, switch between them and use the version selector (UJ-PIPELINE-008)
 // Journey:  UJ-PIPELINE-008 (J8) · feature pipelines · written 2026-12-15 by bhargavipatel22 · NG only (expectations = dev behaviour)
-// Repro:    RUN_SESSION=pj8 RUN_PID=<your private project> ./run.sh 8     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj8 RUN_PID=20 ./run.sh 8     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 8
 // Needs:    a project where the QA user can create pipelines, agents and skills, and the model
 //           global.anthropic.claude-haiku-5-5 (published in project 1). Dev walk and TMS table: work/J8/table.md.
@@ -21,8 +21,8 @@
 //           D3 = elitea-ng/elitea-platform#900 (closed, reproduces): rows read "<name> – DD.MM.YYYY", the base row has no
 //                date or creator, the search placeholder is "Search versions"
 //           D4 = elitea-ng/elitea-platform#917 (closed, reproduces): the selectors of Agents, Pipelines and Skills differ in width
-//           U1 = #3789: the "VERSION:" label before the selector is missing
-//           U2 = minor difference, not raised as a bug: the delete dialog asks to type the version name (dev: plain confirm)
+//           U1 = #3789 (user-call row 3): the "VERSION:" label before the selector is missing
+//           U2 = minor difference, no bug (QA decision): the delete dialog asks to type the version name (dev: plain confirm)
 // Evidence: evidence/j8-<VERDICT>.webm (whole journey) · evidence/j8-<step>.png (one per step) · evidence/j8.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = plan steps, every expect() reads the UI (text, control, row);
@@ -41,7 +41,8 @@ const edges = () => page.locator('.react-flow__edge').count();
 const saveBtn = () => page.getByRole('button', { name: 'Save', exact: true });
 const nm = r => r.label.replace(/ – \d\d\.\d\d\.\d{4}$/, '');
 const curName = async () => ((await trig().innerText().catch(() => '')) || '').replace(/ – .*$/, '').trim();
-const versionId = async () => (await page.getByText(/Version ID/i).first().locator('xpath=..').textContent().catch(() => '')).replace(/\D+/g, ' ').trim();
+const versionId = async () => { const x = page.getByTestId('pipeline-config-collapse-button'); if (await x.count() && /Expand/i.test(await x.first().getAttribute('aria-label').catch(() => ''))) { await x.first().click().catch(() => {}); await wait(1200); }   // re-run 1217: NG collapses the config panel (Information lives there)
+  return (await page.getByText(/Version ID/i).first().locator('xpath=..').textContent().catch(() => '')).replace(/\D+/g, ' ').trim(); };
 
 async function openVersions() {
   if (await vmenu().isVisible().catch(() => false)) return;

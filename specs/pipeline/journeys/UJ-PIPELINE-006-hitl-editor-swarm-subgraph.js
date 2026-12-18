@@ -1,7 +1,7 @@
 // UJ-PIPELINE-006 — Finish the HITL editor cases, Swarm + HITL and subgraph state left from Plan 1 · journey doc journeys/pipeline/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.md · run: ./run.sh UJ-PIPELINE-006
 // SPEC j6-hitl-editor-swarm-subgraph — Carry-over: HITL editor tail, Swarm+HITL, subgraph state (UJ-PIPELINE-006)
 // Journey:  work/J6/plan.md (PLAN 2, wave 1) · feature pipelines · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj6 RUN_PID=<your private project> ./run.sh 6     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj6 RUN_PID=20 ./run.sh 6     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 6
 // Needs:    a project where the QA user can create pipelines and agents (Private project, id 20) and the model
 //           global.anthropic.claude-haiku-5-5 (published in project 1). No toolkit, no external account.
@@ -18,7 +18,7 @@
 //             current execution path." (steps 8-10, 1363/1364/1365/1367/2443 and the 1366 attempt without model change)
 //           D2 = #3788: Delete node of an added node
 //             keeps it on the canvas and shows "…nodes[n].transition has no YAML form" (step 1, 1352)
-//           D3 = minor difference, not raised as a bug: route to END, dev shows a reply `END`, NG shows "Pipeline completed." (step 6)
+//           D3 = user-call row 8 (QA: difference noted, not a bug): route to END, dev shows a reply `END`, NG shows "Pipeline completed." (step 6)
 // Not run:  1366 (three LLM models: only Haiku 5.5 was used on dev; NG stops at #2020 before the pause, so no model is varied);
 //           1363 Edit branch and 1364 second pause are asserted only as far as NG gets (blocked by D1).
 // Evidence: evidence/j6-<VERDICT>.webm (whole journey) · evidence/j6-<step>.png (one per step) · evidence/j6.json
@@ -186,10 +186,12 @@ let swarm, swarm2;
 page.on('dialog', d => d.accept().catch(() => {}));
 // Leave the editor through the app's own Cancel -> Discard, so no leave-page dialog opens.
 async function leave() {
-  await page.getByRole('button', { name: 'Cancel', exact: true }).click({ timeout: 2500 }).catch(() => {});
-  await wait(500);
-  await page.getByRole('button', { name: 'Discard', exact: true }).click({ timeout: 2500 }).catch(() => {});
+  // 12-18: NG 7.14 leaves on one Discard click; a stray Cancel/second pass left the editor dirty and the next goto raised beforeunload.
+  await page.getByRole('button', { name: 'Discard', exact: true }).first().click({ timeout: 2500 }).catch(() => {});
   await wait(1000);
+  await page.getByRole('button', { name: 'Discard', exact: true }).first().click({ timeout: 1000 }).catch(() => {});
+  await page.evaluate(() => { window.onbeforeunload = null; window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true); }).catch(() => {});
+  await wait(800);
 }
 const nodeNames = async () => (await page.locator('.react-flow__node').allInnerTexts()).map(t => t.split('\n')[0]);
 const openPipe = async key => { await openApp(`pipelines/all/${P[key].id}`, page.locator('.react-flow__node').first()); await wait(1500); };
@@ -290,7 +292,7 @@ await step(3, 'ELITEA-1361 / 2014: edit USER MESSAGE in YAML, Flow shows it, Sav
   const after = await val();
   await expect('after Save and reload: user message, three routes and edit state key are restored',
     after.includes('Please verify') && ['node_a', 'node_b', 'node_c', 'hitl_edit'].every(v => after.includes(v)), after);
-  info('Input field location (dev: top of the panel; NG: ADVANCED section, minor difference)', await page.getByText(/^Input$/).count());
+  info('Input field location (dev: top of the panel; NG: ADVANCED section, user-call row 9)', await page.getByText(/^Input$/).count());
   await leave();
 });
 
@@ -368,6 +370,18 @@ await step(8, 'ELITEA-1364: Swarm agent with two HITL nodes pauses twice and com
   const txt = (await page.locator('main').innerText()).slice(-300);
   await shot('8-swarm2');
   await expect('the first HITL pause shows Approve and Reject (#2020 stops it on NG)', await hitlCard().count() > 0 && !SWARM_ERR.test(txt), txt, { defect: 'D1' });
+  if (await hitlCard().count() > 0) {
+    await hitlCard().getByTestId('chat-hitl-approve-button').click();
+    await wait(30000);
+    const again = await hitlCard().count() > 0;
+    await shot('8-second-pause');
+    await expect('after the first Approve the pipeline pauses a second time with Approve and Reject (1364)', again && await hitlCard().getByTestId('chat-hitl-approve-button').count() > 0, (await page.locator('main').innerText()).slice(-300), { defect: 'D1' });
+    if (again) {
+      await hitlCard().getByTestId('chat-hitl-approve-button').click();
+      await wait(40000);
+      await expect('after the second Approve the pipeline completes with the DONE marker (1364)', (await page.locator('main').innerText()).includes(M('DONE')), 'second approve', { defect: 'D1' });
+    }
+  }
 });
 
 await step(9, 'ELITEA-1365: from the Chat page, pick the Swarm agent with # and reach the HITL pause', async () => {

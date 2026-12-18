@@ -1,7 +1,7 @@
 // UJ-PIPELINE-013 — Run Python inside a pipeline and read and write state · journey doc journeys/pipeline/UJ-PIPELINE-013-code-node-run-debug-state.md · run: ./run.sh UJ-PIPELINE-013
 // SPEC j13-code-node-run-debug-state — Code node: run, debug, state access (UJ-PIPELINE-013)
 // Journey:  work/J13 (plan.md, table.md) · feature pipelines · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj13 RUN_PID=<your private project> ./run.sh 13     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj13 RUN_PID=20 ./run.sh 13     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 13
 // Needs:    a project where the QA user can create pipelines and the model global.anthropic.claude-haiku-5-5 (project 1).
 // Fixtures: eight pipelines created in step 0 with fresh() names (node ids without spaces, #2930):
@@ -18,7 +18,8 @@
 //   D1 = #3780   a pipeline with a Code node is refused at run ("Request refused: Configuration type is not supported")
 //   D2 = #3791  state names `result` and `output` are dropped without a message (dev keeps them)
 //   D3 = #2930  renaming a node to `Clean Up 3513` is refused ("no spaces"); dev accepts it and stores `CleanUp3513`
-//   D4 = project permission: the Artifacts page of the NG private project lists no bucket and the bucket API answers 403, so the
+//   (2026-12-18 re-run) D1 text is now: 'Node "Code_1" is a Code node, but this deployment has no code sandbox' (#3780 closed as fixed, deployment lacks the sandbox)
+//   D4 = (old; bucket API now answers 200 for project 20) project permission: the Artifacts page of NG project 20 lists no bucket and the bucket API answers 403, so the
 //        code-debug bucket cannot be read there (tagged D1 too: the run is refused first)
 // Evidence: evidence/j13-<VERDICT>.webm (whole journey) · evidence/j13-<step>.png (one per step) · evidence/j13.json
 //
@@ -90,9 +91,10 @@ const create = `/elitea_core/applications/prompt_lib/${PID}`;
 const P = {};
 
 // ---- helpers (locators found in work/J13 probes and the J9 spec) -------------------------------
-const REFUSED = /Request refused|Configuration type is not supported/i;
+const REFUSED = /Request refused|Configuration type is not supported|no code sandbox/i;   // 2026-12-18: #3780 closed, refusal now reads 'Node "X" is a Code node, but this deployment has no code sandbox'
 const chatText = async () => (await page.getByTestId('pipeline-chat-content').innerText().catch(() => '')).replace(/\n+/g, ' | ');
 async function open(key, ready) {
+  if (P[key].err) throw new Error('NOFIX ' + P[key].err);
   await page.evaluate(() => { window.onbeforeunload = null; }).catch(() => {});
   await openApp(`pipelines/all/${P[key].id}`, ready || page.locator('.react-flow__node').first());
   await page.getByRole('button', { name: 'Got it' }).click({ timeout: 800 }).catch(() => {});
@@ -100,6 +102,7 @@ async function open(key, ready) {
 }
 // Open the pipeline, open the test panel in the editor, send msg, wait for a final reply or the refusal.
 async function runIn(key, msg, done) {
+  if (P[key].err) { await page.screenshot({ path: OUT + '/evidence/' + J + '-nofixture-' + key + '.png' }).catch(() => {}); return 'Request refused on save: ' + P[key].err; }
   await open(key);
   const ex = page.getByRole('button', { name: 'Expand the chat panel' });
   if (await ex.count()) await ex.first().click().catch(() => {});
@@ -120,11 +123,22 @@ async function details() {
   return (await page.getByRole('dialog').innerText().catch(() => '')).replace(/\n+/g, ' | ');
 }
 const refused = t => REFUSED.test(t);
+// 2026-12-18: NG refuses to save a Code-node pipeline, so steps 7 and 12 use the Code node of the older UI-built fixture QA5-J13-ui (saved 12-15)
+async function legacy() {
+  const r = await api('GET', `${list}&query=QA5-J13-ui`);
+  const row = (r.json?.rows || r.json?.items || []).find(x => x.name === 'QA5-J13-ui');
+  if (!row) throw new Error('NOFIX QA5-J13-ui not found');
+  P.legacy = { id: String(row.id), name: row.name };
+  await open('legacy', page.locator('[data-testid^="pipeline-node-v2-card-code"]').first());
+  await page.locator('[data-testid^="pipeline-node-v2-card-code"]').first().click({ force: true });
+  await page.getByTestId('pipeline-node-panel').waitFor({ timeout: 15000 });
+}
 
 await step(0, 'Seed fixtures (API)', async () => {
   for (const k of Object.keys(Y)) {
-    const r = await fixture('pipeline', { list, create, body: body(fresh(`QA5-J13-${k}`), Y[k]) });
-    P[k] = { id: String(r.id), name: r.name };
+    // 2026-12-18: NG answers 422 'Node X is a Code node, but this deployment has no code sandbox' on save (#3780): keep the text as the result
+    try { const r = await fixture('pipeline', { list, create, body: body(fresh(`QA5-J13-${k}`), Y[k]) }); P[k] = { id: String(r.id), name: r.name }; }
+    catch (e) { P[k] = { err: String(e.message).replace(/\\"/g, '"').slice(0, 300) }; }
   }
   await note('fixtures', fixtures);
 });
@@ -186,6 +200,17 @@ await step(6, 'ELITEA-5069 / 5072 a failing code node keeps its name and shows b
 });
 
 await step(7, 'ELITEA-5070 rename the code node to "Clean Up 3513"', async () => {
+  if (P.names.err) {
+    await expect('the pipeline with Code nodes can be saved (rename needs it)', false, P.names.err, { defect: 'D1' });
+    await legacy();
+    const nm = page.getByTestId('pipeline-node-panel-name-input');
+    const inp = (await nm.locator('input').count()) ? nm.locator('input').first() : nm;
+    await inp.click(); await inp.press('Control+A'); await page.keyboard.type('Clean Up 3513'); await page.keyboard.press('Tab');
+    await wait(800); await shot('7-rename-legacy');
+    const panel = await page.getByTestId('pipeline-node-panel').innerText();
+    await expect('the name is accepted (no "no spaces" message)', !/no spaces/i.test(panel), panel.replace(/\n+/g, ' | ').slice(0, 300), { defect: 'D3' });
+    return;
+  }
   await open('names', page.locator('[data-testid="pipeline-node-v2-card-transform-data"]'));
   await page.locator('[data-testid="pipeline-node-v2-card-transform-data"]').click({ force: true });
   await page.getByTestId('pipeline-node-panel').waitFor({ timeout: 15000 });
@@ -214,6 +239,15 @@ for (const [i, [key, msg, rx, label, ok]] of [
 }
 
 await step(12, 'ELITEA-2009 configure the Code node and keep it after reload', async () => {
+  if (P.s2446.err) {
+    await expect('the pipeline with a Code node can be saved (configure needs it)', false, P.s2446.err, { defect: 'D1' });
+    await legacy();
+    await page.getByTestId('pipeline-node-panel').evaluate(el => { const a = [...el.querySelectorAll('span,div,button')].find(x => x.children.length === 0 && x.textContent.trim().toUpperCase() === 'ADVANCED'); if (a) a.click(); }).catch(() => {});
+    await wait(800);
+    const pl = (await page.getByTestId('pipeline-node-panel').innerText()).replace(/\n+/g, ' | ');
+    await shot('12-panel-legacy');
+    await expect('the panel shows CODE Type and Value, Input, Output and Structured output', ['Type', 'Value', 'Input', 'Output', 'Structured output'].every(s => pl.includes(s)), pl.slice(0, 400));
+  } else {
   await open('s2446', page.locator('[data-testid="pipeline-node-v2-card-code1"]'));
   await page.locator('[data-testid="pipeline-node-v2-card-code1"]').click({ force: true });
   await page.getByTestId('pipeline-node-panel').waitFor({ timeout: 15000 });
@@ -222,12 +256,14 @@ await step(12, 'ELITEA-2009 configure the Code node and keep it after reload', a
   const p = (await page.getByTestId('pipeline-node-panel').innerText()).replace(/\n+/g, ' | ');
   await shot('12-panel');
   await expect('the panel shows CODE Type and Value, Input, Output and Structured output', ['Type', 'Value', 'Input', 'Output', 'Structured output'].every(s => p.includes(s)), p.slice(0, 400));
+  }
   await page.getByTestId('pipeline-state-toggle-wrapper').click({ force: true });
   const drawer = page.getByTestId('pipeline-state-drawer');
   await drawer.waitFor({ timeout: 10000 });
   const add = async name => {
     await drawer.getByText('Context').click(); await wait(600);
     const f = drawer.locator('input[type=text], input:not([type])').last();
+    await f.click(); await f.press('Control+A'); await page.keyboard.press('Delete');   // 2026-12-18: the new field must be empty (run 2 typed into 'res_out')
     await f.focus(); await page.keyboard.type(name, { delay: 40 }); await page.keyboard.press('Enter'); await wait(800);
     return (await drawer.innerText()).replace(/\n+/g, ' | ');
   };
@@ -235,10 +271,12 @@ await step(12, 'ELITEA-2009 configure the Code node and keep it after reload', a
   await expect('state name res_out is kept (control)', t1.includes('res_out'), t1);
   const t2 = await add('result');
   await shot('12-state');
-  await expect('state name "result" is kept, as in the TMS case', / result( |$)/.test(t2) || t2.includes('| result |'), t2, { defect: 'D2' });
+  await expect('state name "result" is kept, as in the TMS case (no reserved-name message)', !/reserved/i.test(t2) && /\| result \|/.test(t2), t2, { defect: 'D2' });
   const t3 = await add('output');
-  await expect('state name "output" is kept', t3.includes('| output |'), t3, { defect: 'D2' });
+  await shot('12-state-output');
+  await expect('state name "output" is kept (no reserved-name message)', !/reserved/i.test(t3) && t3.includes('| output |'), t3, { defect: 'D2' });
   await page.getByTestId('pipeline-state-drawer-close-button').click();
+  if (P.s2446.err) return;   // no saved Code-node fixture to reload (D1)
   await open('s2446', page.locator('[data-testid="pipeline-node-v2-card-code1"]'));
   await page.locator('[data-testid="pipeline-node-v2-card-code1"]').click({ force: true });
   await page.getByTestId('pipeline-node-panel').waitFor({ timeout: 15000 });

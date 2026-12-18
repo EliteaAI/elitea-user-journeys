@@ -1,89 +1,147 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-001-llm-node.js",
- "run": "12101111",
+ "run": "12180050",
  "base": "https://demo.elitea.ai",
  "project": "20",
- "ok": true,
+ "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Open Pipelines and start a new pipeline (no fixtures needed)",
    "ok": true,
-   "at": "054126",
+   "at": "192035",
    "shot": "evidence/j1-0.png",
-   "ms": 8044
+   "ms": 8609
   },
   {
    "n": "1",
    "title": "New pipeline form: name, description, default LLM node YAML, model",
-   "ok": true,
-   "at": "054134",
+   "ok": false,
+   "at": "192044",
    "shot": "evidence/j1-1.png",
-   "ms": 9229
+   "ms": 13929
   },
   {
    "n": "2",
    "title": "Save: the pipeline is created and opens in the editor (Flow + node)",
    "ok": true,
-   "at": "054143",
+   "at": "192058",
    "shot": "evidence/j1-2.png",
-   "ms": 9213
+   "ms": 10499
   },
   {
    "n": "3",
    "title": "Open the LLM node: System, Task, Chat history and Output are editable",
    "ok": true,
-   "at": "054152",
+   "at": "192108",
    "shot": "evidence/j1-3.png",
-   "ms": 11527
+   "ms": 11621
   },
   {
    "n": "4",
    "title": "Set System (fixed + marker), Task (f-string {input}), Chat history []",
    "ok": true,
-   "at": "054204",
+   "at": "192120",
    "shot": "evidence/j1-4.png",
-   "ms": 18608
+   "ms": 18519
   },
   {
    "n": "5",
    "title": "Output: state variable and output type",
    "ok": true,
-   "at": "054222",
+   "at": "192139",
    "shot": "evidence/j1-5.png",
-   "ms": 8137
+   "ms": 7860
   },
   {
    "n": "6",
    "title": "Pick the model; the YAML tab shows the same node",
    "ok": true,
-   "at": "054230",
+   "at": "192146",
    "shot": "evidence/j1-6.png",
-   "ms": 11166
+   "ms": 13691
   },
   {
    "n": "7",
    "title": "Save, reload: the edits are still there (persisted)",
    "ok": true,
-   "at": "054241",
+   "at": "192200",
    "shot": "evidence/j1-7.png",
-   "ms": 14431
+   "ms": 13672
   },
   {
    "n": "8",
    "title": "Chat with the pipeline: the reply carries the System marker",
    "ok": true,
-   "at": "054256",
+   "at": "192214",
    "shot": "evidence/j1-8.png",
-   "ms": 12889
+   "ms": 12186
   },
   {
    "n": "9",
    "title": "The run is shown as finished in the chat (no error)",
    "ok": true,
-   "at": "054309",
+   "at": "192226",
    "shot": "evidence/j1-9.png",
-   "ms": 3342
+   "ms": 3308
+  },
+  {
+   "n": "10",
+   "title": "Seed the re-run fixtures (API): Claude, GPT, two-node and toolkit pipelines",
+   "ok": true,
+   "at": "192229",
+   "shot": "evidence/j1-10.png",
+   "ms": 12633
+  },
+  {
+   "n": "11",
+   "title": "0829/0830: run chip after a run, \"Run 2 details\" after a second run, history icon",
+   "ok": true,
+   "at": "192242",
+   "shot": "evidence/j1-11.png",
+   "ms": 40889
+  },
+  {
+   "n": "12",
+   "title": "0785: empty System, Claude: the pipeline runs without error",
+   "ok": true,
+   "at": "192323",
+   "shot": "evidence/j1-12.png",
+   "ms": 27250
+  },
+  {
+   "n": "13",
+   "title": "0786: non-empty System, Claude (UPPERCASE): the pipeline runs without error",
+   "ok": true,
+   "at": "192350",
+   "shot": "evidence/j1-13.png",
+   "ms": 28227
+  },
+  {
+   "n": "14",
+   "title": "0787: empty System, GPT: the pipeline runs without error",
+   "ok": true,
+   "at": "192418",
+   "shot": "evidence/j1-14.png",
+   "ms": 26943
+  },
+  {
+   "n": "15",
+   "title": "0784: two LLM nodes (one empty System): the pipeline runs without error",
+   "ok": true,
+   "at": "192445",
+   "shot": "evidence/j1-15.png",
+   "ms": 28366
+  },
+  {
+   "n": "16",
+   "title": "0795/0797/0798/0788: toolkits on the LLM node (pick, two toolkits, remove one, YAML)",
+   "ok": false,
+   "at": "192514",
+   "error": "locator.fill: Timeout 30000ms exceeded.",
+   "shot": "evidence/j1-16-error.png",
+   "ms": 46518,
+   "kind": "locator"
   }
  ],
  "checks": [
@@ -113,10 +171,24 @@
    "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: LLM_1\nnodes:\n  - id: LLM_1\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fstring\n        value: You are a helpful assistant.\n      task:\n        type: variable\n        value: input\n    outpu"
   },
   {
-   "step": "2",
-   "name": "breadcrumb shows the new pipeline name",
+   "step": "1",
+   "name": "0915 D7: Save stays disabled when Name holds only spaces, as on dev",
+   "ok": false,
+   "observed": "spaces",
+   "defect": "D7"
+  },
+  {
+   "step": "1",
+   "name": "0915 D4: Save is enabled with a Name and no Description, as on dev",
    "ok": true,
-   "observed": "QA5-pj1-llm-12101111"
+   "observed": "name only",
+   "defect": "D4"
+  },
+  {
+   "step": "2",
+   "name": "the toolbar/breadcrumb shows the new pipeline name",
+   "ok": true,
+   "observed": "base\nSave As Version\nSave\nDiscard\nChat"
   },
   {
    "step": "2",
@@ -129,9 +201,29 @@
   },
   {
    "step": "2",
+   "name": "url after save",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/pipelines/latest/822?name=QA5-pj1-llm-12180050"
+  },
+  {
+   "step": "2",
+   "name": "0917 D3: the editor has an Editor notes section, as on dev",
+   "ok": true,
+   "observed": "EDITOR NOTES"
+  },
+  {
+   "step": "2",
    "name": "pipeline id",
    "ok": true,
    "info": true
+  },
+  {
+   "step": "3",
+   "name": "url at step 3",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/pipelines/latest/822?name=QA5-pj1-llm-12180050"
   },
   {
    "step": "3",
@@ -167,7 +259,7 @@
    "step": "4",
    "name": "System value shows the marker",
    "ok": true,
-   "observed": "Reply with exactly one line and nothing else: Ref: QA5-12101111-SYS"
+   "observed": "Reply with exactly one line and nothing else: Ref: QA5-12180050-SYS"
   },
   {
    "step": "4",
@@ -220,13 +312,13 @@
    "step": "6",
    "name": "YAML carries the marker, the {input} task and output messages",
    "ok": true,
-   "observed": "Pipelines\nQA5-pj1-llm-12101111\nbase\nSave As Version\nChat\nSave\nCancel\nGENERAL\nName *\nDescription *\nEnable MCP access\nTags\nWELCOME MESSAGE\nCHAT STARTERS\n+ Starter\nADVANCED\nModel\n\nClaude Haiku 5.5\n\nStep limit\nTOOLS\nToolkit\nMCP\nAgent\nPipeline\nINTERNAL TOOLS\nAttachments\nTRIGGERS & SCHEDULES\nAn external system can start this pipeline version by calling this URL with its secret.\nThis pipeline has no trig"
+   "observed": "Pipelines\nQA5-pj1-llm-12180050\nbase\nSave As Version\nSave\nDiscard\nChat\nGENERAL\nName *\nDescription\nEnable MCP access\nTags\nTOOLS\nTools you select in nodes will appear here.\nINTERNAL TOOLS\nAttachments\nWELCOME MESSAGE\nCHAT STARTERS\n+ Starter\nTRIGGERS & SCHEDULES\nAn external system can start this pipeline version by calling this URL with its secret.\nThis pipeline has no trigger URL.\nWebhook type\nCustom "
   },
   {
    "step": "7",
    "name": "System marker survived save + reload",
    "ok": true,
-   "observed": "Reply with exactly one line and nothing else: Ref: QA5-12101111-SYS"
+   "observed": "Reply with exactly one line and nothing else: Ref: QA5-12180050-SYS"
   },
   {
    "step": "7",
@@ -238,23 +330,184 @@
    "step": "8",
    "name": "reply carries the System marker",
    "ok": true,
-   "observed": "Ref: QA5-12101111-SYS"
+   "observed": "Ref: QA5-12180050-SYS"
   },
   {
    "step": "9",
    "name": "no error text in the reply",
    "ok": true,
-   "observed": "Elitea\nGoal: Respond to the greeting.\nThought for less than a second\n\nRef: QA5-12101111-SYS\n\nless than a minute ago"
+   "observed": "Elitea\nWorked for <1s\n\nRef: QA5-12180050-SYS\n\nFinal state (1 keys)\nless than a minute ago"
+  },
+  {
+   "step": "10",
+   "name": "all re-run fixtures exist",
+   "ok": true,
+   "observed": [
+    "QA5-J1-R-0785-12180050",
+    "QA5-J1-R-0786-12180050",
+    "QA5-J1-R-0787-12180050",
+    "QA5-J1-R-0784-12180050",
+    "QA5-J1-R-tk-12180050",
+    "QA5-J1-R-art-12180050",
+    "QA5-J1-R-artb-12180050"
+   ]
+  },
+  {
+   "step": "11",
+   "name": "0829: no run chip before the first run",
+   "ok": true,
+   "observed": []
+  },
+  {
+   "step": "11",
+   "name": "0829: chip \"Run 1 details\" after the first run",
+   "ok": true,
+   "observed": [
+    "Run 1 details"
+   ]
+  },
+  {
+   "step": "11",
+   "name": "0830: chip \"Run 2 details\" after the second run, no refresh",
+   "ok": true,
+   "observed": [
+    "Run 2 details"
+   ]
+  },
+  {
+   "step": "11",
+   "name": "0829: the history icon is there",
+   "ok": true,
+   "observed": "pipeline-history-tab"
+  },
+  {
+   "step": "12",
+   "name": "0785: empty System, Claude: run finished with a reply",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0785-12180050\nWorked for <1s\n\nHello! I'm the AI assistant running this Elitea pipeline node. I don't have any task instructions beyond this message yet, so please tell"
+  },
+  {
+   "step": "12",
+   "name": "0785: empty System, Claude: no error text",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0785-12180050\nWorked for <1s\n\nHello! I'm the AI assistant running this Elitea pipeline node. I don't have any task instructions beyond this message yet, so please tell"
+  },
+  {
+   "step": "13",
+   "name": "0786: non-empty System, Claude (UPPERCASE): run finished with a reply",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0786-12180050\nWorked for 1s\n\nHELLO! HOW CAN I HELP YOU TODAY?\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nClaude Haiku 5.5"
+  },
+  {
+   "step": "13",
+   "name": "0786: non-empty System, Claude (UPPERCASE): no error text",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0786-12180050\nWorked for 1s\n\nHELLO! HOW CAN I HELP YOU TODAY?\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nClaude Haiku 5.5"
+  },
+  {
+   "step": "14",
+   "name": "0787: empty System, GPT: run finished with a reply",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0787-12180050\nWorked for <1s\n\nHello! How can I help?\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nGPT-6-Luna"
+  },
+  {
+   "step": "14",
+   "name": "0787: empty System, GPT: no error text",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0787-12180050\nWorked for <1s\n\nHello! How can I help?\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nGPT-6-Luna"
+  },
+  {
+   "step": "15",
+   "name": "0784: two LLM nodes (one empty System): run finished with a reply",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0784-12180050\nWorked for 1s\n\nHello! I'm running as a single node in an Elitea pipeline, so I'm ready to handle the task assigned to this step. What would you like me t"
+  },
+  {
+   "step": "15",
+   "name": "0784: two LLM nodes (one empty System): no error text",
+   "ok": true,
+   "observed": "\nless than a minute ago\nQA5-J1-R-0784-12180050\nWorked for 1s\n\nHello! I'm running as a single node in an Elitea pipeline, so I'm ready to handle the task assigned to this step. What would you like me t"
+  },
+  {
+   "step": "16",
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "locator.fill: Timeout 30000ms exceeded."
   }
  ],
- "defects": {},
- "fixtures": {},
+ "defects": {
+  "D7": "reproduced",
+  "D4": "not reproduced"
+ },
+ "fixtures": {
+  "QA5-J1-R-0785-12180050": {
+   "kind": "pipeline",
+   "id": "827",
+   "versions": [
+    {
+     "name": "base",
+     "id": "894"
+    }
+   ]
+  },
+  "QA5-J1-R-0786-12180050": {
+   "kind": "pipeline",
+   "id": "828",
+   "versions": [
+    {
+     "name": "base",
+     "id": "895"
+    }
+   ]
+  },
+  "QA5-J1-R-0787-12180050": {
+   "kind": "pipeline",
+   "id": "829",
+   "versions": [
+    {
+     "name": "base",
+     "id": "896"
+    }
+   ]
+  },
+  "QA5-J1-R-0784-12180050": {
+   "kind": "pipeline",
+   "id": "830",
+   "versions": [
+    {
+     "name": "base",
+     "id": "897"
+    }
+   ]
+  },
+  "QA5-J1-R-tk-12180050": {
+   "kind": "pipeline",
+   "id": "831",
+   "versions": [
+    {
+     "name": "base",
+     "id": "898"
+    }
+   ]
+  },
+  "QA5-J1-R-art-12180050": {
+   "kind": "toolkit",
+   "id": "317",
+   "versions": []
+  },
+  "QA5-J1-R-artb-12180050": {
+   "kind": "toolkit",
+   "id": "318",
+   "versions": []
+  }
+ },
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "PASS",
+ "error": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByPlaceholder(/search/i).first()\u001b[22m\n\n    at pickToolkit (evalmachine.<anonymous>:535:65)\n    at async evalmachine.<anonymous>:577:3\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:573:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\thotabhargavi_patel\\AppData\\Local\\npm-cache\\_npx\\31e32ef8478fbf80\\node_modules\\playwright-core\\lib\\coreBundle.js:71419:13",
+ "verdict": "FAIL",
  "id": "UJ-PIPELINE-001",
  "slug": "llm-node",
  "n": 1,
@@ -262,21 +515,31 @@
  "priority": "1",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run FAIL (steps 0-15 pass, step 16 spec fail, 17-18 not run)",
  "published": {
   "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
   "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-10T15:10Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-001-llm-node.md",
  "assets": [
   "UJ-PIPELINE-001-0.png",
   "UJ-PIPELINE-001-1.png",
+  "UJ-PIPELINE-001-1.webm",
+  "UJ-PIPELINE-001-10.png",
+  "UJ-PIPELINE-001-11.png",
+  "UJ-PIPELINE-001-12.png",
+  "UJ-PIPELINE-001-13.png",
+  "UJ-PIPELINE-001-14.png",
+  "UJ-PIPELINE-001-15.png",
+  "UJ-PIPELINE-001-16-error.png",
   "UJ-PIPELINE-001-2.png",
+  "UJ-PIPELINE-001-2.webm",
   "UJ-PIPELINE-001-3.png",
+  "UJ-PIPELINE-001-3.webm",
   "UJ-PIPELINE-001-4.png",
   "UJ-PIPELINE-001-5.png",
   "UJ-PIPELINE-001-6.png",
@@ -284,14 +547,42 @@
   "UJ-PIPELINE-001-8-reply.png",
   "UJ-PIPELINE-001-8.png",
   "UJ-PIPELINE-001-9.png",
-  "UJ-PIPELINE-001-ng-jsonschema.png",
-  "UJ-PIPELINE-001-PASS.webm"
+  "UJ-PIPELINE-001-ctrl-spaces-name-enabled.png",
+  "UJ-PIPELINE-001-FAIL.webm",
+  "UJ-PIPELINE-001-manual-0788-yaml-clean.png",
+  "UJ-PIPELINE-001-manual-0788-yaml.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-json-notk.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-list-notk.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-msg-tk.png",
+  "UJ-PIPELINE-001-manual-0793-list-uiattach-run.png",
+  "UJ-PIPELINE-001-manual-0793-run.png",
+  "UJ-PIPELINE-001-manual-0793-ui-toolkit-run.png",
+  "UJ-PIPELINE-001-manual-0795-after-clear.png",
+  "UJ-PIPELINE-001-manual-0797-picked.png",
+  "UJ-PIPELINE-001-manual-0798-0795-tools-after-remove.png",
+  "UJ-PIPELINE-001-manual-0798-two.png",
+  "UJ-PIPELINE-001-manual-0803-json-state.png",
+  "UJ-PIPELINE-001-manual-0803-json-uiattach-run.png",
+  "UJ-PIPELINE-001-manual-0803-list-run.png",
+  "UJ-PIPELINE-001-manual-0913-create-page.png",
+  "UJ-PIPELINE-001-manual-2045-run.png",
+  "UJ-PIPELINE-001-manual-d6-space-name.png"
  ],
  "asset_urls": {
   "UJ-PIPELINE-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-0.png",
   "UJ-PIPELINE-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-1.png",
+  "UJ-PIPELINE-001-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-1.webm",
+  "UJ-PIPELINE-001-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-10.png",
+  "UJ-PIPELINE-001-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-11.png",
+  "UJ-PIPELINE-001-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-12.png",
+  "UJ-PIPELINE-001-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-13.png",
+  "UJ-PIPELINE-001-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-14.png",
+  "UJ-PIPELINE-001-15.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-15.png",
+  "UJ-PIPELINE-001-16-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-16-error.png",
   "UJ-PIPELINE-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-2.png",
+  "UJ-PIPELINE-001-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-2.webm",
   "UJ-PIPELINE-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-3.png",
+  "UJ-PIPELINE-001-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-3.webm",
   "UJ-PIPELINE-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-4.png",
   "UJ-PIPELINE-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-5.png",
   "UJ-PIPELINE-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-6.png",
@@ -299,7 +590,25 @@
   "UJ-PIPELINE-001-8-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-8-reply.png",
   "UJ-PIPELINE-001-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-8.png",
   "UJ-PIPELINE-001-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-9.png",
-  "UJ-PIPELINE-001-ng-jsonschema.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-ng-jsonschema.png",
-  "UJ-PIPELINE-001-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-PASS.webm"
+  "UJ-PIPELINE-001-ctrl-spaces-name-enabled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-ctrl-spaces-name-enabled.png",
+  "UJ-PIPELINE-001-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-FAIL.webm",
+  "UJ-PIPELINE-001-manual-0788-yaml-clean.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0788-yaml-clean.png",
+  "UJ-PIPELINE-001-manual-0788-yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0788-yaml.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-json-notk.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-ctrl-json-notk.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-list-notk.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-ctrl-list-notk.png",
+  "UJ-PIPELINE-001-manual-0793-ctrl-msg-tk.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-ctrl-msg-tk.png",
+  "UJ-PIPELINE-001-manual-0793-list-uiattach-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-list-uiattach-run.png",
+  "UJ-PIPELINE-001-manual-0793-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-run.png",
+  "UJ-PIPELINE-001-manual-0793-ui-toolkit-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0793-ui-toolkit-run.png",
+  "UJ-PIPELINE-001-manual-0795-after-clear.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0795-after-clear.png",
+  "UJ-PIPELINE-001-manual-0797-picked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0797-picked.png",
+  "UJ-PIPELINE-001-manual-0798-0795-tools-after-remove.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0798-0795-tools-after-remove.png",
+  "UJ-PIPELINE-001-manual-0798-two.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0798-two.png",
+  "UJ-PIPELINE-001-manual-0803-json-state.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0803-json-state.png",
+  "UJ-PIPELINE-001-manual-0803-json-uiattach-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0803-json-uiattach-run.png",
+  "UJ-PIPELINE-001-manual-0803-list-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0803-list-run.png",
+  "UJ-PIPELINE-001-manual-0913-create-page.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-0913-create-page.png",
+  "UJ-PIPELINE-001-manual-2045-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-2045-run.png",
+  "UJ-PIPELINE-001-manual-d6-space-name.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-001-manual-d6-space-name.png"
  }
 }

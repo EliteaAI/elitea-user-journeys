@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-002-state-data-flow.js",
- "run": "12101235",
+ "run": "12180021",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,81 +9,177 @@
    "n": "0",
    "title": "Seed the state pipeline (API)",
    "ok": true,
-   "at": "070601",
+   "at": "185143",
    "shot": "evidence/j2-0.png",
-   "ms": 5820
+   "ms": 5815
   },
   {
    "n": "1",
    "title": "Open the pipeline: canvas shows two State modifiers, a Printer and an LLM node",
    "ok": true,
-   "at": "070607",
+   "at": "185149",
    "shot": "evidence/j2-1.png",
-   "ms": 13839
+   "ms": 15814
   },
   {
    "n": "2",
    "title": "States panel lists the declared variables; add a new String variable and save",
    "ok": true,
-   "at": "070621",
+   "at": "185205",
    "shot": "evidence/j2-2.png",
-   "ms": 28897
+   "ms": 30096
   },
   {
    "n": "3",
    "title": "Reserved, invalid and duplicate state names; system variable toggle writes to YAML",
    "ok": false,
-   "at": "070650",
+   "at": "185235",
    "shot": "evidence/j2-3.png",
-   "ms": 50834
+   "ms": 56325
   },
   {
    "n": "4",
    "title": "State modifier node: template, input and output are shown; edit the template",
    "ok": true,
-   "at": "070741",
+   "at": "185332",
    "shot": "evidence/j2-4.png",
-   "ms": 14360
+   "ms": 14638
   },
   {
    "n": "5",
    "title": "Printer node: type { to pick a state variable; the F-String value is saved",
    "ok": true,
-   "at": "070755",
+   "at": "185346",
    "shot": "evidence/j2-5.png",
-   "ms": 28400
+   "ms": 29468
   },
   {
    "n": "6",
    "title": "YAML tab: the printer is an fstring with single braces; modified template persisted",
    "ok": true,
-   "at": "070823",
+   "at": "185416",
    "shot": "evidence/j2-6.png",
-   "ms": 10668
+   "ms": 10838
   },
   {
    "n": "7",
    "title": "Chat run 1: State Modifiers fill topic and counter; the Printer shows them and pauses",
    "ok": true,
-   "at": "070834",
+   "at": "185426",
    "shot": "evidence/j2-7.png",
-   "ms": 16067
+   "ms": 15449
   },
   {
    "n": "8",
    "title": "Resume: the LLM node reads the same state in its f-string prompt",
    "ok": true,
-   "at": "070850",
+   "at": "185442",
    "shot": "evidence/j2-8.png",
-   "ms": 12993
+   "ms": 18974
   },
   {
    "n": "9",
    "title": "Chat run 2: state starts fresh (counter is 3 again, not 5); topic follows the new input",
    "ok": true,
-   "at": "070903",
+   "at": "185501",
    "shot": "evidence/j2-9.png",
-   "ms": 16622
+   "ms": 18329
+  },
+  {
+   "n": "10",
+   "title": "Run details (TMS 2453, #3543): timeline names every step incl. the Printer; STATES Before/After",
+   "ok": false,
+   "at": "185519",
+   "shot": "evidence/j2-10.png",
+   "ms": 49424
+  },
+  {
+   "n": "11",
+   "title": "State modifier clears messages (TMS 0840): NodeB still replies; Clear step shows Before items / After []",
+   "ok": false,
+   "at": "185609",
+   "shot": "evidence/j2-11.png",
+   "ms": 190223
+  },
+  {
+   "n": "12",
+   "title": "Jinja filters (TMS 2035) and an undeclared {nope}",
+   "ok": true,
+   "at": "185919",
+   "shot": "evidence/j2-12.png",
+   "ms": 22046
+  },
+  {
+   "n": "13",
+   "title": "Subgraph state sharing (TMS 2443, #2020): parent state reaches the child, child state_2 comes back",
+   "ok": false,
+   "at": "185941",
+   "shot": "evidence/j2-13.png",
+   "ms": 204729
+  },
+  {
+   "n": "14s",
+   "title": "Seed the config pipeline (12 extra state variables)",
+   "ok": true,
+   "at": "190306",
+   "shot": "evidence/j2-14s.png",
+   "ms": 2759
+  },
+  {
+   "n": "14",
+   "title": "1332: open the editor, the { list in the LLM task shows all variables",
+   "ok": true,
+   "at": "190308",
+   "shot": "evidence/j2-14.png",
+   "ms": 16661
+  },
+  {
+   "n": "15",
+   "title": "1338: manual {custom_label} text is kept, no suggestion",
+   "ok": true,
+   "at": "190325",
+   "shot": "evidence/j2-15.png",
+   "ms": 7997
+  },
+  {
+   "n": "16",
+   "title": "2035: State modifier panel sections and values; edit and save",
+   "ok": true,
+   "at": "190333",
+   "shot": "evidence/j2-16.png",
+   "ms": 11243
+  },
+  {
+   "n": "17",
+   "title": "2039: Printer panel: F-String value and final message",
+   "ok": true,
+   "at": "190344",
+   "shot": "evidence/j2-17.png",
+   "ms": 4472
+  },
+  {
+   "n": "18",
+   "title": "1336: add a new String variable in the State drawer, { offers it with no reload",
+   "ok": true,
+   "at": "190349",
+   "shot": "evidence/j2-18.png",
+   "ms": 17014
+  },
+  {
+   "n": "19",
+   "title": "Save (no reload) and read YAML",
+   "ok": true,
+   "at": "190406",
+   "shot": "evidence/j2-19.png",
+   "ms": 17145
+  },
+  {
+   "n": "20",
+   "title": "API: reserved state names are accepted by the server, as on dev (TMS 3426 steps 4-5)",
+   "ok": true,
+   "at": "190423",
+   "shot": "evidence/j2-20.png",
+   "ms": 7896
   }
  ],
  "checks": [
@@ -211,7 +307,9 @@
       false
      ]
     },
-    "msg": []
+    "msg": [
+     "This pipeline has a human-input (HITL) or Printer node, or an interrupt. A scheduled run has nobody to answer it and will stall there. You can still save the schedule."
+    ]
    },
    "defect": "D1"
   },
@@ -238,10 +336,10 @@
   {
    "step": "3",
    "name": "invalid name \"1bad name\" shows a visible validation message",
-   "ok": false,
+   "ok": true,
    "observed": {
     "r": {
-     "text": "STATE | input | messages | tool_outcomes | last_tool_outcome | topic | counter | note_text | Context",
+     "text": "STATE | input | messages | tool_outcomes | last_tool_outcome | topic | counter | note_text | ​ | Only letters, numbers and underscore are allowed. It should start with a letter. | Context",
      "sw": [
       true,
       true,
@@ -249,17 +347,20 @@
       false
      ]
     },
-    "msg": []
+    "msg": [
+     "This pipeline has a human-input (HITL) or Printer node, or an interrupt. A scheduled run has nobody to answer it and will stall there. You can still save the schedule.",
+     "​"
+    ]
    },
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "duplicate name \"topic\" shows a visible message",
-   "ok": false,
+   "ok": true,
    "observed": {
     "r": {
-     "text": "STATE | input | messages | tool_outcomes | last_tool_outcome | topic | counter | note_text | Context",
+     "text": "STATE | input | messages | tool_outcomes | last_tool_outcome | topic | counter | note_text | ​ | Name already exists | Context",
      "sw": [
       true,
       true,
@@ -267,7 +368,10 @@
       false
      ]
     },
-    "msg": []
+    "msg": [
+     "This pipeline has a human-input (HITL) or Printer node, or an interrupt. A scheduled run has nobody to answer it and will stall there. You can still save the schedule.",
+     "​"
+    ]
    },
    "defect": "D1"
   },
@@ -331,13 +435,13 @@
    "step": "5",
    "name": "{counter} inserted with both braces",
    "ok": true,
-   "observed": "Topic={topic} Count={counter} Ref: QA5-12101235-PRINT Note={counter}"
+   "observed": "Topic={topic} Count={counter} Ref: QA5-12180021-PRINT Note={counter}"
   },
   {
    "step": "5",
    "name": "Printer value persisted after save + reload",
    "ok": true,
-   "observed": "Topic={topic} Count={counter} Ref: QA5-12101235-PRINT Note={counter}"
+   "observed": "Topic={topic} Count={counter} Ref: QA5-12180021-PRINT Note={counter}"
   },
   {
    "step": "6",
@@ -361,81 +465,527 @@
    "step": "7",
    "name": "printer shows topic upper-cased and trimmed: QA5 HELLO WORLD",
    "ok": true,
-   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "7",
    "name": "counter = 1 + 2 = 3 after the edited State modifier",
    "ok": true,
-   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "7",
    "name": "printer shows the added Note={counter} resolved: Note=3",
    "ok": true,
-   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "7",
    "name": "no literal {topic} or {counter} left",
    "ok": true,
-   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "7",
    "name": "chat says how to resume (pipeline paused for the user)",
    "ok": true,
-   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 HELLO WORLD Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "8",
    "name": "LLM reply carries the LLM marker",
    "ok": true,
-   "observed": "Ref: QA5-12101235-LLM topic=QA5 HELLO WORLD count=3"
+   "observed": "Ref: QA5-12180021-LLM topic=QA5 HELLO WORLD count=3"
   },
   {
    "step": "8",
    "name": "LLM saw topic=QA5 HELLO WORLD",
    "ok": true,
-   "observed": "Ref: QA5-12101235-LLM topic=QA5 HELLO WORLD count=3"
+   "observed": "Ref: QA5-12180021-LLM topic=QA5 HELLO WORLD count=3"
   },
   {
    "step": "8",
    "name": "LLM saw count=3",
    "ok": true,
-   "observed": "Ref: QA5-12101235-LLM topic=QA5 HELLO WORLD count=3"
+   "observed": "Ref: QA5-12180021-LLM topic=QA5 HELLO WORLD count=3"
   },
   {
    "step": "9",
    "name": "topic updated to QA5 SECOND RUN",
    "ok": true,
-   "observed": "Topic=QA5 SECOND RUN Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 SECOND RUN Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "9",
    "name": "counter reset to default 1 then +2 = 3 (not carried over)",
    "ok": true,
-   "observed": "Topic=QA5 SECOND RUN Count=3 Ref: QA5-12101235-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Topic=QA5 SECOND RUN Count=3 Ref: QA5-12180021-PRINT Note=3\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "9",
    "name": "LLM again sees the new topic and count=3",
    "ok": true,
-   "observed": "Ref: QA5-12101235-LLM topic=QA5 SECOND RUN count=3"
+   "observed": "Ref: QA5-12180021-LLM topic=QA5 SECOND RUN count=3"
+  },
+  {
+   "step": "10",
+   "name": "paused details",
+   "ok": true,
+   "info": true,
+   "observed": "Run 1 details | In progress | TIMELINE STEP: | Bump | Show: | Completed | Prep | 00:25:37 | Bump | 00:25:37 | Show | 00:25:37 | STATES | INPUT | Before | \"detail probe\" | After | \"detail probe\" | MESSAGES | TOPIC | COUNTER"
+  },
+  {
+   "step": "10",
+   "name": "status is In progress while the Printer waits (as on dev)",
+   "ok": true,
+   "observed": "Run 1 details\nIn progress\nTIMELINE STEP:\nBump\nShow:\nCompleted\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nSTATES\nINPUT\nBefore\n\"detail probe\"\nAfter\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER"
+  },
+  {
+   "step": "10",
+   "name": "STATES lists INPUT, MESSAGES, TOPIC, COUNTER",
+   "ok": true,
+   "observed": "Run 1 details\nIn progress\nTIMELINE STEP:\nBump\nShow:\nCompleted\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nSTATES\nINPUT\nBefore\n\"detail probe\"\nAfter\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER"
+  },
+  {
+   "step": "10",
+   "name": "final details",
+   "ok": true,
+   "info": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Prep | 00:25:37 | Bump | 00:25:37 | Show | 00:25:37 | Answer | 00:25:53 | STATES | INPUT | Before | \"detail probe\" | Final state | \"detail probe\" | MESSAGES | TOPIC | COUNTER"
+  },
+  {
+   "step": "10",
+   "name": "status Completed after resume",
+   "ok": true,
+   "observed": "Run 1 details\nCompleted\nTIMELINE STEP:\nAnswer\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nAnswer\n00:25:53\nSTATES\nINPUT\nBefore\n\"detail probe\"\nFinal state\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER"
+  },
+  {
+   "step": "10",
+   "name": "timeline names Prep, Bump, Answer",
+   "ok": true,
+   "observed": "Run 1 details\nCompleted\nTIMELINE STEP:\nAnswer\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nAnswer\n00:25:53\nSTATES\nINPUT\nBefore\n\"detail probe\"\nFinal state\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER"
+  },
+  {
+   "step": "10",
+   "name": "dev timeline also has Show_reset after the Printer resumes; NG has it",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "10",
+   "name": "timeline names the Printer step Show (dev: Prep, Bump, Show, Show_reset, Answer) [#3543 D3]",
+   "ok": true,
+   "observed": "Run 1 details\nCompleted\nTIMELINE STEP:\nAnswer\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nAnswer\n00:25:53\nSTATES\nINPUT\nBefore\n\"detail probe\"\nFinal state\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER",
+   "defect": "D3"
+  },
+  {
+   "step": "10",
+   "name": "state columns are labelled Before / After as on dev (NG said \"Final state\") [#3543 D3]",
+   "ok": false,
+   "observed": "Run 1 details\nCompleted\nTIMELINE STEP:\nAnswer\nPrep\n00:25:37\nBump\n00:25:37\nShow\n00:25:37\nAnswer\n00:25:53\nSTATES\nINPUT\nBefore\n\"detail probe\"\nFinal state\n\"detail probe\"\nMESSAGES\nTOPIC\nCOUNTER",
+   "defect": "D3"
+  },
+  {
+   "step": "11",
+   "name": "NodeB replied after Clear",
+   "ok": true,
+   "observed": "Ref: QA5-12180021-B"
+  },
+  {
+   "step": "11",
+   "name": "timeline lists NodeA, Clear and NodeB",
+   "ok": true,
+   "observed": "Run 1 details\nCompleted\nTIMELINE STEP:\nNodeB\nNodeA\n00:26:25\nClear\n00:26:26\nNodeB\n00:26:28\nSTATES\nINPUT\nBefore\n\"start\"\nFinal state\n\"start\"\nMESSAGES\nISSUE_DETAILS\nNORMALIZED_ISSUE\nTRIAGE_SUMMARY"
+  },
+  {
+   "step": "11",
+   "name": "clear step",
+   "ok": true,
+   "info": true,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Clear | NodeA | 00:26:25 | Clear | 00:26:26 | NodeB | 00:26:28 | STATES | INPUT | Before | \"start\" | After | \"start\" | MESSAGES | The conversation messages are not recorded in the run state, so a step shows no value for them. | ISSUE_DETAILS | Before | \"\" | After | \"\" | NORMALIZED_ISSUE | Before | After | \"[{\\\"content\\\":\\\"start\\\",\\\"role\\\":\\\"user\\\"},{\\\"content\\\":\\\"Ref: QA5-12180021-A\\\",\\\"role\\\":\\\"assistant\\\"}]\" | TRIAGE_SUMMARY"
+  },
+  {
+   "step": "11",
+   "name": "Clear step: messages After is empty [] and Before has items (dev: 2 items -> []) [#3543 D4]",
+   "ok": false,
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Clear | NodeA | 00:26:25 | Clear | 00:26:26 | NodeB | 00:26:28 | STATES | INPUT | Before | \"start\" | After | \"start\" | MESSAGES | The conversation messages are not recorded in the run state, so a step shows no value for them. | ISSUE_DETAILS | Before | \"\" | After | \"\" | NORMALIZED_ISSUE | Before | After | \"[{\\\"content\\\":\\\"start\\\",\\\"role\\\":\\\"user\\\"},{\\\"content\\\":\\\"Ref: QA5-12180021-A\\\",\\\"role\\\":\\\"assistant\\\"}]\" | TRIAGE_SUMMARY",
+   "defect": "D4"
+  },
+  {
+   "step": "12",
+   "name": "reply",
+   "ok": true,
+   "info": true,
+   "observed": "n=18 words=[\"one two\",\"three four\"] js=v1 dflt=FALLBACK nope={nope} Ref: QA5-12180021-F\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "12",
+   "name": "length filter n=18 (dev: None without default; NG computes; info)",
+   "ok": true,
+   "observed": "n=18 words=[\"one two\",\"three four\"] js=v1 dflt=FALLBACK nope={nope} Ref: QA5-12180021-F\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "12",
+   "name": "from_json js=v1",
+   "ok": true,
+   "observed": "n=18 words=[\"one two\",\"three four\"] js=v1 dflt=FALLBACK nope={nope} Ref: QA5-12180021-F\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "12",
+   "name": "default dflt=FALLBACK",
+   "ok": true,
+   "observed": "n=18 words=[\"one two\",\"three four\"] js=v1 dflt=FALLBACK nope={nope} Ref: QA5-12180021-F\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "12",
+   "name": "split_by_words produced a value",
+   "ok": true,
+   "observed": "n=18 words=[\"one two\",\"three four\"] js=v1 dflt=FALLBACK nope={nope} Ref: QA5-12180021-F\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "13",
+   "name": "link",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "tool": 201,
+    "patch": 201
+   }
+  },
+  {
+   "step": "13",
+   "name": "printer/reply text",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-J2-R-parent-12180021\n\nThis agent turn requires the current execution path.\n\nDetails for support\n3 minutes ago"
+  },
+  {
+   "step": "13",
+   "name": "run is not refused with \"requires the current execution path\" (#2020)",
+   "ok": false,
+   "observed": "QA5-J2-R-parent-12180021\n\nThis agent turn requires the current execution path.\n\nDetails for support\n3 minutes ago",
+   "defect": "D5"
+  },
+  {
+   "step": "13",
+   "name": "parent sees state_1=from-parent",
+   "ok": false,
+   "observed": "QA5-J2-R-parent-12180021\n\nThis agent turn requires the current execution path.\n\nDetails for support\n3 minutes ago",
+   "defect": "D5"
+  },
+  {
+   "step": "13",
+   "name": "parent sees state_2=11 set by the child (dev)",
+   "ok": false,
+   "observed": "QA5-J2-R-parent-12180021\n\nThis agent turn requires the current execution path.\n\nDetails for support\n3 minutes ago",
+   "defect": "D5"
+  },
+  {
+   "step": "13",
+   "name": "no run chip after the refusal (no run details to read)",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "14",
+   "name": "menu items",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "input",
+    "messages",
+    "issue_details",
+    "normalized_issue",
+    "triage_summary",
+    "var_01",
+    "var_02",
+    "var_03",
+    "var_04",
+    "var_05",
+    "var_06",
+    "var_07",
+    "var_08",
+    "var_09",
+    "var_10",
+    "var_11",
+    "var_12"
+   ]
+  },
+  {
+   "step": "14",
+   "name": "list shows input, messages and var_01..var_12 (14+ entries)",
+   "ok": true,
+   "observed": [
+    "input",
+    "messages",
+    "issue_details",
+    "normalized_issue",
+    "triage_summary",
+    "var_01",
+    "var_02",
+    "var_03",
+    "var_04",
+    "var_05",
+    "var_06",
+    "var_07",
+    "var_08",
+    "var_09",
+    "var_10",
+    "var_11",
+    "var_12"
+   ]
+  },
+  {
+   "step": "14",
+   "name": "{var_12} inserted",
+   "ok": true,
+   "observed": "start {var_12}"
+  },
+  {
+   "step": "15",
+   "name": "suggestions while typing {custom_label",
+   "ok": true,
+   "info": true,
+   "observed": 0
+  },
+  {
+   "step": "15",
+   "name": "value keeps {custom_label} literally",
+   "ok": true,
+   "observed": "start {var_12} hi {custom_label}"
+  },
+  {
+   "step": "16",
+   "name": "state modifier panel text",
+   "ok": true,
+   "info": true,
+   "observed": "State modifier | Updates or enriches the pipeline state. | Name * | ​ | BASIC | Jinja Template | Variables to clean | Variables to clean | messages | ADVANCED | Make Entrypoint"
+  },
+  {
+   "step": "16",
+   "name": "panel has Jinja Template and Variables to clean",
+   "ok": true,
+   "observed": "State modifier\nUpdates or enriches the pipeline state.\nName *\n​\nBASIC\nJinja Template\nVariables to clean\nVariables to clean\nmessages\nADVANCED\nMake Entrypoint"
+  },
+  {
+   "step": "16",
+   "name": "template accepts the multiline text",
+   "ok": true,
+   "observed": "## GitHub Issue  {{ issue_details }}"
+  },
+  {
+   "step": "17",
+   "name": "printer panel text",
+   "ok": true,
+   "info": true,
+   "observed": "Printer | Outputs results for display, logging, or debugging. | Name * | ​ | BASIC | PRINTER | Type | Fixed | Value | Final Message | Make Entrypoint"
+  },
+  {
+   "step": "17",
+   "name": "comboboxes in printer panel",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Fixed"
+   ]
+  },
+  {
+   "step": "17",
+   "name": "type control text",
+   "ok": true,
+   "info": true,
+   "observed": "Fixed"
+  },
+  {
+   "step": "18",
+   "name": "new_result offered without reload",
+   "ok": true,
+   "observed": [
+    "input",
+    "messages",
+    "issue_details",
+    "new_result",
+    "normalized_issue",
+    "triage_summary",
+    "var_01",
+    "var_02",
+    "var_03",
+    "var_04",
+    "var_05",
+    "var_06",
+    "var_07",
+    "var_08",
+    "var_09",
+    "var_10",
+    "var_11",
+    "var_12"
+   ]
+  },
+  {
+   "step": "19",
+   "name": "YAML keeps {custom_label} single braces in the fstring",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\n  issue_details:\n    type: str\n  normalized_issue:\n    type: str\n  triage_summary:\n    type: str\n  var_01:\n    type: str\n  var_02:\n    type: str\n  var_03:\n    type: str\n  var_04:\n    type: str\n  var_05:\n    type: str\n  var_06:\n    type: str\n  var_07:\n    type: str\n  var_08:\n    type: str\n  var_09:\n    type: str\n  var_10:\n    type: str\n  var_11:\n    type: str\n  var_12:\n    type: str\n  new_result:\n    type: str\n    value: ''\nentry_point: Say\nnodes:\n  - id: Say\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        "
+  },
+  {
+   "step": "19",
+   "name": "YAML has new_result state",
+   "ok": true,
+   "observed": "state"
+  },
+  {
+   "step": "19",
+   "name": "YAML has the saved Jinja template and variables_to_clean messages",
+   "ok": true,
+   "observed": "07:\n    type: str\n  var_08:\n    type: str\n  var_09:\n    type: str\n  var_10:\n    type: str\n  var_11:\n    type: str\n  var_12:\n    type: str\n  new_result:\n    type: str\n    value: ''\nentry_point: Say\nnodes:\n  - id: Say\n    type: llm\n    input:\n      - input\n    input_mapping:\n      system:\n        type: fixed\n        value: 'Reply with one line: Ref: QA5-ctrl-config'\n      task:\n        type: fstring\n        value: start {var_12} hi {custom_label}{\n      chat_history:\n        type: fixed\n        value: []\n    output:\n      - messages\n    transition: Clear\n  - id: Clear\n    type: state_modifier\n  "
+  },
+  {
+   "step": "20",
+   "name": "state name tool_outcomes -> HTTP",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "state name last_tool_outcome -> HTTP",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "state name Tool_Outcomes -> HTTP",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "state name tool_outcomes_x -> HTTP",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "status": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "tool_outcomes accepted (201), same as dev",
+   "ok": true,
+   "observed": {
+    "tool_outcomes": 201,
+    "last_tool_outcome": 201,
+    "Tool_Outcomes": 201,
+    "tool_outcomes_x": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "last_tool_outcome accepted (201), same as dev",
+   "ok": true,
+   "observed": {
+    "tool_outcomes": 201,
+    "last_tool_outcome": 201,
+    "Tool_Outcomes": 201,
+    "tool_outcomes_x": 201
+   }
+  },
+  {
+   "step": "20",
+   "name": "Tool_Outcomes accepted (info)",
+   "ok": true,
+   "observed": {
+    "tool_outcomes": 201,
+    "last_tool_outcome": 201,
+    "Tool_Outcomes": 201,
+    "tool_outcomes_x": 201
+   }
   }
  ],
  "defects": {
   "D1": "reproduced",
-  "D2": "reproduced"
+  "D2": "reproduced",
+  "D3": "reproduced",
+  "D4": "reproduced",
+  "D5": "reproduced"
  },
  "fixtures": {
-  "QA5-pj2-state-12101235": {
+  "QA5-pj2-state-12180021": {
    "kind": "pipeline",
-   "id": "78",
+   "id": "744",
    "versions": [
     {
      "name": "base",
-     "id": "78"
+     "id": "811"
+    }
+   ]
+  },
+  "QA5-J2-R-rd-12180021": {
+   "kind": "pipeline",
+   "id": "746",
+   "versions": [
+    {
+     "name": "base",
+     "id": "813"
+    }
+   ]
+  },
+  "QA5-J2-R-clear-12180021": {
+   "kind": "pipeline",
+   "id": "748",
+   "versions": [
+    {
+     "name": "base",
+     "id": "815"
+    }
+   ]
+  },
+  "QA5-J2-R-filters-12180021": {
+   "kind": "pipeline",
+   "id": "752",
+   "versions": [
+    {
+     "name": "base",
+     "id": "819"
+    }
+   ]
+  },
+  "QA5-J2-R-child-12180021": {
+   "kind": "pipeline",
+   "id": "754",
+   "versions": [
+    {
+     "name": "base",
+     "id": "821"
+    }
+   ]
+  },
+  "QA5-J2-R-parent-12180021": {
+   "kind": "pipeline",
+   "id": "755",
+   "versions": [
+    {
+     "name": "base",
+     "id": "822"
+    }
+   ]
+  },
+  "QA5-J2-R-config-12180021": {
+   "kind": "pipeline",
+   "id": "759",
+   "versions": [
+    {
+     "name": "base",
+     "id": "826"
     }
    ]
   }
@@ -453,29 +1003,50 @@
  "priority": "1",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL (PASS with 1 Low defect)",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
   "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
   "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-10T15:10Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-002-state-data-flow.md",
  "assets": [
   "UJ-PIPELINE-002-0.png",
+  "UJ-PIPELINE-002-1-list-12.png",
   "UJ-PIPELINE-002-1.png",
+  "UJ-PIPELINE-002-10-details-done.png",
+  "UJ-PIPELINE-002-10-details-paused.png",
+  "UJ-PIPELINE-002-10.png",
+  "UJ-PIPELINE-002-11-clear-step.png",
+  "UJ-PIPELINE-002-11.png",
+  "UJ-PIPELINE-002-12-filters.png",
+  "UJ-PIPELINE-002-12.png",
+  "UJ-PIPELINE-002-13-subgraph.png",
+  "UJ-PIPELINE-002-13.png",
+  "UJ-PIPELINE-002-14.png",
+  "UJ-PIPELINE-002-14s.png",
+  "UJ-PIPELINE-002-15.png",
+  "UJ-PIPELINE-002-16.png",
+  "UJ-PIPELINE-002-17.png",
+  "UJ-PIPELINE-002-18.png",
+  "UJ-PIPELINE-002-19.png",
   "UJ-PIPELINE-002-2-drawer.png",
   "UJ-PIPELINE-002-2.png",
+  "UJ-PIPELINE-002-20.png",
   "UJ-PIPELINE-002-3-duplicate.png",
   "UJ-PIPELINE-002-3-invalid.png",
   "UJ-PIPELINE-002-3-reserved.png",
+  "UJ-PIPELINE-002-3-sm-panel.png",
   "UJ-PIPELINE-002-3-yaml-toggle.png",
   "UJ-PIPELINE-002-3.png",
   "UJ-PIPELINE-002-4-bump.png",
+  "UJ-PIPELINE-002-4-printer-panel.png",
   "UJ-PIPELINE-002-4.png",
   "UJ-PIPELINE-002-5-dropdown.png",
+  "UJ-PIPELINE-002-5-new-var.png",
   "UJ-PIPELINE-002-5.png",
   "UJ-PIPELINE-002-6-yaml.png",
   "UJ-PIPELINE-002-6.png",
@@ -489,17 +1060,38 @@
  ],
  "asset_urls": {
   "UJ-PIPELINE-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-0.png",
+  "UJ-PIPELINE-002-1-list-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-1-list-12.png",
   "UJ-PIPELINE-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-1.png",
+  "UJ-PIPELINE-002-10-details-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-10-details-done.png",
+  "UJ-PIPELINE-002-10-details-paused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-10-details-paused.png",
+  "UJ-PIPELINE-002-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-10.png",
+  "UJ-PIPELINE-002-11-clear-step.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-11-clear-step.png",
+  "UJ-PIPELINE-002-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-11.png",
+  "UJ-PIPELINE-002-12-filters.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-12-filters.png",
+  "UJ-PIPELINE-002-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-12.png",
+  "UJ-PIPELINE-002-13-subgraph.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-13-subgraph.png",
+  "UJ-PIPELINE-002-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-13.png",
+  "UJ-PIPELINE-002-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-14.png",
+  "UJ-PIPELINE-002-14s.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-14s.png",
+  "UJ-PIPELINE-002-15.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-15.png",
+  "UJ-PIPELINE-002-16.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-16.png",
+  "UJ-PIPELINE-002-17.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-17.png",
+  "UJ-PIPELINE-002-18.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-18.png",
+  "UJ-PIPELINE-002-19.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-19.png",
   "UJ-PIPELINE-002-2-drawer.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-2-drawer.png",
   "UJ-PIPELINE-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-2.png",
+  "UJ-PIPELINE-002-20.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-20.png",
   "UJ-PIPELINE-002-3-duplicate.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3-duplicate.png",
   "UJ-PIPELINE-002-3-invalid.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3-invalid.png",
   "UJ-PIPELINE-002-3-reserved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3-reserved.png",
+  "UJ-PIPELINE-002-3-sm-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3-sm-panel.png",
   "UJ-PIPELINE-002-3-yaml-toggle.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3-yaml-toggle.png",
   "UJ-PIPELINE-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-3.png",
   "UJ-PIPELINE-002-4-bump.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-4-bump.png",
+  "UJ-PIPELINE-002-4-printer-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-4-printer-panel.png",
   "UJ-PIPELINE-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-4.png",
   "UJ-PIPELINE-002-5-dropdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-5-dropdown.png",
+  "UJ-PIPELINE-002-5-new-var.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-5-new-var.png",
   "UJ-PIPELINE-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-5.png",
   "UJ-PIPELINE-002-6-yaml.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-6-yaml.png",
   "UJ-PIPELINE-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-6.png",

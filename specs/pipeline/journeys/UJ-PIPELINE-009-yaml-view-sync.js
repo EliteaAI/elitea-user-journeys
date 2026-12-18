@@ -1,7 +1,7 @@
 // UJ-PIPELINE-009 — Edit a pipeline in YAML and keep the Flow view in sync · journey doc journeys/pipeline/UJ-PIPELINE-009-yaml-view-sync.md · run: ./run.sh UJ-PIPELINE-009
 // SPEC j9-yaml-view-sync — YAML view and two-way sync of the pipeline editor (UJ-PIPELINE-009)
 // Journey:  JOURNEYS.md J9 · feature pipelines · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj9 RUN_PID=<your private project> ./run.sh 9     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj9 RUN_PID=20 ./run.sh 9     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 9
 // Needs:    a project where the QA user can create pipelines and the model global.anthropic.claude-haiku-5-5 (project 1).
 // Fixtures: five pipelines created in step 0 with fresh() names, node ids WITHOUT spaces (NG refuses spaces, #2930):
@@ -9,12 +9,12 @@
 //             QA5-J9-int-<stamp>   Code_1 -> Printer_1                              (2047, Code node)
 //             QA5-J9-int2-<stamp>  Prep_1 (state modifier) -> Printer_1             (2047, resume after interrupt)
 //             QA5-J9-hist-<stamp>  one LLM node                                     (0825)
-//             QA5-J9-node-<stamp>  LLM_1 -> Printer_1 -> Code_1                     (4716, 4717)
+//             QA5-J9-node-<stamp>  LLM_1 -> Printer_1 -> Printer_2                   (4716, 4717; a Code node cannot be created on NG now, 422 no code sandbox)
 // Cases covered, in plan order (each expectation = dev's behaviour, from work/J9/table.md):
 //   1 ELITEA-2026  2 ELITEA-2027  3 ELITEA-2028  4 ELITEA-2029  5 ELITEA-0860  6 ELITEA-2067
 //   7 ELITEA-2068  8 ELITEA-2047  9 ELITEA-0825  10 ELITEA-4716  11 ELITEA-4717
 // Not run / not in the spec: none (all 11 ran on NG). Not asserted on purpose: YAML key order and quoting, the
-//   toggle label "YAML" vs "Yaml", NG's pre-seeded starter node, NG-only node types.
+//   toggle label "YAML" vs "Yaml", NG's pre-seeded starter node, NG-only node types (user-call rows 11-16).
 // Known (filed in elitea-ng/elitea-platform 2026-12-15):
 //   D1 = #3780  a pipeline with a Code node is refused at run ("Configuration type is not supported")
 //   D2 = #3781  Continue after a static interrupt is refused
@@ -23,9 +23,10 @@
 //   D5 = #3785  invalid node YAML: no "Invalid node YAML" dialog, other messages, Save enabled, no Ctrl+H
 //   D6 = #3785  Copy YAML shows no "copied" notice
 //   D7 = #3790  Save enabled on a clean pipeline (also journey 8)
-//   D8 = #3785  no `structured_output: false` line in the YAML
-//   Node ids with spaces (TMS "Code 1" / "Printer 1" / "LLM main") are #2930 (closed, still reproduces): the spec uses
-//   underscore ids, so it does not assert it.
+//   D8 = #3785 (user-call row 9)  no `structured_output: false` line in the YAML
+//   D9 = #2930  node ids with a space (TMS "Code 1" / "Printer 1") are refused (closed 2026; re-run 2026-12-17 checks it with fixture `sp`)
+//   RE-RUN 2026-12-17: D1/D2 fixed by #3848 (expect not reproduced); D3 = owner by design (stays tagged, accepted); D4 = open #3894.
+//   Step 8 now also resumes with Continue and runs the TMS interrupt_before half (see work/J9/rerun-notes.md).
 // Evidence: evidence/j9-<VERDICT>.webm (whole journey) · evidence/j9-<step>.png (one per step) · evidence/j9.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = plan cases, same order; every expect() reads the UI (text,
@@ -78,7 +79,10 @@ const YAMLS = {
     "  - id: Prep_1\n    type: state_modifier\n    template: 'QA5 {{ input|trim|upper }}'\n    input: [input]\n    output: [topic]\n    transition: Printer_1\n" +
     printer('Printer_1', 'END', 'printer ran'),
   hist: HEAD + 'entry_point: Step1\nnodes:\n' + llm('Step1', 'END'),
-  node: HEAD + 'entry_point: LLM_1\nnodes:\n' + llm('LLM_1', 'Printer_1') + printer('Printer_1', 'Code_1') + code('Code_1', 'END'),
+  node: HEAD + 'entry_point: LLM_1\nnodes:\n' + llm('LLM_1', 'Printer_1') + printer('Printer_1', 'Printer_2') + printer('Printer_2', 'END', 'second'),
+  sp: 'state:\n  input:\n    type: str\n  messages:\n    type: list\n  topic:\n    type: str\ninterrupt_after:\n  - Prep 1\nentry_point: Prep 1\nnodes:\n' +
+    "  - id: Prep 1\n    type: state_modifier\n    template: 'QA5 {{ input|trim|upper }}'\n    input: [input]\n    output: [topic]\n    transition: Printer 1\n" +
+    printer('Printer 1', 'END', 'printer ran'),
 };
 const body = (name, y) => ({
   name, description: 'QA5 UJ-PIPELINE-009 fixture', type: 'interface',
@@ -138,8 +142,13 @@ const chatOf = async key => {
 };
 
 await step(0, 'Seed fixtures (API)', async () => {
-  for (const k of Object.keys(YAMLS)) P[k] = await fixture('pipeline', { list, create, body: body(fresh(`QA5-J9-${k}`), YAMLS[k]) });
+  for (const k of Object.keys(YAMLS)) {
+    try { P[k] = await fixture('pipeline', { list: list + `&query=QA5-J9-${k}`, create, body: body(fresh(`QA5-J9-${k}`), YAMLS[k]) }); }
+    catch (e) { if (!['sp', 'int'].includes(k)) throw e; await note(`${k}-fixture-refused`, String(e).slice(0, 400)); }
+  }
   await note('fixtures', fixtures);
+  await expect('a pipeline with a Code node can be created (dev: yes, Python sandbox)', !!P.int, P.int ? 'created' : 'refused: no code sandbox on this deployment', { defect: 'D1' });
+  await expect('a pipeline whose node ids contain a space ("Prep 1") can be created', !!P.sp, P.sp ? 'created' : 'refused', { defect: 'D9' });
 });
 
 await step(1, 'ELITEA-2026 YAML editor view: line numbers, keywords, copy button', async () => {
@@ -248,19 +257,21 @@ await step(7, 'ELITEA-2068 YAML invalid syntax', async () => {
 });
 
 await step(8, 'ELITEA-2047 interrupt before/after in YAML', async () => {
-  // (a) interrupt_after typed into the page YAML of the Code pipeline: edge label, pause after Code_1
-  await open('int');
-  await toYaml();
-  await editLine(L.cm(), /entry_point:/, 'entry_point: Code_1\ninterrupt_after: [Code_1]');
-  await L.save().click(); await wait(4000);
-  await toFlow();
-  await expect('the edge after Code_1 is labelled "interrupt"', await waitText(/interrupt/i, 8000), 'edge label');
-  await chatOf('int');
-  await send('go');
-  const ok = await waitText(/pipeline paused|paused at/i, 90000);
-  await expect('the run pauses after Code_1', ok, (await lastReply()).text.slice(0, 200), { defect: 'D1' });
-  await expect('the run is not refused', !/Request refused|not supported/i.test((await lastReply()).text), (await lastReply()).text.slice(0, 200), { defect: 'D1' });
-  await shot('8-code-run', await lastMessage());
+  if (P.int) {
+    // (a) interrupt_after typed into the page YAML of the Code pipeline: edge label, pause after Code_1
+    await open('int');
+    await toYaml();
+    await editLine(L.cm(), /entry_point:/, 'entry_point: Code_1\ninterrupt_after: [Code_1]');
+    await L.save().click(); await wait(4000);
+    await toFlow();
+    await expect('the edge after Code_1 is labelled "interrupt"', await waitText(/interrupt/i, 8000), 'edge label');
+    await chatOf('int');
+    await send('go');
+    const ok = await waitText(/pipeline paused|paused at/i, 90000);
+    await expect('the run pauses after Code_1', ok, (await lastReply()).text.slice(0, 200), { defect: 'D1' });
+    await expect('the run is not refused', !/Request refused|not supported/i.test((await lastReply()).text), (await lastReply()).text.slice(0, 200), { defect: 'D1' });
+    await shot('8-code-run', await lastMessage());
+  }
   // (b) the same interrupt on a graph without a Code node: pause works, resume must run the Printer
   await chatOf('int2');
   await send('go');
@@ -268,6 +279,35 @@ await step(8, 'ELITEA-2047 interrupt before/after in YAML', async () => {
   await page.getByRole('button', { name: 'Continue' }).first().click();
   await expect('Continue runs the Printer', await waitText(/printer ran/i, 60000), (await lastReply()).text.slice(0, 200), { defect: 'D2' });
   await shot('8-resume', await lastMessage());
+  // (c) TMS steps 7-11 on the Code-free graph: replace interrupt_after by interrupt_before: [Printer_1]
+  await open('int2');
+  await toYaml();
+  { // NG saves interrupt_after as a block list: delete the item line (typing '' removes nothing, so Backspace)
+    const it = L.cm().locator('.cm-line', { hasText: /^\s*- Prep_1\s*$/ }).first();
+    await it.click({ force: true });
+    await page.keyboard.press('End'); await page.keyboard.down('Shift'); await page.keyboard.press('Home'); await page.keyboard.press('Home'); await page.keyboard.up('Shift');
+    await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace'); await wait(800);
+  }
+  await editLine(L.cm(), /interrupt_after/, 'interrupt_before: [Printer_1]');
+  await L.save().click(); await wait(4000);
+  await chatOf('int2');
+  await send('go');
+  await expect('the run pauses before Printer_1', await waitText(/pipeline paused|paused at/i, 90000), (await lastReply()).text.slice(0, 200));
+  await expect('Printer_1 has not run yet', !/printer ran/i.test((await lastReply()).text), (await lastReply()).text.slice(0, 200));
+  await page.getByRole('button', { name: 'Continue' }).first().click().catch(() => {});
+  await expect('Continue runs Printer_1', await waitText(/printer ran/i, 60000), (await lastReply()).text.slice(0, 200), { defect: 'D2' });
+  await shot('8-before-resume', await lastMessage());
+  await open('int2');
+  await toYaml();
+  await expect('interrupt_before persists after reload', /interrupt_before/.test(await readYaml()), 'yaml after reload');
+  // (d) #2930: the TMS ids with a space ("Prep 1", "Printer 1") must be accepted and run
+  if (P.sp) {
+    await open('sp');
+    await toYaml();
+    const bad = await waitText(/legal node id|cannot be saved|legal node identifier/i, 3000);
+    await expect('node ids with a space are accepted (no "cannot be saved" banner)', !bad, bad ? 'refusal banner shown' : 'no banner', { defect: 'D9' });
+    await shot('8-space-ids', page.locator('main'));
+  }
 });
 
 await step(9, 'ELITEA-0825 run chip and History icon in Flow and YAML', async () => {
@@ -286,7 +326,7 @@ await step(10, 'ELITEA-4716 node YAML view: scope and two-way sync', async () =>
   const n = await L.pcm().innerText();
   await expect('the node YAML holds only LLM_1 (no state, entry_point, other nodes)', /id: LLM_1/.test(n) && !/entry_point|Printer_1\s*\n\s*type/.test(n) && !/^state:/m.test(n), n.slice(0, 300));
   await editLine(L.pcm(), /value: '\{input\}'/, "    value: Summarize the input");
-  await editLine(L.pcm(), /^transition:/, 'transition: Code_1');
+  await editLine(L.pcm(), /^transition:/, 'transition: Printer_2');
   await L.ptoggle(0).click(); await wait(1200);
   const vals = await L.panel().locator('input,textarea').evaluateAll(e => e.map(x => x.value));
   await expect('Flow shows the new task value', vals.includes('Summarize the input'), vals.join(' | ').slice(0, 300));
@@ -295,11 +335,11 @@ await step(10, 'ELITEA-4716 node YAML view: scope and two-way sync', async () =>
   await sys.fill('Be terse QA5'); await wait(800);
   await L.ptoggle(1).click(); await wait(1200);
   await expect('the System edit shows in the node YAML', /Be terse QA5/.test(await L.pcm().innerText()), (await L.pcm().innerText()).slice(0, 300));
-  await editLine(L.pcm(), /^transition:/, 'transition: Code_1\ncustom_note: keep_me');
+  await editLine(L.pcm(), /^transition:/, 'transition: Printer_2\ncustom_note: keep_me');
   await closePanel();
   await toYaml();
   const y = await readYaml();
-  await expect('the page YAML has the edits: task, transition Code_1, custom_note', /Summarize the input/.test(y) && /id: LLM_1[\s\S]*?transition: Code_1/.test(y) && /custom_note: keep_me/.test(y), y.slice(0, 500));
+  await expect('the page YAML has the edits: task, transition Printer_2, custom_note', /Summarize the input/.test(y) && /id: LLM_1[\s\S]*?transition: Printer_2/.test(y) && /custom_note: keep_me/.test(y), y.slice(0, 500));
   await toFlow();
   await L.save().click(); await wait(4000);
   await open('node');
@@ -312,7 +352,7 @@ await step(11, 'ELITEA-4717 node YAML view: validation and invalid YAML', async 
   await open('node');
   await openNode('LLM_1');
   await L.ptoggle(1).click(); await wait(1200);
-  await editLine(L.pcm(), /^id:/, 'id: Code_1');
+  await editLine(L.pcm(), /^id:/, 'id: Printer_1');
   await expect('a duplicate id shows "The name has been used by other nodes"', (await errs()).some(m => /name has been used by other nodes/i.test(m)), (await errs()).join(' | '));
   await editLine(L.pcm(), /^id:/, 'id: ');
   await expect('an empty id shows "Name is required"', (await errs()).some(m => /^Name is required/i.test(m)), (await errs()).join(' | '), { defect: 'D5' });

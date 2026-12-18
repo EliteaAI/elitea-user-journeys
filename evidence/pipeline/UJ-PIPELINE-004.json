@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-004-hitl-approve-edit-reject.js",
- "run": "12091949",
+ "run": "12180017",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": true,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed fixture (API)",
    "ok": true,
-   "at": "141935",
+   "at": "184741",
    "shot": "evidence/j4-0.png",
-   "ms": 5772
+   "ms": 5919
   },
   {
    "n": "1",
    "title": "Open the pipeline: the canvas shows the HITL node and its three routes",
    "ok": true,
-   "at": "141941",
+   "at": "184747",
    "shot": "evidence/j4-1.png",
-   "ms": 12168
+   "ms": 13958
   },
   {
    "n": "2",
    "title": "Run: the pipeline pauses and shows the review message with Approve, Edit and Reject",
    "ok": true,
-   "at": "141953",
+   "at": "184801",
    "shot": "evidence/j4-2.png",
-   "ms": 18562
+   "ms": 20027
   },
   {
    "n": "3",
    "title": "Approve: the Approved branch runs and the run completes",
    "ok": true,
-   "at": "142012",
+   "at": "184821",
    "shot": "evidence/j4-3.png",
-   "ms": 11962
+   "ms": 11309
   },
   {
    "n": "4",
    "title": "Edit: type feedback, submit, the Edited branch runs with the feedback",
    "ok": true,
-   "at": "142024",
+   "at": "184832",
    "shot": "evidence/j4-4.png",
-   "ms": 21690
+   "ms": 27254
   },
   {
    "n": "5",
    "title": "Reject: the Rejected branch runs and the run completes",
    "ok": true,
-   "at": "142045",
+   "at": "184859",
    "shot": "evidence/j4-5.png",
-   "ms": 17748
+   "ms": 20049
   }
  ],
  "checks": [
@@ -127,54 +127,54 @@
    "step": "3",
    "name": "reply carries the Approve marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
+   "observed": "Ref: QA5-12180017-APPROVE\nRefund order 1042 for 30 EUR"
   },
   {
    "step": "3",
    "name": "reply carries no Edit or Reject marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-APPROVE\nRefund order 1042 for 30 EUR"
+   "observed": "Ref: QA5-12180017-APPROVE\nRefund order 1042 for 30 EUR"
   },
   {
    "step": "4",
    "name": "reply carries the Edit marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+   "observed": "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
   },
   {
    "step": "4",
    "name": "reply repeats the reviewer text: the edit was captured in reviewer_feedback",
    "ok": true,
-   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+   "observed": "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
   },
   {
    "step": "4",
    "name": "reply carries no Approve or Reject marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-EDIT\nuse refund code QA5E12091949"
+   "observed": "Ref: QA5-12180017-EDIT\nuse refund code QA5E12180017"
   },
   {
    "step": "5",
    "name": "reply carries the Reject marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
+   "observed": "Ref: QA5-12180017-REJECT\nRefund order 1044 for 80 EUR"
   },
   {
    "step": "5",
    "name": "reply carries no Approve or Edit marker",
    "ok": true,
-   "observed": "Ref: QA5-12091949-REJECT\nRefund order 1044 for 80 EUR"
+   "observed": "Ref: QA5-12180017-REJECT\nRefund order 1044 for 80 EUR"
   }
  ],
  "defects": {},
  "fixtures": {
-  "QA5-pj4-hitl-12091949": {
+  "QA5-pj4-hitl-12180017": {
    "kind": "pipeline",
-   "id": "10",
+   "id": "721",
    "versions": [
     {
      "name": "base",
-     "id": "10"
+     "id": "788"
     }
    ]
   }
@@ -192,14 +192,14 @@
  "priority": "1",
  "area": "pipeline",
  "old_status": "WORKS",
- "report_verdict": "PARTIAL (PASS with 1 Low defect)",
+ "report_verdict": "PARTIAL · j4 PASS, controls KNOWN",
  "published": {
   "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
   "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-10T15:10Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-004-hitl-approve-edit-reject.md",
  "assets": [

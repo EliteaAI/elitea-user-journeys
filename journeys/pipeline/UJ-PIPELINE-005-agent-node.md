@@ -28,6 +28,7 @@ Priority **1** · old app **WORKS**
 | Evidence (latest run) | [UJ-PIPELINE-005 evidence](../../evidence/pipeline/UJ-PIPELINE-005.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
+Env note: NG ran in the QA user's Private project (id 20) because the account gets 403 on a private project. Model Claude Haiku 5.5 on both envs.
 How the spec works: the Agent node's picker on NG only offers tools already attached under TOOLS (known gap, covered in another journey; recorded as D1). So the spec attaches under TOOLS first (`+ Agent` / `+ Pipeline`) and carries on, so D1 does not block the other checks. TMS cases are unchanged.
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
@@ -42,6 +43,7 @@ How the spec works: the Agent node's picker on NG only offers tools already atta
 | 7 | Open a pipeline whose Agent node has `chat_history` in `input_mapping` | not flagged; node only says "Agent not found" while the tool is unbound ([j5-chathist-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j5-chathist-1.png)) | info: NG editor reports it | [j5-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-7.png) |
 
 Control for J5: `specs/ctrl-j5-tools-list.js` → PASS: the TOOLS "+ Agent" menu on the same pipeline lists the same agent ([ctrl-j5-tools-list-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/ctrl-j5-tools-list-1.png)), so the data exists and only the node picker is empty.
+Corrected along the way: my first draft rewrote the step 5 expectation to match NG. That was wrong; the TMS and old-app expectation was restored. Not an expectation change.
 Docs vs observed: EliteaSkills shows `chat_history: {type: fixed, value: []}` on an `agent` node. NG flags it ("chat_history is not an allowed child variable name") and blocks Save; the old app did not flag it (not saved or run there). Open question, see REPORT P2.
 
 #### J5 — TMS cases checked (dev = source of truth)
@@ -49,14 +51,32 @@ Docs vs observed: EliteaSkills shows `chat_history: {type: fixed, value: []}` on
 
 | TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
 |---|---|---|---|---|---|
-| ELITEA-0802 | Agent node runs a sub-agent / sub-pipeline | WORKS | SAME result | Child must be added under Tools first (picker empty); then marker + task come back, thinking steps show the child | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
-| ELITEA-4831 | Normal agent selectable, saved, runs | WORKS | DIFFERS | Not selectable from the node panel until added under Tools; then saves and runs | [#3541](https://github.com/elitea-ng/elitea-platform/issues/3541) |
+| ELITEA-0802 | Agent node runs a sub-agent / sub-pipeline | WORKS | SAME result | Child must be added under Tools first (picker empty); then marker + task come back, thinking steps show the child | Node pickers list only attached tools |
+| ELITEA-4831 | Normal agent selectable, saved, runs | WORKS | DIFFERS | Not selectable from the node panel until added under Tools; then saves and runs | Node pickers list only attached tools |
 | ELITEA-4828 | Swarm agent listed disabled with tooltip | WORKS | DIFFERS | Not listed in the node picker; alert only after adding under Tools | none (see notes) |
-| ELITEA-4830 | 4-tier disabled with tooltip; 3-tier selectable; save + reload | WORKS for grey-out and tooltip. Save step: the 3-tier agent (T2) is selectable but its save is refused ("sub-agent chain is too deep"); a 2-tier agent saved and re-opened fine | DIFFERS | 4-tier agent is a normal enabled row, no tooltip; refused only in the agent editor. Save + reload not run on NG | [#3542](https://github.com/elitea-ng/elitea-platform/issues/3542) |
+| ELITEA-4830 | 4-tier disabled with tooltip; 3-tier selectable; save + reload | WORKS for grey-out and tooltip. Save step: the 3-tier agent (T2) is selectable but its save is refused ("sub-agent chain is too deep"); a 2-tier agent saved and re-opened fine | DIFFERS | 4-tier agent is a normal enabled row, no tooltip; refused only in the agent editor. Save + reload not run on NG | 4-tier agent not disabled in picker |
 | ELITEA-4829 | Search finds the disabled Swarm agent, stays disabled | WORKS: `sw` and the full name find both Swarm agents greyed, with tooltip; click selects nothing; clearing restores the list | DIFFERS | `sw` / full name / `swarm` give "No agents or pipelines found" (agent not attached); no grey-out | none (see notes) |
-| ELITEA-4832 | Nesting state follows the default version | WORKS: base default = greyed + tooltip; v-shallow default = no tooltip; base again = tooltip. Selecting with v-shallow not checked | DIFFERS | Default switched correctly (base → v-shallow → base) but the 4-tier agent stays a normal row with no tooltip in all three states | [#3542](https://github.com/elitea-ng/elitea-platform/issues/3542) |
+| ELITEA-4832 | Nesting state follows the default version | WORKS: base default = greyed + tooltip; v-shallow default = no tooltip; base again = tooltip. Selecting with v-shallow not checked | DIFFERS | Default switched correctly (base → v-shallow → base) but the 4-tier agent stays a normal row with no tooltip in all three states | 4-tier agent not disabled in picker |
 | ELITEA-4833 | Swarm toggle changes availability; Swarm reason wins over nesting | WORKS: on = Swarm tooltip, off = none, on = Swarm tooltip; 4-tier agent with Swarm on shows only the Swarm tooltip | DIFFERS | Toggle agent is a normal row with no tooltip in on / off / on, and the 4-tier agent with Swarm on too (Swarm flag confirmed saved on the version) | none (see notes) |
 
 #### J5 — Extra features in NG and notes (not defects)
 - The thinking steps of a delegated Agent node show the child step and its text in NG; dev adds per-step timing and a model-call row. Minor, not filed.
-- A Swarm Mode agent is not listed (greyed with a tooltip) in the Agent node picker in NG; the Agents form has a closed issue for the same area ([#3425](https://github.com/elitea-ng/elitea-platform/issues/3425)). To be looked at again later; not filed from this round.
+- A Swarm Mode agent is not listed (greyed with a tooltip) in the Agent node picker in NG; the Agents form has a closed issue for the same area (#3425). To be looked at again later; not filed from this round.
+
+#### J5 fixtures (last recorded run 12101148, NG a private project)
+| Fixture | Kind | Id |
+|---|---|---|
+| `QA5-pj5-subagent-` / `subpipe-` / `swarm-12101148` | agent / pipeline / agent Swarm | 65 / 66 / 67 |
+| `QA5-pj5-ng-T4-` / `T3-` / `T2-` / `T1-12101148` | agent chain (T1 = 4 tiers) | 68 / 69 / 70 / 71 |
+| `QA5-pj5-parent-a-` / `parent-b-` / `chathist-12101148` | pipelines | 72 / 73 / 75 |
+Earlier sets of the same journey (12091953/56, 12092229/31, 12101059, 12101107, 12101135) and probes 6, 7, 11 are also still in a private project.
+
+#### J5 old-app fixtures (dev the QA's own project, left in place)
+| Fixture | Id |
+|---|---|
+| `QA5-pj5-old-subagent-12091959` / `subpipe-` | 55 / 56 |
+| `QA5-pj5-old-parent-a-` / `parent-b-` | 57 / 58 |
+| `QA5-pj5-old-swarm-` / `chathist-12091959` | 59 / 60 |
+| nesting chain T1 / T2 / T3 / T4 (4 / 3 / 2 / 1 tiers) | 61 / 62 / 63 / 64 |
+
+<!-- PLAN 2 (generated by work/build_plan2_journeys.py) -->

@@ -1,7 +1,7 @@
 # pipeline: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-14 (bhargavipatel22) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (bhargavipatel22) on
 https://demo.elitea.ai.
 
 ## Layout
@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-PIPELINE-006   # → evidence/UJ-PIPELINE-006-<VERDICT>.webm, UJ-PIPELINE-006-<step>.png, UJ-PIPELINE-006.json
+   ./run.sh UJ-PIPELINE-001   # → evidence/UJ-PIPELINE-001-<VERDICT>.webm, UJ-PIPELINE-001-<step>.png, UJ-PIPELINE-001.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -47,6 +47,12 @@ python3 _shared/scripts/publish.py --rerun <this folder> [--reason retest]      
 It publishes only the journeys whose `evidence/<ID>.json` has a new run stamp (ENV/LOGIN runs are skipped), through a
 PR: their latest evidence, a history row each (`kind: rerun`), a short report `reports/pipeline/<date-time>-<qa>-rerun.md`
 and the regenerated indexes. Journey docs and specs are not changed. `evidence/` here is ignored by git.
+
+**Lessons of the re-run** (pod or laptop, the same way): before publishing, put this session's friction in
+`LESSONS.md` here, the 7-column table of a round report's §Skill feedback
+(`| # | Skill / step | What happened | Cost | Type | Change → file | Status |`, rows `F1`, `F2`…; nothing → no file).
+It becomes the re-run report's §Skill feedback (the single `none` row without it); the `consolidate-lessons` skill
+takes it into the skills' shared memory from there. `LESSONS.md` is ignored by git.
 
 ## Journeys
 
@@ -73,8 +79,18 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 
 | Spec | Run |
 |---|---|
+| [`ctrl-j2-api-reserved.js`](controls/ctrl-j2-api-reserved.js) | `./run.sh ctrl-j2-api-reserved` |
 | [`ctrl-j2-clean-printer.js`](controls/ctrl-j2-clean-printer.js) | `./run.sh ctrl-j2-clean-printer` |
+| [`ctrl-j2-clear.js`](controls/ctrl-j2-clear.js) | `./run.sh ctrl-j2-clear` |
+| [`ctrl-j2-config.js`](controls/ctrl-j2-config.js) | `./run.sh ctrl-j2-config` |
 | [`ctrl-j2-filters.js`](controls/ctrl-j2-filters.js) | `./run.sh ctrl-j2-filters` |
 | [`ctrl-j2-run-details.js`](controls/ctrl-j2-run-details.js) | `./run.sh ctrl-j2-run-details` |
 | [`ctrl-j2-state-reset.js`](controls/ctrl-j2-state-reset.js) | `./run.sh ctrl-j2-state-reset` |
+| [`ctrl-j2-subgraph.js`](controls/ctrl-j2-subgraph.js) | `./run.sh ctrl-j2-subgraph` |
+| [`ctrl-j4-editor.js`](controls/ctrl-j4-editor.js) | `./run.sh ctrl-j4-editor` |
+| [`ctrl-j4-runtime.js`](controls/ctrl-j4-runtime.js) | `./run.sh ctrl-j4-runtime` |
+| [`ctrl-j4-swarm.js`](controls/ctrl-j4-swarm.js) | `./run.sh ctrl-j4-swarm` |
 | [`ctrl-j5-tools-list.js`](controls/ctrl-j5-tools-list.js) | `./run.sh ctrl-j5-tools-list` |
+| [`ctrl-j5b-agent-chat.js`](controls/ctrl-j5b-agent-chat.js) | `./run.sh ctrl-j5b-agent-chat` |
+| [`ctrl-j5b-one-level.js`](controls/ctrl-j5b-one-level.js) | `./run.sh ctrl-j5b-one-level` |
+| [`ctrl-j5b-ui-attach.js`](controls/ctrl-j5b-ui-attach.js) | `./run.sh ctrl-j5b-ui-attach` |
