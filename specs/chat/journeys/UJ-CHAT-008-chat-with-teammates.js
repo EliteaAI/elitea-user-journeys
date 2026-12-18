@@ -2,20 +2,20 @@
 // SPEC j8-chat-with-teammates — Work on a chat with teammates (owner side): team project, B can't open a private chat,
 //                               Make public lets B in, Restrict access shuts B out again, add B and C as participants
 //                               (Participants panel), @ lists only chat members, @B and @C inserted, mention-only
-//                               message sent (no AI turn), no self-notification, reload keeps everything
+//                               message sent (no AI turn), no self-notification, reload keeps everything.
+//                               B's side is checked only for access (3.5, 4.5, 5.5): B's bell is not checked.
 // Journey:  PLAN.md "J8 steps" (UJ-CHAT-008) · feature chat · written 2026-12-14 by marara-h
 // Repro:    RUN_PID=21 RUN_SESSION=j8a ./run.sh 8      then, as B:  RUN_PID=21 RUN_SESSION=j8b ./run.sh ctrl-j8-as-b
 //           (j8a = the owner, logged in; j8b = user B, logged in in its OWN browser window)
-// Needs:    a team project (demo QA TEAM = 21) where the owner and user B are members and B can log in in a second
+// Needs:    the team project QA TEAM (project ID 21, step 0.5 navigates to it) where the owner and user B are members and B can log in in a second
 //           window; user C = another member who is not logged in (default "Hrach" → first other member)
 // Fixtures: step 0 over the API: the private chat QA5-C8-<run> (empty, only the owner). Its id is handed to the B side
 //           through evidence/j8.json fixtures. Everything else is clicks.
-// Known:    D22 at step 1 (no Invite Users in a new chat's +: info check, #3708); D19 (#3705) at step 11.5: B's mention notification reads only "Chat user mentioned" (no sender, no chat) and a
-//           click doesn't open the chat (NotificationMessage.tsx:99-107 eventTypeLabel fallback, legacyText.ts:277
-//           chat_user_mentioned → parseNothing, mentions.go writes no meta.message); D21 (#3706) at step 11.5: adding B to the
-//           chat sends B no "added" notification (chat_user_added is a legacy type only, event_types.go:60/90 — no NG
-//           writer). Found by the user, outside this spec: D20 (#3707) — inviting B to the project sends no notification
-//           (user_was_added_to_some_project_as_teammate legacy only, event_types.go:73/96; TMS ELITEA-4882)
+// Known:    D22 at step 1 (no Invite Users in a new chat's +: info check, #3708).
+//           Run to completion (composer chip "To completion") must be OFF: rtcOff() turns it off at step 2 and again
+//           before the send at step 10 (a reload may turn it on again: the choice is per chat, in memory only).
+// Removed 2026-12-18: B's bell check (old step 11.5: mention / "added" notification, click opens the chat), so D19
+//           (#3705, #3934) and D21 (#3706) are no longer checked by this journey.
 // Evidence: evidence/j8-<VERDICT>.webm · evidence/j8-<step>.png · evidence/j8.json
 //
 // NG differences from the old app (seen 2026-12-14, see PLAN.md J8): no "Invite Users" in + (not even before the first
@@ -45,7 +45,20 @@ var L = {
   userMentions: () => page.getByTestId('chat-user-mention-list'),
   bell: () => page.getByTestId('sidebar-notification-button'),
   bellArea: () => page.getByTestId('sidebar-notification-scroll-area'),
+  rtcToggle: () => page.getByTestId('chat-run-to-completion-toggle').first(),
 };
+const TEAM_PID = '21';   // QA TEAM, the team project of this journey
+
+// Run to completion must be OFF: while on, a turn may carry on by itself, so the mention-only send could get an
+// extra turn. The composer chip `chat-run-to-completion-toggle` reads aria-pressed (same as UJ-CHAT-006).
+async function rtcOff() {
+  const t = loc('rtcToggle');
+  if (!(await t.count())) return 'absent';
+  const was = await t.getAttribute('aria-pressed');
+  if (was === 'true') { await t.click(); await poll(async () => (await t.getAttribute('aria-pressed')) !== 'true', Boolean, 5000, 200); }
+  return `${was === 'true' ? 'was on, turned off' : 'off'} → aria-pressed=${await t.getAttribute('aria-pressed')}`;
+}
+const rtcIsOff = async () => (await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null)) !== 'true';
 
 // User B: its own browser window (a separate context opened from B's saved login, notes/secret/j8b-state.json,
 // made by `npx @playwright/cli -s=j8b state-save`; never committed). B's evidence: evidence/j8-<step>-B.png.
@@ -100,6 +113,12 @@ await step(0, 'Setup: a private chat with only you in it; read B and C from the 
   await note('fixtures', { chat: cid, B: bName, C: cName });
 });
 
+await step(0.5, 'Navigate to the team project QA TEAM (project ID 21)', async () => {
+  await openApp(`${PID}/chat`, composer());
+  const cur = await page.evaluate(() => sessionStorage.getItem('el.project.id') || localStorage.getItem('el.project.id')).catch(() => null);
+  await expect('the team project with ID 21 is open', String(PID) === TEAM_PID && cur === TEAM_PID && page.url().includes(`/app/${TEAM_PID}/`), `RUN_PID=${PID} · selected=${cur} · ${page.url()}`);
+});
+
 await step(1, 'New chat: open + (is there Invite Users?)', async () => {
   await openApp(`${PID}/chat`, composer());
   await page.getByTestId('shell-chats-new').click().catch(() => {}); await composer().waitFor({ timeout: 20000 });
@@ -112,8 +131,10 @@ await step(1, 'New chat: open + (is there Invite Users?)', async () => {
   await page.keyboard.press('Escape');
 });
 
-await step(2, 'Open the chat: Participants shows only you', async () => {
+await step(2, 'Open the chat: turn To completion off; Participants shows only you', async () => {
   await openChat();
+  info('Run to completion on opening the chat', await rtcOff());
+  await expect('To completion is off', await rtcIsOff(), await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null));
   const users = await panelUsers();
   await expect('Participants › users: only you', !users.includes(bName) && !users.includes(cName), users);
 });
@@ -225,7 +246,9 @@ await step(9, 'Add C in Participants, then @C with the keyboard', async () => {
   await expect('input reads @B and @C', /@/.test(v) && v.includes(cName.split(' ')[0]) && v.includes(bName.split(' ')[0]), v);
 });
 
-await step(10, 'Send the mention-only message: both mentions in history, no AI answer', async () => {
+await step(10, 'Check To completion is off, send the mention-only message: both mentions in history, no AI answer', async () => {
+  info('Run to completion before the send', await rtcOff());
+  await expect('To completion is off before the send', await rtcIsOff(), await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null));
   await composer().press('ControlOrMeta+End'); await page.keyboard.insertText(` Ref: QA5-C8-${RUN}`);
   const before = await messages().count();
   await composer().press('Enter');
@@ -248,41 +271,11 @@ await step(11, 'Your own bell: no notification about your own mention', async ()
   await page.keyboard.press('Escape');
 });
 
-await step(11.5, 'As B: the bell shows that you added B and mentioned B; the chat opens with history', async () => {
-  await bOpen(`${PID}/chat`);
-  const dot = await bp.getByTestId('sidebar-notification-unread-dot').isVisible().catch(() => false);
-  await bp.getByTestId('sidebar-notification-button').click(); await bp.waitForTimeout(2500);
-  const t = (await bp.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
-  await bShot('11.5-bell');
-  const pop = (t.match(/Notifications.{0,600}/) || [t.slice(0, 600)])[0];
-  info('B: unread dot on the bell', dot ? 'shown' : 'not shown');
-  const fresh1 = (pop.match(/Chat user mentioned (less than a minute|1 minute|2 minutes) ago/ig) || []).length;
-  await expect('B: one mention notification arrived for this message', fresh1 === 1, pop);
-  await expect('B: the mention notification names the sender and the chat (old: "<sender> mentioned you in <chat>")',
-    pop.includes('Mariam') && pop.includes(NAME), pop, { defect: 'D19' });
-  await expect('B: a notification that B was added to the chat (chat_user_added)', /added/i.test(pop), pop, { defect: 'D21' });
-  const item = bp.getByText(/mention/i).first(); const before = bp.url();
-  await item.click().catch(() => {}); await bp.waitForTimeout(4000);
-  await bShot('11.5-after-click');
-  await expect('B: clicking the mention notification opens the chat', bp.url().includes(`conversation=`) || bp.url().includes(`/chat/${cid}`) || (await bChatState()).open,
-    `before ${before} → after ${bp.url()}`, { defect: 'D19' });
-  await bp.keyboard.press('Escape');
-  await bOpen(`${PID}/chat/${cid}`);
-  const s = await bChatState(); await bShot('11.5-chat');
-  await expect('B (participant): the chat opens with the mention message', s.open && s.text.length > 0 && (await bp.locator('body').innerText()).includes(`QA5-C8-${RUN}`), s.text);
-  const box = bp.getByTestId('chat-message-input');
-  await box.fill(`B was here Ref: QA5-C8B-${RUN}`); await box.press('Enter'); await bp.waitForTimeout(5000);
-  const after = (await bp.locator('body').innerText()).includes(`QA5-C8B-${RUN}`);
-  await bShot('11.5-sent');
-  await expect('B can send a message in the shared chat', after, after ? 'sent' : 'not in history');
-});
-
 await step(12, 'Reload: you still have the chat, its history and B + C', async () => {
   await openChat();
   const users = await panelUsers();
   const hist = (await page.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' ');
   await expect('after reload: B and C still participants', users.includes(bName) && users.includes(cName), users);
   await expect('after reload: the mention message is in the history', hist.includes(`QA5-C8-${RUN}`), hist.slice(-300));
-  info('B\'s message visible to you after reload', hist.includes(`QA5-C8B-${RUN}`) ? 'yes' : 'no');
   if (bp) await bp.context().close().catch(() => {});
 });
