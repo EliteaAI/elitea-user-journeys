@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T07:18Z",
+ "synced_at": "2026-12-18T09:11Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -1993,12 +1993,12 @@
    "number": 3932,
    "title": "[BUG] Chat: pressing Esc twice still does not stop a running reply (regression of #3555)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3932",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-16T14:23:37Z",
-   "closed_at": "",
+   "closed_at": "2026-12-18T08:18:12Z",
    "journeys": [
     "UJ-CHAT-004"
    ]
@@ -2474,6 +2474,21 @@
    "closed_at": "",
    "journeys": [
     "UJ-ARTIFACT-010"
+   ]
+  },
+  {
+   "number": 4076,
+   "title": "[BUG] Artifacts: the bucket retention field takes whole days only; v1 offers Days, Weeks, Months and Years",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4076",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "dzianisslava",
+   "created_at": "2026-12-18T07:55:19Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-ARTIFACT-001",
+    "UJ-ARTIFACT-011"
    ]
   }
  ]
