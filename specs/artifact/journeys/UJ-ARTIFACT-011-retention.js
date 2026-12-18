@@ -10,7 +10,7 @@
 //           Deleting expired buckets is time based and not observable in a run, so this journey checks the policy, not the deletion
 // Fixtures: step 0 seeds bucket qa5-ret-<run> with a 10 day retention over the API; steps 5-6 create qa5-retui-<run> (7 days)
 //           and qa5-retnone-<run> (no retention) in the UI; all deleted at the end
-// Known:    none
+// Known:    D1 (step 5): the New bucket form has one field "Retention (days)"; the old app has a unit list (Days, Weeks, Months, Years) and a number; elitea-ng/elitea-platform#4076
 // Evidence: evidence/j11-<VERDICT>.webm · evidence/j11-<step>.png · evidence/j11.json
 
 const B1 = fresh('qa5-ret');
@@ -90,6 +90,13 @@ try {
   });
 
   await step(5, 'Create a bucket with a retention in the form', async () => {
+    await openApp('artifacts', page.getByRole('heading', { name: 'Artifacts', level: 1 }));
+    await page.getByRole('button', { name: 'Create bucket', exact: true }).first().click();
+    await nameField().waitFor({ timeout: 15000 });
+    const unitList = await vis(page.getByRole('combobox', { name: /Retention/i })) || await vis(page.getByText('Days', { exact: true }).first());
+    await shot('5-form', page.locator('body'));
+    await expect('the form has a retention unit list (Days, Weeks, Months, Years) as in the old app', unitList, unitList ? 'unit list' : 'Retention (days) only', { defect: 'D1' });
+    await page.getByRole('button', { name: 'Cancel', exact: true }).first().click().catch(() => {});
     await createViaUi(B2, 7);
     await openBucket(B2);
     const i = await bucketInfo();
