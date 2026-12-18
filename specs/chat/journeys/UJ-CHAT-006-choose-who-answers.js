@@ -10,6 +10,8 @@
 // Needs:    a project with at least two chat models; the agent fixture stays a DRAFT (never published) — a published
 //           agent would pass step 9 for the wrong reason (published agents may override LLM settings).
 //           Run to completion (composer chip "To completion") must be OFF: sendOff() turns it off before each send.
+//           Default persona (Settings → AI Personality) must be Bare: step 0 sets it in the UI, so the platform
+//           persona doesn't answer for the model ("Who made you?" → "Elitea" under Generic, 2026-12-18).
 // Fixtures: none over the API. Steps 1-2 create the agent in the UI (Agents -> Create, then Save As Version "v2"):
 //           base `Seal: VER-BASE-6001`, v2 lowercase `seal: VER-V2-6002`, both on the project default model.
 //           An agent with two versions can't be made from the chat (+ -> Create Agent makes one version only).
@@ -60,6 +62,11 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   alerts: () => page.getByRole('alert'),
   shareStart: () => page.getByTestId('share-history-start').first(),
   rtcToggle: () => page.getByTestId('chat-run-to-completion-toggle').first(),
+  personaSection: () => page.getByTestId('persona-management-section').first(),
+  personaSelect: () => loc('personaSection').getByRole('combobox').first(),
+  personaOption: name => page.getByRole('option').filter({ hasText: new RegExp(`^${name}`) }).first(),   // option text = label + description, no space
+  // after Save the instructions show as a preview paragraph (no textbox): read whichever is there
+  instructionsView: () => page.getByRole('textbox', { name: 'Instructions' }).or(page.locator('p').filter({ hasText: /end your reply with the line/i })).first(),
   // agent editor: create + Save As Version (probed 2026-12-14, specs/diag-j6c.js)
   createAgent: () => page.getByTestId('shell-create-agents').first(),
   agentName: () => page.getByTestId('agent-name-input').first(),
@@ -73,6 +80,8 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   editorVersion: () => page.getByTestId('version-selector-trigger').first(),
 };
 
+// Seals and markers are compared without case: v2 answers in lowercase by its instructions.
+const has = (text, seal) => String(text || '').toUpperCase().includes(String(seal).toUpperCase());
 const chipText = async () => (await loc('chip').innerText().catch(() => '')).trim();
 const versionText = async () => (await loc('versionBtn').innerText().catch(() => '')).trim();
 const alertTexts = async () => (await loc('alerts').allInnerTexts().catch(() => [])).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -116,11 +125,13 @@ async function openModelSettings() {
   await loc('gear').click();
   await loc('dialog').waitFor({ timeout: 10000 });
 }
-// Move the reasoning slider to its top stop (High) with the keyboard: End = max.
+// Move the reasoning slider to High with the keyboard. The stops follow the model (Haiku 2026-12-18: Auto · Off · Low ·
+// Medium · High · Max), so End may land on Max: step left from the top until the slider reads High.
 async function reasoningHigh() {
   await loc('slider').focus();
   await page.keyboard.press('End');
-  await wait(500);
+  await wait(400);
+  for (let k = 0; k < 6 && !/^high$/i.test((await sliderValue()).vt || ''); k++) { await page.keyboard.press('ArrowLeft'); await wait(300); }
 }
 async function ensurePanel() {
   if (!(await loc('agentsSection').isVisible().catch(() => false))) {
@@ -148,6 +159,19 @@ await step(0, 'Setup: read the model catalogue (reference only; the agent is mad
   const other = items.find(m => m.name !== def.name && /haiku/i.test(m.name)) || items.find(m => m.name !== def.name);
   model = { A: def.display_name || def.name, B: other.display_name || other.name, all: items.map(m => m.display_name || m.name) };
   await note('reference', { modelA: model.A, modelB: model.B, agent: NAME });
+  // Default persona → Bare (Settings → AI Personality; autosaves on change), so replies come from the model itself.
+  await openApp('settings/ai-personality', loc('personaSection'));
+  info('Default persona before', (await loc('personaSelect').innerText()).trim());
+  if (!/^Bare\b/.test((await loc('personaSelect').innerText()).trim())) {
+    await loc('personaSelect').click();
+    await loc('personaOption', 'Bare').click({ timeout: 10000 });
+    await wait(2000);
+  }
+  await page.reload();
+  await loc('personaSection').waitFor({ timeout: 30000 });
+  const persona = await poll(async () => (await loc('personaSelect').innerText()).trim(), t => /^Bare\b/.test(t), 15000, 500).catch(() => '');
+  await shot('0-persona', loc('personaSection'));
+  await expect('the default persona is Bare (kept after a reload)', /^Bare\b/.test(persona || (await loc('personaSelect').innerText()).trim()), (await loc('personaSelect').innerText()).trim());
 });
 
 await step(1, 'Agents → Create: name, description, base instructions with the base seal → Save', async () => {
@@ -165,9 +189,11 @@ await step(1, 'Agents → Create: name, description, base instructions with the 
   await wait(2500);
   await shot('1');
   const ver = (await loc('editorVersion').innerText().catch(() => '(no version picker)')).trim();
-  const txt = await loc('instructions').innerText().catch(() => '');
+  // the saved instructions re-render in preview after Save: read them once they show the text, not before
+  const txt = await poll(() => loc('instructionsView').innerText().catch(() => ''), t => has(t, SEAL_BASE), 15000, 500).catch(() => '') ||
+    await loc('instructionsView').innerText().catch(() => '');
   await expect('the saved agent opens in its editor on version base', /^base/.test(ver), ver);
-  await expect('the instructions carry the base seal', txt.includes(SEAL_BASE), txt.slice(0, 120));
+  await expect('the instructions carry the base seal', has(txt, SEAL_BASE), txt.slice(0, 120));
 });
 
 await step(2, 'Change the instructions to the v2 text → Save As Version "v2"', async () => {
@@ -185,9 +211,10 @@ await step(2, 'Change the instructions to the v2 text → Save As Version "v2"',
   await wait(2500);
   await shot('2');
   const ver = (await loc('editorVersion').innerText().catch(() => '')).trim();
-  const txt = await loc('instructions').innerText().catch(() => '');
+  const txt = await poll(() => loc('instructionsView').innerText().catch(() => ''), t => has(t, SEAL_V2), 15000, 500).catch(() => '') ||
+    await loc('instructionsView').innerText().catch(() => '');
   await expect('the editor now shows version v2', /^v2/.test(ver), ver);
-  await expect('v2 holds the v2 instructions', txt.includes(SEAL_V2), txt.slice(0, 120));
+  await expect('v2 holds the v2 instructions', has(txt, SEAL_V2), txt.slice(0, 120));
   await loc('editorVersion').click();
   await wait(800);
   const opts = (await page.getByRole('option').or(page.getByRole('menuitem')).allInnerTexts()).map(t => t.split('\n')[0].trim());
@@ -217,7 +244,9 @@ await step(4, 'Pick model B and send "Say hello": the chip and the reply name mo
   await loc('modelOption', model.B).click();
   await poll(chipText, t => t.includes(model.B), 8000, 400).catch(() => {});
   await expect('the chip shows model B', (await chipText()).includes(model.B), await chipText());
-  await sendOff('Who made you? Answer with only the company name.');
+  // Ask about the model, not "you": even with the Bare persona the chat may answer as the platform ("Elitea", 2026-12-18:
+  // Bare adds no persona text but removes none either, elitea-worker-rust assembly.rs:1723).
+  await sendOff('Which company trained the large language model that is generating this reply? Answer with only the company name, e.g. OpenAI, Anthropic, Google.');
   const r = await waitReply(null, 120000);
   convId = await poll(() => chatId(), Boolean, 20000);
   await settle();
@@ -285,7 +314,7 @@ await step(8, '+ → Agents → add the agent, send "Say your seal": selector sh
   const r = await waitReply(/seal/i, 120000);
   await settle();
   await shot('8', await lastMessage());
-  await expect('the reply contains the base seal', !!r && r.text.includes(SEAL_BASE), (r && r.text.slice(-200)) || '(none)');
+  await expect('the reply contains the base seal', !!r && has(r.text, SEAL_BASE), (r && r.text.slice(-200)) || '(none)');
 });
 
 await step(9, 'Switch the version to v2 (ELITEA-0387): selected, no error toast, no page reload', async () => {
@@ -307,8 +336,8 @@ await step(10, 'Send "Say your seal": the reply has the v2 seal', async () => {
   const r = await waitReply(/seal/i, 120000);
   await settle();
   await shot('10', await lastMessage());
-  await expect('the reply contains the v2 seal', !!r && r.text.includes(SEAL_V2), (r && r.text.slice(-200)) || '(none)');
-  await expect('the reply does not carry the base seal', !!r && !r.text.includes(SEAL_BASE), (r && r.text.slice(-200)) || '(none)');
+  await expect('the reply contains the v2 seal', !!r && has(r.text, SEAL_V2), (r && r.text.slice(-200)) || '(none)');
+  await expect('the reply does not carry the base seal', !!r && !has(r.text, SEAL_BASE), (r && r.text.slice(-200)) || '(none)');
 });
 
 await step(11, 'Without reload: agent LLM settings → change a setting → save, then send (ELITEA-0386)', async () => {
@@ -338,7 +367,7 @@ await step(11, 'Without reload: agent LLM settings → change a setting → save
   const r = await waitReply(/seal|unavailable|error/i, 120000);
   await settle();
   await shot('11', await lastMessage());
-  await expect('the reply still carries the v2 seal', !!r && r.text.includes(SEAL_V2), (r && r.text.slice(-200)) || '(none)', { defect: 'D16' });
+  await expect('the reply still carries the v2 seal', !!r && has(r.text, SEAL_V2), (r && r.text.slice(-200)) || '(none)', { defect: 'D16' });
 });
 
 let baseAfter;

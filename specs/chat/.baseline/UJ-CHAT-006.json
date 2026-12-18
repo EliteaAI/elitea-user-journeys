@@ -2,6 +2,12 @@
  "spec": "UJ-CHAT-006-choose-who-answers.js",
  "checks": [
   {
+   "step": "0",
+   "name": "the default persona is Bare (kept after a reload)",
+   "cond": "/^Bare\\b/.test(persona || (await loc('personaSelect').innerText()).trim())",
+   "defect": null
+  },
+  {
    "step": "1",
    "name": "the saved agent opens in its editor on version base",
    "cond": "/^base/.test(ver)",
@@ -10,7 +16,7 @@
   {
    "step": "1",
    "name": "the instructions carry the base seal",
-   "cond": "txt.includes(SEAL_BASE)",
+   "cond": "has(txt, SEAL_BASE)",
    "defect": null
   },
   {
@@ -22,7 +28,7 @@
   {
    "step": "2",
    "name": "v2 holds the v2 instructions",
-   "cond": "txt.includes(SEAL_V2)",
+   "cond": "has(txt, SEAL_V2)",
    "defect": null
   },
   {
@@ -124,7 +130,7 @@
   {
    "step": "8",
    "name": "the reply contains the base seal",
-   "cond": "!!r && r.text.includes(SEAL_BASE)",
+   "cond": "!!r && has(r.text, SEAL_BASE)",
    "defect": null
   },
   {
@@ -154,13 +160,13 @@
   {
    "step": "10",
    "name": "the reply contains the v2 seal",
-   "cond": "!!r && r.text.includes(SEAL_V2)",
+   "cond": "!!r && has(r.text, SEAL_V2)",
    "defect": null
   },
   {
    "step": "10",
    "name": "the reply does not carry the base seal",
-   "cond": "!!r && !r.text.includes(SEAL_BASE)",
+   "cond": "!!r && !has(r.text, SEAL_BASE)",
    "defect": null
   },
   {
@@ -190,7 +196,7 @@
   {
    "step": "11",
    "name": "the reply still carries the v2 seal",
-   "cond": "!!r && r.text.includes(SEAL_V2)",
+   "cond": "!!r && has(r.text, SEAL_V2)",
    "defect": "D16"
   },
   {
