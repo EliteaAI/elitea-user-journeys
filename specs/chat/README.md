@@ -24,7 +24,7 @@ https://demo.elitea.ai.
    ```bash
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
-   ./run.sh UJ-CHAT-016   # → evidence/UJ-CHAT-016-<VERDICT>.webm, UJ-CHAT-016-<step>.png, UJ-CHAT-016.json
+   ./run.sh UJ-CHAT-022   # → evidence/UJ-CHAT-022-<VERDICT>.webm, UJ-CHAT-022-<step>.png, UJ-CHAT-022.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -71,6 +71,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [UJ-CHAT-011](../../journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md) | Take a chat elsewhere | 1 | [`UJ-CHAT-011-take-a-chat-elsewhere.js`](journeys/UJ-CHAT-011-take-a-chat-elsewhere.js) | `./run.sh UJ-CHAT-011` | [evidence](../../evidence/chat/UJ-CHAT-011.md) |
 | [UJ-CHAT-012](../../journeys/chat/UJ-CHAT-012-image-and-file-in-chat.md) | Make an image and a file in chat | 1 | [`UJ-CHAT-012-image-and-file-in-chat.js`](journeys/UJ-CHAT-012-image-and-file-in-chat.js) | `./run.sh UJ-CHAT-012` | [evidence](../../evidence/chat/UJ-CHAT-012.md) |
 | [UJ-CHAT-016](../../journeys/chat/UJ-CHAT-016-toolkit-health-in-chat.md) | Add a toolkit to a chat, and fix it when it breaks | 1 | [`UJ-CHAT-016-toolkit-health-in-chat.js`](journeys/UJ-CHAT-016-toolkit-health-in-chat.js) | `./run.sh UJ-CHAT-016` | [evidence](../../evidence/chat/UJ-CHAT-016.md) |
+| [UJ-CHAT-022](../../journeys/chat/UJ-CHAT-022-see-what-the-agent-did.md) | See what the agent did | 1 | [`UJ-CHAT-022-see-what-the-agent-did.js`](journeys/UJ-CHAT-022-see-what-the-agent-did.js) | `./run.sh UJ-CHAT-022` | [evidence](../../evidence/chat/UJ-CHAT-022.md) |
 
 ## Controls
 
@@ -83,6 +84,8 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [`ctrl-folder-pin.js`](controls/ctrl-folder-pin.js) | `./run.sh ctrl-folder-pin` |
 | [`ctrl-fork-return.js`](controls/ctrl-fork-return.js) | `./run.sh ctrl-fork-return` |
 | [`ctrl-j10-react.js`](controls/ctrl-j10-react.js) | `./run.sh ctrl-j10-react` |
+| [`ctrl-j13-reader.js`](controls/ctrl-j13-reader.js) | `./run.sh ctrl-j13-reader` |
+| [`ctrl-j13-reader2.js`](controls/ctrl-j13-reader2.js) | `./run.sh ctrl-j13-reader2` |
 | [`ctrl-j14-broken-toolkit.js`](controls/ctrl-j14-broken-toolkit.js) | `./run.sh ctrl-j14-broken-toolkit` |
 | [`ctrl-j6-agent-llm.js`](controls/ctrl-j6-agent-llm.js) | `./run.sh ctrl-j6-agent-llm` |
 | [`ctrl-j6-dep.js`](controls/ctrl-j6-dep.js) | `./run.sh ctrl-j6-dep` |
