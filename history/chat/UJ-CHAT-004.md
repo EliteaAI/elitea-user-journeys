@@ -6,5 +6,6 @@ Journey: [UJ-CHAT-004](../../journeys/chat/UJ-CHAT-004-control-a-running-reply.m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 15:03 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12181852` | Corresponds to Old app | PASS with defects | — | [report](../../reports/chat/2026-12-18-1503-marara-h-rerun.md) |
 | 2026-12-16 13:15 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12161633` | KNOWN | PASS with defects | D8 | [report](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) |
 | 2026-12-11 09:57 UTC | round | marara-h | demo.elitea.ai | … | `12111342` | KNOWN | PASS with defects | D8 | [report](../../reports/chat/2026-12-09-marara-h.md) |
