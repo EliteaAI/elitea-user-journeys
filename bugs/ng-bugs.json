@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T12:27Z",
+ "synced_at": "2026-12-18T14:46Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2532,6 +2532,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-GUARDRAIL-010"
+   ]
+  },
+  {
+   "number": 4084,
+   "title": "[BUG] MCPs: the internal ELITEA MCP lacks three builder tools of v1, and its version update has no \"tools\" field",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4084",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-18T13:07:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-022"
    ]
   }
  ]
