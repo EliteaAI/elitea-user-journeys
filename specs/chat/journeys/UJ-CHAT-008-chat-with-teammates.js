@@ -100,7 +100,9 @@ await step(0, 'Setup: a private chat with only you in it; read B and C from the 
 await step(0.5, 'Navigate to the team project QA TEAM (project ID 21)', async () => {
   await openApp(`${PID}/chat`, composer());
   const cur = await page.evaluate(() => sessionStorage.getItem('el.project.id') || localStorage.getItem('el.project.id')).catch(() => null);
-  await expect('the team project with ID 21 is open', String(PID) === TEAM_PID && cur === TEAM_PID && page.url().includes(`/app/${TEAM_PID}/`), `RUN_PID=${PID} · selected=${cur} · ${page.url()}`);
+  // the new app keeps the project in storage (el.project.id), not in the URL; the sidebar selector reads "Project: <name>"
+  const sel = ((await page.getByText(/^Project:/).first().locator('xpath=..').innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+  await expect('the team project QA TEAM (ID 21) is selected', String(PID) === TEAM_PID && cur === TEAM_PID && /QA TEAM/i.test(sel), `RUN_PID=${PID} · selected=${cur} · selector="${sel}" · ${page.url()}`);
 });
 
 await step(1, 'New chat: open + (is there Invite Users?)', async () => {

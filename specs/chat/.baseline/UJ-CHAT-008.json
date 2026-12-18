@@ -3,8 +3,8 @@
  "checks": [
   {
    "step": "0.5",
-   "name": "the team project with ID 21 is open",
-   "cond": "String(PID) === TEAM_PID && cur === TEAM_PID && page.url().includes(`/app/${TEAM_PID}/`)",
+   "name": "the team project QA TEAM (ID 21) is selected",
+   "cond": "String(PID) === TEAM_PID && cur === TEAM_PID && /QA TEAM/i.test(sel)",
    "defect": null
   },
   {

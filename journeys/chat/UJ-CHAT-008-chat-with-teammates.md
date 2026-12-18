@@ -35,7 +35,7 @@ Not repeated here: share by link with expiry (⋯ › Share by link, own journey
 | Step | Action (UI) | Old app — observed (dev.elitea.ai) | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
 | 0 | Setup: private chat with only you (API) in project 21; read B and C from the members | — | — | [j8-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-0.png) |
-| 0.5 | Navigate to the team project: project switcher → **QA TEAM** (project ID 21), then Chats | — | the URL is `/app/21/chat`; QA TEAM is the selected project | `evidence/j8-0.5.png` |
+| 0.5 | Navigate to the team project: project switcher → **QA TEAM** (project ID 21), then Chats | — | the sidebar's project selector reads **Project: QA TEAM** (the new app keeps the project out of the URL) | `evidence/j8-0.5.png` |
 | 1 | New chat, open **+** | last item **Invite Users** (user's image 1); gone once the chat has a message (image 2) | + lists the participant kinds; Invite Users present? → recorded (NG: absent) | [j8-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-1.png) |
 | 2 | Open the chat; check the composer's **∞ To completion** chip: if Run to completion is on, turn it off; then Participants | USERS: **Only You** (no To completion control) | To completion is off (tooltip "Run to completion is off. The run stops at a limit and waits for you."); only you | [j8-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-2.png) |
 | 3 | Type `@` | no list (ELITEA-0393) | no user list | [j8-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-008-3.png) |
