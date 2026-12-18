@@ -16,6 +16,9 @@
 //           D30 step 7 (a builder-made agent answers "Request refused · Configuration type is not supported": the builder
 //           stores agent_type "react", which the run refuses; ctrl-j10-react: react refused, openai answers) ·
 //           D31 step 14 (builder off: the reply says "Agent created." although nothing was created).
+//           Run to completion (composer chip "To completion") must be OFF: rtcOff() turns it off in each new chat
+//           (steps 0, 8, 14) and checks it again before the sends after a reload or a page change (steps 7, 16): the
+//           choice is per chat and in memory only, so a reload may turn it on again.
 // Evidence: evidence/j10-<VERDICT>.webm · evidence/j10-<step>.png · evidence/j10.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = JOURNEYS.md steps, same numbers and titles; every expect() reads
@@ -59,6 +62,7 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   alerts: () => page.getByRole('alert'),
   editorVersion: () => page.getByTestId('version-selector-trigger').first(),
   shareStart: () => page.getByTestId('share-history-start').first(),
+  rtcToggle: () => page.getByTestId('chat-run-to-completion-toggle').first(),
 };
 
 if (typeof cleanShots === 'function') cleanShots();
@@ -102,12 +106,25 @@ async function openCanvasFromParticipant(name) {
 }
 // All assistant answer texts in the chat, in order (a goal-check "Continued automatically" turn can follow a reply).
 const answers = async () => page.getByTestId('answer-text-item').allInnerTexts().catch(() => []);
+// Run to completion must be OFF: while on, a turn may carry on by itself (goal check, "Continued automatically"), so a
+// reply could get extra turns. The composer chip `chat-run-to-completion-toggle` reads aria-pressed (as UJ-CHAT-008).
+async function rtcOff() {
+  const t = loc('rtcToggle');
+  if (!(await t.count())) return 'absent';
+  const was = await t.getAttribute('aria-pressed');
+  if (was === 'true') { await t.click(); await poll(async () => (await t.getAttribute('aria-pressed')) !== 'true', Boolean, 5000, 200); }
+  return `${was === 'true' ? 'was on, turned off' : 'off'} → aria-pressed=${await t.getAttribute('aria-pressed')}`;
+}
+const rtcIsOff = async () => (await loc('rtcToggle').getAttribute('aria-pressed').catch(() => null)) !== 'true';
+const rtcAria = async () => loc('rtcToggle').getAttribute('aria-pressed').catch(() => null);
 const errorShown = al => al.some(t => /author_id|Field required|error|fail/i.test(t));
 
 // ── Part A: build from chat ───────────────────────────────────────────────────────────────────
-await step(0, 'New chat → + → Modules: the builder module is listed and off', async () => {
+await step(0, 'New chat: turn To completion off → + → Modules: the builder module is listed and off', async () => {
   await openApp('chat', loc('newChat'));
   await loc('newChat').click(); await composer().waitFor({ timeout: 30000 });
+  info('Run to completion in the new chat', await rtcOff());
+  await expect('To completion is off', await rtcIsOff(), await rtcAria());
   await openModules();
   await shot('0-modules', loc('subPaper'));
   const label = await builderLabel();
@@ -189,10 +206,12 @@ await step(6, 'Click Save: saved, the button turns inactive and no error appears
 
 // Corrected 2026-12-14: in the old app a plain "Who are you?" is answered by the default model, which copies the Ref
 // from the history; the agent itself answers only once added (+ → Agents, "Reply to QA5-C10-OLD…", old/j10-7b.png).
-await step(7, 'Close Canvas, add the agent (+ → Agents) if needed, send "Who are you?": the agent answers with its Ref', async () => {
+await step(7, 'Close Canvas, add the agent (+ → Agents) if needed, check To completion is off, send "Who are you?": the agent answers with its Ref', async () => {
   if (await canvasOpen()) { await loc('closeEditor').click().catch(() => {}); await wait(1500); }
   await ensurePanel();
   if (!(await loc('agentsSection').innerText().catch(() => '')).includes(A)) await pickAgentInChat(A);
+  info('Run to completion before the send', await rtcOff());
+  await expect('To completion is off before the send', await rtcIsOff(), await rtcAria());
   await send('Who are you?');
   const r = await waitReply(null, 120000).catch(() => ({ text: 'no reply' }));
   await settle();
@@ -204,7 +223,7 @@ await step(7, 'Close Canvas, add the agent (+ → Agents) if needed, send "Who a
 });
 
 // ── Part B: edit a selected non-default version in Canvas (agent made outside the chat) ──────
-await step(8, 'Setup (API): agent QA5-C10V-<run> with base and v2 → New chat → + → Agents → add it: listed on base', async () => {
+await step(8, 'Setup (API): agent QA5-C10V-<run> with base and v2 → New chat, turn To completion off → + → Agents → add it: listed on base', async () => {
   agentV = await fixture('agent', { list: `/elitea_core/applications/prompt_lib/${PID}?limit=100`, create: `/elitea_core/applications/prompt_lib/${PID}`,
     body: { name: V, description: 'qa5 versioned agent for UJ-CHAT-010', type: 'agent', versions: [{ name: 'base', agent_type: 'openai', instructions: `Answer in one short sentence. Then end with a line that is exactly: Seal: ${SEAL_BASE}` }] } });
   const v2 = await api('POST', `/elitea_core/versions/prompt_lib/${PID}/${agentV.id}`, { name: 'v2', agent_type: 'openai', instructions: `answer in one short sentence, all in lowercase. then end with a line that is exactly: seal: ${SEAL_V2}` });
@@ -213,6 +232,8 @@ await step(8, 'Setup (API): agent QA5-C10V-<run> with base and v2 → New chat �
   await note('fixtures', fixtures);
   await openApp('chat', loc('newChat'));
   await loc('newChat').click(); await composer().waitFor({ timeout: 30000 });
+  info('Run to completion in the new chat', await rtcOff());
+  await expect('To completion is off', await rtcIsOff(), await rtcAria());
   await pickAgentInChat(V);
   await ensurePanel();
   await shot('8-panel', loc('panel'));
@@ -287,16 +308,18 @@ await step(13, 'Close Canvas, ask again, open the agent in Agents: chat still on
 });
 
 // ── Part C: builder off ───────────────────────────────────────────────────────────────────────
-await step(14, 'New chat, builder left off, same request: no agent, no chip, the assistant says it can\'t', async () => {
+await step(14, 'New chat, turn To completion off, builder left off, same request: no agent, no chip, the assistant says it can\'t', async () => {
   await openApp('chat', loc('newChat'));
   await loc('newChat').click(); await composer().waitFor({ timeout: 30000 });
+  info('Run to completion in the new chat', await rtcOff());
+  await expect('To completion is off', await rtcIsOff(), await rtcAria());
   await openModules();
   await expect('the builder is off in the new chat', (await builderOn()) === false, String(await builderOn()));
   await closeMenus();
   await send(ask(OFF, OFF));
   await waitReply(null, 240000).catch(() => {});
   await settle();
-  // the "To completion" goal check may start a continuation turn after the first answer: wait for it to settle
+  // To completion is off; should a goal-check continuation turn still follow the first answer, wait for it to settle
   await poll(answers, a => a.some(t => /can.?t|cannot|unable|not able/i.test(t)), 120000, 2000).catch(() => {});
   await settle();
   const all = await answers();
@@ -317,10 +340,12 @@ await step(15, 'Open the project\'s Agents list: there is no agent with that nam
   await page.goto(chat); await composer().waitFor({ timeout: 30000 }); await wait(2500);
 });
 
-await step(16, 'Switch the builder on in that chat and ask again: created now; the step 14 answer is unchanged', async () => {
+await step(16, 'Switch the builder on in that chat, check To completion is off, ask again: created now; the step 14 answer is unchanged', async () => {
   await openModules(); await loc('builderRow').click(); await wait(1500);
   await expect('the builder switch is on', await builderOn(), String(await builderOn()));
   await closeMenus();
+  info('Run to completion before the send (the chat was reloaded after step 15)', await rtcOff());
+  await expect('To completion is off before the send', await rtcIsOff(), await rtcAria());
   await send('Please try again now: ' + ask(OFF, OFF));
   const r = await waitReply(new RegExp(OFF), 240000).catch(() => ({ text: 'no reply' }));
   await settle();
