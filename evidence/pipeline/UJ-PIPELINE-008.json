@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-008-versions-selector.js",
- "run": "12151514",
+ "run": "12181031",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,121 +9,121 @@
    "n": "0",
    "title": "Seed fixtures (API) and the named versions (UI)",
    "ok": true,
-   "at": "094419",
+   "at": "050154",
    "shot": "evidence/j8-0.png",
-   "ms": 55806
+   "ms": 48342
   },
   {
    "n": "1",
    "title": "ELITEA-0812: Save as new version redirects to the new version",
    "ok": true,
-   "at": "094514",
+   "at": "050243",
    "shot": "evidence/j8-1.png",
-   "ms": 26840
+   "ms": 22579
   },
   {
    "n": "2",
    "title": "ELITEA-2002: Create a pipeline version, switch back and forth",
    "ok": true,
-   "at": "094541",
+   "at": "050305",
    "shot": "evidence/j8-2.png",
-   "ms": 41484
+   "ms": 40554
   },
   {
    "n": "3",
    "title": "ELITEA-2003: Delete a pipeline version",
    "ok": false,
-   "at": "094623",
+   "at": "050346",
    "shot": "evidence/j8-3.png",
-   "ms": 31035
+   "ms": 30552
   },
   {
    "n": "4",
    "title": "ELITEA-2063: Version dropdown and switch",
    "ok": false,
-   "at": "094654",
+   "at": "050416",
    "shot": "evidence/j8-4.png",
-   "ms": 29558
+   "ms": 31572
   },
   {
    "n": "5",
    "title": "ELITEA-3274: The selector opens and lists all versions",
    "ok": true,
-   "at": "094723",
+   "at": "050448",
    "shot": "evidence/j8-5.png",
-   "ms": 8970
+   "ms": 8882
   },
   {
    "n": "6",
    "title": "ELITEA-3275: Selected indicator (checkmark and row highlight)",
    "ok": true,
-   "at": "094732",
+   "at": "050457",
    "shot": "evidence/j8-6.png",
-   "ms": 23758
+   "ms": 23115
   },
   {
    "n": "7",
    "title": "ELITEA-3276: Default version pin icon and tooltip",
    "ok": false,
-   "at": "094756",
+   "at": "050520",
    "shot": "evidence/j8-7.png",
-   "ms": 34076
+   "ms": 33560
   },
   {
    "n": "8",
    "title": "ELITEA-3277: Switching version updates the canvas topology",
    "ok": true,
-   "at": "094830",
+   "at": "050554",
    "shot": "evidence/j8-8.png",
-   "ms": 28925
+   "ms": 28436
   },
   {
    "n": "9",
    "title": "ELITEA-3278: Version search by name (PARTLY RUN: one creator only)",
    "ok": false,
-   "at": "094859",
+   "at": "050622",
    "shot": "evidence/j8-9.png",
-   "ms": 66848
+   "ms": 66325
   },
   {
    "n": "10",
    "title": "ELITEA-3279: Version metadata",
    "ok": false,
-   "at": "095006",
+   "at": "050728",
    "shot": "evidence/j8-10.png",
-   "ms": 55245
+   "ms": 55040
   },
   {
    "n": "11",
    "title": "ELITEA-3280: Sorting by timestamp is kept during search",
    "ok": false,
-   "at": "095101",
+   "at": "050823",
    "shot": "evidence/j8-11.png",
-   "ms": 46648
+   "ms": 46339
   },
   {
    "n": "12",
    "title": "ELITEA-3281: The selector looks the same in Agents, Pipelines and Skills",
    "ok": false,
-   "at": "095148",
+   "at": "050910",
    "shot": "evidence/j8-12.png",
-   "ms": 48611
+   "ms": 29002
   },
   {
    "n": "13",
    "title": "ELITEA-0833: Edit the description in a non-latest version",
    "ok": false,
-   "at": "095236",
+   "at": "050939",
    "shot": "evidence/j8-13.png",
-   "ms": 48725
+   "ms": 44980
   },
   {
    "n": "14",
    "title": "ELITEA-0834: Edit the name in a non-latest version",
    "ok": false,
-   "at": "095325",
+   "at": "051024",
    "shot": "evidence/j8-14.png",
-   "ms": 40618
+   "ms": 36783
   }
  ],
  "checks": [
@@ -143,7 +143,7 @@
    "step": "1",
    "name": "dialog closed, no error notice",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/pipelines/latest/317/348"
+   "observed": "https://demo.elitea.ai/app/pipelines/latest/937/1025"
   },
   {
    "step": "1",
@@ -241,13 +241,13 @@
    "step": "4",
    "name": "the Version ID in Information changes",
    "ok": true,
-   "observed": "341 -> 348"
+   "observed": "1012 -> 1025"
   },
   {
    "step": "4",
    "name": "base restores the original topology and Version ID",
    "ok": true,
-   "observed": "2 nodes, id 341"
+   "observed": "2 nodes, id 1012"
   },
   {
    "step": "5",
@@ -310,13 +310,13 @@
    "step": "7",
    "name": "Production-v1 is marked as the default and still shows the checkmark (both indicators coexist)",
    "ok": true,
-   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=true"
+   "observed": "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT check=true"
   },
   {
    "step": "7",
    "name": "the default stays marked when another version is selected; the checkmark follows the selection",
    "ok": true,
-   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT check=false"
+   "observed": "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT check=false"
   },
   {
    "step": "8",
@@ -411,37 +411,37 @@
    "step": "10",
    "name": "Production-v1: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
+   "observed": "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT"
   },
   {
    "step": "10",
    "name": "v1_test: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+   "observed": "v1_test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:33 AM"
   },
   {
    "step": "10",
    "name": "test-v2: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+   "observed": "test-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "feature/update-v1: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "feature/update-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "dev-test: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "dev-test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "staging-v2: date and time in \"Mon DD, YYYY, hh:mm\" format",
    "ok": true,
-   "observed": "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "staging-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
@@ -454,37 +454,37 @@
    "step": "10",
    "name": "Production-v1: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "Production-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM | DEFAULT"
+   "observed": "Production-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM | DEFAULT"
   },
   {
    "step": "10",
    "name": "v1_test: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "v1_test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+   "observed": "v1_test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:33 AM"
   },
   {
    "step": "10",
    "name": "test-v2: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "test-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:15 PM"
+   "observed": "test-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "feature/update-v1: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "feature/update-v1 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "feature/update-v1 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "dev-test: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "dev-test – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "dev-test – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
    "name": "staging-v2: the creator is shown (\"· by <creator>\")",
    "ok": true,
-   "observed": "staging-v2 – 15.12.2026 | Thota Bhargavi Patel · Dec 15, 2026, 3:14 PM"
+   "observed": "staging-v2 – 18.12.2026 | Thota Bhargavi Patel · Dec 18, 2026, 10:32 AM"
   },
   {
    "step": "10",
@@ -497,7 +497,7 @@
    "step": "10",
    "name": "the version name is shown without a \"– DD.MM.YYYY\" suffix",
    "ok": false,
-   "observed": "Production-v1 – 15.12.2026, v1_test – 15.12.2026, test-v2 – 15.12.2026, feature/update-v1 – 15.12.2026, dev-test – 15.12.2026, staging-v2 – 15.12.2026, base",
+   "observed": "Production-v1 – 18.12.2026, v1_test – 18.12.2026, test-v2 – 18.12.2026, feature/update-v1 – 18.12.2026, dev-test – 18.12.2026, staging-v2 – 18.12.2026, base",
    "defect": "D3"
   },
   {
@@ -588,9 +588,9 @@
   },
   {
    "step": "13",
-   "name": "the new version v2-qa-desc-12151514 opens",
+   "name": "the new version v2-qa-desc-12181031 opens",
    "ok": true,
-   "observed": "v2-qa-desc-12151514"
+   "observed": "v2-qa-desc-12181031"
   },
   {
    "step": "13",
@@ -603,7 +603,7 @@
    "step": "13",
    "name": "a success notice appears",
    "ok": false,
-   "observed": "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput",
+   "observed": "Ask\nLLM\nEntrypoint | + Starter | Clear Test | Hello, Thota!What can I do for you today?Claude Haiku 5.5 | + Starter | Ask\nLLM\nEntrypoint",
    "defect": "D2"
   },
   {
@@ -627,9 +627,9 @@
   },
   {
    "step": "14",
-   "name": "the new version v2-qa-name-12151514 opens",
+   "name": "the new version v2-qa-name-12181031 opens",
    "ok": true,
-   "observed": "v2-qa-name-12151514"
+   "observed": "v2-qa-name-12181031"
   },
   {
    "step": "14",
@@ -642,7 +642,7 @@
    "step": "14",
    "name": "a success notice appears",
    "ok": false,
-   "observed": "Clear Test | Hello, Thota!\n\nWhat can I do for you today?\n\nClaude Haiku 5.5 | Updated name 12151514 | + Starter | Ask\nLLM\nEntrypoint\ninput\nInput\nOutput",
+   "observed": "Ask\nLLM\nEntrypoint | + Starter | Clear Test | Hello, Thota!What can I do for you today?Claude Haiku 5.5 | Ask\nLLM\nEntrypoint | + Starter | Updated name 12181031",
    "defect": "D2"
   },
   {
@@ -656,13 +656,13 @@
    "step": "14",
    "name": "the edited name persists in this version after a reload",
    "ok": true,
-   "observed": "Updated name 12151514"
+   "observed": "Updated name 12181031"
   },
   {
    "step": "14",
    "name": "the name is updated in the other versions (base)",
    "ok": true,
-   "observed": "Updated name 12151514"
+   "observed": "Updated name 12181031"
   }
  ],
  "defects": {
@@ -674,33 +674,33 @@
   "D2": "reproduced"
  },
  "fixtures": {
-  "QA5-pj8-versions-12151514": {
+  "QA5-pj8-versions-12181031": {
    "kind": "pipeline",
-   "id": "317",
+   "id": "937",
    "versions": [
     {
      "name": "base",
-     "id": "341"
+     "id": "1012"
     }
    ]
   },
-  "QA5-pj8-agent-12151514": {
+  "QA5-pj8-agent-12181031": {
    "kind": "agent",
-   "id": "318",
+   "id": "938",
    "versions": [
     {
      "name": "base",
-     "id": "342"
+     "id": "1013"
     }
    ]
   },
-  "qa5-pj8-skill-12151514": {
+  "qa5-pj8-skill-12181031": {
    "kind": "skill",
-   "id": "3",
+   "id": "5",
    "versions": [
     {
      "name": "base",
-     "id": "5"
+     "id": "9"
     }
    ]
   }
@@ -718,14 +718,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-008-versions-selector.md",
  "assets": [

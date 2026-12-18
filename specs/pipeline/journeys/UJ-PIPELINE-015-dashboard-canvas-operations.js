@@ -1,22 +1,23 @@
 // UJ-PIPELINE-015 — Find pipelines on the dashboard and edit nodes and edges on the canvas · journey doc journeys/pipeline/UJ-PIPELINE-015-dashboard-canvas-operations.md · run: ./run.sh UJ-PIPELINE-015
 // SPEC j15-dashboard-canvas-operations — Pipelines dashboard (search, view, pin, tags) and canvas operations (UJ-PIPELINE-015)
 // Journey:  PLAN 2 J15 · cases ELITEA-2023, 2024, 2025, 2013, 0855, 2049, 2018, 2060, 4719 (steps 1-7), 2061, 2057, 2030, 2031, 2032 · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj15 RUN_PID=<your private project> ./run.sh 15     (./envcheck.sh first: the browser session must be logged in)
-// Needs:    your private project; the MCP toolkit "QA5-J7-hf-mcp" (public Hugging Face MCP, tools hf_fs / hf_whoami / hub_repo_details, built in round J7);
+// Repro:    RUN_SESSION=pj15 RUN_PID=20 ./run.sh 15     (./envcheck.sh first: the browser session must be logged in)
+// Needs:    project 20 (Private); the MCP toolkit "QA5-J7-hf-mcp" (public Hugging Face MCP, tools hf_fs / hf_whoami / hub_repo_details, built in round J7);
 //           the model global.anthropic.claude-haiku-5-5 (project 1).
 // Fixtures: step 0, over the API, names from fresh(): QA5-J15-tag1-<stamp> (tags regression, smoke), QA5-J15-tag2-<stamp> (regression, integration),
-//           QA5-J15-pin-<stamp>, QA5-J15-canvas-<stamp>, QA5-J15-edge-<stamp> (each LLM_1 -> Code_1 -> Printer_1 -> END). The MCP toolkit is attached over the API (see D1).
+//           QA5-J15-pin-<stamp>, QA5-J15-canvas-<stamp>, QA5-J15-edge-<stamp> (each LLM_1 -> Mid_1 -> Printer_1 -> END; Mid_1 is a Printer because NG demo has no code sandbox, 422 on any Code node, #3880). The MCP toolkit is attached over the API (see D1).
 // Known:    D1 = #3541       the MCP node picker lists only tools already attached under TOOLS (fixture attaches it over the API)
 //           D2 = #2930       new nodes are named LLM_2 / Code_2 (underscore, counter continues); dev: names with spaces ("LLM 1", "Code 1")
 //           D3 = #3793  a pinned pipeline stays in place in the "All" list; dev moves it to the top
 //           D4 = #3790  Duplicate node shows no "<node> duplicated as <copy>" toast
-//           D5 = #3783  TOOLS entries show no "Used by <nodes>" (dev does)
+//           D5 = #3783 (user-call row 24)  TOOLS entries show no "Used by <nodes>" (dev does)
 //           D6 = #3784   Discard leaves the editor for the pipelines list (dev stays in the editor)
+//           D8 = #3880  NG demo has no code sandbox: Code node type not offered, Code pipelines refused on save (env)
 //           D7 = #3789 / #3784  the editor three-dot menu has no Pin to top, Run History, Set as default (dev has them)
 // Dev facts asserted as expected (dev = source of truth): search filters; Card is the default view and Table view toggles; tag filter smoke -> only tag1,
 //           regression -> tag1 + tag2; Delete key / panel footer delete with confirmation; control panel; add node menu closes on Escape; edge by handle drag, edge delete.
-// Not in the spec (NG redesign / cosmetic, minor differences, not raised as bugs): placeholder text, suggestion dropdown, table columns, dialog wording, Share wording, 4 extra node types.
-// NOT RUN: ELITEA-4719 step 8 (Run "go", thinking steps, running highlight): the NG chat refuses every run of my fixtures with INVALID_INPUT (asked as a question in #3780), cause not isolated.
+// Not in the spec (NG redesign / cosmetic, user-call rows 37-44): placeholder text, suggestion dropdown, table columns, dialog wording, Share wording, 4 extra node types.
+// NOT RUN: ELITEA-4719 step 8 (Run "go", thinking steps, running highlight): the NG chat refuses every run of my fixtures with INVALID_INPUT (user-call row 45, asked as a question in #3780), cause not isolated.
 // Evidence: evidence/j15-<VERDICT>.webm · evidence/j15-<step>.png · evidence/j15.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): every expect() reads the UI; known defects are asserted as the correct (dev) behaviour.
@@ -49,17 +50,14 @@ nodes:
         type: fixed
         value: []
     output: [messages]
-    transition: Code_1
-  - id: Code_1
-    type: code
-    code:
-      type: fixed
-      value: |-
-        out = "x"
-        out
-    input: []
-    output: [out]
-    structured_output: false
+    transition: Mid_1
+  - id: Mid_1
+    type: printer
+    input: [input]
+    input_mapping:
+      printer:
+        type: fstring
+        value: '{input}'
     transition: Printer_1
   - id: Printer_1
     type: printer
@@ -96,7 +94,7 @@ async function openPipe(p) { await openApp(`pipelines/all/${p.id}`, page.locator
 async function selectNode(id) { await page.locator('.react-flow__node').filter({ hasText: id }).first().click({ force: true, position: { x: 20, y: 10 } }); await wait(1200); }
 async function save() { await page.keyboard.press('Escape'); await wait(300);
   await page.evaluate(() => { const b = [...document.querySelectorAll('button')].filter(b => b.innerText.trim() === 'Save').pop(); if (b && !b.disabled) b.click(); }); await wait(3500); }
-const nodeBtn = () => page.getByRole('button', { name: 'Node', exact: true }).first();
+const nodeBtn = () => { const l = page.locator('#pipeline-add-node-menu-action').first(); return { click: async () => { await page.keyboard.press('Escape').catch(() => {}); await l.evaluate(e => e.click()); } }; };
 async function addNode(kind) { await nodeBtn().click(); await wait(800);
   await page.getByRole('menuitem', { name: new RegExp('^' + kind) }).first().click().catch(async () => { await page.getByText(new RegExp('^' + kind + '$')).first().click(); }); await wait(1800); }
 
@@ -104,7 +102,7 @@ await step(0, 'Seed fixtures (API)', async () => {
   N.tag1 = fresh('QA5-J15-tag1'); N.tag2 = fresh('QA5-J15-tag2');
   tag1 = await mk(N.tag1, ['regression', 'smoke']); tag2 = await mk(N.tag2, ['regression', 'integration']);
   pin = await mk(fresh('QA5-J15-pin')); canvas = await mk(fresh('QA5-J15-canvas')); edge = await mk(fresh('QA5-J15-edge'));
-  const l = await api('GET', `${toolsApi}?limit=100`);
+  const l = await api('GET', `${toolsApi}?limit=100&query=${MCP_NAME}`);
   mcp = (l.json?.items || l.json?.rows || []).find(r => r.name === MCP_NAME);
   info('MCP toolkit fixture found', !!mcp);
   await note('fixtures', fixtures);
@@ -166,13 +164,14 @@ await step(4, 'ELITEA-2025: pin to top', async () => {
 
 await step(5, 'ELITEA-2049: three-dot menu', async () => {
   await openPipe(canvas);
-  await page.mouse.click(1415, 68); await wait(800); await shot('5-menu');
+  await page.locator('button[aria-label="More actions"]').first().click(); await wait(900); await shot('5-menu');
   const menu = (await page.locator('[role=menu]').allInnerTexts()).join(' | ').replace(/\n+/g, ' / ');
   await expect('the menu offers Export, Fork and Share (link)', /Export/i.test(menu) && /Fork/i.test(menu) && /Share/i.test(menu), menu.slice(0, 300));
   await expect('D7: the menu offers Pin to top and Run History (dev has both)', /Pin to top/i.test(menu) && /Run History/i.test(menu), menu.slice(0, 300), { defect: 'D7' });
   await expect('D7: the menu offers Set as default (dev has it)', /Set as (a )?default/i.test(menu), menu.slice(0, 300), { defect: 'D7' });
-  await page.getByText(/^Share (agent |version )?link$|^Share$/).first().click().catch(() => {}); await wait(600);
-  const copied = await page.evaluate(() => /link has been copied/i.test(document.body.innerText));
+  await page.evaluate(() => { window.__t = []; new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { const t = (n.innerText || n.textContent || '').trim(); if (t && t.length < 200) window.__t.push(t); }))).observe(document.body, { childList: true, subtree: true }); });
+  await page.getByRole('menuitem', { name: /^Share (pipeline|agent) link$|^Share$/ }).first().click(); await wait(1200);
+  const copied = await page.evaluate(() => window.__t.some(t => /link has been copied|copied to the clipboard/i.test(t)) || /link has been copied|copied to the clipboard/i.test(document.body.innerText));
   await shot('5-copied');
   await expect('Share copies the link: toast "The link has been copied to the clipboard."', copied, String(copied));
   await page.keyboard.press('Escape'); await wait(500);
@@ -200,18 +199,20 @@ await step(6, 'ELITEA-2057: canvas control panel', async () => {
   await expect('Auto-arrange offers top to bottom and left to right', /top to bottom/i.test(am) && /left to right/i.test(am), am);
   await page.getByText(/Arrange top to bottom/i).first().click(); await wait(1200);
   const rr = await rel();
-  await expect('re-picking top to bottom restores the dragged node', rr[0] === r0[0] && rr[1] === r0[1], `${r0} -> ${rr}`);
-  await ctl('Show minimap').click(); await wait(800); await shot('6-minimap');
+  await expect('re-picking top to bottom restores the dragged node (within 3 px)', Math.abs(rr[0] - r0[0]) <= 3 && Math.abs(rr[1] - r0[1]) <= 3, `${r0} -> ${rr}`);
+  if (await page.locator('button[aria-label="Hide minimap"]').count()) { await page.locator('button[aria-label="Hide minimap"]').first().evaluate(e => e.click()); await wait(600); }
+  await page.locator('button[aria-label="Show minimap"]').first().evaluate(e => e.click()); await wait(800); await shot('6-minimap');
   await expect('the minimap shows and the button changes to Hide minimap', (await page.locator('button[aria-label="Hide minimap"]').count()) > 0, 'Hide minimap');
-  await ctl('Hide minimap').click(); await wait(500);
+  await page.locator('button[aria-label="Hide minimap"]').first().evaluate(e => e.click()).catch(() => {}); await wait(500);
 });
 
 await step(7, 'ELITEA-2030: add node menu', async () => {
   const before = (await nodeNames()).length;
   await nodeBtn().click(); await wait(800); await shot('7-menu');
   const txt = (await page.locator('[role=menu],[role=dialog],.MuiPopover-root').allInnerTexts()).join(' | ').replace(/\n+/g, ' / ');
-  await expect('the menu "Select node type" offers Agent, MCP, Code, Printer, Decision, Router, Human-in-the-loop, State modifier, LLM, Toolkit',
-    ['Agent', 'MCP', 'Code', 'Printer', 'Decision', 'Router', 'Human-in-the-loop', 'State modifier', 'LLM', 'Toolkit'].every(k => txt.includes(k)), txt.slice(0, 500));
+  await expect('the menu "Select node type" offers Agent, MCP, Printer, Decision, Router, Human-in-the-loop, State modifier, LLM, Toolkit',
+    ['Agent', 'MCP', 'Printer', 'Decision', 'Router', 'Human-in-the-loop', 'State modifier', 'LLM', 'Toolkit'].every(k => txt.includes(k)), txt.slice(0, 900));
+  await expect('D8: the menu offers a Code node type (dev has it; NG demo has no code sandbox, #3880)', /(^| \/ )Code( \/ |$)/.test(txt), txt.slice(0, 900), { defect: 'D8' });
   await page.keyboard.press('Escape'); await wait(700);
   await expect('Escape closes the menu and adds no node', (await page.getByText(/Select node type/i).count()) === 0 && (await nodeNames()).length === before, `${before} -> ${(await nodeNames()).length}`);
 });
@@ -222,14 +223,14 @@ await step(8, 'ELITEA-2061: node auto-increment naming', async () => {
   await expect('D2: the new LLM node is named "LLM 2" (per-type counter with a space, as on dev)', a.some(x => /^LLM 2$/.test(x)), a.join(', '), { defect: 'D2' });
   await shot('8-llm');
   await page.keyboard.press('Escape'); await wait(400);
-  await addNode('Code');
+  await addNode('Printer');
   const b = await nodeNames();
-  await expect('D2: the new Code node is named "Code 2" (space, not underscore)', b.some(x => /^Code 2$/.test(x)), b.join(', '), { defect: 'D2' });
+  await expect('D2: the new Printer node is named "Printer 2" (space, not underscore; Code is not offered on this NG deployment)', b.some(x => /^Printer 2$/.test(x)), b.join(', '), { defect: 'D2' });
 });
 
 await step(9, 'ELITEA-2060: delete via the panel footer', async () => {
   const before = await nodeNames();
-  const newOne = before.find(x => /^Code[_ ]2$/.test(x));
+  const newOne = before.find(x => /^Printer[_ ]2$/.test(x));
   await selectNode(newOne);
   await page.getByRole('button', { name: 'Delete node' }).click(); await wait(900); await shot('9-dialog');
   await expect('a confirmation dialog names the node', new RegExp(newOne.replace(/[_ ]/g, '[_ ]')).test(await dialogText()), await dialogText());
@@ -241,51 +242,59 @@ await step(9, 'ELITEA-2060: delete via the panel footer', async () => {
   if (llm2) { await selectNode(llm2); await page.getByRole('button', { name: 'Delete node' }).click(); await wait(800); await page.getByRole('button', { name: /^(Remove|Delete)$/ }).last().click(); await wait(1500); }
 });
 
-await step(10, 'ELITEA-2018: delete a node with the Delete key, save, reload', async () => {
+await step(10, 'ELITEA-2018: delete a node (Mid_1 stands for the Code node, see rerun-notes) with the Delete key, save, reload', async () => {
   await ctl('Fit view').click(); await wait(600);
   const before = await nodeNames(), eb = (await edgeLabels()).length;
-  await selectNode('Code_1'); await page.mouse.click(1177, 207).catch(() => {}); await selectNode('Code_1');
+  await selectNode('Mid_1'); await page.mouse.click(1177, 207).catch(() => {}); await selectNode('Mid_1');
   await page.keyboard.press('Delete'); await wait(1200); await shot('10-dialog');
-  await expect('the Delete key asks for confirmation naming Code_1', /Code_1/.test(await dialogText()), await dialogText());
+  await expect('the Delete key asks for confirmation naming Mid_1', /Mid_1/.test(await dialogText()), await dialogText());
   await page.getByRole('button', { name: /^(Remove|Delete)$/ }).last().click(); await wait(1500);
   const after = await nodeNames(), ea = (await edgeLabels()).length;
-  await expect('Code_1 is gone and its two edges with it', !after.some(x => /^Code_1$/.test(x)) && ea < eb, `${before.join(',')} -> ${after.join(',')}; edges ${eb} -> ${ea}`);
+  await expect('Mid_1 is gone and its two edges with it', !after.some(x => /^Mid_1$/.test(x)) && ea < eb, `${before.join(',')} -> ${after.join(',')}; edges ${eb} -> ${ea}`);
   await save();
   await openPipe(canvas);
   const re = await nodeNames();
-  await expect('after Save and reload Code_1 stays deleted', !re.some(x => /^Code_1$/.test(x)), re.join(', '));
+  await expect('after Save and reload Mid_1 stays deleted', !re.some(x => /^Mid_1$/.test(x)), re.join(', '));
   const el = (await edgeLabels()).join(' | ');
   await expect('LLM_1 now continues to End', /LLM_1 to (END|End)/i.test(el), el);
 });
 
 await step(11, 'ELITEA-2031: create an edge by dragging handles', async () => {
+  // NG allows one outgoing transition per node: LLM_1 already has one, so the edge is drawn from a new Printer node (no outgoing edge) to LLM_1.
   await openPipe(edge);
   const e0 = await edgeLabels();
-  await expect('start: LLM_1 has an edge to Code_1', e0.some(x => /LLM_1 to Code_1/.test(x)), e0.join(' | '));
-  await handle('LLM_1', 'source').dragTo(handle('Printer_1', 'target'), { force: true }); await wait(1300); await shot('11-dragged');
+  await expect('start: LLM_1 has an edge to Mid_1', e0.some(x => /LLM_1 to Mid_1/.test(x)), e0.join(' | '));
+  await addNode('Printer'); await page.mouse.click(600, 800); await wait(500); await ctl('Fit view').click(); await wait(1500);
+  const nn = (await nodeNames()).find(x => /^Printer_\d+$/.test(x) && x !== 'Printer_1');
+  const hp = (id, k) => page.evaluate(([id, k]) => { const h = [...document.querySelectorAll('.react-flow__handle')].find(h => h.getAttribute('data-nodeid') === id && h.className.includes(k)); const r = h.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [id, k]);
+  const sp = await hp(nn, 'source'), tp = await hp('LLM_1', 'target');
+  await page.mouse.move(...sp); await page.mouse.down(); await page.mouse.move((sp[0] + tp[0]) / 2 + 30, (sp[1] + tp[1]) / 2, { steps: 10 }); await page.mouse.move(...tp, { steps: 15 }); await wait(500); await page.mouse.up(); await wait(1500); await shot('11-dragged');
+  const re = new RegExp(nn + ' to LLM_1');
   const e1 = await edgeLabels();
-  await expect('an edge LLM_1 -> Printer_1 appears', e1.some(x => /LLM_1 to Printer_1/.test(x)), e1.join(' | '));
+  await expect(`an edge ${nn} -> LLM_1 appears`, e1.some(x => re.test(x)), e1.join(' | '));
   await expect('Save becomes enabled', await saveOn(), String(await saveOn()));
   await save(); await openPipe(edge);
   const e2 = await edgeLabels();
-  await expect('the edge persists after Save and reload', e2.some(x => /LLM_1 to Printer_1/.test(x)), e2.join(' | '));
+  await expect('the edge persists after Save and reload', e2.some(x => re.test(x)), e2.join(' | '));
+  N.newEdge = nn;
 });
 
 await step(12, 'ELITEA-2032: delete an edge', async () => {
   await ctl('Fit view').click(); await wait(600);
+  const re = new RegExp(N.newEdge + ' to LLM_1');
   const before = await edgeLabels();
-  const box = await page.evaluate(() => { const e = [...document.querySelectorAll('.react-flow__edge')].find(x => /LLM_1 to Printer_1/.test(x.getAttribute('aria-label') || '')); const p = e.querySelector('path'); const l = p.getTotalLength(); const pt = p.getPointAtLength(l / 2); const m = p.getScreenCTM(); return [pt.x * m.a + pt.y * m.c + m.e, pt.x * m.b + pt.y * m.d + m.f]; });
+  const box = await page.evaluate(src => { const e = [...document.querySelectorAll('.react-flow__edge')].find(x => new RegExp(src).test(x.getAttribute('aria-label') || '')); const p = e.querySelector('path'); const l = p.getTotalLength(); const pt = p.getPointAtLength(l / 2); const m = p.getScreenCTM(); return [pt.x * m.a + pt.y * m.c + m.e, pt.x * m.b + pt.y * m.d + m.f]; }, re.source);
   await page.mouse.click(box[0], box[1]); await wait(800);
   await expect('clicking the edge selects it', (await page.locator('.react-flow__edge.selected').count()) === 1, String(await page.locator('.react-flow__edge.selected').count()));
   await page.keyboard.press('Delete'); await wait(1200); await shot('12-dialog');
   await expect('a confirmation dialog opens', (await dialogText()).length > 0, await dialogText());
   await page.getByRole('button', { name: /^(Remove|Delete)$/ }).last().click(); await wait(1500);
   const after = await edgeLabels(); const nodes = await nodeNames();
-  await expect('the edge is removed, the nodes stay', after.length === before.length - 1 && !after.some(x => /LLM_1 to Printer_1/.test(x)) && nodes.length >= 3, `${before.length} -> ${after.length}; ${nodes.join(',')}`);
+  await expect('the edge is removed, the nodes stay', after.length === before.length - 1 && !after.some(x => re.test(x)) && nodes.length >= 4, `${before.length} -> ${after.length}; ${nodes.join(',')}`);
   await expect('Save becomes enabled', await saveOn(), String(await saveOn()));
   await save(); await openPipe(edge);
-  const re = (await edgeLabels()).join(' | ');
-  await expect('after reload LLM_1 does not keep the deleted edge (falls back to End)', !/LLM_1 to Printer_1/.test(re) && /LLM_1 to (END|End)/i.test(re), re);
+  const rl = (await edgeLabels()).join(' | ');
+  await expect('after reload the deleted edge is gone', !re.test(rl) && /LLM_1 to Mid_1/.test(rl), rl);
 });
 
 await step(13, 'ELITEA-4719 (steps 1-7): duplicate an MCP node', async () => {

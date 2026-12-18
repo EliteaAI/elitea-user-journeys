@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.js",
- "run": "12151519",
+ "run": "12181212",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,89 +9,89 @@
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "094911",
+   "at": "064258",
    "shot": "evidence/j6-0.png",
-   "ms": 16892
+   "ms": 17322
   },
   {
    "n": "1",
    "title": "ELITEA-1352: HITL node panel offers Entrypoint, Duplicate and Delete; Delete removes an added node",
-   "ok": false,
-   "at": "094928",
+   "ok": true,
+   "at": "064316",
    "shot": "evidence/j6-1.png",
-   "ms": 34292
+   "ms": 32917
   },
   {
    "n": "2",
    "title": "ELITEA-1354 / 1344 / 1345 / 1359: HITL YAML, user message type switch and router mapping",
    "ok": true,
-   "at": "095002",
+   "at": "064349",
    "shot": "evidence/j6-2.png",
-   "ms": 44827
+   "ms": 42112
   },
   {
    "n": "3",
    "title": "ELITEA-1361 / 2014: edit USER MESSAGE in YAML, Flow shows it, Save and reload keep the HITL configuration",
    "ok": true,
-   "at": "095047",
+   "at": "064431",
    "shot": "evidence/j6-3.png",
-   "ms": 42432
+   "ms": 41136
   },
   {
    "n": "4",
    "title": "ELITEA-1356: HITL as entry point pauses at once and Approve runs the Approve node",
    "ok": true,
-   "at": "095130",
+   "at": "064512",
    "shot": "evidence/j6-4.png",
-   "ms": 40235
+   "ms": 34888
   },
   {
    "n": "5",
    "title": "ELITEA-1331: \"{\" in the State Modifier template and the Router condition opens no dropdown",
    "ok": true,
-   "at": "095210",
+   "at": "064547",
    "shot": "evidence/j6-5.png",
-   "ms": 44572
+   "ms": 39067
   },
   {
    "n": "6",
    "title": "(no ID) Router and Decision fallbacks: no route matches, route to END, no fitting step",
    "ok": false,
-   "at": "095254",
+   "at": "064626",
    "shot": "evidence/j6-6.png",
-   "ms": 70655
+   "ms": 66851
   },
   {
    "n": "7",
    "title": "ELITEA-1363 / 1367: Swarm agent runs the HITL pipeline, pauses with Approve / Edit / Reject and Approve completes",
    "ok": false,
-   "at": "095405",
+   "at": "064733",
    "shot": "evidence/j6-7.png",
-   "ms": 106655
+   "ms": 103195
   },
   {
    "n": "8",
    "title": "ELITEA-1364: Swarm agent with two HITL nodes pauses twice and completes",
    "ok": false,
-   "at": "095552",
+   "at": "064916",
    "shot": "evidence/j6-8.png",
-   "ms": 102183
+   "ms": 102654
   },
   {
    "n": "9",
    "title": "ELITEA-1365: from the Chat page, pick the Swarm agent with # and reach the HITL pause",
    "ok": false,
-   "at": "095734",
+   "at": "065059",
    "shot": "evidence/j6-9.png",
-   "ms": 107949
+   "ms": 108294
   },
   {
    "n": "10",
    "title": "ELITEA-2443: parent pipeline with an Agent node shares state_1 and state_2 with the child pipeline",
    "ok": false,
-   "at": "095922",
+   "at": "065247",
    "shot": "evidence/j6-10.png",
-   "ms": 56685
+   "ms": 60190
   }
  ],
  "checks": [
@@ -137,14 +137,13 @@
   {
    "step": "1",
    "name": "Delete removes the added node from the canvas",
-   "ok": false,
+   "ok": true,
    "observed": [
     "End",
     "Start",
     "Gate",
     "node_a",
-    "node_c",
-    "Gate_copy"
+    "node_c"
    ],
    "defect": "D2"
   },
@@ -206,7 +205,7 @@
    "step": "2",
    "name": "Variable shows a Value picker (combobox)",
    "ok": true,
-   "observed": 12
+   "observed": 7
   },
   {
    "step": "2",
@@ -257,7 +256,7 @@
   },
   {
    "step": "3",
-   "name": "Input field location (dev: top of the panel; NG: ADVANCED section, minor difference)",
+   "name": "Input field location (dev: top of the panel; NG: ADVANCED section, user-call row 9)",
    "ok": true,
    "info": true,
    "observed": 1
@@ -284,7 +283,7 @@
    "step": "4",
    "name": "Approve runs node_a (marker APPROVE only)",
    "ok": true,
-   "observed": "Ref: QA5-12151519-APPROVE"
+   "observed": "Ref: QA5-12181212-APPROVE"
   },
   {
    "step": "5",
@@ -308,194 +307,194 @@
    "step": "6",
    "name": "Router with no matching route goes to the default node (General)",
    "ok": true,
-   "observed": "Ref: QA5-12151519-GENERAL\n\nHow to proceed? To resume the pipeline - type anything..."
+   "observed": "Ref: QA5-12181212-GENERAL\n\nHow to proceed? To resume the pipeline - type anything..."
   },
   {
    "step": "6",
    "name": "Router route to END ends the run with no node reply",
    "ok": true,
-   "observed": "argavi Patel\nhello there\nless than a minute ago\nElitea\nGoal: Respond to the greeting.\n\nPipeline completed.\n\nless than a minute ago\n\nGPT-5.6-Terra\n\nTo completion"
+   "observed": "hargavi Patel\nhello there\nless than a minute ago\nElitea\nWorked for <1s\n\nPipeline completed.\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nGPT-5.6-Terra"
   },
   {
    "step": "6",
    "name": "dev shows a reply bubble \"END\" for the route to END (NG shows \"Pipeline completed.\")",
    "ok": false,
-   "observed": "argavi Patel\nhello there\nless than a minute ago\nElitea\nGoal: Respond to the greeting.\n\nPipeline completed.\n\nless than a minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "hargavi Patel\nhello there\nless than a minute ago\nElitea\nWorked for <1s\n\nPipeline completed.\n\nFinal state (1 keys)\nless than a minute ago\nRuns (1)\n\nGPT-5.6-Terra",
    "defect": "D3"
   },
   {
    "step": "6",
    "name": "Decision with no fitting step goes to the default output (General)",
    "ok": true,
-   "observed": "Ref: QA5-12151519-GENERAL"
+   "observed": "Ref: QA5-12181212-GENERAL"
   },
   {
    "step": "7",
    "name": "the Swarm agent turn does not stop with the \"current execution path\" error (#2020)",
    "ok": false,
-   "observed": "Chats\nQA5-J6-swarm-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "Chats\nQA5-J6-swarm-12181212\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
    "defect": "D1"
   },
   {
    "step": "7",
    "name": "the run pauses at the HITL node with Approve, Edit and Reject",
    "ok": false,
-   "observed": "Chats\nQA5-J6-swarm-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "Chats\nQA5-J6-swarm-12181212\nThota Bhargavi Patel\nPlease review this document: Refund order 5001 for 20 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
    "defect": "D1"
   },
   {
    "step": "8",
    "name": "the first HITL pause shows Approve and Reject (#2020 stops it on NG)",
    "ok": false,
-   "observed": "Chats\nQA5-J6-swarm2-12151519\nThota Bhargavi Patel\nPlease review this document: Refund order 6001 for 30 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "Chats\nQA5-J6-swarm2-12181212\nThota Bhargavi Patel\nPlease review this document: Refund order 6001 for 30 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
    "defect": "D1"
   },
   {
    "step": "9",
    "name": "the # picker lists the Swarm agent",
    "ok": true,
-   "observed": "Chats\n\nHello, Thota!\n\nWhat can I do for you today?\n\nAGENTS AND PIPELINES\nQA5-J6-swarm-12151504\nAgent\nQA5-J6-swarm-12151519\nAgent\nQA5-J6-swarm-141259\nAgent\n\nGPT-5.6-Terra\n\nTo completion"
+   "observed": "INES\nQA5-J6-swarm-12151504\nAgent\nQA5-J6-swarm-12151519\nAgent\nQA5-J6-swarm-12181016\nAgent\nQA5-J6-swarm-12181020\nAgent\nQA5-J6-swarm-12181212\nAgent\nQA5-J6-swarm-141259\nAgent\n\nGPT-5.6-Terra\n\nTo completion"
   },
   {
    "step": "9",
    "name": "the Chat page run pauses at the HITL node instead of the \"current execution path\" error",
    "ok": false,
-   "observed": "Chats\nNew Chat\nThota Bhargavi Patel\n#QA5-J6-swarm-1\n2 minutes ago\nQA5-J6-swarm-12151519\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\nQA5-J6-swarm-12151519\nbase\nTo completion",
+   "observed": "Chats\nQA5-J6-swarm-12181212\nThota Bhargavi Patel\n Please review this document: Refund order 9001 for 70 EUR\n2 minutes ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
    "defect": "D1"
   },
   {
    "step": "10",
    "name": "the run is not stopped by the \"current execution path\" error (#2020)",
    "ok": false,
-   "observed": "Chats\nQA5-J6-parent-12151519\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "Chats\nQA5-J6-parent-12181212\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\nRuns (1)\n\nGPT-5.6-Terra",
    "defect": "D1"
   },
   {
    "step": "10",
    "name": "parent prints state_1=from-parent and state_2=11 after the child ran",
    "ok": false,
-   "observed": "Chats\nQA5-J6-parent-12151519\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\n\nGPT-5.6-Terra\n\nTo completion",
+   "observed": "Chats\nQA5-J6-parent-12181212\nThota Bhargavi Patel\nstart\n1 minute ago\nElitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago\nRuns (1)\n\nGPT-5.6-Terra",
    "defect": "D1"
   }
  ],
  "defects": {
-  "D2": "reproduced",
+  "D2": "not reproduced",
   "D3": "reproduced",
   "D1": "reproduced"
  },
  "fixtures": {
-  "QA5-J6-hitl-12151519": {
+  "QA5-J6-hitl-12181212": {
    "kind": "pipeline",
-   "id": "349",
+   "id": "1217",
    "versions": [
     {
      "name": "base",
-     "id": "382"
+     "id": "1268"
     }
    ]
   },
-  "QA5-J6-notentry-12151519": {
+  "QA5-J6-notentry-12181212": {
    "kind": "pipeline",
-   "id": "350",
+   "id": "1218",
    "versions": [
     {
      "name": "base",
-     "id": "383"
+     "id": "1269"
     }
    ]
   },
-  "QA5-J6-two-12151519": {
+  "QA5-J6-two-12181212": {
    "kind": "pipeline",
-   "id": "351",
+   "id": "1219",
    "versions": [
     {
      "name": "base",
-     "id": "384"
+     "id": "1270"
     }
    ]
   },
-  "QA5-J6-nomatch-12151519": {
+  "QA5-J6-nomatch-12181212": {
    "kind": "pipeline",
-   "id": "352",
+   "id": "1220",
    "versions": [
     {
      "name": "base",
-     "id": "385"
+     "id": "1271"
     }
    ]
   },
-  "QA5-J6-toend-12151519": {
+  "QA5-J6-toend-12181212": {
    "kind": "pipeline",
-   "id": "353",
+   "id": "1221",
    "versions": [
     {
      "name": "base",
-     "id": "386"
+     "id": "1272"
     }
    ]
   },
-  "QA5-J6-decnofit-12151519": {
+  "QA5-J6-decnofit-12181212": {
    "kind": "pipeline",
-   "id": "354",
+   "id": "1222",
    "versions": [
     {
      "name": "base",
-     "id": "387"
+     "id": "1273"
     }
    ]
   },
-  "QA5-J6-child-12151519": {
+  "QA5-J6-child-12181212": {
    "kind": "pipeline",
-   "id": "355",
+   "id": "1223",
    "versions": [
     {
      "name": "base",
-     "id": "388"
+     "id": "1274"
     }
    ]
   },
-  "QA5-J6-parent-12151519": {
+  "QA5-J6-parent-12181212": {
    "kind": "pipeline",
-   "id": "356",
+   "id": "1224",
    "versions": [
     {
      "name": "base",
-     "id": "389"
+     "id": "1275"
     }
    ]
   },
-  "QA5-J6-swarm-12151519": {
+  "QA5-J6-swarm-12181212": {
    "kind": "agent",
-   "id": "357",
+   "id": "1225",
    "versions": [
     {
      "name": "base",
-     "id": "390"
+     "id": "1276"
     }
    ]
   },
-  "QA5-J6-swarm2-12151519": {
+  "QA5-J6-swarm2-12181212": {
    "kind": "agent",
-   "id": "358",
+   "id": "1226",
    "versions": [
     {
      "name": "base",
-     "id": "391"
+     "id": "1277"
     }
    ]
   }
  },
  "watched": {},
- "server_errors": [
+ "server_errors": [],
+ "req_failed": [
   {
-   "at": "095926",
-   "status": 503,
-   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/94"
+   "at": "065041",
+   "err": "net::ERR_QUIC_PROTOCOL_ERROR",
+   "url": "/api/v2/events/prompt_lib/20"
   }
  ],
- "req_failed": [],
  "page_errors": [],
- "env_suspect": true,
+ "env_suspect": false,
  "verdict": "KNOWN",
  "id": "UJ-PIPELINE-006",
  "slug": "hitl-editor-swarm-subgraph",
@@ -504,14 +503,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run KNOWN",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-006-hitl-editor-swarm-subgraph.md",
  "assets": [

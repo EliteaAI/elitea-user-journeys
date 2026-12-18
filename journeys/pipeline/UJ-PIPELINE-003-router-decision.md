@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-1331, 2016, 2030-2034"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-003 — Branch the flow with Router and Decision nodes
@@ -28,30 +28,48 @@ Priority **1** · old app **WORKS. Minor deviations from TMS**
 | Evidence (latest run) | [UJ-PIPELINE-003 evidence](../../evidence/pipeline/UJ-PIPELINE-003.md): verdict, video, a screenshot per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/pipeline.md) |
 
+Env note: run in the QA user's **Private project (id 20)** on demo.elitea.ai, because the account gets 403 on a private project. Model: Claude Haiku 5.5 (published in the shared project).
+
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
-| 0 | Seed a Router pipeline and a Decision pipeline over the API | same over the old API, both pipelines exist | both fixtures exist | [j3-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png) |
-| 1 | Open the Router pipeline | Flow shows the Router node joined to Refund and General | canvas shows the Route node (Router) joined to Refund and General, plus End | [j3-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png) |
-| 2 | Chat: "I want a refund for my order" | Refund node runs, reply `Ref: QA5-OLD-REFUND` ([j3-old-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j3-old-2.png)) | reply carries `Ref: QA5-<RUN>-REFUND` only | [j3-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png), `j3-2-reply.png` |
-| 3 | Chat: "What are your opening hours?" | General (default route) runs, reply `…-GENERAL` ([j3-old-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j3-old-3.png)) | reply carries `…-GENERAL` only (default route) | [j3-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3.png), `j3-3-reply.png` |
-| 4 | Open the Decision pipeline | Flow shows Pick (Decision) joined to Billing and Support | canvas shows Pick (Decision) joined to Billing and Support, plus End | [j3-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png) |
-| 5 | Chat: "I was charged twice on my invoice this month" | Pick then Billing, reply `…-BILLING`; Run details lists both nodes ([j3-old-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j3-old-5.png)) | reply carries `…-BILLING` only | [j3-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png), `j3-5-reply.png` |
-| 6 | Chat: "How do I reset my password?" | Pick then Support, reply `…-SUPPORT` ([j3-old-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/old-j3-old-6.png)) | reply carries `…-SUPPORT` only | [j3-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png), `j3-6-reply.png` |
+| 0 | Seed a Router pipeline and a Decision pipeline over the API | not observed | both fixtures exist | [j3-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-0.png) |
+| 1 | Open the Router pipeline | not observed | canvas shows the Route node (Router) joined to Refund and General, plus End | [j3-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-1.png) |
+| 2 | Chat: "I want a refund for my order" | not observed | reply carries `Ref: QA5-<RUN>-REFUND` only | [j3-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-2.png), `j3-2-reply.png` |
+| 3 | Chat: "What are your opening hours?" | not observed | reply carries `…-GENERAL` only (default route) | [j3-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-3.png), `j3-3-reply.png` |
+| 4 | Open the Decision pipeline | not observed | canvas shows Pick (Decision) joined to Billing and Support, plus End | [j3-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-4.png) |
+| 5 | Chat: "I was charged twice on my invoice this month" | not observed | reply carries `…-BILLING` only | [j3-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-5.png), `j3-5-reply.png` |
+| 6 | Chat: "How do I reset my password?" | not observed | reply carries `…-SUPPORT` only | [j3-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-6.png), `j3-6-reply.png` |
+
+Second pass 2026-12-10 (cases 2030-2032, 1331, edit and save, no-match, route to END, Decision with no fit): see `work/J3-table.md`. Dev chat runs for the last three did not start.
+
+**Re-run 2026-12-18** (spec run `12180108`, verdict KNOWN, [j3-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-KNOWN.webm), run 9 of the journey, cap raised by QA): steps 7-12 added.
+
+| Step | Action (UI) | Old app — observed | New app — expected | New evidence file |
+|---|---|---|---|---|
+| 7 | Open Route: Router panel; reload | Condition, Routes, Input, Default output ([j3-rr-dev-router-panel.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-router-panel.png)) | all four fields, values restored after reload (TMS 2033) | [j3-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-7.png) |
+| 8 | Open Pick: Decision panel | Decision criteria, Decision outputs, Default output ([j3-rr-dev-decision-panel.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-decision-panel.png)) | same fields (TMS 2034); check tagged D2 (#3540) | [j3-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-8.png) |
+| 9 | + Node menu, Escape, add LLM | 9 types incl. Code ([j3-rr-dev-addmenu.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-addmenu.png)) | list incl. Code, Escape closes, LLM added (TMS 2030); Code check tagged D3 | [j3-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-9.png) |
+| 10 | Draw Refund to General, save, reload | edge persists (6 edges) | edge `xy-edge__Refund---General` persists (TMS 2031) | [j3-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-10.png) |
+| 11 | Select that edge, Delete, confirm, save, reload | edge gone after reload (5) | edge gone after reload (TMS 2032) | [j3-11.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-11.png) |
+| 12 | Type `{` in the Router condition | no dropdown ([j3-rr-dev-1331-router-brace.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-1331-router-brace.png)) | no dropdown (TMS 1331) | [j3-12.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-12.png) |
+
+Result: steps 0-8 and 10-12 PASS. D2 (#3540 Decision no Default output): not reproduced = FIXED. D3 (Add node menu has no Code): reproduces, draft `bugs/BUG-rr3-1-add-node-menu-has-no-code-entry.md`. Table: `work/J3/table.md`.
+
+Control run for J3: not needed, since there was no failure to explain. A first run (try 1) FAILed on a wrong spec expectation (3 nodes, but the canvas also draws an End node).
 
 #### J3 — TMS cases checked (dev = source of truth)
-9 cases run in this round: 7 same, 2 differ, 0 blocked by an existing issue.
+Re-run 2026-12-17/18 (counts and rows from this re-run, see reports/pipeline/2026-12-18-bhargavipatel22.md).
+Cases in plan: 7 · Run: 7 · Same: 6 · Differs: 1 · Blocked: 0 · Not run: 0
 
-| TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
-|---|---|---|---|---|---|
-| ELITEA-2033 | Router node configuration | WORKS | DIFFERS | Same fields and values. Dev shows full node cards; NG hides the card text at the default zoom. New node is `Router_1` (dev `Router 1`) | none (see notes) |
-| ELITEA-2034 | Decision node configuration | WORKS | DIFFERS | NG panel has no Default output field (dev has one). NG calls "Decision criteria" "Description". Both handles are on the card | [#3540](https://github.com/elitea-ng/elitea-platform/issues/3540) |
-| ELITEA-2016 | Decision routes to the right branch | WORKS | SAME | Billing text goes to Billing, other text to Support, on both | none |
-| (no ID) | Router routes to the right branch ("refund" / default) | WORKS | SAME | Only the right marker in the reply | none |
-| ELITEA-2030 | Add Node menu: list, add LLM, Escape closes | WORKS | SAME | Menu opens, Escape adds no node, LLM is added and its panel opens on both. NG lists 13 types, dev 9; the case lists 11 incl. Custom, neither has Custom. LLM panel layout differs | none (see notes) |
-| ELITEA-2031 | Edge creation between nodes | WORKS | SAME | Dragging from a node's Output to General's Input draws an edge on both. Transition field and save/reload not checked | none |
-| ELITEA-2032 | Edge deletion | WORKS | SAME | Click edge, Delete key, confirm: edge removed on both. Dev dialog text has an empty node name; NG text is "delete the selected edge". Save/reload not checked | none |
-| ELITEA-1331 | `{` in Router condition shows no dropdown | WORKS | SAME | Router condition: `{` typed literally, no dropdown, on both. State Modifier steps 1-2 not run | none |
-| (no ID) | Router: edit condition and save | WORKS | SAME | New condition saved; NG shows it again after re-selecting the node; dev API holds the new condition | none |
+| TMS id | Case / step | TMS expected | Dev (source of truth) | NG (demo) | Difference from dev | Bug |
+|---|---|---|---|---|---|---|
+| ELITEA-2033 | Router node configuration | panel has Condition, Routes, Input, Default output; values restored after reload; edges to targets · dev: Condition, Routes, Input and Default output present ([j3-rr-dev-router-panel.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-router-panel.png)) | WORKS | SAME | none: Condition, Routes chips, Default output restored after reload, edges to both routes (j3-7.png). Dev shows full node cards, NG shows name and type at default zoom (cosmetic, unchanged) | none |
+| ELITEA-2034 | Decision node configuration | Input, description, decision outputs, both output handles · dev: Decision criteria, Decision outputs, Default output ([j3-rr-dev-decision-panel.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-decision-panel.png)) | WORKS | SAME | none: Decision criteria, Decision outputs and Default output are all present now (j3-8.png) | [#3540](https://github.com/elitea-ng/elitea-platform/issues/3540) FIXED |
+| ELITEA-2016 | Decision routes to the right branch | billing text goes to Billing, other text to Support · dev: invoice text gives Ref: QA5-OLD-BILLING ([j3-rr-dev-2016-billing.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-2016-billing.png)); Support route seen on dev 12-10 | WORKS | SAME | none: Billing marker for the invoice text, Support marker for the password text, no other marker (j3-5.png, j3-6.png) | none |
+| ELITEA-2030 | Add node menu: list, Escape closes, LLM adds a node | menu lists Agent, Code, Custom, Decision, HITL, LLM, MCP, Printer, Router, State modifier, Toolkit; Escape closes; LLM node added with its panel open · dev: 9 types incl. Code, no Custom ([j3-rr-dev-addmenu.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-addmenu.png)); TMS OUTDATED on Custom | WORKS | DIFFERS | NG menu has no Code (15 entries: no Code, plus extras Aggregate, DB, HTTP Request, Map, Parallel, SplitOut). Escape closes it and LLM is added with its panel (j3-9.png) | BUG-rr3-1-add-node-menu-has-no-code-entry.md |
+| ELITEA-2031 | Edge creation between nodes | drag from a node's output to another node; edge persists after save and reload · dev: edge added, persists after Save and reload (6 edges) | WORKS | SAME | none: Refund to General drawn, saved, still there after reload (j3-10.png). Checked on an existing node pair: a node added in the same session landed on empty canvas in 2 of 4 runs (spec note, not a product verdict) | none |
+| ELITEA-2032 | Edge deletion | select edge, delete, confirm; gone after save and reload · dev: delete asks "delete the  node?", edge gone after Save and reload (5 edges); dev Save stays disabled after deleting an original edge | WORKS | SAME | none: edge removed, dialog "delete the selected edge", gone after save and reload (j3-11.png). Dialog text differs (dev shows an empty node name): cosmetic | none |
+| ELITEA-1331 | `{` in the Router condition shows no dropdown | no variable dropdown, brace typed literally · dev: brace typed literally, no dropdown ([j3-rr-dev-1331-router-brace.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-003-rr-dev-1331-router-brace.png)) | WORKS | SAME | none (j3-12.png). State Modifier steps 1-2 of the case are covered by J2 | none |
 
 #### J3 — Extra features in NG and notes (not defects)
 - Add Node menu also offers Aggregate, Map, Parallel and SplitOut (dev has 9 types, NG 13).

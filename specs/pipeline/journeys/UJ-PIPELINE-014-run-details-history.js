@@ -1,7 +1,7 @@
 // UJ-PIPELINE-014 — See what each run did and look up earlier runs · journey doc journeys/pipeline/UJ-PIPELINE-014-run-details-history.md · run: ./run.sh UJ-PIPELINE-014
 // SPEC j14-run-details-history — Run details and run history of a pipeline (UJ-PIPELINE-014)
 // Journey:  JOURNEYS.md J14 · feature pipelines · written 2026-12-15 by bhargavipatel22 (session pj14)
-// Repro:    RUN_SESSION=pj14 RUN_PID=<your private project> ./run.sh 14     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj14 RUN_PID=20 ./run.sh 14     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 14
 // Needs:    a project where the QA user can create pipelines; model global.anthropic.claude-haiku-5-5 (project 1).
 // Fixtures: created in step 0 with fresh() names (API):
@@ -15,8 +15,9 @@
 //                message or response, no filters; v1 shows a table with filters and the conversation.
 //           D3 = #3549 (closed, still reproduces): a json state variable blocks the run ("type must be one of ...").
 //           D4 = #3792: an LLM node with 3 outputs and no Structured output is refused.
-// Not in this spec (PARTLY RUN): ELITEA-0830 step 8 (red icon after an error): needs a Code node, and NG refuses every
-//           Code node run (#3780), so the error chip cannot be reached. Steps 1-7 are covered.
+//           D6 = #3780 (closed as fixed by #3848): a pipeline with a Code node is refused on save (422 "no code sandbox").
+//           D5 = #3941 (open follow-up of #3786): Run history has no filters.
+// Re-run 2026-12-17: 0830 step 8 added (Code node that raises; dev: run Completed, green check, traceback in the reply), Code nodes run since #3848.
 // Evidence: evidence/j14-<VERDICT>.webm (whole journey) · evidence/j14-<step>.png (one per step) · evidence/j14.json
 //
 // Rules (elitea-ng/_shared/harness/README.md): steps = TMS cases in plan order; every expect() reads the UI (text,
@@ -72,9 +73,10 @@ const Y = {
     + llm('Answer', 'END', '[topic, counter]', 'messages', 'Reply with one short line.'),
   types: BASE_STATE + '  custom_text:\n    type: str\n  custom_num:\n    type: number\n  custom_list:\n    type: list\nentry_point: Fill\nnodes:\n'
     + llm('Fill', 'END', '[input]', 'custom_text, custom_num, custom_list', 'Fill custom_text with a word, custom_num with 7, custom_list with two strings.', true),
+  err: BASE_STATE + '  out_x:\n    type: str\nentry_point: Boom\nnodes:\n  - id: Boom\n    type: code\n    code:\n      type: fixed\n      value: |-\n        raise Exception("boom-j14")\n    input: []\n    output: [out_x]\n    structured_output: false\n    transition: END\n',
   slow: BASE_STATE + 'entry_point: Answer\nnodes:\n' + llm('Answer', 'END', '[input]', 'messages', 'Write a very long detailed essay of at least 1500 words about the history of computing.'),
 };
-const list = `/elitea_core/applications/prompt_lib/${PID}?limit=100`;
+const list = `/elitea_core/applications/prompt_lib/${PID}?limit=200`;
 const create = `/elitea_core/applications/prompt_lib/${PID}`;
 const P = {};
 
@@ -83,6 +85,8 @@ async function openEditor(key) {
   await openApp(`pipelines/all/${P[key].id}`, page.locator('.react-flow__node').first());
   await wait(1500);
   if (await L.expand().count()) { await L.expand().click({ force: true }); await wait(2500); }
+  // NG 7.14: the test panel opens with the "Test Pipeline" button.
+  if (!(await L.input().isVisible().catch(() => false))) { const tp = page.getByRole('button', { name: 'Test Pipeline' }); if (await tp.count()) { await tp.first().click(); await wait(2500); } }
 }
 const chips = () => page.evaluate(() => document.body.innerText.match(/Run \d+ details/g) || []);
 // Send a message from the pipeline chat; the send button is clicked because Enter does not send in a fresh panel.
@@ -110,13 +114,15 @@ async function openDetails(n) {
 async function pickStep(i) {
   await L.dot(i).click();
   await wait(1200);
-  for (let k = 0; k < 8; k++) { const c = L.dlg().locator('[aria-expanded=false]'); if (!(await c.count())) break; await c.first().click().catch(() => {}); await wait(200); }
+  // Expand every collapsed state row once, last to first (MESSAGES cannot expand and stays collapsed, so first() would loop on it).
+  const cc = L.dlg().locator('[aria-expanded=false]'); const nc = await cc.count();
+  for (let k = nc - 1; k >= 0; k--) { await cc.nth(k).click({ timeout: 3000 }).catch(() => {}); await wait(200); }
   return (await page.getByTestId('pipeline-run-details-panel').innerText()).replace(/\n+/g, ' | ');
 }
 const closeDetails = async () => { await page.keyboard.press('Escape'); await wait(800); };
 
 await step(0, 'Seed the pipelines (API)', async () => {
-  for (const k of ['run', 'multi', 'types', 'slow']) P[k] = await fixture('pipeline', { list, create, body: body(`QA5-j14-${k}`, Y[k]) });
+  for (const k of ['run', 'multi', 'types', 'slow']) P[k] = await fixture('pipeline', { list: `${list}&query=${encodeURIComponent('QA5-j14-R-' + k)}`, create, body: body(`QA5-j14-R-${k}`, Y[k]) });
   await note('fixtures', fixtures);
 });
 
@@ -137,6 +143,7 @@ await step('2011', 'Run history: view executions (three runs, open the history, 
   await wait(1500);
   await shot('2011-selected');
   const sel = await page.locator('body').innerText();
+  await expect('the Run history has filters (status / date)', /Filter|Status filter|All statuses|Date range/i.test(hist), hist.slice(0, 200), { defect: 'D5' });
   // v1: a click on a run shows the input message and the response of that run.
   await expect('the selected run shows its input message', /Hello|Second message|Third message/.test(sel.slice(sel.indexOf('Run history'))), sel.slice(sel.indexOf('Run history'), sel.indexOf('Run history') + 300), { defect: 'D2' });
 });
@@ -182,7 +189,8 @@ await step('2452', 'Run details: state Before/After per node', async () => {
   await shot('2452-bump');
   await expect('every state variable has a row (input, messages, topic, counter)', ['INPUT', 'MESSAGES', 'TOPIC', 'COUNTER'].every(v => bump.includes(v)), bump.slice(0, 300));
   await expect('the Prep step shows the topic Before and After', /TOPIC \| Before \| "" \| After \| "QA5 SECOND MULTI"/.test(prep) || /TOPIC \| Before \| ?"?"? \| (After|Final state) \| "QA5 SECOND MULTI"/.test(prep), prep.slice(0, 400));
-  await expect('the Bump step changes counter from 1 to 2', /COUNTER \| Before \| 1 \| (After|Final state) \| 2/.test(bump), bump.slice(-120));
+  const ci = bump.indexOf('COUNTER');
+  await expect('the Bump step changes counter from 1 to 2', /COUNTER \| Before \| 1 \| (After|Final state) \| 2/.test(bump), bump.slice(ci, ci + 120));
   await expect('the last column is named "After"', /\| After \|/.test(bump) && !/Final state/.test(bump), bump.slice(0, 300), { defect: 'D1' });
   const ans = await pickStep(2);
   await shot('2452-answer');
@@ -250,7 +258,7 @@ await step('0856', 'Message flow and history: five messages, leave the page, ret
   await shot('0856-five');
   await expect('the first user message is visible in the list', t.includes('Hello'), t.slice(0, 200));
   await expect('five messages were answered (Run 5 chip)', (await chips()).includes('Run 5 details'), await chips());
-  await openApp('pipelines/all', page.getByText(P.run.name).first());
+  await openApp('pipelines/all', () => page.getByRole('heading', { name: /pipelines/i }).first().isVisible().catch(() => false) || page.getByText(/Pipelines/).first().isVisible());
   await openEditor('run');
   await sendMsg('after return'); await waitDone(1);
   const t2 = await page.locator('body').innerText();
@@ -289,5 +297,19 @@ await step('0830', 'Run chipset: spinner, green check, stop, no stale state (ste
   await wait(1500);
   await shot('0830-run3-done');
   await expect('run 3 ends with a completed chip', (await chips()).length > 0 && (await L.stop().count()) === 0, await chips());
-  info('0830 step 8 (error chip): not run, Code nodes are refused on NG (BUG-pj9-1)', 'PARTLY RUN');
+  // Step 8: a Code node that raises. Dev (TMS OUTDATED): the run ends Completed with a green check and the traceback in the reply.
+  const er = await api('POST', create, body(fresh('QA5-j14-R-err'), Y.err));
+  await expect('step 8: a pipeline with a Code node can be created (dev accepts it)', er.status === 201 || !!er.json?.id, JSON.stringify(er.json).slice(0, 250), { defect: 'D6' });
+  if (!er.json?.id) { info('0830 step 8 cannot run on NG: ' + JSON.stringify(er.json).slice(0, 200), 'BLOCKED by D6'); return; }
+  P.err = { id: er.json.id, name: er.json.name };
+  await openEditor('err');
+  await sendMsg('run');
+  await runCount(1);
+  await poll(() => L.stop().count(), n => n === 0, 90000, 1500);
+  await wait(2500);
+  await shot('0830-err-done');
+  const et = await page.getByTestId('pipeline-chat-content').innerText();
+  await expect('step 8: the Code node runs (not refused with "Configuration type is not supported")', !/not supported/i.test(et), et.slice(-300));
+  await expect('step 8: the run ends and the reply shows the error text (boom-j14)', /boom-j14/.test(et), et.slice(-300));
+  await expect('step 8: the chip ends Completed with a green check, like dev', (await chips()).includes('Run 1 details') && !/Error|Failed/i.test(await page.evaluate(() => { const e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && x.textContent === 'Run 1 details'); const w = e && e.closest('div'); return w ? w.innerHTML : ''; })), await chips());
 });

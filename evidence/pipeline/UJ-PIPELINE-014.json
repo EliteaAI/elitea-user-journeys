@@ -1,6 +1,6 @@
 {
  "spec": "specs/pipeline/journeys/UJ-PIPELINE-014-run-details-history.js",
- "run": "12151648",
+ "run": "12181326",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed the pipelines (API)",
    "ok": true,
-   "at": "111827",
+   "at": "075612",
    "shot": "evidence/j14-0.png",
-   "ms": 8405
+   "ms": 8247
   },
   {
    "n": "2011",
    "title": "Run history: view executions (three runs, open the history, click a run)",
    "ok": false,
-   "at": "111835",
+   "at": "075621",
    "shot": "evidence/j14-2011.png",
-   "ms": 316435
+   "ms": 316100
   },
   {
    "n": "2070",
    "title": "Run history panel: timestamps, details, close",
    "ok": false,
-   "at": "112352",
+   "at": "080137",
    "shot": "evidence/j14-2070.png",
-   "ms": 10091
+   "ms": 10023
   },
   {
    "n": "2450",
    "title": "Run details: open the panel after a run",
    "ok": true,
-   "at": "112402",
+   "at": "080147",
    "shot": "evidence/j14-2450.png",
-   "ms": 115290
+   "ms": 117523
   },
   {
    "n": "2451",
    "title": "Run details: timeline steps (3 nodes, order, time)",
    "ok": true,
-   "at": "112557",
+   "at": "080344",
    "shot": "evidence/j14-2451.png",
-   "ms": 112494
+   "ms": 114571
   },
   {
    "n": "2452",
    "title": "Run details: state Before/After per node",
    "ok": false,
-   "at": "112750",
+   "at": "080539",
    "shot": "evidence/j14-2452.png",
-   "ms": 20352
+   "ms": 29017
   },
   {
    "n": "2453",
    "title": "Run details: several state variable types",
    "ok": false,
-   "at": "112810",
+   "at": "080608",
    "shot": "evidence/j14-2453.png",
-   "ms": 135242
+   "ms": 140054
   },
   {
    "n": "2454",
    "title": "Run details: delete a run from the history",
    "ok": true,
-   "at": "113025",
+   "at": "080828",
    "shot": "evidence/j14-2454.png",
-   "ms": 212613
+   "ms": 213050
   },
   {
    "n": "0856",
    "title": "Message flow and history: five messages, leave the page, return and send again",
    "ok": true,
-   "at": "113358",
+   "at": "081201",
    "shot": "evidence/j14-0856.png",
-   "ms": 603866
+   "ms": 607940
   },
   {
    "n": "0830",
    "title": "Run chipset: spinner, green check, stop, no stale state (steps 1-7)",
-   "ok": true,
-   "at": "114402",
+   "ok": false,
+   "at": "082209",
    "shot": "evidence/j14-0830.png",
-   "ms": 100339
+   "ms": 117658
   }
  ],
  "checks": [
@@ -105,7 +105,7 @@
    "step": "2011",
    "name": "the Run history panel opens",
    "ok": true,
-   "observed": "EDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nSelect a run to see its trace.\n\nPrevious\nNext"
+   "observed": "0.149Z · 3s · TERMINAL\n\nSUCCEEDED\n\nSecond message · 2026-12-18T07:58:13.859Z · 4s · TERMINAL\n\nSUCCEEDED\n\nHello · 2026-12-18T07:56:37.653Z · 2s · TERMINAL\n\nSelect a run to see its trace.\n\nPrevious\nNext"
   },
   {
    "step": "2011",
@@ -115,28 +115,35 @@
   },
   {
    "step": "2011",
-   "name": "the selected run shows its input message",
+   "name": "the Run history has filters (status / date)",
    "ok": false,
-   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext",
+   "observed": "P\nProject:\nPrivate\nChats\nToday\n1 needs you\nQA5-pj5-o823a-12181241\nFinished\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nQA5-pj5-nest-parent-12181241\nFinished\nSchedule: QA5-pj12-sched-12181121\nFi",
+   "defect": "D5"
+  },
+  {
+   "step": "2011",
+   "name": "the selected run shows its input message",
+   "ok": true,
+   "observed": "Run history\nQA5-j14-R-run-12181326\n\nSaved version 1360\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\nThird message · 2026-12-18T07:59:50.149Z · 3s · TERMINAL\n\nSUCCEEDED\n\nSecond message · 2026-12-18T07:58:13.859Z · 4s · TERMINAL\n\nSUCCEEDED\n\nHello · 2026-12-18T07:56:37.653Z · 2s · TERMINAL\n\nInputThird messag",
    "defect": "D2"
   },
   {
    "step": "2070",
    "name": "entries carry a timestamp",
    "ok": true,
-   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1"
+   "observed": "Run history\nQA5-j14-R-run-12181326\n\nSaved version 1360\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\nThird message · 2026-12-18T07:59:50.149Z · 3s · TERMINAL\n\nSUCCEEDED\n\nSecond message · 2026-12-18T07:58:13.859Z · 4s · TERMINAL\n\nSUCCEEDED\n\nHello · 2026-12-18T07:56:37.653Z · 2s · TERMINAL\n\nInputThird messag"
   },
   {
    "step": "2070",
    "name": "the run details show a status",
    "ok": true,
-   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1"
+   "observed": "Run history\nQA5-j14-R-run-12181326\n\nSaved version 1360\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\nThird message · 2026-12-18T07:59:50.149Z · 3s · TERMINAL\n\nSUCCEEDED\n\nSecond message · 2026-12-18T07:58:13.859Z · 4s · TERMINAL\n\nSUCCEEDED\n\nHello · 2026-12-18T07:56:37.653Z · 2s · TERMINAL\n\nInputThird messag"
   },
   {
    "step": "2070",
    "name": "the run details show the input and the response",
    "ok": false,
-   "observed": "Run history\nQA5-j14-run-12151648\n\nSaved version 574\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\n2026-12-15T11:22:05.872Z · 11s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:20:28.931Z · 2s · TERMINAL\n\nSUCCEEDED\n\n2026-12-15T11:18:51.014Z · 4s · TERMINAL\n\nthinking_step\n\n2026-12-15T11:22:16.670165Z\n\nPrevious\nNext\nJ1",
+   "observed": "Run history\nQA5-j14-R-run-12181326\n\nSaved version 1360\n\nPrevious\nNext\nRestore Test\nSUCCEEDED\n\nThird message · 2026-12-18T07:59:50.149Z · 3s · TERMINAL\n\nSUCCEEDED\n\nSecond message · 2026-12-18T07:58:13.859Z · 4s · TERMINAL\n\nSUCCEEDED\n\nHello · 2026-12-18T07:56:37.653Z · 2s · TERMINAL\n\nInputThird messag",
    "defect": "D2"
   },
   {
@@ -149,13 +156,13 @@
    "step": "2450",
    "name": "header reads \"Run 1 details\"",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES"
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 13:32:04 | STATES"
   },
   {
    "step": "2450",
    "name": "a Completed badge is shown",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES"
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 13:32:04 | STATES"
   },
   {
    "step": "2450",
@@ -167,7 +174,7 @@
    "step": "2450",
    "name": "TIMELINE STEP and STATES sections exist",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 16:54:18 | STATES | INPUT | Before | \"\" | Final state | MESSAGES"
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Answer | 13:32:04 | STATES | INPUT | Before | \"\" | Final state | MESSAGES"
   },
   {
    "step": "2451",
@@ -184,9 +191,9 @@
    "name": "each step shows a HH:MM:SS time",
    "ok": true,
    "observed": [
-    "16:56:12",
-    "16:56:12",
-    "16:56:13"
+    "13:34:00",
+    "13:34:00",
+    "13:34:01"
    ]
   },
   {
@@ -199,73 +206,73 @@
    "step": "2452",
    "name": "every state variable has a row (input, messages, topic, counter)",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After "
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 13:34:00 | Bump | 13:34:00 | Answer | 13:34:01 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | The conversation messages are not recorded in the run state, so a step shows no value for them. | TOPIC | Before "
   },
   {
    "step": "2452",
    "name": "the Prep step shows the topic Before and After",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Prep | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"\" | After | \"second multi\" | MESSAGES | Before | \"\" | After | TOPIC | Before | \"\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | \"\" | After | 1"
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Prep | Prep | 13:34:00 | Bump | 13:34:00 | Answer | 13:34:01 | STATES | INPUT | Before | \"\" | After | \"second multi\" | MESSAGES | Before | \"\" | After | TOPIC | Before | \"\" | After | \"QA5 SECOND MULTI\" | COUNTER"
   },
   {
    "step": "2452",
    "name": "the Bump step changes counter from 1 to 2",
-   "ok": true,
-   "observed": "S | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After | 2"
+   "ok": false,
+   "observed": "COUNTER"
   },
   {
    "step": "2452",
    "name": "the last column is named \"After\"",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | Before | After | TOPIC | Before | \"QA5 SECOND MULTI\" | After | \"QA5 SECOND MULTI\" | COUNTER | Before | 1 | After ",
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Bump | Prep | 13:34:00 | Bump | 13:34:00 | Answer | 13:34:01 | STATES | INPUT | Before | \"second multi\" | After | \"second multi\" | MESSAGES | The conversation messages are not recorded in the run state, so a step shows no value for them. | TOPIC | Before ",
    "defect": "D1"
   },
   {
    "step": "2452",
    "name": "after the Answer step the messages hold the reply",
    "ok": false,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Prep | 16:56:12 | Bump | 16:56:12 | Answer | 16:56:13 | STATES | INPUT | Before | \"second multi\" | Final state | \"second multi\" | MESSAGES | Before | Final state | TOPIC | Before | \"QA5 SECOND MULTI\" | Final state | \"QA5 SECOND MULTI\" | COUNTER | Before | 2 | Final state | 2",
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Answer | Prep | 13:34:00 | Bump | 13:34:00 | Answer | 13:34:01 | STATES | INPUT | Before | \"second multi\" | Final state | \"second multi\" | MESSAGES | The conversation messages are not recorded in the run state, so a step shows no value for them. | TOPIC | Before | \"QA5 SECOND MULTI\" | Final state | \"QA5 SECOND MULTI\" | COUNTER",
    "defect": "D1"
   },
   {
    "step": "2453",
    "name": "all variables are listed upper case (input, messages, custom_text, custom_num, custom_list)",
    "ok": true,
-   "observed": "Run 1 details | Completed | TIMELINE STEP: | Fill | Fill | 16:58:26 | STATES | INPUT | Before | \"\" | Final state | MESSAGES | Before | \"\" | Final state | CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final state"
+   "observed": "Run 1 details | Completed | TIMELINE STEP: | Fill | Fill | 13:36:25 | STATES | INPUT | Before | \"\" | Final state | MESSAGES | Before | \"\" | Final state | CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST"
   },
   {
    "step": "2453",
    "name": "CUSTOM_TEXT shows a string value",
    "ok": false,
-   "observed": "CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final sta",
+   "observed": "CUSTOM_TEXT | Before | \"\" | Final state | CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST",
    "defect": "D1"
   },
   {
    "step": "2453",
    "name": "CUSTOM_NUM shows 7",
    "ok": false,
-   "observed": "CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST | Before | \"\" | Final state",
+   "observed": "CUSTOM_NUM | Before | \"\" | Final state | CUSTOM_LIST",
    "defect": "D1"
   },
   {
    "step": "2453",
    "name": "CUSTOM_LIST shows a list",
    "ok": false,
-   "observed": "CUSTOM_LIST | Before | \"\" | Final state",
+   "observed": "CUSTOM_LIST",
    "defect": "D1"
   },
   {
    "step": "2453",
    "name": "a pipeline with a json state variable can be saved and run",
-   "ok": false,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-",
+   "ok": true,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\n1 needs you\nSchedule: QA5-pj12-sched-12181121\nFinished, unread\nSchedule: QA5-pj12-sched-12181131\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12181121\nFinished, unread\nSchedule: QA5-pj12-sched-12181131\nFinished, unread\nQA",
    "defect": "D3"
   },
   {
    "step": "2453",
    "name": "an LLM node with 3 outputs and no Structured output is accepted",
    "ok": false,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-",
+   "observed": "P\nProject:\nPrivate\nChats\nToday\n1 needs you\nSchedule: QA5-pj12-sched-12181121\nFinished, unread\nSchedule: QA5-pj12-sched-12181131\nFinished, unread\nSchedule: QA5-pj12-sched-12151512\nFinished, unread\nSchedule: QA5-pj12-sched-12181121\nFinished, unread\nSchedule: QA5-pj12-sched-12181131\nFinished, unread\nQA",
    "defect": "D4"
   },
   {
@@ -300,7 +307,7 @@
    "step": "0856",
    "name": "the first user message is visible in the list",
    "ok": true,
-   "observed": "Clear Test\nThota Bhargavi Patel\nHello\n8 minutes ago\nQA5-j14-run-12151648\n\nHello! How can I help you today?\n\n8 minutes ago\nThota Bhargavi Patel\nSecond message\n6 minutes ago\nQA5-j14-run-12151648\nThought"
+   "observed": "Clear Test\nThota Bhargavi Patel\nHello\n8 minutes ago\nQA5-j14-R-run-12181326\nWorked for <1s\n\nHello! How can I help you today?\n\nFinal state (1 keys)\n8 minutes ago\nThota Bhargavi Patel\nSecond message\n6 mi"
   },
   {
    "step": "0856",
@@ -385,56 +392,65 @@
   },
   {
    "step": "0830",
-   "name": "0830 step 8 (error chip): not run, Code nodes are refused on NG (BUG-pj9-1)",
+   "name": "step 8: a pipeline with a Code node can be created (dev accepts it)",
+   "ok": false,
+   "observed": "{\"error\":\"Node \\\"Boom\\\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
+   "defect": "D6"
+  },
+  {
+   "step": "0830",
+   "name": "0830 step 8 cannot run on NG: {\"error\":\"Node \\\"Boom\\\" is a Code node, but this deployment has no code sandbox. Remove the node, or ask an administrator to add the code sandbox to this deployment.\"}",
    "ok": true,
    "info": true,
-   "observed": "PARTLY RUN"
+   "observed": "BLOCKED by D6"
   }
  ],
  "defects": {
+  "D5": "reproduced",
   "D2": "reproduced",
   "D1": "reproduced",
-  "D3": "reproduced",
-  "D4": "reproduced"
+  "D3": "not reproduced",
+  "D4": "reproduced",
+  "D6": "reproduced"
  },
  "fixtures": {
-  "QA5-j14-run-12151648": {
+  "QA5-j14-R-run-12181326": {
    "kind": "pipeline",
-   "id": "527",
+   "id": "1304",
    "versions": [
     {
      "name": "base",
-     "id": "574"
+     "id": "1360"
     }
    ]
   },
-  "QA5-j14-multi-12151648": {
+  "QA5-j14-R-multi-12181326": {
    "kind": "pipeline",
-   "id": "528",
+   "id": "1305",
    "versions": [
     {
      "name": "base",
-     "id": "575"
+     "id": "1361"
     }
    ]
   },
-  "QA5-j14-types-12151648": {
+  "QA5-j14-R-types-12181326": {
    "kind": "pipeline",
-   "id": "529",
+   "id": "1306",
    "versions": [
     {
      "name": "base",
-     "id": "576"
+     "id": "1362"
     }
    ]
   },
-  "QA5-j14-slow-12151648": {
+  "QA5-j14-R-slow-12181326": {
    "kind": "pipeline",
-   "id": "530",
+   "id": "1307",
    "versions": [
     {
      "name": "base",
-     "id": "577"
+     "id": "1363"
     }
    ]
   }
@@ -444,7 +460,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-PIPELINE-014",
  "slug": "run-details-history",
  "n": 14,
@@ -452,14 +468,14 @@
  "priority": "2",
  "area": "pipeline",
  "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "report_verdict": "PARTIAL · run FAIL (5 of 5; 1 check manual)",
  "published": {
-  "date": "2026-12-14",
+  "date": "2026-12-09",
   "qa": "bhargavipatel22",
-  "build": "demo.elitea.ai (version not shown in the UI)",
-  "report": "reports/pipeline/2026-12-14-bhargavipatel22.md",
+  "build": "demo bundle index-c-7UEJYb.js (2026-12-17), latest release v7.13.0 / v7.14.0-nightly.20261217",
+  "report": "reports/pipeline/2026-12-09-bhargavipatel22.md",
   "kind": "round",
-  "at": "2026-12-15T12:45Z"
+  "at": "2026-12-18T09:25Z"
  },
  "journey_doc": "journeys/pipeline/UJ-PIPELINE-014-run-details-history.md",
  "assets": [
@@ -490,7 +506,9 @@
   "UJ-PIPELINE-014-2453.png",
   "UJ-PIPELINE-014-2454-after.png",
   "UJ-PIPELINE-014-2454.png",
-  "UJ-PIPELINE-014-KNOWN.webm"
+  "UJ-PIPELINE-014-FAIL.webm",
+  "UJ-PIPELINE-014-manual-2070-input-response.png",
+  "UJ-PIPELINE-014-manual-2452-counter.png"
  ],
  "asset_urls": {
   "UJ-PIPELINE-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-0.png",
@@ -520,6 +538,8 @@
   "UJ-PIPELINE-014-2453.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2453.png",
   "UJ-PIPELINE-014-2454-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2454-after.png",
   "UJ-PIPELINE-014-2454.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-2454.png",
-  "UJ-PIPELINE-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-KNOWN.webm"
+  "UJ-PIPELINE-014-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-FAIL.webm",
+  "UJ-PIPELINE-014-manual-2070-input-response.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-manual-2070-input-response.png",
+  "UJ-PIPELINE-014-manual-2452-counter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-014-manual-2452-counter.png"
  }
 }

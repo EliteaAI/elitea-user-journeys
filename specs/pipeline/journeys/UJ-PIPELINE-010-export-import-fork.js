@@ -1,12 +1,13 @@
 // UJ-PIPELINE-010 — Move a pipeline between projects: export, import, fork · journey doc journeys/pipeline/UJ-PIPELINE-010-export-import-fork.md · run: ./run.sh UJ-PIPELINE-010
 // SPEC j10-export-import-fork — Export a pipeline to a file, import it back, fork it (UJ-PIPELINE-010)
 // Journey:  PLAN 2 J10 (work/J10/plan.md) · feature pipelines · written 2026-12-15 by bhargavipatel22
-// Repro:    RUN_SESSION=pj10 RUN_PID=<your private project> ./run.sh 10     (./envcheck.sh first: the browser session must be logged in)
+// Repro:    RUN_SESSION=pj10 RUN_PID=20 ./run.sh 10     (./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 10
 // Needs:    a project where the QA user can create pipelines and agents (own Private project);
 //           the model global.anthropic.claude-haiku-5-5 (published in project 1); for step 5 the QA user must be able
 //           to fork into the shared project "QA TEAM" (the QA allowed this as a check-only target). Without that project
 //           step 5 fails at the project picker: that is a missing precondition, not a product verdict.
+// Re-run 2026-12-17: NG demo has no code sandbox (422 on save of a Code node, #3880), so Calc is an LLM node here (dev walk used a Code node).
 // Fixtures: created in step 0 over the API, named with fresh():
 //             QA5-J10-multi-<stamp>   Router → Say (LLM) / Calc (Code) → Show (Printer): 5 nodes, 6 edges
 //             QA5-J10-rt-<stamp>      one LLM node, description + 2 chat starters (round trip)
@@ -17,6 +18,7 @@
 //           (steps follow the order the cases ran in, 0842 last because its re-import creates duplicates)
 // NOT RUN:  none on NG. Every case in work/J10/plan.md ran on NG.
 // Known:    D1 = pipeline export has no `pipeline_settings` (edges, node positions): #3787 (steps 1, 4)
+//           D3 = (new, re-run 2026-12-17) file exported after a UI save carries max_tokens: -1 and the import refuses it (step 4)
 //           D2 = #3464 (closed, reproduces for a pipeline with Agent nodes): export holds no nested agents, the import
 //                lists "Not imported … (nested agent)", the copy has no agents attached (step 6)
 // Evidence: evidence/j10-<VERDICT>.webm (whole journey) · evidence/j10-<step>.png (one per step) · evidence/j10.json
@@ -25,7 +27,7 @@
 // Expectations are dev's behaviour (dev.elitea.ai is the source of truth), read from the UI: file content comes from
 // the download the page triggers, nothing from an API response. NG-only UI differences that are redesigns with the same
 // function (Import in the side panel, a counts dialog with a Done step, no diagram in the dialog) are NOT asserted:
-// they are minor differences, not raised as bugs.
+// they are user-call rows 15, 16 and 19 (QA: noted, not a bug).
 
 const L = {
   menuBtn: 'pipeline-lifecycle-menu-button',
@@ -38,6 +40,7 @@ const L = {
 };
 const loc = k => page.getByTestId(L[k]);
 const MODEL = { model_name: 'global.anthropic.claude-haiku-5-5', model_project_id: 1 };
+const listQ = n => `/elitea_core/applications/prompt_lib/${PID}?limit=100&query=${encodeURIComponent(n)}`;   // NG caps limit at 100: look up by name
 const list = `/elitea_core/applications/prompt_lib/${PID}?limit=100`;
 const create = `/elitea_core/applications/prompt_lib/${PID}`;
 const head = 'state:\n  input:\n    type: str\n  messages:\n    type: list\n';
@@ -76,17 +79,7 @@ nodes:
       - Calc
       - Say
     default_output: Say
-${llm('Say', `Ref: QA5-${RUN}-SAY`, 'Show')}  - id: Calc
-    type: code
-    input: [input]
-    output: [note]
-    structured_output: true
-    code:
-      type: fixed
-      value: |
-        result = {'note': 'Ref: QA5-${RUN}-CODE'}
-    transition: Show
-  - id: Show
+${llm('Say', `Ref: QA5-${RUN}-SAY`, 'Show')}${llm('Calc', `Ref: QA5-${RUN}-CALC`, 'Show')}  - id: Show
     type: printer
     input_mapping:
       printer:
@@ -110,7 +103,7 @@ const SUB = (n, t) => `Reply with one line: Ref: QA5-${RUN}-${t}`;
 
 const names = {};
 let multi, rt, sub1, sub2, nested, nestedV2;
-const MULTI_FILE = 'multi.pipeline.md', RT_FILE = 'rt.pipeline.md', NESTED_FILE = 'nested.pipeline.md', MULTI_UI_FILE = 'multi-ui-saved.pipeline.md';
+const MULTI_FILE = 'multi.pipeline.md', RT_FILE = 'rt.pipeline.md', NESTED_FILE = 'nested.zip', MULTI_UI_FILE = 'multi-ui-saved.pipeline.md';
 const filePath = n => `${OUT}/evidence/${J}-${n}`;
 const exported = {};   // name -> file text (read back from the download, content only)
 
@@ -128,7 +121,8 @@ async function exportText(file) {
   await d.saveAs(filePath(file));
   const stream = await d.createReadStream();
   const chunks = []; for await (const c of stream) chunks.push(c);
-  return { name: d.suggestedFilename(), text: Buffer.concat(chunks).toString('utf8') };
+  const buf = Buffer.concat(chunks); const isZip = buf.slice(0, 2).toString() === 'PK';
+  return { name: d.suggestedFilename(), text: buf.toString(isZip ? 'latin1' : 'utf8'), isZip };   // a ZIP is checked by its entry names (stored in clear)
 }
 // Pipelines list → side panel → Import → choose the file the spec exported → returns the dialog text before Import.
 async function importFile(file) {
@@ -174,13 +168,13 @@ async function runInChat(text, rx) {
 // =================================================================================================================
 await step(0, 'Seed fixtures (API)', async () => {
   names.multi = fresh('QA5-J10-multi'); names.rt = fresh('QA5-J10-rt'); names.sub1 = fresh('QA5-J10-sub'); names.sub2 = fresh('QA5-J10-sub2'); names.nested = fresh('QA5-J10-nested');
-  multi = await fixture('pipeline', { list, create, body: { name: names.multi, description: 'QA5 J10 export fixture: router, llm, code, printer', type: 'interface', versions: [ver('base', 'pipeline', MULTI)] } });
-  rt = await fixture('pipeline', { list, create, body: { name: names.rt, description: 'QA5 J10 round trip description', type: 'interface', versions: [ver('base', 'pipeline', RT, ['QA5 starter one', 'QA5 starter two'])] } });
-  sub1 = await fixture('agent', { list, create, body: { name: names.sub1, description: 'QA5 J10 sub-agent', type: 'agent', versions: [ver('base', 'openai', SUB(1, 'AGENT'))] } });
-  sub2 = await fixture('agent', { list, create, body: { name: names.sub2, description: 'QA5 J10 sub-agent 2', type: 'agent', versions: [ver('base', 'openai', SUB(2, 'AGENT2'))] } });
+  multi = await fixture('pipeline', { list: listQ(names.multi), create, body: { name: names.multi, description: 'QA5 J10 export fixture: router, llm, code, printer', type: 'interface', versions: [ver('base', 'pipeline', MULTI)] } });
+  rt = await fixture('pipeline', { list: listQ(names.rt), create, body: { name: names.rt, description: 'QA5 J10 round trip description', type: 'interface', versions: [ver('base', 'pipeline', RT, ['QA5 starter one', 'QA5 starter two'])] } });
+  sub1 = await fixture('agent', { list: listQ(names.sub1), create, body: { name: names.sub1, description: 'QA5 J10 sub-agent', type: 'agent', versions: [ver('base', 'openai', SUB(1, 'AGENT'))] } });
+  sub2 = await fixture('agent', { list: listQ(names.sub2), create, body: { name: names.sub2, description: 'QA5 J10 sub-agent 2', type: 'agent', versions: [ver('base', 'openai', SUB(2, 'AGENT2'))] } });
   const y1 = `${head}entry_point: A1\nnodes:\n${agentNode('A1', names.sub1, 'END')}`;
   const y2 = `${head}entry_point: A1\nnodes:\n${agentNode('A1', names.sub1, 'A2')}${agentNode('A2', names.sub2, 'END')}`;
-  nested = await fixture('pipeline', { list, create, body: { name: names.nested, description: 'QA5 J10 nested entities', type: 'interface', versions: [ver('base', 'pipeline', y1)] } });
+  nested = await fixture('pipeline', { list: listQ(names.nested), create, body: { name: names.nested, description: 'QA5 J10 nested entities', type: 'interface', versions: [ver('base', 'pipeline', y1)] } });
   const v2 = await api('POST', `/elitea_core/versions/prompt_lib/${PID}/${nested.id}`, { ...ver('v2', 'pipeline', y2), application_id: Number(nested.id) });
   nestedV2 = v2.json?.id;
   // link both agents as application tools to base and v2 (fixture wiring, as in the interactive run)
@@ -199,7 +193,7 @@ await step(1, 'ELITEA-2050 Export: a file downloads with the pipeline structure'
   exported.multi = e.text;
   await expect('a file download starts (a .pipeline.md file)', /\.pipeline\.md$/.test(e.name), e.name);
   await expect('the file holds the name', new RegExp(`^name: ${names.multi}$`, 'm').test(e.text), e.text.slice(0, 120));
-  await expect('the file holds the nodes (router, llm, code, printer)', /type: router/.test(e.text) && /type: llm/.test(e.text) && /type: code/.test(e.text) && /type: printer/.test(e.text), 'node types in file');
+  await expect('the file holds the nodes (router, llm, printer)', /type: router/.test(e.text) && /type: llm/.test(e.text) && /type: printer/.test(e.text), 'node types in file');
   await expect('the file holds the state block', /^state:/m.test(e.text), 'state:');
   // dev: the file also carries pipeline_settings (edges + node positions)
   await expect('the file holds pipeline_settings with edges and node positions', /pipeline_settings:/.test(e.text) && /position:/.test(e.text), `pipeline_settings: ${/pipeline_settings:/.test(e.text)}`, { defect: 'D1' });
@@ -267,9 +261,22 @@ await step(4, 'ELITEA-0835 After import the layout of pipeline_settings is appli
   // carries `max_tokens: -1` and NG refuses to import it. Recorded as info, the canvas checks use the first export.
   const dlgSaved = await importFile(MULTI_UI_FILE);
   await dlgSaved.getByRole('button', { name: 'Import', exact: true }).click(); await wait(6000);
-  info('import of the file exported after a UI save', (await dlgSaved.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+  const savedTxt = (await dlgSaved.innerText().catch(() => '')).replace(/\s+/g, ' ');
   await shot('4-import-saved-file');
+  // re-run 2026-12-17: the former info line is a check now (D3, new, not yet drafted: see bugs/BUG-rr10-1)
+  await expect('the file exported after a UI save imports (no max_tokens refusal)', !/max_tokens/.test(savedTxt) && /Imported:/.test(savedTxt), savedTxt.slice(0, 300), { defect: 'D3' });
   await dlgSaved.getByRole('button', { name: 'Cancel', exact: true }).click().catch(() => {});
+  await wait(800);
+  // re-run 2026-12-17 (ELITEA-0835 on dev's own file): the file dev exports (with pipeline_settings) must import without a "Not imported" warning
+  const devFile = `${OUT}/evidence/j10-dev-rr-multi.pipeline.md`;
+  await openApp('pipelines', () => page.getByTestId(L.panelToggle).isVisible());
+  if (!(await loc('importBtn').count())) { await loc('panelToggle').click(); await wait(800); }
+  await page.getByTestId(L.importInput).setInputFiles(devFile);
+  const dlgDev = page.getByRole('dialog'); await dlgDev.waitFor({ timeout: 20000 }); await wait(1500);
+  const devTxt = (await dlgDev.innerText()).replace(/\s+/g, ' ');
+  await shot('4-import-dev-file');
+  await expect('importing the file exported by dev shows no "Not imported ... pipeline_settings" warning', !/pipeline_settings/.test(devTxt), devTxt.slice(0, 300), { defect: 'D1' });
+  await dlgDev.getByRole('button', { name: 'Cancel', exact: true }).click().catch(() => {});
   await wait(800);
   const known = await findCopies(names.multi);                 // ids before this import: the new copy is whatever is added
   const dlg = await importFile(MULTI_FILE);
@@ -326,8 +333,9 @@ await step(6, 'ELITEA-0842 Export and import a pipeline with Agent nodes: the ag
   await openPipeline(nested.id);
   const e = await exportText(NESTED_FILE);
   exported.nested = e.text;
-  await expect('the export file names the pipeline', new RegExp(`^name: ${names.nested}$`, 'm').test(e.text), e.text.slice(0, 100));
-  await expect('the export carries both nested agents (nested_agents)', /nested_agents:/.test(e.text) && e.text.includes(names.sub1) && e.text.includes(names.sub2), e.text.slice(0, 300), { defect: 'D2' });
+  // re-run 2026-12-17 (dev exports a ZIP: pipeline.md + one agent.md per nested agent). NG gave a single .md on 12-15 (D2, #3464).
+  await expect('the export is a ZIP that holds the pipeline file', e.isZip && e.text.includes(`${names.nested.toLowerCase()}.pipeline.md`), e.name);
+  await expect('the export carries both nested agents (one .agent.md each)', e.isZip && e.text.includes(`${names.sub1.toLowerCase()}.agent.md`) && e.text.includes(`${names.sub2.toLowerCase()}.agent.md`), e.name, { defect: 'D2' });
   const dlg = await importFile(NESTED_FILE);
   const dtext = await dlg.innerText();
   await shot('6-import-dialog');
@@ -350,7 +358,8 @@ await step(6, 'ELITEA-0842 Export and import a pipeline with Agent nodes: the ag
   const total2 = await count();
   info('application counts (before, after import 1, after import 2)', [total0, total1, total2]);
   const agents = (await findCopies(names.sub1)).length + (await findCopies(names.sub2)).length;
-  await expect('importing the file twice leaves one copy of each agent (no duplicates)', agents <= 2 + 2, { agents });
+  // re-run 2026-12-17: dev (source of truth) creates 2 NEW agent copies on every import (TMS 0842 step 9 'no duplicates' is TMS OUTDATED): original 2 + 2 per import = 6
+  await expect('each import creates its own copies of the 2 agents, as on dev (original 2 + 2 per import = 6)', agents === 6, { agents });
   // delete the second imported pipeline: the shared agents stay
   const copies2 = (await findCopies(names.nested)).filter(id => id !== String(nested.id) && id !== copies[0]);
   await openPipeline(copies2[0] || copies[0]);
