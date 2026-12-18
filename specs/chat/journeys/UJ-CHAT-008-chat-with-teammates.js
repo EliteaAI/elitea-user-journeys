@@ -5,8 +5,8 @@
 //                               message sent (no AI turn), no self-notification, reload keeps everything.
 //                               B's side is checked only for access (3.5, 4.5, 5.5): B's bell is not checked.
 // Journey:  PLAN.md "J8 steps" (UJ-CHAT-008) · feature chat · written 2026-12-14 by marara-h
-// Repro:    RUN_PID=21 RUN_SESSION=j8a ./run.sh 8      then, as B:  RUN_PID=21 RUN_SESSION=j8b ./run.sh ctrl-j8-as-b
-//           (j8a = the owner, logged in; j8b = user B, logged in in its OWN browser window)
+// Repro:    RUN_PID=21 RUN_SESSION=j8a ./run.sh UJ-CHAT-008      (RUN_PID must be 21, step 0.5 fails otherwise)
+//           (j8a = the owner, logged in; B's own window is opened by the spec from notes/secret/j8b-state.json)
 // Needs:    the team project QA TEAM (project ID 21, step 0.5 navigates to it) where the owner and user B are members and B can log in in a second
 //           window; user C = another member who is not logged in (default "Hrach" → first other member)
 // Fixtures: step 0 over the API: the private chat QA5-C8-<run> (empty, only the owner). Its id is handed to the B side
