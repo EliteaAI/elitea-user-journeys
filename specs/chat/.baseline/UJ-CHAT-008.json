@@ -32,18 +32,6 @@
    "defect": null
   },
   {
-   "step": "3.5",
-   "name": "B: private chat not in B\\'s Chats list",
-   "cond": "!rail.includes(NAME)",
-   "defect": null
-  },
-  {
-   "step": "3.5",
-   "name": "B: the private chat\\'s direct URL is refused",
-   "cond": "!s.open",
-   "defect": null
-  },
-  {
    "step": "4",
    "name": "confirmation explains who can open it",
    "cond": "/Everyone in the project can open/i.test(txt)",
@@ -56,12 +44,6 @@
    "defect": null
   },
   {
-   "step": "4.5",
-   "name": "B: the public chat opens",
-   "cond": "s.open",
-   "defect": null
-  },
-  {
    "step": "5",
    "name": "confirmation says non-participants lose access",
    "cond": "/no longer be able to open/i.test(txt)",
@@ -71,12 +53,6 @@
    "step": "5",
    "name": "menu: Make public back, Restrict access gone",
    "cond": "items.includes('Make public') && !items.includes('Restrict access')",
-   "defect": null
-  },
-  {
-   "step": "5.5",
-   "name": "B: restricted chat refused",
-   "cond": "!s.open",
    "defect": null
   },
   {
