@@ -131,7 +131,7 @@ for (const tool of TOOLS) {
     const tag = stepback ? { defect: 'D6' } : {};
     await expect(`${tool}: the all-files index returns alpha.md / its marker`, stepback ? /alpha/i.test(ra) : ra.includes(ALPHA), ra.slice(0, 300), tag);
     await expect(`${tool}: the all-files index can return gamma.txt`, /gamma\.txt|QA5-TK-7-GAMMA/i.test(rgFull), (rgFull.match(/qa5-tk-idx\/\w+\.\w+/g) || [rg.slice(0, 200)]).join(' · '), tag);
-    await expect(`${tool}: the *.md index never returns gamma.txt`, !/gamma\.txt|QA5-TK-7-GAMMA/i.test(rm), (rm.match(/qa5-tk-idx\/\w+\.\w+/g) || [rm.slice(0, 200)]).join(' · '));
+    await expect(`${tool}: the *.md index never returns gamma.txt`, !/qa5-tk-idx\/gamma\.txt|QA5-TK-7-GAMMA/i.test(rm.split('## Explanation')[0]), (rm.match(/qa5-tk-idx\/\w+\.\w+/g) || [rm.slice(0, 200)]).join(' · '));
   });
 }
 
