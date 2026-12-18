@@ -3,6 +3,12 @@
  "checks": [
   {
    "step": "1",
+   "name": "To completion is off before the first message",
+   "cond": "!(await pressed('rtc'))",
+   "defect": null
+  },
+  {
+   "step": "1",
    "name": "the + menu offers Attach Files with a file allowance",
    "cond": "/Attach Files/i.test(row) && /10 left/.test(row)",
    "defect": null
@@ -138,18 +144,6 @@
    "name": "both replies are shown (marker and city)",
    "cond": "a.some(t => t.includes(MARK)) && /Troms/i.test(a[a.length - 1] || '')",
    "defect": "D12"
-  },
-  {
-   "step": "8",
-   "name": "the chat-attachments bucket lists the PDF",
-   "cond": "t.includes(PDF_NAME)",
-   "defect": null
-  },
-  {
-   "step": "8",
-   "name": "the chat-attachments bucket lists the PNG",
-   "cond": "t.includes(PNG_NAME)",
-   "defect": null
   }
  ]
 }

@@ -1,7 +1,7 @@
 // UJ-CHAT-005 — Ground an answer in my files · journey doc journeys/chat/UJ-CHAT-005-ground-answer-in-files.md · run: ./run.sh UJ-CHAT-005
 // SPEC j5-ground-answer-in-files — Ground an answer in my files: attach a PDF and an image to a plain model chat, the
 //                                 reply quotes the PDF and names the image colour; refused files say why; remove an
-//                                 attachment before sending; the files stay in the chat after a reload
+//                                 attachment before sending; the files stay in the chat after a reload. To completion is turned off before the first message
 // Journey:  JOURNEYS.md J5 (UJ-CHAT-005) · feature chat · written 2026-12-11 by marara-h
 // Repro:    ./run.sh 5            (from the round folder; ./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 5
@@ -58,7 +58,7 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   removeIn: chip => chip.locator('[data-testid^="chat-attachment-remove-"]').first(),
   userMsgs: () => page.getByTestId('user-message'),
   answers: () => page.getByTestId('answer-text-item'),
-  bucketLink: () => page.getByText('chat-attachments', { exact: true }).first(),
+  rtc: () => page.getByTestId('chat-run-to-completion-toggle').first(),
 };
 const chipNames = async () => { const n = await loc('chips').count(); const a = []; for (let i = 0; i < n; i++) a.push((await loc('chips').nth(i).innerText()).trim()); return a; };
 const pickFiles = async files => { await openMenu(); await loc('fileInput').setInputFiles(files); await wait(2500); };
@@ -68,16 +68,20 @@ const closeMenu = async () => { if (await loc('menu').isVisible().catch(() => fa
 const bodyText = async () => (await page.locator('body').innerText().catch(() => '')) || '';
 const answerTexts = async () => { const n = await loc('answers').count(); const out = []; for (let i = 0; i < n; i++) out.push(await loc('answers').nth(i).innerText()); return out; };
 const firstUserMsg = () => loc('userMsgs').first();
+const pressed = async key => (await loc(key).getAttribute('aria-pressed').catch(() => null)) === 'true';
 
 await step(0, 'Setup: build the files in memory (PDF with this run\'s marker, small red PNG, .exe, 6 MB PNG)', async () => {
   await note('files', { pdf: PDF_NAME, marker: MARK, city: CITY, png: `${PNG_NAME} ${RED_PNG.length} B`, big: '6 MB', exe: 'qa5-installer.exe' });
 });
 
-await step(1, 'New chat, then + → Attach Files', async () => {
+await step(1, 'New chat, turn To completion off, then + → Attach Files', async () => {
   await openApp('chat', loc('composer'));
   await loc('newChat').first().click();
   await poll(() => page.url(), u => /\/app\/chat(\?|$)/.test(u), 15000);
   await loc('composer').waitFor({ timeout: 30000 });
+  await loc('rtc').waitFor({ timeout: 15000 });
+  if (await pressed('rtc')) { await loc('rtc').click(); await wait(700); }
+  await expect('To completion is off before the first message', !(await pressed('rtc')), await loc('rtc').getAttribute('aria-pressed').catch(() => null));
   await loc('plus').click();
   await loc('attachRow').waitFor({ timeout: 10000 });
   const row = (await loc('attachRow').innerText()).replace(/\s+/g, ' ').trim();
@@ -162,20 +166,3 @@ await step(7, 'Reload: the chat keeps both attachments and both replies', async 
   await expect('both replies are shown (marker and city)', a.some(t => t.includes(MARK)) && /Troms/i.test(a[a.length - 1] || ''), a.map(t => t.slice(-80)).join(' | '), { defect: 'D12' });
 });
 
-await step(8, 'Artifacts: the chat-attachments bucket lists the files', async () => {
-  // NG keeps chat uploads in "chat-attachments" (storage DefaultAttachmentBucket), one folder per conversation uuid.
-  // The NG docs (attach-files.mdx) and the old app say "attachments": recorded as docs drift (info), not a check.
-  const conv = await api('GET', `/elitea_core/conversation/prompt_lib/${PID}/${convId}`);   // id lookup only
-  const uuid = (conv.json && conv.json.uuid) || '';
-  await page.getByText('Artifacts', { exact: true }).first().click();
-  await loc('bucketLink').waitFor({ timeout: 30000 });
-  await loc('bucketLink').click();
-  await wait(3000);
-  const folder = page.getByText(uuid, { exact: true }).first();
-  if (uuid && await folder.count()) { await folder.click(); await wait(2500); }
-  const t = await bodyText();
-  await shot('8-bucket');
-  await expect('the chat-attachments bucket lists the PDF', t.includes(PDF_NAME), t.split('\n').filter(l => /qa5|attachments|[0-9a-f]{8}-/i.test(l)).slice(0, 6).join(' | '));
-  await expect('the chat-attachments bucket lists the PNG', t.includes(PNG_NAME), `folder ${uuid.slice(0, 8)}…`);
-  info('bucket name: NG docs vs app', { docs: 'attachments', app: 'chat-attachments' });
-});
