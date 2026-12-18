@@ -1,6 +1,6 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-009-answer-clarifying-questions.js",
- "run": "12161649",
+ "run": "12190059",
  "base": "https://demo.elitea.ai",
  "project": "19",
  "ok": false,
@@ -9,75 +9,225 @@
    "n": "0",
    "title": "Setup: none (nothing seeded); markers carry the run stamp",
    "ok": true,
-   "at": "124934",
+   "at": "205953",
    "loc": [
     "composer"
    ],
    "shot": "evidence/UJ-CHAT-009-0.png",
-   "ms": 3578
+   "ms": 4220
   },
   {
    "n": "1",
    "title": "Settings › General › Default Modules › Ask User on under Chats",
    "ok": true,
-   "at": "124938",
+   "at": "205957",
    "loc": [
-    "general"
+    "general",
+    "askDefault"
    ],
    "shot": "evidence/UJ-CHAT-009-1.png",
-   "ms": 7719
+   "ms": 11603
   },
   {
    "n": "2",
    "title": "Reload Settings › General",
    "ok": true,
-   "at": "124946",
+   "at": "210009",
    "loc": [
-    "general"
+    "general",
+    "askDefault"
    ],
    "shot": "evidence/UJ-CHAT-009-2.png",
-   "ms": 5313
+   "ms": 5570
   },
   {
    "n": "3",
-   "title": "New chat → + → Modules: Ask User state",
-   "ok": false,
-   "at": "124951",
+   "title": "New chat → + → Modules: Ask User state; To completion off",
+   "ok": true,
+   "at": "210014",
    "loc": [
     "composer",
     "plus",
     "modules",
-    "moduleRow"
+    "moduleRow",
+    "completion"
    ],
    "shot": "evidence/UJ-CHAT-009-3.png",
-   "ms": 13507
+   "ms": 15053
   },
   {
    "n": "4",
    "title": "Send the trip prompt",
-   "ok": false,
-   "at": "125005",
+   "ok": true,
+   "at": "210029",
    "loc": [
     "composer",
     "anyCard",
     "question"
    ],
    "shot": "evidence/UJ-CHAT-009-4.png",
-   "ms": 166600
+   "ms": 9747
   },
   {
    "n": "5",
    "title": "Question 1 (required, single choice)",
-   "ok": false,
-   "at": "125251",
+   "ok": true,
+   "at": "210039",
    "loc": [
     "progress",
-    "question"
+    "question",
+    "back",
+    "next",
+    "other"
    ],
-   "error": "locator.innerText: Timeout 30000ms exceeded.",
-   "kind": "locator",
-   "shot": "evidence/UJ-CHAT-009-5-error.png",
-   "ms": 63382
+   "shot": "evidence/UJ-CHAT-009-5.png",
+   "ms": 7623
+  },
+  {
+   "n": "6",
+   "title": "Pick Tromso, pick it again, then pick Bergen",
+   "ok": true,
+   "at": "210047",
+   "loc": [
+    "option",
+    "next"
+   ],
+   "shot": "evidence/UJ-CHAT-009-6.png",
+   "ms": 10101
+  },
+  {
+   "n": "7",
+   "title": "Next → question 2 (multiple choice): Food and Hiking",
+   "ok": true,
+   "at": "210057",
+   "loc": [
+    "next",
+    "progress",
+    "option"
+   ],
+   "shot": "evidence/UJ-CHAT-009-7.png",
+   "ms": 11065
+  },
+  {
+   "n": "8",
+   "title": "Back → question 1, then Next",
+   "ok": true,
+   "at": "210108",
+   "loc": [
+    "back",
+    "option",
+    "question",
+    "next"
+   ],
+   "shot": "evidence/UJ-CHAT-009-8.png",
+   "ms": 7899
+  },
+  {
+   "n": "9",
+   "title": "Next → question 3 (optional free text): type the note",
+   "ok": true,
+   "at": "210116",
+   "loc": [
+    "next",
+    "progress",
+    "optional",
+    "submit",
+    "other"
+   ],
+   "shot": "evidence/UJ-CHAT-009-9.png",
+   "ms": 10379
+  },
+  {
+   "n": "10",
+   "title": "Send answer",
+   "ok": true,
+   "at": "210126",
+   "loc": [
+    "submit",
+    "summary",
+    "anyCard"
+   ],
+   "shot": "evidence/UJ-CHAT-009-10.png",
+   "ms": 11889
+  },
+  {
+   "n": "11",
+   "title": "Reload",
+   "ok": true,
+   "at": "210138",
+   "loc": [
+    "composer",
+    "summary",
+    "anyCard"
+   ],
+   "shot": "evidence/UJ-CHAT-009-11.png",
+   "ms": 10595
+  },
+  {
+   "n": "12",
+   "title": "Follow-up: \"Repeat my city in one word\"",
+   "ok": true,
+   "at": "210149",
+   "loc": [
+    "composer",
+    "anyCard"
+   ],
+   "shot": "evidence/UJ-CHAT-009-12.png",
+   "ms": 9788
+  },
+  {
+   "n": "13",
+   "title": "New chat, same prompt, leave it while it waits, come back and answer",
+   "ok": true,
+   "at": "210158",
+   "loc": [
+    "newChat",
+    "composer",
+    "plus",
+    "modules",
+    "moduleRow",
+    "completion",
+    "rowGlyph",
+    "row",
+    "needsYou",
+    "anyCard",
+    "option",
+    "next",
+    "submit"
+   ],
+   "shot": "evidence/UJ-CHAT-009-13.png",
+   "ms": 35595
+  },
+  {
+   "n": "14",
+   "title": "Control: Ask User off → new chat → same prompt",
+   "ok": false,
+   "at": "210234",
+   "loc": [
+    "general",
+    "askDefault",
+    "composer",
+    "newChat",
+    "plus",
+    "modules",
+    "moduleRow",
+    "completion",
+    "anyCard"
+   ],
+   "shot": "evidence/UJ-CHAT-009-14.png",
+   "ms": 36029
+  },
+  {
+   "n": "15",
+   "title": "Clean-up: the project default back to its first state",
+   "ok": true,
+   "at": "210310",
+   "loc": [
+    "general",
+    "askDefault"
+   ],
+   "shot": "evidence/UJ-CHAT-009-15.png",
+   "ms": 5817
   }
  ],
  "checks": [
@@ -87,10 +237,10 @@
    "ok": true,
    "info": true,
    "observed": {
-    "MARK": "Ref: QA5-C9-12161649",
-    "MARKW": "Ref: QA5-C9W-12161649",
-    "MARKC": "Ref: QA5-C9C-12161649",
-    "NOTE": "QA5-NOTE-12161649"
+    "MARK": "Ref: QA5-C9-12190059",
+    "MARKW": "Ref: QA5-C9W-12190059",
+    "MARKC": "Ref: QA5-C9C-12190059",
+    "NOTE": "QA5-NOTE-12190059"
    }
   },
   {
@@ -110,22 +260,34 @@
    "step": "1",
    "name": "Settings › General has a Default Modules section with an Ask User row (Chats / Agents switches), as in the old app",
    "ok": true,
-   "observed": "GENERAL\nP\nPrivate\nTeammates:\n1\nAI CONFIGURATIONS\nBasic\nOpenAI Template\nOpenAI-BaseURL:\nhttps://demo.elitea.ai/llm/v1\nServer URL:\nhttps://demo.elitea.ai/api/v2\nProject ID:\n19\nDEFAULT MODULES\nModule\nChats\nAgents\nImage creation\nEnable AI-powered image generation capabilities. Each image is billed.\nNo image model is configured for this deployment\nData Analysis\nEnable data analysis capabilities using. ",
-   "defect": "D23"
+   "observed": "GENERAL\nP\nPrivate\nTeammates:\n1\nAI CONFIGURATIONS\nBasic\nOpenAI Template\nOpenAI-BaseURL:\nhttps://demo.elitea.ai/llm/v1\nServer URL:\nhttps://demo.elitea.ai/api/v2\nProject ID:\n19\nDEFAULT MODULES\nModule\nChats\nAgents\nImage creation\nEnable AI-powered image generation capabilities. Each image is billed.\nNo image model is configured for this deployment\nData Analysis\nEnable data analysis capabilities using. "
+  },
+  {
+   "step": "1",
+   "name": "Ask User / Chats before the journey",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "1",
+   "name": "the Ask User switch under Chats is on",
+   "ok": true,
+   "observed": true
   },
   {
    "step": "2",
    "name": "after a reload the Ask User (Chats) default is still on",
    "ok": true,
-   "observed": "GENERAL\nP\nPrivate\nTeammates:\n1\nAI CONFIGURATIONS\nBasic\nOpenAI Template\nOpenAI-BaseURL:\nhttps://demo.elitea.ai/llm/v1\nServer URL:\nhttps://demo.elitea.ai/api/v2\nProject ID:\n19\nDEFAULT MODULES\nModule\nCha",
-   "defect": "D23"
+   "observed": "GENERAL\nP\nPrivate\nTeammates:\n1\nAI CONFIGURATIONS\nBasic\nOpenAI Template\nOpenAI-BaseURL:\nhttps://demo.elitea.ai/llm/v1\nServer URL:\nhttps://demo.elitea.ai/api/v2\nProject ID:\n19\nDEFAULT MODULES\nModule\nCha"
   },
   {
    "step": "3",
-   "name": "a new chat starts with Ask User on (inherited from the project default)",
-   "ok": false,
+   "name": "a new chat starts with Ask User as the Chats default in Settings › General says (on after step 1)",
+   "ok": true,
    "observed": {
-    "askUser": false
+    "askUser": true,
+    "chatsDefault": true
    },
    "defect": "D24"
   },
@@ -136,37 +298,290 @@
    "observed": true
   },
   {
+   "step": "3",
+   "name": "the To completion chip is off, so the run waits for the card",
+   "ok": true,
+   "observed": "off"
+  },
+  {
    "step": "4",
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "241"
+   "observed": "334"
   },
   {
    "step": "4",
    "name": "the run pauses and a question card appears under the reply",
-   "ok": false,
+   "ok": true,
    "observed": {
-    "cards": 0,
-    "url": "https://demo.elitea.ai/app/chat/241"
+    "cards": 1,
+    "url": "https://demo.elitea.ai/app/chat/334"
    }
   },
   {
    "step": "5",
    "name": "the card shows \"Question 1 of 3\"",
+   "ok": true,
+   "observed": "Question 1 of 3"
+  },
+  {
+   "step": "5",
+   "name": "the options are Oslo / Tromso / Bergen",
+   "ok": true,
+   "observed": "CITY\n\nChoose a city.\n\nOslo\nTromso\nBergen"
+  },
+  {
+   "step": "5",
+   "name": "no Back on the first question",
+   "ok": true,
+   "observed": "back hidden"
+  },
+  {
+   "step": "5",
+   "name": "Next is disabled until the required question is answered",
+   "ok": true,
+   "observed": "next disabled"
+  },
+  {
+   "step": "5",
+   "name": "a free-text \"Type another answer…\" field on question 1 (shown when the model sends allow_other)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "old app: Skip button and a \"1/3\" stepper with arrows; NG: no Skip (parity difference)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "skip": 0
+   }
+  },
+  {
+   "step": "6",
+   "name": "Tromso picked → Next enabled",
+   "ok": true,
+   "observed": {
+    "picks": "010",
+    "nextEnabled": true
+   }
+  },
+  {
+   "step": "6",
+   "name": "a second click on Tromso clears it → Next disabled again",
+   "ok": true,
+   "observed": {
+    "picks": "000",
+    "nextDisabled": true
+   }
+  },
+  {
+   "step": "6",
+   "name": "Bergen picked: only one option at a time, Next enabled",
+   "ok": true,
+   "observed": "001"
+  },
+  {
+   "step": "6",
+   "name": "old app: a pick moves straight to the next question; a second click does not clear it (parity difference)",
+   "ok": true,
+   "info": true,
+   "observed": "001"
+  },
+  {
+   "step": "7",
+   "name": "the card shows \"Question 2 of 3\"",
+   "ok": true,
+   "observed": "Question 2 of 3"
+  },
+  {
+   "step": "7",
+   "name": "Food and Hiking end up ticked (multi-select keeps both, untick/tick works)",
+   "ok": true,
+   "observed": "101"
+  },
+  {
+   "step": "8",
+   "name": "Back keeps Bergen on question 1",
+   "ok": true,
+   "observed": "001"
+  },
+  {
+   "step": "8",
+   "name": "Next keeps Food and Hiking on question 2",
+   "ok": true,
+   "observed": "101"
+  },
+  {
+   "step": "9",
+   "name": "the card shows \"Question 3 of 3\"",
+   "ok": true,
+   "observed": "Question 3 of 3"
+  },
+  {
+   "step": "9",
+   "name": "question 3 is marked \"(optional)\"",
+   "ok": true,
+   "observed": "optional"
+  },
+  {
+   "step": "9",
+   "name": "Send answer is offered only on the last step (no Next)",
+   "ok": true,
+   "observed": "submit visible"
+  },
+  {
+   "step": "9",
+   "name": "with the optional note empty, Send answer is enabled",
+   "ok": true,
+   "observed": "submit enabled"
+  },
+  {
+   "step": "10",
+   "name": "the card is gone after Send answer",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "10",
+   "name": "the answers summary (each question with its answer) shows under the reply without a reload",
+   "ok": true,
+   "observed": "1. Choose a city.\nBergen\n2. What topics interest you?\nFood, Hiking\n3. Any additional notes for your trip?\nQA5-NOTE-12190059",
+   "defect": "D25"
+  },
+  {
+   "step": "10",
+   "name": "the reply uses the exact answers (city=Bergen, topics=Food,Hiking, note)",
+   "ok": true,
+   "observed": "ASK-12190059 city=Bergen topics=Food,Hiking note=QA5-NOTE-12190059\nRef: QA5-C9-12190059"
+  },
+  {
+   "step": "10",
+   "name": "the reply ends with this run's marker",
+   "ok": true,
+   "observed": "ASK-12190059 city=Bergen topics=Food,Hiking note=QA5-NOTE-12190059\nRef: QA5-C9-12190059"
+  },
+  {
+   "step": "11",
+   "name": "the answers summary is there after the reload",
+   "ok": true,
+   "observed": "1. Choose a city.\nBergen\n2. What topics interest you?\nFood, Hiking\n3. Any additional notes for your trip?\nQA5-NOTE-12190059"
+  },
+  {
+   "step": "11",
+   "name": "the card does not come back",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "11",
+   "name": "the reply and its marker are kept",
+   "ok": true,
+   "observed": "ASK-12190059 city=Bergen topics=Food,Hiking note=QA5-NOTE-12190059\nRef: QA5-C9-12190059"
+  },
+  {
+   "step": "12",
+   "name": "the follow-up is answered with Bergen (the chat still works after the resume)",
+   "ok": true,
+   "observed": "Bergen\nRef: QA5-C9F-12190059"
+  },
+  {
+   "step": "12",
+   "name": "no new question card",
+   "ok": true,
+   "observed": 0
+  },
+  {
+   "step": "13",
+   "name": "To completion is off in this chat",
+   "ok": true,
+   "observed": false
+  },
+  {
+   "step": "13",
+   "name": "while it waits, the chat row shows the \"needs you\" mark",
+   "ok": true,
+   "observed": {
+    "kind": "needs_you",
+    "title": "Needs your input"
+   }
+  },
+  {
+   "step": "13",
+   "name": "group caption",
+   "ok": true,
+   "info": true,
+   "observed": "1 needs you"
+  },
+  {
+   "step": "13",
+   "name": "on return the card can still be answered",
+   "ok": true,
+   "observed": 1
+  },
+  {
+   "step": "13",
+   "name": "answering produces the reply with the marker (city=Oslo)",
+   "ok": true,
+   "observed": "ASKW-12190059 city=Oslo topics=Museums note=\nRef: QA5-C9W-12190059"
+  },
+  {
+   "step": "14",
+   "name": "Settings › General › Default Modules › Ask User / Chats is off",
+   "ok": true,
+   "observed": false
+  },
+  {
+   "step": "14",
+   "name": "+ → Modules shows Ask User off",
+   "ok": true,
+   "observed": false
+  },
+  {
+   "step": "14",
+   "name": "To completion is off in this chat",
+   "ok": true,
+   "observed": false
+  },
+  {
+   "step": "14",
+   "name": "no question card without Ask User",
+   "ok": false,
+   "observed": "CARD"
+  },
+  {
+   "step": "14",
+   "name": "the model answers in plain text and the chat does not hang",
    "ok": false,
    "observed": ""
   },
   {
-   "step": "5",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.innerText: Timeout 30000ms exceeded."
+   "step": "15",
+   "name": "Ask User / Chats is back to its state before step 1",
+   "ok": true,
+   "observed": {
+    "before": false,
+    "now": false
+   }
+  },
+  {
+   "step": "15",
+   "name": "chats of the run",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "chats": [
+     "334",
+     "335"
+    ]
+   }
   }
  ],
  "defects": {
-  "D23": "not reproduced",
-  "D24": "reproduced"
+  "D24": "not reproduced",
+  "D25": "not reproduced"
  },
  "fixtures": {},
  "watched": {},
@@ -174,7 +589,6 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('hitl-answer-question-0').last()\u001b[22m\n\n    at evalmachine.<anonymous>:457:38\n    at async step (evalmachine.<anonymous>:74:9)\n    at async evalmachine.<anonymous>:454:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\MariamHakobyan\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:70181:13",
  "verdict": "FAIL",
  "id": "UJ-CHAT-009",
  "slug": "answer-clarifying-questions",
@@ -186,33 +600,67 @@
  "report_verdict": "PASS with defects",
  "journey_doc": "journeys/chat/UJ-CHAT-009-answer-clarifying-questions.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-18-2144-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T13:15Z",
+  "at": "2026-12-18T21:44Z",
   "reason": "retest",
-  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+  "note": "Journey edited: NG Settings › General now has Default Modules (step 1 turns Ask User / Chats on, step 15 restores it); step 3 expects a new chat to follow that switch; To completion turned off in every chat (steps 3, 13, 14); step 14 turns the Settings switch off first. Step 14 fails: a question card still appears with Ask User off everywhere (#4109, D47)."
  },
  "assets": [
   "UJ-CHAT-009-0.png",
+  "UJ-CHAT-009-1-default.png",
   "UJ-CHAT-009-1.png",
+  "UJ-CHAT-009-10-reply.png",
+  "UJ-CHAT-009-10.png",
+  "UJ-CHAT-009-11.png",
+  "UJ-CHAT-009-12.png",
+  "UJ-CHAT-009-13-row.png",
+  "UJ-CHAT-009-13.png",
+  "UJ-CHAT-009-14-reply.png",
+  "UJ-CHAT-009-14.png",
+  "UJ-CHAT-009-15.png",
   "UJ-CHAT-009-2.png",
+  "UJ-CHAT-009-3-completion.png",
   "UJ-CHAT-009-3-modules.png",
   "UJ-CHAT-009-3.png",
+  "UJ-CHAT-009-4-card.png",
   "UJ-CHAT-009-4.png",
-  "UJ-CHAT-009-5-error.png",
+  "UJ-CHAT-009-5.png",
+  "UJ-CHAT-009-6.png",
+  "UJ-CHAT-009-7.png",
+  "UJ-CHAT-009-8-back.png",
+  "UJ-CHAT-009-8.png",
+  "UJ-CHAT-009-9.png",
   "UJ-CHAT-009-FAIL.webm"
  ],
  "asset_urls": {
   "UJ-CHAT-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-0.png",
+  "UJ-CHAT-009-1-default.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-1-default.png",
   "UJ-CHAT-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-1.png",
+  "UJ-CHAT-009-10-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-10-reply.png",
+  "UJ-CHAT-009-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-10.png",
+  "UJ-CHAT-009-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-11.png",
+  "UJ-CHAT-009-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-12.png",
+  "UJ-CHAT-009-13-row.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-13-row.png",
+  "UJ-CHAT-009-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-13.png",
+  "UJ-CHAT-009-14-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-14-reply.png",
+  "UJ-CHAT-009-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-14.png",
+  "UJ-CHAT-009-15.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-15.png",
   "UJ-CHAT-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-2.png",
+  "UJ-CHAT-009-3-completion.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-3-completion.png",
   "UJ-CHAT-009-3-modules.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-3-modules.png",
   "UJ-CHAT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-3.png",
+  "UJ-CHAT-009-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-4-card.png",
   "UJ-CHAT-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-4.png",
-  "UJ-CHAT-009-5-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-5-error.png",
+  "UJ-CHAT-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-5.png",
+  "UJ-CHAT-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-6.png",
+  "UJ-CHAT-009-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-7.png",
+  "UJ-CHAT-009-8-back.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-8-back.png",
+  "UJ-CHAT-009-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-8.png",
+  "UJ-CHAT-009-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-9.png",
   "UJ-CHAT-009-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-009-FAIL.webm"
  }
 }

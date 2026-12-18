@@ -6,5 +6,6 @@ Journey: [UJ-CHAT-009](../../journeys/chat/UJ-CHAT-009-answer-clarifying-questio
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 21:44 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12190059` | FAIL | PASS with defects | — | [report](../../reports/chat/2026-12-18-2144-marara-h-rerun.md) |
 | 2026-12-16 13:15 UTC | rerun (retest) | marara-h | demo.elitea.ai | ? | `12161649` | FAIL | PASS with defects | D24 | [report](../../reports/chat/2026-12-16-1315-marara-h-rerun.md) |
 | 2026-12-14 14:34 UTC | round | marara-h | demo.elitea.ai | … | `12141819` | KNOWN | PASS with defects | D23, D24, D25 | [report](../../reports/chat/2026-12-09-marara-h.md) |
