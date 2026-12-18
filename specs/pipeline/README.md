@@ -1,7 +1,7 @@
 # pipeline: journey specs (Elitea NG)
 
 Each journey spec replays one user journey end to end in the NG UI through playwright-cli. One run records a video,
-a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-09 (bhargavipatel22) on
+a screenshot per step and a JSON verdict into `evidence/` here. Written in the round of 2026-12-18 (bhargavipatel22) on
 https://demo.elitea.ai.
 
 ## Layout

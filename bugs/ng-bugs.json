@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T09:11Z",
+ "synced_at": "2026-12-18T10:36Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2489,6 +2489,35 @@
    "journeys": [
     "UJ-ARTIFACT-001",
     "UJ-ARTIFACT-011"
+   ]
+  },
+  {
+   "number": 4077,
+   "title": "[BUG] Pipelines: Agent node Version stays \"None\" after a pick, so Save fails and the run is refused INVALID_INPUT",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4077",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-18T09:39:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-005",
+    "UJ-PIPELINE-016"
+   ]
+  },
+  {
+   "number": 4078,
+   "title": "[BUG] Pipelines: a pipeline exported after a Save in the editor cannot be imported (max_tokens must be non-negative)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4078",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-18T09:39:40Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-PIPELINE-010"
    ]
   }
  ]

@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-1768-1770, 2009, 2446-2449, 5067-5072"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-013 — Run Python inside a pipeline and read and write state
@@ -58,4 +58,3 @@ Cases in plan: 12 · Run: 14 · Same: 0 · Differs: 2 · Blocked: 12 · Not run:
 #### J13 — Extra features in NG and notes (not defects)
 - Code panel: Language select and Debug checkbox; Aggregate, Map, Parallel, SplitOut node types in the Add node list (dev has 10 types, NG 14).
 - Code node panel has Language (Python) and Debug controls; v1 has neither (debug is set in YAML)
-- Fixtures 2026-12-18: NG `QA5-J13-*-12181131..44` saved only where the API accepted them (none with a Code node), plus the 12-15 `QA5-J13-ui` (199). Dev: 125-132, 142, 143, 151, 152, 195-198; code-debug bucket now has 8 files.

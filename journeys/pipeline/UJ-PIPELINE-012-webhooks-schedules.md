@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0869, 0872-0874, 0878-0886, 3231-3233"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-012 — Start a pipeline from an external call or on a schedule
@@ -58,6 +58,3 @@ Cases in plan: 15 · Run: 15 · Same: 10 · Differs: 3 · Blocked: 0 · Not run:
 - Schedule dialog has Presets, per-field Every/Specific/Range/Every N builder, a Time zone field and "Runs: This pipeline / A handed-off workspace thread".
 - One trigger URL per version with Rotate, Copy, Show secret URL, Revoke; custom URL carries `?token=`, GitHub/GitLab URLs end in /github, /gitlab.
 - Refused webhook calls return 401 on NG, 404 on dev (all refused, no run created).
-
-#### J12 fixtures
-NG a private project: QA5-pj12-hookX/hookY/hookG/sched-12181150 (pipelines 1159-1162, runs 12181121-12181150 left more of the same names; the schedule trigger is deleted by step 11). Dev 375: pipelines QA5-J12-R-hookX 220, hookY 221, sched 222; webhooks 11-14; the dev schedule (id 15) was deleted after its run.

@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-1331, 2016, 2030-2034"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-003 — Branch the flow with Router and Decision nodes
@@ -79,22 +79,3 @@ Control run for J3: not needed, since there was no failure to explain. A first r
 - Cosmetic: new node ids are `Router_1` / `LLM_1` in NG, `Router 1` / `LLM 1` in dev.
 - Router, Decision and LLM node cards show only name and type when the Flow opens at the default zoom in NG; dev shows the condition, route count and prompt text on the card. The text appears after zooming in. Design difference, not filed.
 - Delete-edge dialog text differs (dev shows an empty node name, NG says "delete the selected edge"). Cosmetic.
-
-#### J3 fixtures (re-run 12180108, a private project)
-`QA5-pj3-router-12180108` 873, `QA5-pj3-decision-12180108` 874, `QA5-pj3-canvas-12180108` 875 (earlier re-run attempts left more QA5-pj3-* pipelines, ids 661-825 range, and a QA5-pj3-manual-* probe pipeline). Dev: QA's own 49 / 51, plus probe pipelines.
-
-#### J3 fixtures (first round, a private project)
-| Fixture | Kind | Marker | Id |
-|---|---|---|---|
-| `QA5-pj3-router-12091625` | pipeline | `Ref: QA5-12091625-REFUND` / `-GENERAL` | 4 |
-| `QA5-pj3-decision-12091625` | pipeline | `Ref: QA5-12091625-BILLING` / `-SUPPORT` | 5 |
-
-#### J3 old-app fixtures (dev the QA's own project; created by the walk, left in place)
-| Fixture | Id |
-|---|---|
-| `QA5-pj3-router-old-12091635` / `decision-old-` | 41 / 42 |
-| `QA5-pj3-router-old2-12091644` / `decision-old2-` | 43 / 44 |
-| `QA5-pj3-router-old3-12091647` / `decision-old3-` | 45 / 46 |
-| `QA5-pj3-router-old4-12091650` / `decision-old4-` | 47 / 48 |
-
-| `QA5-pj3-old-router` / `QA5-pj3-old-decision` (QA's own, used for the final old-app comparison) | 49 / 51 |

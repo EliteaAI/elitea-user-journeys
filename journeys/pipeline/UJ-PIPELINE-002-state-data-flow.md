@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0840, 0847, 1332-1338, 2035, 2039, 2443, 2453, 3423-3426"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-002 — Pass data between steps: state variables, f-strings, State Modifier and Printer nodes
@@ -32,8 +32,7 @@ Controls: `specs/ctrl-j2-state-reset.js`, `ctrl-j2-clean-printer.js`, `ctrl-j2-f
 Env note: NG ran in the QA user's Private project (id 20); the account gets 403 on a private project. Model Claude Haiku 5.5 on both.
 **Re-run 2026-12-18** · run `12180136`, verdict KNOWN, [j5-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-005-KNOWN.webm), `evidence/j5.json` (run 15 of 15, QA lifted the cap). Spec changes: `work/J5/rerun-notes.md`. Dev walk: `old/rr5-*.png`.
 Steps now: 1 picker (D1 FIXED, D4 bound at once), probe pipeline pick + Save (D5 reproduced: "Failed to add agent ... Invalid project, application, or version identifier for application relation"), 2/4 runs of parents A/B (relation made by API as fixture; refused "requires the current execution path", #2020), 5 Swarm greyed + tooltip (D3 FIXED), 6 T2 selectable / T1 normal row (D2, owner: 6 tiers), 7 chat_history no longer flagged (D7 FIXED).
-Finish 2026-12-18 (QA: FORCE=1 for 2 more runs, then MANUAL): added step 5 partial search (4829) and steps 8-12 (4832, 4833, 0818, 0823, 0805). Run 16 `12181223` FAIL, run 17 crashed on a leave-page dialog; 4832, 4833, 0818, 0823, 0805 finished by hand (`evidence/j5-manual-*.png`). Table and Message IDs: `work/J5/table.md`, REPORT.md.
-Fixtures this run: `QA5-pj5-*-12180136` / `-12181223` / `-12181241` plus probes (NG a private project); dev unchanged (ids 55-64, 86, 90-93).
+Finish 2026-12-18 (QA: FORCE=1 for 2 more runs, then MANUAL): added step 5 partial search (4829) and steps 8-12 (4832, 4833, 0818, 0823, 0805). Run 16 `12181223` FAIL, run 17 crashed on a leave-page dialog; 4832, 4833, 0818, 0823, 0805 finished by hand (`evidence/j5-manual-*.png`). Table and Message IDs: `work/J5/table.md`, the 2026-12-18 report.
 
 | Step | Action (UI) | Old app — observed | New app — expected (observable in UI) | New evidence file |
 |---|---|---|---|---|
@@ -79,12 +78,4 @@ Fixtures this run: `QA5-pj5-*-12180136` / `-12181223` / `-12181241` plus probes 
 - TMS 2443 (subgraph state sharing) is blocked on NG by the open issue #2020 ("requires the current execution path").
 
 #### J2 re-run 2026-12-17/18
-Spec `specs/j2-state-data-flow.js` (steps 0-9 as before, steps 10-20 added: run details, clear messages, filters, subgraph, config cases, API reserved names). NG run `12180021` KNOWN ([j2-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-KNOWN.webm), `evidence/j2.json`); known D1/D2 same on dev, D3/D4 = #3543 label and Clear values, D5 = #2020. Dev walk: old/rr-j2-*.png. Table: work/J2/table.md. Fixtures NG: QA5-pj2-state-12180021 (744), QA5-J2-R-rd 746 / clear 748 / filters 752 / child 754 / parent 755 / config 759 (-12180021); dev the QA's own project: QA5-J2-R-dev-* (203-211, 231).
-
-#### J2 fixtures (NG a private project; old the QA's own project, left in place)
-| Fixture | Kind | Id |
-|---|---|---|
-| `QA5-pj2-state-12101235` (final run) | NG pipeline | 78 |
-| `QA5-pj2-state-12101240` / `clean-12101244` / `filters-12101249` / `rd-12101305` | NG controls | 79 / 80 / 82 / 85 |
-| `QA5-pj2-old-state-12101153` | old pipeline | 66 |
-| `QA5-pj2-old-clean-12101300` / `old-filters-12101320` / `filtersstr-12101330` / `filtersdef-12101335` | old controls | 67 / 69 / 70 / 71 |
+Spec `specs/j2-state-data-flow.js` (steps 0-9 as before, steps 10-20 added: run details, clear messages, filters, subgraph, config cases, API reserved names). NG run `12180021` KNOWN ([j2-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-pipeline/UJ-PIPELINE-002-KNOWN.webm), `evidence/j2.json`); known D1/D2 same on dev, D3/D4 = #3543 label and Clear values, D5 = #2020. Dev walk: old/rr-j2-*.png. Table: work/J2/table.md.

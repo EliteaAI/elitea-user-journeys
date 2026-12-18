@@ -10,8 +10,8 @@ old_status: "DIFFERS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0812, 0833, 0834, 2002, 2003, 2063, 3274-3281"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-008 — Keep versions of a pipeline, pick the default, compare the selector with Agents and Skills
@@ -58,6 +58,3 @@ Cases in plan: 14 · Run: 14 · Same: 5 · Differs: 9 · Blocked: 0 · Not run: 
 - (withdrawn by J8: delete-version dialog, now a minor difference in the J8 table, no bug)
 - After "Set as default" NG moves the default version to the top of the list
 - Version selector widths: v1 319 px for Agents, Pipelines and Skills; NG 239 / 279 / 239 px, 14 px font and 53 px rows (v1: 16 px, 58 px)
-
-#### J8 fixtures
-Re-run 12181031 fixtures (NG, left behind): pipeline QA5-pj8-versions-12181031 (id 937), agent QA5-pj8-agent-12181031 (938), skill qa5-pj8-skill-12181031 (5). Earlier: dev pipeline QA5-J8-ver-pipe (id 114, 6 versions + ver_to_delete removed), agent QA5-J8-ver-agent (117, base + v2), skill qa5-j8-ver-skill (8, base + v2; dev skill names must be lowercase). NG pipeline 160 (versions 161-165), agent 164 (base + v2), skill 1 (base + v2).

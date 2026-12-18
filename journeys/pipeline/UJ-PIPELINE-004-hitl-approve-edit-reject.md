@@ -10,8 +10,8 @@ old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-1339-1351, 1353, 1355, 1357, 1359, 1360, 1362, 1363-1367"
-written: "2026-12-09 bhargavipatel22"
-report: "reports/pipeline/2026-12-09-bhargavipatel22.md"
+written: "2026-12-18 bhargavipatel22"
+report: "reports/pipeline/2026-12-18-bhargavipatel22.md"
 ---
 
 # UJ-PIPELINE-004 — Pause for a human: HITL approve / edit / reject
@@ -75,10 +75,3 @@ Control run for J4: not needed, no failure to explain. Two earlier NG runs FAILe
 - A "Goal / Done when" strip sits above the HITL card in the chat.
 - The HITL node panel has one info (i) tooltip in NG and nine on dev (Trigger, Input, User message, Type, Approve, Edit, Edit state key, Reject). Minor, not filed.
 - Swarm Mode + HITL (TMS 1363-1367) cannot be checked on NG: the Swarm agent chat fails with the open issue #2020.
-
-#### J4 fixtures
-| Fixture | Kind | Marker | Id |
-|---|---|---|---|
-| `QA5-pj4-hitl-12091949` (NG, a private project, last run) | pipeline | `Ref: QA5-12091949-APPROVE/-EDIT/-REJECT` | 10 |
-| `QA5-pj4-hitl-12091942` (NG, a private project, failed run 1, left in place) | pipeline | — | 8 |
-| `QA5-pj4-old-hitl-12091951` (dev, the QA's own project) | pipeline | `Ref: QA5-12091951-APPROVE/-EDIT/-REJECT` | 54 |
