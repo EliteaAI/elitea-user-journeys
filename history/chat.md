@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 15:03 UTC | rerun (retest) | [UJ-CHAT-004](chat/UJ-CHAT-004.md) | control-a-running-reply | marara-h | demo.elitea.ai | ? | `12181852` | PASS with defects | Corresponds to Old app | — | [report](../reports/chat/2026-12-18-1503-marara-h-rerun.md) |
 | 2026-12-18 14:45 UTC | rerun (retest) | [UJ-CHAT-005](chat/UJ-CHAT-005.md) | ground-answer-in-files | marara-h | demo.elitea.ai | ? | `12181840` | FAIL | Corresponds to Old app | — | [report](../reports/chat/2026-12-18-1445-marara-h-rerun.md) |
 | 2026-12-17 19:52 UTC | round | [UJ-CHAT-023](chat/UJ-CHAT-023.md) | skill-in-chat-modes | marara-h | demo.elitea.ai | … | `12172332` | KNOWN | KNOWN | D44, D45 | [report](../reports/chat/2026-12-09-marara-h.md) |
 | 2026-12-17 19:51 UTC | round | [UJ-CHAT-024](chat/UJ-CHAT-024.md) | agent-in-chat-modes | marara-h | demo.elitea.ai | … | `12172329` | PASS with defects | KNOWN | D43 | [report](../reports/chat/2026-12-09-marara-h.md) |

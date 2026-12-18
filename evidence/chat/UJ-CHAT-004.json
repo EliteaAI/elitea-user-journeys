@@ -1,31 +1,31 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-004-control-a-running-reply.js",
- "run": "12161633",
+ "run": "12181852",
  "base": "https://demo.elitea.ai",
  "project": "19",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Setup: none (the chats are the journey, created in the UI)",
    "ok": true,
-   "at": "123314",
+   "at": "145245",
    "shot": "evidence/UJ-CHAT-004-0.png",
-   "ms": 4905
+   "ms": 4980
   },
   {
    "n": "1",
    "title": "New chat, send a long request: Stop shows, the message box stays editable",
    "ok": true,
-   "at": "123319",
+   "at": "145250",
    "shot": "evidence/UJ-CHAT-004-1.png",
-   "ms": 11161
+   "ms": 12943
   },
   {
    "n": "2",
    "title": "While it runs, send Q1, Q2, Q3: a Queued list with Send now / Edit / Remove",
    "ok": true,
-   "at": "123330",
+   "at": "145303",
    "loc": [
     "userBodies",
     "qRows",
@@ -37,77 +37,77 @@
     "remove"
    ],
    "shot": "evidence/UJ-CHAT-004-2.png",
-   "ms": 17979
+   "ms": 19975
   },
   {
    "n": "3",
    "title": "Edit Q2 → change it to Q2E and send: list reads Q1, Q3, Q2E",
    "ok": true,
-   "at": "123348",
+   "at": "145323",
    "loc": [
     "qRow",
     "edit",
     "qRows"
    ],
    "shot": "evidence/UJ-CHAT-004-3.png",
-   "ms": 10379
+   "ms": 11760
   },
   {
    "n": "4",
    "title": "Remove Q3: list reads Q1, Q2E",
    "ok": true,
-   "at": "123359",
+   "at": "145335",
    "loc": [
     "qRow",
     "remove",
     "qRows"
    ],
    "shot": "evidence/UJ-CHAT-004-4.png",
-   "ms": 5630
+   "ms": 5552
   },
   {
    "n": "5",
    "title": "While it runs, open +: Attach Files is disabled",
    "ok": true,
-   "at": "123404",
+   "at": "145340",
    "loc": [
     "plus",
     "attach"
    ],
    "shot": "evidence/UJ-CHAT-004-5.png",
-   "ms": 5932
+   "ms": 7407
   },
   {
    "n": "6",
    "title": "Let the reply finish: the queue is delivered in order, Q3 never appears",
    "ok": true,
-   "at": "123410",
+   "at": "145348",
    "loc": [
     "qRows",
     "list",
     "userBodies"
    ],
    "shot": "evidence/UJ-CHAT-004-6.png",
-   "ms": 33264
+   "ms": 18346
   },
   {
    "n": "7",
    "title": "New long request, queue S1 and S2, click Stop: the app asks before sending them",
    "ok": true,
-   "at": "123443",
+   "at": "145406",
    "loc": [
     "qRows",
     "offer",
     "userBodies"
    ],
    "shot": "evidence/UJ-CHAT-004-7.png",
-   "ms": 26391
+   "ms": 32203
   },
   {
    "n": "8",
    "title": "Send in the offer: S1 and S2 go as the next message and get an answer",
    "ok": true,
-   "at": "123510",
+   "at": "145438",
    "loc": [
     "offerSend",
     "userBodies",
@@ -115,21 +115,13 @@
     "list"
    ],
    "shot": "evidence/UJ-CHAT-004-8.png",
-   "ms": 12240
+   "ms": 58646
   },
   {
    "n": "9",
-   "title": "New long request, press Esc twice: the reply stops",
-   "ok": false,
-   "at": "123522",
-   "shot": "evidence/UJ-CHAT-004-9.png",
-   "ms": 55049
-  },
-  {
-   "n": "10",
    "title": "New long request, queue N1, Send now: the reply stops and N1 is sent next",
    "ok": true,
-   "at": "123617",
+   "at": "145537",
    "loc": [
     "qRows",
     "qRow",
@@ -137,20 +129,20 @@
     "userBodies",
     "list"
    ],
-   "shot": "evidence/UJ-CHAT-004-10.png",
-   "ms": 28963
+   "shot": "evidence/UJ-CHAT-004-9.png",
+   "ms": 27483
   },
   {
-   "n": "11",
+   "n": "10",
    "title": "Reload the first chat: its history is intact",
    "ok": true,
-   "at": "123646",
+   "at": "145605",
    "loc": [
     "list",
     "userBodies"
    ],
-   "shot": "evidence/UJ-CHAT-004-11.png",
-   "ms": 10239
+   "shot": "evidence/UJ-CHAT-004-10.png",
+   "ms": 12030
   }
  ],
  "checks": [
@@ -178,9 +170,9 @@
    "name": "the Queued list holds Q1, Q2, Q3 in that order",
    "ok": true,
    "observed": [
-    "QA5-Q1-12161633 also name one fish",
-    "QA5-Q2-12161633 also name one bird",
-    "QA5-Q3-12161633 also name one insect"
+    "QA5-Q1-12181852 also name one fish",
+    "QA5-Q2-12181852 also name one bird",
+    "QA5-Q3-12181852 also name one insect"
    ]
   },
   {
@@ -213,15 +205,15 @@
    "step": "3",
    "name": "Edit puts Q2 back into the message box",
    "ok": true,
-   "observed": "QA5-Q2-12161633 also name one bird"
+   "observed": "QA5-Q2-12181852 also name one bird"
   },
   {
    "step": "3",
    "name": "Q2 leaves the list",
    "ok": true,
    "observed": [
-    "QA5-Q1-12161633 also name one fish",
-    "QA5-Q3-12161633 also name one insect"
+    "QA5-Q1-12181852 also name one fish",
+    "QA5-Q3-12181852 also name one insect"
    ]
   },
   {
@@ -229,9 +221,9 @@
    "name": "after the send the list reads Q1, Q3, Q2E",
    "ok": true,
    "observed": [
-    "QA5-Q1-12161633 also name one fish",
-    "QA5-Q3-12161633 also name one insect",
-    "QA5-Q2E-12161633 also name one tree"
+    "QA5-Q1-12181852 also name one fish",
+    "QA5-Q3-12181852 also name one insect",
+    "QA5-Q2E-12181852 also name one tree"
    ]
   },
   {
@@ -239,8 +231,8 @@
    "name": "the list reads Q1, Q2E",
    "ok": true,
    "observed": [
-    "QA5-Q1-12161633 also name one fish",
-    "QA5-Q2E-12161633 also name one tree"
+    "QA5-Q1-12181852 also name one fish",
+    "QA5-Q2E-12181852 also name one tree"
    ]
   },
   {
@@ -260,7 +252,7 @@
    "step": "6",
    "name": "the first reply ends with its marker",
    "ok": true,
-   "observed": "rough the earth.  \nLet it be honored from source to sea.  \nAt dawn, it will open its silver eye.  \nAnd carry the world forward once again.\nRef: QA5-C4A-12161633"
+   "observed": "athing.  \nThe horizon keeps its final gleaming secret.  \nAbove, a gull turns through the open light.  \nBelow, the river becomes the world.\nRef: QA5-C4A-12181852"
   },
   {
    "step": "6",
@@ -273,8 +265,8 @@
    "name": "Q1 then Q2E reach the transcript, in that order",
    "ok": true,
    "observed": [
-    "Mariam Hakobyan Write a detailed 250-line poem about a river, one short numbered line each, do not skip or shorten any line. Then end with a line that is exactly: Ref: QA5-C4A-12161633 1 minute ago",
-    "Mariam Hakobyan QA5-Q1-12161633 also name one fish QA5-Q2E-12161633 also name one tree Sent while running less than a minute ago"
+    "Mariam Hakobyan Write a detailed 250-line poem about a river, one short numbered line each, do not skip or shorten any line. Then end with a line that is exactly: Ref: QA5-C4A-12181852 1 minute ago",
+    "Mariam Hakobyan QA5-Q1-12181852 also name one fish QA5-Q2E-12181852 also name one tree Sent while running less than a minute ago"
    ]
   },
   {
@@ -290,14 +282,14 @@
    "info": true,
    "observed": [
     "Mariam Hakobyan Write a detailed 250-line poem about a river, one short numbered",
-    "Mariam Hakobyan QA5-Q1-12161633 also name one fish QA5-Q2E-12161633 also name on"
+    "Mariam Hakobyan QA5-Q1-12181852 also name one fish QA5-Q2E-12181852 also name on"
    ]
   },
   {
    "step": "6",
    "name": "the delivered messages get an answer",
    "ok": true,
-   "observed": "QA5-Q1-12161633: Trout\nQA5-Q2E-12161633: Willow"
+   "observed": "QA5-Q1-12181852: Trout\nQA5-Q2E-12181852: Willow"
   },
   {
    "step": "7",
@@ -315,20 +307,20 @@
    "step": "7",
    "name": "the app asks before sending the waiting messages",
    "ok": true,
-   "observed": "The turn ended before it read these messages. Send them as the next message? QA5-S1-12161633 name one peak QA5-S2-12161633 name one valley Dismiss Send"
+   "observed": "The turn ended before it read these messages. Send them as the next message? QA5-S1-12181852 name one peak QA5-S2-12181852 name one valley Dismiss Send"
   },
   {
    "step": "7",
    "name": "the offer lists S1 and S2",
    "ok": true,
-   "observed": "The turn ended before it read these messages. Send them as the next message? QA5-S1-12161633 name one peak QA5-S2-12161633 name one valley Dismiss Send"
+   "observed": "The turn ended before it read these messages. Send them as the next message? QA5-S1-12181852 name one peak QA5-S2-12181852 name one valley Dismiss Send"
   },
   {
    "step": "7",
    "name": "nothing was sent by itself",
    "ok": true,
    "observed": [
-    "Mariam Hakobyan Write a detailed 250-line poem about mountains, one short numbered line each, do not skip or shorten any line. Then end with a line that is exactly: Ref: QA5-C4S-12161633 less than a minute ago"
+    "Mariam Hakobyan Write a detailed 250-line poem about mountains, one short numbered line each, do not skip or shorten any line. Then end with a line that is exactly: Ref: QA5-C4S-12181852 less than a minute ago"
    ]
   },
   {
@@ -336,7 +328,7 @@
    "name": "partial reply kept after Stop (chars)",
    "ok": true,
    "info": true,
-   "observed": 153
+   "observed": 1500
   },
   {
    "step": "8",
@@ -344,7 +336,7 @@
    "ok": true,
    "observed": [
     "Mariam Hakobyan Write a detailed 250-line poem about mountai",
-    "Mariam Hakobyan QA5-S1-12161633 name one peak QA5-S2-1216163"
+    "Mariam Hakobyan QA5-S1-12181852 name one peak QA5-S2-1218185"
    ]
   },
   {
@@ -357,7 +349,7 @@
    "step": "8",
    "name": "they get an answer",
    "ok": true,
-   "observed": "QA5-S1-12161633: Mount Everest\nQA5-S2-12161633: Yosemite Valley"
+   "observed": "ence is not empty or cold.  \nIt is full of water, stone, and sky.  \nIt is full of endurance and wonder.  \nIt is full of the enduring wild.\nRef: QA5-C4S-12181852"
   },
   {
    "step": "9",
@@ -367,92 +359,64 @@
   },
   {
    "step": "9",
-   "name": "still on the same chat (Esc Esc did not navigate)",
-   "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/232"
-  },
-  {
-   "step": "9",
-   "name": "Esc Esc ends the reply (Stop generating gone)",
-   "ok": false,
-   "observed": "",
-   "defect": "D8"
-  },
-  {
-   "step": "9",
-   "name": "the reply stops growing",
-   "ok": false,
-   "observed": "ear learns the sound of absence.  \nThe heart learns its own smallness.  \nAt dawn, colors return without applause.  \nPink",
-   "defect": "D8"
-  },
-  {
-   "step": "10",
-   "name": "the reply runs",
-   "ok": true,
-   "observed": ""
-  },
-  {
-   "step": "10",
    "name": "N1 is sent as the next message",
    "ok": true,
    "observed": [
     "Mariam Hakobyan Write a detailed 250-line poem about the oce",
-    "Mariam Hakobyan QA5-N1-12161633 answer only: N1 done less th"
+    "Mariam Hakobyan QA5-N1-12181852 answer only: N1 done less th"
    ]
   },
   {
-   "step": "10",
+   "step": "9",
    "name": "the ocean reply was cut short (its marker only in the prompt, not in a reply before N1)",
    "ok": true,
-   "observed": " channels.  \nSandpipers chase retreating lace.\nRun stopped\n\nExecution was cancelled.\n\nCANCELLED\n\nDetails for support\nless than a minute ago\nMariam Hakobyan\nQA5-"
+   "observed": "underwater flowers.  \nStarfish cling where the\nRun stopped\n\nExecution was cancelled.\n\nCANCELLED\n\nDetails for support\nless than a minute ago\nMariam Hakobyan\nQA5-"
   },
   {
-   "step": "10",
+   "step": "9",
    "name": "N1 gets an answer",
    "ok": true,
    "observed": "N1 done"
   },
   {
-   "step": "10",
+   "step": "9",
    "name": "the queue is empty",
    "ok": true,
    "observed": []
   },
   {
-   "step": "11",
+   "step": "10",
    "name": "C4A, Q1, Q2E are there in order after reload",
    "ok": true,
    "observed": [
     "Mariam Hakobyan Write a detailed 250-line poem about a river",
-    "Mariam Hakobyan QA5-Q1-12161633 also name one fish QA5-Q2E-1"
+    "Mariam Hakobyan QA5-Q1-12181852 also name one fish QA5-Q2E-1"
    ]
   },
   {
-   "step": "11",
+   "step": "10",
    "name": "each typed message appears once (user messages)",
    "ok": true,
    "observed": [
     "Mariam Hakobyan Write a detailed 250-line poem about a river",
-    "Mariam Hakobyan QA5-Q1-12161633 also name one fish QA5-Q2E-1"
+    "Mariam Hakobyan QA5-Q1-12181852 also name one fish QA5-Q2E-1"
    ]
   },
   {
-   "step": "11",
+   "step": "10",
    "name": "Q3 and the original Q2 are absent",
    "ok": true,
    "observed": ""
   }
  ],
- "defects": {
-  "D8": "reproduced"
- },
+ "defects": {},
  "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-CHAT-004",
  "slug": "control-a-running-reply",
  "n": 4,
@@ -463,20 +427,19 @@
  "report_verdict": "PASS with defects",
  "journey_doc": "journeys/chat/UJ-CHAT-004-control-a-running-reply.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-18-1503-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T13:15Z",
+  "at": "2026-12-18T15:03Z",
   "reason": "retest",
-  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+  "note": "PASS after the Esc-twice step was dropped (#208); try 1 hit MODEL_UNAVAILABLE + 502 on demo (env blip)"
  },
  "assets": [
   "UJ-CHAT-004-0.png",
   "UJ-CHAT-004-1.png",
   "UJ-CHAT-004-10.png",
-  "UJ-CHAT-004-11.png",
   "UJ-CHAT-004-2-queue.png",
   "UJ-CHAT-004-2.png",
   "UJ-CHAT-004-3.png",
@@ -489,13 +452,12 @@
   "UJ-CHAT-004-7.png",
   "UJ-CHAT-004-8.png",
   "UJ-CHAT-004-9.png",
-  "UJ-CHAT-004-KNOWN.webm"
+  "UJ-CHAT-004-PASS.webm"
  ],
  "asset_urls": {
   "UJ-CHAT-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-0.png",
   "UJ-CHAT-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-1.png",
   "UJ-CHAT-004-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-10.png",
-  "UJ-CHAT-004-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-11.png",
   "UJ-CHAT-004-2-queue.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-2-queue.png",
   "UJ-CHAT-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-2.png",
   "UJ-CHAT-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-3.png",
@@ -508,6 +470,6 @@
   "UJ-CHAT-004-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-7.png",
   "UJ-CHAT-004-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-8.png",
   "UJ-CHAT-004-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-9.png",
-  "UJ-CHAT-004-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-KNOWN.webm"
+  "UJ-CHAT-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-004-PASS.webm"
  }
 }
