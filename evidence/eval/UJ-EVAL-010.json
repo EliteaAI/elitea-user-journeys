@@ -1,0 +1,403 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-010-cost-split.js",
+ "run": "12182022",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): toolkit, sub-agent with getUser, lead agent with getPost + the sub-agent, dataset with 2 cases, AI judge",
+   "ok": true,
+   "at": "172248",
+   "shot": "evidence/j10-0.png",
+   "ms": 6424
+  },
+  {
+   "n": "1",
+   "title": "Before the run: the run form shows an estimated cost and tokens per run (old: \"Estimated $0.0955 · Range $0.0934–$0.0968\")",
+   "ok": false,
+   "at": "172255",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "formSelect",
+    "option",
+    "runDim"
+   ],
+   "shot": "evidence/j10-1.png",
+   "ms": 13759
+  },
+  {
+   "n": "2",
+   "title": "Before the run: the remaining project budget is shown next to the estimate (old: \"Remaining project budget: $298.62\")",
+   "ok": false,
+   "at": "172308",
+   "loc": [
+    "form",
+    "limitsToggle",
+    "suitesPanel"
+   ],
+   "shot": "evidence/j10-2.png",
+   "ms": 6650
+  },
+  {
+   "n": "3",
+   "title": "Run evaluation (Agent run): the run finishes and both cases are scored",
+   "ok": true,
+   "at": "172315",
+   "loc": [
+    "runRows",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j10-3.png",
+   "ms": 50347
+  },
+  {
+   "n": "4",
+   "title": "Consumption card: separate Agent and Judge rows, each with tokens and cost (old: Role · Input · Output · Total · Cost)",
+   "ok": true,
+   "at": "172405",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "consumption",
+    "cardPaper",
+    "consAgent",
+    "consJudge"
+   ],
+   "shot": "evidence/j10-4.png",
+   "ms": 7367
+  },
+  {
+   "n": "5",
+   "title": "The rows add up: Agent + Judge = Total",
+   "ok": true,
+   "at": "172413",
+   "loc": [
+    "consAgent",
+    "consJudge",
+    "consTotal"
+   ],
+   "shot": "evidence/j10-5.png",
+   "ms": 3410
+  },
+  {
+   "n": "6",
+   "title": "Per case: each case shows its own Agent and Judge usage, and the cases add up to the card (old: case → Trajectory → \"Usage by role\")",
+   "ok": false,
+   "at": "172416",
+   "loc": [
+    "traj",
+    "caseSummary",
+    "caseRow",
+    "cardPaper"
+   ],
+   "shot": "evidence/j10-6.png",
+   "ms": 5244
+  },
+  {
+   "n": "7",
+   "title": "Sub-agent spend is counted under Agent: the case names the sub-agent with its own tokens inside the Agent figure (old: BY AGENT Agent under test 17,419 + CNS3aPostFinder 8,389 + CNS3bDocsScout 3,820 = Agent 29,628)",
+   "ok": false,
+   "at": "172421",
+   "loc": [
+    "steps",
+    "cardPaper",
+    "caseRow"
+   ],
+   "shot": "evidence/j10-7.png",
+   "ms": 4944
+  },
+  {
+   "n": "8",
+   "title": "The cost side: Agent and Judge each show a cost, Judge cost > 0 (old: Agent $0.0587 · Judge $0.0249)",
+   "ok": false,
+   "at": "172426",
+   "loc": [
+    "consAgent",
+    "consJudge",
+    "consumption"
+   ],
+   "shot": "evidence/j10-8.png",
+   "ms": 4966
+  },
+  {
+   "n": "9",
+   "title": "After the run: the remaining project budget went down by about the run's cost (old: $298.62 → $298.52 → $298.43)",
+   "ok": false,
+   "at": "172431",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "formSelect",
+    "option",
+    "runDim"
+   ],
+   "shot": "evidence/j10-9.png",
+   "ms": 13733
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "delegation grant approved",
+   "ok": true,
+   "info": true,
+   "observed": "5: HTTP 200 approved"
+  },
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": "63,64"
+  },
+  {
+   "step": "1",
+   "name": "run form text",
+   "ok": true,
+   "info": true,
+   "observed": "Dataset qa5-evl10-12182022 Dataset Run limits Run limits How a case runs Agent run How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl1-correct-12181518 qa5-evl1-french-12181518 qa5-evl1-marker-12181518 qa5-evl2-correct-12181538 qa5-evl3-capital-12181555 qa5-evl3-capital-12181559 qa5-evl4-human-12181618 qa5-evl4-human-12181621 qa5-evl4-human-12181626 qa5-evl4-judge-12181618 qa5-evl4-judge-12181621 qa5-evl4-judge-12181626 qa5-evl5-judge-12181715 qa5-evl5-judge-12181718 qa5-evl6-judge-12181740 qa5-evl6-judge-12181743 qa5-evl7-judge-1218"
+  },
+  {
+   "step": "1",
+   "name": "the start form (dataset + dimension chosen) shows an estimate of the run's cost and tokens",
+   "ok": false,
+   "observed": "Dataset qa5-evl10-12182022 Dataset Run limits Run limits How a case runs Agent run How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl1-correct-12181518 qa5-evl1-french-12181518 qa5-evl1-marker-12181518 qa5-evl2-correct-12181538 qa5-evl3-ca",
+   "defect": "P11"
+  },
+  {
+   "step": "2",
+   "name": "saved limits panel text",
+   "ok": true,
+   "info": true,
+   "observed": "Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plus completion tokens; costs are estimates from the price list. Saved limits Saved limits Name Name How a case runs One model call (instructions and model only) How a case runs Tokens per case Tokens per case Empty means no limit. Cost per case (USD) Cost per case (USD) Empty means no limit. Tokens per run Tokens per run Empty means no limi"
+  },
+  {
+   "step": "2",
+   "name": "the run form or the run limits show the remaining project budget",
+   "ok": false,
+   "observed": "form: Dataset qa5-evl10-12182022 Dataset Run limits Run limits How a case runs Agent run How a case runs Score against input AI output AI output format AI output huma · limits: Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plu",
+   "defect": "P11"
+  },
+  {
+   "step": "3",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished 2 of 2 case(s) Score 100 Scorecard"
+  },
+  {
+   "step": "3",
+   "name": "the run finished with 2 of 2 case(s)",
+   "ok": true,
+   "observed": "finished 2 of 2 case(s) Score 100 Scorecard"
+  },
+  {
+   "step": "4",
+   "name": "Consumption card",
+   "ok": true,
+   "info": true,
+   "observed": "Consumption Agent 13,526 tokens not priced 10 call(s) Judge 611 tokens not priced 2 call(s) Total 14,137 tokens not priced 12 call(s) Money is an estimate at the catalogue rate."
+  },
+  {
+   "step": "4",
+   "name": "the card has an Agent row and a Judge row, each with a token figure",
+   "ok": true,
+   "observed": "Agent 13,526 tokens not priced 10 call(s) | Judge 611 tokens not priced 2 call(s)"
+  },
+  {
+   "step": "5",
+   "name": "Agent / Judge / Total tokens",
+   "ok": true,
+   "info": true,
+   "observed": "13526 + 611 = 14137 vs Total 14137"
+  },
+  {
+   "step": "5",
+   "name": "old: no combined row (SMOKE-CNS-01 step 3 \"no combined total\"); NG adds a Total row",
+   "ok": true,
+   "info": true,
+   "observed": "NG Total row shown: true"
+  },
+  {
+   "step": "5",
+   "name": "Agent tokens + Judge tokens equals the Total row",
+   "ok": true,
+   "observed": "13526 + 611 vs 14137"
+  },
+  {
+   "step": "6",
+   "name": "case row",
+   "ok": true,
+   "info": true,
+   "observed": "Who wrote JSONPlaceholder post 3? 3 distinct tool(s), 0 redundant, 0 guardrail event(s) 8 step(s), 3 tool call(s), 0 error(s), 0 retry(ies) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getPost (228 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa sit aut\", \"body\": \"et iusto sed quo iure\\nvoluptatem occaecati omnis eligendi aut ad\\nvoluptatem doloribus vel accusantium quis pariatur\\nmolestiae porro eius odio et labore et velit aut\" } model_call global.openai.gpt-5.6-terra (0 ms) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getUser ("
+  },
+  {
+   "step": "6",
+   "name": "the case shows an Agent usage row and a Judge usage row (tokens)",
+   "ok": false,
+   "observed": "Who wrote JSONPlaceholder post 3? 3 distinct tool(s), 0 redundant, 0 guardrail event(s) 8 step(s), 3 tool call(s), 0 error(s), 0 retry(ies) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getPost (228 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa s",
+   "defect": "P29"
+  },
+  {
+   "step": "7",
+   "name": "case steps",
+   "ok": true,
+   "info": true,
+   "observed": "model_call global.openai.gpt-5.6-terra (0 ms) tool_call getPost (228 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa sit aut\", \"body\": \"et iusto sed quo iure\\nvoluptatem occaecati omnis eligendi aut ad\\nvoluptatem doloribus vel accusantium quis pariatur\\nmolestiae porro eius odio et labore et velit aut\" } model_call global.openai.gpt-5.6-terra (0 ms) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getUser (170 ms) { \"id\": 1, \"name\": \"Leanne Graham\", \"username\": \"Bret\", \"email\": \"Sincere@april.biz\", \"address\": { \"street\": \"Kulas Light\", \"suite\": \"Apt. 556\", \"city\": \"Gwenborough\", \"zipcode\": \"92998-3874\", \"geo\": { \"lat\": \"-37.3159\", \"lng\": \"81."
+  },
+  {
+   "step": "7",
+   "name": "the lead delegated to the sub-agent in this case (trajectory shows the call)",
+   "ok": true,
+   "info": true,
+   "observed": "yes"
+  },
+  {
+   "step": "7",
+   "name": "the sub-agent is not a role of its own and not under Judge on the Consumption card",
+   "ok": true,
+   "observed": "Consumption Agent 13,526 tokens not priced 10 call(s) Judge 611 tokens not priced 2 call(s) Total 14,137 tokens not priced 12 call(s) Money is an estimate at the catalogue rate."
+  },
+  {
+   "step": "7",
+   "name": "a per-agent split names the sub-agent with its tokens, summing to the case's Agent figure",
+   "ok": false,
+   "observed": "delegated true; per-agent split false",
+   "defect": "P29"
+  },
+  {
+   "step": "8",
+   "name": "both rows carry a dollar cost (not \"not priced\")",
+   "ok": false,
+   "observed": "Agent 13,526 tokens not priced 10 call(s) | Judge 611 tokens not priced 2 call(s)",
+   "defect": "P10"
+  },
+  {
+   "step": "9",
+   "name": "the run form shows a remaining project budget lower than before the run",
+   "ok": false,
+   "observed": "Dataset qa5-evl10-12182022 Dataset Run limits Run limits How a case runs Agent run How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl1-correct-12181518 qa5-evl1-french-12181518 qa5-evl1-marker-12181518 qa5-evl2-correct-12181538 qa5-evl3-ca",
+   "defect": "P11"
+  }
+ ],
+ "defects": {
+  "P11": "reproduced",
+  "P29": "reproduced",
+  "P10": "reproduced"
+ },
+ "fixtures": {
+  "qa5-evl10-jsonph-12182022": {
+   "kind": "toolkit",
+   "id": "24",
+   "versions": []
+  },
+  "QA5-evl10-sub-12182022": {
+   "kind": "agent",
+   "id": "68",
+   "versions": [
+    {
+     "name": "base",
+     "id": "77"
+    }
+   ]
+  },
+  "QA5-evl10-lead-12182022": {
+   "kind": "agent",
+   "id": "69",
+   "versions": [
+    {
+     "name": "base",
+     "id": "78"
+    }
+   ]
+  },
+  "qa5-evl10-12182022": {
+   "kind": "dataset",
+   "id": "26",
+   "versions": []
+  },
+  "qa5-evl10-judge-12182022": {
+   "kind": "dimension",
+   "id": "35",
+   "versions": []
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "50"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-010",
+ "slug": "cost-split",
+ "n": 10,
+ "title": "See what the run cost and who spent it",
+ "priority": "2",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-010-cost-split.md",
+ "assets": [
+  "UJ-EVAL-010-0.png",
+  "UJ-EVAL-010-1-form.png",
+  "UJ-EVAL-010-1.png",
+  "UJ-EVAL-010-2-limits.png",
+  "UJ-EVAL-010-2.png",
+  "UJ-EVAL-010-3-done.png",
+  "UJ-EVAL-010-3.png",
+  "UJ-EVAL-010-4-consumption.png",
+  "UJ-EVAL-010-4.png",
+  "UJ-EVAL-010-5.png",
+  "UJ-EVAL-010-6-case.png",
+  "UJ-EVAL-010-6.png",
+  "UJ-EVAL-010-7-subagent.png",
+  "UJ-EVAL-010-7.png",
+  "UJ-EVAL-010-8-cost.png",
+  "UJ-EVAL-010-8.png",
+  "UJ-EVAL-010-9-after.png",
+  "UJ-EVAL-010-9.png",
+  "UJ-EVAL-010-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-0.png",
+  "UJ-EVAL-010-1-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-1-form.png",
+  "UJ-EVAL-010-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-1.png",
+  "UJ-EVAL-010-2-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-2-limits.png",
+  "UJ-EVAL-010-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-2.png",
+  "UJ-EVAL-010-3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-3-done.png",
+  "UJ-EVAL-010-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-3.png",
+  "UJ-EVAL-010-4-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-4-consumption.png",
+  "UJ-EVAL-010-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-4.png",
+  "UJ-EVAL-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-5.png",
+  "UJ-EVAL-010-6-case.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-6-case.png",
+  "UJ-EVAL-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-6.png",
+  "UJ-EVAL-010-7-subagent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-7-subagent.png",
+  "UJ-EVAL-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-7.png",
+  "UJ-EVAL-010-8-cost.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-8-cost.png",
+  "UJ-EVAL-010-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-8.png",
+  "UJ-EVAL-010-9-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-9-after.png",
+  "UJ-EVAL-010-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-9.png",
+  "UJ-EVAL-010-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-010-KNOWN.webm"
+ }
+}

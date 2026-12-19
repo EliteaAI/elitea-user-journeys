@@ -1,0 +1,618 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-013-release-gate.js",
+ "run": "12182309",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent v1 / v2 (regressed) / v3 (fixed), dataset with 2 cases, 2 AI dimensions (weight 1)",
+   "ok": true,
+   "at": "200916",
+   "shot": "evidence/j13-0.png",
+   "ms": 9049
+  },
+  {
+   "n": "1",
+   "title": "v1 → Runs: run the dataset on both dimensions: finished, 2 of 2 cases, Score 100",
+   "ok": true,
+   "at": "200925",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j13-1.png",
+   "ms": 35058
+  },
+  {
+   "n": "2",
+   "title": "v2 (regressed) → the same dataset and dimensions: finished, 2 of 2 cases, Score 50",
+   "ok": true,
+   "at": "201000",
+   "loc": [
+    "versionTrigger",
+    "versionItem",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRow",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start"
+   ],
+   "shot": "evidence/j13-2.png",
+   "ms": 33741
+  },
+  {
+   "n": "3",
+   "title": "v2 scorecard: compared with the v1 run, the drop is shown per dimension",
+   "ok": true,
+   "at": "201034",
+   "loc": [
+    "runOpen",
+    "card",
+    "cmp",
+    "cmpHeadline",
+    "cmpDim"
+   ],
+   "shot": "evidence/j13-3.png",
+   "ms": 11510
+  },
+  {
+   "n": "4",
+   "title": "Verdict for v2: Passed / Warning / Failed (old Monitoring: Warning · 1 target(s) missed)",
+   "ok": false,
+   "at": "201045",
+   "loc": [
+    "card",
+    "runRow"
+   ],
+   "shot": "evidence/j13-4.png",
+   "ms": 4382
+  },
+  {
+   "n": "5",
+   "title": "Publish v1 (low risk tier): ⋮ → Publish → wizard → Validation → Publish: \"published to the Catalog\"",
+   "ok": true,
+   "at": "201049",
+   "loc": [
+    "versionTrigger",
+    "lifecycle",
+    "publishItem",
+    "wiz",
+    "wizNext",
+    "notice"
+   ],
+   "shot": "evidence/j13-5.png",
+   "ms": 51683
+  },
+  {
+   "n": "6",
+   "title": "Governance → Registry: raise the risk tier to Medium → Save",
+   "ok": true,
+   "at": "201141",
+   "loc": [
+    "lifecycle",
+    "governanceItem",
+    "gov",
+    "govRegistry",
+    "tierSelect",
+    "option",
+    "registrySave",
+    "govPaper",
+    "govClose"
+   ],
+   "shot": "evidence/j13-6.png",
+   "ms": 46672
+  },
+  {
+   "n": "7",
+   "title": "Datasets → the dataset → Release gate: on, regression suite, english \"Score at least\" 70, correct \"Drop at most\" 10 → Save",
+   "ok": true,
+   "at": "201228",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow",
+    "gate",
+    "gateToggle",
+    "gateRegression",
+    "gateAdd",
+    "critDim",
+    "option",
+    "critValue",
+    "critKind",
+    "gateProblem",
+    "gateSave",
+    "viewRuns",
+    "crit"
+   ],
+   "shot": "evidence/j13-7.png",
+   "ms": 97378
+  },
+  {
+   "n": "8",
+   "title": "v2 → ⋮ → Publish opens \"Request publish\" (Medium tier) → Submit for approval: the request is submitted",
+   "ok": true,
+   "at": "201405",
+   "loc": [
+    "versionTrigger",
+    "versionItem",
+    "lifecycle",
+    "publishItem",
+    "req",
+    "reqSummary",
+    "reqSubmit",
+    "reqOutcome",
+    "reqError"
+   ],
+   "shot": "evidence/j13-8.png",
+   "ms": 53751
+  },
+  {
+   "n": "9",
+   "title": "Governance → Change requests → v2: the release gate Failed, naming the score drop and the regressed cases",
+   "ok": true,
+   "at": "201459",
+   "loc": [
+    "lifecycle",
+    "governanceItem",
+    "gov",
+    "govChanges",
+    "crOpen",
+    "crDetail",
+    "crGate",
+    "crGateState",
+    "crFailures",
+    "crRegressions"
+   ],
+   "shot": "evidence/j13-9.png",
+   "ms": 17641
+  },
+  {
+   "n": "10",
+   "title": "The v2 publish is blocked: the request stays Submitted, v2 is not published",
+   "ok": true,
+   "at": "201517",
+   "loc": [
+    "crDetail",
+    "crApprove",
+    "crError",
+    "crGateState",
+    "crWithdraw",
+    "crOutcome",
+    "govClose",
+    "gov"
+   ],
+   "shot": "evidence/j13-10.png",
+   "ms": 10691
+  },
+  {
+   "n": "11",
+   "title": "v3 (fixed) → Request publish → the gate Passed; the request waits for 1 approval",
+   "ok": true,
+   "at": "201527",
+   "loc": [
+    "versionTrigger",
+    "versionItem",
+    "lifecycle",
+    "publishItem",
+    "req",
+    "reqSummary",
+    "reqSubmit",
+    "reqOutcome",
+    "reqError",
+    "governanceItem",
+    "gov",
+    "govChanges",
+    "crOpen",
+    "crDetail",
+    "crGate",
+    "crGateState",
+    "crFailures"
+   ],
+   "shot": "evidence/j13-11.png",
+   "ms": 96530
+  },
+  {
+   "n": "12",
+   "title": "Cleanup: withdraw the v3 request, set the tier back to Low",
+   "ok": true,
+   "at": "201704",
+   "loc": [
+    "crWithdraw",
+    "crOutcome",
+    "govClose",
+    "gov",
+    "lifecycle",
+    "governanceItem",
+    "govRegistry",
+    "tierSelect",
+    "option",
+    "registrySave",
+    "govPaper"
+   ],
+   "shot": "evidence/j13-12.png",
+   "ms": 49314
+  },
+  {
+   "n": "13",
+   "title": "Cleanup: unpublish v1 from the Catalog",
+   "ok": true,
+   "at": "201753",
+   "loc": [
+    "versionTrigger",
+    "versionItem",
+    "lifecycle",
+    "unpublishItem",
+    "unpublishConfirm",
+    "notice",
+    "lcError"
+   ],
+   "shot": "evidence/j13-13.png",
+   "ms": 78272
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the editor runs v1",
+   "ok": true,
+   "observed": "v1 – 18.12.2026"
+  },
+  {
+   "step": "1",
+   "name": "the v1 run finished with 2 of 2 cases and Score 100",
+   "ok": true,
+   "observed": "finished\n2 of 2 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "2",
+   "name": "the editor runs v2",
+   "ok": true,
+   "observed": "v2 – 18.12.2026"
+  },
+  {
+   "step": "2",
+   "name": "the v2 run finished with 2 of 2 cases and Score 50 (wrong capital)",
+   "ok": true,
+   "observed": "finished\n2 of 2 case(s)\nScore 50\nScorecard"
+  },
+  {
+   "step": "3",
+   "name": "comparison",
+   "ok": true,
+   "info": true,
+   "observed": "Compared with the previous run Against run 67 (one call per case, version 88, 2026-12-18) Overall score -50.0 Latency p50 +172 ms Cost per case n/a qa5-evl13-correct-12182309: -100.0 qa5-evl13-english-12182309: 0.0"
+  },
+  {
+   "step": "3",
+   "name": "the comparison is against the v1 run (old: \"vs Run #188, the previous scored run\")",
+   "ok": true,
+   "observed": "Compared with the previous run Against run 67 (one call per case, version 88, 2026-12-18) Overall score -50.0 Latency p50 +172 ms Cost per case n/a qa5-evl13-correct-12182309: -100.0 qa5-evl13-english"
+  },
+  {
+   "step": "3",
+   "name": "Overall score reads -50 (old Results History \"-50\")",
+   "ok": true,
+   "observed": "Overall score -50.0"
+  },
+  {
+   "step": "3",
+   "name": "the correct dimension reads -100, the english dimension 0 (regression per dimension)",
+   "ok": true,
+   "observed": "-100.0 | 0.0"
+  },
+  {
+   "step": "4",
+   "name": "the v2 run (or the agent) shows a Passed / Warning / Failed verdict with its reason",
+   "ok": false,
+   "observed": "finished 2 of 2 case(s) Score 50 Scorecard || Scorecard 2 of 2 case(s)Overall 50 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used. Consumption Agent 137 tokens not priced 2 call(s) Judge 928 tokens not priced 4 call(s) Total 1,065 tokens not priced 6 call(s) Money is an estimate at the cat",
+   "defect": "P14"
+  },
+  {
+   "step": "5",
+   "name": "validation",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version Preparation Validation Publishing WARNValidation WARN for version 88 Warnings agent: QA5-evl13-gate-12182309 (v1)no conversation starters — users won't know how to begin Recommendations consider a semantic version like 1.0.0 instead of 'qa5-evl13-v1-12182309' Cancel Publish"
+  },
+  {
+   "step": "5",
+   "name": "v1 is published (notice \"This version is published…\")",
+   "ok": true,
+   "observed": "This version is published to the Catalog."
+  },
+  {
+   "step": "6",
+   "name": "the registry shows risk tier Medium, saved without error",
+   "ok": true,
+   "observed": "Medium "
+  },
+  {
+   "step": "7",
+   "name": "the criteria fields read \"Min score (0-100)\" and \"Max drop (points)\"",
+   "ok": true,
+   "observed": "Release gate Release gate suite Regression suite Dimension qa5-evl13-english-12182309 Dimension Rule Score at least Rule Min score (0-100) Min score (0-100) Dimension qa5-evl13-correct-12182309 Dimension Rule Drop at most Rule Max drop (points) Max drop (points) Add criterion (2 of 5) Re-evaluate ev"
+  },
+  {
+   "step": "7",
+   "name": "no form problem is shown, Save is enabled",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "7",
+   "name": "the gate is saved and reads back: on, regression, 2 criteria (70 / 10)",
+   "ok": true,
+   "observed": " | Dimension qa5-evl13-english-12182309 Dimension Rule Score at least Rule Min score (0-100) Min score (0-100) | Dimension qa5-evl13-correct-12182309 Dimension Rule Drop at most Rule Max drop (points) Max drop (points) | 70,10"
+  },
+  {
+   "step": "8",
+   "name": "request outcome",
+   "ok": true,
+   "info": true,
+   "observed": "Change request #75 is Submitted. It needs 1 approval(s) before the version is published. Follow it, and the release gate, under ⋮ › Governance › Change requests."
+  },
+  {
+   "step": "8",
+   "name": "the request is submitted and needs 1 approval (nothing is published yet)",
+   "ok": true,
+   "observed": "Change request #75 is Submitted. It needs 1 approval(s) before the version is published. Follow it, and the release gate, under ⋮ › Governance › Change requests."
+  },
+  {
+   "step": "9",
+   "name": "gate failures",
+   "ok": true,
+   "info": true,
+   "observed": "dimension 43 scored 0.00, more than 10.00 points below the current release's 100.00 2 case(s) passed on the current release and fail on the candidate"
+  },
+  {
+   "step": "9",
+   "name": "regressed cases",
+   "ok": true,
+   "info": true,
+   "observed": "Regressed cases What is the capital of France? · 43 What is the capital of Japan? · 43"
+  },
+  {
+   "step": "9",
+   "name": "the gate state reads Failed",
+   "ok": true,
+   "observed": "Failed"
+  },
+  {
+   "step": "9",
+   "name": "a failure names a dimension dropping more than 10 points below the current release",
+   "ok": true,
+   "observed": "dimension 43 scored 0.00, more than 10.00 points below the current release's 100.00 2 case(s) passed on the current release and fail on the candidate"
+  },
+  {
+   "step": "9",
+   "name": "the english dimension (Score at least 70) is not among the failures",
+   "ok": true,
+   "observed": "dimension 43 scored 0.00, more than 10.00 points below the current release's 100.00 2 case(s) passed on the current release and fail on the candidate"
+  },
+  {
+   "step": "9",
+   "name": "the regressed cases are listed by name (France, Japan)",
+   "ok": true,
+   "observed": "Regressed cases What is the capital of France? · 43 What is the capital of Japan? · 43"
+  },
+  {
+   "step": "10",
+   "name": "approve as the author",
+   "ok": true,
+   "info": true,
+   "observed": "You proposed this change, so someone else must approve it."
+  },
+  {
+   "step": "10",
+   "name": "the request is still Submitted (not Published) while its gate is Failed",
+   "ok": true,
+   "observed": "Change request #75 · Release · Submitted QA5 J13: publish v2 (Ref: EVL13-1-12182309) Proposed by user 31 on 12/18/2026, 11:14:26 PM · version qa5-evl13-v2-12182309 · tier medium · needs 1 approval(s),"
+  },
+  {
+   "step": "10",
+   "name": "the v2 request is withdrawn",
+   "ok": true,
+   "observed": "Saved. The change request is now withdrawn."
+  },
+  {
+   "step": "11",
+   "name": "the v3 request is submitted",
+   "ok": true,
+   "observed": "Change request #76 is Submitted. It needs 1 approval(s) before the version is published. Follow it, and the release gate, under ⋮ › Governance › Change requests."
+  },
+  {
+   "step": "11",
+   "name": "the v3 gate reads Passed with no failures",
+   "ok": true,
+   "observed": "Passed "
+  },
+  {
+   "step": "11",
+   "name": "the request needs 1 approval from another user (\"Approvals (0 of 1)\")",
+   "ok": true,
+   "observed": "Approvals (0 of 1) No approvals yet."
+  },
+  {
+   "step": "12",
+   "name": "tier after cleanup",
+   "ok": true,
+   "info": true,
+   "observed": "Low "
+  },
+  {
+   "step": "12",
+   "name": "the v3 request is withdrawn",
+   "ok": true,
+   "observed": "Saved. The change request is now withdrawn."
+  },
+  {
+   "step": "13",
+   "name": "v1 is unpublished (notice \"This version is no longer published.\", no error)",
+   "ok": true,
+   "observed": "This version is no longer published."
+  }
+ ],
+ "defects": {
+  "P14": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl13-gate-12182309": {
+   "kind": "agent",
+   "id": "76",
+   "versions": [
+    {
+     "name": "v1",
+     "id": "88"
+    }
+   ]
+  },
+  "qa5-evl13-12182309": {
+   "kind": "dataset",
+   "id": "33",
+   "versions": []
+  },
+  "qa5-evl13-correct-12182309": {
+   "kind": "dimension",
+   "id": "43",
+   "versions": []
+  },
+  "qa5-evl13-english-12182309": {
+   "kind": "dimension",
+   "id": "44",
+   "versions": []
+  },
+  "versions": {
+   "v1": "88",
+   "v2": "89",
+   "v3": "90"
+  },
+  "runV1": {
+   "kind": "eval_run",
+   "id": "67"
+  },
+  "runV2": {
+   "kind": "eval_run",
+   "id": "68"
+  },
+  "published": {
+   "kind": "catalog_version",
+   "name": "qa5-evl13-v1-12182309",
+   "unpublished": true
+  },
+  "crV2": {
+   "kind": "change_request",
+   "id": "75"
+  },
+  "crV3": {
+   "kind": "change_request",
+   "id": "76"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-013",
+ "slug": "release-gate",
+ "n": 13,
+ "title": "Only ship a version that is not worse",
+ "priority": "1",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-013-release-gate.md",
+ "assets": [
+  "UJ-EVAL-013-0.png",
+  "UJ-EVAL-013-1-done.png",
+  "UJ-EVAL-013-1-form.png",
+  "UJ-EVAL-013-1.png",
+  "UJ-EVAL-013-10-blocked.png",
+  "UJ-EVAL-013-10.png",
+  "UJ-EVAL-013-11-gate-passed.png",
+  "UJ-EVAL-013-11.png",
+  "UJ-EVAL-013-12-cleanup.png",
+  "UJ-EVAL-013-12.png",
+  "UJ-EVAL-013-13-unpublished.png",
+  "UJ-EVAL-013-13.png",
+  "UJ-EVAL-013-2-done.png",
+  "UJ-EVAL-013-2-form.png",
+  "UJ-EVAL-013-2.png",
+  "UJ-EVAL-013-3-comparison.png",
+  "UJ-EVAL-013-3.png",
+  "UJ-EVAL-013-4-verdict.png",
+  "UJ-EVAL-013-4.png",
+  "UJ-EVAL-013-5-published.png",
+  "UJ-EVAL-013-5-validation.png",
+  "UJ-EVAL-013-5.png",
+  "UJ-EVAL-013-6-tier.png",
+  "UJ-EVAL-013-6.png",
+  "UJ-EVAL-013-7-gate.png",
+  "UJ-EVAL-013-7.png",
+  "UJ-EVAL-013-8-request.png",
+  "UJ-EVAL-013-8.png",
+  "UJ-EVAL-013-9-gate-failed.png",
+  "UJ-EVAL-013-9.png",
+  "UJ-EVAL-013-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-0.png",
+  "UJ-EVAL-013-1-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-1-done.png",
+  "UJ-EVAL-013-1-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-1-form.png",
+  "UJ-EVAL-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-1.png",
+  "UJ-EVAL-013-10-blocked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-10-blocked.png",
+  "UJ-EVAL-013-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-10.png",
+  "UJ-EVAL-013-11-gate-passed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-11-gate-passed.png",
+  "UJ-EVAL-013-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-11.png",
+  "UJ-EVAL-013-12-cleanup.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-12-cleanup.png",
+  "UJ-EVAL-013-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-12.png",
+  "UJ-EVAL-013-13-unpublished.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-13-unpublished.png",
+  "UJ-EVAL-013-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-13.png",
+  "UJ-EVAL-013-2-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-2-done.png",
+  "UJ-EVAL-013-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-2-form.png",
+  "UJ-EVAL-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-2.png",
+  "UJ-EVAL-013-3-comparison.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-3-comparison.png",
+  "UJ-EVAL-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-3.png",
+  "UJ-EVAL-013-4-verdict.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-4-verdict.png",
+  "UJ-EVAL-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-4.png",
+  "UJ-EVAL-013-5-published.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-5-published.png",
+  "UJ-EVAL-013-5-validation.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-5-validation.png",
+  "UJ-EVAL-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-5.png",
+  "UJ-EVAL-013-6-tier.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-6-tier.png",
+  "UJ-EVAL-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-6.png",
+  "UJ-EVAL-013-7-gate.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-7-gate.png",
+  "UJ-EVAL-013-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-7.png",
+  "UJ-EVAL-013-8-request.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-8-request.png",
+  "UJ-EVAL-013-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-8.png",
+  "UJ-EVAL-013-9-gate-failed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-9-gate-failed.png",
+  "UJ-EVAL-013-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-9.png",
+  "UJ-EVAL-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-013-KNOWN.webm"
+ }
+}

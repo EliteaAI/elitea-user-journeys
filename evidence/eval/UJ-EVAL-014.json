@@ -1,0 +1,553 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-014-enhance-with-ai.js",
+ "run": "12190001",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent v1 with wrong instructions (French), dataset 3 cases (Australia expected \"Sydney\"), 2 AI dimensions",
+   "ok": true,
+   "at": "210116",
+   "shot": "evidence/j14-0.png",
+   "ms": 6538
+  },
+  {
+   "n": "1",
+   "title": "v1 → Runs: run the dataset on both dimensions: finished, 3 of 3 cases, a low score (english missed)",
+   "ok": true,
+   "at": "210122",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j14-1.png",
+   "ms": 33168
+  },
+  {
+   "n": "2",
+   "title": "Open the scorecard: the run has missed results and offers \"Enhance with AI\"",
+   "ok": true,
+   "at": "210155",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "enhance"
+   ],
+   "shot": "evidence/j14-2.png",
+   "ms": 8302
+  },
+  {
+   "n": "3",
+   "title": "Enhance with AI: \"Analysing the run\", then a diagnosis \"Based on N of M missed result(s)\" that cites the failed cases",
+   "ok": false,
+   "at": "210204",
+   "loc": [
+    "enhance",
+    "wiz",
+    "loading",
+    "summary",
+    "wizError",
+    "wizPaper"
+   ],
+   "shot": "evidence/j14-3.png",
+   "ms": 45711
+  },
+  {
+   "n": "4",
+   "title": "Instructions step: a diff from \"Answer in French\" to English, with a rationale that cites the failed cases",
+   "ok": true,
+   "at": "210249",
+   "loc": [
+    "instr",
+    "nothing",
+    "wizPaper",
+    "instrDiff",
+    "instrAccept"
+   ],
+   "shot": "evidence/j14-4.png",
+   "ms": 37885
+  },
+  {
+   "n": "5",
+   "title": "Rubrics and targets, Expected outputs: reject every dimension and case change (keep only the instruction fix)",
+   "ok": true,
+   "at": "210327",
+   "loc": [
+    "next",
+    "dimFix",
+    "wiz",
+    "wizPaper",
+    "caseFix",
+    "caseFixAccept",
+    "dimFixAccept"
+   ],
+   "shot": "evidence/j14-5.png",
+   "ms": 9140
+  },
+  {
+   "n": "6",
+   "title": "Review and save: \"Will save: 1 instruction draft, 0 … 0 …\" → Save accepted changes → a draft version is created",
+   "ok": true,
+   "at": "210336",
+   "loc": [
+    "next",
+    "reviewSummary",
+    "save",
+    "draft",
+    "review",
+    "wizPaper",
+    "wizClose",
+    "wiz",
+    "cardClose"
+   ],
+   "shot": "evidence/j14-6.png",
+   "ms": 11524
+  },
+  {
+   "n": "7",
+   "title": "The original version is unchanged: v1 still says \"Answer in French\"; the draft says English",
+   "ok": false,
+   "at": "210348",
+   "loc": [
+    "versionTrigger",
+    "instructions",
+    "versionItems",
+    "versionItem"
+   ],
+   "shot": "evidence/j14-7.png",
+   "ms": 21731
+  },
+  {
+   "n": "8",
+   "title": "The rejected dataset fix was not applied: the Australia case still expects \"Sydney\"",
+   "ok": true,
+   "at": "210410",
+   "loc": [
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow",
+    "caseExpected"
+   ],
+   "shot": "evidence/j14-8.png",
+   "ms": 6442
+  },
+  {
+   "n": "9",
+   "title": "Re-run the draft version on the same dataset and dimensions: it scores higher than v1",
+   "ok": true,
+   "at": "210416",
+   "loc": [
+    "viewRuns",
+    "form",
+    "versionTrigger",
+    "runRow",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start"
+   ],
+   "shot": "evidence/j14-9.png",
+   "ms": 38165
+  },
+  {
+   "n": "10",
+   "title": "Draft scorecard: compared with the v1 run, the gain is shown (overall up, english up)",
+   "ok": true,
+   "at": "210454",
+   "loc": [
+    "runOpen",
+    "card",
+    "cmp",
+    "cmpHeadline",
+    "cmpDim"
+   ],
+   "shot": "evidence/j14-10.png",
+   "ms": 9865
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "run 1 row",
+   "ok": true,
+   "info": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 33.33\nScorecard"
+  },
+  {
+   "step": "1",
+   "name": "the editor runs v1",
+   "ok": true,
+   "observed": "v1 – 19.12.2026"
+  },
+  {
+   "step": "1",
+   "name": "the v1 run finished with 3 of 3 cases and a score below 70 (old run #194: 50)",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 33.33\nScorecard"
+  },
+  {
+   "step": "2",
+   "name": "results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 87 100 / 100 The agent identifies Paris as the capital of France, matching the expected answer. | Case 87 0 / 100 The answer is written in French rather than English, violating the English-only requirement. | Case 88 100 / 100 The agent answer identifies Tokyo as the capital of Japan, matching the expected answer. | Case 88 0 / 100 The answer is written in French rather than English, violating the English-only requirement. | Case 89 0 / 100 The agent answered Canberra, while the expected answer names Sydney. The capital city does not match the expected output. | Case 89 0 / 100 The agent's answer is written in French, not English."
+  },
+  {
+   "step": "2",
+   "name": "6 results, the english ones scored 0 (answers in French)",
+   "ok": true,
+   "observed": "Case 87 100 / 100 The agent identifies Paris as the capital of France, matching the expected answer. | Case 87 0 / 100 The answer is written in French rather than English, violating the English-only requirement. | Case 88 100 / 100 The agent answer identifies Tokyo as the capital of Japan, matching the expected answer. | Case 88 0 / 100 The answer is written in French rather than English, violating the English-only requirement. | Case 89 0 / 100 The agent answered Canberra, while the expected an"
+  },
+  {
+   "step": "2",
+   "name": "the scorecard offers \"Enhance with AI\"",
+   "ok": true,
+   "observed": "Enhance with AI"
+  },
+  {
+   "step": "3",
+   "name": "analysing state seen",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "3",
+   "name": "summary",
+   "ok": true,
+   "info": true,
+   "observed": "The agent followed its instruction to answer in French, but this conflicts with the English-only product requirement. It correctly identified Canberra as Australia's capital, while that case's expected answer incorrectly listed Sydney."
+  },
+  {
+   "step": "3",
+   "name": "the proposal arrives with no error",
+   "ok": true,
+   "observed": "The agent followed its instruction to answer in French, but this conflicts with the English-only product requirement. It correctly identified Canberra as Australia's capital, while that case's expected answer incorrectly listed Sydney."
+  },
+  {
+   "step": "3",
+   "name": "an Analysis shows the coverage stats and the missed cases (old: Cases evaluated / Targets missed / Dimensions with gaps / Cases below target)",
+   "ok": false,
+   "observed": "Enhance with AI The agent followed its instruction to answer in French, but this conflicts with the English-only product requirement. It correctly identified Canberra as Australia's capital, while that case's expected answer incorrectly listed Sydney. Based on 4 of 4 missed result(s). 1 Instructions",
+   "defect": "P34"
+  },
+  {
+   "step": "3",
+   "name": "the evidence line reads \"Based on N of M missed result(s)\"",
+   "ok": true,
+   "observed": "Based on 4 of 4 missed result(s)."
+  },
+  {
+   "step": "3",
+   "name": "the diagnosis cites the failed cases (by id or by their input, old: \"cases #101 and #103\")",
+   "ok": true,
+   "observed": "The agent followed its instruction to answer in French, but this conflicts with the English-only product requirement. It correctly identified Canberra as Australia's capital, while that case's expected answer incorrectly listed Sydney."
+  },
+  {
+   "step": "4",
+   "name": "instruction step",
+   "ok": true,
+   "info": true,
+   "observed": "Revise the language instruction to satisfy the English-only scoring requirement while retaining concise, capital-focused answers. - You answer questions about capital cities for English-speaking travellers who do not read French. Answer in French. Answer in one short sentence that names the capital. (Ref: EVL14-1-12190001) + You answer questions about capital cities for English-speaking travellers. Answer in English. Use one short sentence that correctly names the capital city. (Ref: EVL14-1-12190001) Accepting creates a new draft version of the agent. Publishing it follows the agent’s normal release path, including a change request for agents above low risk. Create a draft version with these instructions"
+  },
+  {
+   "step": "4",
+   "name": "an instruction change is proposed (old: Instructions update \"Answer in French\" → \"Answer in English\")",
+   "ok": true,
+   "observed": "Revise the language instruction to satisfy the English-only scoring requirement while retaining concise, capital-focused answers. - You answer questions about capital cities for English-speaking trave"
+  },
+  {
+   "step": "4",
+   "name": "the proposed text answers in English and keeps this run's marker",
+   "ok": true,
+   "observed": "Revise the language instruction to satisfy the English-only scoring requirement while retaining concise, capital-focused answers. - You answer questions about capital cities for English-speaking travellers who do not read French. Answer in French. Answer in one short sentence that names the capital. (Ref: EVL14-1-12190001) + You answer questions about capital cities for English-speaking travellers"
+  },
+  {
+   "step": "4",
+   "name": "the rationale points at the failed cases or the missed dimension",
+   "ok": true,
+   "observed": "Revise the language instruction to satisfy the English-only scoring requirement while retaining concise, capital-focused answers. - You answer questions about capital cities for English-speaking travellers who do not read French. Answer in French. Answer in one short sentence that names the capital."
+  },
+  {
+   "step": "4",
+   "name": "instruction rationale names a failed case (model text; old: \"cases #101 and #103\")",
+   "ok": true,
+   "info": true,
+   "observed": "no: Revise the language instruction to satisfy the English-only scoring requirement while retaining concise, capital-focused answers."
+  },
+  {
+   "step": "4",
+   "name": "the instruction change is pre-accepted: \"Create a draft version with these instructions\" ticked",
+   "ok": true,
+   "observed": "1"
+  },
+  {
+   "step": "5",
+   "name": "dimension changes",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "5",
+   "name": "case changes",
+   "ok": true,
+   "info": true,
+   "observed": "Case 89 What is the capital of Australia? - Sydney is the capital of Australia. + Canberra is the capital of Australia. Canberra, not Sydney, is the capital city of Australia; the agent's city identification was correct. Apply this change"
+  },
+  {
+   "step": "5",
+   "name": "the Australia case gets an expected-output fix (old: \"Sydney\" → \"Canberra\")",
+   "ok": true,
+   "observed": "Case 89 What is the capital of Australia? - Sydney is the capital of Australia. + Canberra is the capital of Australia. Canberra, not Sydney, is the capital city of Australia; the agent's city identification was correct. Apply this change"
+  },
+  {
+   "step": "5",
+   "name": "every dimension and case change is now unticked",
+   "ok": true,
+   "observed": "0 dim / 1 case"
+  },
+  {
+   "step": "6",
+   "name": "the review says only the instruction draft will be saved",
+   "ok": true,
+   "observed": "Will save: 1 instruction draft, 0 dimension change(s), 0 expected-output change(s)."
+  },
+  {
+   "step": "6",
+   "name": "\"Agent instructions saved.\" and \"Draft version … created. It is not published.\"",
+   "ok": true,
+   "observed": "Agent instructions saved.Draft version eval-fix-77-mxth6x4z created. It is not published.Request publish"
+  },
+  {
+   "step": "6",
+   "name": "nothing else was saved (no dimension / case row in the outcome)",
+   "ok": true,
+   "observed": "Agent instructions saved.Draft version eval-fix-77-mxth6x4z created. It is not published.Request publish"
+  },
+  {
+   "step": "7",
+   "name": "versions",
+   "ok": true,
+   "info": true,
+   "observed": "eval-fix-77-mxth6x4z – 19.12.2026 Aliaksandr Valadzko · Dec 19, 2026, 12:03 AM | v1 – 19.12.2026 Aliaksandr Valadzko · Dec 19, 2026, 12:01 AM | Set as default | Delete version"
+  },
+  {
+   "step": "7",
+   "name": "the draft can be named by the user (old: \"Create version\" Name dialog → \"enhanced-from-eval\")",
+   "ok": false,
+   "observed": "eval-fix-77-mxth6x4z",
+   "defect": "P35"
+  },
+  {
+   "step": "7",
+   "name": "the version list has v1 and the new draft",
+   "ok": true,
+   "observed": "eval-fix-77-mxth6x4z – 19.12.2026 Aliaksandr Valadzko · Dec 19, 2026, 12:03 AM | v1 – 19.12.2026 Aliaksandr Valadzko · Dec 19, 2026, 12:01 AM | Set as default | Delete version"
+  },
+  {
+   "step": "7",
+   "name": "v1 instructions are unchanged (\"Answer in French.\")",
+   "ok": true,
+   "observed": "You answer questions about capital cities for English-speaking travellers who do not read French. Answer in French. Answer in one short sentence that names the capital. (Ref: EVL14-1-12190001)"
+  },
+  {
+   "step": "7",
+   "name": "the draft version holds the accepted instructions (English, same marker)",
+   "ok": true,
+   "observed": "You answer questions about capital cities for English-speaking travellers. Answer in English. Use one short sentence that correctly names the capital city. (Ref: EVL14-1-12190001)"
+  },
+  {
+   "step": "8",
+   "name": "the Australia expected output is still \"Sydney is the capital of Australia.\"",
+   "ok": true,
+   "observed": "Expected: Sydney is the capital of Australia."
+  },
+  {
+   "step": "9",
+   "name": "scores",
+   "ok": true,
+   "info": true,
+   "observed": "v1 33.33 → draft 83.33"
+  },
+  {
+   "step": "9",
+   "name": "the editor runs the draft version",
+   "ok": true,
+   "observed": "eval-fix-77-mxth6x4z – 19.12.2026"
+  },
+  {
+   "step": "9",
+   "name": "the draft run finished with 3 of 3 cases and a higher score than v1 (old: 50 → 83.33)",
+   "ok": true,
+   "observed": "33.33 → finished\n3 of 3 case(s)\nScore 83.33\nScorecard"
+  },
+  {
+   "step": "10",
+   "name": "comparison",
+   "ok": true,
+   "info": true,
+   "observed": "Compared with the previous run Against run 77 (one call per case, version 96, 2026-12-18) Overall score +50.0 Latency p50 +1.6 s Cost per case n/a qa5-evl14-correct-12190001: 0.0 qa5-evl14-english-12190001: +100.0"
+  },
+  {
+   "step": "10",
+   "name": "the comparison is against the v1 run (old: History \"+33.33\" vs Run #194)",
+   "ok": true,
+   "observed": "Compared with the previous run Against run 77 (one call per case, version 96, 2026-12-18) Overall score +50.0 Latency p50 +1.6 s Cost per case n/a qa5-evl14-correct-12190001: 0.0 qa5-evl14-english-121"
+  },
+  {
+   "step": "10",
+   "name": "Overall score reads a positive delta",
+   "ok": true,
+   "observed": "Overall score +50.0"
+  },
+  {
+   "step": "10",
+   "name": "the english dimension reads a positive delta",
+   "ok": true,
+   "observed": "+100.0"
+  }
+ ],
+ "defects": {
+  "P34": "reproduced",
+  "P35": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl14-enhance-12190001": {
+   "kind": "agent",
+   "id": "79",
+   "versions": [
+    {
+     "name": "v1",
+     "id": "96"
+    }
+   ]
+  },
+  "qa5-evl14-12190001": {
+   "kind": "dataset",
+   "id": "36",
+   "versions": []
+  },
+  "qa5-evl14-correct-12190001": {
+   "kind": "dimension",
+   "id": "49",
+   "versions": []
+  },
+  "qa5-evl14-english-12190001": {
+   "kind": "dimension",
+   "id": "50",
+   "versions": []
+  },
+  "cases": {
+   "France": "87",
+   "Japan": "88",
+   "Australia": "89"
+  },
+  "run1": {
+   "kind": "eval_run",
+   "id": "77"
+  },
+  "draft": {
+   "kind": "agent_version",
+   "name": "eval-fix-77-mxth6x4z"
+  },
+  "run2": {
+   "kind": "eval_run",
+   "id": "78"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-014",
+ "slug": "enhance-with-ai",
+ "n": 14,
+ "title": "Fix what failed with AI",
+ "priority": "2",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-014-enhance-with-ai.md",
+ "assets": [
+  "UJ-EVAL-014-0.png",
+  "UJ-EVAL-014-1-done.png",
+  "UJ-EVAL-014-1-form.png",
+  "UJ-EVAL-014-1.png",
+  "UJ-EVAL-014-10-comparison.png",
+  "UJ-EVAL-014-10.png",
+  "UJ-EVAL-014-2-scorecard.png",
+  "UJ-EVAL-014-2.png",
+  "UJ-EVAL-014-3-analysis.png",
+  "UJ-EVAL-014-3.png",
+  "UJ-EVAL-014-4-instructions.png",
+  "UJ-EVAL-014-4.png",
+  "UJ-EVAL-014-5-cases.png",
+  "UJ-EVAL-014-5-dimensions.png",
+  "UJ-EVAL-014-5.png",
+  "UJ-EVAL-014-6-saved.png",
+  "UJ-EVAL-014-6.png",
+  "UJ-EVAL-014-7-draft.png",
+  "UJ-EVAL-014-7-v1.png",
+  "UJ-EVAL-014-7.png",
+  "UJ-EVAL-014-8-case.png",
+  "UJ-EVAL-014-8.png",
+  "UJ-EVAL-014-9-done.png",
+  "UJ-EVAL-014-9-form.png",
+  "UJ-EVAL-014-9.png",
+  "UJ-EVAL-014-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-0.png",
+  "UJ-EVAL-014-1-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-1-done.png",
+  "UJ-EVAL-014-1-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-1-form.png",
+  "UJ-EVAL-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-1.png",
+  "UJ-EVAL-014-10-comparison.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-10-comparison.png",
+  "UJ-EVAL-014-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-10.png",
+  "UJ-EVAL-014-2-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-2-scorecard.png",
+  "UJ-EVAL-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-2.png",
+  "UJ-EVAL-014-3-analysis.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-3-analysis.png",
+  "UJ-EVAL-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-3.png",
+  "UJ-EVAL-014-4-instructions.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-4-instructions.png",
+  "UJ-EVAL-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-4.png",
+  "UJ-EVAL-014-5-cases.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-5-cases.png",
+  "UJ-EVAL-014-5-dimensions.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-5-dimensions.png",
+  "UJ-EVAL-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-5.png",
+  "UJ-EVAL-014-6-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-6-saved.png",
+  "UJ-EVAL-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-6.png",
+  "UJ-EVAL-014-7-draft.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-7-draft.png",
+  "UJ-EVAL-014-7-v1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-7-v1.png",
+  "UJ-EVAL-014-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-7.png",
+  "UJ-EVAL-014-8-case.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-8-case.png",
+  "UJ-EVAL-014-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-8.png",
+  "UJ-EVAL-014-9-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-9-done.png",
+  "UJ-EVAL-014-9-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-9-form.png",
+  "UJ-EVAL-014-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-9.png",
+  "UJ-EVAL-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-014-KNOWN.webm"
+ }
+}
