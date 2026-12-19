@@ -135,9 +135,15 @@
   },
   {
    "step": "8",
-   "name": "its version selector shows base",
+   "name": "its version selector shows base, with the Participants panel open",
    "cond": "(await loc('versionBtn').innerText()).includes('base')",
-   "defect": null
+   "defect": "D46"
+  },
+  {
+   "step": "9",
+   "name": "the version selector can be clicked with the Participants panel open",
+   "cond": "await selectorUsable()",
+   "defect": "D46"
   },
   {
    "step": "9",
