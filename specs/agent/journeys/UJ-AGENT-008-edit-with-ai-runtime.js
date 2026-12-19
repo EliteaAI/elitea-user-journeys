@@ -125,7 +125,9 @@ await step(7, 'A normal chat with the agent: "Hello" → MANGO', async () => {
 });
 
 await step(8, 'Run the pipeline with "Hello" → MANGO', async () => {
-  await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);
+  await openApp(`pipelines/all/${pipe.id}`, page.getByRole('button', { name: 'Chat', exact: true }).first(), 90000);
+  await page.getByRole('button', { name: 'Chat', exact: true }).first().click();
+  await page.getByTestId('chat-message-input').first().waitFor({ timeout: 30000 });
   await send('Hello');
   const r = await waitReply(/MANGO|PINEAPPLE|unavailable|failed|error/i, 180000).catch(() => null) || await lastReply();
   await expect('the pipeline output starts with MANGO', /MANGO/.test(r?.text || '') && !/PINEAPPLE/.test(r?.text || ''), (r?.text || '').slice(0, 300));
