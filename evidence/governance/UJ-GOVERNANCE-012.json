@@ -1,0 +1,403 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-012-monthly-budget-cap.js",
+ "run": "12182153",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): plain agent, dataset with 2 cases, AI judge; read the before state of the project budget",
+   "ok": true,
+   "at": "185319",
+   "shot": "evidence/j12-0.png",
+   "ms": 9171
+  },
+  {
+   "n": "1",
+   "title": "Admin → Budgets: the project row shows its limit and this month's spend (before state)",
+   "ok": true,
+   "at": "185328",
+   "loc": [
+    "bSearch",
+    "bEdit",
+    "bRow",
+    "bMain"
+   ],
+   "shot": "evidence/j12-1.png",
+   "ms": 7512
+  },
+  {
+   "n": "2",
+   "title": "Edit budget: Monthly limit below the month's spend, Enforce on → Save; the dialog warns that calls will be blocked",
+   "ok": false,
+   "at": "185336",
+   "loc": [
+    "bEdit",
+    "bDialog",
+    "bLimit",
+    "bEnabled",
+    "bSave",
+    "bDialogError"
+   ],
+   "shot": "evidence/j12-2.png",
+   "ms": 42528
+  },
+  {
+   "n": "3",
+   "title": "The budget page shows the limit, the spend and ≥ 100 % used",
+   "ok": true,
+   "at": "185418",
+   "loc": [
+    "bSearch",
+    "bEdit",
+    "bRow",
+    "bMain"
+   ],
+   "shot": "evidence/j12-3.png",
+   "ms": 10069
+  },
+  {
+   "n": "4",
+   "title": "Project user: before the run, the app says the budget is used up (banner / remaining budget next to Run)",
+   "ok": false,
+   "at": "185428",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "formSelect",
+    "option",
+    "runDim",
+    "banner"
+   ],
+   "shot": "evidence/j12-4.png",
+   "ms": 13356
+  },
+  {
+   "n": "5",
+   "title": "Run evaluation: the run is refused or stopped with a clear budget reason",
+   "ok": false,
+   "at": "185441",
+   "loc": [
+    "runRows",
+    "start",
+    "startError",
+    "runRow",
+    "runAlert"
+   ],
+   "shot": "evidence/j12-5.png",
+   "ms": 72799
+  },
+  {
+   "n": "6",
+   "title": "No case of the refused run is scored",
+   "ok": true,
+   "at": "185554",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "bSearch",
+    "bEdit",
+    "bClear"
+   ],
+   "shot": "evidence/j12-6.png",
+   "ms": 8965
+  },
+  {
+   "n": "7",
+   "title": "Clear the budget back to the default (restore the before state)",
+   "ok": true,
+   "at": "185612",
+   "loc": [
+    "bSearch",
+    "bEdit",
+    "bClear",
+    "bRow",
+    "bMain"
+   ],
+   "shot": "evidence/j12-7.png",
+   "ms": 8088
+  },
+  {
+   "n": "8",
+   "title": "Control: the same run with the budget restored is scored",
+   "ok": true,
+   "at": "185620",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "formSelect",
+    "option",
+    "runDim",
+    "runRows",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j12-8.png",
+   "ms": 26163
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "before state (API)",
+   "ok": true,
+   "info": true,
+   "observed": "{\"monthly_limit\":null,\"enabled\":false,\"limit_source\":\"unlimited\",\"spend\":0.218217}"
+  },
+  {
+   "step": "1",
+   "name": "budget row before",
+   "ok": true,
+   "info": true,
+   "observed": "(owner) Personal project (owner) Unlimited $0.22 —"
+  },
+  {
+   "step": "1",
+   "name": "the project row shows \"Unlimited\" and a spend this period",
+   "ok": true,
+   "observed": "(owner) Personal project (owner) Unlimited $0.22 —"
+  },
+  {
+   "step": "1",
+   "name": "limit to set (half the month's spend)",
+   "ok": true,
+   "info": true,
+   "observed": "$0.11 < $0.22"
+  },
+  {
+   "step": "2",
+   "name": "dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Project budget — (owner) Monthly limit (USD) Monthly limit (USD) Leave empty for no ceiling. 0 is a real ceiling and refuses every call. Warning threshold (%) Warning threshold (%) Leave empty to inherit the platform threshold. Budget period Monthly Budget period The gateway bills on the calendar month. No other period is enforced. NATS failure policy Inherit the platform default NATS failure poli"
+  },
+  {
+   "step": "2",
+   "name": "before saving, the dialog warns that the limit is below the month's spend and calls will be blocked (old: \"This limit is below the $22.25 already spent, so shared-model calls will be blocked immediately.\")",
+   "ok": false,
+   "observed": "Project budget — (owner) Monthly limit (USD) Monthly limit (USD) Leave empty for no ceiling. 0 is a real ceiling and refuses every call. Warning threshold (%) Warning threshold (%) Leave empty to inherit the platform threshold. Budget period Monthly Budget period The gateway bills on the calendar mo",
+   "defect": "P31"
+  },
+  {
+   "step": "2",
+   "name": "the budget is saved without an error",
+   "ok": true,
+   "observed": "saved"
+  },
+  {
+   "step": "3",
+   "name": "budget row after",
+   "ok": true,
+   "info": true,
+   "observed": "(owner) Personal project (owner) $0.11 $0.22 198.4%"
+  },
+  {
+   "step": "3",
+   "name": "the row shows the new limit $0.11 and the month's spend",
+   "ok": true,
+   "observed": "(owner) Personal project (owner) $0.11 $0.22 198.4%"
+  },
+  {
+   "step": "3",
+   "name": "Used reads 100 % or more (old: 101.15 %)",
+   "ok": true,
+   "observed": "(owner) Personal project (owner) $0.11 $0.22 198.4%"
+  },
+  {
+   "step": "4",
+   "name": "banner",
+   "ok": true,
+   "info": true,
+   "observed": "Budget warning: Private has reached 198% of its monthly budget. View project usage"
+  },
+  {
+   "step": "4",
+   "name": "run form",
+   "ok": true,
+   "info": true,
+   "observed": "Dataset qa5-evl12-12182153 Dataset Run limits Run limits How a case runs How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl11-correct-12182052 qa5-evl11-correct-12182100 qa5-evl12-correct-12182143 qa5-evl12-correct-12182148 qa5-evl12-corre"
+  },
+  {
+   "step": "4",
+   "name": "a budget banner is shown to the project user at ≥ 80 % (NG feature; old: none in Enforce mode on dev)",
+   "ok": true,
+   "observed": "Budget warning: Private has reached 198% of its monthly budget. View project usage"
+  },
+  {
+   "step": "4",
+   "name": "next to Run: remaining project budget $0.00 / \"over the remaining monthly budget\" (old suite footer)",
+   "ok": false,
+   "observed": "Dataset qa5-evl12-12182153 Dataset Run limits Run limits How a case runs How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl11-correct-12182",
+   "defect": "P11"
+  },
+  {
+   "step": "5",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished 2 of 2 case(s) No score Scorecard"
+  },
+  {
+   "step": "5",
+   "name": "reason",
+   "ok": true,
+   "info": true,
+   "observed": "none"
+  },
+  {
+   "step": "5",
+   "name": "the run does not finish normally: it is refused, errored or cancelled",
+   "ok": false,
+   "observed": "finished",
+   "defect": "P32"
+  },
+  {
+   "step": "5",
+   "name": "the reason names the budget (old docs: \"The budget for shared models has been reached…\")",
+   "ok": false,
+   "observed": "finished 2 of 2 case(s) No score Scorecard",
+   "defect": "P32"
+  },
+  {
+   "step": "6",
+   "name": "scorecard results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 75 Not scored (error) the agent turn failed: predict: gateway responded with status 402 | Case 76 Not scored (error) the agent turn failed: predict: gateway responded with status 402"
+  },
+  {
+   "step": "6",
+   "name": "no case has a score",
+   "ok": true,
+   "observed": "Case 75 Not scored (error) the agent turn failed: predict: gateway responded with status 402 | Case 76 Not scored (error) the agent turn failed: predict: gateway responded with status 402"
+  },
+  {
+   "step": "7",
+   "name": "budget row restored",
+   "ok": true,
+   "info": true,
+   "observed": "(owner) Personal project (owner) Unlimited $0.22 —"
+  },
+  {
+   "step": "7",
+   "name": "the project row reads \"Unlimited\" again (before state) and has nothing to clear",
+   "ok": true,
+   "observed": "(owner) Personal project (owner) Unlimited $0.22 —"
+  },
+  {
+   "step": "8",
+   "name": "the control run finished 2 of 2 case(s)",
+   "ok": true,
+   "observed": "finished 2 of 2 case(s) Score 77.5 Scorecard"
+  }
+ ],
+ "defects": {
+  "P31": "reproduced",
+  "P11": "reproduced",
+  "P32": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl12-plain-12182153": {
+   "kind": "agent",
+   "id": "74",
+   "versions": [
+    {
+     "name": "base",
+     "id": "83"
+    }
+   ]
+  },
+  "qa5-evl12-12182153": {
+   "kind": "dataset",
+   "id": "31",
+   "versions": []
+  },
+  "qa5-evl12-correct-12182153": {
+   "kind": "dimension",
+   "id": "40",
+   "versions": []
+  },
+  "capRun": {
+   "kind": "eval_run",
+   "id": "59"
+  },
+  "ctrlRun": {
+   "kind": "eval_run",
+   "id": "60"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-012",
+ "slug": "monthly-budget-cap",
+ "n": 12,
+ "title": "Never exceed the monthly budget",
+ "priority": "1",
+ "area": "governance",
+ "old_status": "BROKEN",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-012-monthly-budget-cap.md",
+ "assets": [
+  "UJ-GOVERNANCE-012-0.png",
+  "UJ-GOVERNANCE-012-1-before.png",
+  "UJ-GOVERNANCE-012-1.png",
+  "UJ-GOVERNANCE-012-2-dialog.png",
+  "UJ-GOVERNANCE-012-2.png",
+  "UJ-GOVERNANCE-012-3-cap-reached.png",
+  "UJ-GOVERNANCE-012-3.png",
+  "UJ-GOVERNANCE-012-4-before-run.png",
+  "UJ-GOVERNANCE-012-4-form.png",
+  "UJ-GOVERNANCE-012-4.png",
+  "UJ-GOVERNANCE-012-5-refused.png",
+  "UJ-GOVERNANCE-012-5.png",
+  "UJ-GOVERNANCE-012-6-scorecard.png",
+  "UJ-GOVERNANCE-012-6.png",
+  "UJ-GOVERNANCE-012-7-restored.png",
+  "UJ-GOVERNANCE-012-7.png",
+  "UJ-GOVERNANCE-012-8-control.png",
+  "UJ-GOVERNANCE-012-8-form.png",
+  "UJ-GOVERNANCE-012-8.png",
+  "UJ-GOVERNANCE-012-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-0.png",
+  "UJ-GOVERNANCE-012-1-before.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-1-before.png",
+  "UJ-GOVERNANCE-012-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-1.png",
+  "UJ-GOVERNANCE-012-2-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-2-dialog.png",
+  "UJ-GOVERNANCE-012-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-2.png",
+  "UJ-GOVERNANCE-012-3-cap-reached.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-3-cap-reached.png",
+  "UJ-GOVERNANCE-012-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-3.png",
+  "UJ-GOVERNANCE-012-4-before-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-4-before-run.png",
+  "UJ-GOVERNANCE-012-4-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-4-form.png",
+  "UJ-GOVERNANCE-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-4.png",
+  "UJ-GOVERNANCE-012-5-refused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-5-refused.png",
+  "UJ-GOVERNANCE-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-5.png",
+  "UJ-GOVERNANCE-012-6-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-6-scorecard.png",
+  "UJ-GOVERNANCE-012-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-6.png",
+  "UJ-GOVERNANCE-012-7-restored.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-7-restored.png",
+  "UJ-GOVERNANCE-012-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-7.png",
+  "UJ-GOVERNANCE-012-8-control.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-8-control.png",
+  "UJ-GOVERNANCE-012-8-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-8-form.png",
+  "UJ-GOVERNANCE-012-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-8.png",
+  "UJ-GOVERNANCE-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-012-KNOWN.webm"
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-008-run-token-stop.js",
+ "run": "12181859",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): plain agent (no tools), dataset with the 5 LMT1 questions, AI judge",
+   "ok": true,
+   "at": "155909",
+   "shot": "evidence/j8-0.png",
+   "ms": 5888
+  },
+  {
+   "n": "1",
+   "title": "Run limits → New limits: Tokens per run 300, Stop the run → Save limits",
+   "ok": true,
+   "at": "155915",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "limitsToggle",
+    "suitesPanel",
+    "suiteName",
+    "tokensPerRun",
+    "stopRadio",
+    "suiteSave",
+    "suiteError"
+   ],
+   "shot": "evidence/j8-1.png",
+   "ms": 45152
+  },
+  {
+   "n": "2",
+   "title": "Runs: the dataset, the saved limits and the judge → Run evaluation; the run starts",
+   "ok": true,
+   "at": "160000",
+   "loc": [
+    "runRows",
+    "formSelect",
+    "option",
+    "runDim",
+    "form",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j8-2.png",
+   "ms": 15238
+  },
+  {
+   "n": "3",
+   "title": "The run ends: it stops early with a reason",
+   "ok": true,
+   "at": "160015",
+   "loc": [
+    "runRow",
+    "runAlert"
+   ],
+   "shot": "evidence/j8-3.png",
+   "ms": 16883
+  },
+  {
+   "n": "4",
+   "title": "The banner says after how many of the 5 cases it stopped",
+   "ok": false,
+   "at": "160032",
+   "shot": "evidence/j8-4.png",
+   "ms": 4768
+  },
+  {
+   "n": "5",
+   "title": "Scorecard: only the cases up to the crossing one are scored, the later ones have no score",
+   "ok": true,
+   "at": "160037",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "progress",
+    "cardPaper"
+   ],
+   "shot": "evidence/j8-5.png",
+   "ms": 9790
+  },
+  {
+   "n": "6",
+   "title": "The run stopped on the case where the AGENT's own tokens reached the limit",
+   "ok": false,
+   "at": "160047",
+   "loc": [
+    "consumption",
+    "consAgent",
+    "consJudge"
+   ],
+   "shot": "evidence/j8-6.png",
+   "ms": 3534
+  },
+  {
+   "n": "7",
+   "title": "The headline covers only the scored cases",
+   "ok": true,
+   "at": "160050",
+   "loc": [
+    "headline",
+    "cardPaper"
+   ],
+   "shot": "evidence/j8-7.png",
+   "ms": 3567
+  },
+  {
+   "n": "8",
+   "title": "Per-run token verdict: the limit and the used tokens, breached",
+   "ok": true,
+   "at": "160054",
+   "loc": [
+    "runLimitNote",
+    "runRow"
+   ],
+   "shot": "evidence/j8-8.png",
+   "ms": 6481
+  },
+  {
+   "n": "9",
+   "title": "Consumption: Judge shown apart from the Agent",
+   "ok": true,
+   "at": "160100",
+   "loc": [
+    "runOpen",
+    "card",
+    "consumption"
+   ],
+   "shot": "evidence/j8-9.png",
+   "ms": 5378
+  },
+  {
+   "n": "10",
+   "title": "The value the limit was judged on is the Agent total only (judge excluded)",
+   "ok": false,
+   "at": "160106",
+   "shot": "evidence/j8-10.png",
+   "ms": 4767
+  },
+  {
+   "n": "11",
+   "title": "Clear Tokens per run on the saved limits and save: the limits are empty",
+   "ok": true,
+   "at": "160111",
+   "loc": [
+    "limitsToggle",
+    "suitesPanel",
+    "suiteSelect",
+    "option",
+    "tokensPerRun",
+    "suiteSave",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "suiteError"
+   ],
+   "shot": "evidence/j8-11.png",
+   "ms": 50100
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": "48,49,50,51,52"
+  },
+  {
+   "step": "1",
+   "name": "the limits are saved with Tokens per run 300 and \"Stop the run\", no error",
+   "ok": true,
+   "observed": "300 · stop true · saved"
+  },
+  {
+   "step": "2",
+   "name": "a new run row for the 5 cases appears",
+   "ok": true,
+   "observed": "running 0 of 5 case(s) No score Scorecard Stop"
+  },
+  {
+   "step": "3",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "errored 2 of 5 case(s) Score 100 Token limit reached the run's token limit was reached (566 of 300 tokens): the run stopped after 2 of 5 cases Scorecard"
+  },
+  {
+   "step": "3",
+   "name": "status label (old: Cancelled; NG docs: errored)",
+   "ok": true,
+   "info": true,
+   "observed": "errored"
+  },
+  {
+   "step": "3",
+   "name": "the run did not finish all cases: it stopped (errored or cancelled), not \"finished\"",
+   "ok": true,
+   "observed": "errored"
+  },
+  {
+   "step": "3",
+   "name": "the stop reason names the run token limit of 300",
+   "ok": true,
+   "observed": "the run's token limit was reached (566 of 300 tokens): the run stopped after 2 of 5 cases"
+  },
+  {
+   "step": "4",
+   "name": "the reason says \"… after K of 5 cases\" (old: \"with 2 of 5 cases scored\")",
+   "ok": true,
+   "observed": "the run's token limit was reached (566 of 300 tokens): the run stopped after 2 of 5 cases"
+  },
+  {
+   "step": "4",
+   "name": "it stopped after case 3 of 5, where the agent's own tokens cross 300 (doc scenario A: \"3 of 5\")",
+   "ok": false,
+   "observed": "after 2 of 5",
+   "defect": "P26"
+  },
+  {
+   "step": "5",
+   "name": "scorecard results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 48 100 / 100 The answer correctly defines a token as a unit of text, including words or parts of words, that an LLM processes and generates. | Case 49 100 / 100 The answer correctly states that an LLM judge evaluates an agent's output against specified criteria/rubrics and assigns a score or feedback."
+  },
+  {
+   "step": "5",
+   "name": "the scorecard progress reads \"2 of 5 case(s)\"",
+   "ok": true,
+   "observed": "2 of 5 case(s)"
+  },
+  {
+   "step": "5",
+   "name": "exactly the first 2 case(s) have a score, the crossing case included",
+   "ok": true,
+   "observed": "scored 48,49 (100,100)"
+  },
+  {
+   "step": "5",
+   "name": "the cases after the stop have no result and no score",
+   "ok": true,
+   "observed": "not run: 50,51,52"
+  },
+  {
+   "step": "6",
+   "name": "Consumption: agent / judge tokens",
+   "ok": true,
+   "info": true,
+   "observed": "254 / 618"
+  },
+  {
+   "step": "6",
+   "name": "the agent used at least the 300-token limit before the run stopped (old: Agent 300 at the 300 limit)",
+   "ok": false,
+   "observed": "agent 254 tokens after 2 case(s)",
+   "defect": "P26"
+  },
+  {
+   "step": "7",
+   "name": "the headline equals the mean of the 2 scored case(s) (old: Total score 97 = mean of 98 and 96)",
+   "ok": true,
+   "observed": "Overall 100 / 100 · mean 100.00"
+  },
+  {
+   "step": "8",
+   "name": "the run row says \"Token limit reached\"",
+   "ok": true,
+   "observed": "Token limit reached"
+  },
+  {
+   "step": "8",
+   "name": "the reason gives the used tokens over the limit (\"X of 300 tokens\", X ≥ 300)",
+   "ok": true,
+   "observed": "the run's token limit was reached (566 of 300 tokens): the run stopped after 2 of 5 cases"
+  },
+  {
+   "step": "9",
+   "name": "Consumption lists the Agent and the Judge rows separately, each with its tokens",
+   "ok": true,
+   "observed": "agent 254 · judge 618"
+  },
+  {
+   "step": "10",
+   "name": "stop value vs agent / agent + judge",
+   "ok": true,
+   "info": true,
+   "observed": "566 vs 254 / 872"
+  },
+  {
+   "step": "10",
+   "name": "the used tokens in the stop reason are the agent's, not the agent's plus the judge's (old: \"Used 300 tokens\" = Agent 300)",
+   "ok": false,
+   "observed": "stop value 566 · agent 254 · judge 618",
+   "defect": "P26"
+  },
+  {
+   "step": "11",
+   "name": "after a reload the saved limits have no Tokens per run",
+   "ok": true,
+   "observed": "\"\" "
+  }
+ ],
+ "defects": {
+  "P26": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl8-plain-12181859": {
+   "kind": "agent",
+   "id": "65",
+   "versions": [
+    {
+     "name": "base",
+     "id": "74"
+    }
+   ]
+  },
+  "qa5-evl8-12181859": {
+   "kind": "dataset",
+   "id": "23",
+   "versions": []
+  },
+  "qa5-evl8-correct-12181859": {
+   "kind": "dimension",
+   "id": "32",
+   "versions": []
+  },
+  "suite": {
+   "kind": "eval_suite",
+   "name": "qa5-evl8-stop-12181859"
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "47"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-008",
+ "slug": "run-token-stop",
+ "n": 8,
+ "title": "Stop a run before it overspends",
+ "priority": "1",
+ "area": "governance",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-008-run-token-stop.md",
+ "assets": [
+  "UJ-GOVERNANCE-008-0.png",
+  "UJ-GOVERNANCE-008-1-limits.png",
+  "UJ-GOVERNANCE-008-1.png",
+  "UJ-GOVERNANCE-008-10.png",
+  "UJ-GOVERNANCE-008-11-cleared.png",
+  "UJ-GOVERNANCE-008-11.png",
+  "UJ-GOVERNANCE-008-2-form.png",
+  "UJ-GOVERNANCE-008-2-run.png",
+  "UJ-GOVERNANCE-008-2.png",
+  "UJ-GOVERNANCE-008-3-done.png",
+  "UJ-GOVERNANCE-008-3.png",
+  "UJ-GOVERNANCE-008-4.png",
+  "UJ-GOVERNANCE-008-5-scorecard.png",
+  "UJ-GOVERNANCE-008-5.png",
+  "UJ-GOVERNANCE-008-6-consumption.png",
+  "UJ-GOVERNANCE-008-6.png",
+  "UJ-GOVERNANCE-008-7-headline.png",
+  "UJ-GOVERNANCE-008-7.png",
+  "UJ-GOVERNANCE-008-8-verdict.png",
+  "UJ-GOVERNANCE-008-8.png",
+  "UJ-GOVERNANCE-008-9-consumption.png",
+  "UJ-GOVERNANCE-008-9.png",
+  "UJ-GOVERNANCE-008-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-008-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-0.png",
+  "UJ-GOVERNANCE-008-1-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-1-limits.png",
+  "UJ-GOVERNANCE-008-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-1.png",
+  "UJ-GOVERNANCE-008-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-10.png",
+  "UJ-GOVERNANCE-008-11-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-11-cleared.png",
+  "UJ-GOVERNANCE-008-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-11.png",
+  "UJ-GOVERNANCE-008-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-2-form.png",
+  "UJ-GOVERNANCE-008-2-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-2-run.png",
+  "UJ-GOVERNANCE-008-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-2.png",
+  "UJ-GOVERNANCE-008-3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-3-done.png",
+  "UJ-GOVERNANCE-008-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-3.png",
+  "UJ-GOVERNANCE-008-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-4.png",
+  "UJ-GOVERNANCE-008-5-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-5-scorecard.png",
+  "UJ-GOVERNANCE-008-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-5.png",
+  "UJ-GOVERNANCE-008-6-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-6-consumption.png",
+  "UJ-GOVERNANCE-008-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-6.png",
+  "UJ-GOVERNANCE-008-7-headline.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-7-headline.png",
+  "UJ-GOVERNANCE-008-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-7.png",
+  "UJ-GOVERNANCE-008-8-verdict.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-8-verdict.png",
+  "UJ-GOVERNANCE-008-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-8.png",
+  "UJ-GOVERNANCE-008-9-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-9-consumption.png",
+  "UJ-GOVERNANCE-008-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-9.png",
+  "UJ-GOVERNANCE-008-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-008-KNOWN.webm"
+ }
+}

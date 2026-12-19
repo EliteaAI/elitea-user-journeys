@@ -1,0 +1,335 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-002-dataset-sources.js",
+ "run": "12181538",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent, an empty dataset, 1 AI dimension",
+   "ok": true,
+   "at": "123833",
+   "shot": "evidence/j2-0.png",
+   "ms": 5399
+  },
+  {
+   "n": "1",
+   "title": "Agent → Evaluation → Datasets: open the empty dataset",
+   "ok": true,
+   "at": "123839",
+   "loc": [
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow",
+    "casesPanel",
+    "dsView"
+   ],
+   "shot": "evidence/j2-1.png",
+   "ms": 8520
+  },
+  {
+   "n": "2",
+   "title": "Add-case options: type by hand, import a file, from chats and runs",
+   "ok": false,
+   "at": "123847",
+   "loc": [
+    "caseInput",
+    "importCtl",
+    "promoteCtl",
+    "dsView",
+    "caseAdd"
+   ],
+   "shot": "evidence/j2-2.png",
+   "ms": 4880
+  },
+  {
+   "n": "3",
+   "title": "Type 4 cases by hand: France, Italy, Spain, Canada",
+   "ok": true,
+   "at": "123852",
+   "loc": [
+    "caseInput",
+    "caseExpected",
+    "caseAdd",
+    "caseTexts",
+    "caseError",
+    "activeCount",
+    "casesPanel"
+   ],
+   "shot": "evidence/j2-3.png",
+   "ms": 47383
+  },
+  {
+   "n": "4",
+   "title": "Import cases from a CSV / JSON file",
+   "ok": false,
+   "at": "123940",
+   "loc": [
+    "importCtl",
+    "dsView"
+   ],
+   "shot": "evidence/j2-4.png",
+   "ms": 3525
+  },
+  {
+   "n": "5",
+   "title": "Promote a real chat turn into a case",
+   "ok": false,
+   "at": "123943",
+   "loc": [
+    "promoteCtl",
+    "dsView"
+   ],
+   "shot": "evidence/j2-5.png",
+   "ms": 3577
+  },
+  {
+   "n": "6",
+   "title": "Exclude the bad case (Spain): \"3 active\"",
+   "ok": true,
+   "at": "123947",
+   "loc": [
+    "caseTexts",
+    "caseInclude",
+    "activeCount",
+    "dsView",
+    "casesPanel",
+    "dsRow"
+   ],
+   "shot": "evidence/j2-6.png",
+   "ms": 7063
+  },
+  {
+   "n": "7",
+   "title": "Runs: pick the dataset and the dimension → Run evaluation: the run covers 3 cases",
+   "ok": true,
+   "at": "123954",
+   "loc": [
+    "viewRuns",
+    "form",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j2-7.png",
+   "ms": 41144
+  },
+  {
+   "n": "8",
+   "title": "Wait for completion: finished, 3 of 3 cases",
+   "ok": true,
+   "at": "124035",
+   "loc": [
+    "runRow"
+   ],
+   "shot": "evidence/j2-8.png",
+   "ms": 3463
+  },
+  {
+   "n": "9",
+   "title": "Scorecard: only the included cases are scored, the Spain case is not",
+   "ok": true,
+   "at": "124038",
+   "loc": [
+    "runOpen",
+    "card",
+    "results"
+   ],
+   "shot": "evidence/j2-9.png",
+   "ms": 8867
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the dataset is listed with 0 cases and its case panel opens",
+   "ok": true,
+   "observed": "qa5-evl2-capitals-12181538\n0 case(s)"
+  },
+  {
+   "step": "2",
+   "name": "a case can be typed by hand (input + Add case)",
+   "ok": true,
+   "observed": "manual form: true"
+  },
+  {
+   "step": "2",
+   "name": "an Import file and a From chats and runs option are offered",
+   "ok": false,
+   "observed": "import controls: 0, promote controls: 0; panel: Datasets\nqa5-evl2-capitals-12181538\n0 case(s)\nCases\nDelete dataset\nNo cases yet. A run needs at least one question to ask.\nWhat the agent is asked\nWhat the agent is asked\nExpected answer (optional)\nExpected answer (optional)\nAdd case\nRelease gate\nRelease gate suite\nRegression suite\nSave gate setting",
+   "defect": "P7"
+  },
+  {
+   "step": "3",
+   "name": "the 4 typed cases are listed",
+   "ok": true,
+   "observed": "What is the capital of France? | What is the capital of Italy? | What is the capital of Spain? | What is the capital of Canada? "
+  },
+  {
+   "step": "3",
+   "name": "the panel reads \"4 active\"",
+   "ok": true,
+   "observed": "4 active"
+  },
+  {
+   "step": "4",
+   "name": "an Import file control is offered for the dataset",
+   "ok": false,
+   "observed": "import controls: 0",
+   "defect": "P7"
+  },
+  {
+   "step": "5",
+   "name": "a From chats and runs (promote) control is offered for the dataset",
+   "ok": false,
+   "observed": "promote controls: 0",
+   "defect": "P7"
+  },
+  {
+   "step": "6",
+   "name": "the Spain case is unticked and the panel reads \"3 active\"",
+   "ok": true,
+   "observed": "checked=false chip=3 active"
+  },
+  {
+   "step": "6",
+   "name": "the dataset still holds 4 cases",
+   "ok": true,
+   "observed": "qa5-evl2-capitals-12181538\n4 case(s)"
+  },
+  {
+   "step": "7",
+   "name": "a new run row appears for 3 cases (the excluded one is not counted)",
+   "ok": true,
+   "observed": "31: running\n2 of 3 case(s)\nNo score\nScorecard\nStop "
+  },
+  {
+   "step": "8",
+   "name": "the run finished with 3 of 3 cases",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "9",
+   "name": "3 results, one per included case",
+   "ok": true,
+   "observed": "Case 13\n100 / 100\nThe agent answered Paris, which is the same capital city named in the expected answer. | Case 14\n100 / 100\nThe agent named Rome, which is the same capital city as the expected answer. | Case 16\n100 / 100\nThe agent named Ottawa, which is the same capital city as the expected answer."
+  },
+  {
+   "step": "9",
+   "name": "no result for the excluded Spain case (Case 15)",
+   "ok": true,
+   "observed": "cases scored: 13, 14, 16; excluded: 15"
+  },
+  {
+   "step": "9",
+   "name": "scores",
+   "ok": true,
+   "info": true,
+   "observed": "100 / 100, 100 / 100, 100 / 100"
+  }
+ ],
+ "defects": {
+  "P7": "reproduced"
+ },
+ "fixtures": {
+  "QA5-eval-capitals2-12181538": {
+   "kind": "agent",
+   "id": "42",
+   "versions": [
+    {
+     "name": "base",
+     "id": "47"
+    }
+   ]
+  },
+  "qa5-evl2-capitals-12181538": {
+   "kind": "dataset",
+   "id": "8",
+   "versions": []
+  },
+  "qa5-evl2-correct-12181538": {
+   "kind": "dimension",
+   "id": "9",
+   "versions": []
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "31"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-002",
+ "slug": "dataset-sources",
+ "n": 2,
+ "title": "Build the dataset from what I already have",
+ "priority": "2",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-002-dataset-sources.md",
+ "assets": [
+  "UJ-GOVERNANCE-002-0.png",
+  "UJ-GOVERNANCE-002-1-dataset.png",
+  "UJ-GOVERNANCE-002-1.png",
+  "UJ-GOVERNANCE-002-2-add-options.png",
+  "UJ-GOVERNANCE-002-2.png",
+  "UJ-GOVERNANCE-002-3-typed.png",
+  "UJ-GOVERNANCE-002-3.png",
+  "UJ-GOVERNANCE-002-4-import.png",
+  "UJ-GOVERNANCE-002-4.png",
+  "UJ-GOVERNANCE-002-5-promote.png",
+  "UJ-GOVERNANCE-002-5.png",
+  "UJ-GOVERNANCE-002-6-excluded.png",
+  "UJ-GOVERNANCE-002-6.png",
+  "UJ-GOVERNANCE-002-7-form.png",
+  "UJ-GOVERNANCE-002-7-run.png",
+  "UJ-GOVERNANCE-002-7.png",
+  "UJ-GOVERNANCE-002-8-done.png",
+  "UJ-GOVERNANCE-002-8.png",
+  "UJ-GOVERNANCE-002-9-scorecard.png",
+  "UJ-GOVERNANCE-002-9.png",
+  "UJ-GOVERNANCE-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-0.png",
+  "UJ-GOVERNANCE-002-1-dataset.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-1-dataset.png",
+  "UJ-GOVERNANCE-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-1.png",
+  "UJ-GOVERNANCE-002-2-add-options.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-2-add-options.png",
+  "UJ-GOVERNANCE-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-2.png",
+  "UJ-GOVERNANCE-002-3-typed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-3-typed.png",
+  "UJ-GOVERNANCE-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-3.png",
+  "UJ-GOVERNANCE-002-4-import.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-4-import.png",
+  "UJ-GOVERNANCE-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-4.png",
+  "UJ-GOVERNANCE-002-5-promote.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-5-promote.png",
+  "UJ-GOVERNANCE-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-5.png",
+  "UJ-GOVERNANCE-002-6-excluded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-6-excluded.png",
+  "UJ-GOVERNANCE-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-6.png",
+  "UJ-GOVERNANCE-002-7-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-7-form.png",
+  "UJ-GOVERNANCE-002-7-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-7-run.png",
+  "UJ-GOVERNANCE-002-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-7.png",
+  "UJ-GOVERNANCE-002-8-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-8-done.png",
+  "UJ-GOVERNANCE-002-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-8.png",
+  "UJ-GOVERNANCE-002-9-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-9-scorecard.png",
+  "UJ-GOVERNANCE-002-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-9.png",
+  "UJ-GOVERNANCE-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-002-KNOWN.webm"
+ }
+}
