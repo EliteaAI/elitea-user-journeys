@@ -1,0 +1,429 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-005-trajectory-recorded.js",
+ "run": "12181718",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): toolkit, sub-agent with getUser, lead agent with getPost + the sub-agent, dataset case with a fake token, judge",
+   "ok": true,
+   "at": "141809",
+   "shot": "evidence/j5-0.png",
+   "ms": 6570
+  },
+  {
+   "n": "1",
+   "title": "Run limits: save limits that run each case as an \"Agent run (tools, steps and trajectory)\"",
+   "ok": true,
+   "at": "141816",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "limitsToggle",
+    "suitesPanel",
+    "suiteName",
+    "suiteMode",
+    "option",
+    "suiteRuntimeNote",
+    "suiteSave",
+    "suiteError"
+   ],
+   "shot": "evidence/j5-1.png",
+   "ms": 47616
+  },
+  {
+   "n": "2",
+   "title": "Runs: pick the dataset, the agent-run limits and the judge → Run evaluation: the run starts for 1 case",
+   "ok": true,
+   "at": "141903",
+   "loc": [
+    "limitsToggle",
+    "runRows",
+    "formSelect",
+    "option",
+    "runDim",
+    "form",
+    "start",
+    "startError",
+    "runRow"
+   ],
+   "shot": "evidence/j5-2.png",
+   "ms": 42370
+  },
+  {
+   "n": "3",
+   "title": "Wait for completion: finished, 1 of 1 case",
+   "ok": true,
+   "at": "141946",
+   "loc": [
+    "runRow"
+   ],
+   "shot": "evidence/j5-3.png",
+   "ms": 3414
+  },
+  {
+   "n": "4",
+   "title": "Scorecard: the answer is scored and the Trajectory card shows the run's steps and tool counters",
+   "ok": true,
+   "at": "141949",
+   "loc": [
+    "runOpen",
+    "card",
+    "traj",
+    "results",
+    "stat",
+    "cardPaper",
+    "trajNone"
+   ],
+   "shot": "evidence/j5-4.png",
+   "ms": 9397
+  },
+  {
+   "n": "5",
+   "title": "Step list: every model and tool call in order, each tool step with its arguments and output",
+   "ok": false,
+   "at": "141959",
+   "loc": [
+    "caseSummary",
+    "steps",
+    "stepItems",
+    "counts",
+    "cardPaper"
+   ],
+   "shot": "evidence/j5-5.png",
+   "ms": 10809
+  },
+  {
+   "n": "6",
+   "title": "Sub-agent: its model and tool calls are nested under the parent's call to it",
+   "ok": false,
+   "at": "142009",
+   "loc": [
+    "nestedLists",
+    "stepItems",
+    "cardPaper"
+   ],
+   "shot": "evidence/j5-6.png",
+   "ms": 4970
+  },
+  {
+   "n": "7",
+   "title": "Secrets: the fake token from the case input is masked in the stored trajectory",
+   "ok": false,
+   "at": "142014",
+   "loc": [
+    "steps",
+    "caseSummary",
+    "stepItems",
+    "cardPaper"
+   ],
+   "shot": "evidence/j5-7.png",
+   "ms": 4941
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "delegation grant approved",
+   "ok": true,
+   "info": true,
+   "observed": "4: HTTP 200 approved"
+  },
+  {
+   "step": "0",
+   "name": "case",
+   "ok": true,
+   "info": true,
+   "observed": "29"
+  },
+  {
+   "step": "1",
+   "name": "the agent-run mode is chosen and explained (\"runs the pinned agent version on the worker with its tools\")",
+   "ok": true,
+   "observed": "Agent run (tools, steps and trajectory) · Each case runs the pinned agent version on the worker with its tools, under the same controls as a chat. A run is unattended: a step that needs a person’s approval fails the case."
+  },
+  {
+   "step": "1",
+   "name": "the limits are saved with no error",
+   "ok": true,
+   "observed": "saved"
+  },
+  {
+   "step": "2",
+   "name": "the start form shows the agent-run limits chosen",
+   "ok": true,
+   "observed": "Dataset\nqa5-evl5-12181718\nDataset\nRun limits\nqa5-evl5-agent-run-12181718\nRun limits\nHow a case runs\n\nHow a case runs\nScore against\ninput AI\noutput AI\noutput format AI\noutput human\nqa5-evl1-correct-12181518\nqa5-evl1-french-12181518\nqa5-evl1-marker-12181518\nqa5-evl2-correct-12181538\nqa5-evl3-capital-1"
+  },
+  {
+   "step": "2",
+   "name": "a new run row appears for 1 case",
+   "ok": true,
+   "observed": "38: finished\n1 of 1 case(s)\nScore 100\nScorecard "
+  },
+  {
+   "step": "3",
+   "name": "the run finished with 1 of 1 case",
+   "ok": true,
+   "observed": "finished\n1 of 1 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "4",
+   "name": "trajectory counters",
+   "ok": true,
+   "info": true,
+   "observed": "{\"p50\":\"8\",\"tool-calls\":\"3\",\"tool-errors\":\"0\",\"retries\":\"0\",\"distinct-tools\":\"3 per case, 3 in all\",\"redundant\":\"0 (0% of tool calls)\",\"guardrail\":\"0\",\"step-limit\":\"0 of 1 case(s)\"}"
+  },
+  {
+   "step": "4",
+   "name": "no \"LLM calls\" counter on the card (old strip: LLM calls 3 · Tool calls 2 …); model calls only appear as steps",
+   "ok": true,
+   "info": true,
+   "observed": "not shown"
+  },
+  {
+   "step": "4",
+   "name": "the judge scored the answer at or above the target 70",
+   "ok": true,
+   "observed": "Case 29\n100 / 100\nThe agent correctly identifies Leanne Graham (Sincere@april.biz) as the author of JSONPlaceholder post 3."
+  },
+  {
+   "step": "4",
+   "name": "the Trajectory card is shown (not \"No case recorded its steps\")",
+   "ok": true,
+   "observed": {
+    "p50": "8",
+    "tool-calls": "3",
+    "tool-errors": "0",
+    "retries": "0",
+    "distinct-tools": "3 per case, 3 in all",
+    "redundant": "0 (0% of tool calls)",
+    "guardrail": "0",
+    "step-limit": "0 of 1 case(s)"
+   }
+  },
+  {
+   "step": "4",
+   "name": "tool calls counted: getPost, getUser and the sub-agent (>= 3), 0 tool errors, 0 retries",
+   "ok": true,
+   "observed": {
+    "p50": "8",
+    "tool-calls": "3",
+    "tool-errors": "0",
+    "retries": "0",
+    "distinct-tools": "3 per case, 3 in all",
+    "redundant": "0 (0% of tool calls)",
+    "guardrail": "0",
+    "step-limit": "0 of 1 case(s)"
+   }
+  },
+  {
+   "step": "5",
+   "name": "steps",
+   "ok": true,
+   "info": true,
+   "observed": "model_call global.openai.gpt-5.6-terra (791 ms) → tool_call getPost (218 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → tool_call getUser (106 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → delegation QA5-evl5-sub-12181718 (6.6 s) → model_call global.openai.gpt-5.6-terra (297 ms) → output output (0 ms)"
+  },
+  {
+   "step": "5",
+   "name": "model-call durations",
+   "ok": true,
+   "info": true,
+   "observed": "model_call global.openai.gpt-5.6-terra (791 ms) | model_call global.openai.gpt-5.6-terra (0 ms) | model_call global.openai.gpt-5.6-terra (0 ms) | model_call global.openai.gpt-5.6-terra (0 ms) | model_call global.openai.gpt-5.6-terra (297 ms)"
+  },
+  {
+   "step": "5",
+   "name": "the case row counts its steps and tool calls (\"N step(s), M tool call(s), 0 error(s)\")",
+   "ok": true,
+   "observed": "8 step(s), 3 tool call(s), 0 error(s), 0 retry(ies)"
+  },
+  {
+   "step": "5",
+   "name": "model calls are listed as steps (old: #1 LLM · calls getPost …)",
+   "ok": true,
+   "observed": "5 model call step(s)"
+  },
+  {
+   "step": "5",
+   "name": "getPost comes before the sub-agent call, the final output last",
+   "ok": true,
+   "observed": {
+    "iPost": 1,
+    "iDel": 6,
+    "iOut": 8
+   }
+  },
+  {
+   "step": "5",
+   "name": "each tool step shows its output (getPost returns post 3 with userId 1)",
+   "ok": true,
+   "observed": "tool_call getPost (218 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa sit aut\", \"body\": \"et iusto sed quo iure\\nvoluptatem occaecati omnis eligendi aut ad\\nv"
+  },
+  {
+   "step": "5",
+   "name": "each tool step shows its arguments (old: Input { \"id\": 3 })",
+   "ok": false,
+   "observed": "tool_call getPost (218 ms)",
+   "defect": "P20"
+  },
+  {
+   "step": "6",
+   "name": "where getUser sits",
+   "ok": true,
+   "info": true,
+   "observed": "getUser #5, the sub-agent call #7; nested lists 0"
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent's getUser is recorded",
+   "ok": true,
+   "observed": "model_call global.openai.gpt-5.6-terra (791 ms) → tool_call getPost (218 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → tool_call getUser (106 ms) → model_call global.openai.gpt-5.6-terra (0 ms) → delegation QA5-evl5-sub-12181718 (6.6 s) → model_call global.openai.gpt-5.6-terra (297 ms) → output output (0 ms)"
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent's steps are grouped under it or labelled with it (old: indented, \"in TRJ2SingleToolkit\")",
+   "ok": false,
+   "observed": "nested lists 0; tool_call getUser (106 ms)",
+   "defect": "P18"
+  },
+  {
+   "step": "7",
+   "name": "case input in the row header (the dataset input as typed; old Content tab shows it too)",
+   "ok": true,
+   "info": true,
+   "observed": "raw token shown in the header"
+  },
+  {
+   "step": "7",
+   "name": "a mask placeholder is shown in the steps",
+   "ok": true,
+   "info": true,
+   "observed": "no"
+  },
+  {
+   "step": "7",
+   "name": "the token reached the trajectory (the sub-agent echoes it), so masking is tested",
+   "ok": true,
+   "observed": "delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}"
+  },
+  {
+   "step": "7",
+   "name": "no step of the stored trajectory shows the raw token",
+   "ok": false,
+   "observed": "1 raw occurrence(s); delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}",
+   "defect": "P19"
+  }
+ ],
+ "defects": {
+  "P20": "reproduced",
+  "P18": "reproduced",
+  "P19": "reproduced"
+ },
+ "fixtures": {
+  "qa5-evl5-jsonph-12181718": {
+   "kind": "toolkit",
+   "id": "16",
+   "versions": []
+  },
+  "QA5-evl5-sub-12181718": {
+   "kind": "agent",
+   "id": "55",
+   "versions": [
+    {
+     "name": "base",
+     "id": "60"
+    }
+   ]
+  },
+  "QA5-evl5-lead-12181718": {
+   "kind": "agent",
+   "id": "56",
+   "versions": [
+    {
+     "name": "base",
+     "id": "61"
+    }
+   ]
+  },
+  "qa5-evl5-12181718": {
+   "kind": "dataset",
+   "id": "16",
+   "versions": []
+  },
+  "qa5-evl5-judge-12181718": {
+   "kind": "dimension",
+   "id": "25",
+   "versions": []
+  },
+  "suite": {
+   "kind": "eval_suite",
+   "name": "qa5-evl5-agent-run-12181718"
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "38"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-005",
+ "slug": "trajectory-recorded",
+ "n": 5,
+ "title": "See how the agent got its answer",
+ "priority": "1",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-005-trajectory-recorded.md",
+ "assets": [
+  "UJ-EVAL-005-0.png",
+  "UJ-EVAL-005-1-limits.png",
+  "UJ-EVAL-005-1.png",
+  "UJ-EVAL-005-2-form.png",
+  "UJ-EVAL-005-2.png",
+  "UJ-EVAL-005-3-done.png",
+  "UJ-EVAL-005-3.png",
+  "UJ-EVAL-005-4-trajectory.png",
+  "UJ-EVAL-005-4.png",
+  "UJ-EVAL-005-5-steps.png",
+  "UJ-EVAL-005-5.png",
+  "UJ-EVAL-005-6-subagent.png",
+  "UJ-EVAL-005-6.png",
+  "UJ-EVAL-005-7-masking.png",
+  "UJ-EVAL-005-7.png",
+  "UJ-EVAL-005-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-0.png",
+  "UJ-EVAL-005-1-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-1-limits.png",
+  "UJ-EVAL-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-1.png",
+  "UJ-EVAL-005-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-2-form.png",
+  "UJ-EVAL-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-2.png",
+  "UJ-EVAL-005-3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-3-done.png",
+  "UJ-EVAL-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-3.png",
+  "UJ-EVAL-005-4-trajectory.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-4-trajectory.png",
+  "UJ-EVAL-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-4.png",
+  "UJ-EVAL-005-5-steps.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-5-steps.png",
+  "UJ-EVAL-005-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-5.png",
+  "UJ-EVAL-005-6-subagent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-6-subagent.png",
+  "UJ-EVAL-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-6.png",
+  "UJ-EVAL-005-7-masking.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-7-masking.png",
+  "UJ-EVAL-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-7.png",
+  "UJ-EVAL-005-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-005-KNOWN.webm"
+ }
+}

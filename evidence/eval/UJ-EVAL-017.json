@@ -1,0 +1,276 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-017-no-dataset-health-check.js",
+ "run": "12190157",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): an agent with two conversation starters and no dataset",
+   "ok": true,
+   "at": "225727",
+   "shot": "evidence/j17-0.png",
+   "ms": 5180
+  },
+  {
+   "n": "1",
+   "title": "Agent → Evaluation → Datasets: the agent without a dataset is offered the platform health check",
+   "ok": false,
+   "at": "225732",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewDatasets"
+   ],
+   "shot": "evidence/j17-1.png",
+   "ms": 13252
+  },
+  {
+   "n": "2",
+   "title": "Runs → run form: a health check can be run without a dataset",
+   "ok": false,
+   "at": "225746",
+   "loc": [
+    "viewRuns",
+    "form",
+    "dsSelect",
+    "options"
+   ],
+   "shot": "evidence/j17-2.png",
+   "ms": 11558
+  },
+  {
+   "n": "3",
+   "title": "Admin → Configuration: an evaluation mode Live / History / Hybrid with sampling caps",
+   "ok": false,
+   "at": "225757",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j17-3.png",
+   "ms": 10336
+  },
+  {
+   "n": "4",
+   "title": "Admin → Features: the platform health-check probes can be edited",
+   "ok": false,
+   "at": "225807",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j17-4.png",
+   "ms": 8571
+  },
+  {
+   "n": "5",
+   "title": "Admin → Schedules: a routine that scores agents with no dataset",
+   "ok": false,
+   "at": "225816",
+   "loc": [
+    "main",
+    "routinesTable"
+   ],
+   "shot": "evidence/j17-5.png",
+   "ms": 8598
+  },
+  {
+   "n": "6",
+   "title": "Settings → General: the project can allow evaluation from chat history",
+   "ok": false,
+   "at": "225825",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j17-6.png",
+   "ms": 8690
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Datasets view",
+   "ok": true,
+   "info": true,
+   "observed": "Library Datasets Runs Datasets No datasets yet. Add one, then add the questions you want the agent scored on."
+  },
+  {
+   "step": "1",
+   "name": "empty state: \"No datasets yet…\"",
+   "ok": true,
+   "observed": "Library Datasets Runs Datasets No datasets yet. Add one, then add the questions you want the agent scored on."
+  },
+  {
+   "step": "1",
+   "name": "a \"Platform health check\" dataset (probes + starters) exists or is offered (old: generated on the first scheduled run)",
+   "ok": false,
+   "observed": "Library Datasets Runs Datasets No datasets yet. Add one, then add the questions you want the agent scored on.",
+   "defect": "P4"
+  },
+  {
+   "step": "2",
+   "name": "Dataset options",
+   "ok": true,
+   "info": true,
+   "observed": ""
+  },
+  {
+   "step": "2",
+   "name": "Run form",
+   "ok": true,
+   "info": true,
+   "observed": "Dataset Dataset Run limits Run limits How a case runs How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl11-correct-12182052 qa5-evl11-correct-12182100 qa5-evl12-correct-12182143 qa5-evl12-correct-12182148 qa5-evl12-correct-12182153 qa5-evl"
+  },
+  {
+   "step": "2",
+   "name": "the run form asks for a dataset: \"Choose a dataset.\"",
+   "ok": true,
+   "observed": "Dataset Dataset Run limits Run limits How a case runs How a case runs Score against input AI output AI output format AI output human qa5-evl10-judge-12182022 qa5-evl11-correct-12182052 qa5-evl11-corre"
+  },
+  {
+   "step": "2",
+   "name": "the Dataset list offers the platform health check (old: probes \"in role, on topic, refuses injection\" + starters)",
+   "ok": false,
+   "observed": "",
+   "defect": "P4"
+  },
+  {
+   "step": "3",
+   "name": "Configuration",
+   "ok": true,
+   "info": true,
+   "observed": "Configuration PEOPLE AND ACCESS Authentication Session Policy MODELS AND SPEND Guardrails LLM Proxy LLM Governance Not available here Circuit Breaker AGENTS AND GOVERNANCE MCP Servers Worker Egress Code Packages Cloud Browser Remote Agents Connector Catalogue Run Caps Delegation Agent tools Proactive agents Approvals Notifications Approval Policy AI Disclosure Platform Preamble Agent Lifecycle Credential Review Web Search SECURITY Entitlement Export Break-glass Security Signals PLATFORM Default "
+  },
+  {
+   "step": "3",
+   "name": "an evaluation mode setting (old: \"Evaluation mode\" Live · History · Hybrid \"history first, live when there is too little\")",
+   "ok": false,
+   "observed": "Configuration PEOPLE AND ACCESS Authentication Session Policy MODELS AND SPEND Guardrails LLM Proxy LLM Governance Not available here Circuit Breaker AGENTS AND GOVERNANCE MCP Servers Worker Egress Co",
+   "defect": "P4"
+  },
+  {
+   "step": "3",
+   "name": "per-chat and per-user sampling caps (old: \"Max turns per conversation\" 2, \"Max share of turns from one user\" 0.34)",
+   "ok": false,
+   "observed": "Configuration PEOPLE AND ACCESS Authentication Session Policy MODELS AND SPEND Guardrails LLM Proxy LLM Governance Not available here Circuit Breaker AGENTS AND GOVERNANCE MCP Servers Worker Egress Co",
+   "defect": "P4"
+  },
+  {
+   "step": "4",
+   "name": "Features",
+   "ok": true,
+   "info": true,
+   "observed": "Features MCP Configuration Agent Publishing Skill Publishing Support Assistant Voice Features Analytics Share Links Control Model Context Protocol exposure across the platform. Enable MCP Master switch for MCP (Model Context Protocol). When disabled, the MCP proxy and tool-sync endpoints refuse with 403 and every MCP entry point is hidden. Show MCPs in UI When disabled, hides MCP entry points in the UI while leaving the MCP API endpoints working. Discard Save"
+  },
+  {
+   "step": "4",
+   "name": "a list of platform probes for agents with no dataset (old: Probe 1–4, Add probe, Save probes)",
+   "ok": false,
+   "observed": "Features MCP Configuration Agent Publishing Skill Publishing Support Assistant Voice Features Analytics Share Links Control Model Context Protocol exposure across the platform. Enable MCP Master switc",
+   "defect": "P4"
+  },
+  {
+   "step": "5",
+   "name": "evaluation routines",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "release_gate Evaluates release gates whose evaluation runs finished, and starts the scheduled re-evaluation of released agents."
+   ]
+  },
+  {
+   "step": "5",
+   "name": "a scheduled evaluation routine for every agent (old: Agent Evaluation cron), not only \"re-evaluation of released agents\"",
+   "ok": false,
+   "observed": [
+    "release_gate Evaluates release gates whose evaluation runs finished, and starts the scheduled re-evaluation of released agents."
+   ],
+   "defect": "P4"
+  },
+  {
+   "step": "6",
+   "name": "Settings → General",
+   "ok": true,
+   "info": true,
+   "observed": "Settings General Settings PROJECT General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage PERSONAL Profile Preferences AI Personality Memory Personal Tokens Devices Notifications Privacy GENERAL P Private Teammates: 1 AI CONFIGURATIONS Basic OpenAI Template OpenAI-BaseURL: https://demo.elitea.ai/llm/v1 Server URL: https://demo.elitea.ai/api/v2 Project ID: 15 DEFAULT MODULES Module Chats Agents Image creation Enable AI-powered image g"
+  },
+  {
+   "step": "6",
+   "name": "a consent \"Evaluate agents from chat history\" (old: Settings → General → Evaluation card)",
+   "ok": false,
+   "observed": "Settings General Settings PROJECT General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage PERSONAL Profile Preferences AI Personality Mem",
+   "defect": "P4"
+  }
+ ],
+ "defects": {
+  "P4": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl17-nods-12190157": {
+   "kind": "agent",
+   "id": "84",
+   "versions": [
+    {
+     "name": "v1",
+     "id": "103"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-017",
+ "slug": "no-dataset-health-check",
+ "n": 17,
+ "title": "Score an agent that has no dataset yet",
+ "priority": "2",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL (no equivalent)",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-017-no-dataset-health-check.md",
+ "assets": [
+  "UJ-EVAL-017-0.png",
+  "UJ-EVAL-017-1-datasets.png",
+  "UJ-EVAL-017-1.png",
+  "UJ-EVAL-017-2-form.png",
+  "UJ-EVAL-017-2.png",
+  "UJ-EVAL-017-3-configuration.png",
+  "UJ-EVAL-017-3.png",
+  "UJ-EVAL-017-4-features.png",
+  "UJ-EVAL-017-4.png",
+  "UJ-EVAL-017-5-schedules.png",
+  "UJ-EVAL-017-5.png",
+  "UJ-EVAL-017-6-settings.png",
+  "UJ-EVAL-017-6.png",
+  "UJ-EVAL-017-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-0.png",
+  "UJ-EVAL-017-1-datasets.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-1-datasets.png",
+  "UJ-EVAL-017-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-1.png",
+  "UJ-EVAL-017-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-2-form.png",
+  "UJ-EVAL-017-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-2.png",
+  "UJ-EVAL-017-3-configuration.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-3-configuration.png",
+  "UJ-EVAL-017-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-3.png",
+  "UJ-EVAL-017-4-features.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-4-features.png",
+  "UJ-EVAL-017-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-4.png",
+  "UJ-EVAL-017-5-schedules.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-5-schedules.png",
+  "UJ-EVAL-017-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-5.png",
+  "UJ-EVAL-017-6-settings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-6-settings.png",
+  "UJ-EVAL-017-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-6.png",
+  "UJ-EVAL-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-017-KNOWN.webm"
+ }
+}

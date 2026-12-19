@@ -1,0 +1,107 @@
+{
+ "spec": "j5-trajectory-recorded.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the agent-run mode is chosen and explained (\"runs the pinned agent version on the worker with its tools\")",
+   "cond": "/Agent run/.test(modeNow) && /with its tools/.test(note1)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the limits are saved with no error",
+   "cond": "err === ''",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the start form shows the agent-run limits chosen",
+   "cond": "formText.includes(suiteName)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a new run row appears for 1 case",
+   "cond": "!!runId && /of 1 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the run finished with 1 of 1 case",
+   "cond": "/^finished/m.test(t) && /1 of 1 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the judge scored the answer at or above the target 70",
+   "cond": "score >= 70",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the Trajectory card is shown (not \"No case recorded its steps\")",
+   "cond": "await loc('traj').count() > 0 && await loc('trajNone').count() === 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "tool calls counted: getPost, getUser and the sub-agent (>= 3), 0 tool errors, 0 retries",
+   "cond": "Number(stats['tool-calls']) >= 3 && stats['tool-errors'] === '0' && stats.retries === '0'",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the case row counts its steps and tool calls (\"N step(s), M tool call(s), 0 error(s)\")",
+   "cond": "/\\d+ step\\(s\\)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "model calls are listed as steps (old: #1 LLM · calls getPost …)",
+   "cond": "models >= 2",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "getPost comes before the sub-agent call, the final output last",
+   "cond": "iPost >= 0 && iDel > iPost && (iOut === -1 || iOut > iDel)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "each tool step shows its output (getPost returns post 3 with userId 1)",
+   "cond": "/ea molestias/.test(list[iPost] || '')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "each tool step shows its arguments (old: Input { \"id\": 3 })",
+   "cond": "/\"?id\"?\\s*:\\s*3\\b/.test(firstLine(list[iPost] || '')) || /Input/.test(list[iPost] || '')",
+   "defect": "P20"
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent\\'s getUser is recorded",
+   "cond": "iUser >= 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent\\'s steps are grouped under it or labelled with it (old: indented, \"in TRJ2SingleToolkit\")",
+   "cond": "nested > 0 || firstLine(userLine).includes(subName)",
+   "defect": "P18"
+  },
+  {
+   "step": "7",
+   "name": "the token reached the trajectory (the sub-agent echoes it), so masking is tested",
+   "cond": "/FAKE_TOKEN|MASKED|REDACTED/.test(list[iDel] || '') || leaks > 0 || masked",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "no step of the stored trajectory shows the raw token",
+   "cond": "leaks === 0",
+   "defect": "P19"
+  }
+ ]
+}

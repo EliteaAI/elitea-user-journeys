@@ -1,0 +1,408 @@
+{
+ "spec": "specs/eval/journeys/UJ-EVAL-016-scheduled-reeval.js",
+ "run": "12190126",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent v1, dataset with 2 cases, 1 AI dimension",
+   "ok": true,
+   "at": "222645",
+   "shot": "evidence/j16-0.png",
+   "ms": 5670
+  },
+  {
+   "n": "1",
+   "title": "Settings → General: the project can allow (or refuse) the scheduled evaluation",
+   "ok": false,
+   "at": "222651",
+   "loc": [
+    "settingsMain"
+   ],
+   "shot": "evidence/j16-1.png",
+   "ms": 8340
+  },
+  {
+   "n": "2",
+   "title": "Admin → Schedules: the routine that starts the scheduled re-evaluation",
+   "ok": true,
+   "at": "222659",
+   "loc": [
+    "routineRow"
+   ],
+   "shot": "evidence/j16-2.png",
+   "ms": 5369
+  },
+  {
+   "n": "3",
+   "title": "Datasets → the dataset → Release gate on, correct \"Score at least\" 70, Re-evaluate every (days) 1 → Save",
+   "ok": true,
+   "at": "222704",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow",
+    "gate",
+    "gateToggle",
+    "gateAdd",
+    "critDim",
+    "option",
+    "critValue",
+    "cadence",
+    "gateSave",
+    "viewRuns"
+   ],
+   "shot": "evidence/j16-3.png",
+   "ms": 58494
+  },
+  {
+   "n": "4",
+   "title": "The new (unpublished) agent is scored on the schedule (old: queued \"new\", trigger scheduled)",
+   "ok": false,
+   "at": "222803",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRows",
+    "routineRow"
+   ],
+   "shot": "evidence/j16-4.png",
+   "ms": 278424
+  },
+  {
+   "n": "5",
+   "title": "Publish v1 (low risk tier): ⋮ → Publish → wizard → Validation → Publish: \"published to the Catalog\"",
+   "ok": true,
+   "at": "223241",
+   "loc": [
+    "versionTrigger",
+    "lifecycle",
+    "publishItem",
+    "wiz",
+    "wizNext",
+    "notice"
+   ],
+   "shot": "evidence/j16-5.png",
+   "ms": 50403
+  },
+  {
+   "n": "6",
+   "title": "Wait for the scheduler: it starts a run of the published release by itself (no Run evaluation click)",
+   "ok": true,
+   "at": "223332",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRows",
+    "runRow"
+   ],
+   "shot": "evidence/j16-6.png",
+   "ms": 289376
+  },
+  {
+   "n": "7",
+   "title": "The scheduled run says it was scheduled (old badge \"Scheduled\": \"Started by the scheduled evaluation\")",
+   "ok": false,
+   "at": "223821",
+   "loc": [
+    "runRow",
+    "runOpen",
+    "card"
+   ],
+   "shot": "evidence/j16-7.png",
+   "ms": 7235
+  },
+  {
+   "n": "8",
+   "title": "Cleanup: release gate off (the cadence goes with it) → Save",
+   "ok": true,
+   "at": "223828",
+   "loc": [
+    "versionTrigger",
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow",
+    "gate",
+    "gateToggle",
+    "gateSave",
+    "viewRuns",
+    "cadence"
+   ],
+   "shot": "evidence/j16-8.png",
+   "ms": 21928
+  },
+  {
+   "n": "9",
+   "title": "Cleanup: unpublish v1 from the Catalog",
+   "ok": true,
+   "at": "223850",
+   "loc": [
+    "versionTrigger",
+    "versionItem",
+    "lifecycle",
+    "unpublishItem",
+    "unpublishConfirm",
+    "notice",
+    "lcError"
+   ],
+   "shot": "evidence/j16-9.png",
+   "ms": 75904
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Settings → General",
+   "ok": true,
+   "info": true,
+   "observed": "Settings General Settings PROJECT General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage PERSONAL Profile Preferences AI Personality Memory Personal Tokens Devices Notifications Privacy GENERAL P Private Teammates: 1 AI CONFIGURATIONS Basic OpenAI Template OpenAI-BaseURL: https://demo.elitea.ai/llm/v1 Server URL: https://demo.elitea.ai/api/v2 Project ID: 15 DEFAULT MODULES Module Chats Agents Image creation Enable AI-powered image generation capabilities. Each image is billed. No image model is configured for this deployment Data "
+  },
+  {
+   "step": "1",
+   "name": "a project setting for the scheduled evaluation (old: \"Evaluate agents from chat history\", Default dataset \"Used by the scheduled evaluation\")",
+   "ok": false,
+   "observed": "Settings General Settings PROJECT General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage PERSONAL Profile Preferences AI Personality Memory Personal Tokens Devices Notifications Privacy GENERAL P Private Teammates: 1 AI CONFIGURATIONS B",
+   "defect": "P5"
+  },
+  {
+   "step": "2",
+   "name": "routine row",
+   "ok": true,
+   "info": true,
+   "observed": "main.release_gate Evaluates release gates whose evaluation runs finished, and starts the scheduled re-evaluation of released agents. 5m Default 12/19/2026, 1:22:17 AM 12/19/2026, 1:27:17 AM"
+  },
+  {
+   "step": "2",
+   "name": "the routine main.release_gate is listed: \"starts the scheduled re-evaluation of released agents\", schedule 5m, with a Last run",
+   "ok": true,
+   "observed": "main.release_gate Evaluates release gates whose evaluation runs finished, and starts the scheduled re-evaluation of released agents. 5m Default 12/19/2026, 1:22:17 AM 12/19/2026, 1:27:17 AM | last 12/19/2026, 1:22:17 AM"
+  },
+  {
+   "step": "3",
+   "name": "the cadence field reads \"Re-evaluate every (days)\" with \"Blank turns the scheduled re-evaluation off.\"",
+   "ok": true,
+   "observed": "Release gate Release gate suite Regression suite Dimension qa5-evl16-correct-12190126 Dimension Rule Score at least Rule Min score (0-100) Min score (0-100) Add criterion (1 of 5) Re-evaluate every (days) Re-evaluate every (days) Blank turns the scheduled re-evaluation off. Save gate settings"
+  },
+  {
+   "step": "3",
+   "name": "saved and read back: gate on, cadence 1 day",
+   "ok": true,
+   "observed": " | cadence 1"
+  },
+  {
+   "step": "4",
+   "name": "scheduler passes waited (Admin → Schedules Last run)",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "seen": 1,
+    "last": "12/19/2026, 1:32:17 AM",
+    "waited": 255
+   }
+  },
+  {
+   "step": "4",
+   "name": "a scheduler pass happened (Last run moved)",
+   "ok": true,
+   "observed": {
+    "seen": 1,
+    "last": "12/19/2026, 1:32:17 AM",
+    "waited": 255
+   }
+  },
+  {
+   "step": "4",
+   "name": "the scheduler started a run of the new version (old: new / changed versions are queued)",
+   "ok": false,
+   "observed": {
+    "before": 0,
+    "after": 0,
+    "added": []
+   },
+   "defect": "P36"
+  },
+  {
+   "step": "5",
+   "name": "v1 is published (notice \"This version is published…\")",
+   "ok": true,
+   "observed": "This version is published to the Catalog."
+  },
+  {
+   "step": "6",
+   "name": "scheduled run row",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "waited": 269,
+    "schedRun": "81",
+    "row": "finished\n2 of 2 case(s)\nScore 100\nScorecard"
+   }
+  },
+  {
+   "step": "6",
+   "name": "a run nobody started appears in Runs within ~15 min of publishing, and finishes with 2 of 2 cases",
+   "ok": true,
+   "observed": {
+    "waited": 269,
+    "schedRun": "81",
+    "row": "finished\n2 of 2 case(s)\nScore 100\nScorecard"
+   }
+  },
+  {
+   "step": "7",
+   "name": "row + scorecard",
+   "ok": true,
+   "info": true,
+   "observed": "finished 2 of 2 case(s) Score 100 Scorecard || Scorecard 2 of 2 case(s)Overall 100 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used. Consumption Agent 118 tokens not priced 2 call(s) Judge 459 tokens not priced 2 call(s) Total 577 tokens not priced 4 call(s) Money is an estimate at the catalogue rate. Efficiency Latency p50 1.7 s Latency p95 2.6 s Timeouts 0 Tokens per case 289 Cost per c"
+  },
+  {
+   "step": "7",
+   "name": "the run row or its scorecard names the trigger \"Scheduled\"",
+   "ok": false,
+   "observed": "finished 2 of 2 case(s) Score 100 Scorecard || Scorecard 2 of 2 case(s)Overall 100 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used. Consumption Agent 118 tokens not priced 2 call(s) Judge 45",
+   "defect": "P5"
+  },
+  {
+   "step": "8",
+   "name": "the gate reads back off and the cadence field is gone",
+   "ok": true,
+   "observed": {
+    "on": false,
+    "cadShown": 0
+   }
+  },
+  {
+   "step": "9",
+   "name": "v1 is unpublished (notice \"This version is no longer published.\", no error)",
+   "ok": true,
+   "observed": "This version is no longer published."
+  }
+ ],
+ "defects": {
+  "P5": "reproduced",
+  "P36": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl16-sched-12190126": {
+   "kind": "agent",
+   "id": "82",
+   "versions": [
+    {
+     "name": "v1",
+     "id": "100"
+    }
+   ]
+  },
+  "qa5-evl16-12190126": {
+   "kind": "dataset",
+   "id": "39",
+   "versions": []
+  },
+  "qa5-evl16-correct-12190126": {
+   "kind": "dimension",
+   "id": "53",
+   "versions": []
+  },
+  "versions": {
+   "v1": "100"
+  },
+  "published": {
+   "kind": "catalog_version",
+   "name": "qa5-evl16-v1-12190126",
+   "unpublished": true
+  },
+  "scheduledRun": {
+   "kind": "eval_run",
+   "id": "81"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [
+  {
+   "at": "223755",
+   "err": "net::ERR_HTTP2_PROTOCOL_ERROR",
+   "url": "/api/v2/events/prompt_lib/15"
+  },
+  {
+   "at": "223755",
+   "err": "net::ERR_HTTP2_PROTOCOL_ERROR",
+   "url": "/api/v2/notifications/events/prompt_lib/15"
+  }
+ ],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-EVAL-016",
+ "slug": "scheduled-reeval",
+ "n": 16,
+ "title": "Keep agents scored without remembering to",
+ "priority": "1",
+ "area": "eval",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/eval/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/eval/UJ-EVAL-016-scheduled-reeval.md",
+ "assets": [
+  "UJ-EVAL-016-0.png",
+  "UJ-EVAL-016-1-settings.png",
+  "UJ-EVAL-016-1.png",
+  "UJ-EVAL-016-2-routine.png",
+  "UJ-EVAL-016-2.png",
+  "UJ-EVAL-016-3-cadence.png",
+  "UJ-EVAL-016-3.png",
+  "UJ-EVAL-016-4-no-run.png",
+  "UJ-EVAL-016-4.png",
+  "UJ-EVAL-016-5-published.png",
+  "UJ-EVAL-016-5.png",
+  "UJ-EVAL-016-6-scheduled-run.png",
+  "UJ-EVAL-016-6.png",
+  "UJ-EVAL-016-7-trigger.png",
+  "UJ-EVAL-016-7.png",
+  "UJ-EVAL-016-8-gate-off.png",
+  "UJ-EVAL-016-8.png",
+  "UJ-EVAL-016-9-unpublished.png",
+  "UJ-EVAL-016-9.png",
+  "UJ-EVAL-016-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-EVAL-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-0.png",
+  "UJ-EVAL-016-1-settings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-1-settings.png",
+  "UJ-EVAL-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-1.png",
+  "UJ-EVAL-016-2-routine.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-2-routine.png",
+  "UJ-EVAL-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-2.png",
+  "UJ-EVAL-016-3-cadence.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-3-cadence.png",
+  "UJ-EVAL-016-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-3.png",
+  "UJ-EVAL-016-4-no-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-4-no-run.png",
+  "UJ-EVAL-016-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-4.png",
+  "UJ-EVAL-016-5-published.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-5-published.png",
+  "UJ-EVAL-016-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-5.png",
+  "UJ-EVAL-016-6-scheduled-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-6-scheduled-run.png",
+  "UJ-EVAL-016-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-6.png",
+  "UJ-EVAL-016-7-trigger.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-7-trigger.png",
+  "UJ-EVAL-016-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-7.png",
+  "UJ-EVAL-016-8-gate-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-8-gate-off.png",
+  "UJ-EVAL-016-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-8.png",
+  "UJ-EVAL-016-9-unpublished.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-9-unpublished.png",
+  "UJ-EVAL-016-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-9.png",
+  "UJ-EVAL-016-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-eval/UJ-EVAL-016-KNOWN.webm"
+ }
+}
