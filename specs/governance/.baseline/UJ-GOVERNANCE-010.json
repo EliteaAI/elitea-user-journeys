@@ -1,0 +1,65 @@
+{
+ "spec": "j10-cost-split.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the start form (dataset + dimension chosen) shows an estimate of the run\\'s cost and tokens",
+   "cond": "ESTIMATE.test(t)",
+   "defect": "P11"
+  },
+  {
+   "step": "2",
+   "name": "the run form or the run limits show the remaining project budget",
+   "cond": "BUDGET.test(form) || BUDGET.test(lim) || ESTIMATE.test(lim)",
+   "defect": "P11"
+  },
+  {
+   "step": "3",
+   "name": "the run finished with ${CASES.length} of ${CASES.length} case(s)",
+   "cond": "/^finished/m.test(t) && new RegExp(`\\\\b${CASES.length} of ${CASES.length} case`).test(t)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the card has an Agent row and a Judge row, each with a token figure",
+   "cond": "/^Agent\\b/.test(a) && /^Judge\\b/.test(j) && tok(a) > 0 && tok(j) > 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Agent tokens + Judge tokens equals the Total row",
+   "cond": "Number.isFinite(tot) && a + j === tot",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the case shows an Agent usage row and a Judge usage row (tokens)",
+   "cond": "perCase",
+   "defect": "P29"
+  },
+  {
+   "step": "7",
+   "name": "the sub-agent is not a role of its own and not under Judge on the Consumption card",
+   "cond": "!judgeHasSub && !roleSub && /^Consumption Agent/.test(consT)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "a per-agent split names the sub-agent with its tokens, summing to the case\\'s Agent figure",
+   "cond": "delegated && split",
+   "defect": "P29"
+  },
+  {
+   "step": "8",
+   "name": "both rows carry a dollar cost (not \"not priced\")",
+   "cond": "/\\$\\s?\\d/.test(a) && /\\$\\s?\\d/.test(j)",
+   "defect": "P10"
+  },
+  {
+   "step": "9",
+   "name": "the run form shows a remaining project budget lower than before the run",
+   "cond": "BUDGET.test(t)",
+   "defect": "P11"
+  }
+ ]
+}

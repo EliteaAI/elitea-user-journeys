@@ -1,0 +1,564 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-020-credential-governance.js",
+ "run": "12190313",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): slow-tool toolkit, slow agent, lead agent with the slow agent as sub-agent (pending delegation), throwaway PAT",
+   "ok": true,
+   "at": "001307",
+   "shot": "evidence/j20-0.png",
+   "ms": 6103
+  },
+  {
+   "n": "1",
+   "title": "Admin console: governance areas — and a credential governance mode Off / Audit only / Enforce",
+   "ok": false,
+   "at": "001314",
+   "loc": [
+    "main",
+    "adminLinks"
+   ],
+   "shot": "evidence/j20-1.png",
+   "ms": 10012
+  },
+  {
+   "n": "2",
+   "title": "Agent registry: each agent version has its own agent identity (state, approval)",
+   "ok": false,
+   "at": "001324",
+   "loc": [
+    "registryTable",
+    "registryProject",
+    "main"
+   ],
+   "shot": "evidence/j20-2.png",
+   "ms": 7886
+  },
+  {
+   "n": "3",
+   "title": "Delegations awaiting review: the lead agent's pending grant is listed and opens on the agent",
+   "ok": true,
+   "at": "001331",
+   "loc": [
+    "delegationSummary",
+    "delegationProject",
+    "main",
+    "delegationOpen",
+    "versionTrigger",
+    "grantStatus"
+   ],
+   "shot": "evidence/j20-3.png",
+   "ms": 11444
+  },
+  {
+   "n": "4",
+   "title": "Four-eyes: the proposer opens the grant — a different approver must decide it",
+   "ok": false,
+   "at": "001343",
+   "loc": [
+    "grantReview",
+    "grantDialog"
+   ],
+   "shot": "evidence/j20-4.png",
+   "ms": 7297
+  },
+  {
+   "n": "5",
+   "title": "Grant decided: the delegation is approved; no agent × credential × person grant can be created in the UI",
+   "ok": false,
+   "at": "001350",
+   "loc": [
+    "dialogBtn",
+    "grantStatus",
+    "main",
+    "invTable"
+   ],
+   "shot": "evidence/j20-5.png",
+   "ms": 11589
+  },
+  {
+   "n": "6",
+   "title": "Credential inventory: revoke the throwaway PAT (reason + typed name) — the row is revoked",
+   "ok": true,
+   "at": "001402",
+   "loc": [
+    "invRow",
+    "invRevoke",
+    "dangerConfirm",
+    "dangerCode",
+    "dangerText",
+    "dangerTarget",
+    "main"
+   ],
+   "shot": "evidence/j20-6.png",
+   "ms": 43430
+  },
+  {
+   "n": "7",
+   "title": "Kill switch on my own agent: start a slow chat, Stop agent — the run in flight is cancelled",
+   "ok": true,
+   "at": "001445",
+   "loc": [
+    "stopAgent",
+    "stopReason",
+    "stopConfirm",
+    "stoppedChip",
+    "main",
+    "resumeAgent",
+    "killTable"
+   ],
+   "shot": "evidence/j20-7.png",
+   "ms": 26419
+  },
+  {
+   "n": "8",
+   "title": "The stopped agent: its chat run ended and a new message is refused",
+   "ok": true,
+   "at": "001512",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j20-8.png",
+   "ms": 19380
+  },
+  {
+   "n": "9",
+   "title": "Turn the kill switch back off: Resume agent — the agent runs again",
+   "ok": true,
+   "at": "001531",
+   "loc": [
+    "versionTrigger",
+    "resumeAgent",
+    "stopAgent",
+    "main",
+    "stoppedChip"
+   ],
+   "shot": "evidence/j20-9.png",
+   "ms": 7892
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "admin areas",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Home",
+    "Users",
+    "Access",
+    "Identity providers",
+    "SCIM",
+    "Projects",
+    "App Requests",
+    "Providers and models",
+    "Models and pricing",
+    "Tool prices",
+    "Usage",
+    "Logs",
+    "LLM Governance",
+    "Budgets and alerts",
+    "Agent registry",
+    "Connector requests",
+    "Delegations awaiting review",
+    "Toolkits",
+    "Credential inventory",
+    "Permission trimming",
+    "Kill switch",
+    "Security signals",
+    "Audit Trail",
+    "Access history",
+    "Break-glass",
+    "Data retention",
+    "Configuration",
+    "Features",
+    "Branding",
+    "E-mail",
+    "Schedules and tasks",
+    "Service Descriptors",
+    "Secrets",
+    "Client applications"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "LLM Governance page",
+   "ok": true,
+   "info": true,
+   "observed": "LLM Governance Credentials / Personal data New entry Budgets, rate limits, model and MCP allowlists, credential rate policy and CEL routing rules. The LLM gateway enforces these on every request. A saved definition takes effect within the gateway’s refresh interval (30 seconds by default), not immed"
+  },
+  {
+   "step": "1",
+   "name": "the admin console lists Agent registry, Delegations awaiting review, Credential inventory and Kill switch",
+   "ok": true,
+   "observed": [
+    "Home",
+    "Users",
+    "Access",
+    "Identity providers",
+    "SCIM",
+    "Projects",
+    "App Requests",
+    "Providers and models",
+    "Models and pricing",
+    "Tool prices",
+    "Usage",
+    "Logs",
+    "LLM Governance",
+    "Budgets and alerts",
+    "Agent registry",
+    "Connector requests",
+    "Delegations awaiting review",
+    "Toolkits",
+    "Credential inventory",
+    "Permission trimming",
+    "Kill switch",
+    "Security signals",
+    "Audit Trail",
+    "Access history",
+    "Break-glass",
+    "Data retention",
+    "Configuration",
+    "Features",
+    "Branding",
+    "E-mail",
+    "Schedules and tasks",
+    "Service Descriptors",
+    "Secrets",
+    "Client applications"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "a credential governance mode can be switched: Off / Audit only / Enforce, with a policy revision and a change note (old: `old/j20-1-overview.png`)",
+   "ok": false,
+   "observed": "LLM Governance Credentials / Personal data New entry Budgets, rate limits, model and MCP allowlists, credential rate policy and CEL routing rules. The LLM gateway enforces these on every request. A sa",
+   "defect": "P6"
+  },
+  {
+   "step": "2",
+   "name": "registry columns",
+   "ok": true,
+   "info": true,
+   "observed": "Project Agent Risk tier Certification Recertify by Business / technical owner Data classes"
+  },
+  {
+   "step": "2",
+   "name": "the registry lists this project's new agents (risk tier, certification)",
+   "ok": true,
+   "observed": "Project Agent Risk tier Certification Recertify by Business / technical owner Data classes 15 joker #1 low uncertified — 31 / 31 — 15 #2 low uncertified — 31 / 31 — 15 #3 low uncertified — 31 / 31 — 1"
+  },
+  {
+   "step": "2",
+   "name": "each agent version shows its agent identity (Draft / Pending approval / Active) and a Create identity action (old: `old/j20-3-identity-draft.png`)",
+   "ok": false,
+   "observed": "Project Agent Risk tier Certification Recertify by Business / technical owner Data classes",
+   "defect": "P6"
+  },
+  {
+   "step": "3",
+   "name": "project row",
+   "ok": true,
+   "info": true,
+   "observed": "project_user_31#15 2 0 0 #51 1 to approve, 0 to re-approve QA5-evl20-lead-12190313 1 to approve, 0 to re-approve"
+  },
+  {
+   "step": "3",
+   "name": "delegation mode notice",
+   "ok": true,
+   "info": true,
+   "observed": "No mode was ever saved, so delegation enforces: a delegation without an approved grant is refused, and the chat shows the refusal with Review delegation. To keep these calls running while owners review, save the mode as report for a window of about 14 days on the Delegation settings, then return to enforce."
+  },
+  {
+   "step": "3",
+   "name": "project 15 row lists QA5-evl20-lead-12190313 with \"1 to approve\"",
+   "ok": true,
+   "observed": "project_user_31#15 2 0 0 #51 1 to approve, 0 to re-approve QA5-evl20-lead-12190313 1 to approve, 0 to re-approve"
+  },
+  {
+   "step": "3",
+   "name": "grant status",
+   "ok": true,
+   "info": true,
+   "observed": "pending · Delegation not approved Review delegation"
+  },
+  {
+   "step": "3",
+   "name": "the lead agent shows the delegation as pending with Review delegation",
+   "ok": true,
+   "observed": "pending · Delegation not approved Review delegation"
+  },
+  {
+   "step": "4",
+   "name": "review dialog",
+   "ok": true,
+   "info": true,
+   "observed": "What QA5-evl20-slow-12190313 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself. qa5-evl20-delay-12190313 Tools: waitSeconds Cancel Approve"
+  },
+  {
+   "step": "4",
+   "name": "dialog buttons",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "",
+    "Cancel",
+    "Approve"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "the review lists what the sub-agent can use (Tools: waitSeconds)",
+   "ok": true,
+   "observed": "What QA5-evl20-slow-12190313 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yoursel"
+  },
+  {
+   "step": "4",
+   "name": "the proposer cannot approve their own grant: \"A different approver decides this\" and no Approve button (old: \"Approve & activate\" disabled — \"another operator must approve it\", `old/j20-4-four-eyes.png`)",
+   "ok": false,
+   "observed": {
+    "text": "What QA5-evl20-slow-12190313 will be able to use When this agent is used as a tool, it can use the following even if the agent using it does not hold them. You ",
+    "btns": [
+     "",
+     "Cancel",
+     "Approve"
+    ]
+   },
+   "defect": "P6"
+  },
+  {
+   "step": "5",
+   "name": "grant status after",
+   "ok": true,
+   "info": true,
+   "observed": "approved · Delegation approved Review delegation"
+  },
+  {
+   "step": "5",
+   "name": "the delegation reads approved on the lead agent",
+   "ok": true,
+   "observed": "approved · Delegation approved Review delegation"
+  },
+  {
+   "step": "5",
+   "name": "a credential grant (agent identity × toolkit × credential × user, valid until) can be created and sent for approval (old: Create grant, `old/j20-5-create-grant.png`)",
+   "ok": false,
+   "observed": "Credential inventory Every credential an agent can use, with its owner, last use and the agents that use it. Stale: unused for 90 days (policy: flag). Kind Kind Project id Project id Stale Any Stale K",
+   "defect": "P6"
+  },
+  {
+   "step": "6",
+   "name": "PAT row",
+   "ok": true,
+   "info": true,
+   "observed": "Personal access token qa5-evl20-pat-12190313 31 — all projects of the owner 12/19/2026 12/19/2026 — — Revoke"
+  },
+  {
+   "step": "6",
+   "name": "the inventory lists qa5-evl20-pat-12190313 as a Personal access token with Revoke",
+   "ok": true,
+   "observed": "Personal access token qa5-evl20-pat-12190313 31 — all projects of the owner 12/19/2026 12/19/2026 — — Revoke"
+  },
+  {
+   "step": "6",
+   "name": "revoke dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Revoke credential Dangerous action Revoke qa5-evl20-pat-12190313? Agents and tools that use it stop working with it. The revocation is audited. Projects reached: unknown Reason Choose a reason Incident Request Maintenance Correction Offboarding Other Reason Why (recorded in the audit log) Why (recorded in the audit log) 33 / 500 bytes Type “qa5-evl20-pat-12190313” to confirm Type “qa5-evl20-pat-12"
+  },
+  {
+   "step": "6",
+   "name": "PAT row after",
+   "ok": true,
+   "info": true,
+   "observed": "(row gone)"
+  },
+  {
+   "step": "6",
+   "name": "the revoked PAT no longer offers Revoke (revoked / gone from the active list)",
+   "ok": true,
+   "observed": "(row gone)"
+  },
+  {
+   "step": "7",
+   "name": "chat running before stop",
+   "ok": true,
+   "info": true,
+   "observed": true
+  },
+  {
+   "step": "7",
+   "name": "agent chip",
+   "ok": true,
+   "info": true,
+   "observed": "Agent stopped"
+  },
+  {
+   "step": "7",
+   "name": "the agent page shows \"Agent stopped\" with Resume agent",
+   "ok": true,
+   "observed": "Agent stopped"
+  },
+  {
+   "step": "7",
+   "name": "kill switch row",
+   "ok": true,
+   "info": true,
+   "observed": "Agent Project 15, agent 91 QA5 J20 kill switch test 12/19/2026, 3:15:04 AM 1 Any administrator Resume"
+  },
+  {
+   "step": "7",
+   "name": "Kill switch lists Agent · Project 15, agent 91 · the reason · Runs cancelled 1",
+   "ok": true,
+   "observed": "Agent Project 15, agent 91 QA5 J20 kill switch test 12/19/2026, 3:15:04 AM 1 Any administrator Resume"
+  },
+  {
+   "step": "8",
+   "name": "interrupted reply",
+   "ok": true,
+   "info": true,
+   "observed": "QA5-evl20-slow-12190313 Goal: Run the check now. Worked for <1s An administrator stopped this run. The task may be incomplete. EXECUTION_SUSPENDED Details for support less than a minute ago"
+  },
+  {
+   "step": "8",
+   "name": "the in-flight reply did not finish (no marker, no \"done\")",
+   "ok": true,
+   "observed": "QA5-evl20-slow-12190313 Goal: Run the check now. Worked for <1s An administrator stopped this run. The task may be incomplete. EXECUTION_SUSPENDED Details for support less than a minute ago"
+  },
+  {
+   "step": "8",
+   "name": "refusal",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea This agent is suspended. Refusals are reported to your administrators. Details for support less than a minute ago"
+  },
+  {
+   "step": "8",
+   "name": "the new turn is refused, naming the stop/suspension",
+   "ok": true,
+   "observed": "Elitea This agent is suspended. Refusals are reported to your administrators. Details for support less than a minute ago"
+  },
+  {
+   "step": "9",
+   "name": "Stop agent is offered again (no \"Agent stopped\" chip)",
+   "ok": true,
+   "observed": 0
+  }
+ ],
+ "defects": {
+  "P6": "reproduced"
+ },
+ "fixtures": {
+  "qa5-evl20-delay-12190313": {
+   "kind": "toolkit",
+   "id": "30",
+   "versions": []
+  },
+  "QA5-evl20-slow-12190313": {
+   "kind": "agent",
+   "id": "91",
+   "versions": [
+    {
+     "name": "base",
+     "id": "110"
+    }
+   ]
+  },
+  "QA5-evl20-lead-12190313": {
+   "kind": "agent",
+   "id": "92",
+   "versions": [
+    {
+     "name": "base",
+     "id": "111"
+    }
+   ]
+  },
+  "qa5-evl20-pat-12190313": {
+   "kind": "pat",
+   "id": "3416",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-020",
+ "slug": "credential-governance",
+ "n": 20,
+ "title": "Control who the agent acts for and with which credentials",
+ "priority": "1",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-020-credential-governance.md",
+ "assets": [
+  "UJ-GOVERNANCE-020-0.png",
+  "UJ-GOVERNANCE-020-1-admin-governance.png",
+  "UJ-GOVERNANCE-020-1.png",
+  "UJ-GOVERNANCE-020-2-registry.png",
+  "UJ-GOVERNANCE-020-2.png",
+  "UJ-GOVERNANCE-020-3-agent-grant.png",
+  "UJ-GOVERNANCE-020-3-delegation-review.png",
+  "UJ-GOVERNANCE-020-3.png",
+  "UJ-GOVERNANCE-020-4-review-dialog.png",
+  "UJ-GOVERNANCE-020-4.png",
+  "UJ-GOVERNANCE-020-5-approved.png",
+  "UJ-GOVERNANCE-020-5-inventory.png",
+  "UJ-GOVERNANCE-020-5.png",
+  "UJ-GOVERNANCE-020-6-revoke-dialog.png",
+  "UJ-GOVERNANCE-020-6-revoked.png",
+  "UJ-GOVERNANCE-020-6.png",
+  "UJ-GOVERNANCE-020-7-kill-switch.png",
+  "UJ-GOVERNANCE-020-7-stop-dialog.png",
+  "UJ-GOVERNANCE-020-7-stopped.png",
+  "UJ-GOVERNANCE-020-7.png",
+  "UJ-GOVERNANCE-020-8-refused.png",
+  "UJ-GOVERNANCE-020-8.png",
+  "UJ-GOVERNANCE-020-9-resumed.png",
+  "UJ-GOVERNANCE-020-9.png",
+  "UJ-GOVERNANCE-020-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-020-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-0.png",
+  "UJ-GOVERNANCE-020-1-admin-governance.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-1-admin-governance.png",
+  "UJ-GOVERNANCE-020-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-1.png",
+  "UJ-GOVERNANCE-020-2-registry.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-2-registry.png",
+  "UJ-GOVERNANCE-020-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-2.png",
+  "UJ-GOVERNANCE-020-3-agent-grant.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-3-agent-grant.png",
+  "UJ-GOVERNANCE-020-3-delegation-review.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-3-delegation-review.png",
+  "UJ-GOVERNANCE-020-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-3.png",
+  "UJ-GOVERNANCE-020-4-review-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-4-review-dialog.png",
+  "UJ-GOVERNANCE-020-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-4.png",
+  "UJ-GOVERNANCE-020-5-approved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-5-approved.png",
+  "UJ-GOVERNANCE-020-5-inventory.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-5-inventory.png",
+  "UJ-GOVERNANCE-020-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-5.png",
+  "UJ-GOVERNANCE-020-6-revoke-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-6-revoke-dialog.png",
+  "UJ-GOVERNANCE-020-6-revoked.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-6-revoked.png",
+  "UJ-GOVERNANCE-020-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-6.png",
+  "UJ-GOVERNANCE-020-7-kill-switch.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-7-kill-switch.png",
+  "UJ-GOVERNANCE-020-7-stop-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-7-stop-dialog.png",
+  "UJ-GOVERNANCE-020-7-stopped.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-7-stopped.png",
+  "UJ-GOVERNANCE-020-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-7.png",
+  "UJ-GOVERNANCE-020-8-refused.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-8-refused.png",
+  "UJ-GOVERNANCE-020-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-8.png",
+  "UJ-GOVERNANCE-020-9-resumed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-9-resumed.png",
+  "UJ-GOVERNANCE-020-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-9.png",
+  "UJ-GOVERNANCE-020-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-020-KNOWN.webm"
+ }
+}

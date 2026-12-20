@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-18T21:45Z",
+ "synced_at": "2026-12-19T09:18Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2574,6 +2574,546 @@
    "closed_at": "",
    "journeys": [
     "UJ-CHAT-009"
+   ]
+  },
+  {
+   "number": 4128,
+   "title": "[BUG] Agent Evaluation: Code dimensions are never scored, and the run form leaves them out without a reason",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4128",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:03:40Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-004"
+   ]
+  },
+  {
+   "number": 4129,
+   "title": "[BUG] Agent Evaluation: No project monitoring: no list of watched agents with evaluation status and score trend",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4129",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:06:54Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-018"
+   ]
+  },
+  {
+   "number": 4130,
+   "title": "[BUG] Agent Evaluation: No Analyze with AI on real traffic: no findings or instruction fix from real chat turns",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4130",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:07:56Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-019"
+   ]
+  },
+  {
+   "number": 4131,
+   "title": "[BUG] Agent Evaluation: no health check for an agent without a dataset, no Live/History/Hybrid mode, no sampling caps",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4131",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:09:46Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-017"
+   ]
+  },
+  {
+   "number": 4132,
+   "title": "[BUG] Agent Evaluation: a scheduled re-evaluation run does not say it was scheduled (no trigger, stored offline_batch)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4132",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:14:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-016"
+   ]
+  },
+  {
+   "number": 4133,
+   "title": "[BUG] Agent governance: no admin UI for agent identities, credential grants, mandates and the governance mode",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4133",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:18:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-020"
+   ]
+  },
+  {
+   "number": 4134,
+   "title": "[BUG] Agent governance: the proposer of a delegation grant can approve it, no four-eyes outside the governed profile",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4134",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:18:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-020"
+   ]
+  },
+  {
+   "number": 4135,
+   "title": "[BUG] Agent Evaluation: no expected-path rules (required call, forbidden tool, max calls), a wrong path scores 100/100",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4135",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:42:58Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-006"
+   ]
+  },
+  {
+   "number": 4136,
+   "title": "[BUG] Agent Evaluation: the run form shows no cost estimate and no remaining project budget",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4136",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:43:00Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-010",
+    "UJ-GOVERNANCE-012"
+   ]
+  },
+  {
+   "number": 4137,
+   "title": "[BUG] Agent Evaluation: No Build with AI for dimensions: ELITEA cannot draft dimensions from the agent's instructions",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4137",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:43:04Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-003"
+   ]
+  },
+  {
+   "number": 4138,
+   "title": "[BUG] Agent Evaluation: no import of dataset cases from a CSV or JSON file",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4138",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:45:26Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-002"
+   ]
+  },
+  {
+   "number": 4139,
+   "title": "[BUG] Agent Evaluation: no way to add a dataset case from a chat turn or a run (From chats & runs)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4139",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:45:28Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-002"
+   ]
+  },
+  {
+   "number": 4140,
+   "title": "[BUG] Agent Evaluation: no per-suite or per-run weight or target override; the weight lives only on the shared dimension",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4140",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:49:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-001"
+   ]
+  },
+  {
+   "number": 4141,
+   "title": "[BUG] Agent Evaluation: the scorecard shows no target Met / Missed and does not name the dimension of a result",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4141",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T08:51:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-001",
+    "UJ-GOVERNANCE-003"
+   ]
+  },
+  {
+   "number": 4142,
+   "title": "[BUG] Agent Evaluation: run cost is never settled, the Consumption card has no Settling or Settled state",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4142",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:01:52Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-009"
+   ]
+  },
+  {
+   "number": 4143,
+   "title": "[BUG] Agent Evaluation: an unpriced model call counts as $0, so a cost limit never reads Unknown and never breaches",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4143",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:02:02Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-009",
+    "UJ-GOVERNANCE-010",
+    "UJ-GOVERNANCE-012"
+   ]
+  },
+  {
+   "number": 4144,
+   "title": "[BUG] Agent Evaluation: no Analytics page for a run (Costs / Tokens / Tools / Health tabs) and no Excel export",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4144",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:02:07Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-001"
+   ]
+  },
+  {
+   "number": 4145,
+   "title": "[BUG] Agent Evaluation: a run has no verdict: no Met all targets / Missed / Errors count, no Passed / Warning / Failed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4145",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:03:30Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-001",
+    "UJ-GOVERNANCE-013"
+   ]
+  },
+  {
+   "number": 4146,
+   "title": "[BUG] Agent Evaluation: the run headline ignores dimension weights and takes one flat mean of all scores",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4146",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:03:42Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-001",
+    "UJ-GOVERNANCE-004"
+   ]
+  },
+  {
+   "number": 4147,
+   "title": "[BUG] Agent Evaluation: trajectory tool steps show no arguments, only the tool name, the duration and the output",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4147",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:05:07Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-005"
+   ]
+  },
+  {
+   "number": 4148,
+   "title": "[BUG] Agent Evaluation: excluding a dataset case removes it from every run of the dataset, not from one suite only",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4148",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:05:29Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-002"
+   ]
+  },
+  {
+   "number": 4149,
+   "title": "[BUG] Agent Evaluation: no final-answer time, so a slow tool and a slow answer step look the same in a run comparison",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4149",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:06:31Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-007"
+   ]
+  },
+  {
+   "number": 4150,
+   "title": "[BUG] Agent Evaluation: the run comparison has no Latency p95, Agent tokens or Tool calls rows",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4150",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:06:48Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-007"
+   ]
+  },
+  {
+   "number": 4151,
+   "title": "[BUG] Agent Evaluation: no \"Slower than reference\" badge on a run that is slower than its reference run",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4151",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:06:52Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-007"
+   ]
+  },
+  {
+   "number": 4152,
+   "title": "[BUG] Agent Evaluation: the run comparison gives no Better / Worse / Within noise verdict and has no noise rule",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4152",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:07:01Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-007"
+   ]
+  },
+  {
+   "number": 4153,
+   "title": "[BUG] Agent Evaluation: the run comparison matches no cases: no \"Compared on M of N\", overlap rule or \"Newly timed out\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4153",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:07:10Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-007"
+   ]
+  },
+  {
+   "number": 4154,
+   "title": "[BUG] Agent Evaluation: the trajectory step list is flat, a sub-agent's calls are not nested under the parent call",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4154",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:07:10Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-005"
+   ]
+  },
+  {
+   "number": 4155,
+   "title": "[BUG] Agent Evaluation: the run limits form gives no hint for a cost-only limit or for \"Only report it\"",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4155",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:09:47Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-009"
+   ]
+  },
+  {
+   "number": 4156,
+   "title": "[BUG] Agent Evaluation: the run token limit counts the judge's tokens, so a run stops early at a number no card shows",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4156",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:10:01Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-008",
+    "UJ-GOVERNANCE-009"
+   ]
+  },
+  {
+   "number": 4157,
+   "title": "[BUG] Agent Evaluation: several run limits get no verdict each, the run shows one \"Token limit reached\" note only",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4157",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:10:24Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-009"
+   ]
+  },
+  {
+   "number": 4158,
+   "title": "[BUG] Agent Evaluation: Enhance with AI has no Analysis step: no coverage figures and no list of the missed cases",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4158",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:10:28Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-014"
+   ]
+  },
+  {
+   "number": 4159,
+   "title": "[BUG] Admin budgets: the budget dialog does not warn when a new limit is already below this month's spend",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4159",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:10:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-012"
+   ]
+  },
+  {
+   "number": 4160,
+   "title": "[BUG] Agent Evaluation: a run is not refused when the monthly budget is used up and ends \"No score\" with only a 402",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4160",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:11:23Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-012"
+   ]
+  },
+  {
+   "number": 4161,
+   "title": "[BUG] Agent Evaluation: Enhance with AI cannot name the new version or save in place, always a draft eval-fix-<run>",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4161",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:11:29Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-014"
+   ]
+  },
+  {
+   "number": 4162,
+   "title": "[BUG] Agent Evaluation: the scheduled re-evaluation scores only the published release, never a new or changed version",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4162",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:11:31Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-016"
+   ]
+  },
+  {
+   "number": 4163,
+   "title": "[BUG] Agent Evaluation: no per-case usage and no per-agent split, so sub-agent and timed-out case spend is hidden",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4163",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:11:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-010",
+    "UJ-GOVERNANCE-011"
+   ]
+  },
+  {
+   "number": 4164,
+   "title": "[BUG] Agent governance: the release gate failure names dimensions by id, not by name",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4164",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:11:43Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-013"
+   ]
+  },
+  {
+   "number": 4165,
+   "title": "[BUG] Agent Evaluation: a timed-out or step-limited case reads as an error that cancelled the run, but the run finishes",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4165",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-19T09:16:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-GOVERNANCE-011"
    ]
   }
  ]

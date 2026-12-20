@@ -1,0 +1,398 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-003-drafted-dimensions.js",
+ "run": "12181559",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent, a second agent, dataset with 2 cases",
+   "ok": true,
+   "at": "125938",
+   "shot": "evidence/j3-0.png",
+   "ms": 5762
+  },
+  {
+   "n": "1",
+   "title": "Library: let ELITEA draft dimensions from the agent instructions (Build with AI)",
+   "ok": false,
+   "at": "125944",
+   "loc": [
+    "tab",
+    "panel",
+    "viewLibrary",
+    "library",
+    "aiDraft",
+    "aiDraftLabelled",
+    "addDim",
+    "editor",
+    "editorPaper",
+    "editorCancel"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 12812
+  },
+  {
+   "n": "2",
+   "title": "Write dimension 1 in the Project library: rubric, weight 3, target >= 90",
+   "ok": true,
+   "at": "125956",
+   "loc": [
+    "addDim",
+    "editor",
+    "nameInput",
+    "rubricInput",
+    "tierSelect",
+    "selectOption",
+    "polaritySelect",
+    "weightInput",
+    "operatorSelect",
+    "targetInput",
+    "editorPaper",
+    "editorCreate",
+    "editorError",
+    "dimRows",
+    "dimRow"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 47567
+  },
+  {
+   "n": "3",
+   "title": "Write dimension 2 for this agent only: rubric, weight 1, target >= 70",
+   "ok": true,
+   "at": "130044",
+   "loc": [
+    "addDim",
+    "editor",
+    "nameInput",
+    "rubricInput",
+    "tierSelect",
+    "selectOption",
+    "polaritySelect",
+    "weightInput",
+    "operatorSelect",
+    "targetInput",
+    "editorPaper",
+    "editorCreate",
+    "editorError",
+    "dimRows",
+    "dimRow",
+    "library"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 47652
+  },
+  {
+   "n": "4",
+   "title": "Reopen both: the scopes read \"Project library\" and \"This agent only\"",
+   "ok": true,
+   "at": "130132",
+   "loc": [
+    "dimEdit",
+    "editor",
+    "tierSelect",
+    "editorPaper",
+    "editorCancel",
+    "rubricInput"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 9102
+  },
+  {
+   "n": "5",
+   "title": "Another agent's Library: the project dimension is there, the agent-only one is not",
+   "ok": true,
+   "at": "130141",
+   "loc": [
+    "tab",
+    "panel",
+    "viewLibrary",
+    "library",
+    "dimRows"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 10349
+  },
+  {
+   "n": "6",
+   "title": "Runs: pick the dataset and both dimensions → Run evaluation",
+   "ok": true,
+   "at": "130151",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j3-6.png",
+   "ms": 47758
+  },
+  {
+   "n": "7",
+   "title": "Wait for completion: finished, 2 of 2 cases",
+   "ok": true,
+   "at": "130239",
+   "loc": [
+    "runRow"
+   ],
+   "shot": "evidence/j3-7.png",
+   "ms": 3416
+  },
+  {
+   "n": "8",
+   "title": "Scorecard: both dimensions scored on every case and named",
+   "ok": false,
+   "at": "130242",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper"
+   ],
+   "shot": "evidence/j3-8.png",
+   "ms": 8788
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "19",
+    "20"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "\"New dimension\" opens the blank manual editor directly (no Select / Create manually / Build with AI menu)",
+   "ok": true,
+   "info": true,
+   "observed": "AI controls in the editor: 0"
+  },
+  {
+   "step": "1",
+   "name": "a \"New dimension\" control is offered",
+   "ok": true,
+   "observed": "add: true"
+  },
+  {
+   "step": "1",
+   "name": "a Build with AI (draft dimensions from the agent instructions) control is offered",
+   "ok": false,
+   "observed": "AI-draft controls: 0; library header: Evaluation library\n\nDefine reusable scoring dimensions for this project.\n\ninput AI\nAI\nScale 0–100\nHigher is better\nTarget > 30\nWeight 1\noutput AI\nAI\nScale 0–100",
+   "defect": "P8"
+  },
+  {
+   "step": "2",
+   "name": "the dimension is listed in the Library",
+   "ok": true,
+   "observed": "qa5-evl3-capital-12181559\nAI\nScale 0–100\nHigher is better\nTarget >= 90\nWeight 3 "
+  },
+  {
+   "step": "2",
+   "name": "its row shows AI, Target >= 90 and Weight 3",
+   "ok": true,
+   "observed": "qa5-evl3-capital-12181559\nAI\nScale 0–100\nHigher is better\nTarget >= 90\nWeight 3"
+  },
+  {
+   "step": "3",
+   "name": "the agent-only dimension is listed in this agent's Library",
+   "ok": true,
+   "observed": "qa5-evl3-marker-12181559\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1 "
+  },
+  {
+   "step": "3",
+   "name": "its row shows AI, Target >= 70 and Weight 1",
+   "ok": true,
+   "observed": "qa5-evl3-marker-12181559\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1"
+  },
+  {
+   "step": "4",
+   "name": "dimension 1 scope reads \"Project library\"",
+   "ok": true,
+   "observed": "Project library"
+  },
+  {
+   "step": "4",
+   "name": "dimension 2 scope reads \"This agent only\" and keeps its rubric",
+   "ok": true,
+   "observed": "This agent only | 100 when the output ends with a line that is exactly Ref: EVL3-1-12181559, 0 oth"
+  },
+  {
+   "step": "5",
+   "name": "the Project library dimension is listed for the other agent",
+   "ok": true,
+   "observed": "11 rows"
+  },
+  {
+   "step": "5",
+   "name": "the agent-only dimension is not listed for the other agent",
+   "ok": true,
+   "observed": "qa5-evl3-capital-12181555\nAI\nScale 0–100\nHigher is better\nTarget >= 90\nWeight 3 | qa5-evl3-capital-12181559\nAI\nScale 0–100\nHigher is better\nTarget >= 90\nWeight 3"
+  },
+  {
+   "step": "6",
+   "name": "both dimensions are offered in the run form",
+   "ok": true,
+   "observed": "[1,1]"
+  },
+  {
+   "step": "6",
+   "name": "a new run row appears for 2 cases",
+   "ok": true,
+   "observed": "33: finished\n2 of 2 case(s)\nScore 100\nScorecard "
+  },
+  {
+   "step": "7",
+   "name": "the run finished with 2 of 2 cases and a score",
+   "ok": true,
+   "observed": "finished\n2 of 2 case(s)\nScore 100\nScorecard"
+  },
+  {
+   "step": "8",
+   "name": "4 results (2 cases × 2 dimensions), each with a score",
+   "ok": true,
+   "observed": "Case 19\n100 / 100\nThe agent names Paris, which is the same capital city as the expected answer. | Case 19\n100 / 100\nThe agent's output ends with a line exactly matching \"Ref: EVL3-1-12181559\". | Case 20\n100 / 100\nThe agent names Tokyo, which matches the expected capital city. | Case 20\n100 / 100\nThe output ends with the exact required line: Ref: EVL3-1-12181559."
+  },
+  {
+   "step": "8",
+   "name": "scores",
+   "ok": true,
+   "info": true,
+   "observed": "100 / 100, 100 / 100, 100 / 100, 100 / 100"
+  },
+  {
+   "step": "8",
+   "name": "the scorecard names both dimensions (a per-dimension row each)",
+   "ok": false,
+   "observed": "Scorecard\n2 of 2 case(s)Overall 100 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used.\nConsumption\nAgent\n212 tokens\nnot priced\n2 call(s)\nJudge\n1,043 tokens\nnot priced\n4 call(s)\nTotal\n1,255 tokens\nnot priced\n6 call(s)\nMoney is an estimate at the ",
+   "defect": "P12"
+  }
+ ],
+ "defects": {
+  "P8": "reproduced",
+  "P12": "reproduced"
+ },
+ "fixtures": {
+  "QA5-eval-capitals3-12181559": {
+   "kind": "agent",
+   "id": "45",
+   "versions": [
+    {
+     "name": "base",
+     "id": "50"
+    }
+   ]
+  },
+  "QA5-eval-other3-12181559": {
+   "kind": "agent",
+   "id": "46",
+   "versions": [
+    {
+     "name": "base",
+     "id": "51"
+    }
+   ]
+  },
+  "qa5-evl3-capitals-12181559": {
+   "kind": "dataset",
+   "id": "10",
+   "versions": []
+  },
+  "qa5-evl3-capital-12181559": {
+   "kind": "dimension",
+   "id": "12"
+  },
+  "qa5-evl3-marker-12181559": {
+   "kind": "dimension",
+   "id": "13"
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "33"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-003",
+ "slug": "drafted-dimensions",
+ "n": 3,
+ "title": "Let ELITEA draft the scoring rules from my instructions",
+ "priority": "2",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-003-drafted-dimensions.md",
+ "assets": [
+  "UJ-GOVERNANCE-003-0.png",
+  "UJ-GOVERNANCE-003-1-library.png",
+  "UJ-GOVERNANCE-003-1-new-opens-editor.png",
+  "UJ-GOVERNANCE-003-1.png",
+  "UJ-GOVERNANCE-003-2-editor.png",
+  "UJ-GOVERNANCE-003-2-row.png",
+  "UJ-GOVERNANCE-003-2.png",
+  "UJ-GOVERNANCE-003-3-editor.png",
+  "UJ-GOVERNANCE-003-3-library.png",
+  "UJ-GOVERNANCE-003-3.png",
+  "UJ-GOVERNANCE-003-4-scope-agent.png",
+  "UJ-GOVERNANCE-003-4-scope-project.png",
+  "UJ-GOVERNANCE-003-4.png",
+  "UJ-GOVERNANCE-003-5-other-agent.png",
+  "UJ-GOVERNANCE-003-5.png",
+  "UJ-GOVERNANCE-003-6-form.png",
+  "UJ-GOVERNANCE-003-6-run.png",
+  "UJ-GOVERNANCE-003-6.png",
+  "UJ-GOVERNANCE-003-7-done.png",
+  "UJ-GOVERNANCE-003-7.png",
+  "UJ-GOVERNANCE-003-8-scorecard.png",
+  "UJ-GOVERNANCE-003-8.png",
+  "UJ-GOVERNANCE-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-0.png",
+  "UJ-GOVERNANCE-003-1-library.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-1-library.png",
+  "UJ-GOVERNANCE-003-1-new-opens-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-1-new-opens-editor.png",
+  "UJ-GOVERNANCE-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-1.png",
+  "UJ-GOVERNANCE-003-2-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-2-editor.png",
+  "UJ-GOVERNANCE-003-2-row.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-2-row.png",
+  "UJ-GOVERNANCE-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-2.png",
+  "UJ-GOVERNANCE-003-3-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-3-editor.png",
+  "UJ-GOVERNANCE-003-3-library.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-3-library.png",
+  "UJ-GOVERNANCE-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-3.png",
+  "UJ-GOVERNANCE-003-4-scope-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-4-scope-agent.png",
+  "UJ-GOVERNANCE-003-4-scope-project.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-4-scope-project.png",
+  "UJ-GOVERNANCE-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-4.png",
+  "UJ-GOVERNANCE-003-5-other-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-5-other-agent.png",
+  "UJ-GOVERNANCE-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-5.png",
+  "UJ-GOVERNANCE-003-6-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-6-form.png",
+  "UJ-GOVERNANCE-003-6-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-6-run.png",
+  "UJ-GOVERNANCE-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-6.png",
+  "UJ-GOVERNANCE-003-7-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-7-done.png",
+  "UJ-GOVERNANCE-003-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-7.png",
+  "UJ-GOVERNANCE-003-8-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-8-scorecard.png",
+  "UJ-GOVERNANCE-003-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-8.png",
+  "UJ-GOVERNANCE-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-003-KNOWN.webm"
+ }
+}
