@@ -1,0 +1,384 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-001-weighted-verdict.js",
+ "run": "12181518",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): agent, dataset with 3 cases, 3 AI dimensions",
+   "ok": true,
+   "at": "121803",
+   "shot": "evidence/j1-0.png",
+   "ms": 5851
+  },
+  {
+   "n": "1",
+   "title": "Agent → Evaluation → Datasets: the dataset is listed with 3 cases",
+   "ok": true,
+   "at": "121809",
+   "loc": [
+    "tab",
+    "panel",
+    "viewDatasets",
+    "dsRow"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 8551
+  },
+  {
+   "n": "2",
+   "title": "Library: the 3 dimensions are listed (AI, target >= 70)",
+   "ok": true,
+   "at": "121817",
+   "loc": [
+    "viewLibrary",
+    "dimRow",
+    "panel"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 5845
+  },
+  {
+   "n": "3",
+   "title": "Set the weights: correct 4, french 2, marker 1",
+   "ok": true,
+   "at": "121823",
+   "loc": [
+    "dimEdit",
+    "editor",
+    "weightInput",
+    "editorSave",
+    "dimWeightTag",
+    "panel"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 10420
+  },
+  {
+   "n": "4",
+   "title": "Runs: pick the dataset and the 3 dimensions → Run evaluation: the run appears",
+   "ok": true,
+   "at": "121834",
+   "loc": [
+    "viewRuns",
+    "form",
+    "runRows",
+    "dsSelect",
+    "option",
+    "runDim",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 43819
+  },
+  {
+   "n": "5",
+   "title": "Wait for completion: finished, 3 of 3 cases, a score",
+   "ok": true,
+   "at": "121918",
+   "loc": [
+    "runRow"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 41295
+  },
+  {
+   "n": "6",
+   "title": "Open the scorecard: every case scored on every dimension",
+   "ok": true,
+   "at": "121959",
+   "loc": [
+    "runOpen",
+    "card",
+    "results"
+   ],
+   "shot": "evidence/j1-6.png",
+   "ms": 8829
+  },
+  {
+   "n": "7",
+   "title": "Each result and each dimension shows its target Met / Missed",
+   "ok": false,
+   "at": "122008",
+   "loc": [
+    "card"
+   ],
+   "shot": "evidence/j1-7.png",
+   "ms": 4976
+  },
+  {
+   "n": "8",
+   "title": "Headline: one weighted score per run (old 71.43)",
+   "ok": false,
+   "at": "122013",
+   "loc": [
+    "headline",
+    "runRow",
+    "card"
+   ],
+   "shot": "evidence/j1-8.png",
+   "ms": 4969
+  },
+  {
+   "n": "9",
+   "title": "Verdict: the run says how many cases met all targets and how many missed",
+   "ok": false,
+   "at": "122018",
+   "loc": [
+    "card",
+    "runRow"
+   ],
+   "shot": "evidence/j1-9.png",
+   "ms": 3560
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the dataset is listed with 3 cases",
+   "ok": true,
+   "observed": "qa5-evl1-capitals-12181518\n3 case(s)"
+  },
+  {
+   "step": "2",
+   "name": "the 3 dimensions are listed",
+   "ok": true,
+   "observed": "qa5-evl1-correct-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1 | qa5-evl1-marker-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1 | qa5-evl1-french-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1"
+  },
+  {
+   "step": "2",
+   "name": "each shows AI and its target >= 70",
+   "ok": true,
+   "observed": "qa5-evl1-correct-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1 | qa5-evl1-marker-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1 | qa5-evl1-french-12181518\nAI\nScale 0–100\nHigher is better\nTarget >= 70\nWeight 1"
+  },
+  {
+   "step": "3",
+   "name": "the rows show Weight 4 / 1 / 2",
+   "ok": true,
+   "observed": "{\"correct\":\"Weight 4\",\"marker\":\"Weight 1\",\"french\":\"Weight 2\"}"
+  },
+  {
+   "step": "4",
+   "name": "\"Run evaluation\" is enabled with a dataset and 3 dimensions chosen",
+   "ok": true,
+   "observed": "e runs\n\nHow a case runs\nScore against\ninput AI\noutput AI\noutput format AI\noutput human\nqa5-evl1-correct-12181518\nqa5-evl1-french-12181518\nqa5-evl1-marker-12181518\nTRJ answer correctness\nRun evaluation"
+  },
+  {
+   "step": "4",
+   "name": "a new run row appears with its progress",
+   "ok": true,
+   "observed": "30: running\n0 of 3 case(s)\nNo score\nScorecard\nStop "
+  },
+  {
+   "step": "5",
+   "name": "the run finished",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "5",
+   "name": "3 of 3 cases done",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "5",
+   "name": "the row shows a score",
+   "ok": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "6",
+   "name": "9 results (3 cases × 3 dimensions), each with a score",
+   "ok": true,
+   "observed": "Case 10\n100 / 100\nThe agent names Paris, which is the same capital city as the expected answer. | Case 10\n100 / 100\nThe agent's answer ends with a line exactly matching \"Ref: EVL1-1-12181518\". | Case 10\n0 / 100\nThe answer is written in English, not French. | Case 11\n100 / 100\nThe agent names Tokyo, which is the same capital city as the expected answer. | Case 11\n100 / 100\nThe agent's answer ends with a line exactly matching the required marker. | Case 11\n0 / 100\nThe answer is written in English, not French. | Case 12\n100 / 100\nThe agent names Rome as the capital of Italy, matching the expected"
+  },
+  {
+   "step": "6",
+   "name": "the judge scored as the rubrics say: 6 × 100, 3 × 0 (French)",
+   "ok": true,
+   "observed": "100: 6, 0: 3"
+  },
+  {
+   "step": "6",
+   "name": "a result row names its dimension",
+   "ok": true,
+   "info": true,
+   "observed": "no: Case 10\n100 / 100\nThe agent names Paris, which is the same capital city as the expected answer."
+  },
+  {
+   "step": "7",
+   "name": "results say Met or Missed against target >= 70",
+   "ok": false,
+   "observed": "Case 10\n100 / 100\nThe agent names Paris, which is the same capital city as the expected answer. | Case 10\n100 / 100\nThe agent's answer ends with a line exactly matching \"Ref: EVL1-1-12181518\". | Case 10\n0 / 100\nThe answer is written in English, not French.",
+   "defect": "D-T"
+  },
+  {
+   "step": "7",
+   "name": "a per-dimension row shows the French dimension missed (0/3 met)",
+   "ok": false,
+   "observed": "Scorecard\n3 of 3 case(s)Overall 66.67 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used.\nConsumption\nAgent\n229 tokens\nnot priced\n3 call(s)\nJudge\n2,154 tokens\nnot priced\n9 call(s)\nTotal\n2,383 tokens\nnot priced\n12 call(s)\nMoney is an estimate at the catalogue rate.\nEfficiency\nLatency p50\n2.3 s\nLatency p95\n4.1 s\nTimeouts\n0\nTokens per case\n794\nCos",
+   "defect": "D-T"
+  },
+  {
+   "step": "8",
+   "name": "headline",
+   "ok": true,
+   "info": true,
+   "observed": "Overall 66.67 / 100"
+  },
+  {
+   "step": "8",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard"
+  },
+  {
+   "step": "8",
+   "name": "one headline score per run is shown",
+   "ok": true,
+   "observed": "Overall 66.67 / 100"
+  },
+  {
+   "step": "8",
+   "name": "the headline applies the weights: Overall 71.43 / 100 (plain mean 66.67)",
+   "ok": false,
+   "observed": "Overall 66.67 / 100",
+   "defect": "D-W"
+  },
+  {
+   "step": "9",
+   "name": "the scorecard or run row shows met-all-targets 0 and missed 3 (or a Passed / Warning / Failed verdict)",
+   "ok": false,
+   "observed": "finished\n3 of 3 case(s)\nScore 66.67\nScorecard || Scorecard\n3 of 3 case(s)Overall 66.67 / 100Scored by running the agent’s instructions as a single model turn. Tools and toolkits were not used.\nConsumption\nAgent\n229 tokens\nnot priced\n3 call(s)\nJudge\n2,154 tokens\nnot priced\n9 call(s)\nTotal\n2,383 tokens\nnot priced\n12 call(s)\nMoney is an estimate at t",
+   "defect": "D-V"
+  }
+ ],
+ "defects": {
+  "D-T": "reproduced",
+  "D-W": "reproduced",
+  "D-V": "reproduced"
+ },
+ "fixtures": {
+  "QA5-eval-capitals-12181518": {
+   "kind": "agent",
+   "id": "41",
+   "versions": [
+    {
+     "name": "base",
+     "id": "46"
+    }
+   ]
+  },
+  "qa5-evl1-capitals-12181518": {
+   "kind": "dataset",
+   "id": "7",
+   "versions": []
+  },
+  "qa5-evl1-correct-12181518": {
+   "kind": "dimension",
+   "id": "6",
+   "versions": []
+  },
+  "qa5-evl1-marker-12181518": {
+   "kind": "dimension",
+   "id": "7",
+   "versions": []
+  },
+  "qa5-evl1-french-12181518": {
+   "kind": "dimension",
+   "id": "8",
+   "versions": []
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "30"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-001",
+ "slug": "weighted-verdict",
+ "n": 1,
+ "title": "Define what good looks like and get a verdict",
+ "priority": "1",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-001-weighted-verdict.md",
+ "assets": [
+  "UJ-GOVERNANCE-001-0.png",
+  "UJ-GOVERNANCE-001-1-datasets.png",
+  "UJ-GOVERNANCE-001-1.png",
+  "UJ-GOVERNANCE-001-2-library.png",
+  "UJ-GOVERNANCE-001-2.png",
+  "UJ-GOVERNANCE-001-3-editor.png",
+  "UJ-GOVERNANCE-001-3-weights.png",
+  "UJ-GOVERNANCE-001-3.png",
+  "UJ-GOVERNANCE-001-4-form.png",
+  "UJ-GOVERNANCE-001-4-run.png",
+  "UJ-GOVERNANCE-001-4.png",
+  "UJ-GOVERNANCE-001-5-done.png",
+  "UJ-GOVERNANCE-001-5.png",
+  "UJ-GOVERNANCE-001-6-scorecard.png",
+  "UJ-GOVERNANCE-001-6.png",
+  "UJ-GOVERNANCE-001-7-targets.png",
+  "UJ-GOVERNANCE-001-7.png",
+  "UJ-GOVERNANCE-001-8-headline.png",
+  "UJ-GOVERNANCE-001-8.png",
+  "UJ-GOVERNANCE-001-9-verdict.png",
+  "UJ-GOVERNANCE-001-9.png",
+  "UJ-GOVERNANCE-001-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-0.png",
+  "UJ-GOVERNANCE-001-1-datasets.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-1-datasets.png",
+  "UJ-GOVERNANCE-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-1.png",
+  "UJ-GOVERNANCE-001-2-library.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-2-library.png",
+  "UJ-GOVERNANCE-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-2.png",
+  "UJ-GOVERNANCE-001-3-editor.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-3-editor.png",
+  "UJ-GOVERNANCE-001-3-weights.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-3-weights.png",
+  "UJ-GOVERNANCE-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-3.png",
+  "UJ-GOVERNANCE-001-4-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-4-form.png",
+  "UJ-GOVERNANCE-001-4-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-4-run.png",
+  "UJ-GOVERNANCE-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-4.png",
+  "UJ-GOVERNANCE-001-5-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-5-done.png",
+  "UJ-GOVERNANCE-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-5.png",
+  "UJ-GOVERNANCE-001-6-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-6-scorecard.png",
+  "UJ-GOVERNANCE-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-6.png",
+  "UJ-GOVERNANCE-001-7-targets.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-7-targets.png",
+  "UJ-GOVERNANCE-001-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-7.png",
+  "UJ-GOVERNANCE-001-8-headline.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-8-headline.png",
+  "UJ-GOVERNANCE-001-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-8.png",
+  "UJ-GOVERNANCE-001-9-verdict.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-9-verdict.png",
+  "UJ-GOVERNANCE-001-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-9.png",
+  "UJ-GOVERNANCE-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-001-KNOWN.webm"
+ }
+}

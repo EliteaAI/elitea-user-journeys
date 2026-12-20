@@ -1,0 +1,317 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-018-project-monitoring.js",
+ "run": "12190228",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): an agent the admin wants to watch",
+   "ok": true,
+   "at": "232838",
+   "shot": "evidence/j18-0.png",
+   "ms": 5251
+  },
+  {
+   "n": "1",
+   "title": "Settings: the project settings list a Monitoring page",
+   "ok": false,
+   "at": "232844",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j18-1.png",
+   "ms": 9796
+  },
+  {
+   "n": "2",
+   "title": "Settings → Monitoring (deep link): the monitoring page with Manage agents and the status tiles",
+   "ok": false,
+   "at": "232853",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j18-2.png",
+   "ms": 7726
+  },
+  {
+   "n": "3",
+   "title": "Settings → Agent workforce: the closest page — is it a watch list with evaluation status?",
+   "ok": false,
+   "at": "232901",
+   "loc": [
+    "workforcePolicy",
+    "main"
+   ],
+   "shot": "evidence/j18-3.png",
+   "ms": 9391
+  },
+  {
+   "n": "4",
+   "title": "Agent → Workforce tab: the per-agent scorecard — runs and failures, not an evaluation score",
+   "ok": false,
+   "at": "232910",
+   "loc": [
+    "versionTrigger",
+    "workforceTab",
+    "main"
+   ],
+   "shot": "evidence/j18-4.png",
+   "ms": 13788
+  },
+  {
+   "n": "5",
+   "title": "Admin: no agent-monitoring page among the admin areas (Agent registry = risk tier / certification)",
+   "ok": false,
+   "at": "232924",
+   "loc": [
+    "main"
+   ],
+   "shot": "evidence/j18-5.png",
+   "ms": 10005
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "project settings tabs",
+   "ok": true,
+   "info": true,
+   "observed": "General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage"
+  },
+  {
+   "step": "1",
+   "name": "the PROJECT section is shown (General, AI Providers, …)",
+   "ok": true,
+   "observed": "General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage"
+  },
+  {
+   "step": "1",
+   "name": "a \"Monitoring\" tab in PROJECT settings (old: Settings → Monitoring, for project admins)",
+   "ok": false,
+   "observed": "General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage",
+   "defect": "P2"
+  },
+  {
+   "step": "2",
+   "name": "landed on",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/settings/project-general"
+  },
+  {
+   "step": "2",
+   "name": "the monitoring page opens: Manage agents (cap 25), tiles Monitored / Passed / Warning / Failed / Not Evaluated (old: `old/j18-1-empty.png`)",
+   "ok": false,
+   "observed": {
+    "url": "https://demo.elitea.ai/app/settings/project-general",
+    "text": "Settings General Settings PROJECT General AI Providers Project Context Secrets Webhooks Agent workforce Security HTTP actions DB actions Analytics Usage PERSONA"
+   },
+   "defect": "P2"
+  },
+  {
+   "step": "3",
+   "name": "Agent workforce",
+   "ok": true,
+   "info": true,
+   "observed": "Let the project hire proposed agents and dismiss poorly performing ones by rule. Both are off until an agent manager turns them on, and every automatic action is audited and can be undone or objected to. Hire proposed agents automatically Only a low-tier, read-only proposal whose spec ran successfully enough times. The agent is created unpublished, with no tools bound, on a 14-day probation an agent manager can undo. Successful runs needed (1–100) Successful runs needed (1–100) Agents on probati"
+  },
+  {
+   "step": "3",
+   "name": "Agent workforce opens (hire / dismiss policy)",
+   "ok": true,
+   "observed": "Let the project hire proposed agents and dismiss poorly performing ones by rule. Both are off until an agent manager turns them on, and every automatic action is audited and can be undone or objected "
+  },
+  {
+   "step": "3",
+   "name": "a list of picked agents with evaluation status, score and change (old Monitoring table: `old/j18-5-reason.png`)",
+   "ok": false,
+   "observed": "Let the project hire proposed agents and dismiss poorly performing ones by rule. Both are off until an agent manager turns them on, and every automatic action is audited and can be undone or objected ",
+   "defect": "P2"
+  },
+  {
+   "step": "4",
+   "name": "Workforce tab",
+   "ok": true,
+   "info": true,
+   "observed": "Active Propose a stage No scorecard yet: it is computed once a day. Proposals"
+  },
+  {
+   "step": "4",
+   "name": "the Workforce tab shows the scorecard area (Runs (30 days) / Failure rate, or \"No scorecard yet\")",
+   "ok": true,
+   "observed": "Active Propose a stage No scorecard yet: it is computed once a day. Proposals"
+  },
+  {
+   "step": "4",
+   "name": "the agent shows its monitoring status, evaluation score and trend (old: Passed 80.3 −1.9, sparkline)",
+   "ok": false,
+   "observed": "Active Propose a stage No scorecard yet: it is computed once a day. Proposals",
+   "defect": "P2"
+  },
+  {
+   "step": "5",
+   "name": "admin areas",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Home",
+    "Users",
+    "Access",
+    "Identity providers",
+    "SCIM",
+    "Projects",
+    "App Requests",
+    "Providers and models",
+    "Models and pricing",
+    "Tool prices",
+    "Usage",
+    "Logs",
+    "LLM Governance",
+    "Budgets and alerts",
+    "Agent registry",
+    "Connector requests",
+    "Delegations awaiting review",
+    "Toolkits",
+    "Credential inventory",
+    "Permission trimming",
+    "Kill switch",
+    "Security signals",
+    "Audit Trail",
+    "Access history",
+    "Break-glass",
+    "Data retention",
+    "Configuration",
+    "Features",
+    "Branding",
+    "E-mail",
+    "Schedules and tasks",
+    "Service Descriptors",
+    "Secrets",
+    "Client applications"
+   ]
+  },
+  {
+   "step": "5",
+   "name": "Agent registry columns",
+   "ok": true,
+   "info": true,
+   "observed": "Project Agent Risk tier Certification Recertify by Business / technical owner Data classes"
+  },
+  {
+   "step": "5",
+   "name": "Agent registry lists agents (Risk tier, Certification columns)",
+   "ok": true,
+   "observed": "Project Agent Risk tier Certification Recertify by Business / technical owner Data classes"
+  },
+  {
+   "step": "5",
+   "name": "an admin view of monitored agents with evaluation status (old: Settings → Monitoring; Super Admin source \"Monitoring\")",
+   "ok": false,
+   "observed": [
+    "Home",
+    "Users",
+    "Access",
+    "Identity providers",
+    "SCIM",
+    "Projects",
+    "App Requests",
+    "Providers and models",
+    "Models and pricing",
+    "Tool prices",
+    "Usage",
+    "Logs",
+    "LLM Governance",
+    "Budgets and alerts",
+    "Agent registry",
+    "Connector requests",
+    "Delegations awaiting review",
+    "Toolkits",
+    "Credential inventory",
+    "Permission trimming",
+    "Kill switch",
+    "Security signals",
+    "Audit Trail",
+    "Access history",
+    "Break-glass",
+    "Data retention",
+    "Configuration",
+    "Features",
+    "Branding",
+    "E-mail",
+    "Schedules and tasks",
+    "Service Descriptors",
+    "Secrets",
+    "Client applications"
+   ],
+   "defect": "P2"
+  }
+ ],
+ "defects": {
+  "P2": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl18-watch-12190228": {
+   "kind": "agent",
+   "id": "85",
+   "versions": [
+    {
+     "name": "v1",
+     "id": "104"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-018",
+ "slug": "project-monitoring",
+ "n": 18,
+ "title": "Watch my important agents on real traffic in one place",
+ "priority": "1",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL (no equivalent)",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-018-project-monitoring.md",
+ "assets": [
+  "UJ-GOVERNANCE-018-0.png",
+  "UJ-GOVERNANCE-018-1-settings.png",
+  "UJ-GOVERNANCE-018-1.png",
+  "UJ-GOVERNANCE-018-2-monitoring-link.png",
+  "UJ-GOVERNANCE-018-2.png",
+  "UJ-GOVERNANCE-018-3-workforce.png",
+  "UJ-GOVERNANCE-018-3.png",
+  "UJ-GOVERNANCE-018-4-agent-workforce.png",
+  "UJ-GOVERNANCE-018-4.png",
+  "UJ-GOVERNANCE-018-5-admin-registry.png",
+  "UJ-GOVERNANCE-018-5.png",
+  "UJ-GOVERNANCE-018-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-018-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-0.png",
+  "UJ-GOVERNANCE-018-1-settings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-1-settings.png",
+  "UJ-GOVERNANCE-018-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-1.png",
+  "UJ-GOVERNANCE-018-2-monitoring-link.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-2-monitoring-link.png",
+  "UJ-GOVERNANCE-018-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-2.png",
+  "UJ-GOVERNANCE-018-3-workforce.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-3-workforce.png",
+  "UJ-GOVERNANCE-018-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-3.png",
+  "UJ-GOVERNANCE-018-4-agent-workforce.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-4-agent-workforce.png",
+  "UJ-GOVERNANCE-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-4.png",
+  "UJ-GOVERNANCE-018-5-admin-registry.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-5-admin-registry.png",
+  "UJ-GOVERNANCE-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-5.png",
+  "UJ-GOVERNANCE-018-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-018-KNOWN.webm"
+ }
+}
