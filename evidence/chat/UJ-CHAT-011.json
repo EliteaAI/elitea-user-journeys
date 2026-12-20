@@ -1,52 +1,53 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-011-take-a-chat-elsewhere.js",
- "run": "12161700",
+ "run": "12210026",
  "base": "https://demo.elitea.ai",
  "project": "19",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
-   "title": "Setup (UI): chat QA5-C11-<run> with 2 turns, renamed",
+   "title": "Setup (UI): chat QA5-C11-<run> with 2 turns, To completion off, renamed",
    "ok": true,
-   "at": "130020",
+   "at": "202648",
    "loc": [
+    "rtc",
     "rowMore",
     "menuItem",
     "renameInput"
    ],
    "shot": "evidence/UJ-CHAT-011-0.png",
-   "ms": 36491
+   "ms": 38665
   },
   {
    "n": "1",
    "title": "Duplicate: a new row opens with no messages; the source is unchanged",
    "ok": true,
-   "at": "130056",
+   "at": "202727",
    "loc": [
     "rowMore",
     "menuItem"
    ],
    "shot": "evidence/UJ-CHAT-011-1.png",
-   "ms": 17311
+   "ms": 17442
   },
   {
    "n": "2",
    "title": "Export: Markdown and JSON hold both turns and the marker, JSON in order",
    "ok": true,
-   "at": "130113",
+   "at": "202744",
    "loc": [
     "rowMore",
     "menuItem"
    ],
    "shot": "evidence/UJ-CHAT-011-2.png",
-   "ms": 22801
+   "ms": 22996
   },
   {
    "n": "3",
    "title": "Playback: opens empty and Forward shows the messages one by one; the source is unchanged",
    "ok": true,
-   "at": "130136",
+   "at": "202807",
    "loc": [
     "rowMore",
     "menuItem",
@@ -54,13 +55,13 @@
     "forward"
    ],
    "shot": "evidence/UJ-CHAT-011-3.png",
-   "ms": 28613
+   "ms": 28160
   },
   {
    "n": "4",
    "title": "Share by link: expiry 1 hour, no password; logged out the link opens read-only",
    "ok": true,
-   "at": "130205",
+   "at": "202835",
    "loc": [
     "rowMore",
     "menuItem",
@@ -71,25 +72,25 @@
     "linkRow"
    ],
    "shot": "evidence/UJ-CHAT-011-4.png",
-   "ms": 25118
+   "ms": 24648
   },
   {
    "n": "5",
    "title": "Revoke the link; the open tab shows the link is unavailable",
-   "ok": false,
-   "at": "130230",
+   "ok": true,
+   "at": "202900",
    "loc": [
     "revoke",
     "linkRow"
    ],
    "shot": "evidence/UJ-CHAT-011-5.png",
-   "ms": 19616
+   "ms": 17163
   },
   {
    "n": "6",
    "title": "Archive the duplicate; it leaves the list and shows under Archived",
    "ok": true,
-   "at": "130250",
+   "at": "202917",
    "loc": [
     "rowMore",
     "menuItem",
@@ -98,21 +99,27 @@
     "archivedRow"
    ],
    "shot": "evidence/UJ-CHAT-011-6.png",
-   "ms": 16298
+   "ms": 16433
   }
  ],
  "checks": [
   {
    "step": "0",
+   "name": "To completion is off after the user turns it off",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "0",
    "name": "the chat row shows the new name",
    "ok": true,
-   "observed": "QA5-C11-12161700\nFinished"
+   "observed": "QA5-C11-12210026\nFinished"
   },
   {
    "step": "0",
    "name": "both replies carry the marker (4 = 2 prompts + 2 replies)",
    "ok": true,
-   "observed": 5
+   "observed": 4
   },
   {
    "step": "1",
@@ -120,12 +127,12 @@
    "ok": true,
    "observed": [
     [
-     "244",
-     "QA5-C11-12161700 (copy)"
+     "354",
+     "QA5-C11-12210026 (copy)"
     ],
     [
-     "243",
-     "QA5-C11-12161700"
+     "353",
+     "QA5-C11-12210026"
     ]
    ]
   },
@@ -134,7 +141,7 @@
    "name": "duplicate name",
    "ok": true,
    "info": true,
-   "observed": "QA5-C11-12161700 (copy)"
+   "observed": "QA5-C11-12210026 (copy)"
   },
   {
    "step": "1",
@@ -146,7 +153,7 @@
    "step": "1",
    "name": "the source still has both turns with the marker",
    "ok": true,
-   "observed": 5
+   "observed": 4
   },
   {
    "step": "2",
@@ -154,17 +161,17 @@
    "ok": true,
    "info": true,
    "observed": {
-    "md": "QA5-C11-12161700.md",
-    "json": "QA5-C11-12161700.json",
-    "mdBytes": 619,
-    "jsonBytes": 7235
+    "md": "QA5-C11-12210026.md",
+    "json": "QA5-C11-12210026.json",
+    "mdBytes": 638,
+    "jsonBytes": 4468
    }
   },
   {
    "step": "2",
    "name": "the .md file holds both prompts",
    "ok": true,
-   "observed": "# QA5-C11-12161700\n\n- Conversation: 243\n- Project: 19\n- Messages: 4\n- Exported: 2026-12-16T13:01:21Z\n\n---\n\n## Mariam Hakobyan — 2026-12-16T13:00:29Z\n\nReply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12161700\n\n---\n\n## Assistant — 2026-12-16T13:00:29Z\n\nRivers "
+   "observed": "# QA5-C11-12210026\n\n- Conversation: 353\n- Project: 19\n- Messages: 4\n- Exported: 2026-12-20T20:27:51Z\n\n---\n\n## Mariam Hakobyan — 2026-12-20T20:26:58Z\n\nReply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12210026\n\n---\n\n## Assistant — 2026-12-20T20:26:58Z\n\nRivers "
   },
   {
    "step": "2",
@@ -176,25 +183,25 @@
    "step": "2",
    "name": "the .json file is plain JSON",
    "ok": true,
-   "observed": "{\n  \"id\": \"243\",\n  \"uuid\": \"4fab446e-ffee-43ad-bb65-04258cfbe540\",\n  \"project_id\": \"19\",\n  \"name\": \"QA5-C11-12161700\",\n "
+   "observed": "{\n  \"id\": \"353\",\n  \"uuid\": \"68137530-9627-4c42-86e7-db4dde3f6b20\",\n  \"project_id\": \"19\",\n  \"name\": \"QA5-C11-12210026\",\n "
   },
   {
    "step": "2",
    "name": "the .json file holds the marker of both replies (≥4)",
    "ok": true,
-   "observed": 11
+   "observed": 4
   },
   {
    "step": "2",
    "name": "in the JSON the first prompt comes before the second",
    "ok": true,
    "observed": {
-    "iRiv": 404,
-    "iMnt": 2673,
+    "iRiv": 405,
+    "iMnt": 1906,
     "order": [
-     410,
-     699,
-     2679
+     411,
+     700,
+     1912
     ]
    }
   },
@@ -229,7 +236,7 @@
    "step": "3",
    "name": "the messages come in order (rivers before mountains)",
    "ok": true,
-   "observed": "QA5-C11-12161700\nMariam Hakobyan\nReply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12161700\n1 minute ago\nAssistant\n\nRivers carve landscapes and sustain life.\nRef: QA5-C11-12161700\n\n1 minute ago\nMariam Hakobyan\nNow one short sentence about mountains, then the ",
+   "observed": "QA5-C11-12210026\nMariam Hakobyan\nReply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12210026\n1 minute ago\nAssistant\n\nRivers shape landscapes and sustain countless forms of life.\nRef: QA5-C11-12210026\n\n1 minute ago\nMariam Hakobyan\nNow one short sentence about m",
    "defect": "D26"
   },
   {
@@ -280,7 +287,7 @@
    "step": "4",
    "name": "the link list shows one active link",
    "ok": true,
-   "observed": "Active\nExpires 12/16/2026, 6:02:16 PM · Opened 0\nRevoke"
+   "observed": "Active\nExpires 12/21/2026, 1:28:46 AM · Opened 0\nRevoke"
   },
   {
    "step": "4",
@@ -304,20 +311,20 @@
   {
    "step": "5",
    "name": "the link row now reads revoked or expired",
-   "ok": false,
-   "observed": "Active\nExpires 12/16/2026, 6:02:16 PM · Opened 0\nRevoke"
+   "ok": true,
+   "observed": "Revoked or expired\nExpires 12/21/2026, 1:28:46 AM · Opened 1"
   },
   {
    "step": "5",
    "name": "the shared view no longer shows the chat",
-   "ok": false,
-   "observed": "QA5-C11-12161700 Shared conversation · Read only Mariam Hakobyan 12/16/2026, 5:00:29 PM Reply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12161700 Assistant 12"
+   "ok": true,
+   "observed": "Link not available This shared conversation link is invalid, has been revoked, or has expired."
   },
   {
    "step": "5",
    "name": "the shared view says the link is unavailable",
-   "ok": false,
-   "observed": "QA5-C11-12161700 Shared conversation · Read only Mariam Hakobyan 12/16/2026, 5:00:29 PM Reply with one short sentence about rivers, then a last line that is exactly: Ref: QA5-C11-12161700 Assistant 12"
+   "ok": true,
+   "observed": "Link not available This shared conversation link is invalid, has been revoked, or has expired."
   },
   {
    "step": "6",
@@ -347,12 +354,12 @@
  },
  "fixtures": {
   "chat": {
-   "id": "243",
-   "name": "QA5-C11-12161700"
+   "id": "353",
+   "name": "QA5-C11-12210026"
   },
   "duplicate": {
-   "id": "244",
-   "name": "QA5-C11-12161700 (copy)",
+   "id": "354",
+   "name": "QA5-C11-12210026 (copy)",
    "deleted": true
   },
   "_ctx": "anon"
@@ -362,7 +369,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "PASS",
  "id": "UJ-CHAT-011",
  "slug": "take-a-chat-elsewhere",
  "n": 11,
@@ -373,16 +380,17 @@
  "report_verdict": "PASS with defects",
  "journey_doc": "journeys/chat/UJ-CHAT-011-take-a-chat-elsewhere.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-16-1315-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-20-2035-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T13:15Z",
-  "reason": "retest",
-  "note": "full chat retest UJ-CHAT-001..012 on demo (008 on QA TEAM 21)"
+  "at": "2026-12-20T20:35Z",
+  "reason": "regression",
+  "note": "UJ-CHAT-011 step 0 now turns To completion off (PR #229); step 5 waits for the revoke confirmation"
  },
  "assets": [
+  "UJ-CHAT-011-0-rtc-off.png",
   "UJ-CHAT-011-0.png",
   "UJ-CHAT-011-1-source.png",
   "UJ-CHAT-011-1.png",
@@ -397,9 +405,10 @@
   "UJ-CHAT-011-5.png",
   "UJ-CHAT-011-6-confirm.png",
   "UJ-CHAT-011-6.png",
-  "UJ-CHAT-011-FAIL.webm"
+  "UJ-CHAT-011-PASS.webm"
  ],
  "asset_urls": {
+  "UJ-CHAT-011-0-rtc-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-0-rtc-off.png",
   "UJ-CHAT-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-0.png",
   "UJ-CHAT-011-1-source.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-1-source.png",
   "UJ-CHAT-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-1.png",
@@ -414,6 +423,6 @@
   "UJ-CHAT-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-5.png",
   "UJ-CHAT-011-6-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-6-confirm.png",
   "UJ-CHAT-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-6.png",
-  "UJ-CHAT-011-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-FAIL.webm"
+  "UJ-CHAT-011-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-chat/UJ-CHAT-011-PASS.webm"
  }
 }
