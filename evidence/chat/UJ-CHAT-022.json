@@ -777,7 +777,7 @@
  "title": "See what the agent did",
  "priority": "1",
  "area": "chat",
- "old_status": "?",
+ "old_status": "WORKS",
  "report_verdict": "PASS (D38 intermittent)",
  "published": {
   "date": "2026-12-09",
