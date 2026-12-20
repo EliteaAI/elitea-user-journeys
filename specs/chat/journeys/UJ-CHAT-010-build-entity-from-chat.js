@@ -15,7 +15,9 @@
 //           D29 step 4 (+ → Agents does not list the agent the builder just made until a reload) ·
 //           D30 step 7 (a builder-made agent answers "Request refused · Configuration type is not supported": the builder
 //           stores agent_type "react", which the run refuses; ctrl-j10-react: react refused, openai answers) ·
-//           D31 step 14 (builder off: the reply says "Agent created." although nothing was created).
+//           D31 step 14 (builder off: the reply says "Agent created." although nothing was created) ·
+//           D46 steps 8/9 (elitea-ng/elitea-platform#4108: with the Participants panel open, the composer hides or cuts
+//           the agent chip's version selector; steps 9 and 13 then close the panel to use or read the selector).
 //           Run to completion (composer chip "To completion") must be OFF: rtcOff() turns it off in each new chat
 //           (steps 0, 8, 14) and checks it again before the sends after a reload or a page change (steps 7, 16): the
 //           choice is per chat and in memory only, so a reload may turn it on again.
@@ -73,6 +75,15 @@ const builderLabel = async () => ((await loc('builderRow').innerText().catch(() 
 const modulesBadge = async () => (await loc('modules').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
 const alertTexts = async () => (await loc('alerts').allInnerTexts().catch(() => [])).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 const placeholder = async () => (await composer().getAttribute('placeholder').catch(() => '')) || '';
+async function ensurePanelClosed() {
+  if (await loc('panel').isVisible().catch(() => false)) { await loc('panelToggle').click().catch(() => {}); await wait(1200); }
+}
+// The version selector is usable when it has its label and a click at its centre lands on it (D46: under + otherwise).
+const selectorUsable = async () => page.evaluate(() => {
+  const b = document.querySelector('button[aria-label="version selector menu"]'); if (!b) return false;
+  const r = b.getBoundingClientRect(); const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  return b.innerText.trim().length > 0 && b.contains(hit);
+}).catch(() => false);
 async function ensurePanel() {
   if (!(await loc('panel').isVisible().catch(() => false))) { await loc('panelToggle').click().catch(() => {}); await wait(1200); }
 }
@@ -239,10 +250,12 @@ await step(8, 'Setup (API): agent QA5-C10V-<run> with base and v2 → New chat, 
   await shot('8-panel', loc('panel'));
   await expect('the agent is listed in Participants', (await loc('agentsSection').innerText().catch(() => '')).includes(V), (await loc('panel').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200));
   await loc('agentsSection').getByText(V, { exact: true }).first().click(); await loc('versionBtn').waitFor({ timeout: 15000 });
-  await expect('its version selector shows base', (await loc('versionBtn').innerText()).includes('base'), await loc('versionBtn').innerText());
+  await expect('its version selector shows base, with the Participants panel open', (await loc('versionBtn').innerText()).includes('base'), await loc('versionBtn').innerText() || 'empty label', { defect: 'D46' });
 });
 
 await step(9, 'Switch its version to v2, send "What is your seal?": the reply has the v2 seal', async () => {
+  await expect('the version selector can be clicked with the Participants panel open', await selectorUsable(), 'hidden under the composer buttons or cut', { defect: 'D46' });
+  if (!(await selectorUsable())) { await ensurePanelClosed(); info('workaround: Participants panel closed to use the version selector', String(await selectorUsable())); }
   await loc('versionBtn').click(); await loc('versionItem', 'v2').click({ timeout: 10000 });
   await poll(() => loc('versionBtn').innerText(), t => t.includes('v2'), 8000, 400).catch(() => {});
   await expect('the version selector shows v2', (await loc('versionBtn').innerText()).includes('v2'), await loc('versionBtn').innerText());
@@ -293,6 +306,7 @@ await step(13, 'Close Canvas, ask again, open the agent in Agents: chat still on
   const r = await waitReply(/seal/i, 120000).catch(() => ({ text: 'no reply' }));
   await settle();
   await shot('13-reply', await lastMessage());
+  if (!(await selectorUsable())) await ensurePanelClosed();   // D46: the selector shows its label only with the panel closed
   await expect('the version selector still shows v2', (await loc('versionBtn').innerText().catch(() => '')).includes('v2'), await loc('versionBtn').innerText().catch(() => ''));
   await expect(`the reply has ${SEAL_V2}`, r.text.toLowerCase().includes(SEAL_V2.toLowerCase()), r.text.slice(-200));
   await openApp(`agents/all/${agentV.id}`, loc('editorVersion'));

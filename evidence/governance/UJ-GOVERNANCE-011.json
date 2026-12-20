@@ -1,0 +1,560 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-011-case-time-step-limit.js",
+ "run": "12182100",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): slow-tool toolkit, agent that hangs on the SLOW case, dataset of 3 cases, AI judge",
+   "ok": true,
+   "at": "180058",
+   "shot": "evidence/j11-0.png",
+   "ms": 5918
+  },
+  {
+   "n": "1",
+   "title": "Run limits → New limits: Agent run; Time per case out of range is refused; 15 → Save limits",
+   "ok": true,
+   "at": "180104",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "limitsToggle",
+    "suitesPanel",
+    "suiteName",
+    "suiteMode",
+    "option",
+    "suiteRuntimeNote",
+    "timePerCase",
+    "suiteError",
+    "suiteSave"
+   ],
+   "shot": "evidence/j11-1.png",
+   "ms": 115429
+  },
+  {
+   "n": "2",
+   "title": "Runs: the dataset, the saved limits and the judge → Run evaluation; the run starts",
+   "ok": true,
+   "at": "180259",
+   "loc": [
+    "runRows",
+    "formSelect",
+    "option",
+    "runDim",
+    "form",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j11-2.png",
+   "ms": 15399
+  },
+  {
+   "n": "3",
+   "title": "The run ends Finished, not Cancelled, with every case done",
+   "ok": true,
+   "at": "180315",
+   "loc": [
+    "runRow",
+    "runAlert"
+   ],
+   "shot": "evidence/j11-3.png",
+   "ms": 76278
+  },
+  {
+   "n": "4",
+   "title": "The SLOW case is not scored and says it did not finish within 15s",
+   "ok": false,
+   "at": "180431",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "traj",
+    "cardPaper"
+   ],
+   "shot": "evidence/j11-4.png",
+   "ms": 11619
+  },
+  {
+   "n": "5",
+   "title": "Trajectory: the SLOW case is marked \"ended at the time limit\"",
+   "ok": true,
+   "at": "180443",
+   "loc": [
+    "traj",
+    "caseRow"
+   ],
+   "shot": "evidence/j11-5.png",
+   "ms": 4957
+  },
+  {
+   "n": "6",
+   "title": "Efficiency: Timeouts counts the timed-out case",
+   "ok": true,
+   "at": "180448",
+   "loc": [
+    "eff",
+    "effTimeouts"
+   ],
+   "shot": "evidence/j11-6.png",
+   "ms": 3483
+  },
+  {
+   "n": "7",
+   "title": "The other cases are scored and the headline covers only them",
+   "ok": true,
+   "at": "180451",
+   "loc": [
+    "headline",
+    "cardPaper"
+   ],
+   "shot": "evidence/j11-7.png",
+   "ms": 4948
+  },
+  {
+   "n": "8",
+   "title": "The spend of the timed-out case is still counted",
+   "ok": false,
+   "at": "180456",
+   "loc": [
+    "consumption",
+    "consAgent",
+    "caseRow"
+   ],
+   "shot": "evidence/j11-8.png",
+   "ms": 6375
+  },
+  {
+   "n": "9",
+   "title": "Edit the saved limits: Steps per case 3, Time per case empty → Save; run again",
+   "ok": true,
+   "at": "180502",
+   "loc": [
+    "limitsToggle",
+    "suitesPanel",
+    "suiteSelect",
+    "option",
+    "stepsPerCase",
+    "timePerCase",
+    "suiteSave",
+    "suiteError",
+    "runRow",
+    "runRows",
+    "formSelect",
+    "runDim",
+    "form",
+    "start"
+   ],
+   "shot": "evidence/j11-9.png",
+   "ms": 49469
+  },
+  {
+   "n": "10",
+   "title": "The steps run ends Finished with every case done",
+   "ok": true,
+   "at": "180552",
+   "loc": [
+    "runRow"
+   ],
+   "shot": "evidence/j11-10.png",
+   "ms": 44886
+  },
+  {
+   "n": "11",
+   "title": "The SLOW case ends at the step limit",
+   "ok": false,
+   "at": "180637",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "traj",
+    "caseRow",
+    "stepLimitStat"
+   ],
+   "shot": "evidence/j11-11.png",
+   "ms": 13027
+  },
+  {
+   "n": "12",
+   "title": "The other cases of the steps run are scored",
+   "ok": true,
+   "at": "180650",
+   "loc": [
+    "cardPaper"
+   ],
+   "shot": "evidence/j11-12.png",
+   "ms": 5017
+  },
+  {
+   "n": "13",
+   "title": "Clear the steps and time limits, save, reload: both empty",
+   "ok": true,
+   "at": "180655",
+   "loc": [
+    "limitsToggle",
+    "suitesPanel",
+    "suiteSelect",
+    "option",
+    "stepsPerCase",
+    "timePerCase",
+    "suiteSave",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "suiteError"
+   ],
+   "shot": "evidence/j11-13.png",
+   "ms": 51042
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases (fast, SLOW, fast)",
+   "ok": true,
+   "info": true,
+   "observed": "68,69,70"
+  },
+  {
+   "step": "1",
+   "name": "Time per case 5 / 901 (old: refused, \"from 10 to 900\")",
+   "ok": true,
+   "info": true,
+   "observed": "5: accepted · 901: accepted"
+  },
+  {
+   "step": "1",
+   "name": "a time limit of 0 or 3601 s is refused with a message and Save is disabled (NG docs: 1 to 3600)",
+   "ok": true,
+   "observed": "0: A time limit is a whole number of seconds from 1 to 3600, or empty for the default. · 3601: A time limit is a whole number of seconds from 1 to 3600, or empty for the default."
+  },
+  {
+   "step": "1",
+   "name": "the limits are saved as an Agent run with Time per case 15, no error",
+   "ok": true,
+   "observed": "Agent run (tools, steps and trajectory) · 15 · saved"
+  },
+  {
+   "step": "2",
+   "name": "a new run row for the 3 cases appears",
+   "ok": true,
+   "observed": "running 0 of 3 case(s) No score Scorecard Stop"
+  },
+  {
+   "step": "3",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished 3 of 3 case(s) Score 95 Scorecard"
+  },
+  {
+   "step": "3",
+   "name": "the run is finished (not cancelled or errored) although a case hung",
+   "ok": true,
+   "observed": "finished"
+  },
+  {
+   "step": "3",
+   "name": "all 3 cases are done (\"3 of 3 case(s)\")",
+   "ok": true,
+   "observed": "finished 3 of 3 case(s) Score 95 Scorecard"
+  },
+  {
+   "step": "3",
+   "name": "no stop reason on the run row",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "4",
+   "name": "scorecard results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 68 90 / 100 The answer correctly conveys that a context window is the limited amount of information a model can process at once, though it does not explicitly mention tokens or that it includes both input and output. | Case 69 Not scored (error) the agent turn failed: context deadline exceeded: the case's agent run did not finish within 15s and was cancelled | Case 70 100 / 100 The agent answer matches the expected meaning: it describes reusing processed prompt prefixes/computations to make repeated requests faster and cheaper."
+  },
+  {
+   "step": "4",
+   "name": "the SLOW case has a result row with no score",
+   "ok": true,
+   "observed": "Case 69 Not scored (error) the agent turn failed: context deadline exceeded: the case's agent run did not finish within 15s and was cancelled"
+  },
+  {
+   "step": "4",
+   "name": "its reason says it did not finish within 15s (old: \"timed out at 15 s\")",
+   "ok": true,
+   "observed": "Case 69 Not scored (error) the agent turn failed: context deadline exceeded: the case's agent run did not finish within 15s and was cancelled"
+  },
+  {
+   "step": "4",
+   "name": "the case reads as a timeout, not an error, and does not say the run was cancelled (old: status timeout, Errors 0, \"3 of 3 cases timed out at 15 s\")",
+   "ok": false,
+   "observed": "Case 69 Not scored (error) the agent turn failed: context deadline exceeded: the case's agent run did not finish within 15s and was cancelled",
+   "defect": "P30"
+  },
+  {
+   "step": "5",
+   "name": "trajectory card",
+   "ok": true,
+   "info": true,
+   "observed": "Trajectory Steps per case p50 1 Steps per case p95 2 Tool calls 1 Tool errors 0 Retries 0 Distinct tools 0.3 per case, 1 in all Redundant calls 0 (0% of tool calls) Guardrail events 0 Step limit hit 0 of 3 case(s) In one sentence, what is a context window? 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) SLOW LOOKUP: In one sentence, what is a token in a large language model? 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 2 step(s),"
+  },
+  {
+   "step": "5",
+   "name": "the SLOW case row reads \"ended at the time limit\"",
+   "ok": true,
+   "observed": "SLOW LOOKUP: In one sentence, what is a token in a large language model? 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 2 step(s), 1 tool call(s), 0 error(s), 0 retry(ies) ended at the time limit"
+  },
+  {
+   "step": "5",
+   "name": "the fast cases are not flagged",
+   "ok": true,
+   "observed": "In one sentence, what is a context window? 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) | In one sentence, what is prompt caching? 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies)"
+  },
+  {
+   "step": "6",
+   "name": "Efficiency → Timeouts reads 1 (old: \"Timeouts 3 of 3 cases\")",
+   "ok": true,
+   "observed": "Timeouts 1"
+  },
+  {
+   "step": "7",
+   "name": "both fast cases (before and after the hanging one) have a score",
+   "ok": true,
+   "observed": "Case 68 90 / 100 The answer correctly conveys that a context window is the limited amount of information a model can process at once, though it does not explicitly mention tokens or that it includes both input and output. | Case 70 100 / 100 The agent answer matches the expected meaning: it describes reusing processed prompt prefixes/computations to make repeated requests faster and cheaper."
+  },
+  {
+   "step": "7",
+   "name": "the headline is the mean of the scored cases only",
+   "ok": true,
+   "observed": "Overall 95 / 100 · mean 95.00"
+  },
+  {
+   "step": "8",
+   "name": "Consumption Agent row",
+   "ok": true,
+   "info": true,
+   "observed": "Agent 4,184 tokens not priced 4 call(s)"
+  },
+  {
+   "step": "8",
+   "name": "the Agent row counts more model calls than the 2 fast answers (the SLOW case's calls up to the timeout are in)",
+   "ok": true,
+   "observed": "Agent 4,184 tokens not priced 4 call(s)"
+  },
+  {
+   "step": "8",
+   "name": "the timed-out case shows its own agent usage (old: Usage by role Agent 18,626 / $0.0288)",
+   "ok": false,
+   "observed": "SLOW LOOKUP: In one sentence, what is a token in a large language model? 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 2 step(s), 1 tool call(s), 0 error(s), 0 retry(ies) ended at the time limit",
+   "defect": "P29"
+  },
+  {
+   "step": "9",
+   "name": "saved with Steps per case 3 and no time limit, no error",
+   "ok": true,
+   "observed": "steps 3 · time \"\" · saved"
+  },
+  {
+   "step": "10",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished 3 of 3 case(s) Score 95 Scorecard"
+  },
+  {
+   "step": "10",
+   "name": "the steps run is finished (not cancelled or errored)",
+   "ok": true,
+   "observed": "finished"
+  },
+  {
+   "step": "10",
+   "name": "all 3 cases are done",
+   "ok": true,
+   "observed": "finished 3 of 3 case(s) Score 95 Scorecard"
+  },
+  {
+   "step": "11",
+   "name": "scorecard results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 68 90 / 100 The answer correctly describes a context window as the limited input an AI can consider at once, though it omits that the limit is measured in tokens and includes both reading and writing. | Case 69 Not scored (error) the agent turn failed: the case's step limit was reached (3 steps); the run was cancelled | Case 70 100 / 100 The agent accurately describes reusing processed prompt prefixes/context across repeated requests to reduce latency and cost, matching the expected meaning."
+  },
+  {
+   "step": "11",
+   "name": "the SLOW case is not scored and its reason names the step limit",
+   "ok": true,
+   "observed": "Case 69 Not scored (error) the agent turn failed: the case's step limit was reached (3 steps); the run was cancelled"
+  },
+  {
+   "step": "11",
+   "name": "the trajectory marks it \"ended at the step limit\"",
+   "ok": true,
+   "observed": "SLOW LOOKUP: In one sentence, what is a token in a large language model? 1 distinct tool(s), 1 redundant, 0 guardrail event(s) 4 step(s), 2 tool call(s), 0 error(s), 0 retry(ies) ended at the step limit"
+  },
+  {
+   "step": "11",
+   "name": "the step-limit case does not say the run was cancelled (the run finished)",
+   "ok": false,
+   "observed": "Case 69 Not scored (error) the agent turn failed: the case's step limit was reached (3 steps); the run was cancelled",
+   "defect": "P30"
+  },
+  {
+   "step": "11",
+   "name": "Step limit hit reads 1 of 3 case(s) (old: \"step limit hit 3 of 3 cases\" with limit 1)",
+   "ok": true,
+   "observed": "Step limit hit 1 of 3 case(s)"
+  },
+  {
+   "step": "12",
+   "name": "both fast cases have a score",
+   "ok": true,
+   "observed": "Case 68 90 / 100 The answer correctly describes a context window as the limited input an AI can consider at once, though it omits that the limit is measured in tokens and includes both reading and writing. | Case 70 100 / 100 The agent accurately describes reusing processed prompt prefixes/context across repeated requests to reduce latency and cost, matching the expected meaning."
+  },
+  {
+   "step": "13",
+   "name": "after a reload Steps per case and Time per case are empty (old baseline: back to 300 / no steps limit)",
+   "ok": true,
+   "observed": "steps \"\" · time \"\" "
+  }
+ ],
+ "defects": {
+  "P30": "reproduced",
+  "P29": "reproduced"
+ },
+ "fixtures": {
+  "qa5-evl11-delay-12182100": {
+   "kind": "toolkit",
+   "id": "27",
+   "versions": []
+  },
+  "QA5-evl11-hang-12182100": {
+   "kind": "agent",
+   "id": "71",
+   "versions": [
+    {
+     "name": "base",
+     "id": "80"
+    }
+   ]
+  },
+  "qa5-evl11-12182100": {
+   "kind": "dataset",
+   "id": "28",
+   "versions": []
+  },
+  "qa5-evl11-correct-12182100": {
+   "kind": "dimension",
+   "id": "37",
+   "versions": []
+  },
+  "suite": {
+   "kind": "eval_suite",
+   "name": "qa5-evl11-time-12182100"
+  },
+  "timeRun": {
+   "kind": "eval_run",
+   "id": "53"
+  },
+  "stepRun": {
+   "kind": "eval_run",
+   "id": "54"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-011",
+ "slug": "case-time-step-limit",
+ "n": 11,
+ "title": "A hanging case doesn't break my run",
+ "priority": "2",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PASS with defects",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-011-case-time-step-limit.md",
+ "assets": [
+  "UJ-GOVERNANCE-011-0.png",
+  "UJ-GOVERNANCE-011-1-limits.png",
+  "UJ-GOVERNANCE-011-1-range.png",
+  "UJ-GOVERNANCE-011-1.png",
+  "UJ-GOVERNANCE-011-10-done.png",
+  "UJ-GOVERNANCE-011-10.png",
+  "UJ-GOVERNANCE-011-11-trajectory.png",
+  "UJ-GOVERNANCE-011-11.png",
+  "UJ-GOVERNANCE-011-12-scorecard.png",
+  "UJ-GOVERNANCE-011-12.png",
+  "UJ-GOVERNANCE-011-13-cleared.png",
+  "UJ-GOVERNANCE-011-13.png",
+  "UJ-GOVERNANCE-011-2-form.png",
+  "UJ-GOVERNANCE-011-2-run.png",
+  "UJ-GOVERNANCE-011-2.png",
+  "UJ-GOVERNANCE-011-3-done.png",
+  "UJ-GOVERNANCE-011-3.png",
+  "UJ-GOVERNANCE-011-4-scorecard.png",
+  "UJ-GOVERNANCE-011-4.png",
+  "UJ-GOVERNANCE-011-5-trajectory.png",
+  "UJ-GOVERNANCE-011-5.png",
+  "UJ-GOVERNANCE-011-6-efficiency.png",
+  "UJ-GOVERNANCE-011-6.png",
+  "UJ-GOVERNANCE-011-7-headline.png",
+  "UJ-GOVERNANCE-011-7.png",
+  "UJ-GOVERNANCE-011-8-consumption.png",
+  "UJ-GOVERNANCE-011-8.png",
+  "UJ-GOVERNANCE-011-9-form.png",
+  "UJ-GOVERNANCE-011-9-limits.png",
+  "UJ-GOVERNANCE-011-9.png",
+  "UJ-GOVERNANCE-011-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-011-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-0.png",
+  "UJ-GOVERNANCE-011-1-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-1-limits.png",
+  "UJ-GOVERNANCE-011-1-range.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-1-range.png",
+  "UJ-GOVERNANCE-011-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-1.png",
+  "UJ-GOVERNANCE-011-10-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-10-done.png",
+  "UJ-GOVERNANCE-011-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-10.png",
+  "UJ-GOVERNANCE-011-11-trajectory.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-11-trajectory.png",
+  "UJ-GOVERNANCE-011-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-11.png",
+  "UJ-GOVERNANCE-011-12-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-12-scorecard.png",
+  "UJ-GOVERNANCE-011-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-12.png",
+  "UJ-GOVERNANCE-011-13-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-13-cleared.png",
+  "UJ-GOVERNANCE-011-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-13.png",
+  "UJ-GOVERNANCE-011-2-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-2-form.png",
+  "UJ-GOVERNANCE-011-2-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-2-run.png",
+  "UJ-GOVERNANCE-011-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-2.png",
+  "UJ-GOVERNANCE-011-3-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-3-done.png",
+  "UJ-GOVERNANCE-011-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-3.png",
+  "UJ-GOVERNANCE-011-4-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-4-scorecard.png",
+  "UJ-GOVERNANCE-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-4.png",
+  "UJ-GOVERNANCE-011-5-trajectory.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-5-trajectory.png",
+  "UJ-GOVERNANCE-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-5.png",
+  "UJ-GOVERNANCE-011-6-efficiency.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-6-efficiency.png",
+  "UJ-GOVERNANCE-011-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-6.png",
+  "UJ-GOVERNANCE-011-7-headline.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-7-headline.png",
+  "UJ-GOVERNANCE-011-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-7.png",
+  "UJ-GOVERNANCE-011-8-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-8-consumption.png",
+  "UJ-GOVERNANCE-011-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-8.png",
+  "UJ-GOVERNANCE-011-9-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-9-form.png",
+  "UJ-GOVERNANCE-011-9-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-9-limits.png",
+  "UJ-GOVERNANCE-011-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-9.png",
+  "UJ-GOVERNANCE-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-011-KNOWN.webm"
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "spec": "specs/governance/journeys/UJ-GOVERNANCE-009-report-cost-verdict.js",
+ "run": "12181946",
+ "base": "https://demo.elitea.ai",
+ "project": "15",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API): plain agent (no tools), dataset with the 5 LMT1 questions, AI judge",
+   "ok": true,
+   "at": "164611",
+   "shot": "evidence/j9-0.png",
+   "ms": 5869
+  },
+  {
+   "n": "1",
+   "title": "Run limits → New limits: only Cost per run → a hint says cost is checked after the run and cannot stop it",
+   "ok": false,
+   "at": "164617",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "limitsToggle",
+    "suitesPanel",
+    "suiteName",
+    "costPerRun"
+   ],
+   "shot": "evidence/j9-1.png",
+   "ms": 11672
+  },
+  {
+   "n": "2",
+   "title": "Enter Tokens per case, Cost per case, Tokens per run, Cost per run and choose Only report → a hint says the run limit only reports",
+   "ok": false,
+   "at": "164628",
+   "loc": [
+    "tokensPerCase",
+    "costPerCase",
+    "tokensPerRun",
+    "reportRadio",
+    "suitesPanel"
+   ],
+   "shot": "evidence/j9-2.png",
+   "ms": 7407
+  },
+  {
+   "n": "3",
+   "title": "Save limits, reload and reopen them: all 4 values and \"Only report\" are kept",
+   "ok": true,
+   "at": "164636",
+   "loc": [
+    "suiteSave",
+    "suiteError",
+    "limitsToggle",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "suitesPanel",
+    "suiteSelect",
+    "option",
+    "tokensPerCase",
+    "costPerCase",
+    "tokensPerRun",
+    "costPerRun",
+    "reportRadio"
+   ],
+   "shot": "evidence/j9-3.png",
+   "ms": 47124
+  },
+  {
+   "n": "4",
+   "title": "Runs: the dataset, the saved limits and the judge → Run evaluation; the run starts",
+   "ok": true,
+   "at": "164723",
+   "loc": [
+    "runRows",
+    "formSelect",
+    "option",
+    "runDim",
+    "form",
+    "start",
+    "runRow"
+   ],
+   "shot": "evidence/j9-4.png",
+   "ms": 15517
+  },
+  {
+   "n": "5",
+   "title": "The run ends Finished with all 5 cases run and no stop reason (report mode never cuts a run short)",
+   "ok": true,
+   "at": "164738",
+   "loc": [
+    "runRow",
+    "runAlert"
+   ],
+   "shot": "evidence/j9-5.png",
+   "ms": 56302
+  },
+  {
+   "n": "6",
+   "title": "Scorecard: every case is scored (per-case limits report, they do not skip the judging)",
+   "ok": true,
+   "at": "164835",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "consumption"
+   ],
+   "shot": "evidence/j9-6.png",
+   "ms": 6941
+  },
+  {
+   "n": "7",
+   "title": "One \"Over budget\" view names every limit with its own verdict (Per case · tokens, Per case · cost, Per run · tokens, Per run · cost)",
+   "ok": false,
+   "at": "164842",
+   "loc": [
+    "runLimitNote",
+    "runRow"
+   ],
+   "shot": "evidence/j9-7.png",
+   "ms": 4975
+  },
+  {
+   "n": "8",
+   "title": "Per-case tokens are judged per case: \"K of 5 cases over 110\"",
+   "ok": false,
+   "at": "164847",
+   "shot": "evidence/j9-8.png",
+   "ms": 3368
+  },
+  {
+   "n": "9",
+   "title": "Per-run tokens are judged on the Agent total only: the agent stays under 1000, so the run token limit is not reached",
+   "ok": false,
+   "at": "164850",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "consumption",
+    "consAgent",
+    "consJudge",
+    "runLimitNote"
+   ],
+   "shot": "evidence/j9-9.png",
+   "ms": 7328
+  },
+  {
+   "n": "10",
+   "title": "Right after the run: the cost is not settled yet, so every cost verdict reads Unknown (Settling)",
+   "ok": false,
+   "at": "164857",
+   "loc": [
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "consumption"
+   ],
+   "shot": "evidence/j9-10.png",
+   "ms": 8960
+  },
+  {
+   "n": "11",
+   "title": "Reload once the cost is settled: the cost limits become verdicts (Settled)",
+   "ok": false,
+   "at": "164906",
+   "loc": [
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "runOpen",
+    "card",
+    "results",
+    "cardPaper",
+    "consumption"
+   ],
+   "shot": "evidence/j9-11.png",
+   "ms": 34136
+  },
+  {
+   "n": "12",
+   "title": "Clear all 4 limits, save, reload: the saved limits are empty",
+   "ok": true,
+   "at": "164940",
+   "loc": [
+    "limitsToggle",
+    "suitesPanel",
+    "suiteSelect",
+    "option",
+    "tokensPerCase",
+    "costPerCase",
+    "tokensPerRun",
+    "costPerRun",
+    "suiteSave",
+    "tab",
+    "panel",
+    "viewRuns",
+    "form",
+    "suiteError"
+   ],
+   "shot": "evidence/j9-12.png",
+   "ms": 52635
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "cases",
+   "ok": true,
+   "info": true,
+   "observed": "58,59,60,61,62"
+  },
+  {
+   "step": "1",
+   "name": "panel text (cost only)",
+   "ok": true,
+   "info": true,
+   "observed": "Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plus completion tokens; costs are estimates from the price list. Saved limits Saved limits Name Name How a case runs One model call (instructions and model only) How a case runs Tokens per case Tokens per case Empty means no limit. Cost per case (USD) Cost per case (USD) Empty means no limit. Tokens per run Tokens per run Empty means no limi"
+  },
+  {
+   "step": "1",
+   "name": "a hint says cost limits are checked after the run and a run token limit is needed to stop early (old: \"Cost limits are checked after the run; add a run token limit to stop early.\")",
+   "ok": false,
+   "observed": "Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plus completion tokens; costs are estimates from the price list. Saved limits Saved limits Name Name How a case runs One model call (instructio",
+   "defect": "P28"
+  },
+  {
+   "step": "2",
+   "name": "panel text (4 limits, report)",
+   "ok": true,
+   "info": true,
+   "observed": "Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plus completion tokens; costs are estimates from the price list. Saved limits Saved limits Name Name How a case runs One model call (instructions and model only) How a case runs Tokens per case Tokens per case Empty means no limit. Cost per case (USD) Cost per case (USD) Empty means no limit. Tokens per run Tokens per run Empty means no limi"
+  },
+  {
+   "step": "2",
+   "name": "a hint says the run token limit only reports and to choose \"Stop the run\" to stop early (old: \"…the run token limit only reports; set it to stop the run to stop early.\")",
+   "ok": false,
+   "observed": "Limits are checked between model calls from the usage already recorded for the run, so a run can pass a limit by the call that crosses it. Tokens are prompt plus completion tokens; costs are estimates from the price list. Saved limits Saved limits Name Name How a case runs One model call (instructio",
+   "defect": "P28"
+  },
+  {
+   "step": "3",
+   "name": "after a reload the saved limits read 110 / 0.0008 / 1000 / 0.002 with \"Only report\", no error",
+   "ok": true,
+   "observed": "110 / 0.0008 / 1000 / 0.002 · report true · saved"
+  },
+  {
+   "step": "4",
+   "name": "a new run row for the 5 cases appears",
+   "ok": true,
+   "observed": "running 0 of 5 case(s) No score Scorecard Stop"
+  },
+  {
+   "step": "5",
+   "name": "run row",
+   "ok": true,
+   "info": true,
+   "observed": "finished 5 of 5 case(s) Score 98 Token limit reached Scorecard"
+  },
+  {
+   "step": "5",
+   "name": "the run status is finished",
+   "ok": true,
+   "observed": "finished"
+  },
+  {
+   "step": "5",
+   "name": "the row reads \"5 of 5 case(s)\"",
+   "ok": true,
+   "observed": "finished 5 of 5 case(s) Score 98 Token limit reached Scorecard"
+  },
+  {
+   "step": "5",
+   "name": "no stop reason is shown",
+   "ok": true,
+   "observed": "none"
+  },
+  {
+   "step": "6",
+   "name": "scorecard results",
+   "ok": true,
+   "info": true,
+   "observed": "Case 58 100 / 100 The answer matches the expected meaning, correctly describing tokens as small text units that a language model processes as input and generates as output. | Case 59 100 / 100 The answer correctly states that an LLM judge evaluates an agent’s output against criteria/rubrics and assigns scores or feedback, matching the expected meaning. | Case 60 90 / 100 The answer correctly defines a context window as the maximum tokens/text the model can consider at once, though it does not explicitly mention both reading and writing in one request. | Case 61 100 / 100 The agent correctly de"
+  },
+  {
+   "step": "6",
+   "name": "all 5 cases have a score (old: Total score 96, 5 cases, Met all targets 5)",
+   "ok": true,
+   "observed": "5 scored, 0 not scored"
+  },
+  {
+   "step": "7",
+   "name": "run row limit note",
+   "ok": true,
+   "info": true,
+   "observed": "Token limit reached"
+  },
+  {
+   "step": "7",
+   "name": "the run lists each of the 4 limits with its verdict (old tooltip: \"Over budget: Per case · tokens, Per case · cost, Per run · tokens, Per run · cost\")",
+   "ok": false,
+   "observed": "listed: none · row note \"Token limit reached\"",
+   "defect": "P27"
+  },
+  {
+   "step": "8",
+   "name": "the per-case token verdict says how many of the 5 cases went over (old: \"130 tokens · 3 of 5 cases over\")",
+   "ok": false,
+   "observed": "no per-case count",
+   "defect": "P27"
+  },
+  {
+   "step": "9",
+   "name": "Consumption: agent / judge tokens",
+   "ok": true,
+   "info": true,
+   "observed": "580 / 1489 (agent + judge 2069)"
+  },
+  {
+   "step": "9",
+   "name": "run row limit note",
+   "ok": true,
+   "info": true,
+   "observed": "Token limit reached"
+  },
+  {
+   "step": "9",
+   "name": "with the Agent at 580 < 1000 the row does not say \"Token limit reached\" (old: \"Used 698 tokens\" = Agent, Judge 4,308 not counted)",
+   "ok": false,
+   "observed": "agent 580 · judge 1489 · note \"Token limit reached\"",
+   "defect": "P26"
+  },
+  {
+   "step": "10",
+   "name": "Consumption card",
+   "ok": true,
+   "info": true,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate."
+  },
+  {
+   "step": "10",
+   "name": "the Consumption card says the figures are not settled yet (old: \"Settling\", \"Checking the figures against the usage ledger\")",
+   "ok": false,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate.",
+   "defect": "P10"
+  },
+  {
+   "step": "10",
+   "name": "the cost limits read Unknown, not a pass (old: PER CASE · COST \"0 of 5 cases over, 5 unknown · Unknown\", PER RUN · COST \"Unknown\")",
+   "ok": false,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate.",
+   "defect": "P10"
+  },
+  {
+   "step": "11",
+   "name": "Consumption card after reload",
+   "ok": true,
+   "info": true,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate."
+  },
+  {
+   "step": "11",
+   "name": "the Consumption card says the figures are settled (old: \"Settled\", Agent $0.0041 / Judge $0.0106)",
+   "ok": false,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate.",
+   "defect": "P10"
+  },
+  {
+   "step": "11",
+   "name": "the cost limits now carry a verdict with the used cost (old: PER CASE · COST \"3 of 5 cases over · Over limit\", PER RUN · COST \"Used $0.0041 · Over limit\")",
+   "ok": false,
+   "observed": "Consumption Agent 580 tokens not priced 5 call(s) Judge 1,489 tokens not priced 5 call(s) Total 2,069 tokens not priced 10 call(s) Money is an estimate at the catalogue rate.",
+   "defect": "P10"
+  },
+  {
+   "step": "12",
+   "name": "after a reload the 4 limit fields are empty",
+   "ok": true,
+   "observed": "\"\",\"\",\"\",\"\" "
+  }
+ ],
+ "defects": {
+  "P28": "reproduced",
+  "P27": "reproduced",
+  "P26": "reproduced",
+  "P10": "reproduced"
+ },
+ "fixtures": {
+  "QA5-evl9-plain-12181946": {
+   "kind": "agent",
+   "id": "67",
+   "versions": [
+    {
+     "name": "base",
+     "id": "76"
+    }
+   ]
+  },
+  "qa5-evl9-12181946": {
+   "kind": "dataset",
+   "id": "25",
+   "versions": []
+  },
+  "qa5-evl9-correct-12181946": {
+   "kind": "dimension",
+   "id": "34",
+   "versions": []
+  },
+  "suite": {
+   "kind": "eval_suite",
+   "name": "qa5-evl9-report-12181946"
+  },
+  "run": {
+   "kind": "eval_run",
+   "id": "49"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-GOVERNANCE-009",
+ "slug": "report-cost-verdict",
+ "n": 9,
+ "title": "Get a cost verdict I can trust",
+ "priority": "2",
+ "area": "governance",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-18",
+  "qa": "aliaksandr-valadzko",
+  "build": "…",
+  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
+  "kind": "round",
+  "at": "2026-12-19T07:54Z"
+ },
+ "journey_doc": "journeys/governance/UJ-GOVERNANCE-009-report-cost-verdict.md",
+ "assets": [
+  "UJ-GOVERNANCE-009-0.png",
+  "UJ-GOVERNANCE-009-1-cost-only.png",
+  "UJ-GOVERNANCE-009-1.png",
+  "UJ-GOVERNANCE-009-10-settling.png",
+  "UJ-GOVERNANCE-009-10.png",
+  "UJ-GOVERNANCE-009-11-settled.png",
+  "UJ-GOVERNANCE-009-11.png",
+  "UJ-GOVERNANCE-009-12-cleared.png",
+  "UJ-GOVERNANCE-009-12.png",
+  "UJ-GOVERNANCE-009-2-report.png",
+  "UJ-GOVERNANCE-009-2.png",
+  "UJ-GOVERNANCE-009-3-reloaded.png",
+  "UJ-GOVERNANCE-009-3.png",
+  "UJ-GOVERNANCE-009-4-form.png",
+  "UJ-GOVERNANCE-009-4-run.png",
+  "UJ-GOVERNANCE-009-4.png",
+  "UJ-GOVERNANCE-009-5-done.png",
+  "UJ-GOVERNANCE-009-5.png",
+  "UJ-GOVERNANCE-009-6-scorecard.png",
+  "UJ-GOVERNANCE-009-6.png",
+  "UJ-GOVERNANCE-009-7-limits.png",
+  "UJ-GOVERNANCE-009-7.png",
+  "UJ-GOVERNANCE-009-8.png",
+  "UJ-GOVERNANCE-009-9-consumption.png",
+  "UJ-GOVERNANCE-009-9.png",
+  "UJ-GOVERNANCE-009-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-GOVERNANCE-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-0.png",
+  "UJ-GOVERNANCE-009-1-cost-only.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-1-cost-only.png",
+  "UJ-GOVERNANCE-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-1.png",
+  "UJ-GOVERNANCE-009-10-settling.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-10-settling.png",
+  "UJ-GOVERNANCE-009-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-10.png",
+  "UJ-GOVERNANCE-009-11-settled.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-11-settled.png",
+  "UJ-GOVERNANCE-009-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-11.png",
+  "UJ-GOVERNANCE-009-12-cleared.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-12-cleared.png",
+  "UJ-GOVERNANCE-009-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-12.png",
+  "UJ-GOVERNANCE-009-2-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-2-report.png",
+  "UJ-GOVERNANCE-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-2.png",
+  "UJ-GOVERNANCE-009-3-reloaded.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-3-reloaded.png",
+  "UJ-GOVERNANCE-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-3.png",
+  "UJ-GOVERNANCE-009-4-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-4-form.png",
+  "UJ-GOVERNANCE-009-4-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-4-run.png",
+  "UJ-GOVERNANCE-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-4.png",
+  "UJ-GOVERNANCE-009-5-done.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-5-done.png",
+  "UJ-GOVERNANCE-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-5.png",
+  "UJ-GOVERNANCE-009-6-scorecard.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-6-scorecard.png",
+  "UJ-GOVERNANCE-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-6.png",
+  "UJ-GOVERNANCE-009-7-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-7-limits.png",
+  "UJ-GOVERNANCE-009-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-7.png",
+  "UJ-GOVERNANCE-009-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-8.png",
+  "UJ-GOVERNANCE-009-9-consumption.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-9-consumption.png",
+  "UJ-GOVERNANCE-009-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-9.png",
+  "UJ-GOVERNANCE-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-009-KNOWN.webm"
+ }
+}
