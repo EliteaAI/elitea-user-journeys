@@ -252,7 +252,7 @@
    "name": "case steps",
    "ok": true,
    "info": true,
-   "observed": "model_call global.openai.gpt-5.6-terra (0 ms) tool_call getPost (228 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa sit aut\", \"body\": \"et iusto sed quo iure\\nvoluptatem occaecati omnis eligendi aut ad\\nvoluptatem doloribus vel accusantium quis pariatur\\nmolestiae porro eius odio et labore et velit aut\" } model_call global.openai.gpt-5.6-terra (0 ms) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getUser (170 ms) { \"id\": 1, \"name\": \"Leanne Graham\", \"username\": \"Bret\", \"email\": \"Sincere@april.biz\", \"address\": { \"street\": \"Kulas Light\", \"suite\": \"Apt. 556\", \"city\": \"Gwenborough\", \"zipcode\": \"92998-3874\", \"geo\": { \"lat\": \"-37.3159\", \"lng\": \"81."
+   "observed": "model_call global.openai.gpt-5.6-terra (0 ms) tool_call getPost (228 ms) { \"userId\": 1, \"id\": 3, \"title\": \"ea molestias quasi exercitationem repellat qui ipsa sit aut\", \"body\": \"et iusto sed quo iure\\nvoluptatem occaecati omnis eligendi aut ad\\nvoluptatem doloribus vel accusantium quis pariatur\\nmolestiae porro eius odio et labore et velit aut\" } model_call global.openai.gpt-5.6-terra (0 ms) model_call global.openai.gpt-5.6-terra (0 ms) tool_call getUser (170 ms) { \"id\": 1, \"name\": \"Leanne Graham\", \"username\": \"Bret\", \"email\": \"~<user>@<domain>\", \"address\": { \"street\": \"Kulas Light\", \"suite\": \"Apt. 556\", \"city\": \"Gwenborough\", \"zipcode\": \"92998-3874\", \"geo\": { \"lat\": \"-37.3159\", \"lng\": \"81."
   },
   {
    "step": "7",
