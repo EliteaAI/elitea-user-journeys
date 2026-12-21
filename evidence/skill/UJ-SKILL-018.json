@@ -1,0 +1,419 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-018-publish-safely.js",
+ "run": "12211519",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API); stop if the platform blocks skill publishing",
+   "ok": true,
+   "at": "111917",
+   "shot": "evidence/j18-0.png",
+   "ms": 5966
+  },
+  {
+   "n": "1",
+   "title": "Open Publish: the dialog asks for a version name and a category, Continue stays off until both are set",
+   "ok": false,
+   "at": "111923",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "cont",
+    "versionName",
+    "category"
+   ],
+   "shot": "evidence/j18-1.png",
+   "ms": 15715
+  },
+  {
+   "n": "2",
+   "title": "A valid skill with an icon: the check passes, Publish is enabled",
+   "ok": true,
+   "at": "111939",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-2.png",
+   "ms": 13827
+  },
+  {
+   "n": "3",
+   "title": "Instructions \"Do X\" are blocked: the report names the field, Publish stays disabled",
+   "ok": true,
+   "at": "111953",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-3.png",
+   "ms": 13793
+  },
+  {
+   "n": "4",
+   "title": "A long placeholder (\"TODO: Add instructions here…\") is blocked",
+   "ok": true,
+   "at": "112006",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-4.png",
+   "ms": 13773
+  },
+  {
+   "n": "5",
+   "title": "An API key in the instructions is blocked",
+   "ok": false,
+   "at": "112020",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-5.png",
+   "ms": 13833
+  },
+  {
+   "n": "6",
+   "title": "A skill without a custom icon is blocked, and says so",
+   "ok": false,
+   "at": "112034",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-6.png",
+   "ms": 13860
+  },
+  {
+   "n": "7",
+   "title": "A description under 50 characters is blocked",
+   "ok": true,
+   "at": "112048",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-7.png",
+   "ms": 13749
+  },
+  {
+   "n": "8",
+   "title": "Validate, edit the skill in a second tab, then Publish: refused, nothing is published",
+   "ok": true,
+   "at": "112102",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm"
+   ],
+   "shot": "evidence/j18-8.png",
+   "ms": 27778
+  },
+  {
+   "n": "9",
+   "title": "Publish v1.0; the listing is in the Marketplace; an agent has the skill attached",
+   "ok": true,
+   "at": "112129",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm",
+    "card"
+   ],
+   "shot": "evidence/j18-9.png",
+   "ms": 21921
+  },
+  {
+   "n": "10",
+   "title": "Unpublish: the listing is gone at once and the agent keeps the skill",
+   "ok": true,
+   "at": "112151",
+   "loc": [
+    "card"
+   ],
+   "shot": "evidence/j18-10.png",
+   "ms": 15964
+  },
+  {
+   "n": "11",
+   "title": "Publish again as v2.0: the skill is listed again",
+   "ok": true,
+   "at": "112207",
+   "loc": [
+    "publishBtn",
+    "modal",
+    "versionName",
+    "category",
+    "cont",
+    "confirm",
+    "card"
+   ],
+   "shot": "evidence/j18-11.png",
+   "ms": 16512
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "platform policy",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "is_skill_publish_blocked": false,
+    "whitelist": []
+   }
+  },
+  {
+   "step": "1",
+   "name": "Continue is disabled while the version name is empty",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "1",
+   "name": "the dialog shows Publishing Terms with an agree checkbox (old app)",
+   "ok": false,
+   "observed": "no terms / checkbox",
+   "defect": "U1"
+  },
+  {
+   "step": "1",
+   "name": "a name with a space and \"!\" is refused (letters, numbers, dots, hyphens, underscores only)",
+   "ok": true,
+   "observed": "Publish skill\nPublishing snapshots this version under a new name and copies it into the public skill catalog.\nPublished version name\nPublished version name\n\nUse up to 50 letters, digits, dots, dashes or underscores.\n\nCategory\n​\nCategory\nRelease notes (optional)\nRelease notes (optional)\n\nSay what changed. The listing page shows this text.\n\nCancel\nContinue"
+  },
+  {
+   "step": "1",
+   "name": "Continue is enabled once the name and the category are set",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "2",
+   "name": "the report has no blocking issue",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "2",
+   "name": "Publish is enabled",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "3",
+   "name": "the report names the instructions as too short",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Instructions needs at least 100 characters to publish (currently 4). Make it longer in the editor, save, and publish again. | Warnings | No custom icon set — Add a custom icon to the skill (opti"
+  },
+  {
+   "step": "3",
+   "name": "Publish is disabled",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Instructions needs at least 100 characters to publish (currently 4). Make it longer in the editor, save, and publish again. | Warnings | No custom icon set — Add a custom icon to the skill (opti"
+  },
+  {
+   "step": "4",
+   "name": "Publish is disabled for placeholder instructions",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Instructions contain placeholder text — Replace placeholder text with actual instructions | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one"
+  },
+  {
+   "step": "4",
+   "name": "the report says the instructions are a placeholder / stub",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Instructions contain placeholder text — Replace placeholder text with actual instructions | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one",
+   "defect": "U2"
+  },
+  {
+   "step": "5",
+   "name": "Publish is disabled when the instructions carry an API key",
+   "ok": false,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 2 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Instructions may reference a secret or API key in prose — Remove secrets from instructions — use environment va",
+   "defect": "U3"
+  },
+  {
+   "step": "5",
+   "name": "the report names the API key / secret",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 2 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Instructions may reference a secret or API key in prose — Remove secrets from instructions — use environment va"
+  },
+  {
+   "step": "6",
+   "name": "Publish is disabled without a custom icon",
+   "ok": false,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish",
+   "defect": "U4"
+  },
+  {
+   "step": "6",
+   "name": "the report names the icon",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "7",
+   "name": "the report names the description as too short",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Description needs at least 50 characters to publish (currently 9). Make it longer in the editor, save, and publish again. | Warnings | Description lacks action verbs describing purpose — Add ver"
+  },
+  {
+   "step": "7",
+   "name": "Publish is disabled",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill has 1 critical issue(s) that must be fixed before publishing. | Blocking issues | Description needs at least 50 characters to publish (currently 9). Make it longer in the editor, save, and publish again. | Warnings | Description lacks action verbs describing purpose — Add ver"
+  },
+  {
+   "step": "8",
+   "name": "after validation Publish is enabled",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "8",
+   "name": "the dialog says the skill changed since the check and asks to validate again",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Validation token is invalid or the skill changed after it was issued. Re-run /publish_skill_validate. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Determi"
+  },
+  {
+   "step": "8",
+   "name": "no published version was created",
+   "ok": true,
+   "observed": "[[\"base\",\"draft\"]]"
+  },
+  {
+   "step": "9",
+   "name": "Publish is enabled",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "9",
+   "name": "the Marketplace lists the skill (Kind = Skills)",
+   "ok": true,
+   "observed": "qa5-j18-12211519-life"
+  },
+  {
+   "step": "9",
+   "name": "the agent shows the published skill",
+   "ok": true,
+   "observed": "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+  },
+  {
+   "step": "10",
+   "name": "the listing is gone after Unpublish",
+   "ok": true,
+   "observed": "cards still listed"
+  },
+  {
+   "step": "10",
+   "name": "the agent still shows the skill",
+   "ok": true,
+   "observed": "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+  },
+  {
+   "step": "11",
+   "name": "Publish is enabled again",
+   "ok": true,
+   "observed": "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page shows this text. | Skill meets requirements but has 1 warning(s) for improvement. | Warnings | No custom icon set — Add a custom icon to the skill (optional: publishing does not need one) | Deterministic checks only — this deployment runs no AI review before publishing. | Cancel | Publish"
+  },
+  {
+   "step": "11",
+   "name": "the Marketplace lists the skill again, once",
+   "ok": true,
+   "observed": "qa5-j18-12211519-life"
+  }
+ ],
+ "defects": {
+  "U1": "reproduced",
+  "U2": "not reproduced",
+  "U3": "reproduced",
+  "U4": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-018",
+ "slug": "publish-safely",
+ "n": 18,
+ "title": "Publish a skill safely",
+ "priority": "3",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-21",
+  "report": "reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-018.md",
+  "kind": "round",
+  "at": "2026-12-21T16:00Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-018-publish-safely.md",
+ "assets": [
+  "UJ-SKILL-018-0.png",
+  "UJ-SKILL-018-1.png",
+  "UJ-SKILL-018-2.png",
+  "UJ-SKILL-018-3.png",
+  "UJ-SKILL-018-4.png",
+  "UJ-SKILL-018-5.png",
+  "UJ-SKILL-018-6.png",
+  "UJ-SKILL-018-7.png",
+  "UJ-SKILL-018-8.png",
+  "UJ-SKILL-018-9.png",
+  "UJ-SKILL-018-10.png",
+  "UJ-SKILL-018-11.png"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-018-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-0.png",
+  "UJ-SKILL-018-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-1.png",
+  "UJ-SKILL-018-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-2.png",
+  "UJ-SKILL-018-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-3.png",
+  "UJ-SKILL-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-4.png",
+  "UJ-SKILL-018-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-5.png",
+  "UJ-SKILL-018-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-6.png",
+  "UJ-SKILL-018-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-7.png",
+  "UJ-SKILL-018-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-8.png",
+  "UJ-SKILL-018-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-9.png",
+  "UJ-SKILL-018-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-10.png",
+  "UJ-SKILL-018-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-11.png"
+ }
+}
