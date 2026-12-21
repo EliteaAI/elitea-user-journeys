@@ -1,100 +1,72 @@
-# UJ-MCP-009 — Configure a Remote MCP fully: authentication, secret, headers, TLS, caching, timeout, TTL, tool description length: latest run
+# UJ-MCP-009 — An agent asks me to authorize an MCP and names the right toolkit: latest run
 
-**KNOWN** · run `12161351` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12161449` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 1
 
-Journey: [UJ-MCP-009](../../journeys/mcp/UJ-MCP-009-configure-remote-mcp-fully.md) · spec: [UJ-MCP-009-configure-remote-mcp-fully.js](../../specs/mcp/journeys/UJ-MCP-009-configure-remote-mcp-fully.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-009.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
+Journey: [UJ-MCP-009](../../journeys/mcp/UJ-MCP-009-authorize-mcp-names-toolkit.md) · spec: [UJ-MCP-009-authorize-mcp-names-toolkit.js](../../specs/mcp/journeys/UJ-MCP-009-authorize-mcp-names-toolkit.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-009.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
 
-🎬 **Video of the whole run:** [UJ-MCP-009-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-MCP-009-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **#3951** reproduced · **#3952** reproduced · **#3953** reproduced
+Known defects: **#3949** reproduced · **#3959** reproduced · **#3960** reproduced
 
-## Step 0 ✔ Fix fixture name
+## Step 0 ✔ Seed fixtures (API): 2 OAuth MCPs, agent with 1 MCP, agent with 2 MCPs, nested agent and orchestrator
 
 
-![UJ-MCP-009-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-0.png)
+![UJ-MCP-009-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-0.png)
 
-## Step 1 ✘ Open the Remote MCP form: defaults of caching, SSL, timeout, TTL, max length (1922, 3188)
+## Step 1 ✘ 2744: agent with one unauthorized Remote MCP: Tools shows Log in; chat names the toolkit
 
-- ✘ Enable Caching is checked by default `[#3951]` → "checked=false"
-- ✘ SSL / TLS verify is checked by default `[#3951]` → "checked=false"
-- ✘ Timeout defaults to 300 `[#3951]` → "timeout=\"\""
-- ✘ Cache TTL defaults to 300 `[#3951]` → "ttl=\"\""
-- ✘ "Maximum tool description length" field exists on the form (3188) `[#3952]` → "matches=0"
+- ✔ the MCP is listed in Tools → "QA5-J9-gh-one-12161449"
+- ✘ it has a Log in button (not authorised) `[#3959]` → "Log in buttons=0"
+- ✔ a "Toolkit Authorization Required" card appears → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card names the toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card has Authorize and Skip → "\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card has an "Authorization details" panel → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ details show the toolkit server → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/
+- ✔ details show the authorization server → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/
+- ✘ details show the scopes `[#3949]` → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/
+- ℹ Local MCP and Preconfigured MCP halves of 2744 (steps 6-7) → "NOT RUN: Local MCP client not set up yet"
 
-![UJ-MCP-009-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-1.png)
+![UJ-MCP-009-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1.png)
+![UJ-MCP-009-1-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-card.png)
+![UJ-MCP-009-1-details.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-details.png)
+![UJ-MCP-009-1-tools.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-tools.png)
 
-## Step 2 ✔ Fill every field and Save (1922)
+## Step 2 ✘ 2745: agent with 2 unauthorized MCPs: each message names its own toolkit
 
-- ✔ SSL / TLS verify can be unchecked → "checked=false"
-- ✔ the MCP is created and its detail page opens → "/app/mcps/all/201"
-- ✔ the detail page shows the name → "QA5-J2-full-12161351"
+- ✘ both MCPs are listed with Log in `[#3959]` → "Log in buttons=0"
+- ✘ the card names one of the agent's MCPs `[#3960]` → "QA5-J9-agent-multi-12161449 Worked for <1s The model returned an incomplete or invalid response. Try again or select another model. Report repeated failures to an administrator. MODEL_RESPONSE_INVALID"
+- ✔ the card does not name an MCP the agent does not have → ""
+- ℹ 2745 second/third MCP prompts (steps 6-9): a second prompt cannot be aimed at a named MCP here: both MCPs hit the same server; third is a Local MCP → "NOT RUN for the 3rd (Local MCP)"
 
-![UJ-MCP-009-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-2.png)
+![UJ-MCP-009-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2.png)
+![UJ-MCP-009-2-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2-card.png)
+![UJ-MCP-009-2-tools.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2-tools.png)
 
-## Step 3 ✘ Raw Json holds every configured value (1922 step 15)
+## Step 3 ✔ 2746: agent added in the Chat page: the card names the toolkit
 
-- ✔ raw: name → "QA5-J2-full-12161351"
-- ✘ raw: description `[#3951]` → "undefined"
-- ✔ raw: url → "https://mcp.context7.com/mcp"
-- ✔ raw: timeout 600 → "600"
-- ✔ raw: cache_ttl 120 → "120"
-- ✘ raw: ssl_verify false `[#3951]` → "true"
-- ✔ raw: enable_caching true → "true"
-- ✔ raw: headers X-Test → "{\"X-Test\":\"qa5\"}"
-- ✔ raw: client_id and scopes → "test_client_id [\"read\",\"write\"]"
-- ✘ raw: client secret is stored as a secret reference, not plain text `[#3951]` → "undefined"
-- ✘ raw: max_tool_description_length 300 `[#3952]` → "undefined"
+- ✔ chat shows the Authorization card → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ chat card names the toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ chat card is readable: has Authorize and Skip → "\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
 
-![UJ-MCP-009-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-3.png)
+![UJ-MCP-009-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-3.png)
+![UJ-MCP-009-3-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-3-card.png)
 
-## Step 4 ✘ Raw Json edit shows in Form; Discard reverts both (1948)
+## Step 4 ✘ 2747: nested agent called from the orchestrator on the Agent page: the card names the nested MCP
 
-- ✔ Form shows the name edited in Raw Json → "QA5-J2-full-12161351-EDITED"
-- ✔ Raw Json keeps the unsaved edit → "raw"
-- ✘ the unsaved-changes button is called "Discard" (dev) `[#3953]` → "Discard buttons=0"
-- ✘ after Discard Raw Json is back to the saved value `[#3953]` → "raw"
-- ✔ after Discard Form is back to the saved value → "QA5-J2-full-12161351"
+- ✔ the nested agent is listed in Tools → "QA5-J9-nested-12161449"
+- ✘ the nested agent is not refused for a missing delegation approval (dev shows the card at once) `[#3960]` → "Delegation refused / DELEGATION_GRANT_MISSING"
+- ✔ the card appears for the nested agent's MCP → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card names the nested agent's toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
 
-![UJ-MCP-009-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-4.png)
+![UJ-MCP-009-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-4.png)
+![UJ-MCP-009-4-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-4-card.png)
 
-## Step 5 ✘ Timeout: tooltip, 60, Save, reload, Raw Json, restore 300 (1956)
+## Step 5 ✔ 2748: orchestrator added in the Chat page: the card names the nested MCP
 
-- ✘ an info tooltip sits next to Timeout `[#3951]` → "tooltip=null"
-- ✔ Timeout shows 60 after reload → "60"
-- ✔ Raw Json has timeout 60 → "60"
-- ✔ Timeout restored to 300 → "300"
+- ✔ the nested agent is not refused for a missing delegation approval (dev shows the card at once) `[#3960]` → "no refusal"
+- ✔ chat shows the Authorization card for the nested MCP → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ chat card names the nested agent's toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
 
-![UJ-MCP-009-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-5.png)
-
-## Step 6 ✘ Cache TTL: tooltip, 600, Save, reload, Raw Json (1957)
-
-- ✘ an info tooltip sits next to Cache TTL `[#3951]` → "tooltip=null"
-- ✔ Cache TTL shows 600 after reload → "600"
-- ✔ Raw Json has cache_ttl 600 → "600"
-
-![UJ-MCP-009-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-6.png)
-
-## Step 7 ✘ Max tool description length: field, tooltip, 300 saved and kept after reload (3188)
-
-- ✔ the field exists in the configuration `[#3952]` → "matches=1"
-- ✘ 300 is still shown after reload `[#3952]` → "no field to fill"
-
-![UJ-MCP-009-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-7.png)
-
-## Step 8 ✘ Negative max tool description length is rejected (3186)
-
-- ✘ the field exists, so a negative value can be tried `[#3952]` → "matches=0"
-- ✘ Save is blocked with a message (Value must be at least 0) `[#3952]` → "no field"
-
-![UJ-MCP-009-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-8.png)
-
-## Step 9 ✘ Client Secret dropdown: New Private Secret opens Settings > Secrets in a new tab (0726)
-
-- ✔ dropdown has a "New Private Secret" option → "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
-- ✔ dropdown has a SAVED SECRETS section listing secrets → "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
-- ✘ dropdown has a CREATE section heading `[#3951]` → "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
-- ✔ a new tab opens Settings > Secrets with ?createSecret=1 → "https://demo.elitea.ai/app/settings/secrets?createSecret=1"
-- ✔ the MCP form tab stays on the create form → "/app/mcps/create"
-
-![UJ-MCP-009-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-9.png)
+![UJ-MCP-009-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-5.png)
+![UJ-MCP-009-5-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-5-card.png)
 

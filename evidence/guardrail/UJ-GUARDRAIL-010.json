@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-010-scheduled-sensitive-tool.js",
- "run": "12171305",
+ "run": "12181407",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,65 +9,65 @@
    "n": "0",
    "title": "Seed a bucket with two files, the Artifact toolkit and two pipelines: delete_file (listed) and read_file (not listed) (API)",
    "ok": true,
-   "at": "100507",
+   "at": "110738",
    "shot": "evidence/UJ-GUARDRAIL-010-0.png",
-   "ms": 8499
+   "ms": 8484
   },
   {
    "n": "1",
    "title": "Pipeline S (delete_file, listed): open Triggers & schedules, choose Every minute, then Every N (5 minutes), turn it on and save",
    "ok": true,
-   "at": "100515",
+   "at": "110747",
    "shot": "evidence/UJ-GUARDRAIL-010-1.png",
-   "ms": 11517
+   "ms": 11439
   },
   {
    "n": "2",
    "title": "The platform fires the schedule: the card says the last run stopped for the approval",
    "ok": true,
-   "at": "100527",
+   "at": "110758",
    "shot": "evidence/UJ-GUARDRAIL-010-2.png",
-   "ms": 49836
+   "ms": 49829
   },
   {
    "n": "3",
    "title": "Stop the schedule (Remove schedule) so it does not fire again",
    "ok": true,
-   "at": "100617",
+   "at": "110848",
    "shot": "evidence/UJ-GUARDRAIL-010-3.png",
-   "ms": 4661
+   "ms": 4644
   },
   {
    "n": "4",
    "title": "Open the run chat \"Schedule: <pipeline S>\": the run stopped at the sensitive step, nobody could approve, no card",
    "ok": true,
-   "at": "100621",
+   "at": "110852",
    "shot": "evidence/UJ-GUARDRAIL-010-4.png",
-   "ms": 13414
+   "ms": 13229
   },
   {
    "n": "5",
    "title": "The sensitive tool did not run: the file is still in the bucket",
    "ok": true,
-   "at": "100635",
+   "at": "110906",
    "shot": "evidence/UJ-GUARDRAIL-010-5.png",
-   "ms": 7961
+   "ms": 7440
   },
   {
    "n": "6",
    "title": "Control, pipeline C (read_file, same toolkit, not listed): the same schedule fires and the run does not stop",
    "ok": true,
-   "at": "100643",
+   "at": "110913",
    "shot": "evidence/UJ-GUARDRAIL-010-6.png",
-   "ms": 59388
+   "ms": 59270
   },
   {
    "n": "7",
    "title": "Control: the run chat \"Schedule: <pipeline C>\" shows the file content, no stop notice, no card",
    "ok": true,
-   "at": "100742",
+   "at": "111012",
    "shot": "evidence/UJ-GUARDRAIL-010-7.png",
-   "ms": 14632
+   "ms": 14641
   }
  ],
  "checks": [
@@ -81,7 +81,7 @@
    "step": "1",
    "name": "the card shows the schedule as saved: a \"Next run\" line appears",
    "ok": true,
-   "observed": "nth) – month – day (week) Every 5 minutes Time zone Time zone The schedule runs at these clock times in this time zone. Enabled Next run: чт, 17 дек. 2026 г., 13:10 GMT+3 Save schedule Remove schedule"
+   "observed": "nth) – month – day (week) Every 5 minutes Time zone Time zone The schedule runs at these clock times in this time zone. Enabled Next run: пт, 18 дек. 2026 г., 14:10 GMT+3 Save schedule Remove schedule"
   },
   {
    "step": "1",
@@ -148,13 +148,13 @@
    "step": "7",
    "name": "the read_file node ran: the chat shows the code word from the file",
    "ok": true,
-   "observed": "Chats Schedule: QA5-sched-ctrl-12171305 Dzianis Slava [Scheduled execution triggered] 1 minute ago QA5-sched-ctrl-12171305 The code word is SCW-12171305 Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+   "observed": "Chats Schedule: QA5-sched-ctrl-12181407 Dzianis Slava [Scheduled execution triggered] less than a minute ago QA5-sched-ctrl-12181407 The code word is SCW-12181407 Final state (1 keys) less than a minute ago Runs (1) GPT-5.6-Terra"
   },
   {
    "step": "7",
    "name": "no \"needs an approval\" stop notice appears for the non-listed tool",
    "ok": true,
-   "observed": "Chats Schedule: QA5-sched-ctrl-12171305 Dzianis Slava [Scheduled execution triggered] 1 minute ago QA5-sched-ctrl-12171305 The code word is SCW-12171305 Final state (1 keys) 1 minute ago Runs (1) GPT-5.6-Terra"
+   "observed": "Chats Schedule: QA5-sched-ctrl-12181407 Dzianis Slava [Scheduled execution triggered] less than a minute ago QA5-sched-ctrl-12181407 The code word is SCW-12181407 Final state (1 keys) less than a minute ago Runs (1) GPT-5.6-Terra"
   },
   {
    "step": "7",
@@ -181,14 +181,13 @@
  "report_verdict": "PASS (run 12101253, first run) — against the new docs (unattended default fail); differs from v1 and from TMS 4456/4467 (see Parity differences)",
  "journey_doc": "journeys/guardrail/UJ-GUARDRAIL-010-scheduled-sensitive-tool.md",
  "published": {
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/guardrail/2026-12-17-1018-dzianisslava-rerun.md",
+  "report": "reports/guardrail/2026-12-21-1128-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-17T10:18Z",
-  "reason": "retest",
-  "note": "UJ-GUARDRAIL-010 and 011 re-run after their specs were updated for the 5-minute schedule minimum (#3782) and the new last-run line of the schedule card (#3552). Videos withheld."
+  "at": "2026-12-21T11:28Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-GUARDRAIL-010-0.png",
@@ -206,6 +205,7 @@
   "UJ-GUARDRAIL-010-6.png",
   "UJ-GUARDRAIL-010-7-run-chat.png",
   "UJ-GUARDRAIL-010-7.png",
+  "UJ-GUARDRAIL-010-PASS.webm",
   "UJ-GUARDRAIL-010-card-set.png"
  ],
  "asset_urls": {
@@ -224,6 +224,7 @@
   "UJ-GUARDRAIL-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-6.png",
   "UJ-GUARDRAIL-010-7-run-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-7-run-chat.png",
   "UJ-GUARDRAIL-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-7.png",
+  "UJ-GUARDRAIL-010-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-PASS.webm",
   "UJ-GUARDRAIL-010-card-set.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-010-card-set.png"
  }
 }

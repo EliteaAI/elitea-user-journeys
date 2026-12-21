@@ -4,6 +4,8 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 UTC | round | [UJ-SKILL-019](skill/UJ-SKILL-019.md) | chat-template | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-21 | `12211218` | KNOWN (D1) | KNOWN | D1 | [report](../reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-019.md) |
+| 2026-12-21 16:00 UTC | round | [UJ-SKILL-018](skill/UJ-SKILL-018.md) | publish-safely | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-21 | `12211519` | PARTIAL | KNOWN | U1, U3, U4 | [report](../reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-018.md) |
 | 2026-12-21 09:43 UTC | round | [UJ-SKILL-017](skill/UJ-SKILL-017.md) | skill-from-intent | maryna-apanasik | demo.elitea.ai | demo.elitea.ai, web bundle `index-c-7UEJYb.js` (redeployed on 2026-12-16) | `12162013` | FAIL | KNOWN | D1, D2 | [report](../reports/skill/2026-12-16-maryna-apanasik-UJ-SKILL-017.md) |
 | 2026-12-14 13:55 UTC | round | [UJ-SKILL-015](skill/UJ-SKILL-015.md) | ship-agent-skills | maryna-apanasik | demo.elitea.ai | demo.elitea.ai web bundle `index-C1X9R6tQ.js` (same as 2026-12-09, predates `e18cf81e` / #3212) | `12141732` | PARTIAL (D1) | KNOWN | D1 | [report](../reports/skill/2026-12-14-maryna-apanasik.md) |
 | 2026-12-14 13:51 UTC | round | [UJ-SKILL-016](skill/UJ-SKILL-016.md) | many-skills | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-14 | `12141736` | KNOWN (D1, D3, D4, D5) | KNOWN | D1, D3, D4, D5 | [report](../reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-016.md) |

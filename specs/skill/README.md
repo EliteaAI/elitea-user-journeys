@@ -67,6 +67,8 @@ and the regenerated indexes. Journey docs and specs are not changed. `evidence/`
 | [UJ-SKILL-015](../../journeys/skill/UJ-SKILL-015-ship-agent-skills.md) | Ship an agent together with its skills | 2 | [`UJ-SKILL-015-ship-agent-skills.js`](journeys/UJ-SKILL-015-ship-agent-skills.js) | `./run.sh UJ-SKILL-015` | [evidence](../../evidence/skill/UJ-SKILL-015.md) |
 | [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) | Equip an agent with many skills | 2 | [`UJ-SKILL-016-many-skills.js`](journeys/UJ-SKILL-016-many-skills.js) | `./run.sh UJ-SKILL-016` | [evidence](../../evidence/skill/UJ-SKILL-016.md) |
 | [UJ-SKILL-017](../../journeys/skill/UJ-SKILL-017-skill-from-intent.md) | A skill picks itself up from intent | 2 | [`UJ-SKILL-017-skill-from-intent.js`](journeys/UJ-SKILL-017-skill-from-intent.js) | `./run.sh UJ-SKILL-017` | [evidence](../../evidence/skill/UJ-SKILL-017.md) |
+| [UJ-SKILL-018](../../journeys/skill/UJ-SKILL-018-publish-safely.md) | Publish a skill safely | 3 | [`UJ-SKILL-018-publish-safely.js`](journeys/UJ-SKILL-018-publish-safely.js) | `./run.sh UJ-SKILL-018` | [evidence](../../evidence/skill/UJ-SKILL-018.md) |
+| [UJ-SKILL-019](../../journeys/skill/UJ-SKILL-019-chat-template.md) | Start chats from a template with a skill | 3 | [`UJ-SKILL-019-chat-template.js`](journeys/UJ-SKILL-019-chat-template.js) | `./run.sh UJ-SKILL-019` | [evidence](../../evidence/skill/UJ-SKILL-019.md) |
    ./run.sh UJ-SKILL-017   # → evidence/UJ-SKILL-017-<VERDICT>.webm, UJ-SKILL-017-<step>.png, UJ-SKILL-017.json
    ./run.sh UJ-SKILL-016   # → evidence/UJ-SKILL-016-<VERDICT>.webm, UJ-SKILL-016-<step>.png, UJ-SKILL-016.json
    ./run.sh UJ-SKILL-015   # → evidence/UJ-SKILL-015-<VERDICT>.webm, UJ-SKILL-015-<step>.png, UJ-SKILL-015.json

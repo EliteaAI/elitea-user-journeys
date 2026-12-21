@@ -1,0 +1,348 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-007-organise-remove-mcps.js",
+ "run": "12161223",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "065337",
+   "shot": "evidence/j7-0.png",
+   "ms": 6632
+  },
+  {
+   "n": "1",
+   "title": "ELITEA-1946: open an MCP, three-dot menu, copy link, pin and see it first in the list",
+   "ok": false,
+   "at": "065343",
+   "shot": "evidence/j7-1.png",
+   "ms": 20276
+  },
+  {
+   "n": "2",
+   "title": "ELITEA-1959: copy link and open it in a new tab",
+   "ok": true,
+   "at": "065404",
+   "shot": "evidence/j7-2.png",
+   "ms": 15917
+  },
+  {
+   "n": "3",
+   "title": "ELITEA-1947: delete an MCP from its page and confirm it is gone",
+   "ok": false,
+   "at": "065419",
+   "shot": "evidence/j7-3.png",
+   "ms": 34741
+  },
+  {
+   "n": "4",
+   "title": "Folders: create a folder",
+   "ok": false,
+   "at": "065454",
+   "shot": "evidence/j7-4.png",
+   "ms": 13640
+  },
+  {
+   "n": "5",
+   "title": "Folders: move an MCP into the folder",
+   "ok": false,
+   "at": "065508",
+   "shot": "evidence/j7-5.png",
+   "ms": 14206
+  },
+  {
+   "n": "6",
+   "title": "Folders: remove the MCP from the folder",
+   "ok": false,
+   "at": "065522",
+   "shot": "evidence/j7-6.png",
+   "ms": 12884
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "menu offers Copy link",
+   "ok": true,
+   "observed": "Copy link"
+  },
+  {
+   "step": "1",
+   "name": "menu items on NG (dev: Export (disabled), Fork (disabled), Copy link, Pin to top, Delete)",
+   "ok": true,
+   "info": true,
+   "observed": "Copy link"
+  },
+  {
+   "step": "1",
+   "name": "pin button becomes Unpin",
+   "ok": true,
+   "observed": "Unpin QA5-j7-keep-12161223"
+  },
+  {
+   "step": "1",
+   "name": "pin persists after reload",
+   "ok": true,
+   "observed": "Unpin visible"
+  },
+  {
+   "step": "1",
+   "name": "pinned MCP is first in the list",
+   "ok": false,
+   "observed": "QA5-J1-nourl-12161222 | QA5-j7-del-12161223 | QA5-j7-keep-12161223",
+   "defect": "#3957"
+  },
+  {
+   "step": "2",
+   "name": "a copy confirmation is shown",
+   "ok": true,
+   "observed": "Copied!"
+  },
+  {
+   "step": "2",
+   "name": "the copied link points at this MCP",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/<project>/mcps/all/153"
+  },
+  {
+   "step": "2",
+   "name": "copied link on NG (dev adds ?viewMode=owner&name=<name>)",
+   "ok": true,
+   "info": true,
+   "observed": "https://demo.elitea.ai/app/<project>/mcps/all/153"
+  },
+  {
+   "step": "2",
+   "name": "the link opens the same MCP in a new tab",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/mcps/all/153"
+  },
+  {
+   "step": "3",
+   "name": "confirmation dialog asks for the name",
+   "ok": true,
+   "observed": "Delete confirmation / Are you sure you want to delete QA5-j7-del-12161223? Enter the name to complete the action. / Name / Cancel / Delete"
+  },
+  {
+   "step": "3",
+   "name": "Delete is disabled until the name is typed",
+   "ok": true,
+   "observed": "disabled"
+  },
+  {
+   "step": "3",
+   "name": "Delete is enabled after the name is typed",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "user is redirected to the MCP list",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/mcps/all/154",
+   "defect": "#3958"
+  },
+  {
+   "step": "3",
+   "name": "a \"successfully deleted\" message is shown",
+   "ok": false,
+   "observed": "toast",
+   "defect": "#3958"
+  },
+  {
+   "step": "3",
+   "name": "deleted MCP is absent from the list after reload",
+   "ok": true,
+   "observed": "QA5-J6-deepwiki-12161224 | QA5-J6-mslearn-12161224 | QA5-J6-context7-12161224"
+  },
+  {
+   "step": "4",
+   "name": "the folder appears in the Folders panel",
+   "ok": true,
+   "observed": "QA5-j7-folder-12161223"
+  },
+  {
+   "step": "4",
+   "name": "a \"folder created\" message is shown",
+   "ok": false,
+   "observed": "toast",
+   "defect": "#3958"
+  },
+  {
+   "step": "5",
+   "name": "move menu lists the folder",
+   "ok": true,
+   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder"
+  },
+  {
+   "step": "5",
+   "name": "move menu offers Create Folder",
+   "ok": false,
+   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder",
+   "defect": "#3958"
+  },
+  {
+   "step": "5",
+   "name": "a \"moved\" message is shown",
+   "ok": false,
+   "observed": "toast",
+   "defect": "#3958"
+  },
+  {
+   "step": "5",
+   "name": "the folder view shows the MCP",
+   "ok": true,
+   "observed": "QA5-j7-keep-12161223"
+  },
+  {
+   "step": "5",
+   "name": "only that MCP is in the folder",
+   "ok": true,
+   "observed": "QA5-j7-keep-12161223"
+  },
+  {
+   "step": "6",
+   "name": "menu offers Remove from folder",
+   "ok": true,
+   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder | Remove from folder"
+  },
+  {
+   "step": "6",
+   "name": "a \"removed\" message is shown",
+   "ok": false,
+   "observed": "toast",
+   "defect": "#3958"
+  },
+  {
+   "step": "6",
+   "name": "the folder is now empty",
+   "ok": true,
+   "observed": "empty folder"
+  },
+  {
+   "step": "6",
+   "name": "the MCP is back in the main list",
+   "ok": true,
+   "observed": "QA5-j7-keep-12161223"
+  }
+ ],
+ "defects": {
+  "#3957": "reproduced",
+  "#3958": "reproduced"
+ },
+ "fixtures": {
+  "QA5-j7-keep-12161223": {
+   "kind": "mcp",
+   "id": "153",
+   "versions": []
+  },
+  "QA5-j7-del-12161223": {
+   "kind": "mcp",
+   "id": "154",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "065353",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/153"
+  },
+  {
+   "at": "065412",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/153"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-007",
+ "slug": "organise-remove-mcps",
+ "n": 7,
+ "title": "Organise and remove MCPs: copy link, pin, delete, folders",
+ "priority": "2",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-007-organise-remove-mcps.md",
+ "assets": [
+  "UJ-MCP-007-0.png",
+  "UJ-MCP-007-1-menu.png",
+  "UJ-MCP-007-1.png",
+  "UJ-MCP-007-2-newtab.png",
+  "UJ-MCP-007-2.png",
+  "UJ-MCP-007-3-dialog.png",
+  "UJ-MCP-007-3.png",
+  "UJ-MCP-007-4.png",
+  "UJ-MCP-007-5.png",
+  "UJ-MCP-007-6.png",
+  "UJ-MCP-007-KNOWN.webm",
+  "UJ-MCP-007-ng-1959-newtab.png",
+  "UJ-MCP-007-ng-after-delete.png",
+  "UJ-MCP-007-ng-copy.png",
+  "UJ-MCP-007-ng-del-dialog.png",
+  "UJ-MCP-007-ng-detail.png",
+  "UJ-MCP-007-ng-fc-created.png",
+  "UJ-MCP-007-ng-fc-dialog.png",
+  "UJ-MCP-007-ng-filter.png",
+  "UJ-MCP-007-ng-folder-open.png",
+  "UJ-MCP-007-ng-list.png",
+  "UJ-MCP-007-ng-menu.png",
+  "UJ-MCP-007-ng-move-menu.png",
+  "UJ-MCP-007-ng-moved.png",
+  "UJ-MCP-007-ng-newform.png",
+  "UJ-MCP-007-ng-pinned.png",
+  "UJ-MCP-007-ng-remove-menu.png",
+  "UJ-MCP-007-ng-removed.png",
+  "UJ-MCP-007-ng-ui-after-delete.png",
+  "UJ-MCP-007-ng-ui-form.png",
+  "UJ-MCP-007-ng-ui-saved.png"
+ ],
+ "asset_urls": {
+  "UJ-MCP-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-0.png",
+  "UJ-MCP-007-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-1-menu.png",
+  "UJ-MCP-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-1.png",
+  "UJ-MCP-007-2-newtab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-2-newtab.png",
+  "UJ-MCP-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-2.png",
+  "UJ-MCP-007-3-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-3-dialog.png",
+  "UJ-MCP-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-3.png",
+  "UJ-MCP-007-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-4.png",
+  "UJ-MCP-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-5.png",
+  "UJ-MCP-007-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-6.png",
+  "UJ-MCP-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-KNOWN.webm",
+  "UJ-MCP-007-ng-1959-newtab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-1959-newtab.png",
+  "UJ-MCP-007-ng-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-after-delete.png",
+  "UJ-MCP-007-ng-copy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-copy.png",
+  "UJ-MCP-007-ng-del-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-del-dialog.png",
+  "UJ-MCP-007-ng-detail.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-detail.png",
+  "UJ-MCP-007-ng-fc-created.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-fc-created.png",
+  "UJ-MCP-007-ng-fc-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-fc-dialog.png",
+  "UJ-MCP-007-ng-filter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-filter.png",
+  "UJ-MCP-007-ng-folder-open.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-folder-open.png",
+  "UJ-MCP-007-ng-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-list.png",
+  "UJ-MCP-007-ng-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-menu.png",
+  "UJ-MCP-007-ng-move-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-move-menu.png",
+  "UJ-MCP-007-ng-moved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-moved.png",
+  "UJ-MCP-007-ng-newform.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-newform.png",
+  "UJ-MCP-007-ng-pinned.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-pinned.png",
+  "UJ-MCP-007-ng-remove-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-remove-menu.png",
+  "UJ-MCP-007-ng-removed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-removed.png",
+  "UJ-MCP-007-ng-ui-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-after-delete.png",
+  "UJ-MCP-007-ng-ui-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-form.png",
+  "UJ-MCP-007-ng-ui-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-saved.png"
+ }
+}
