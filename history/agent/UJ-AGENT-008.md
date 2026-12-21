@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-008](../../journeys/agent/UJ-AGENT-008-edit-with-ai-runtime.m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 18:36 UTC | rerun (heal) | aliaksandr-valadzko | demo.elitea.ai | ? | `12211614` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) |
 | 2026-12-10 06:23 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12100910` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-10-AksanaBakovets.md) |

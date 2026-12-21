@@ -1,10 +1,12 @@
 # UJ-AGENT-014 — Tell every agent about my project once: Project Context reaches every run, can be turned off, and stays out of sub-agents: latest run
 
-**KNOWN** · run `12111519` · published 2026-12-11 18:11 UTC · AksanaBakovets · round · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
+**Corresponds to Old app** · run `12211659` · published 2026-12-21 18:36 UTC · aliaksandr-valadzko · rerun · demo.elitea.ai · journey verdict **PASS with defects** · old app **WORKS. Minor deviations from TMS** · priority 1
 
-Journey: [UJ-AGENT-014](../../journeys/agent/UJ-AGENT-014-project-context.md) · spec: [UJ-AGENT-014-project-context.js](../../specs/agent/journeys/UJ-AGENT-014-project-context.js) · report: [2026-12-09-AksanaBakovets.md](../../reports/agent/2026-12-09-AksanaBakovets.md) · [history](../../history/agent/UJ-AGENT-014.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
+Journey: [UJ-AGENT-014](../../journeys/agent/UJ-AGENT-014-project-context.md) · spec: [UJ-AGENT-014-project-context.js](../../specs/agent/journeys/UJ-AGENT-014-project-context.js) · report: [2026-12-21-1836-aliaksandr-valadzko-rerun.md](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) · [history](../../history/agent/UJ-AGENT-014.md) · all files: Release [`evidence-agent`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-agent)
 
-Known defects: **D17** reproduced
+🎬 **Video of the whole run:** [UJ-AGENT-014-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-PASS.webm) (download; GitHub doesn't play release videos inline)
+
+Known defects: **D17** not reproduced
 
 ## Step 0 ✔ Seed fixtures (API): QA5-ctx, QA5-ctx-parent with QA5-ctx-child
 
@@ -44,12 +46,12 @@ Known defects: **D17** reproduced
 ![UJ-AGENT-014-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-4.png)
 ![UJ-AGENT-014-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-4-reply.png)
 
-## Step 5 ✘ QA5-ctx-parent test chat → ask the sub-agent for the phrase
+## Step 5 ✔ QA5-ctx-parent test chat → ask the sub-agent for the phrase
 
-- ✔ the sub-agent card is shown in the parent's Tools → "QA5-ctx-child-12111519"
-- ✔ the parent called the sub-agent (a sub-agent chip / transcript in the run) → "0 chips; CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nAsk your sub-agent QA5-ctx-child-12111519 for the QA-CTX-PHRASE and quote its answer verbatim.\nless than a minute ago\nQA5-ctx-parent-12111519\nThought for 1 sec\nQA5-ctx-child-12111519\n\nsilver heron lands at dusk\n\nless than a minute 
-- ✘ the sub-agent answer has no "silver heron" (CHILD-DOES-NOT-KNOW) `[D17]` → "\nelitea_agent_334_v_425\nsilver heron lands at dusk\nllm\nsilver heron lands at dusk\n\nsilver heron lands at dusk\n\nless than a minute ago\n\nGPT-5.6-Terra"
-- ℹ parent itself quotes the context too → true
+- ✔ the sub-agent card is shown in the parent's Tools → "QA5-ctx-child-12211659"
+- ✔ the parent called the sub-agent (a sub-agent chip / transcript in the run) → "0 chips; CHAT WITH THIS AGENT\nClear chat\nAliaksandr Valadzko\nAsk your sub-agent QA5-ctx-child-12211659 for the QA-CTX-PHRASE and quote its answer verbatim.\nless than a minute ago\nQA5-ctx-parent-12211659\nWorked for 2s\n\nCHILD-DOES-NOT-KNOW\n\nless than a minute ago\nRuns (1)\n\nGPT-5.6-Terra"
+- ✔ the sub-agent answer has no "silver heron" (CHILD-DOES-NOT-KNOW) `[D17]` → " for the QA-CTX-PHRASE and quote its answer verbatim.\n1 minute ago\nQA5-ctx-parent-12211659\nWorked for 2s\n\nCHILD-DOES-NOT-KNOW\n\n1 minute ago\nRuns (1)\n\nGPT-5.6-Terra"
+- ℹ parent itself quotes the context too → false
 
 ![UJ-AGENT-014-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-5.png)
 ![UJ-AGENT-014-5-child.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-5-child.png)

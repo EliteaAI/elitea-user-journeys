@@ -1,97 +1,97 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-004-publish-catalog-unpublish.js",
- "run": "12211915",
+ "run": "12212115",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed the agent without a description + a control with one (API)",
    "ok": true,
-   "at": "161554",
+   "at": "181538",
    "shot": "evidence/UJ-AGENT-004-0.png",
-   "ms": 6275
+   "ms": 5537
   },
   {
    "n": "1",
    "title": "Open the agent → ⋮ → Publish → the wizard opens on Preparation",
    "ok": true,
-   "at": "161600",
+   "at": "181543",
    "shot": "evidence/UJ-AGENT-004-1.png",
-   "ms": 9852
+   "ms": 9652
   },
   {
    "n": "2",
    "title": "Continue stays blocked until name + category + terms are set",
    "ok": true,
-   "at": "161610",
+   "at": "181553",
    "shot": "evidence/UJ-AGENT-004-2.png",
-   "ms": 13119
+   "ms": 13846
   },
   {
    "n": "3",
    "title": "Continue → Validation shows critical findings; Publish is refused",
    "ok": true,
-   "at": "161623",
+   "at": "181607",
    "shot": "evidence/UJ-AGENT-004-3.png",
-   "ms": 13279
+   "ms": 13360
   },
   {
    "n": "4",
    "title": "Close, fix the critical issues (description + a tag), reopen with a new version name → validation passes",
    "ok": true,
-   "at": "161636",
+   "at": "181620",
    "shot": "evidence/UJ-AGENT-004-4.png",
-   "ms": 30346
+   "ms": 29817
   },
   {
    "n": "5",
    "title": "Publish → success; the published version does not carry the artifact toolkit",
    "ok": true,
-   "at": "161707",
+   "at": "181650",
    "shot": "evidence/UJ-AGENT-004-5.png",
-   "ms": 38636
+   "ms": 37804
   },
   {
    "n": "6",
    "title": "Marketplace → search the agent → its card is shown",
    "ok": true,
-   "at": "161745",
+   "at": "181728",
    "shot": "evidence/UJ-AGENT-004-6.png",
-   "ms": 8286
+   "ms": 8257
   },
   {
    "n": "7",
    "title": "Viewer project → open the card → Try in chat → reply with the marker",
    "ok": true,
-   "at": "161754",
+   "at": "181736",
    "shot": "evidence/UJ-AGENT-004-7.png",
-   "ms": 14864
+   "ms": 19868
   },
   {
    "n": "8",
    "title": "Back on the agent → ⋮ → Unpublish → gone from the Marketplace",
    "ok": true,
-   "at": "161808",
+   "at": "181756",
    "shot": "evidence/UJ-AGENT-004-8.png",
-   "ms": 25856
+   "ms": 25960
   },
   {
    "n": "9",
    "title": "Reopen the Viewer chat → history intact; it says the agent is unpublished; the composer is disabled",
    "ok": true,
-   "at": "161834",
+   "at": "181822",
    "shot": "evidence/UJ-AGENT-004-9.png",
-   "ms": 38517
+   "ms": 37626
   },
   {
    "n": "10",
    "title": "Control: the agent WITH a description passes validation on the first try",
    "ok": true,
-   "at": "161913",
+   "at": "181900",
    "shot": "evidence/UJ-AGENT-004-10.png",
-   "ms": 20175
+   "ms": 19870
   }
  ],
  "checks": [
@@ -149,7 +149,7 @@
    "name": "validation (no description, no tags)",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 706\nCritical issues\nagent: QA5-pubbot-12211915 (base)no tags defined — add at least one relevant tag\nWarnings\nagent: QA5-pubbot-12211915 (base)agent description is too short for meaningful discovery\nagent: QA5-pubbot-12211915 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v1-12211915'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 239\nCritical issues\nagent: QA5-pubbot-12212115 (base)no tags defined — add at least one relevant tag\nWarnings\nagent: QA5-pubbot-12212115 (base)agent description is too short for meaningful discovery\nagent: QA5-pubbot-12212115 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v1-12212115'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish"
   },
   {
    "step": "3",
@@ -161,7 +161,7 @@
    "step": "3",
    "name": "validation FAILs with at least one critical issue",
    "ok": true,
-   "observed": "agent: QA5-pubbot-12211915 (base)no tags defined — add at least one relevant tag"
+   "observed": "agent: QA5-pubbot-12212115 (base)no tags defined — add at least one relevant tag"
   },
   {
    "step": "3",
@@ -181,7 +181,7 @@
    "step": "3",
    "name": "Publish is refused: the wizard stays on Validation and says why",
    "ok": true,
-   "observed": "consider a semantic version like 1.0.0 instead of 'qa5-v1-12211915'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nagent: QA5-pubbot-12211915 (base): no tags defined — add at least one relevant tag\nCancel\nPublish"
+   "observed": "consider a semantic version like 1.0.0 instead of 'qa5-v1-12212115'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nagent: QA5-pubbot-12212115 (base): no tags defined — add at least one relevant tag\nCancel\nPublish"
   },
   {
    "step": "3",
@@ -206,19 +206,19 @@
    "name": "validation (fixed)",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 706\nWarnings\nagent: QA5-pubbot-12211915 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12211915'\nCancel\nPublish"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 239\nWarnings\nagent: QA5-pubbot-12212115 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12212115'\nCancel\nPublish"
   },
   {
    "step": "4",
    "name": "validation passes (no critical issues)",
    "ok": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 706\nWarnings\nagent: QA5-pubbot-12211915 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12211915'\nCancel\nPublish"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 239\nWarnings\nagent: QA5-pubbot-12212115 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-v2-12212115'\nCancel\nPublish"
   },
   {
    "step": "4",
    "name": "Publish is enabled",
    "ok": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 706\nWarnings\nagent: QA5-pubbot-12211915 (base)no conversation starters — users won't know how to begin\nRecommendations"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 239\nWarnings\nagent: QA5-pubbot-12212115 (base)no conversation starters — users won't know how to begin\nRecommendations"
   },
   {
    "step": "5",
@@ -233,13 +233,13 @@
    "info": true,
    "observed": [
     {
-     "id": "706",
+     "id": "239",
      "name": "base",
      "status": "draft"
     },
     {
-     "id": "708",
-     "name": "qa5-v2-12211915",
+     "id": "241",
+     "name": "qa5-v2-12212115",
      "status": "published"
     }
    ]
@@ -264,20 +264,20 @@
    "step": "6",
    "name": "the listing card is shown in the Marketplace",
    "ok": true,
-   "observed": "QA5-pubbot-12211915"
+   "observed": "QA5-pubbot-12212115"
   },
   {
    "step": "7",
    "name": "viewer chat",
    "ok": true,
    "info": true,
-   "observed": "/app/chat/366"
+   "observed": "/app/chat/367"
   },
   {
    "step": "7",
    "name": "the reply contains the marker",
    "ok": true,
-   "observed": "I am the publish parity agent, an AI assistant for this project. Ref: PUB-OK-12211915"
+   "observed": "I am the publish parity agent, an AI assistant for this project. Ref: PUB-OK-12212115"
   },
   {
    "step": "8",
@@ -303,7 +303,7 @@
    "step": "8",
    "name": "the Marketplace search no longer finds it",
    "ok": true,
-   "observed": "QA5-pubbot-12211915"
+   "observed": "QA5-pubbot-12212115"
   },
   {
    "step": "9",
@@ -337,20 +337,20 @@
    "name": "control validation",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 707\nCritical issues\nagent: QA5-pubok-12211915 (base)no tags defined — add at least one relevant tag\nWarnings\nagent: QA5-pubok-12211915 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-c1-12211915'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nC"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 240\nCritical issues\nagent: QA5-pubok-12212115 (base)no tags defined — add at least one relevant tag\nWarnings\nagent: QA5-pubok-12212115 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-c1-12212115'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nC"
   },
   {
    "step": "10",
    "name": "control: the description raises no critical finding",
    "ok": true,
-   "observed": "agent: QA5-pubok-12211915 (base)no tags defined — add at least one relevant tag"
+   "observed": "agent: QA5-pubok-12212115 (base)no tags defined — add at least one relevant tag"
   },
   {
    "step": "10",
    "name": "control critical issues",
    "ok": true,
    "info": true,
-   "observed": "agent: QA5-pubok-12211915 (base)no tags defined — add at least one relevant tag"
+   "observed": "agent: QA5-pubok-12212115 (base)no tags defined — add at least one relevant tag"
   },
   {
    "step": "10",
@@ -364,27 +364,27 @@
   "D9": "not reproduced"
  },
  "fixtures": {
-  "QA5-pubbot-12211915": {
+  "QA5-pubbot-12212115": {
    "kind": "agent",
-   "id": "553",
+   "id": "191",
    "versions": [
     {
      "name": "base",
-     "id": "706"
+     "id": "239"
     },
     {
-     "name": "qa5-v2-12211915",
-     "id": "708"
+     "name": "qa5-v2-12212115",
+     "id": "241"
     }
    ]
   },
-  "QA5-pubok-12211915": {
+  "QA5-pubok-12212115": {
    "kind": "agent",
-   "id": "554",
+   "id": "192",
    "versions": [
     {
      "name": "base",
-     "id": "707"
+     "id": "240"
     }
    ]
   }
@@ -406,12 +406,13 @@
  "journey_doc": "journeys/agent/UJ-AGENT-004-publish-catalog-unpublish.md",
  "published": {
   "date": "2026-12-21",
-  "qa": "AksanaBakovets",
+  "qa": "aliaksandr-valadzko",
   "build": "?",
-  "report": "reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T16:56Z",
-  "reason": "retest"
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
  },
  "assets": [
   "UJ-AGENT-004-0.png",
@@ -446,5 +447,16 @@
   "UJ-AGENT-004-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-8.png",
   "UJ-AGENT-004-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-9.png",
   "UJ-AGENT-004-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-004-PASS.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21",
+   "run": "12211454",
+   "step": 8,
+   "key": "catalogHas()",
+   "old": "page.getByTestId('marketplace').innerText().includes(name)",
+   "new": "page.getByTestId('marketplace-card').allInnerTexts().some(t => t.includes(name))",
+   "why": "marketplace text includes the 'Search: <name>' filter chip, so catalogHas() was always true (step 8 FAIL while the screen showed 'Agents: 0 / No listings match'); same fix as UJ-AGENT-020"
+  }
+ ]
 }

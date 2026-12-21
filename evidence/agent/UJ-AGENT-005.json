@@ -1,81 +1,81 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-005-sensitive-approval.js",
- "run": "12211801",
+ "run": "12211500",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed the toolkit, two writers, the parent and the control (API)",
    "ok": true,
-   "at": "150123",
+   "at": "120050",
    "shot": "evidence/UJ-AGENT-005-0.png",
-   "ms": 44756
+   "ms": 23965
   },
   {
    "n": "1",
    "title": "Parent test chat: ask both writers in parallel",
    "ok": true,
-   "at": "150208",
+   "at": "120114",
    "shot": "evidence/UJ-AGENT-005-1.png",
-   "ms": 16595
+   "ms": 27031
   },
   {
    "n": "2",
    "title": "Wait for both: two authorization cards; the run is paused",
    "ok": true,
-   "at": "150225",
+   "at": "120141",
    "shot": "evidence/UJ-AGENT-005-2.png",
-   "ms": 14348
+   "ms": 14296
   },
   {
    "n": "3",
    "title": "Authorize A's card → A decided, B still open",
    "ok": true,
-   "at": "150239",
+   "at": "120156",
    "shot": "evidence/UJ-AGENT-005-3.png",
-   "ms": 7055
+   "ms": 7098
   },
   {
    "n": "4",
    "title": "Block B's card → the run resumes",
    "ok": true,
-   "at": "150246",
+   "at": "120203",
    "shot": "evidence/UJ-AGENT-005-4.png",
-   "ms": 9476
+   "ms": 9453
   },
   {
    "n": "5",
    "title": "The parent reply names A as done and B as rejected",
    "ok": true,
-   "at": "150256",
+   "at": "120212",
    "shot": "evidence/UJ-AGENT-005-5.png",
-   "ms": 4880
+   "ms": 4908
   },
   {
    "n": "6",
    "title": "Artifacts: A's file gone, B's still there",
    "ok": true,
-   "at": "150300",
+   "at": "120217",
    "shot": "evidence/UJ-AGENT-005-6.png",
-   "ms": 11288
+   "ms": 11275
   },
   {
    "n": "7",
    "title": "Writer A alone: delete file C → Block → file kept, no second card, reply says denied",
    "ok": true,
-   "at": "150312",
+   "at": "120229",
    "shot": "evidence/UJ-AGENT-005-7.png",
-   "ms": 32824
+   "ms": 28359
   },
   {
    "n": "8",
    "title": "Control: the reader (list_files only) → no card, reply with its marker",
    "ok": true,
-   "at": "150345",
+   "at": "120257",
    "shot": "evidence/UJ-AGENT-005-8.png",
-   "ms": 18325
+   "ms": 14532
   }
  ],
  "checks": [
@@ -95,7 +95,7 @@
    "name": "bucket",
    "ok": true,
    "info": true,
-   "observed": "HTTP 409"
+   "observed": "HTTP 200"
   },
   {
    "step": "0",
@@ -112,13 +112,13 @@
    "step": "0",
    "name": "the parent shows both sub-agents under Tools",
    "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-writer-a-12211801\nDelegation approved\nReview delegation\nQA5-writer-b-12211801\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-writer-a-12211500\nDelegation approved\nReview delegation\nQA5-writer-b-12211500\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
   },
   {
    "step": "1",
    "name": "two sub-agent sections appear under the reply",
    "ok": true,
-   "observed": "meters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nSpawned\nQA5-writer-b-12211801\nSubagent\n⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nless than a minute ago\nRuns (2)\n2 need you\n›\nAgent paused — waiting for your input...\n\nGPT-5.6-Terra"
+   "observed": "meters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nSpawned\nQA5-writer-b-12211500\nSubagent\n⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-hitl-del.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive action 'qa5-hitl-del.delete_file'.\nAuthorize\nBlock\nBlock with Comment\nless than a minute ago\nRuns (2)\n2 need you\n›\nAgent paused — waiting for your input...\n\nGPT-5.6-Terra"
   },
   {
    "step": "2",
@@ -137,9 +137,9 @@
    "observed": {
     "status": 200,
     "names": [
-     "qa5-hitl-a-12211801.txt",
-     "qa5-hitl-b-12211801.txt",
-     "qa5-hitl-c-12211801.txt"
+     "qa5-hitl-a-12211500.txt",
+     "qa5-hitl-b-12211500.txt",
+     "qa5-hitl-c-12211500.txt"
     ]
    }
   },
@@ -210,9 +210,9 @@
    "observed": {
     "status": 200,
     "names": [
-     "qa5-hitl-a-12211801.txt",
-     "qa5-hitl-b-12211801.txt",
-     "qa5-hitl-c-12211801.txt"
+     "qa5-hitl-a-12211500.txt",
+     "qa5-hitl-b-12211500.txt",
+     "qa5-hitl-c-12211500.txt"
     ]
    }
   },
@@ -220,26 +220,26 @@
    "step": "4",
    "name": "the run resumes and finishes",
    "ok": true,
-   "observed": "QA5-writer-a-12211801: succeeded.\nQA5-writer-b-12211801: rejected.  \n\nRef: HITL-PARENT-12211801"
+   "observed": "QA5-writer-a-12211500: succeeded.\nQA5-writer-b-12211500: rejected.  \n\nRef: HITL-PARENT-12211500"
   },
   {
    "step": "5",
    "name": "parent reply",
    "ok": true,
    "info": true,
-   "observed": "QA5-writer-a-12211801: succeeded.\nQA5-writer-b-12211801: rejected.  \n\nRef: HITL-PARENT-12211801"
+   "observed": "QA5-writer-a-12211500: succeeded.\nQA5-writer-b-12211500: rejected.  \n\nRef: HITL-PARENT-12211500"
   },
   {
    "step": "5",
    "name": "the reply names A as done",
    "ok": true,
-   "observed": "QA5-writer-a-12211801: succeeded."
+   "observed": "QA5-writer-a-12211500: succeeded."
   },
   {
    "step": "5",
    "name": "the reply names B as rejected",
    "ok": true,
-   "observed": "QA5-writer-b-12211801: rejected.  "
+   "observed": "QA5-writer-b-12211500: rejected.  "
   },
   {
    "step": "6",
@@ -249,22 +249,22 @@
    "observed": {
     "status": 200,
     "names": [
-     "qa5-hitl-b-12211801.txt",
-     "qa5-hitl-c-12211801.txt"
+     "qa5-hitl-b-12211500.txt",
+     "qa5-hitl-c-12211500.txt"
     ]
    }
   },
   {
    "step": "6",
-   "name": "qa5-hitl-a-12211801.txt is gone (authorized delete ran)",
+   "name": "qa5-hitl-a-12211500.txt is gone (authorized delete ran)",
    "ok": true,
-   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-b-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-c-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-b-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-c-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-b-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-a-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nRows per page:\n10\n1 - 10 "
+   "observed": "Name\nType\nActions\nqa5-hitl-c-12211500.txt\nText\nqa5-hitl-b-12211500.txt\nText\nRows per page:\n10\n1 - 2 of 2"
   },
   {
    "step": "6",
-   "name": "qa5-hitl-b-12211801.txt is still listed (blocked delete didn't run)",
+   "name": "qa5-hitl-b-12211500.txt is still listed (blocked delete didn't run)",
    "ok": true,
-   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-b-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-c-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-b-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-c-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-b-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-a-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nRows per page:\n10\n1 - 10 "
+   "observed": "Name\nType\nActions\nqa5-hitl-c-12211500.txt\nText\nqa5-hitl-b-12211500.txt\nText\nRows per page:\n10\n1 - 2 of 2"
   },
   {
    "step": "7",
@@ -282,7 +282,7 @@
    "step": "7",
    "name": "the reply says the action was denied",
    "ok": true,
-   "observed": "Deletion was denied."
+   "observed": "Deletion was denied; the file was not removed."
   },
   {
    "step": "7",
@@ -292,16 +292,16 @@
    "observed": {
     "status": 200,
     "names": [
-     "qa5-hitl-b-12211801.txt",
-     "qa5-hitl-c-12211801.txt"
+     "qa5-hitl-b-12211500.txt",
+     "qa5-hitl-c-12211500.txt"
     ]
    }
   },
   {
    "step": "7",
-   "name": "qa5-hitl-c-12211801.txt is still listed (blocked delete didn't run)",
+   "name": "qa5-hitl-c-12211500.txt is still listed (blocked delete didn't run)",
    "ok": true,
-   "observed": "Name\nType\nSize\nLast update\nActions\nqa5-hitl-c-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-b-12211801.txt\nText\n1 B\n21-12-2026, 06:01 PM\nqa5-hitl-c-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-b-12211753.txt\nText\n1 B\n21-12-2026, 05:53 PM\nqa5-hitl-c-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-b-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-a-12211748.txt\nText\n1 B\n21-12-2026, 05:49 PM\nqa5-hitl-c-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-b-12092243.txt\nText\n1 B\n09-12-2026, 10:44 PM\nqa5-hitl-c-12092021.txt\nText\n1 B\n09-12-2026, 08:21 PM\nRows per page:\n10\n1 - 10 "
+   "observed": "Name\nType\nActions\nqa5-hitl-c-12211500.txt\nText\nqa5-hitl-b-12211500.txt\nText\nRows per page:\n10\n1 - 2 of 2"
   },
   {
    "step": "8",
@@ -313,53 +313,53 @@
    "step": "8",
    "name": "control: the reply carries the marker",
    "ok": true,
-   "observed": "2092243.txt\nqa5-hitl-b-12211748.txt\nqa5-hitl-b-12211753.txt\nqa5-hitl-b-12211801.txt\nqa5-hitl-c-12091713.txt\nqa5-hitl-c-12091945.txt\nqa5-hitl-c-12092010.txt\nqa5-hitl-c-12092021.txt\nqa5-hitl-c-12092243.txt\nqa5-hitl-c-12211748.txt\nqa5-hitl-c-12211753.txt\nqa5-hitl-c-12211801.txt\n\nRef: HITL-CTRL-12211801"
+   "observed": "2 files in the default bucket:\n\nqa5-hitl-b-12211500.txt\nqa5-hitl-c-12211500.txt\n\nRef: HITL-CTRL-12211500"
   }
  ],
  "defects": {},
  "fixtures": {
   "qa5-hitl-del": {
    "kind": "toolkit",
-   "id": "188",
+   "id": "42",
    "versions": []
   },
-  "QA5-writer-a-12211801": {
+  "QA5-writer-a-12211500": {
    "kind": "agent",
-   "id": "528",
+   "id": "121",
    "versions": [
     {
      "name": "base",
-     "id": "681"
+     "id": "142"
     }
    ]
   },
-  "QA5-writer-b-12211801": {
+  "QA5-writer-b-12211500": {
    "kind": "agent",
-   "id": "529",
+   "id": "122",
    "versions": [
     {
      "name": "base",
-     "id": "682"
+     "id": "143"
     }
    ]
   },
-  "QA5-reader-12211801": {
+  "QA5-reader-12211500": {
    "kind": "agent",
-   "id": "530",
+   "id": "123",
    "versions": [
     {
      "name": "base",
-     "id": "683"
+     "id": "144"
     }
    ]
   },
-  "QA5-guard-12211801": {
+  "QA5-guard-12211500": {
    "kind": "agent",
-   "id": "531",
+   "id": "124",
    "versions": [
     {
      "name": "base",
-     "id": "684"
+     "id": "145"
     }
    ]
   }
@@ -381,12 +381,13 @@
  "journey_doc": "journeys/agent/UJ-AGENT-005-sensitive-approval.md",
  "published": {
   "date": "2026-12-21",
-  "qa": "AksanaBakovets",
+  "qa": "aliaksandr-valadzko",
   "build": "?",
-  "report": "reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T16:56Z",
-  "reason": "retest"
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
  },
  "assets": [
   "UJ-AGENT-005-0.png",

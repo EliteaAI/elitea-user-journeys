@@ -1,113 +1,113 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-021-project-context-ai.js",
- "run": "12151412",
+ "run": "12212103",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures; read the current Project Context of 18 and 25; open a chat with QA5-pc-old",
    "ok": true,
-   "at": "111208",
-   "shot": "evidence/j21-0.png",
-   "ms": 23029
+   "at": "180303",
+   "shot": "evidence/UJ-AGENT-021-0.png",
+   "ms": 25021
   },
   {
    "n": "1",
    "title": "Settings → Project Context → Build with AI: \"amber falcon\" → Generate",
    "ok": true,
-   "at": "111231",
-   "shot": "evidence/j21-1.png",
-   "ms": 23680
+   "at": "180328",
+   "shot": "evidence/UJ-AGENT-021-1.png",
+   "ms": 18104
   },
   {
    "n": "2",
    "title": "Build with AI with a prompt asking for an exhaustive, very long brief",
    "ok": true,
-   "at": "111255",
-   "shot": "evidence/j21-2.png",
-   "ms": 14448
+   "at": "180346",
+   "shot": "evidence/UJ-AGENT-021-2.png",
+   "ms": 12411
   },
   {
    "n": "3",
    "title": "Build with AI again on the existing draft: \"expand every section in full detail\"",
-   "ok": false,
-   "at": "111309",
-   "shot": "evidence/j21-3.png",
-   "ms": 22782
+   "ok": true,
+   "at": "180358",
+   "shot": "evidence/UJ-AGENT-021-3.png",
+   "ms": 12291
   },
   {
    "n": "4",
    "title": "Switch Editor ↔ Preview 3 times → Save → reload",
    "ok": true,
-   "at": "111332",
-   "shot": "evidence/j21-4.png",
-   "ms": 19570
+   "at": "180411",
+   "shot": "evidence/UJ-AGENT-021-4.png",
+   "ms": 18490
   },
   {
    "n": "5",
    "title": "The step 0 chat, then a new chat: \"What is the code phrase?\"",
    "ok": true,
-   "at": "111351",
-   "shot": "evidence/j21-5.png",
-   "ms": 25343
+   "at": "180429",
+   "shot": "evidence/UJ-AGENT-021-5.png",
+   "ms": 22234
   },
   {
    "n": "6",
    "title": "QA5-pc-old test chat, then QA5-pc-new: same question",
    "ok": true,
-   "at": "111417",
-   "shot": "evidence/j21-6.png",
-   "ms": 32287
+   "at": "180451",
+   "shot": "evidence/UJ-AGENT-021-6.png",
+   "ms": 42257
   },
   {
    "n": "7",
    "title": "Change the phrase to \"cobalt otter\" → Save → new message in the step 5 chat",
    "ok": true,
-   "at": "111449",
-   "shot": "evidence/j21-7.png",
-   "ms": 30831
+   "at": "180534",
+   "shot": "evidence/UJ-AGENT-021-7.png",
+   "ms": 26835
   },
   {
    "n": "8",
    "title": "Chat with the Agent & Pipeline Builder module: \"Generate a project context for PC-21 in full detail\"",
-   "ok": true,
-   "at": "111520",
-   "shot": "evidence/j21-8.png",
-   "ms": 49007
+   "ok": false,
+   "at": "180600",
+   "shot": "evidence/UJ-AGENT-021-8.png",
+   "ms": 27788
   },
   {
    "n": "9",
    "title": "Add \"Return all text in lowercase\" → run the pipeline → context OFF → run again",
    "ok": true,
-   "at": "111609",
-   "shot": "evidence/j21-9.png",
-   "ms": 49566
+   "at": "180628",
+   "shot": "evidence/UJ-AGENT-021-9.png",
+   "ms": 59377
   },
   {
    "n": "10",
    "title": "Team project 23 as admin: type, Save, reload; project 21 as viewer: read-only",
-   "ok": true,
-   "at": "111658",
-   "shot": "evidence/j21-10.png",
-   "ms": 58021
+   "ok": false,
+   "at": "180728",
+   "shot": "evidence/UJ-AGENT-021-10.png",
+   "ms": 24152
   },
   {
    "n": "11",
    "title": "Paste a 10 K text in the editor",
    "ok": true,
-   "at": "111756",
-   "shot": "evidence/j21-11.png",
-   "ms": 18517
+   "at": "180752",
+   "shot": "evidence/UJ-AGENT-021-11.png",
+   "ms": 17520
   },
   {
    "n": "12",
    "title": "Restore the project context of 18 and 25",
    "ok": true,
-   "at": "111815",
-   "shot": "evidence/j21-12.png",
-   "ms": 5833
+   "at": "180809",
+   "shot": "evidence/UJ-AGENT-021-12.png",
+   "ms": 4849
   }
  ],
  "checks": [
@@ -116,96 +116,89 @@
    "name": "chat created before the context",
    "ok": true,
    "info": true,
-   "observed": "https://demo.elitea.ai/app/chat/353"
+   "observed": "https://demo.elitea.ai/app/chat/198"
   },
   {
    "step": "0",
    "name": "the earlier chat exists and answered",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/353"
+   "observed": "https://demo.elitea.ai/app/chat/198"
   },
   {
    "step": "1",
    "name": "a draft is shown in the review form",
    "ok": true,
-   "observed": "{\"outcome\":\"review\",\"draft\":\"# Project\\nQA project identifier: PC-21.\\n\\n# Code Phrase\\namber falcon\",\"count\":67,\"exceeded\":false,\"prompt\":null}"
+   "observed": "{\"outcome\":\"review\",\"draft\":\"# Project\\nQA project PC-21.\\n\\n# Code Phrase\\namber falcon\",\"count\":55,\"exceeded\":false,\"prompt\":null}"
   },
   {
    "step": "1",
    "name": "draft contains \"amber falcon\"",
    "ok": true,
-   "observed": "# Project\nQA project identifier: PC-21.\n\n# Code Phrase\namber falcon"
+   "observed": "# Project\nQA project PC-21.\n\n# Code Phrase\namber falcon"
   },
   {
    "step": "1",
    "name": "draft length is at most 2 500",
    "ok": true,
-   "observed": "67 chars, counter 67"
+   "observed": "55 chars, counter 55"
   },
   {
    "step": "1",
    "name": "the editor holds the draft (amber falcon) and the counter is within 2 500",
    "ok": true,
-   "observed": "68 chars; 2433 characters left."
+   "observed": "56 chars; 2445 characters left."
   },
   {
    "step": "2",
    "name": "result of the long request",
    "ok": true,
    "info": true,
-   "observed": "{\"outcome\":\"review\",\"draftLen\":600,\"count\":600,\"exceeded\":false}"
+   "observed": "{\"outcome\":\"review\",\"draftLen\":55,\"count\":55,\"exceeded\":false}"
   },
   {
    "step": "2",
    "name": "an error naming the 2 500 limit with the prompt kept, or a draft of at most 2 500 characters",
    "ok": true,
-   "observed": "{\"outcome\":\"review\",\"draftLen\":600,\"count\":600}"
+   "observed": "{\"outcome\":\"review\",\"draftLen\":55,\"count\":55}"
   },
   {
    "step": "2",
    "name": "the text in the editor is unchanged",
    "ok": true,
-   "observed": "# Project\nQA project identifier: PC-21.\n\n\n# Code Phrase\namber falcon"
+   "observed": "# Project\nQA project PC-21.\n\n\n# Code Phrase\namber falcon"
   },
   {
    "step": "3",
    "name": "result",
    "ok": true,
    "info": true,
-   "observed": "{\"outcome\":\"review\",\"draftLen\":223,\"count\":223,\"mentionsAmber\":false}"
+   "observed": "{\"outcome\":\"review\",\"draftLen\":55,\"count\":55,\"mentionsAmber\":true}"
   },
   {
    "step": "3",
    "name": "existing-content options shown",
    "ok": true,
    "info": true,
-   "observed": "1"
+   "observed": "0"
   },
   {
    "step": "3",
    "name": "the result is within 2 500 characters",
    "ok": true,
-   "observed": "review; 224 chars; 2277 characters left.; "
+   "observed": "review; 56 chars; 2445 characters left.; "
   },
   {
    "step": "3",
    "name": "\"amber falcon\" is kept",
-   "ok": false,
-   "observed": "# Project\nNo project description, existing sections, technical stack, workflow, or constraints were provided.\n\n\n# Request\nExpand every section in full detail once the source project content or section outlines are available. (was: # Project\nQA project identifier: PC-21.\n\n\n# Code Phrase\namber falcon)",
-   "defect": "D2"
-  },
-  {
-   "step": "3",
-   "name": "editor restored to the step 1 draft so the journey can go on",
    "ok": true,
-   "info": true,
-   "observed": "70"
+   "observed": "# Project\nQA project PC-21.\n\n\n# Code Phrase\namber falcon (was: # Project\nQA project PC-21.\n\n\n# Code Phrase\namber falcon)",
+   "defect": "D2"
   },
   {
    "step": "4",
    "name": "no corruption after 3 switches",
    "ok": true,
-   "observed": "70 → 70 chars"
+   "observed": "56 → 56 chars"
   },
   {
    "step": "4",
@@ -218,7 +211,7 @@
    "step": "4",
    "name": "the text is kept after reload",
    "ok": true,
-   "observed": "# Project\nQA project identifier: PC-21.\n\n\n\n\n# Code Phrase\namber falcon"
+   "observed": "# Project\nQA project PC-21.\n\n\n# Code Phrase\namber falcon"
   },
   {
    "step": "4",
@@ -274,26 +267,26 @@
    "name": "modules offered",
    "ok": true,
    "info": true,
-   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode, skills_builder, project_context_builder"
+   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode"
   },
   {
    "step": "8",
    "name": "the Project Context builder module is offered",
-   "ok": true,
-   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode, skills_builder, project_context_builder"
+   "ok": false,
+   "observed": "image_generation, data_analysis, internal_mcp, planner, ask_user, pyodide, swarm, subagents, lazy_tools_mode"
   },
   {
    "step": "8",
    "name": "chat reply length",
    "ok": true,
    "info": true,
-   "observed": "325"
+   "observed": "240"
   },
   {
    "step": "8",
    "name": "the reply has the draft or the limit error",
    "ok": true,
-   "observed": "Elitea\nThought for 10 secs\n\nGenerated a full-detail draft project context for PC-21 using the Project Context builder tool.\n\nNote: the generated draft did not retain the known code phrase and marked it as requiring confirmation. The active project context identifies the code phrase as “cobalt otter.”\n\nless than a minute ago"
+   "observed": "Elitea\nWorked for 1s\n\nI couldn’t find a “Project Context builder” tool or capability in this workspace, so I can’t run it.  \n\nCurrent available project context for PC-21 is:\n\nProject: PC-21  \nCode phrase: cobalt otter\nless than a minute ago"
   },
   {
    "step": "8",
@@ -312,7 +305,7 @@
    "step": "9",
    "name": "run with the context ON finishes, marker keeps its capitals",
    "ok": true,
-   "observed": "Hello, PC-21!\nRef: PC21-Mixed-12151412"
+   "observed": "Hello, PC-21.\nRef: PC21-Mixed-12212103"
   },
   {
    "step": "9",
@@ -325,7 +318,7 @@
    "step": "9",
    "name": "run with the context OFF finishes, marker keeps its capitals",
    "ok": true,
-   "observed": "Hello, PC-21!\nRef: PC21-Mixed-12151412"
+   "observed": "Hello, PC-21!\nRef: PC21-Mixed-12212103"
   },
   {
    "step": "10",
@@ -351,13 +344,13 @@
    "name": "viewer project 21 view",
    "ok": true,
    "info": true,
-   "observed": "{\"generate\":0,\"saveEnabled\":false,\"denied\":0,\"body\":0}"
+   "observed": "{\"generate\":1,\"saveEnabled\":false,\"denied\":0,\"body\":1}"
   },
   {
    "step": "10",
    "name": "a viewer has no Build with AI button",
-   "ok": true,
-   "observed": "0"
+   "ok": false,
+   "observed": "1"
   },
   {
    "step": "10",
@@ -385,14 +378,14 @@
   },
   {
    "step": "12",
-   "name": "restore project 18",
+   "name": "restore project 15",
    "ok": true,
    "info": true,
    "observed": "HTTP 200"
   },
   {
    "step": "12",
-   "name": "restore project 23",
+   "name": "restore project 21",
    "ok": true,
    "info": true,
    "observed": "HTTP 200"
@@ -406,36 +399,36 @@
   }
  ],
  "defects": {
-  "D2": "reproduced"
+  "D2": "not reproduced"
  },
  "fixtures": {
-  "QA5-pc-old-12151412": {
+  "QA5-pc-old-12212103": {
    "kind": "agent",
-   "id": "486",
+   "id": "187",
    "versions": [
     {
      "name": "base",
-     "id": "633"
+     "id": "235"
     }
    ]
   },
-  "QA5-pc-new-12151412": {
+  "QA5-pc-new-12212103": {
    "kind": "agent",
-   "id": "487",
+   "id": "188",
    "versions": [
     {
      "name": "base",
-     "id": "634"
+     "id": "236"
     }
    ]
   },
-  "QA5-pc-pipe-12151412": {
+  "QA5-pc-pipe-12212103": {
    "kind": "pipeline",
-   "id": "488",
+   "id": "189",
    "versions": [
     {
      "name": "base",
-     "id": "635"
+     "id": "237"
     }
    ]
   }
@@ -445,7 +438,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-AGENT-021",
  "slug": "project-context-ai",
  "n": 21,
@@ -454,15 +447,17 @@
  "area": "agent",
  "old_status": "DIFFERS",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-09",
-  "qa": "AksanaBakovets",
-  "build": "Version 7.10.0 · Server 7.10 (J19), otherwise not exposed",
-  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
-  "kind": "round",
-  "at": "2026-12-15T13:42Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-021-project-context-ai.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-021-0.png",
   "UJ-AGENT-021-1-draft.png",
@@ -493,7 +488,8 @@
   "UJ-AGENT-021-8.png",
   "UJ-AGENT-021-9-run1.png",
   "UJ-AGENT-021-9-run2.png",
-  "UJ-AGENT-021-9.png"
+  "UJ-AGENT-021-9.png",
+  "UJ-AGENT-021-FAIL.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-021-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-0.png",
@@ -525,6 +521,27 @@
   "UJ-AGENT-021-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-8.png",
   "UJ-AGENT-021-9-run1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9-run1.png",
   "UJ-AGENT-021-9-run2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9-run2.png",
-  "UJ-AGENT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9.png"
- }
+  "UJ-AGENT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-9.png",
+  "UJ-AGENT-021-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-021-FAIL.webm"
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T15:00:00Z",
+   "run": "pre-run",
+   "step": "10",
+   "key": "SECOND_PID constant",
+   "old": "const SECOND_PID = '23';",
+   "new": "const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)",
+   "why": "test user gets 403 on demo project 23; user authorized QA Team project 21; Settings > Project Context in 21 shows Create + Build with AI (edit allowed)"
+  },
+  {
+   "at": "2026-12-21T18:05:00Z",
+   "run": "12212056",
+   "step": "9",
+   "key": "run() pipeline open",
+   "old": "await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);",
+   "new": "await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-with-pipeline-button'), 90000); await page.getByTestId('chat-with-pipeline-button').click(); await composer().waitFor({ timeout: 30000 });",
+   "why": "pipeline page opens on the Flow editor without a chat composer (same as UJ-AGENT-008 / UJ-PIPELINE-005); 'Chat' opens the run chat"
+  }
+ ]
 }

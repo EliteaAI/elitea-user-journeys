@@ -6,5 +6,6 @@ Journey: [UJ-AGENT-004](../../journeys/agent/UJ-AGENT-004-publish-catalog-unpubl
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 18:36 UTC | rerun (heal) | aliaksandr-valadzko | demo.elitea.ai | ? | `12212115` | Corresponds to Old app | PASS with defects | — | [report](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) |
 | 2026-12-21 16:56 UTC | rerun (retest) | AksanaBakovets | demo.elitea.ai | ? | `12211915` | Corresponds to Old app | PASS with defects | — | [report](../../reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md) |
 | 2026-12-10 07:12 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07) | `12092322` | KNOWN | PASS with defects | D8, D9 | [report](../../reports/agent/2026-12-10-AksanaBakovets-j4.md) |
