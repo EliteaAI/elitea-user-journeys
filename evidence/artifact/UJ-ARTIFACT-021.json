@@ -1,6 +1,6 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12181803",
+ "run": "12211518",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
    "ok": true,
-   "at": "150316",
+   "at": "121826",
    "shot": "evidence/UJ-ARTIFACT-021-0.png",
-   "ms": 25340
+   "ms": 24375
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": true,
-   "at": "150342",
+   "at": "121850",
    "shot": "evidence/UJ-ARTIFACT-021-1.png",
-   "ms": 48257
+   "ms": 48235
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "150430",
+   "at": "121938",
    "shot": "evidence/UJ-ARTIFACT-021-2.png",
-   "ms": 25064
+   "ms": 25071
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
    "ok": true,
-   "at": "150455",
+   "at": "122003",
    "shot": "evidence/UJ-ARTIFACT-021-3.png",
-   "ms": 25035
+   "ms": 25072
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
    "ok": true,
-   "at": "150520",
+   "at": "122028",
    "shot": "evidence/UJ-ARTIFACT-021-4.png",
-   "ms": 337690
+   "ms": 337464
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
    "ok": true,
-   "at": "151058",
+   "at": "122606",
    "shot": "evidence/UJ-ARTIFACT-021-5.png",
-   "ms": 13474
+   "ms": 13422
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "151111",
+   "at": "122619",
    "shot": "evidence/UJ-ARTIFACT-021-6.png",
-   "ms": 129184
+   "ms": 129118
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "151320",
+   "at": "122828",
    "shot": "evidence/UJ-ARTIFACT-021-7.png",
-   "ms": 25019
+   "ms": 25001
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": true,
-   "at": "151345",
+   "at": "122853",
    "shot": "evidence/UJ-ARTIFACT-021-8.png",
-   "ms": 67012
+   "ms": 66979
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "151453",
+   "at": "123000",
    "shot": "evidence/UJ-ARTIFACT-021-9.png",
-   "ms": 53383
+   "ms": 53351
   }
  ],
  "checks": [
@@ -1428,9 +1428,9 @@
   "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-21-1106-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-21-1357-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T11:06Z",
+  "at": "2026-12-21T13:57Z",
   "reason": "retest"
  },
  "assets": [
