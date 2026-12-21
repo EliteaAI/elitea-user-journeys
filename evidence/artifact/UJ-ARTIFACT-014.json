@@ -1,40 +1,41 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-014-chat-output.js",
- "run": "12161552",
+ "run": "12181801",
  "base": "https://demo.elitea.ai",
+ "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed an empty bucket, the Artifact toolkit and an agent (API)",
    "ok": true,
-   "at": "125229",
+   "at": "150159",
    "shot": "evidence/UJ-ARTIFACT-014-0.png",
-   "ms": 7929
+   "ms": 8018
   },
   {
    "n": "1",
    "title": "The agent creates a markdown file in chat",
-   "ok": false,
-   "at": "125237",
+   "ok": true,
+   "at": "150207",
    "shot": "evidence/UJ-ARTIFACT-014-1.png",
-   "ms": 200672
+   "ms": 28068
   },
   {
    "n": "2",
    "title": "The chat shows the created file as a file item with the file name",
    "ok": false,
-   "at": "125558",
+   "at": "150235",
    "shot": "evidence/UJ-ARTIFACT-014-2.png",
-   "ms": 11350
+   "ms": 11386
   },
   {
    "n": "3",
    "title": "View/Edit on the file item opens the file in the canvas",
    "ok": false,
-   "at": "125609",
+   "at": "150247",
    "shot": "evidence/UJ-ARTIFACT-014-3.png",
-   "ms": 6272
+   "ms": 6260
   }
  ],
  "checks": [
@@ -47,20 +48,20 @@
   {
    "step": "1",
    "name": "the reply names the file",
-   "ok": false,
-   "observed": "no reply"
+   "ok": true,
+   "observed": "qa5-note.md"
   },
   {
    "step": "1",
    "name": "the file is in the bucket with the requested content",
-   "ok": false,
-   "observed": "null"
+   "ok": true,
+   "observed": "# QA5 note\nRef: ART-12181801"
   },
   {
    "step": "2",
    "name": "a file item with the file name is shown under the reply",
    "ok": false,
-   "observed": "file items: 0",
+   "observed": "file items: 0; dom: P[]<DIV[]<DIV[]<DIV[answer-text-item]<DIV[]<DIV[skill-test-last-response]",
    "defect": "D9"
   },
   {
@@ -80,7 +81,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "KNOWN",
  "id": "UJ-ARTIFACT-014",
  "slug": "chat-output",
  "n": 14,
@@ -91,27 +92,30 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-014-chat-output.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-21-1106-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-21T11:06Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-ARTIFACT-014-0.png",
+  "UJ-ARTIFACT-014-1-reply.png",
   "UJ-ARTIFACT-014-1.png",
   "UJ-ARTIFACT-014-2-chat.png",
   "UJ-ARTIFACT-014-2.png",
-  "UJ-ARTIFACT-014-3.png"
+  "UJ-ARTIFACT-014-3.png",
+  "UJ-ARTIFACT-014-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-0.png",
+  "UJ-ARTIFACT-014-1-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1-reply.png",
   "UJ-ARTIFACT-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-1.png",
   "UJ-ARTIFACT-014-2-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-2-chat.png",
   "UJ-ARTIFACT-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-2.png",
-  "UJ-ARTIFACT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-3.png"
+  "UJ-ARTIFACT-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-3.png",
+  "UJ-ARTIFACT-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-014-KNOWN.webm"
  }
 }
