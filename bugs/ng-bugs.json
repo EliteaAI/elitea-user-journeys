@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-21T09:51Z",
+ "synced_at": "2026-12-21T11:38Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2112,8 +2112,8 @@
    "created_at": "2026-12-16T15:24:03Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-009",
-    "UJ-MCP-010"
+    "UJ-MCP-002",
+    "UJ-MCP-003"
    ]
   },
   {
@@ -2258,9 +2258,9 @@
    "created_at": "2026-12-16T15:24:45Z",
    "closed_at": "2026-12-17T16:07:02Z",
    "journeys": [
-    "UJ-MCP-008",
-    "UJ-MCP-009",
-    "UJ-MCP-011"
+    "UJ-MCP-001",
+    "UJ-MCP-002",
+    "UJ-MCP-004"
    ]
   },
   {
@@ -2274,8 +2274,8 @@
    "created_at": "2026-12-16T15:24:49Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-009",
-    "UJ-MCP-013"
+    "UJ-MCP-002",
+    "UJ-MCP-006"
    ]
   },
   {
@@ -2289,7 +2289,7 @@
    "created_at": "2026-12-16T15:24:53Z",
    "closed_at": "2026-12-17T16:07:03Z",
    "journeys": [
-    "UJ-MCP-012"
+    "UJ-MCP-005"
    ]
   },
   {
@@ -2333,7 +2333,7 @@
    "journeys": [
     "UJ-MCP-001",
     "UJ-MCP-006",
-    "UJ-MCP-009"
+    "UJ-MCP-002"
    ]
   },
   {
@@ -2407,6 +2407,35 @@
    ]
   },
   {
+   "number": 4036,
+   "title": "[BUG] Orchestrator mode does not execute or display Agent run results when both an Agent and a Skill are attached to the chat",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4036",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-17T13:29:06Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-023",
+    "UJ-CHAT-024"
+   ]
+  },
+  {
+   "number": 4039,
+   "title": "[BUG] Missing \"X\" (close) icon next to selected Agent in new environment chat input, preventing switch from Agent to LLM/base model",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4039",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-17T13:40:19Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-006"
+   ]
+  },
+  {
    "number": 4048,
    "title": "[BUG] Chat: a new agent turn is refused with \"previous answer is still being written\" after a failed tool call",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4048",
@@ -2432,6 +2461,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-ARTIFACT-001"
+   ]
+  },
+  {
+   "number": 4059,
+   "title": "[BUG] \"Skills\" option missing from the \"+\" attachment menu when creating a new chat",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4059",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-17T18:44:14Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-023"
    ]
   },
   {
@@ -2521,6 +2564,35 @@
    ]
   },
   {
+   "number": 4079,
+   "title": "[BUG] Agent mention (#) suggestion dropdown fails to show matches for agent names containing spaces after the space character is typed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4079",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-18T10:24:03Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 4081,
+   "title": "[BUG] Mentioning an agent in chat when a toolkit is added to the conversation returns \"unsupported_agent_execution\" error",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4081",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "marara-h",
+   "created_at": "2026-12-18T10:48:12Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-002",
+    "UJ-CHAT-016"
+   ]
+  },
+  {
    "number": 4082,
    "title": "[BUG] Pipelines: the schedule card has no setting for what a scheduled run does at an approval step",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4082",
@@ -2545,7 +2617,136 @@
    "created_at": "2026-12-18T13:07:25Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-015"
+    "UJ-MCP-008"
+   ]
+  },
+  {
+   "number": 4087,
+   "title": "[BUG] Chat fails to read/extract content from attached PDF files during agent/LLM processing",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4087",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T14:17:30Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-005"
+   ]
+  },
+  {
+   "number": 4089,
+   "title": "[BUG] Orchestrator Toggle Automatically Re-Enables After Response When Manually Disabled",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4089",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T15:17:19Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-023",
+    "UJ-CHAT-024"
+   ]
+  },
+  {
+   "number": 4090,
+   "title": "[BUG] Explicit skill invocation blocked by \"max five skills per message\" limit when pinned skills already total five",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4090",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T16:31:01Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-023"
+   ]
+  },
+  {
+   "number": 4091,
+   "title": "[BUG] Explicit skill invocation via \"~skill_name\" / \"!skill_name\" syntax is not routed to the skill; LLM responds directly instead",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4091",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T16:31:52Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-023"
+   ]
+  },
+  {
+   "number": 4094,
+   "title": "[BUG] Invited user not reflected in Participants list during new chat creation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4094",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T17:34:18Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 4103,
+   "title": "[BUG] Thinking step displays \"Failed\" status with raw error instead of informational message when optional context/skill is not found",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4103",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-18T19:58:54Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009",
+    "UJ-CHAT-022"
+   ]
+  },
+  {
+   "number": 4104,
+   "title": "[BUG] Modules enabled in Settings → General page show as disabled/inactive in the Chat \"+Modules\" panel",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4104",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-18T20:06:37Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-009",
+    "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 4106,
+   "title": "[BUG] Agent chip/card not displayed in chat window after creation via Agents & Pipelines Builder",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4106",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-18T20:15:00Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 4107,
+   "title": "[BUG] Chat agent generates full agent definition instead of prompting to enable \"Agent & Pipeline Builder\" module toggle when disabled",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4107",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-18T20:58:06Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-CHAT-010"
    ]
   },
   {
@@ -3142,6 +3343,62 @@
    "closed_at": "",
    "journeys": [
     "UJ-GOVERNANCE-015"
+   ]
+  },
+  {
+   "number": 4236,
+   "title": "[BUG] MCPs: an existing MCP cannot be saved, Max Tool Description Length is empty and required",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4236",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P1",
+   "author": "bhargavipatel22",
+   "created_at": "2026-12-21T11:10:39Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-MCP-003"
+   ]
+  },
+  {
+   "number": 4237,
+   "title": "[BUG] Chat: chat templates (with the Skills participant tab) are missing in NG",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4237",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-21T11:22:22Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-019"
+   ]
+  },
+  {
+   "number": 4238,
+   "title": "[BUG] Indexes: the indexing summary does not name the files that were skipped, not indexed or failed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4238",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-21T11:31:29Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-006"
+   ]
+  },
+  {
+   "number": 4239,
+   "title": "[BUG] Indexes: a new index writes two History entries, an empty \"Created\" row and a \"Reindexed\" row for the first run",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4239",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-21T11:31:34Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-006"
    ]
   }
  ]

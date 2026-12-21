@@ -1,0 +1,100 @@
+{
+ "spec": "specs/skill/journeys/UJ-SKILL-019-chat-template.js",
+ "run": "12211218",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "1",
+   "title": "Open Settings > General and look for Chat templates",
+   "ok": false,
+   "at": "081841",
+   "loc": [
+    "generalMark",
+    "templatesTitle",
+    "addTemplate"
+   ],
+   "shot": "evidence/j19-1.png",
+   "ms": 8903
+  },
+  {
+   "n": "2",
+   "title": "Open a new chat and look for a template-applied participant",
+   "ok": false,
+   "at": "081850",
+   "loc": [
+    "newChatInput"
+   ],
+   "shot": "evidence/j19-2.png",
+   "ms": 8284
+  },
+  {
+   "n": "3",
+   "title": "Ask the API for the project chat templates",
+   "ok": false,
+   "at": "081858",
+   "shot": "evidence/j19-3.png",
+   "ms": 3435
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "control: the General page loaded (AI configurations section is visible)",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/settings/project-general"
+  },
+  {
+   "step": "1",
+   "name": "a \"Chat templates\" section is in Settings > General",
+   "ok": false,
+   "observed": "no such section",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "a \"+ Template\" button is offered",
+   "ok": false,
+   "observed": "no such button",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "control: the new chat composer is there",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/chat"
+  },
+  {
+   "step": "2",
+   "name": "the new chat mentions or applies a chat template",
+   "ok": false,
+   "observed": "no template text on the page",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "GET chat_templates status",
+   "ok": true,
+   "info": true,
+   "observed": 404
+  },
+  {
+   "step": "3",
+   "name": "the chat templates endpoint answers 200",
+   "ok": false,
+   "observed": "HTTP 404",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN"
+}
