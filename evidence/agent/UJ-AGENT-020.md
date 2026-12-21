@@ -84,7 +84,7 @@ Known defects: **D22** not reproduced · **D23** not reproduced · **D24** not r
 - ℹ PARITY: old app has no pipelines in the export (5008-8); the new file lists → ["qa5-ship-12211834.qa5-ship-pub-12211834.agent.md", "qa5-ship-pipe-12211834.pipeline.md", "qa5-ship-child-12211834.agent.md", "qa5-ship-child-12211834.agent-2.md"]
 - ✔ the file carries the editor notes NOTES-SHIP-20 (3758) `[D24]` → "notes: NOTES-SHIP-20 editor notes of the author"
 - ℹ CONTROL: export of the base version → {"name": "qa5-ship-12211834.agent.zip", "hasNotes": true, "line": "notes: NOTES-SHIP-20 editor notes of the author"}
-- ✘ no FAKE-SECRET-20 anywhere in the file (5008-8) → "          api_key: FAKE-SECRET-20"
+- ✘ no FAKE-SECRET-20 anywhere in the file (5008-8) → (withheld: security finding reported privately, see #4337)
 
 ![UJ-AGENT-020-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-020-6.png)
 

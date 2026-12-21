@@ -393,7 +393,7 @@
    "step": "6",
    "name": "no FAKE-SECRET-20 anywhere in the file (5008-8)",
    "ok": false,
-   "observed": "          api_key: FAKE-SECRET-20"
+   "observed": "(withheld: security finding reported privately, see elitea-ng/elitea-platform#4337)"
   },
   {
    "step": "7",
