@@ -96,5 +96,35 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN"
+ "verdict": "KNOWN",
+ "id": "UJ-SKILL-019",
+ "slug": "chat-template",
+ "n": 19,
+ "title": "Start chats from a template with a skill",
+ "priority": "3",
+ "area": "skill",
+ "old_status": "WORKS",
+ "report_verdict": "KNOWN (D1)",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-21",
+  "report": "reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-019.md",
+  "kind": "round",
+  "at": "2026-12-21T09:00Z"
+ },
+ "journey_doc": "journeys/skill/UJ-SKILL-019-chat-template.md",
+ "assets": [
+  "UJ-SKILL-019-1.png",
+  "UJ-SKILL-019-2.png",
+  "UJ-SKILL-019-3.png",
+  "UJ-SKILL-019-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-SKILL-019-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1.png",
+  "UJ-SKILL-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-2.png",
+  "UJ-SKILL-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-3.png",
+  "UJ-SKILL-019-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-KNOWN.webm"
+ },
+ "feature": "skills"
 }
