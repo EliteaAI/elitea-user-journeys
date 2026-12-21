@@ -1,6 +1,6 @@
 {
  "spec": "specs/index/journeys/UJ-INDEX-003-search-index.js",
- "run": "12101116",
+ "run": "12211230",
  "base": "https://demo.elitea.ai",
  "project": "17",
  "ok": true,
@@ -9,41 +9,41 @@
    "n": "0",
    "title": "Seed fixtures and build the index",
    "ok": true,
-   "at": "091703",
-   "shot": "evidence/j3-0.png",
-   "ms": 24379
+   "at": "103040",
+   "shot": "evidence/UJ-INDEX-003-0.png",
+   "ms": 26105
   },
   {
    "n": "1",
    "title": "Open index → Search",
    "ok": true,
-   "at": "091727",
-   "shot": "evidence/j3-1.png",
-   "ms": 5578
+   "at": "103107",
+   "shot": "evidence/UJ-INDEX-003-1.png",
+   "ms": 5661
   },
   {
    "n": "2",
    "title": "Pick Search Index, enter the query",
    "ok": true,
-   "at": "091733",
-   "shot": "evidence/j3-2.png",
-   "ms": 8796
+   "at": "103112",
+   "shot": "evidence/UJ-INDEX-003-2.png",
+   "ms": 8460
   },
   {
    "n": "3",
    "title": "Run the search",
    "ok": true,
-   "at": "091741",
-   "shot": "evidence/j3-3.png",
-   "ms": 71599
+   "at": "103121",
+   "shot": "evidence/UJ-INDEX-003-3.png",
+   "ms": 71441
   },
   {
    "n": "4",
    "title": "Control: marker of a never-indexed file",
    "ok": true,
-   "at": "091853",
-   "shot": "evidence/j3-4.png",
-   "ms": 18548
+   "at": "103232",
+   "shot": "evidence/UJ-INDEX-003-4.png",
+   "ms": 14214
   }
  ],
  "checks": [
@@ -87,7 +87,7 @@
    "step": "2",
    "name": "tool Search Index is selected",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12101116 Configuration Indexes Save Cancel INDEXES qa5-j3-12101116 10.12.2026 0 / 2 1 qa5-j3-12101116 Schedule Reindex Delete Run "
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211230 Configuration Indexes Save Discard INDEXES qa5-j3-12211230 21.12.2026 0 / 2 1 qa5-j3-12211230 Schedule Reindex Delete Run"
   },
   {
    "step": "2",
@@ -119,39 +119,39 @@
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.6838822960853577 }, { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12211230\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.6835834383964539 }, { \"metadata\": { \"bucket\": \"qa5-srch-12211230\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-"
   },
   {
    "step": "3",
    "name": "result contains Ref: IDX-1002",
    "ok": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12211230\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
   },
   {
    "step": "3",
    "name": "result names qa5-beta.md",
    "ok": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12211230\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
   },
   {
    "step": "4",
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.30059927701950073 } ] less than a minute ago"
+   "observed": "_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document about vector search.\", \"score\": 0.3006078004837036 } ] less than a minute ago"
   },
   {
    "step": "4",
    "name": "no hit for the file that was skipped (Ref: IDX-1003)",
    "ok": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12101116\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-srch-12211230\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"QA5 beta\", \"method_name\": \"markdown\", \"object_key\": \"qa5-beta.md\", \"source\": \"qa5-beta.md\", \"title\": \"qa5-beta.md\" }, \"page_content\": \"# QA5 beta\\nRef: IDX-1002\\nBeta document"
   }
  ],
  "defects": {},
  "fixtures": {
-  "QA5-idx-tk-12101116": {
+  "QA5-idx-tk-12211230": {
    "kind": "toolkit",
-   "id": "21",
+   "id": "65",
    "versions": []
   }
  },
@@ -169,18 +169,20 @@
  "area": "index",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-09",
-  "qa": "Sshchornyi",
-  "build": "not shown in the UI",
-  "report": "reports/index/2026-12-09-Sshchornyi.md",
-  "kind": "round",
-  "at": "2026-12-10T10:19Z"
- },
  "journey_doc": "journeys/index/UJ-INDEX-003-search-index.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "Sshchornyi",
+  "build": "?",
+  "report": "reports/index/2026-12-21-1310-Sshchornyi-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T13:10Z",
+  "reason": "regression"
+ },
  "assets": [
   "UJ-INDEX-003-0.png",
   "UJ-INDEX-003-1.png",
+  "UJ-INDEX-003-1.webm",
   "UJ-INDEX-003-2.png",
   "UJ-INDEX-003-3.png",
   "UJ-INDEX-003-4.png",
@@ -189,6 +191,7 @@
  "asset_urls": {
   "UJ-INDEX-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-0.png",
   "UJ-INDEX-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-1.png",
+  "UJ-INDEX-003-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-1.webm",
   "UJ-INDEX-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-2.png",
   "UJ-INDEX-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-3.png",
   "UJ-INDEX-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-003-4.png",

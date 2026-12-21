@@ -1,6 +1,6 @@
 {
  "spec": "specs/index/journeys/UJ-INDEX-008-scheduled-run.js",
- "run": "12161327",
+ "run": "12211245",
  "base": "https://demo.elitea.ai",
  "project": "17",
  "ok": false,
@@ -9,65 +9,65 @@
    "n": "0",
    "title": "Seed bucket, toolkit, index (first run completes); upload qa5-sched.txt; marker not searchable yet",
    "ok": true,
-   "at": "112711",
-   "shot": "evidence/j8-0.png",
-   "ms": 118269
+   "at": "104605",
+   "shot": "evidence/UJ-INDEX-008-0.png",
+   "ms": 120873
   },
   {
    "n": "1",
    "title": "Configuration sub-tab: Schedule switch and cog enabled; cog opens Schedule settings",
    "ok": true,
-   "at": "112909",
-   "shot": "evidence/j8-1.png",
-   "ms": 13034
+   "at": "104806",
+   "shot": "evidence/UJ-INDEX-008-1.png",
+   "ms": 13065
   },
   {
    "n": "2",
    "title": "Advanced cron = now + 3 min",
    "ok": true,
-   "at": "112922",
-   "shot": "evidence/j8-2.png",
-   "ms": 9652
+   "at": "104819",
+   "shot": "evidence/UJ-INDEX-008-2.png",
+   "ms": 9789
   },
   {
    "n": "3",
    "title": "Apply, then switch Schedule on: the schedule is saved and Active",
    "ok": true,
-   "at": "112932",
-   "shot": "evidence/j8-3.png",
-   "ms": 14232
+   "at": "104829",
+   "shot": "evidence/UJ-INDEX-008-3.png",
+   "ms": 14229
   },
   {
    "n": "4",
    "title": "Navigate away to Chat and wait past the target time",
    "ok": true,
-   "at": "112946",
-   "shot": "evidence/j8-4.png",
-   "ms": 259973
+   "at": "104843",
+   "shot": "evidence/UJ-INDEX-008-4.png",
+   "ms": 260037
   },
   {
    "n": "5",
    "title": "Back on the index: it has been reindexed by the schedule",
    "ok": false,
-   "at": "113406",
-   "shot": "evidence/j8-5.png",
-   "ms": 178821
+   "at": "105303",
+   "shot": "evidence/UJ-INDEX-008-5.png",
+   "ms": 180374
   },
   {
    "n": "6",
    "title": "Run History lists a run by the schedule",
    "ok": false,
-   "at": "113705",
-   "shot": "evidence/j8-6.png",
-   "ms": 6775
+   "at": "105604",
+   "shot": "evidence/UJ-INDEX-008-6.png",
+   "ms": 6807
   },
   {
    "n": "7",
    "title": "Search the marker: found in qa5-sched.txt",
    "ok": false,
-   "at": "113711",
-   "shot": "evidence/j8-7.png",
-   "ms": 102478
+   "at": "105610",
+   "shot": "evidence/UJ-INDEX-008-7.png",
+   "ms": 102410
   }
  ],
  "checks": [
@@ -98,13 +98,13 @@
    "name": "search before",
    "ok": true,
    "info": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12161327\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12211245\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
   },
   {
    "step": "0",
    "name": "marker not found before the schedule runs",
    "ok": true,
-   "observed": ": \"qa5-sch-12161327\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
+   "observed": ": \"qa5-sch-12211245\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
   },
   {
    "step": "1",
@@ -138,8 +138,8 @@
    "info": true,
    "observed": [
     "Europe/Kiev",
-    "32 13 * * *",
-    "Wed Dec 16 2026 13:32:24 GMT+0200 (Eastern European Standard Time)"
+    "51 12 * * *",
+    "Mon Dec 21 2026 12:51:21 GMT+0200 (Eastern European Standard Time)"
    ]
   },
   {
@@ -147,13 +147,13 @@
    "name": "typed cron",
    "ok": true,
    "info": true,
-   "observed": "32 13 * * *"
+   "observed": "51 12 * * *"
   },
   {
    "step": "2",
    "name": "Advanced cron field holds the chosen time",
    "ok": true,
-   "observed": "32 13 * * *"
+   "observed": "51 12 * * *"
   },
   {
    "step": "3",
@@ -167,13 +167,13 @@
    "name": "reopened modal",
    "ok": true,
    "info": true,
-   "observed": "Schedule settings Default Advanced Preset Custom Preset Minute Every Specific Range Every N Values 32 Values Hour Every Specific Range Every N Values 13 Values Day of month Every Specific Range Every N Month Every Specific Range Every N Day of week Every Specific Range Every N minute – hour – day (month) – month – day (week) At 13:32, every day minute – hour – day (month) – month – day (week) Cancel Apply"
+   "observed": "Schedule settings Default Advanced Preset Custom Preset Minute Every Specific Range Every N Values 51 Values Hour Every Specific Range Every N Values 12 Values Day of month Every Specific Range Every N Month Every Specific Range Every N Day of week Every Specific Range Every N minute – hour – day (month) – month – day (week) At 12:51, every day minute – hour – day (month) – month – day (week) Cancel Apply"
   },
   {
    "step": "3",
    "name": "reopened modal shows the saved time",
    "ok": true,
-   "observed": "Schedule settings Default Advanced Preset Custom Preset Minute Every Specific Range Every N Values 32 Values Hour Every Specific Range Every N Values 13 Values Day of month Every Specific Range Every N Month Every Specific Range Every N Day of week Every Specific Range Every N minute – hour – day (month) – month – day (week) At 13:32, every day minute – hour – day (month) – month – day (week) Cancel Apply"
+   "observed": "Schedule settings Default Advanced Preset Custom Preset Minute Every Specific Range Every N Values 51 Values Hour Every Specific Range Every N Values 12 Values Day of month Every Specific Range Every N Month Every Specific Range Every N Day of week Every Specific Range Every N minute – hour – day (month) – month – day (week) At 12:51, every day minute – hour – day (month) – month – day (week) Cancel Apply"
   },
   {
    "step": "3",
@@ -186,14 +186,14 @@
    "name": "waited until",
    "ok": true,
    "info": true,
-   "observed": "Wed Dec 16 2026 13:34:06 GMT+0200 (Eastern European Standard Time)"
+   "observed": "Mon Dec 21 2026 12:53:03 GMT+0200 (Eastern European Standard Time)"
   },
   {
    "step": "5",
    "name": "index page",
    "ok": true,
    "info": true,
-   "observed": "Toolkits & Indexes QA5-sch-tk-12161327 Configuration Indexes Save Cancel INDEXES qa5-sch-12161327 16.12.2026 0 / 1 qa5-sch-12161327 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] Query * Reranker 1 {} Reranking Config 1 {} Search Top Run GPT-5.6-Terra Assistant Welcome! Configure search parameters and start searching the index less than a minute ago"
+   "observed": "Toolkits & Indexes QA5-sch-tk-12211245 Configuration Indexes Save Discard INDEXES qa5-sch-12211245 21.12.2026 0 / 1 qa5-sch-12211245 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] Query * Reranker 1 {} Reranking Config 1 {} Search Top Run GPT-5.6-Terra Assistant Welcome! Configure search parameters and start searching the index less than a minute ago"
   },
   {
    "step": "5",
@@ -206,7 +206,7 @@
    "step": "5",
    "name": "schedule shows a successful last run",
    "ok": false,
-   "observed": "Toolkits & Indexes QA5-sch-tk-12161327 Configuration Indexes Save Cancel INDEXES qa5-sch-12161327 16.12.2026 0 / 1 qa5-sch-12161327 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] Query * Reranker 1 {} Reranking Config 1 {} Search Top Run GPT-5.6-Terra Assistant Welcome! Configure sear",
+   "observed": "Toolkits & Indexes QA5-sch-tk-12211245 Configuration Indexes Save Discard INDEXES qa5-sch-12211245 21.12.2026 0 / 1 qa5-sch-12211245 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] Query * Reranker 1 {} Reranking Config 1 {} Search Top Run GPT-5.6-Terra Assistant Welcome! Configure sea",
    "defect": "D8"
   },
   {
@@ -214,13 +214,13 @@
    "name": "history",
    "ok": true,
    "info": true,
-   "observed": "Toolkits & Indexes QA5-sch-tk-12161327 Configuration Indexes Save Cancel INDEXES qa5-sch-12161327 16.12.2026 0 / 1 qa5-sch-12161327 Schedule Reindex Delete Run Configuration History Event Date Reindexed 16-12-2026, 01:27 PM Created 16-12-2026, 01:27 PM ✅ 1 document indexed Assistant Successfully indexed { \"indexed\": 1, \"total\": 1 } 10 minutes ago"
+   "observed": "Toolkits & Indexes QA5-sch-tk-12211245 Configuration Indexes Save Discard INDEXES qa5-sch-12211245 21.12.2026 0 / 1 qa5-sch-12211245 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:46 PM Created 21-12-2026, 12:46 PM ✅ 1 document indexed Assistant Successfully indexed { \"indexed\": 1, \"total\": 1 } 10 minutes ago"
   },
   {
    "step": "6",
    "name": "history lists a second run (by the schedule) besides the first",
    "ok": false,
-   "observed": "Toolkits & Indexes QA5-sch-tk-12161327 Configuration Indexes Save Cancel INDEXES qa5-sch-12161327 16.12.2026 0 / 1 qa5-sch-12161327 Schedule Reindex Delete Run Configuration History Event Date Reindexed 16-12-2026, 01:27 PM Created 16-12-2026, 01:27 PM ✅ 1 document indexed Assistant Successfully indexed { \"indexed\": 1, \"total\": 1 } 10 minutes ago",
+   "observed": "Toolkits & Indexes QA5-sch-tk-12211245 Configuration Indexes Save Discard INDEXES qa5-sch-12211245 21.12.2026 0 / 1 qa5-sch-12211245 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:46 PM Created 21-12-2026, 12:46 PM ✅ 1 document indexed Assistant Successfully indexed { \"indexed\": 1, \"total\": 1 } 10 minutes ago",
    "defect": "D8"
   },
   {
@@ -228,13 +228,13 @@
    "name": "search after",
    "ok": true,
    "info": true,
-   "observed": " Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12161327\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
+   "observed": " Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12211245\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago"
   },
   {
    "step": "7",
    "name": "marker found, from qa5-sched.txt",
    "ok": false,
-   "observed": " Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12161327\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago",
+   "observed": " Tool result: [ { \"metadata\": { \"bucket\": \"qa5-sch-12211245\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-alpha.txt\", \"source\": \"qa5-alpha.txt\", \"title\": \"qa5-alpha.txt\" }, \"page_content\": \"QA5 alpha doc\\nRef: IDX-5000\\nAlpha plain text.\", \"score\": 0.23414751887321472 } ] 2 minutes ago",
    "defect": "D8"
   }
  ],
@@ -242,9 +242,9 @@
   "D8": "reproduced"
  },
  "fixtures": {
-  "QA5-sch-tk-12161327": {
+  "QA5-sch-tk-12211245": {
    "kind": "toolkit",
-   "id": "51",
+   "id": "70",
    "versions": []
   }
  },
@@ -262,15 +262,16 @@
  "area": "index",
  "old_status": "WORKS",
  "report_verdict": "FAIL (known D8)",
- "published": {
-  "date": "2026-12-09",
-  "qa": "Sshchornyi",
-  "build": "not shown in the UI",
-  "report": "reports/index/2026-12-09-Sshchornyi.md",
-  "kind": "round",
-  "at": "2026-12-16T14:13Z"
- },
  "journey_doc": "journeys/index/UJ-INDEX-008-scheduled-run.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "Sshchornyi",
+  "build": "?",
+  "report": "reports/index/2026-12-21-1310-Sshchornyi-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T13:10Z",
+  "reason": "regression"
+ },
  "assets": [
   "UJ-INDEX-008-0.png",
   "UJ-INDEX-008-1.png",

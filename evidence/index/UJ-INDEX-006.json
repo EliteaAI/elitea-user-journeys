@@ -1,6 +1,6 @@
 {
  "spec": "specs/index/journeys/UJ-INDEX-006-summary-history.js",
- "run": "12141109",
+ "run": "12211239",
  "base": "https://demo.elitea.ai",
  "project": "17",
  "ok": false,
@@ -9,33 +9,33 @@
    "n": "0",
    "title": "Seed fixtures and build the index",
    "ok": true,
-   "at": "091001",
-   "shot": "evidence/j6-0.png",
-   "ms": 19024
+   "at": "104003",
+   "shot": "evidence/UJ-INDEX-006-0.png",
+   "ms": 20132
   },
   {
    "n": "1",
    "title": "Open Run History: the runs are listed",
    "ok": false,
-   "at": "091020",
-   "shot": "evidence/j6-1.png",
-   "ms": 9578
+   "at": "104023",
+   "shot": "evidence/UJ-INDEX-006-1.png",
+   "ms": 9659
   },
   {
    "n": "2",
    "title": "Open latest entry: categorised summary, no raw JSON",
    "ok": false,
-   "at": "091029",
-   "shot": "evidence/j6-2.png",
-   "ms": 13894
+   "at": "104033",
+   "shot": "evidence/UJ-INDEX-006-2.png",
+   "ms": 14038
   },
   {
    "n": "3",
    "title": "Control: reindex adds a second entry",
    "ok": true,
-   "at": "091043",
-   "shot": "evidence/j6-3.png",
-   "ms": 19600
+   "at": "104047",
+   "shot": "evidence/UJ-INDEX-006-3.png",
+   "ms": 19909
   }
  ],
  "checks": [
@@ -61,26 +61,26 @@
    "name": "history text",
    "ok": true,
    "info": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": undefined } less than a minute ago"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a minute ago"
   },
   {
    "step": "1",
    "name": "History view lists the runs (Event + Date columns, a Created row)",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexe"
   },
   {
    "step": "1",
    "name": "first indexing run is labelled Indexed (not Reindexed)",
    "ok": false,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed",
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexe",
    "defect": "D6"
   },
   {
    "step": "1",
    "name": "history shows a duration or date column",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexe"
   },
   {
    "step": "2",
@@ -94,45 +94,45 @@
    "name": "detail text",
    "ok": true,
    "info": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": undefined } less than a minute ago"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a minute ago"
   },
   {
    "step": "2",
    "name": "summary names the skipped file qa5-broken.bin",
    "ok": false,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": un",
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a min",
    "defect": "D5"
   },
   {
    "step": "2",
    "name": "skip reason is human-readable (Unsupported format / not indexed)",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": un"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a min"
   },
   {
    "step": "2",
    "name": "indexed count is shown (2 files)",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": un"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a min"
   },
   {
    "step": "2",
    "name": "categorised text present (documents indexed / not indexed / Unsupported format)",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": un"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a min"
   },
   {
    "step": "2",
    "name": "no raw JSON and no \"undefined\" in the run message",
-   "ok": false,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": undefined } less than a minute ago",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a minute ago",
    "defect": "D6"
   },
   {
    "step": "2",
    "name": "manual run is not described as \"by schedule\"",
-   "ok": false,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully reindexed by schedule { \"reindexed\": 0, \"indexed\": undefined } less than a minute ago",
+   "ok": true,
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ 2 documents indexed ⚠️ 1 document not indexed Unsupported format (1) Assistant Successfully indexed { \"indexed\": 2, \"total\": 3 } less than a minute ago",
    "defect": "D6"
   },
   {
@@ -145,7 +145,7 @@
    "step": "3",
    "name": "new row labelled Reindexed",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-idx-tk-12141109 Configuration Indexes Save Cancel INDEXES qa5-j6-12141109 14.12.2026 0 / 2 1 qa5-j6-12141109 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 11:10 AM Reindexed 14-12-2026, 11:10 AM Created 14-12-2026, 11:10 AM ✅ Up to date — 2"
+   "observed": "Toolkits & Indexes QA5-idx-tk-12211239 Configuration Indexes Save Discard INDEXES qa5-j6-12211239 21.12.2026 0 / 2 1 qa5-j6-12211239 Schedule Reindex Delete Run Configuration History Event Date Reindexed 21-12-2026, 12:40 PM Reindexed 21-12-2026, 12:40 PM Created 21-12-2026, 12:40 PM ✅ Up to date — "
   }
  ],
  "defects": {
@@ -153,9 +153,9 @@
   "D5": "reproduced"
  },
  "fixtures": {
-  "QA5-idx-tk-12141109": {
+  "QA5-idx-tk-12211239": {
    "kind": "toolkit",
-   "id": "35",
+   "id": "68",
    "versions": []
   }
  },
@@ -173,15 +173,16 @@
  "area": "index",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL (known D5, D6)",
- "published": {
-  "date": "2026-12-09",
-  "qa": "Sshchornyi",
-  "build": "not shown in the UI",
-  "report": "reports/index/2026-12-09-Sshchornyi.md",
-  "kind": "round",
-  "at": "2026-12-14T10:40Z"
- },
  "journey_doc": "journeys/index/UJ-INDEX-006-summary-history.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "Sshchornyi",
+  "build": "?",
+  "report": "reports/index/2026-12-21-1310-Sshchornyi-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T13:10Z",
+  "reason": "regression"
+ },
  "assets": [
   "UJ-INDEX-006-0.png",
   "UJ-INDEX-006-1.png",

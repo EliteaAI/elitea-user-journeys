@@ -1,8 +1,8 @@
 # UJ-INDEX-007 — Chunk size follows the per-type config: latest run
 
-**Corresponds to Old app** · run `12161520` · published 2026-12-16 13:27 UTC · Sshchornyi · round · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12211241` · published 2026-12-21 13:10 UTC · Sshchornyi · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS** · priority 1
 
-Journey: [UJ-INDEX-007](../../journeys/index/UJ-INDEX-007-chunking-config.md) · spec: [UJ-INDEX-007-chunking-config.js](../../specs/index/journeys/UJ-INDEX-007-chunking-config.js) · report: [2026-12-09-Sshchornyi.md](../../reports/index/2026-12-09-Sshchornyi.md) · [history](../../history/index/UJ-INDEX-007.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
+Journey: [UJ-INDEX-007](../../journeys/index/UJ-INDEX-007-chunking-config.md) · spec: [UJ-INDEX-007-chunking-config.js](../../specs/index/journeys/UJ-INDEX-007-chunking-config.js) · report: [2026-12-21-1310-Sshchornyi-rerun.md](../../reports/index/2026-12-21-1310-Sshchornyi-rerun.md) · [history](../../history/index/UJ-INDEX-007.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 
 🎬 **Video of the whole run:** [UJ-INDEX-007-PASS.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-PASS.webm) (download; GitHub doesn't play release videos inline)
 
@@ -32,8 +32,8 @@ Known defects: **D7** not reproduced
 
 ## Step 3 ✔ Wait for completion: 3 files indexed
 
-- ℹ page → "Toolkits & Indexes QA5-chunk-tk-12161520 Configuration Indexes Save Cancel INDEXES qa5-chunk-12161520 16.12.2026 0 / 3 qa5-chunk-12161520 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 []
-- ✔ no Failed state → "Toolkits & Indexes QA5-chunk-tk-12161520 Configuration Indexes Save Cancel INDEXES qa5-chunk-12161520 16.12.2026 0 / 3 qa5-chunk-12161520 Schedule Reindex Delete Run Configuration History Tool Search "
+- ℹ page → "Toolkits & Indexes QA5-chunk-tk-12211241 Configuration Indexes Save Discard INDEXES qa5-chunk-12211241 21.12.2026 0 / 3 qa5-chunk-12211241 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [
+- ✔ no Failed state → "Toolkits & Indexes QA5-chunk-tk-12211241 Configuration Indexes Save Discard INDEXES qa5-chunk-12211241 21.12.2026 0 / 3 qa5-chunk-12211241 Schedule Reindex Delete Run Configuration History Tool Search"
 - ✔ 3 files indexed (docx, md, xlsx) `[D7]` → "counter=\"0 / 3\""
 
 ![UJ-INDEX-007-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-3.png)
@@ -48,8 +48,8 @@ Known defects: **D7** not reproduced
 
 ## Step 5 ✔ Search the marker words (Cut Off 0, Search Top 100)
 
-- ℹ chat → "t\": \"qa5-chunk-12161520\", \"chunk_id\": 64, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-chunk.docx\", \"source\": \"qa5-chunk.docx\", \"title\": \"qa5-chunk.docx\" }, \"page_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x3
-- ✔ docx marker found, from qa5-chunk.docx `[D7]` → "_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 1 mi
+- ℹ chat → "\": \"qa5-chunk-12211241\", \"chunk_id\": 64, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-chunk.docx\", \"source\": \"qa5-chunk.docx\", \"title\": \"qa5-chunk.docx\" }, \"page_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39
+- ✔ docx marker found, from qa5-chunk.docx `[D7]` → "content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 2 min
 
 ![UJ-INDEX-007-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-index/UJ-INDEX-007-5.png)
 
