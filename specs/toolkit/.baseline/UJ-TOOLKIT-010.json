@@ -1,5 +1,5 @@
 {
- "spec": "j10-pipeline-toolkit.js",
+ "spec": "UJ-TOOLKIT-010-pipeline-toolkit.js",
  "checks": [
   {
    "step": "0",
@@ -9,8 +9,8 @@
   },
   {
    "step": "1",
-   "name": "the toolkit card is in the pipeline\\'s TOOLS and stored on the version",
-   "cond": "(await vis(loc('card'))) && tools.includes(TK)",
+   "name": "the toolkit card is in the pipeline\\'s TOOLS (\"Used by Read_marker\") and stored on the version",
+   "cond": "new RegExp(TK + '.{0,40}Used by\\\\s*Read_marker').test(shown) && tools.includes(TK)",
    "defect": null
   },
   {
