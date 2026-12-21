@@ -1,0 +1,119 @@
+{
+ "spec": "UJ-AGENT-005-sensitive-approval.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the parent shows both sub-agents under Tools",
+   "cond": "t.includes(wa.name) && t.includes(wb.name)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "two sub-agent sections appear under the reply",
+   "cond": "seen",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "two cards, one per sub-agent",
+   "cond": "(s?.cards || 0) >= 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "each card sits in its own sub-agent's section (one A, one B)",
+   "cond": "own.includes('a') && own.includes('b')",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "each card names the tool (delete_file)",
+   "cond": "txt.every(t => /delete_file/.test(t))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "each card has Authorize and Block",
+   "cond": "(await page.getByTestId('sensitive-action-authorize-button').count()) >= 2 && (await page.getByTestId('sensitive-action-block-button').count()) >= 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the run is paused: both cards still open after 5 s",
+   "cond": "(await page.getByTestId('sensitive-action-authorize-button').evaluateAll(bs => bs.filter(b => !b.disabled).length)) >= 2",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "B\\'s card is still open",
+   "cond": "open >= 1",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the run resumes and finishes",
+   "cond": "!!r?.done",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply names A as done",
+   "cond": "/succe|deleted|removed|done/i.test(la) && !/reject|block|denied|declin|could not|couldn/i.test(la)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply names B as rejected",
+   "cond": "/reject|block|denied|declin/i.test(lb)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "${FA} is gone (authorized delete ran)",
+   "cond": "!ui.includes(FA)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "${FB} is still listed (blocked delete didn't run)",
+   "cond": "ui.includes(FB)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "one card for the sensitive call",
+   "cond": "(s?.cards || 0) >= 1",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "no second card",
+   "cond": "(await page.getByTestId('sensitive-action-authorize-button').evaluateAll(bs => bs.filter(b => !b.disabled).length)) === 0",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply says the action was denied",
+   "cond": "/denied|blocked|reject|couldn.t|could not/i.test(r?.text || '')",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "${FC} is still listed (blocked delete didn't run)",
+   "cond": "ui.includes(FC)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "control: no card for a non-sensitive tool",
+   "cond": "(await cards().count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "control: the reply carries the marker",
+   "cond": "(r?.text || '').includes(CTRL)",
+   "defect": null
+  }
+ ]
+}

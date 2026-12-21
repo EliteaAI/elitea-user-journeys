@@ -23,6 +23,12 @@ let porter, pipe, file, copy;
 
 const tools = () => page.getByTestId('agent-toolkits-section');
 const dlg = () => page.getByTestId('agents-import-dialog');
+// The Agents list's Import button moved into the shell side panel (list tab), collapsed by default: open it first.
+const panelToggle = () => page.getByTestId('shell-side-panel-toggle');
+const openPanel = async () => {
+  await panelToggle().waitFor({ timeout: 30000 });
+  if ((await panelToggle().getAttribute('aria-label')) === 'Show side panel') { await panelToggle().click(); await wait(1000); }
+};
 
 async function testChat(text, rx) {
   const box = page.getByTestId('agent-test-chat').getByTestId('chat-message-input').first();
@@ -60,7 +66,9 @@ await step(1, 'Export the agent → a file downloads with the agent and the pipe
 });
 
 await step(2, 'Agents → Import → choose the file → the dialog lists the agent and the pipeline', async () => {
-  await openApp('agents', page.getByTestId('agents-import-button'));
+  await openApp('agents', panelToggle());
+  await openPanel();
+  await page.getByTestId('agents-import-button').waitFor({ timeout: 20000 });
   await page.getByTestId('agents-import-input').setInputFiles(`${OUT}/${file}`);
   await dlg().waitFor({ timeout: 20000 });
   await wait(1500);
@@ -168,6 +176,7 @@ await step(8, 'Viewer project → Agents: no Import entry, or it is disabled', a
   await page.goto(`${BASE}/app/agents`, { timeout: 60000 });
   await poll(() => page.getByTestId('entity-card').first().isVisible().catch(() => false), Boolean, 40000, 1000);
   await wait(1500);
+  await openPanel();
   const imp = page.getByTestId('agents-import-button');
   const shown = await imp.isVisible().catch(() => false);
   const enabled = shown && await imp.isEnabled().catch(() => false);

@@ -1,0 +1,83 @@
+{
+ "spec": "UJ-AGENT-001-build-prove-version.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "create form shows Name and Description",
+   "cond": "await page.getByTestId('agent-description-input').isVisible()",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled on the empty form",
+   "cond": "await saveBtn().isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Save becomes enabled",
+   "cond": "await saveBtn().isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "agent page opens with the name in the header",
+   "cond": "title.includes(NAME)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "version selector shows the first version",
+   "cond": "v.length > 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "reply contains this run\\'s SCRIBE-1 marker",
+   "cond": "r.text.includes(`SCRIBE1-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "instructions now carry SCRIBE-2",
+   "cond": "t.includes(`SCRIBE2-${RUN}`) && !t.includes(`SCRIBE1-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Save becomes enabled",
+   "cond": "await saveBtn().isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "version selector shows v2-caps",
+   "cond": "v === 'v2-caps'",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "reply contains this run\\'s SCRIBE-2 marker",
+   "cond": "r.text.includes(`SCRIBE2-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "both versions are listed",
+   "cond": "labels.some(l => l.includes('v2-caps')) && labels.some(l => l.includes(first))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the first version carries the default marker",
+   "cond": "defText.includes(first) && !defText.includes('v2-caps')",
+   "defect": "D1"
+  },
+  {
+   "step": "9",
+   "name": "instructions show SCRIBE-1, not SCRIBE-2",
+   "cond": "t.includes(`SCRIBE1-${RUN}`) && !t.includes(`SCRIBE2-${RUN}`)",
+   "defect": null
+  }
+ ]
+}

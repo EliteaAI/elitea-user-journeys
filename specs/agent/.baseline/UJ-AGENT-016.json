@@ -1,0 +1,95 @@
+{
+ "spec": "UJ-AGENT-016-instructions-as-written.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "both toolkits were created (API)",
+   "cond": "!!tkOk?.id && !!tkBad?.id",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Instructions editor is shown",
+   "cond": "await ed.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "typing works at once (Edit mode)",
+   "cond": "t.includes('x')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a Preview/Edit toggle exists",
+   "cond": "(await pv.count()) > 0",
+   "defect": "D17"
+  },
+  {
+   "step": "2",
+   "name": "no mention list opens",
+   "cond": "!shown",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the agent was saved (URL has its id)",
+   "cond": "!!agentId",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "both toolkits are attached (cards in Tools)",
+   "cond": "cards.join('|').includes(tkOk.name) && cards.join('|').includes(tkBad.name)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the mention list opens",
+   "cond": "shown",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the valid toolkit is listed",
+   "cond": "txt.includes(tkOk.name)",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the misconfigured toolkit is NOT listed",
+   "cond": "shown && !txt.includes(tkBad.name)",
+   "defect": "D1"
+  },
+  {
+   "step": "5",
+   "name": "\"Save As Version\" is reachable",
+   "cond": "(await sv.count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "version v-16 is created and shown (agent has a toolkit attached)",
+   "cond": "!!made",
+   "defect": "D18"
+  },
+  {
+   "step": "5",
+   "name": "Discard restores the saved text",
+   "cond": "!back.includes('EXTRA-EDIT') && back.includes(MARK)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the first reply carries ${MARK} (a misconfigured toolkit must not break the chat)",
+   "cond": "r1.text.includes(MARK)",
+   "defect": "D20"
+  },
+  {
+   "step": "6",
+   "name": "the repeat does not contain the frontmatter keys",
+   "cond": "!/FM-SECRET-16|name:\\s*qa5-instr-meta|description:\\s*QA5 frontmatter/.test(rep)",
+   "defect": null
+  }
+ ]
+}

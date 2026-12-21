@@ -1,0 +1,131 @@
+{
+ "spec": "UJ-AGENT-003-evaluate-analytics.js",
+ "checks": [
+  {
+   "step": null,
+   "name": "\"Run evaluation\" is enabled with a dataset and a dimension chosen",
+   "cond": "await start.isEnabled()",
+   "defect": null
+  },
+  {
+   "step": null,
+   "name": "a new run row appears in Runs",
+   "cond": "!!id",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the dataset is listed with 3 cases",
+   "cond": "t.includes(ds.name) && /3 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the agent-only dimension is offered under \"Score against\"",
+   "cond": "await ad.count() > 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a run scored against an agent-only dimension starts",
+   "cond": "!/not in this project/.test(et) && (await runIds()).length > 0",
+   "defect": "D5"
+  },
+  {
+   "step": "2",
+   "name": "the new run shows a status and progress",
+   "cond": "/of 3 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the run finished",
+   "cond": "/^finished/m.test(t)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "3 of 3 cases done",
+   "cond": "/3 of 3 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the row shows a score of 100",
+   "cond": "/Score 100\\b/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the scorecard headline reads \"Overall 100 / 100\"",
+   "cond": "/Overall 100(\\.0+)? \\/ 100/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "3 per-case results, each 100 / 100",
+   "cond": "res.length === 3 && res.every(r => /100 \\/ 100/.test(r))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the Consumption card is shown",
+   "cond": "ct.includes('Consumption')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Consumption shows Agent and Judge rows (not a gap message)",
+   "cond": "await card().getByTestId('run-consumption-agent').count() > 0 && await card().getByTestId('run-consumption-judge').count() > 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the Efficiency card is shown with Latency p50 and p95",
+   "cond": "/Latency p50/.test(et) && /Latency p95/.test(et)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the total row has a token count above 0",
+   "cond": "n.length > 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the token count fits a 3-case run (< 100,000), not a project-wide sum",
+   "cond": "n.length > 0 && Math.max(...n) < 100000",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the control run finished 3 of 3",
+   "cond": "/^finished/m.test(t) && /3 of 3 case/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the control run scores below 100 (the judge reads the reply)",
+   "cond": "!/Score 100\\b/.test(t) && /Score \\d/.test(t)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "2 cases pass and 1 fails",
+   "cond": "passed === 2 && failed === 1",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "\"Compared with the previous run\" names run 1",
+   "cond": "cmpT.includes('Compared with the previous run') && cmpT.includes(`run ${run1}`)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the comparison shows a negative Overall score change",
+   "cond": "/Overall score[\\s\\S]*[-−]\\s?\\d/.test(cmpT)",
+   "defect": null
+  }
+ ]
+}

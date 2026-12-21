@@ -1,0 +1,113 @@
+{
+ "spec": "UJ-AGENT-012-safe-publish.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the skill attaches to QA5-safe (API)",
+   "cond": "att.status < 300",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the agent page lists the attached skill",
+   "cond": "shown > 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Publish is offered in the lifecycle menu",
+   "cond": "!!st",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Publish is enabled while the admin block is off",
+   "cond": "!!st && !st.disabled",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "validation status is FAIL",
+   "cond": "v.status === 'FAIL'",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "a finding names the skill",
+   "cond": "v.report.includes(skill.name)",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "a placeholder finding is shown",
+   "cond": "/placeholder|TODO/i.test(v.report)",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "an API-key finding is shown",
+   "cond": "/api key|secret|sk-|credential/i.test(v.report)",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "2",
+   "name": "no finding about a sub-pipeline (none seeded in the new app)",
+   "cond": "!/pipeline/i.test(v.report)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the wizard says the version cannot be published until validation passes",
+   "cond": "/cannot be published until validation passes/i.test(v.report)",
+   "defect": "D-VAL-SCAN"
+  },
+  {
+   "step": "3",
+   "name": "the skill fix is saved (fixture edit over the API)",
+   "cond": "up.status < 300",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "validation status is PASS or WARN after the fix",
+   "cond": "/^(PASS|WARN)$/.test(v.status)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no finding mentions the old TODO or key",
+   "cond": "!/TODO|sk-qa5/i.test(v.report)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the wizard no longer blocks Publish",
+   "cond": "!/cannot be published until validation passes/i.test(v.report)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "publish is blocked (FAIL or an error)",
+   "cond": "v.status === 'FAIL' || v.err !== ''",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the message is about the model settings",
+   "cond": "/model/i.test(text.replace(/Version name/g, ''))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Publish is disabled while Block Agent Publishing is on",
+   "cond": "!!st && st.disabled === true",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "a reason is shown for the disabled Publish item (tooltip)",
+   "cond": "tip.length > 0 && tip.some(t => t.trim())",
+   "defect": null
+  }
+ ]
+}
