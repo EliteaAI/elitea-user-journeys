@@ -70,6 +70,28 @@ Locator/route repairs made before this run (`references/repair-rules.md`). The c
 | UJ-AGENT-021 | 10 | `SECOND_PID constant` | `const SECOND_PID = '23';` | `const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)` | test user gets 403 on demo project 23; user authorized QA Team project 21; Settings > Project Context in 21 shows Create + Build with AI (edit allowed) |
 | UJ-AGENT-021 | 9 | `run() pipeline open` | `await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);` | `await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-with-pipeline-button'), 90000); await page.getByTestId('chat-with-pipeline-button').click(); await composer().waitFor({ timeout: 30000 });` | pipeline page opens on the Flow editor without a chat composer (same as UJ-AGENT-008 / UJ-PIPELINE-005); 'Chat' opens the run chat |
 
+## Findings of this re-run (not filed yet)
+
+| # | Journey · step | What happens | Evidence |
+|---|---|---|---|
+| N1 | UJ-AGENT-019 · 4, 5, 7 | The Python sandbox switch is not saved. The UI sends `internal_tools: ["planner","pyodide"]` and gets 201, but reading it back gives `["planner"]`. A direct API save drops `pyodide` too. This may be related to #3751, which is closed. | `UJ-AGENT-019-4.png`, `-7.png` |
+| N2 | UJ-AGENT-020 · 6 | The exported zip has the sub-pipeline's toolkit secret in plain text: `api_key: FAKE-SECRET-20` in `…pipeline.md`. It happened in both runs. | export zip of run 12211817 |
+| N3 | UJ-AGENT-018 · after 6, UJ-AGENT-020 · 8 | A fork attaches the sub-agent twice, as two separate child copies. The source has the sub-agent once, but has 2 versions. | API reads after the run |
+| N4 | UJ-AGENT-021 · 8 | There is no Project Context builder module in the chat's + → Tools menu, and the agent says it has no such tool. | `UJ-AGENT-021-8-module.png` |
+| N5 | UJ-AGENT-019 · 9 | Copy shows only a tooltip. There is no toast and no Copy markdown / Copy text pair. | `UJ-AGENT-019-9-copy-toast.png` |
+
+**Not verifiable:** project 21 is not a Viewer project for this user, who has publish, fork, import and create rights there. So these Viewer checks show nothing about Viewer behaviour, even when the harness marks them "reproduced" or "not reproduced": UJ-AGENT-004 steps 7 and 9 (D9), 006 D7, 007 D11, 011 D13/D14, and 021 step 10.
+
+**Weak passes:**
+- UJ-AGENT-016 step 6 and UJ-AGENT-019 step 11: the model refused instead of showing the behaviour.
+- UJ-AGENT-019 D1 "not reproduced": the sandbox was off at that step (N1).
+- UJ-AGENT-014 step 5: the sub-agent call was seen only inside the collapsed thoughts.
+
+**Env:**
+- Project 23 is replaced by QA Team (21) in UJ-AGENT-015, 018, 020 and 021.
+- "Block Agent Publishing" was off, so UJ-AGENT-012 step 5 was not tested, and UJ-AGENT-018 steps 3 and 4 ran this time.
+- UJ-AGENT-001 to 005 were also re-run by AksanaBakovets earlier today (PR #258). These rows supersede them at the user's request.
+
 ## Skill feedback
 
 | # | Skill / step | What happened | Cost | Type | Change → file | Status |
