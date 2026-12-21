@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-21T16:58Z",
+ "synced_at": "2026-12-21T19:09Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -3833,6 +3833,63 @@
    "closed_at": "",
    "journeys": [
     "UJ-AGENT-001"
+   ]
+  },
+  {
+   "number": 4333,
+   "title": "[BUG] Agents: the Python sandbox switch saves with 201, but is off again after a reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4333",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:08Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 4334,
+   "title": "[BUG] Agents: a fork of an agent with two versions gets its sub-agent twice",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4334",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:11Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-018",
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 4335,
+   "title": "[BUG] Chat: + → Tools does not offer the Project Context builder, although the deployment reports it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4335",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:14Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-021"
+   ]
+  },
+  {
+   "number": 4336,
+   "title": "[BUG] Agents: Copy on a test-chat reply shows no confirmation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4336",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:17Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-019"
    ]
   }
  ]
