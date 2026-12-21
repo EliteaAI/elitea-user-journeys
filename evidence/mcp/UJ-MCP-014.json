@@ -1,275 +1,535 @@
 {
- "spec": "specs/mcp/journeys/UJ-MCP-014-organise-remove-mcps.js",
- "run": "12161223",
+ "spec": "specs/mcp/journeys/UJ-MCP-014-edit-instructions-safe-patch.js",
+ "run": "12161248",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
  "steps": [
   {
    "n": "0",
-   "title": "Seed fixtures (API)",
+   "title": "Seed fixtures (API): parent agent with tag, variable and nested agent; sub agent; chat agent",
    "ok": true,
-   "at": "065337",
-   "shot": "evidence/j7-0.png",
-   "ms": 6632
+   "at": "071829",
+   "shot": "evidence/j14-0.png",
+   "ms": 12549
   },
   {
    "n": "1",
-   "title": "ELITEA-1946: open an MCP, three-dot menu, copy link, pin and see it first in the list",
-   "ok": false,
-   "at": "065343",
-   "shot": "evidence/j7-1.png",
-   "ms": 20276
+   "title": "3096: get_version_details returns instructions_sha256 = sha256(instructions) (API)",
+   "ok": true,
+   "at": "071841",
+   "shot": "evidence/j14-1.png",
+   "ms": 6595
   },
   {
    "n": "2",
-   "title": "ELITEA-1959: copy link and open it in a new tab",
+   "title": "3097: ask the agent in chat to edit its instructions (UI)",
    "ok": true,
-   "at": "065404",
-   "shot": "evidence/j7-2.png",
-   "ms": 15917
+   "at": "071848",
+   "loc": [
+    "save",
+    "builderSwitch",
+    "chatBox"
+   ],
+   "shot": "evidence/j14-2.png",
+   "ms": 34924
   },
   {
    "n": "3",
-   "title": "ELITEA-1947: delete an MCP from its page and confirm it is gone",
-   "ok": false,
-   "at": "065419",
-   "shot": "evidence/j7-3.png",
-   "ms": 34741
+   "title": "3098: a successful patch makes exactly one backup and updates the draft (API)",
+   "ok": true,
+   "at": "071923",
+   "shot": "evidence/j14-3.png",
+   "ms": 12383
   },
   {
    "n": "4",
-   "title": "Folders: create a folder",
-   "ok": false,
-   "at": "065454",
-   "shot": "evidence/j7-4.png",
-   "ms": 13640
+   "title": "3099: the response carries mcp_backup_version and the new hash (API)",
+   "ok": true,
+   "at": "071935",
+   "shot": "evidence/j14-4.png",
+   "ms": 4733
   },
   {
    "n": "5",
-   "title": "Folders: move an MCP into the folder",
-   "ok": false,
-   "at": "065508",
-   "shot": "evidence/j7-5.png",
-   "ms": 14206
+   "title": "3113: only the targeted phrase changed (API)",
+   "ok": true,
+   "at": "071940",
+   "shot": "evidence/j14-5.png",
+   "ms": 3347
   },
   {
    "n": "6",
-   "title": "Folders: remove the MCP from the folder",
+   "title": "3129: the nested agent link survives the edit (API)",
+   "ok": true,
+   "at": "071943",
+   "shot": "evidence/j14-6.png",
+   "ms": 3755
+  },
+  {
+   "n": "7",
+   "title": "3104: a stale hash is rejected, no side effects (API)",
    "ok": false,
-   "at": "065522",
-   "shot": "evidence/j7-6.png",
-   "ms": 12884
+   "at": "071947",
+   "shot": "evidence/j14-7.png",
+   "ms": 11524
+  },
+  {
+   "n": "8",
+   "title": "3105: old_text with 0 matches is rejected (API)",
+   "ok": false,
+   "at": "071959",
+   "shot": "evidence/j14-8.png",
+   "ms": 12017
+  },
+  {
+   "n": "9",
+   "title": "3106: old_text with 2 matches is rejected with the count (API)",
+   "ok": false,
+   "at": "072011",
+   "shot": "evidence/j14-9.png",
+   "ms": 11957
+  },
+  {
+   "n": "10",
+   "title": "3107: no old_text and no replace_all is rejected (API)",
+   "ok": false,
+   "at": "072022",
+   "shot": "evidence/j14-10.png",
+   "ms": 11960
+  },
+  {
+   "n": "11",
+   "title": "3108: replace_all with an empty or blank replacement is rejected (API)",
+   "ok": false,
+   "at": "072034",
+   "shot": "evidence/j14-11.png",
+   "ms": 21709
+  },
+  {
+   "n": "12",
+   "title": "3109: a no-op replacement is rejected (API)",
+   "ok": false,
+   "at": "072056",
+   "shot": "evidence/j14-12.png",
+   "ms": 11956
+  },
+  {
+   "n": "13",
+   "title": "3110: a published or embedded version blocks the patch (API)",
+   "ok": true,
+   "at": "072108",
+   "shot": "evidence/j14-13.png",
+   "ms": 1914
+  },
+  {
+   "n": "14",
+   "title": "3131: no mixed or broken state after any attempt (API)",
+   "ok": true,
+   "at": "072110",
+   "shot": "evidence/j14-14.png",
+   "ms": 7986
   }
  ],
  "checks": [
   {
-   "step": "1",
-   "name": "menu offers Copy link",
+   "step": "0",
+   "name": "fixture parent has a tag, a variable and the nested agent",
    "ok": true,
-   "observed": "Copy link"
+   "observed": "{\"tags\":[\"qa5-j14\"],\"vars\":[\"topic=widgets\"],\"nested\":[\"application:QA5-j14-sub-12161248\"]}"
+  },
+  {
+   "step": "0",
+   "name": "fixture has no backup yet",
+   "ok": true,
+   "observed": "629:base:draft"
   },
   {
    "step": "1",
-   "name": "menu items on NG (dev: Export (disabled), Fork (disabled), Copy link, Pin to top, Delete)",
+   "name": "the version read succeeds and has instructions_sha256",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"560\",\"author\":{\"email\":\"<user email>\",\"id\":\"41\",\"name\":\"Thota B"
+  },
+  {
+   "step": "1",
+   "name": "the hash is 64 hex characters",
+   "ok": true,
+   "observed": "2a69aef569cf0375bec280d8f85e41f35397020bde162f4ed46f8c4ad8576311"
+  },
+  {
+   "step": "1",
+   "name": "it equals sha256 of the instructions computed outside the product",
+   "ok": true,
+   "observed": "2a69aef569cf0375bec280d8f85e41f35397020bde162f4ed46f8c4ad8576311 vs 2a69aef569cf0375bec280d8f85e41f35397020bde162f4ed46f8c4ad8576311"
+  },
+  {
+   "step": "1",
+   "name": "empty-instructions variant (3096 step 4)",
    "ok": true,
    "info": true,
-   "observed": "Copy link"
-  },
-  {
-   "step": "1",
-   "name": "pin button becomes Unpin",
-   "ok": true,
-   "observed": "Unpin QA5-j7-keep-12161223"
-  },
-  {
-   "step": "1",
-   "name": "pin persists after reload",
-   "ok": true,
-   "observed": "Unpin visible"
-  },
-  {
-   "step": "1",
-   "name": "pinned MCP is first in the list",
-   "ok": false,
-   "observed": "QA5-J1-nourl-12161222 | QA5-j7-del-12161223 | QA5-j7-keep-12161223",
-   "defect": "#3957"
+   "observed": "NOT RUN: no empty-instructions fixture"
   },
   {
    "step": "2",
-   "name": "a copy confirmation is shown",
+   "name": "the chat turn is not refused with \"requires the current execution path\"",
    "ok": true,
-   "observed": "Copied!"
+   "observed": "Done. In agent 561 (version 630), the instructions now read \"Rule one: be very brief.\" and \"Rule two: be polite.\" No other fields were changed. A backup of the previous version was saved as version 63",
+   "defect": "regression-builder-chat-edit"
   },
   {
    "step": "2",
-   "name": "the copied link points at this MCP",
+   "name": "the editor shows the edited instructions \"Rule one: be very brief.\"",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/<project>/mcps/all/153"
-  },
-  {
-   "step": "2",
-   "name": "copied link on NG (dev adds ?viewMode=owner&name=<name>)",
-   "ok": true,
-   "info": true,
-   "observed": "https://demo.elitea.ai/app/<project>/mcps/all/153"
-  },
-  {
-   "step": "2",
-   "name": "the link opens the same MCP in a new tab",
-   "ok": true,
-   "observed": "https://demo.elitea.ai/app/mcps/all/153"
+   "observed": "Rule one: be very brief.\nRule two: be polite.",
+   "defect": "regression-builder-chat-edit"
   },
   {
    "step": "3",
-   "name": "confirmation dialog asks for the name",
+   "name": "the patch call succeeds",
    "ok": true,
-   "observed": "Delete confirmation / Are you sure you want to delete QA5-j7-del-12161223? Enter the name to complete the action. / Name / Cancel / Delete"
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"560\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_at\":\"2026-12-16T07:18:32.576986Z\",\"id\":\"629\",\"instructions\":\""
   },
   {
    "step": "3",
-   "name": "Delete is disabled until the name is typed",
+   "name": "exactly one new mcp-backup-<version>-<timestamp> version",
    "ok": true,
-   "observed": "disabled"
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
   },
   {
    "step": "3",
-   "name": "Delete is enabled after the name is typed",
+   "name": "the backup holds the pre-edit instructions",
    "ok": true,
-   "observed": "enabled"
+   "observed": "Rule one: be brief.\nRule two: be polite.\nUnique-token ALPHA-12161248 appears onc"
   },
   {
    "step": "3",
-   "name": "user is redirected to the MCP list",
-   "ok": false,
-   "observed": "https://demo.elitea.ai/app/mcps/all/154",
-   "defect": "#3958"
-  },
-  {
-   "step": "3",
-   "name": "a \"successfully deleted\" message is shown",
-   "ok": false,
-   "observed": "toast",
-   "defect": "#3958"
-  },
-  {
-   "step": "3",
-   "name": "deleted MCP is absent from the list after reload",
+   "name": "the backup keeps tag, variable and nested agent",
    "ok": true,
-   "observed": "QA5-J6-deepwiki-12161224 | QA5-J6-mslearn-12161224 | QA5-J6-context7-12161224"
+   "observed": "{\"tags\":[\"qa5-j14\"],\"vars\":[\"topic=widgets\"],\"nested\":[\"application:QA5-j14-sub-12161248\"]}"
+  },
+  {
+   "step": "3",
+   "name": "the draft has the replacement and both exist together",
+   "ok": true,
+   "observed": "Rule one: be brief.\nRule two: be polite.\nUnique-token BETA-12161248 appears once.\nRepeat phrase here. Repeat phrase here"
   },
   {
    "step": "4",
-   "name": "the folder appears in the Folders panel",
+   "name": "mcp_backup_version has the id and name of the real backup",
    "ok": true,
-   "observed": "QA5-j7-folder-12161223"
+   "observed": "{\"id\":632,\"name\":\"mcp-backup-629-20261216T071925742347Z\"}"
   },
   {
    "step": "4",
-   "name": "a \"folder created\" message is shown",
-   "ok": false,
-   "observed": "toast",
-   "defect": "#3958"
-  },
-  {
-   "step": "5",
-   "name": "move menu lists the folder",
+   "name": "instructions_sha256 equals sha256 of the new instructions",
    "ok": true,
-   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder"
+   "observed": "6964595f24262062d1043667d9fbbe4271191ea1df9b62836a4f771f132eaca0"
   },
   {
    "step": "5",
-   "name": "move menu offers Create Folder",
-   "ok": false,
-   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder",
-   "defect": "#3958"
-  },
-  {
-   "step": "5",
-   "name": "a \"moved\" message is shown",
-   "ok": false,
-   "observed": "toast",
-   "defect": "#3958"
-  },
-  {
-   "step": "5",
-   "name": "the folder view shows the MCP",
+   "name": "the new text equals the old text with just that phrase swapped",
    "ok": true,
-   "observed": "QA5-j7-keep-12161223"
-  },
-  {
-   "step": "5",
-   "name": "only that MCP is in the folder",
-   "ok": true,
-   "observed": "QA5-j7-keep-12161223"
+   "observed": "Rule one: be brief.\nRule two: be polite.\nUnique-token BETA-12161248 appears once.\nRepeat phrase here. Repeat phrase here"
   },
   {
    "step": "6",
-   "name": "menu offers Remove from folder",
+   "name": "the nested sub agent is still linked on the draft",
    "ok": true,
-   "observed": "QA5-j7-folder-12161223 | QA5-J7-folder | Remove from folder"
+   "observed": "{\"tags\":[\"qa5-j14\"],\"vars\":[\"topic=widgets\"],\"nested\":[\"application:QA5-j14-sub-12161248\"]}"
   },
   {
-   "step": "6",
-   "name": "a \"removed\" message is shown",
+   "step": "7",
+   "name": "stale hash: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"Instructions changed after they were read. Read the version again and retry.\"}"
+  },
+  {
+   "step": "7",
+   "name": "stale hash: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"Instructions changed after they were read. Read the version again and retry.\"}"
+  },
+  {
+   "step": "7",
+   "name": "stale hash: the message is the bare text, not a JSON object",
    "ok": false,
-   "observed": "toast",
-   "defect": "#3958"
+   "observed": "{\"error\":\"Instructions changed after they were read. Read the version again and retry.\"}",
+   "defect": "minor-error-text-json-wrapper"
   },
   {
-   "step": "6",
-   "name": "the folder is now empty",
+   "step": "7",
+   "name": "stale hash: instructions unchanged",
    "ok": true,
-   "observed": "empty folder"
+   "observed": "unchanged"
   },
   {
-   "step": "6",
-   "name": "the MCP is back in the main list",
+   "step": "7",
+   "name": "stale hash: no new backup",
    "ok": true,
-   "observed": "QA5-j7-keep-12161223"
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "8",
+   "name": "0 matches: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"old_text must match exactly once; found 0 matches.\"}"
+  },
+  {
+   "step": "8",
+   "name": "0 matches: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"old_text must match exactly once; found 0 matches.\"}"
+  },
+  {
+   "step": "8",
+   "name": "0 matches: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"old_text must match exactly once; found 0 matches.\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "8",
+   "name": "0 matches: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "8",
+   "name": "0 matches: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "9",
+   "name": "2 matches: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"old_text must match exactly once; found 2 matches.\"}"
+  },
+  {
+   "step": "9",
+   "name": "2 matches: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"old_text must match exactly once; found 2 matches.\"}"
+  },
+  {
+   "step": "9",
+   "name": "2 matches: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"old_text must match exactly once; found 2 matches.\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "9",
+   "name": "2 matches: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "9",
+   "name": "2 matches: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "10",
+   "name": "no old_text: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"old_text is required unless replace_all is true\"}"
+  },
+  {
+   "step": "10",
+   "name": "no old_text: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"old_text is required unless replace_all is true\"}"
+  },
+  {
+   "step": "10",
+   "name": "no old_text: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"old_text is required unless replace_all is true\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "10",
+   "name": "no old_text: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "10",
+   "name": "no old_text: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "11",
+   "name": "empty replacement: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}"
+  },
+  {
+   "step": "11",
+   "name": "empty replacement: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}"
+  },
+  {
+   "step": "11",
+   "name": "empty replacement: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "11",
+   "name": "empty replacement: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "11",
+   "name": "empty replacement: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "11",
+   "name": "blank replacement: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}"
+  },
+  {
+   "step": "11",
+   "name": "blank replacement: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}"
+  },
+  {
+   "step": "11",
+   "name": "blank replacement: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"Refusing to replace non-empty instructions with empty content.\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "11",
+   "name": "blank replacement: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "11",
+   "name": "blank replacement: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "12",
+   "name": "no-op: the call is refused (isError)",
+   "ok": true,
+   "observed": "{\"error\":\"The patch would not change the instructions.\"}"
+  },
+  {
+   "step": "12",
+   "name": "no-op: the message says why",
+   "ok": true,
+   "observed": "{\"error\":\"The patch would not change the instructions.\"}"
+  },
+  {
+   "step": "12",
+   "name": "no-op: the message is the bare text, not a JSON object",
+   "ok": false,
+   "observed": "{\"error\":\"The patch would not change the instructions.\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "12",
+   "name": "no-op: instructions unchanged",
+   "ok": true,
+   "observed": "unchanged"
+  },
+  {
+   "step": "12",
+   "name": "no-op: no new backup",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "13",
+   "name": "3110",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: no published/embedded version can be created (dev publish needs a user token); see work/J14/table.md"
+  },
+  {
+   "step": "14",
+   "name": "instructions are the single well-formed text from the one successful patch",
+   "ok": true,
+   "observed": "Rule one: be brief.\nRule two: be polite.\nUnique-token BETA-12161248 appears once"
+  },
+  {
+   "step": "14",
+   "name": "exactly one backup exists after 1 success and 7 rejected attempts",
+   "ok": true,
+   "observed": "632:mcp-backup-629-20261216T071925742347Z:draft"
+  },
+  {
+   "step": "14",
+   "name": "the hash read now equals sha256 of the stored text",
+   "ok": true,
+   "observed": "ok"
   }
  ],
  "defects": {
-  "#3957": "reproduced",
-  "#3958": "reproduced"
+  "regression-builder-chat-edit": "not reproduced",
+  "minor-error-text-json-wrapper": "reproduced"
  },
  "fixtures": {
-  "QA5-j7-keep-12161223": {
-   "kind": "mcp",
-   "id": "153",
-   "versions": []
+  "QA5-j14-sub-12161248": {
+   "kind": "agent",
+   "id": "559",
+   "versions": [
+    {
+     "name": "base",
+     "id": "628"
+    }
+   ]
   },
-  "QA5-j7-del-12161223": {
-   "kind": "mcp",
-   "id": "154",
-   "versions": []
+  "QA5-j14-parent-12161248": {
+   "kind": "agent",
+   "id": "560",
+   "versions": [
+    {
+     "name": "base",
+     "id": "629"
+    }
+   ]
+  },
+  "QA5-j14-chat-12161248": {
+   "kind": "agent",
+   "id": "561",
+   "versions": [
+    {
+     "name": "base",
+     "id": "630"
+    }
+   ]
   }
  },
  "watched": {},
- "server_errors": [
-  {
-   "at": "065353",
-   "status": 500,
-   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/153"
-  },
-  {
-   "at": "065412",
-   "status": 500,
-   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/153"
-  }
- ],
+ "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
  "verdict": "KNOWN",
  "id": "UJ-MCP-014",
- "slug": "organise-remove-mcps",
- "n": 7,
- "title": "Organise and remove MCPs: copy link, pin, delete, folders",
- "priority": "2",
+ "slug": "edit-instructions-safe-patch",
+ "n": 14,
+ "title": "Edit an agent's instructions from chat through the safe-patch tool",
+ "priority": "1",
  "area": "mcp",
- "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "old_status": "WORKS",
+ "report_verdict": "PASS",
  "published": {
   "date": "2026-12-15",
   "qa": "bhargavipatel22",
@@ -278,71 +538,47 @@
   "kind": "round",
   "at": "2026-12-16T16:43Z"
  },
- "journey_doc": "journeys/mcp/UJ-MCP-014-organise-remove-mcps.md",
+ "journey_doc": "journeys/mcp/UJ-MCP-014-edit-instructions-safe-patch.md",
  "assets": [
   "UJ-MCP-014-0.png",
-  "UJ-MCP-014-1-menu.png",
   "UJ-MCP-014-1.png",
-  "UJ-MCP-014-2-newtab.png",
+  "UJ-MCP-014-10.png",
+  "UJ-MCP-014-11.png",
+  "UJ-MCP-014-12.png",
+  "UJ-MCP-014-13.png",
+  "UJ-MCP-014-14-final.png",
+  "UJ-MCP-014-14.png",
+  "UJ-MCP-014-2-builder-on.png",
+  "UJ-MCP-014-2-reply.png",
   "UJ-MCP-014-2.png",
-  "UJ-MCP-014-3-dialog.png",
   "UJ-MCP-014-3.png",
   "UJ-MCP-014-4.png",
   "UJ-MCP-014-5.png",
   "UJ-MCP-014-6.png",
-  "UJ-MCP-014-KNOWN.webm",
-  "UJ-MCP-014-ng-1959-newtab.png",
-  "UJ-MCP-014-ng-after-delete.png",
-  "UJ-MCP-014-ng-copy.png",
-  "UJ-MCP-014-ng-del-dialog.png",
-  "UJ-MCP-014-ng-detail.png",
-  "UJ-MCP-014-ng-fc-created.png",
-  "UJ-MCP-014-ng-fc-dialog.png",
-  "UJ-MCP-014-ng-filter.png",
-  "UJ-MCP-014-ng-folder-open.png",
-  "UJ-MCP-014-ng-list.png",
-  "UJ-MCP-014-ng-menu.png",
-  "UJ-MCP-014-ng-move-menu.png",
-  "UJ-MCP-014-ng-moved.png",
-  "UJ-MCP-014-ng-newform.png",
-  "UJ-MCP-014-ng-pinned.png",
-  "UJ-MCP-014-ng-remove-menu.png",
-  "UJ-MCP-014-ng-removed.png",
-  "UJ-MCP-014-ng-ui-after-delete.png",
-  "UJ-MCP-014-ng-ui-form.png",
-  "UJ-MCP-014-ng-ui-saved.png"
+  "UJ-MCP-014-7.png",
+  "UJ-MCP-014-8.png",
+  "UJ-MCP-014-9.png",
+  "UJ-MCP-014-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-MCP-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-0.png",
-  "UJ-MCP-014-1-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-1-menu.png",
-  "UJ-MCP-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-1.png",
-  "UJ-MCP-014-2-newtab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-2-newtab.png",
-  "UJ-MCP-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-2.png",
-  "UJ-MCP-014-3-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-3-dialog.png",
-  "UJ-MCP-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-3.png",
-  "UJ-MCP-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-4.png",
-  "UJ-MCP-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-5.png",
-  "UJ-MCP-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-6.png",
-  "UJ-MCP-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-KNOWN.webm",
-  "UJ-MCP-014-ng-1959-newtab.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-1959-newtab.png",
-  "UJ-MCP-014-ng-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-after-delete.png",
-  "UJ-MCP-014-ng-copy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-copy.png",
-  "UJ-MCP-014-ng-del-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-del-dialog.png",
-  "UJ-MCP-014-ng-detail.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-detail.png",
-  "UJ-MCP-014-ng-fc-created.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-fc-created.png",
-  "UJ-MCP-014-ng-fc-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-fc-dialog.png",
-  "UJ-MCP-014-ng-filter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-filter.png",
-  "UJ-MCP-014-ng-folder-open.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-folder-open.png",
-  "UJ-MCP-014-ng-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-list.png",
-  "UJ-MCP-014-ng-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-menu.png",
-  "UJ-MCP-014-ng-move-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-move-menu.png",
-  "UJ-MCP-014-ng-moved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-moved.png",
-  "UJ-MCP-014-ng-newform.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-newform.png",
-  "UJ-MCP-014-ng-pinned.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-pinned.png",
-  "UJ-MCP-014-ng-remove-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-remove-menu.png",
-  "UJ-MCP-014-ng-removed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-removed.png",
-  "UJ-MCP-014-ng-ui-after-delete.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-after-delete.png",
-  "UJ-MCP-014-ng-ui-form.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-form.png",
-  "UJ-MCP-014-ng-ui-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-014-ng-ui-saved.png"
+  "UJ-MCP-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-0.png",
+  "UJ-MCP-014-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-1.png",
+  "UJ-MCP-014-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-10.png",
+  "UJ-MCP-014-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-11.png",
+  "UJ-MCP-014-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-12.png",
+  "UJ-MCP-014-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-13.png",
+  "UJ-MCP-014-14-final.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-14-final.png",
+  "UJ-MCP-014-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-14.png",
+  "UJ-MCP-014-2-builder-on.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-2-builder-on.png",
+  "UJ-MCP-014-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-2-reply.png",
+  "UJ-MCP-014-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-2.png",
+  "UJ-MCP-014-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-3.png",
+  "UJ-MCP-014-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-4.png",
+  "UJ-MCP-014-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-5.png",
+  "UJ-MCP-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-6.png",
+  "UJ-MCP-014-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-7.png",
+  "UJ-MCP-014-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-8.png",
+  "UJ-MCP-014-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-9.png",
+  "UJ-MCP-014-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-021-KNOWN.webm"
  }
 }

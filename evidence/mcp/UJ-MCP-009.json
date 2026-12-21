@@ -1,422 +1,281 @@
 {
- "spec": "specs/mcp/journeys/UJ-MCP-009-configure-remote-mcp-fully.js",
- "run": "12161351",
+ "spec": "specs/mcp/journeys/UJ-MCP-009-authorize-mcp-names-toolkit.js",
+ "run": "12161449",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
  "steps": [
   {
    "n": "0",
-   "title": "Fix fixture name",
+   "title": "Seed fixtures (API): 2 OAuth MCPs, agent with 1 MCP, agent with 2 MCPs, nested agent and orchestrator",
    "ok": true,
-   "at": "082130",
-   "shot": "evidence/j2-0.png",
-   "ms": 5026
+   "at": "091924",
+   "shot": "evidence/j9-0.png",
+   "ms": 12598
   },
   {
    "n": "1",
-   "title": "Open the Remote MCP form: defaults of caching, SSL, timeout, TTL, max length (1922, 3188)",
+   "title": "2744: agent with one unauthorized Remote MCP: Tools shows Log in; chat names the toolkit",
    "ok": false,
-   "at": "082135",
+   "at": "091936",
    "loc": [
-    "remoteCard",
-    "name",
-    "caching",
-    "ssl",
-    "timeout",
-    "ttl",
-    "maxLenText"
+    "testAgent",
+    "toolsLogin"
    ],
-   "shot": "evidence/j2-1.png",
-   "ms": 15224
+   "shot": "evidence/j9-1.png",
+   "ms": 32989
   },
   {
    "n": "2",
-   "title": "Fill every field and Save (1922)",
-   "ok": true,
-   "at": "082150",
+   "title": "2745: agent with 2 unauthorized MCPs: each message names its own toolkit",
+   "ok": false,
+   "at": "092009",
    "loc": [
-    "name",
-    "desc",
-    "url",
-    "cm",
-    "clientId",
-    "secretInput",
-    "scopes",
-    "timeout",
-    "ttl",
-    "ssl",
-    "maxLen",
-    "save"
+    "testAgent",
+    "toolsLogin"
    ],
-   "shot": "evidence/j2-2.png",
-   "ms": 20425
+   "shot": "evidence/j9-2.png",
+   "ms": 92348
   },
   {
    "n": "3",
-   "title": "Raw Json holds every configured value (1922 step 15)",
-   "ok": false,
-   "at": "082210",
-   "loc": [
-    "rawBtn",
-    "cm",
-    "formBtn"
-   ],
-   "shot": "evidence/j2-3.png",
-   "ms": 25117
+   "title": "2746: agent added in the Chat page: the card names the toolkit",
+   "ok": true,
+   "at": "092142",
+   "shot": "evidence/j9-3.png",
+   "ms": 28413
   },
   {
    "n": "4",
-   "title": "Raw Json edit shows in Form; Discard reverts both (1948)",
+   "title": "2747: nested agent called from the orchestrator on the Agent page: the card names the nested MCP",
    "ok": false,
-   "at": "082236",
+   "at": "092210",
    "loc": [
-    "rawBtn",
-    "cm",
-    "formBtn",
-    "name",
-    "discardNamed",
-    "discard",
-    "dlgDiscard"
+    "testAgent"
    ],
-   "shot": "evidence/j2-4.png",
-   "ms": 26226
+   "shot": "evidence/j9-4.png",
+   "ms": 37395
   },
   {
    "n": "5",
-   "title": "Timeout: tooltip, 60, Save, reload, Raw Json, restore 300 (1956)",
-   "ok": false,
-   "at": "082302",
-   "loc": [
-    "timeout",
-    "save",
-    "name",
-    "rawBtn",
-    "cm",
-    "formBtn"
-   ],
-   "shot": "evidence/j2-5.png",
-   "ms": 37248
-  },
-  {
-   "n": "6",
-   "title": "Cache TTL: tooltip, 600, Save, reload, Raw Json (1957)",
-   "ok": false,
-   "at": "082339",
-   "loc": [
-    "ttl",
-    "save",
-    "name",
-    "rawBtn",
-    "cm",
-    "formBtn"
-   ],
-   "shot": "evidence/j2-6.png",
-   "ms": 19979
-  },
-  {
-   "n": "7",
-   "title": "Max tool description length: field, tooltip, 300 saved and kept after reload (3188)",
-   "ok": false,
-   "at": "082359",
-   "loc": [
-    "maxLenText",
-    "maxLen"
-   ],
-   "shot": "evidence/j2-7.png",
-   "ms": 4866
-  },
-  {
-   "n": "8",
-   "title": "Negative max tool description length is rejected (3186)",
-   "ok": false,
-   "at": "082404",
-   "loc": [
-    "maxLen"
-   ],
-   "shot": "evidence/j2-8.png",
-   "ms": 4843
-  },
-  {
-   "n": "9",
-   "title": "Client Secret dropdown: New Private Secret opens Settings > Secrets in a new tab (0726)",
-   "ok": false,
-   "at": "082409",
-   "loc": [
-    "remoteCard",
-    "name",
-    "secretBtn"
-   ],
-   "shot": "evidence/j2-9.png",
-   "ms": 20904
+   "title": "2748: orchestrator added in the Chat page: the card names the nested MCP",
+   "ok": true,
+   "at": "092247",
+   "shot": "evidence/j9-5.png",
+   "ms": 30878
   }
  ],
  "checks": [
   {
    "step": "1",
-   "name": "Enable Caching is checked by default",
-   "ok": false,
-   "observed": "checked=false",
-   "defect": "#3951"
+   "name": "the MCP is listed in Tools",
+   "ok": true,
+   "observed": "QA5-J9-gh-one-12161449"
   },
   {
    "step": "1",
-   "name": "SSL / TLS verify is checked by default",
+   "name": "it has a Log in button (not authorised)",
    "ok": false,
-   "observed": "checked=false",
-   "defect": "#3951"
+   "observed": "Log in buttons=0",
+   "defect": "#3959"
   },
   {
    "step": "1",
-   "name": "Timeout defaults to 300",
-   "ok": false,
-   "observed": "timeout=\"\"",
-   "defect": "#3951"
+   "name": "a \"Toolkit Authorization Required\" card appears",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "1",
-   "name": "Cache TTL defaults to 300",
-   "ok": false,
-   "observed": "ttl=\"\"",
-   "defect": "#3951"
+   "name": "the card names the toolkit",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "1",
-   "name": "\"Maximum tool description length\" field exists on the form (3188)",
+   "name": "the card has Authorize and Skip",
+   "ok": true,
+   "observed": "\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+  },
+  {
+   "step": "1",
+   "name": "the card has an \"Authorization details\" panel",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+  },
+  {
+   "step": "1",
+   "name": "details show the toolkit server",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp"
+  },
+  {
+   "step": "1",
+   "name": "details show the authorization server",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp"
+  },
+  {
+   "step": "1",
+   "name": "details show the scopes",
    "ok": false,
-   "observed": "matches=0",
-   "defect": "#3952"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▾ Toolkit server: https://api.githubcopilot.com/mcp Resource metadata: https://api.githubcopilot.com/.well-known/oauth-protected-resource/mcp",
+   "defect": "#3949"
+  },
+  {
+   "step": "1",
+   "name": "Local MCP and Preconfigured MCP halves of 2744 (steps 6-7)",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: Local MCP client not set up yet"
   },
   {
    "step": "2",
-   "name": "SSL / TLS verify can be unchecked",
-   "ok": true,
-   "observed": "checked=false"
+   "name": "both MCPs are listed with Log in",
+   "ok": false,
+   "observed": "Log in buttons=0",
+   "defect": "#3959"
   },
   {
    "step": "2",
-   "name": "the MCP is created and its detail page opens",
-   "ok": true,
-   "observed": "/app/mcps/all/201"
+   "name": "the card names one of the agent's MCPs",
+   "ok": false,
+   "observed": "QA5-J9-agent-multi-12161449 Worked for <1s The model returned an incomplete or invalid response. Try again or select another model. Report repeated failures to an administrator. MODEL_RESPONSE_INVALID",
+   "defect": "#3960"
   },
   {
    "step": "2",
-   "name": "the detail page shows the name",
+   "name": "the card does not name an MCP the agent does not have",
    "ok": true,
-   "observed": "QA5-J2-full-12161351"
+   "observed": ""
   },
   {
-   "step": "3",
-   "name": "raw: name",
+   "step": "2",
+   "name": "2745 second/third MCP prompts (steps 6-9): a second prompt cannot be aimed at a named MCP here: both MCPs hit the same server; third is a Local MCP",
    "ok": true,
-   "observed": "QA5-J2-full-12161351"
+   "info": true,
+   "observed": "NOT RUN for the 3rd (Local MCP)"
   },
   {
    "step": "3",
-   "name": "raw: description",
-   "ok": false,
-   "observed": "undefined",
-   "defect": "#3951"
-  },
-  {
-   "step": "3",
-   "name": "raw: url",
+   "name": "chat shows the Authorization card",
    "ok": true,
-   "observed": "https://mcp.context7.com/mcp"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "3",
-   "name": "raw: timeout 600",
+   "name": "chat card names the toolkit",
    "ok": true,
-   "observed": "600"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "3",
-   "name": "raw: cache_ttl 120",
+   "name": "chat card is readable: has Authorize and Skip",
    "ok": true,
-   "observed": "120"
-  },
-  {
-   "step": "3",
-   "name": "raw: ssl_verify false",
-   "ok": false,
-   "observed": "true",
-   "defect": "#3951"
-  },
-  {
-   "step": "3",
-   "name": "raw: enable_caching true",
-   "ok": true,
-   "observed": "true"
-  },
-  {
-   "step": "3",
-   "name": "raw: headers X-Test",
-   "ok": true,
-   "observed": "{\"X-Test\":\"qa5\"}"
-  },
-  {
-   "step": "3",
-   "name": "raw: client_id and scopes",
-   "ok": true,
-   "observed": "test_client_id [\"read\",\"write\"]"
-  },
-  {
-   "step": "3",
-   "name": "raw: client secret is stored as a secret reference, not plain text",
-   "ok": false,
-   "observed": "undefined",
-   "defect": "#3951"
-  },
-  {
-   "step": "3",
-   "name": "raw: max_tool_description_length 300",
-   "ok": false,
-   "observed": "undefined",
-   "defect": "#3952"
+   "observed": "\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "4",
-   "name": "Form shows the name edited in Raw Json",
+   "name": "the nested agent is listed in Tools",
    "ok": true,
-   "observed": "QA5-J2-full-12161351-EDITED"
+   "observed": "QA5-J9-nested-12161449"
   },
   {
    "step": "4",
-   "name": "Raw Json keeps the unsaved edit",
-   "ok": true,
-   "observed": "raw"
-  },
-  {
-   "step": "4",
-   "name": "the unsaved-changes button is called \"Discard\" (dev)",
+   "name": "the nested agent is not refused for a missing delegation approval (dev shows the card at once)",
    "ok": false,
-   "observed": "Discard buttons=0",
-   "defect": "#3953"
+   "observed": "Delegation refused / DELEGATION_GRANT_MISSING",
+   "defect": "#3960"
   },
   {
    "step": "4",
-   "name": "after Discard Raw Json is back to the saved value",
-   "ok": false,
-   "observed": "raw",
-   "defect": "#3953"
-  },
-  {
-   "step": "4",
-   "name": "after Discard Form is back to the saved value",
+   "name": "the card appears for the nested agent's MCP",
    "ok": true,
-   "observed": "QA5-J2-full-12161351"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+  },
+  {
+   "step": "4",
+   "name": "the card names the nested agent's toolkit",
+   "ok": true,
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "5",
-   "name": "an info tooltip sits next to Timeout",
-   "ok": false,
-   "observed": "tooltip=null",
-   "defect": "#3951"
+   "name": "the nested agent is not refused for a missing delegation approval (dev shows the card at once)",
+   "ok": true,
+   "observed": "no refusal",
+   "defect": "#3960"
   },
   {
    "step": "5",
-   "name": "Timeout shows 60 after reload",
+   "name": "chat shows the Authorization card for the nested MCP",
    "ok": true,
-   "observed": "60"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   },
   {
    "step": "5",
-   "name": "Raw Json has timeout 60",
+   "name": "chat card names the nested agent's toolkit",
    "ok": true,
-   "observed": "60"
-  },
-  {
-   "step": "5",
-   "name": "Timeout restored to 300",
-   "ok": true,
-   "observed": "300"
-  },
-  {
-   "step": "6",
-   "name": "an info tooltip sits next to Cache TTL",
-   "ok": false,
-   "observed": "tooltip=null",
-   "defect": "#3951"
-  },
-  {
-   "step": "6",
-   "name": "Cache TTL shows 600 after reload",
-   "ok": true,
-   "observed": "600"
-  },
-  {
-   "step": "6",
-   "name": "Raw Json has cache_ttl 600",
-   "ok": true,
-   "observed": "600"
-  },
-  {
-   "step": "7",
-   "name": "the field exists in the configuration",
-   "ok": true,
-   "observed": "matches=1",
-   "defect": "#3952"
-  },
-  {
-   "step": "7",
-   "name": "300 is still shown after reload",
-   "ok": false,
-   "observed": "no field to fill",
-   "defect": "#3952"
-  },
-  {
-   "step": "8",
-   "name": "the field exists, so a negative value can be tried",
-   "ok": false,
-   "observed": "matches=0",
-   "defect": "#3952"
-  },
-  {
-   "step": "8",
-   "name": "Save is blocked with a message (Value must be at least 0)",
-   "ok": false,
-   "observed": "no field",
-   "defect": "#3952"
-  },
-  {
-   "step": "9",
-   "name": "dropdown has a \"New Private Secret\" option",
-   "ok": true,
-   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
-  },
-  {
-   "step": "9",
-   "name": "dropdown has a SAVED SECRETS section listing secrets",
-   "ok": true,
-   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
-  },
-  {
-   "step": "9",
-   "name": "dropdown has a CREATE section heading",
-   "ok": false,
-   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value",
-   "defect": "#3951"
-  },
-  {
-   "step": "9",
-   "name": "a new tab opens Settings > Secrets with ?createSecret=1",
-   "ok": true,
-   "observed": "https://demo.elitea.ai/app/settings/secrets?createSecret=1"
-  },
-  {
-   "step": "9",
-   "name": "the MCP form tab stays on the create form",
-   "ok": true,
-   "observed": "/app/mcps/create"
+   "observed": "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J9-gh-one-12161449\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
   }
  ],
  "defects": {
-  "#3951": "reproduced",
-  "#3952": "reproduced",
-  "#3953": "reproduced"
+  "#3959": "reproduced",
+  "#3949": "reproduced",
+  "#3960": "reproduced"
  },
- "fixtures": {},
+ "fixtures": {
+  "QA5-J9-gh-one-12161449": {
+   "kind": "mcp",
+   "id": "222",
+   "versions": []
+  },
+  "QA5-J9-gh-two-12161449": {
+   "kind": "mcp",
+   "id": "223",
+   "versions": []
+  },
+  "QA5-J9-agent-one-12161449": {
+   "kind": "agent",
+   "id": "579",
+   "versions": [
+    {
+     "name": "base",
+     "id": "646"
+    }
+   ]
+  },
+  "QA5-J9-agent-multi-12161449": {
+   "kind": "agent",
+   "id": "580",
+   "versions": [
+    {
+     "name": "base",
+     "id": "647"
+    }
+   ]
+  },
+  "QA5-J9-nested-12161449": {
+   "kind": "agent",
+   "id": "581",
+   "versions": [
+    {
+     "name": "base",
+     "id": "648"
+    }
+   ]
+  },
+  "QA5-J9-orch-12161449": {
+   "kind": "agent",
+   "id": "582",
+   "versions": [
+    {
+     "name": "base",
+     "id": "649"
+    }
+   ]
+  }
+ },
  "watched": {},
  "server_errors": [],
  "req_failed": [],
@@ -424,12 +283,12 @@
  "env_suspect": false,
  "verdict": "KNOWN",
  "id": "UJ-MCP-009",
- "slug": "configure-remote-mcp-fully",
- "n": 2,
- "title": "Configure a Remote MCP fully: authentication, secret, headers, TLS, caching, timeout, TTL, tool description length",
+ "slug": "authorize-mcp-names-toolkit",
+ "n": 9,
+ "title": "An agent asks me to authorize an MCP and names the right toolkit",
  "priority": "1",
  "area": "mcp",
- "old_status": "DIFFERS",
+ "old_status": "WORKS",
  "report_verdict": "PARTIAL",
  "published": {
   "date": "2026-12-15",
@@ -439,31 +298,49 @@
   "kind": "round",
   "at": "2026-12-16T16:43Z"
  },
- "journey_doc": "journeys/mcp/UJ-MCP-009-configure-remote-mcp-fully.md",
+ "journey_doc": "journeys/mcp/UJ-MCP-009-authorize-mcp-names-toolkit.md",
  "assets": [
   "UJ-MCP-009-0.png",
+  "UJ-MCP-009-1-card.png",
+  "UJ-MCP-009-1-details.png",
+  "UJ-MCP-009-1-tools.png",
   "UJ-MCP-009-1.png",
+  "UJ-MCP-009-2-card.png",
+  "UJ-MCP-009-2-tools.png",
   "UJ-MCP-009-2.png",
+  "UJ-MCP-009-3-card.png",
   "UJ-MCP-009-3.png",
+  "UJ-MCP-009-4-card.png",
   "UJ-MCP-009-4.png",
+  "UJ-MCP-009-5-card.png",
   "UJ-MCP-009-5.png",
-  "UJ-MCP-009-6.png",
-  "UJ-MCP-009-7.png",
-  "UJ-MCP-009-8.png",
-  "UJ-MCP-009-9.png",
+  "UJ-MCP-009-auth-ng-after-grant.png",
+  "UJ-MCP-009-auth-ng-after.png",
+  "UJ-MCP-009-auth-ng-card.png",
+  "UJ-MCP-009-auth-ng-retry.png",
+  "UJ-MCP-009-auth-ng-state.png",
   "UJ-MCP-009-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-MCP-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-0.png",
-  "UJ-MCP-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-1.png",
-  "UJ-MCP-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-2.png",
-  "UJ-MCP-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-3.png",
-  "UJ-MCP-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-4.png",
-  "UJ-MCP-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-5.png",
-  "UJ-MCP-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-6.png",
-  "UJ-MCP-009-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-7.png",
-  "UJ-MCP-009-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-8.png",
-  "UJ-MCP-009-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-9.png",
-  "UJ-MCP-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-KNOWN.webm"
+  "UJ-MCP-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-0.png",
+  "UJ-MCP-009-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-card.png",
+  "UJ-MCP-009-1-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-details.png",
+  "UJ-MCP-009-1-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1-tools.png",
+  "UJ-MCP-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-1.png",
+  "UJ-MCP-009-2-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2-card.png",
+  "UJ-MCP-009-2-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2-tools.png",
+  "UJ-MCP-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-2.png",
+  "UJ-MCP-009-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-3-card.png",
+  "UJ-MCP-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-3.png",
+  "UJ-MCP-009-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-4-card.png",
+  "UJ-MCP-009-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-4.png",
+  "UJ-MCP-009-5-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-5-card.png",
+  "UJ-MCP-009-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-5.png",
+  "UJ-MCP-009-auth-ng-after-grant.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-auth-ng-after-grant.png",
+  "UJ-MCP-009-auth-ng-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-auth-ng-after.png",
+  "UJ-MCP-009-auth-ng-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-auth-ng-card.png",
+  "UJ-MCP-009-auth-ng-retry.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-auth-ng-retry.png",
+  "UJ-MCP-009-auth-ng-state.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-auth-ng-state.png",
+  "UJ-MCP-009-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-016-KNOWN.webm"
  }
 }

@@ -1,284 +1,515 @@
 {
- "spec": "specs/mcp/journeys/UJ-MCP-015-use-mcp-in-agent-and-chat.js",
- "run": "12161509",
+ "spec": "specs/mcp/journeys/UJ-MCP-015-internal-mcp-update-version.js",
+ "run": "12161227",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
  "steps": [
   {
    "n": "0",
-   "title": "Seed fixtures (API): two MCPs with the same tools, agents QA5-J8-agent / -sub / -parent",
+   "title": "Seed fixtures (API): parent agent with toolkit, nested agent, variable and tags",
    "ok": true,
-   "at": "093909",
-   "shot": "evidence/j8-0.png",
-   "ms": 10285
+   "at": "065746",
+   "shot": "evidence/j15-0.png",
+   "ms": 9940
   },
   {
    "n": "1",
-   "title": "Agent editor → Tools: the MCP button opens the list of project MCPs (1950)",
+   "title": "3100: MCP update_version with llm_settings only makes a backup first (API)",
    "ok": true,
-   "at": "093919",
-   "shot": "evidence/j8-1.png",
-   "ms": 14360
+   "at": "065756",
+   "shot": "evidence/j15-1.png",
+   "ms": 10069
   },
   {
    "n": "2",
-   "title": "Pick the MCP: it shows in the Tools list and is still there after a reload (1950)",
+   "title": "3101: MCP update_version with instructions is rejected, nothing changes (API)",
    "ok": false,
-   "at": "093933",
-   "shot": "evidence/j8-2.png",
-   "ms": 19230
+   "at": "065806",
+   "shot": "evidence/j15-2.png",
+   "ms": 10435
   },
   {
    "n": "3",
-   "title": "Ask the agent to use the MCP: the tool is called, the call is marked in the reply (tool call in chat, tool reply marker)",
+   "title": "3102: a normal edit of the instructions in the Agent editor saves with no backup (UI + REST)",
    "ok": true,
-   "at": "093953",
-   "shot": "evidence/j8-3.png",
-   "ms": 30406
+   "at": "065816",
+   "loc": [
+    "editMode",
+    "instr",
+    "descr",
+    "save"
+   ],
+   "shot": "evidence/j15-3.png",
+   "ms": 23803
   },
   {
    "n": "4",
-   "title": "A second MCP with the same tool names on the same agent: chat still calls a tool and answers (same-name tools)",
+   "title": "3103: a client header claiming internal-MCP origin is ignored on REST (REST)",
    "ok": true,
-   "at": "094023",
-   "shot": "evidence/j8-4.png",
-   "ms": 41934
+   "at": "065840",
+   "shot": "evidence/j15-4.png",
+   "ms": 10887
   },
   {
    "n": "5",
-   "title": "Nested agent: attach QA5-J8-sub (which has the MCP) to the parent agent under Tools → Agent (1951)",
+   "title": "3111: a failed MCP edit leaves no orphan backup (API; DB not readable)",
    "ok": false,
-   "at": "094105",
-   "shot": "evidence/j8-5.png",
-   "ms": 30202
+   "at": "065851",
+   "shot": "evidence/j15-5.png",
+   "ms": 16626
   },
   {
    "n": "6",
-   "title": "Run the parent: it invokes the sub agent and the answer carries the MCP tool result (1951)",
-   "ok": true,
-   "at": "094135",
-   "shot": "evidence/j8-6.png",
-   "ms": 32691
+   "title": "3112: safe patch on a nonexistent version or application (API)",
+   "ok": false,
+   "at": "065908",
+   "shot": "evidence/j15-6.png",
+   "ms": 13759
   },
   {
    "n": "7",
-   "title": "Chat: + → MCPs → Create MCP → Remote MCP → Client Secret in Secret mode → CREATE shows the new-secret shortcut (0725)",
+   "title": "3117: malformed expected_instructions_sha256 is rejected before any change (API)",
    "ok": false,
-   "at": "094208",
-   "shot": "evidence/j8-7.png",
-   "ms": 36637
+   "at": "065921",
+   "shot": "evidence/j15-7.png",
+   "ms": 19116
   },
   {
    "n": "8",
-   "title": "Remove the MCP from the agent: confirm dialog, gone after reload (1950)",
+   "title": "3118: the backup keeps toolkit, nested agent, variable and tags (API)",
    "ok": true,
-   "at": "094244",
-   "shot": "evidence/j8-8.png",
-   "ms": 21671
+   "at": "065941",
+   "shot": "evidence/j15-8.png",
+   "ms": 7403
+  },
+  {
+   "n": "9",
+   "title": "3120: the backup status is draft (API)",
+   "ok": true,
+   "at": "065948",
+   "shot": "evidence/j15-9.png",
+   "ms": 5992
+  },
+  {
+   "n": "10",
+   "title": "3123: an update that omits tags keeps the tags (API)",
+   "ok": true,
+   "at": "065954",
+   "shot": "evidence/j15-10.png",
+   "ms": 7464
+  },
+  {
+   "n": "11",
+   "title": "3125: a non-empty tags list replaces the tag set (API)",
+   "ok": true,
+   "at": "070001",
+   "shot": "evidence/j15-11.png",
+   "ms": 6020
+  },
+  {
+   "n": "12",
+   "title": "3124: tags: [] clears the tags (API)",
+   "ok": true,
+   "at": "070007",
+   "shot": "evidence/j15-12.png",
+   "ms": 5989
+  },
+  {
+   "n": "13",
+   "title": "3127 (first half): one safe-patch edit makes exactly one backup and a new hash (API)",
+   "ok": true,
+   "at": "070013",
+   "shot": "evidence/j15-13.png",
+   "ms": 7225
+  },
+  {
+   "n": "14",
+   "title": "3119 and 3126: not run here",
+   "ok": true,
+   "at": "070021",
+   "shot": "evidence/j15-14.png",
+   "ms": 3751
   }
  ],
  "checks": [
   {
    "step": "0",
-   "name": "sub agent gets the MCP over the API",
+   "name": "fixture has a toolkit, a nested agent, a variable and two tags",
+   "ok": true,
+   "observed": "{\"tools\":[\"application:QA5-j15-sub-12161227\",\"artifact:QA5-j15-tk-12161227\"],\"vars\":[\"qa5var=v1\"],\"tags\":\"qa5-old,qa5-two\",\"status\":\"draft\",\"shared\":[null,null]}"
+  },
+  {
+   "step": "0",
+   "name": "fixture has no backup yet",
+   "ok": true,
+   "observed": "607:base:draft"
+  },
+  {
+   "step": "1",
+   "name": "call succeeds (no isError)",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_at\":\"2026-12-16T06:57:49.802962Z\",\"id\":\"607\",\"instructions\":\""
+  },
+  {
+   "step": "1",
+   "name": "response has mcp_backup_version",
+   "ok": true,
+   "observed": "{\"id\":609,\"name\":\"mcp-backup-607-20261216T065758747343Z\"}"
+  },
+  {
+   "step": "1",
+   "name": "exactly one new mcp-backup-* version",
+   "ok": true,
+   "observed": "609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "1",
+   "name": "llm_settings applied to the draft",
+   "ok": true,
+   "observed": "{\"max_tokens\":512,\"model_name\":\"global.anthropic.claude-haiku-5-5\",\"model_project_id\":1,\"temperature\":0.7}"
+  },
+  {
+   "step": "2",
+   "name": "rejected (isError) and the message names the safe patch tool",
+   "ok": true,
+   "observed": "{\"error\":\"Internal MCP instruction changes must use the safe instructions patch tool. Read the version again, then patch it using instructions_sha256.\"}"
+  },
+  {
+   "step": "2",
+   "name": "message is the bare text, as on the current platform (not a {\"error\": …} JSON object)",
+   "ok": false,
+   "observed": "{\"error\":\"Internal MCP instruction changes must use the safe instructions patch tool. Read the version again, then patch",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "2",
+   "name": "no new version",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "2",
+   "name": "instructions unchanged",
+   "ok": true,
+   "observed": "Line one\nRef: QA5-12161227\nLine three"
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled after typing",
+   "ok": true,
+   "observed": "Save"
+  },
+  {
+   "step": "3",
+   "name": "the saved instructions contain the typed text",
+   "ok": true,
+   "observed": "Line one\nRef: QA5-12161227\nLine three UI-12161227"
+  },
+  {
+   "step": "3",
+   "name": "no mcp-backup version was added by the UI save",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "3",
+   "name": "direct REST PUT with instructions answers 2xx, no 409",
+   "ok": true,
+   "observed": "201"
+  },
+  {
+   "step": "3",
+   "name": "and adds no backup",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "4",
+   "name": "X-Internal-MCP-Request: same result as without the header (2xx, no 409)",
+   "ok": true,
+   "observed": "201"
+  },
+  {
+   "step": "4",
+   "name": "X-Internal-MCP-Request: no backup created",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "4",
+   "name": "X-Elitea-Internal-Mcp: same result as without the header (2xx, no 409)",
+   "ok": true,
+   "observed": "201"
+  },
+  {
+   "step": "4",
+   "name": "X-Elitea-Internal-Mcp: no backup created",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft"
+  },
+  {
+   "step": "5",
+   "name": "invalid llm_settings (temperature 99) is rejected",
+   "ok": false,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_at\":\"2026-12-16T06:57:49.802962Z\",\"id\":\"607\",\"instructions\":\"",
+   "defect": "agents-temperature-not-validated"
+  },
+  {
+   "step": "5",
+   "name": "and leaves the version list unchanged (no orphan backup)",
+   "ok": false,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft",
+   "defect": "agents-temperature-not-validated"
+  },
+  {
+   "step": "5",
+   "name": "and leaves temperature at 0.5",
+   "ok": false,
+   "observed": "99",
+   "defect": "agents-temperature-not-validated"
+  },
+  {
+   "step": "5",
+   "name": "agent_type nope: rejected, no backup left",
+   "ok": true,
+   "observed": "{\"error\":\"agent_type \\\"nope\\\" is not supported; allowed values are openai, pipeline (omit agent_type for a plain agent)\""
+  },
+  {
+   "step": "5",
+   "name": "tags with null name: rejected, no backup left",
+   "ok": true,
+   "observed": "{\"error\":\"tags must contain objects with unique non-empty names and optional object data\"}"
+  },
+  {
+   "step": "5",
+   "name": "variables without name: rejected, no backup left",
+   "ok": true,
+   "observed": "{\"error\":\"variables must contain objects with unique non-empty names and string values\"}"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent version: rejected with \"not found\"",
+   "ok": true,
+   "observed": "{\"error\":\"Application version not found\"}"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent version: message is the bare text",
+   "ok": false,
+   "observed": "{\"error\":\"Application version not found\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent version: no data created",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent application: rejected with \"not found\"",
+   "ok": true,
+   "observed": "{\"error\":\"Application version not found\"}"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent application: message is the bare text",
+   "ok": false,
+   "observed": "{\"error\":\"Application version not found\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "6",
+   "name": "nonexistent application: no data created",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft"
+  },
+  {
+   "step": "7",
+   "name": "too short: rejected",
+   "ok": true,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}"
+  },
+  {
+   "step": "7",
+   "name": "too short: message is the bare validation text, as on the current platform",
+   "ok": false,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "7",
+   "name": "too short: no change",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft"
+  },
+  {
+   "step": "7",
+   "name": "too long: rejected",
+   "ok": true,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}"
+  },
+  {
+   "step": "7",
+   "name": "too long: message is the bare validation text, as on the current platform",
+   "ok": false,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "7",
+   "name": "too long: no change",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft"
+  },
+  {
+   "step": "7",
+   "name": "non-hex: rejected",
+   "ok": true,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}"
+  },
+  {
+   "step": "7",
+   "name": "non-hex: message is the bare validation text, as on the current platform",
+   "ok": false,
+   "observed": "{\"error\":\"expected_instructions_sha256 must be a 64-character hexadecimal string\"}",
+   "defect": "minor-error-text-json-wrapper"
+  },
+  {
+   "step": "7",
+   "name": "non-hex: no change",
+   "ok": true,
+   "observed": "607:base:draft 609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft"
+  },
+  {
+   "step": "8",
+   "name": "safe patch succeeds and returns the backup",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_at\":\"2026-12-16T06:57"
+  },
+  {
+   "step": "8",
+   "name": "backup has the same toolkit, nested agent, variable and tags as before the edit",
+   "ok": true,
+   "observed": "{\"tools\":[\"application:QA5-j15-sub-12161227\",\"artifact:QA5-j15-tk-12161227\"],\"vars\":[],\"tags\":\"qa5-old,qa5-two\",\"status\":\"draft\",\"shared\":[null,null]}"
+  },
+  {
+   "step": "8",
+   "name": "backup holds the pre-edit instructions",
+   "ok": true,
+   "observed": "Line one\nRef: QA5-12161227\nLine three\nSpoof-X-Elitea-Interna"
+  },
+  {
+   "step": "9",
+   "name": "source version is draft",
+   "ok": true,
+   "observed": "draft"
+  },
+  {
+   "step": "9",
+   "name": "backup status is draft",
+   "ok": true,
+   "observed": "draft"
+  },
+  {
+   "step": "10",
+   "name": "call succeeds and makes a backup",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_a"
+  },
+  {
+   "step": "10",
+   "name": "tags are not wiped",
+   "ok": true,
+   "observed": "qa5-old,qa5-two -> qa5-old,qa5-two"
+  },
+  {
+   "step": "11",
+   "name": "call succeeds",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_a"
+  },
+  {
+   "step": "11",
+   "name": "tags are exactly the new list",
+   "ok": true,
+   "observed": "new-tag-a,new-tag-b"
+  },
+  {
+   "step": "12",
+   "name": "call succeeds",
+   "ok": true,
+   "observed": "{\"agent_type\":\"openai\",\"application_id\":\"549\",\"author_id\":\"41\",\"conversation_starters\":[],\"created_a"
+  },
+  {
+   "step": "12",
+   "name": "tags are empty",
+   "ok": true,
+   "observed": ""
+  },
+  {
+   "step": "13",
+   "name": "exactly one backup was added",
+   "ok": true,
+   "observed": "609:mcp-backup-607-20261216T065758747343Z:draft 613:mcp-backup-607-20261216T065854396266Z:draft 615:mcp-backup-607-20261216T065943448008Z:draft 616:mcp-backup-607-20261216T065957231579Z:draft 617:mcp-backup-607-20261216T070003888548Z:draft 618:mcp-backup-607-20261216T070009906620Z:draft 619:mcp-backup-607-20261216T070016715409Z:draft"
+  },
+  {
+   "step": "13",
+   "name": "the response hash is the hash of the new instructions",
+   "ok": true,
+   "observed": "eae9a47c9b57b4ad"
+  },
+  {
+   "step": "13",
+   "name": "3127 second half",
    "ok": true,
    "info": true,
-   "observed": "HTTP 201"
+   "observed": "NOT RUN: the model reply cannot be cut off on demand; no Continue step was possible"
   },
   {
-   "step": "1",
-   "name": "Tools section shows the Toolkit, MCP, Agent and Pipeline buttons",
+   "step": "14",
+   "name": "3119",
    "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow a"
+   "info": true,
+   "observed": "NOT RUN: a shared-origin version needs a published agent; publish needs a user token on dev. A plain version backup has shared_id/shared_owner_id null."
   },
   {
-   "step": "1",
-   "name": "the MCP list opens with a search box, a Create new entry and the project MCPs",
+   "step": "14",
+   "name": "3126",
    "ok": true,
-   "observed": "Create new\nQA5-J10-oauth-12161438\n\nQA5 J10 fixture\n\nQA5-J10-oauth-12161446\n\nQA5 J10 fixture\n\nQA5-J12-ctx-12161436\n\nQA5 J12\n\nQA5-J12-ctx-12161454\n\nQA5 J12 fixtur"
+   "info": true,
+   "observed": "NOT RUN: needs a tool call truncated mid-emission, which cannot be forced."
   },
   {
-   "step": "2",
-   "name": "the picked MCP appears as a card under Tools",
+   "step": "14",
+   "name": "plain-source backup has shared_id and shared_owner_id null",
    "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
-  },
-  {
-   "step": "2",
-   "name": "after a reload the MCP is still attached",
-   "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
-  },
-  {
-   "step": "2",
-   "name": "the MCP card offers a \"Log in\" action (dev shows it on a not-yet-connected MCP)",
-   "ok": false,
-   "observed": "QA5-J8-ctx-12161509 | Show tools",
-   "defect": "#3959"
-  },
-  {
-   "step": "3",
-   "name": "the reply answers with a React library id",
-   "ok": true,
-   "observed": "React's Context7 library ID is /react/react (alternative: /reactjs/react.dev for the official docs site)."
-  },
-  {
-   "step": "3",
-   "name": "the reply shows a tool call marker naming the MCP and resolve-library-id",
-   "ok": true,
-   "observed": "[\"MCP call: QA5-J8-ctx-12161509 · resolve-library-id\"]"
-  },
-  {
-   "step": "4",
-   "name": "both MCPs are attached",
-   "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx-12161509\nShow tools\nQA5-J8-ctx2-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
-  },
-  {
-   "step": "4",
-   "name": "with two MCPs exposing the same tool names the chat answers, no error",
-   "ok": true,
-   "observed": "The Context7-compatible library ID for Vue is /vuejs/vue."
-  },
-  {
-   "step": "4",
-   "name": "a tool call marker from one of the two MCPs is shown",
-   "ok": true,
-   "observed": "[\"MCP call: QA5-J8-ctx-12161509 · QA5-J8-ctx-12161509__resolve-library-id\"]"
-  },
-  {
-   "step": "5",
-   "name": "the sub agent is added at once, with no extra approval step (dev)",
-   "ok": false,
-   "observed": "NG shows \"What <agent> will be able to use\" with Approve and attach",
-   "defect": "minor-subagent-approve-step"
-  },
-  {
-   "step": "5",
-   "name": "the sub agent appears under Tools",
-   "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-sub-12161509\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
-  },
-  {
-   "step": "5",
-   "name": "the sub agent card shows a version selector (base), as on dev",
-   "ok": false,
-   "observed": "TOOLS | Toolkit | MCP | Agent | Pipeline | QA5-J8-sub-12161509 | Delegation approved | Review delegation | INTERNAL TOOLS | Attachments | Image creation | Data Analysis | Agent & Pipeline Builder | Sh",
-   "defect": "minor-subagent-no-version-selector"
-  },
-  {
-   "step": "5",
-   "name": "after a reload the sub agent is still attached",
-   "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-sub-12161509\nDelegation approved\nReview delegation\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
-  },
-  {
-   "step": "6",
-   "name": "the parent answer contains the React library id from the MCP",
-   "ok": true,
-   "observed": "The Context7 library ID for React is /react/react."
-  },
-  {
-   "step": "6",
-   "name": "the reply shows the sub agent being called (dev: a call line naming it; NG: \"Called saved <agent>\")",
-   "ok": true,
-   "observed": "[] | Elitea Goal: Ask sub agent QA5-J8-sub-12161509 to use Context7 resolve-library-id for React and report the library ID in one line. · Done when: 2 checks Worked "
-  },
-  {
-   "step": "7",
-   "name": "the MCPs submenu has a Create MCP entry",
-   "ok": true,
-   "observed": "submenu"
-  },
-  {
-   "step": "7",
-   "name": "the Remote MCP form opens inside the chat page with a Client Secret field",
-   "ok": true,
-   "observed": "TTL\nClient ID\nClient Secret\nSecret\nPassword\nEnable Caching\nHEADERS\n1\n{}\nScopes\n\nEnter scopes separated by commas or spaces\n\nVerify TLS Certificates\nTimeout\nURL\n *\nTOOLS 0/0\nNo tools to display for now. To get tools from MCP press button \"Load Tools\"\nLoad Tools\nAdd files, agents, toolkits and more..."
-  },
-  {
-   "step": "7",
-   "name": "the dropdown has a CREATE section whose entry is labelled \"New Private Secret\" (private project)",
-   "ok": false,
-   "observed": "Create new secret | Saved secrets | git_secret | secrets_header_value",
-   "defect": "minor-secret-dropdown-labels"
-  },
-  {
-   "step": "7",
-   "name": "the dropdown has a SAVED SECRETS section listing the project secrets",
-   "ok": true,
-   "observed": "Create new secret | Saved secrets | git_secret | secrets_header_value"
-  },
-  {
-   "step": "7",
-   "name": "Settings → Secrets opens in a new tab with ?createSecret=1",
-   "ok": true,
-   "observed": "https://demo.elitea.ai/app/settings/secrets?createSecret=1"
-  },
-  {
-   "step": "7",
-   "name": "the chat tab stays on the chat page",
-   "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat"
-  },
-  {
-   "step": "8",
-   "name": "a \"Remove MCP?\" confirm names the MCP",
-   "ok": true,
-   "observed": "Remove toolkit?\nAre you sure to remove the QA5-J8-ctx-12161509 toolkit?\nCancel\nRemove"
-  },
-  {
-   "step": "8",
-   "name": "after reload one MCP is left (the removed one is gone)",
-   "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nQA5-J8-ctx2-12161509\nShow tools\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
+   "observed": "[null,null]"
   }
  ],
  "defects": {
-  "#3959": "reproduced",
-  "minor-subagent-approve-step": "reproduced",
-  "minor-subagent-no-version-selector": "reproduced",
-  "minor-secret-dropdown-labels": "reproduced"
+  "minor-error-text-json-wrapper": "reproduced",
+  "agents-temperature-not-validated": "reproduced"
  },
  "fixtures": {
-  "QA5-J8-ctx-12161509": {
-   "kind": "mcp",
-   "id": "234",
-   "versions": []
-  },
-  "QA5-J8-ctx2-12161509": {
-   "kind": "mcp",
-   "id": "235",
-   "versions": []
-  },
-  "QA5-J8-agent-12161509": {
+  "QA5-j15-sub-12161227": {
    "kind": "agent",
-   "id": "592",
+   "id": "548",
    "versions": [
     {
      "name": "base",
-     "id": "659"
+     "id": "606"
     }
    ]
   },
-  "QA5-J8-sub-12161509": {
+  "QA5-j15-parent-12161227": {
    "kind": "agent",
-   "id": "593",
+   "id": "549",
    "versions": [
     {
      "name": "base",
-     "id": "660"
-    }
-   ]
-  },
-  "QA5-J8-parent-12161509": {
-   "kind": "agent",
-   "id": "594",
-   "versions": [
-    {
-     "name": "base",
-     "id": "661"
+     "id": "607"
     }
    ]
   }
@@ -290,10 +521,10 @@
  "env_suspect": false,
  "verdict": "KNOWN",
  "id": "UJ-MCP-015",
- "slug": "use-mcp-in-agent-and-chat",
- "n": 8,
- "title": "Use an MCP in an agent and in chat",
- "priority": "1",
+ "slug": "internal-mcp-update-version",
+ "n": 15,
+ "title": "Update an agent version through the internal MCP with its guarantees: backup, refusal of instruction edits, tags",
+ "priority": "2",
  "area": "mcp",
  "old_status": "DIFFERS",
  "report_verdict": "PARTIAL",
@@ -305,43 +536,45 @@
   "kind": "round",
   "at": "2026-12-16T16:43Z"
  },
- "journey_doc": "journeys/mcp/UJ-MCP-015-use-mcp-in-agent-and-chat.md",
+ "journey_doc": "journeys/mcp/UJ-MCP-015-internal-mcp-update-version.md",
  "assets": [
   "UJ-MCP-015-0.png",
   "UJ-MCP-015-1.png",
+  "UJ-MCP-015-10.png",
+  "UJ-MCP-015-11.png",
+  "UJ-MCP-015-12.png",
+  "UJ-MCP-015-13.png",
+  "UJ-MCP-015-14.png",
   "UJ-MCP-015-2.png",
+  "UJ-MCP-015-3-error.png",
+  "UJ-MCP-015-3-typed.png",
   "UJ-MCP-015-3.png",
   "UJ-MCP-015-4.png",
   "UJ-MCP-015-5.png",
   "UJ-MCP-015-6.png",
   "UJ-MCP-015-7.png",
   "UJ-MCP-015-8.png",
-  "UJ-MCP-015-approve-dialog.png",
-  "UJ-MCP-015-chat-toolcall.png",
-  "UJ-MCP-015-KNOWN.webm",
-  "UJ-MCP-015-mcp-menu.png",
-  "UJ-MCP-015-nested-run.png",
-  "UJ-MCP-015-remove-confirm.png",
-  "UJ-MCP-015-same-name.png",
-  "UJ-MCP-015-secret-dropdown.png"
+  "UJ-MCP-015-9.png",
+  "UJ-MCP-015-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-MCP-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-0.png",
-  "UJ-MCP-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-1.png",
-  "UJ-MCP-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-2.png",
-  "UJ-MCP-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-3.png",
-  "UJ-MCP-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-4.png",
-  "UJ-MCP-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-5.png",
-  "UJ-MCP-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-6.png",
-  "UJ-MCP-015-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-7.png",
-  "UJ-MCP-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-8.png",
-  "UJ-MCP-015-approve-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-approve-dialog.png",
-  "UJ-MCP-015-chat-toolcall.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-chat-toolcall.png",
-  "UJ-MCP-015-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-KNOWN.webm",
-  "UJ-MCP-015-mcp-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-mcp-menu.png",
-  "UJ-MCP-015-nested-run.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-nested-run.png",
-  "UJ-MCP-015-remove-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-remove-confirm.png",
-  "UJ-MCP-015-same-name.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-same-name.png",
-  "UJ-MCP-015-secret-dropdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-015-secret-dropdown.png"
+  "UJ-MCP-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-0.png",
+  "UJ-MCP-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-1.png",
+  "UJ-MCP-015-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-10.png",
+  "UJ-MCP-015-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-11.png",
+  "UJ-MCP-015-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-12.png",
+  "UJ-MCP-015-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-13.png",
+  "UJ-MCP-015-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-14.png",
+  "UJ-MCP-015-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-2.png",
+  "UJ-MCP-015-3-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-3-error.png",
+  "UJ-MCP-015-3-typed.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-3-typed.png",
+  "UJ-MCP-015-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-3.png",
+  "UJ-MCP-015-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-4.png",
+  "UJ-MCP-015-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-5.png",
+  "UJ-MCP-015-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-6.png",
+  "UJ-MCP-015-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-7.png",
+  "UJ-MCP-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-8.png",
+  "UJ-MCP-015-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-9.png",
+  "UJ-MCP-015-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-022-KNOWN.webm"
  }
 }

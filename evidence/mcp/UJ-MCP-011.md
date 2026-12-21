@@ -1,65 +1,56 @@
-# UJ-MCP-011 — Connect to the server and discover its tools: latest run
+# UJ-MCP-011 — Log out of an MCP from chat or agent chat without breaking other toolkits or the conversation: latest run
 
-**KNOWN** · run `12161358` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12161717` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
-Journey: [UJ-MCP-011](../../journeys/mcp/UJ-MCP-011-connect-discover-tools.md) · spec: [UJ-MCP-011-connect-discover-tools.js](../../specs/mcp/journeys/UJ-MCP-011-connect-discover-tools.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-011.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
+Journey: [UJ-MCP-011](../../journeys/mcp/UJ-MCP-011-mcp-logout-chat-agent.md) · spec: [UJ-MCP-011-mcp-logout-chat-agent.js](../../specs/mcp/journeys/UJ-MCP-011-mcp-logout-chat-agent.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-011.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
 
-🎬 **Video of the whole run:** [UJ-MCP-011-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-MCP-011-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **#3952** reproduced · **#3953** reproduced · **#3954** reproduced
+Known defects: **#3949** reproduced · **#3959** reproduced
 
-## Step 0 ✔ Seed fixtures (API): a reachable and an unresolvable Remote MCP
+## Step 0 ✔ Seed fixtures (API): 2 OAuth MCPs, agent with 1 MCP, agent with 2 MCPs
 
 
-![UJ-MCP-011-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-0.png)
+![UJ-MCP-011-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-0.png)
 
-## Step 1 ✘ Load Tools: empty state, tools appear, status Connected, Raw JSON (1933)
+## Step 1 ✘ Chat: add the MCP from + > MCPs; participant panel shows its state and Log in (3811, 3830)
 
-- ✘ before loading the Tools section says "No tools to display for now" `[#3954]` → "0/2 | s\n\nEnter scopes separated by commas or spaces\n\nVerify TLS Certificates\nTimeout\nURL\n *\nTOOLS 0/2\nResolve-library-id\nQuery-docs\nLoad Tools\nTEST SETTINGS\nTool\nNone"
-- ✘ the status before loading is "Not Connected" with a Login button `[#3954]` → "Connected"
-- ✔ Load Tools finds 2 tools, both selected (2/2) → "2/2"
-- ✔ both tool names show as chips → "chips"
-- ✔ status becomes Connected → "Connected"
-- ✘ Raw JSON has available_mcp_tools objects with label, value and args_schema `[#3953]` → "keys: name,settings,cache_ttl,enable_caching,selected_tools,ssl_verify,timeout,url,available_mcp_tools,available_mcp_tool_schemas"
-- ✔ Raw JSON selected_tools lists both tools → "selected"
+- ✔ the MCP is listed as a participant of the chat → "QA5-J11-gh-one-12161717"
+- ✘ the participant row says the server is disconnected (dev: "Server is disconnected! Reconnect it to use. Log in.") `[#3959]` → " Context Budget Usage not yet measured — Window: Balanced Skills (0) Applied to every reply here, whichever agent or mod"
+- ✘ a Log in control is on the participant row `[#3959]` → "Log in near row"
 
-![UJ-MCP-011-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-1.png)
+![UJ-MCP-011-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-1.png)
 
-## Step 2 ✘ Load Tools on an unresolvable URL: DNS error toast, status stays Not Connected (1934)
+## Step 2 ✔ Chat with the MCP logged out: asking for a tool gives the authorization card, no tool result (2227, 3809)
 
-- ✘ the toast says "Failed to sync MCP tools: DNS resolution failed. Please check the server hostname in the URL." `[#3954]` → "Could not load the tools of this MCP server: MCP tool discovery failed"
-- ✔ status stays "Not Connected" → "Not Connected"
+- ✔ a "Toolkit Authorization Required" card appears → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J11-gh-one-12161717\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card names the toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J11-gh-one-12161717\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ no tool result is shown, only the card → "no repo list"
+- ✔ the conversation still answers a plain message after the failed tool call (3809 step 3) → "messages=4"
 
-![UJ-MCP-011-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-2.png)
+![UJ-MCP-011-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-2.png)
 
-## Step 3 ✔ Deselect a tool, save, reload, then select it again (1935)
+## Step 3 ✘ Chat: Login then Logout of the MCP from the chat (3813, 3815, 2227)
 
-- ✔ start: 2/2 selected → "2/2"
-- ✔ after the click the counter is 1/2 → "1/2"
-- ✔ after save and reload the tool is still deselected (1/2) → "1/2"
-- ✔ after re-selecting, saving and reloading it is 2/2 again → "2/2"
+- ✔ Login is offered on the MCP page (the chat row has none, #3959) → "Login visible"
+- ✘ after Login and authorise the MCP is Connected `[#3949]` → "Not Connected / Token exchange failed"
+- ✘ a Logout button is available `[#3949]` → "Logout visible"
 
-![UJ-MCP-011-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-3.png)
+![UJ-MCP-011-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-3.png)
+![UJ-MCP-011-3-after-login.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-3-after-login.png)
 
-## Step 4 ✔ Connection status in the list and on the detail page (1936)
+## Step 4 ✘ Agent page: the MCP row in Tools has Log in; Logout when connected (3824, 3826, 3828, 3830)
 
-- ℹ list status words (dev shows none; TMS 1936 expects "Disconnected" badges) → "none"
-- ✔ detail page shows "Not Connected" and a Login button → "detail"
-- ℹ Login flow (1936 steps 5-7) → "NOT RUN here: needs an OAuth MCP and a manual authorise, covered by J10"
+- ✘ the MCP row has a Log in button (dev: yes when logged out) `[#3959]` → "Log in buttons=0"
+- ✔ the MCP row shows a state indicator (dev: "mcp server is disconnected") → "state indicator"
 
-![UJ-MCP-011-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-4.png)
+![UJ-MCP-011-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-4.png)
 
-## Step 5 ✔ Status is accurate after a reload (0728, UI half)
+## Step 5 ✔ Agent in Chat: agent with the MCP picked with #, ask: card names the toolkit (3818, 3820, 3822)
 
-- ✔ a connected MCP is still Connected after a page reload → "Connected"
-- ℹ 0728 steps 3-4, 9, 11-12 (disconnect/reconnect, rapid toggling, agent section, chat) → "NOT RUN: no Disconnect control on a no-auth MCP; agent/chat part needs a callable tool (J8)"
+- ✔ agent in chat answers with the authorization card → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J11-gh-one-12161717\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card names the agent's MCP toolkit → "⚠️ Toolkit Authorization Required Authorization is required for toolkit \"QA5-J11-gh-one-12161717\". Authorize now or skip it for this run? Authorization details ▸ Authorize Skip"
+- ✔ the card has Authorize and Skip → "skip it for this run? Authorization details ▸ Authorize Skip"
 
-![UJ-MCP-011-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-5.png)
-
-## Step 6 ✘ Max Tool Description Length: field exists, accepts 240, persists, clears (3183, 3184, 3185, 3189)
-
-- ✘ the form has a "Max Tool Description Length" field, empty by default `[#3952]` → "field not on the form"
-- ℹ 3183/3184/3185/3189 effect on tool descriptions → "NOT RUN: the cap applies when an agent/chat discovers tools (Load Tools list is not capped on dev); needs an agent chat reciting descriptions"
-
-![UJ-MCP-011-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-011-6.png)
+![UJ-MCP-011-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-018-5.png)
 

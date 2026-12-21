@@ -1,0 +1,469 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-002-configure-remote-mcp-fully.js",
+ "run": "12161351",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Fix fixture name",
+   "ok": true,
+   "at": "082130",
+   "shot": "evidence/j2-0.png",
+   "ms": 5026
+  },
+  {
+   "n": "1",
+   "title": "Open the Remote MCP form: defaults of caching, SSL, timeout, TTL, max length (1922, 3188)",
+   "ok": false,
+   "at": "082135",
+   "loc": [
+    "remoteCard",
+    "name",
+    "caching",
+    "ssl",
+    "timeout",
+    "ttl",
+    "maxLenText"
+   ],
+   "shot": "evidence/j2-1.png",
+   "ms": 15224
+  },
+  {
+   "n": "2",
+   "title": "Fill every field and Save (1922)",
+   "ok": true,
+   "at": "082150",
+   "loc": [
+    "name",
+    "desc",
+    "url",
+    "cm",
+    "clientId",
+    "secretInput",
+    "scopes",
+    "timeout",
+    "ttl",
+    "ssl",
+    "maxLen",
+    "save"
+   ],
+   "shot": "evidence/j2-2.png",
+   "ms": 20425
+  },
+  {
+   "n": "3",
+   "title": "Raw Json holds every configured value (1922 step 15)",
+   "ok": false,
+   "at": "082210",
+   "loc": [
+    "rawBtn",
+    "cm",
+    "formBtn"
+   ],
+   "shot": "evidence/j2-3.png",
+   "ms": 25117
+  },
+  {
+   "n": "4",
+   "title": "Raw Json edit shows in Form; Discard reverts both (1948)",
+   "ok": false,
+   "at": "082236",
+   "loc": [
+    "rawBtn",
+    "cm",
+    "formBtn",
+    "name",
+    "discardNamed",
+    "discard",
+    "dlgDiscard"
+   ],
+   "shot": "evidence/j2-4.png",
+   "ms": 26226
+  },
+  {
+   "n": "5",
+   "title": "Timeout: tooltip, 60, Save, reload, Raw Json, restore 300 (1956)",
+   "ok": false,
+   "at": "082302",
+   "loc": [
+    "timeout",
+    "save",
+    "name",
+    "rawBtn",
+    "cm",
+    "formBtn"
+   ],
+   "shot": "evidence/j2-5.png",
+   "ms": 37248
+  },
+  {
+   "n": "6",
+   "title": "Cache TTL: tooltip, 600, Save, reload, Raw Json (1957)",
+   "ok": false,
+   "at": "082339",
+   "loc": [
+    "ttl",
+    "save",
+    "name",
+    "rawBtn",
+    "cm",
+    "formBtn"
+   ],
+   "shot": "evidence/j2-6.png",
+   "ms": 19979
+  },
+  {
+   "n": "7",
+   "title": "Max tool description length: field, tooltip, 300 saved and kept after reload (3188)",
+   "ok": false,
+   "at": "082359",
+   "loc": [
+    "maxLenText",
+    "maxLen"
+   ],
+   "shot": "evidence/j2-7.png",
+   "ms": 4866
+  },
+  {
+   "n": "8",
+   "title": "Negative max tool description length is rejected (3186)",
+   "ok": false,
+   "at": "082404",
+   "loc": [
+    "maxLen"
+   ],
+   "shot": "evidence/j2-8.png",
+   "ms": 4843
+  },
+  {
+   "n": "9",
+   "title": "Client Secret dropdown: New Private Secret opens Settings > Secrets in a new tab (0726)",
+   "ok": false,
+   "at": "082409",
+   "loc": [
+    "remoteCard",
+    "name",
+    "secretBtn"
+   ],
+   "shot": "evidence/j2-9.png",
+   "ms": 20904
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Enable Caching is checked by default",
+   "ok": false,
+   "observed": "checked=false",
+   "defect": "#3951"
+  },
+  {
+   "step": "1",
+   "name": "SSL / TLS verify is checked by default",
+   "ok": false,
+   "observed": "checked=false",
+   "defect": "#3951"
+  },
+  {
+   "step": "1",
+   "name": "Timeout defaults to 300",
+   "ok": false,
+   "observed": "timeout=\"\"",
+   "defect": "#3951"
+  },
+  {
+   "step": "1",
+   "name": "Cache TTL defaults to 300",
+   "ok": false,
+   "observed": "ttl=\"\"",
+   "defect": "#3951"
+  },
+  {
+   "step": "1",
+   "name": "\"Maximum tool description length\" field exists on the form (3188)",
+   "ok": false,
+   "observed": "matches=0",
+   "defect": "#3952"
+  },
+  {
+   "step": "2",
+   "name": "SSL / TLS verify can be unchecked",
+   "ok": true,
+   "observed": "checked=false"
+  },
+  {
+   "step": "2",
+   "name": "the MCP is created and its detail page opens",
+   "ok": true,
+   "observed": "/app/mcps/all/201"
+  },
+  {
+   "step": "2",
+   "name": "the detail page shows the name",
+   "ok": true,
+   "observed": "QA5-J2-full-12161351"
+  },
+  {
+   "step": "3",
+   "name": "raw: name",
+   "ok": true,
+   "observed": "QA5-J2-full-12161351"
+  },
+  {
+   "step": "3",
+   "name": "raw: description",
+   "ok": false,
+   "observed": "undefined",
+   "defect": "#3951"
+  },
+  {
+   "step": "3",
+   "name": "raw: url",
+   "ok": true,
+   "observed": "https://mcp.context7.com/mcp"
+  },
+  {
+   "step": "3",
+   "name": "raw: timeout 600",
+   "ok": true,
+   "observed": "600"
+  },
+  {
+   "step": "3",
+   "name": "raw: cache_ttl 120",
+   "ok": true,
+   "observed": "120"
+  },
+  {
+   "step": "3",
+   "name": "raw: ssl_verify false",
+   "ok": false,
+   "observed": "true",
+   "defect": "#3951"
+  },
+  {
+   "step": "3",
+   "name": "raw: enable_caching true",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "3",
+   "name": "raw: headers X-Test",
+   "ok": true,
+   "observed": "{\"X-Test\":\"qa5\"}"
+  },
+  {
+   "step": "3",
+   "name": "raw: client_id and scopes",
+   "ok": true,
+   "observed": "test_client_id [\"read\",\"write\"]"
+  },
+  {
+   "step": "3",
+   "name": "raw: client secret is stored as a secret reference, not plain text",
+   "ok": false,
+   "observed": "undefined",
+   "defect": "#3951"
+  },
+  {
+   "step": "3",
+   "name": "raw: max_tool_description_length 300",
+   "ok": false,
+   "observed": "undefined",
+   "defect": "#3952"
+  },
+  {
+   "step": "4",
+   "name": "Form shows the name edited in Raw Json",
+   "ok": true,
+   "observed": "QA5-J2-full-12161351-EDITED"
+  },
+  {
+   "step": "4",
+   "name": "Raw Json keeps the unsaved edit",
+   "ok": true,
+   "observed": "raw"
+  },
+  {
+   "step": "4",
+   "name": "the unsaved-changes button is called \"Discard\" (dev)",
+   "ok": false,
+   "observed": "Discard buttons=0",
+   "defect": "#3953"
+  },
+  {
+   "step": "4",
+   "name": "after Discard Raw Json is back to the saved value",
+   "ok": false,
+   "observed": "raw",
+   "defect": "#3953"
+  },
+  {
+   "step": "4",
+   "name": "after Discard Form is back to the saved value",
+   "ok": true,
+   "observed": "QA5-J2-full-12161351"
+  },
+  {
+   "step": "5",
+   "name": "an info tooltip sits next to Timeout",
+   "ok": false,
+   "observed": "tooltip=null",
+   "defect": "#3951"
+  },
+  {
+   "step": "5",
+   "name": "Timeout shows 60 after reload",
+   "ok": true,
+   "observed": "60"
+  },
+  {
+   "step": "5",
+   "name": "Raw Json has timeout 60",
+   "ok": true,
+   "observed": "60"
+  },
+  {
+   "step": "5",
+   "name": "Timeout restored to 300",
+   "ok": true,
+   "observed": "300"
+  },
+  {
+   "step": "6",
+   "name": "an info tooltip sits next to Cache TTL",
+   "ok": false,
+   "observed": "tooltip=null",
+   "defect": "#3951"
+  },
+  {
+   "step": "6",
+   "name": "Cache TTL shows 600 after reload",
+   "ok": true,
+   "observed": "600"
+  },
+  {
+   "step": "6",
+   "name": "Raw Json has cache_ttl 600",
+   "ok": true,
+   "observed": "600"
+  },
+  {
+   "step": "7",
+   "name": "the field exists in the configuration",
+   "ok": true,
+   "observed": "matches=1",
+   "defect": "#3952"
+  },
+  {
+   "step": "7",
+   "name": "300 is still shown after reload",
+   "ok": false,
+   "observed": "no field to fill",
+   "defect": "#3952"
+  },
+  {
+   "step": "8",
+   "name": "the field exists, so a negative value can be tried",
+   "ok": false,
+   "observed": "matches=0",
+   "defect": "#3952"
+  },
+  {
+   "step": "8",
+   "name": "Save is blocked with a message (Value must be at least 0)",
+   "ok": false,
+   "observed": "no field",
+   "defect": "#3952"
+  },
+  {
+   "step": "9",
+   "name": "dropdown has a \"New Private Secret\" option",
+   "ok": true,
+   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
+  },
+  {
+   "step": "9",
+   "name": "dropdown has a SAVED SECRETS section listing secrets",
+   "ok": true,
+   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value"
+  },
+  {
+   "step": "9",
+   "name": "dropdown has a CREATE section heading",
+   "ok": false,
+   "observed": "New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value New Private Secret\nSaved secrets\ngit_secret\nsecrets_header_value",
+   "defect": "#3951"
+  },
+  {
+   "step": "9",
+   "name": "a new tab opens Settings > Secrets with ?createSecret=1",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/settings/secrets?createSecret=1"
+  },
+  {
+   "step": "9",
+   "name": "the MCP form tab stays on the create form",
+   "ok": true,
+   "observed": "/app/mcps/create"
+  }
+ ],
+ "defects": {
+  "#3951": "reproduced",
+  "#3952": "reproduced",
+  "#3953": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-002",
+ "slug": "configure-remote-mcp-fully",
+ "n": 2,
+ "title": "Configure a Remote MCP fully: authentication, secret, headers, TLS, caching, timeout, TTL, tool description length",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-002-configure-remote-mcp-fully.md",
+ "assets": [
+  "UJ-MCP-002-0.png",
+  "UJ-MCP-002-1.png",
+  "UJ-MCP-002-2.png",
+  "UJ-MCP-002-3.png",
+  "UJ-MCP-002-4.png",
+  "UJ-MCP-002-5.png",
+  "UJ-MCP-002-6.png",
+  "UJ-MCP-002-7.png",
+  "UJ-MCP-002-8.png",
+  "UJ-MCP-002-9.png",
+  "UJ-MCP-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-0.png",
+  "UJ-MCP-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-1.png",
+  "UJ-MCP-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-2.png",
+  "UJ-MCP-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-3.png",
+  "UJ-MCP-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-4.png",
+  "UJ-MCP-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-5.png",
+  "UJ-MCP-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-6.png",
+  "UJ-MCP-002-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-7.png",
+  "UJ-MCP-002-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-8.png",
+  "UJ-MCP-002-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-9.png",
+  "UJ-MCP-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-009-KNOWN.webm"
+ }
+}
