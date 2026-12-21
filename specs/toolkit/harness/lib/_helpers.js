@@ -189,6 +189,14 @@ async function ensureProject() {
 // openApp('skills/all/12', ready): ready = a locator or an async function; waits for it, dismisses notices.
 async function openApp(route, ready, timeout = 60000) {
   await ensureProject();
+  // A dirty editor (toolkit, pipeline) raises a native "leave page?" dialog on the full page load below. The CLI run-code
+  // aborts on a pending native dialog (FAIL with a truncated error while the script runs on unseen), so switch it off.
+  await page.evaluate(() => {
+    const pd = Event.prototype.preventDefault;
+    Event.prototype.preventDefault = function () { if (this.type === 'beforeunload') return; return pd.apply(this, arguments); };
+    try { Object.defineProperty(BeforeUnloadEvent.prototype, 'returnValue', { configurable: true, get() { return ''; }, set() {} }); } catch (e) {}
+    window.onbeforeunload = null;
+  }).catch(() => {});
   let resp;
   try { resp = await page.goto(`${BASE}/app/${route.replace(/^\//, '')}`, { timeout }); }
   catch (e) { throw new Error(`ENV_OUTAGE: goto ${route}: ${String(e.message || e).slice(0, 200)}`); }
