@@ -1,40 +1,41 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-009-pipeline-writes.js",
- "run": "12161542",
+ "run": "12181220",
  "base": "https://demo.elitea.ai",
+ "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket, an Artifact toolkit and a pipeline with one toolkit node (API)",
    "ok": true,
-   "at": "124237",
+   "at": "092005",
    "shot": "evidence/UJ-ARTIFACT-009-0.png",
-   "ms": 7964
+   "ms": 8919
   },
   {
    "n": "1",
    "title": "Open the pipeline: its Flow node and Tools panel both show the toolkit attached",
    "ok": true,
-   "at": "124245",
+   "at": "092014",
    "shot": "evidence/UJ-ARTIFACT-009-1.png",
-   "ms": 8563
+   "ms": 9815
   },
   {
    "n": "2",
    "title": "Chat: trigger the pipeline (one unattended toolkit node, no input needed)",
    "ok": true,
-   "at": "124254",
+   "at": "092024",
    "shot": "evidence/UJ-ARTIFACT-009-2.png",
-   "ms": 12637
+   "ms": 12763
   },
   {
    "n": "3",
    "title": "Open the bucket: the file exists with this run's marker",
    "ok": true,
-   "at": "124306",
+   "at": "092037",
    "shot": "evidence/UJ-ARTIFACT-009-3.png",
-   "ms": 9365
+   "ms": 9356
   }
  ],
  "checks": [
@@ -48,25 +49,25 @@
    "step": "1",
    "name": "the WriteFile node already shows the attached toolkit",
    "ok": true,
-   "observed": "QA5-pipe-tk-12161542 › create_file"
+   "observed": "QA5-pipe-tk-12181220 › create_file"
   },
   {
    "step": "1",
    "name": "the Tools panel lists the same toolkit as attached",
    "ok": true,
-   "observed": "QA5-pipe-tk-12161542"
+   "observed": "QA5-pipe-tk-12181220"
   },
   {
    "step": "2",
    "name": "the pipeline finishes and replies (not a silent timeout)",
    "ok": true,
-   "observed": "Elitea\nFinal Pipeline State JSON (4 keys)\nTree\nRaw JSON\nShow internal keys\nCopy JSON\nfilepath\nstr\n/qa5-pipe-12161542/QA5-pipe-out.txt\nfilename\nstr\nQA5-pipe-out.txt\nbucket\nstr\nqa5-pipe-12161542\nmessage\nstr\nFile 'QA5-pipe-out.txt' created successfully\nless than a minute ago"
+   "observed": "Elitea\nFinal Pipeline State JSON (4 keys)\nTree\nRaw JSON\nShow internal keys\nCopy JSON\nfilepath\nstr\n/qa5-pipe-12181220/QA5-pipe-out.txt\nfilename\nstr\nQA5-pipe-out.txt\nbucket\nstr\nqa5-pipe-12181220\nmessage\nstr\nFile 'QA5-pipe-out.txt' created successfully\nless than a minute ago"
   },
   {
    "step": "2",
    "name": "the pipeline writes the file instead of answering with a toolkit-attachment error",
    "ok": true,
-   "observed": "Elitea\nFinal Pipeline State JSON (4 keys)\nTree\nRaw JSON\nShow internal keys\nCopy JSON\nfilepath\nstr\n/qa5-pipe-12161542/QA5-pipe-out.txt\nfilename\nstr\nQA5-pipe-out.txt\nbucket\nstr\nqa5-pipe-12161542\nmessage\nstr\nFile 'QA5-pipe-out.txt' created successfully\nless than a minute ago",
+   "observed": "Elitea\nFinal Pipeline State JSON (4 keys)\nTree\nRaw JSON\nShow internal keys\nCopy JSON\nfilepath\nstr\n/qa5-pipe-12181220/QA5-pipe-out.txt\nfilename\nstr\nQA5-pipe-out.txt\nbucket\nstr\nqa5-pipe-12181220\nmessage\nstr\nFile 'QA5-pipe-out.txt' created successfully\nless than a minute ago",
    "defect": "D5"
   },
   {
@@ -79,7 +80,7 @@
    "step": "3",
    "name": "the file content matches this run's marker",
    "ok": true,
-   "observed": "Ref: ART-12161542"
+   "observed": "Ref: ART-12181220"
   }
  ],
  "defects": {
@@ -102,29 +103,32 @@
  "report_verdict": "KNOWN (D5)",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-009-pipeline-writes.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-21-1106-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-21T11:06Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-ARTIFACT-009-0.png",
   "UJ-ARTIFACT-009-1-attached.png",
   "UJ-ARTIFACT-009-1.png",
+  "UJ-ARTIFACT-009-2-reply.png",
   "UJ-ARTIFACT-009-2.png",
   "UJ-ARTIFACT-009-3-preview.png",
-  "UJ-ARTIFACT-009-3.png"
+  "UJ-ARTIFACT-009-3.png",
+  "UJ-ARTIFACT-009-PASS.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-009-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-0.png",
   "UJ-ARTIFACT-009-1-attached.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-1-attached.png",
   "UJ-ARTIFACT-009-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-1.png",
+  "UJ-ARTIFACT-009-2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-2-reply.png",
   "UJ-ARTIFACT-009-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-2.png",
   "UJ-ARTIFACT-009-3-preview.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-3-preview.png",
-  "UJ-ARTIFACT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-3.png"
+  "UJ-ARTIFACT-009-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-3.png",
+  "UJ-ARTIFACT-009-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-009-PASS.webm"
  }
 }
