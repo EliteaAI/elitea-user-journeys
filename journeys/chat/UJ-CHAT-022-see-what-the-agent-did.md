@@ -6,7 +6,7 @@ area: "chat"
 feature: "chat"
 round_journey: "J13"
 spec: "specs/chat/journeys/UJ-CHAT-022-see-what-the-agent-did.js"
-old_status: "?"
+old_status: "WORKS"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-0549, 0552, 0553, 0554, 0555"
@@ -16,7 +16,7 @@ report: "reports/chat/2026-12-09-marara-h.md"
 
 # UJ-CHAT-022 — See what the agent did
 
-Priority **1** · old app **?**
+Priority **1** · old app **WORKS**
 
 | | |
 |---|---|

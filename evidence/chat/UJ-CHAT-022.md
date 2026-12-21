@@ -1,6 +1,6 @@
 # UJ-CHAT-022 — See what the agent did: latest run
 
-**Corresponds to Old app** · run `12171455` · published 2026-12-17 18:51 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS (D38 intermittent)** · old app **?** · priority 1
+**Corresponds to Old app** · run `12171455` · published 2026-12-17 18:51 UTC · marara-h · round · demo.elitea.ai · journey verdict **PASS (D38 intermittent)** · old app **WORKS** · priority 1
 
 Journey: [UJ-CHAT-022](../../journeys/chat/UJ-CHAT-022-see-what-the-agent-did.md) · spec: [UJ-CHAT-022-see-what-the-agent-did.js](../../specs/chat/journeys/UJ-CHAT-022-see-what-the-agent-did.js) · report: [2026-12-09-marara-h.md](../../reports/chat/2026-12-09-marara-h.md) · [history](../../history/chat/UJ-CHAT-022.md) · all files: Release [`evidence-chat`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-chat)
 
