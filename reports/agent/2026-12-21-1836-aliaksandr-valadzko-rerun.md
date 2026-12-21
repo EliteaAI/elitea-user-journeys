@@ -70,15 +70,17 @@ Locator/route repairs made before this run (`references/repair-rules.md`). The c
 | UJ-AGENT-021 | 10 | `SECOND_PID constant` | `const SECOND_PID = '23';` | `const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)` | test user gets 403 on demo project 23; user authorized QA Team project 21; Settings > Project Context in 21 shows Create + Build with AI (edit allowed) |
 | UJ-AGENT-021 | 9 | `run() pipeline open` | `await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);` | `await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-with-pipeline-button'), 90000); await page.getByTestId('chat-with-pipeline-button').click(); await composer().waitFor({ timeout: 30000 });` | pipeline page opens on the Flow editor without a chat composer (same as UJ-AGENT-008 / UJ-PIPELINE-005); 'Chat' opens the run chat |
 
-## Findings of this re-run (not filed yet)
+## Findings of this re-run (filed 2026-12-21)
 
 | # | Journey · step | What happens | Evidence |
 |---|---|---|---|
-| N1 | UJ-AGENT-019 · 4, 5, 7 | The Python sandbox switch is not saved. The UI sends `internal_tools: ["planner","pyodide"]` and gets 201, but reading it back gives `["planner"]`. A direct API save drops `pyodide` too. This may be related to #3751, which is closed. | `UJ-AGENT-019-4.png`, `-7.png` |
-| N2 | UJ-AGENT-020 · 6 | The exported zip has the sub-pipeline's toolkit secret in plain text: `api_key: FAKE-SECRET-20` in `…pipeline.md`. It happened in both runs. | export zip of run 12211817 |
-| N3 | UJ-AGENT-018 · after 6, UJ-AGENT-020 · 8 | A fork attaches the sub-agent twice, as two separate child copies. The source has the sub-agent once, but has 2 versions. | API reads after the run |
-| N4 | UJ-AGENT-021 · 8 | There is no Project Context builder module in the chat's + → Tools menu, and the agent says it has no such tool. | `UJ-AGENT-021-8-module.png` |
-| N5 | UJ-AGENT-019 · 9 | Copy shows only a tooltip. There is no toast and no Copy markdown / Copy text pair. | `UJ-AGENT-019-9-copy-toast.png` |
+| N1 [#4333](https://github.com/elitea-ng/elitea-platform/issues/4333) (P2) | UJ-AGENT-019 · 4, 5, 7 | The Python sandbox switch is not saved. The UI sends `internal_tools: ["planner","pyodide"]` and gets 201, but reading it back gives `["planner"]`. A direct API save drops `pyodide` too. This may be related to #3751, which is closed. | `UJ-AGENT-019-4.png`, `-7.png` |
+| N2 [#4337](https://github.com/elitea-ng/elitea-platform/issues/4337) (security, details sent privately) | UJ-AGENT-020 · 6 | A security finding in the export. Details are reported privately, per SECURITY.md. | (not public) |
+| N3 [#4334](https://github.com/elitea-ng/elitea-platform/issues/4334) (P2) | UJ-AGENT-018 · after 6, UJ-AGENT-020 · 8 | A fork attaches the sub-agent twice, as two separate child copies. The source has the sub-agent once, but has 2 versions. | API reads after the run |
+| N4 [#4335](https://github.com/elitea-ng/elitea-platform/issues/4335) (P2) | UJ-AGENT-021 · 8 | There is no Project Context builder module in the chat's + → Tools menu, and the agent says it has no such tool. | `UJ-AGENT-021-8-module.png` |
+| N5 [#4336](https://github.com/elitea-ng/elitea-platform/issues/4336) (P3) | UJ-AGENT-019 · 9 | Copy shows only a tooltip. There is no toast and no Copy markdown / Copy text pair. | `UJ-AGENT-019-9-copy-toast.png` |
+
+**Still open and reproduced:** [#3757](https://github.com/elitea-ng/elitea-platform/issues/3757) (UJ-AGENT-020 step 5) and [#4255](https://github.com/elitea-ng/elitea-platform/issues/4255) (UJ-AGENT-001 step 8). A re-run comment was added to each.
 
 **Not verifiable:** project 21 is not a Viewer project for this user, who has publish, fork, import and create rights there. So these Viewer checks show nothing about Viewer behaviour, even when the harness marks them "reproduced" or "not reproduced": UJ-AGENT-004 steps 7 and 9 (D9), 006 D7, 007 D11, 011 D13/D14, and 021 step 10.
 
