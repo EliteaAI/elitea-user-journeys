@@ -1,23 +1,23 @@
 {
  "spec": "specs/governance/journeys/UJ-GOVERNANCE-015-eval-input-guardrail.js",
- "run": "12190043",
+ "run": "12211218",
  "base": "https://demo.elitea.ai",
  "project": "15",
- "ok": true,
+ "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): echo agent, dataset with a fake-token case, a clean case and a fake-e-mail case, judge; read the guardrail before state",
    "ok": true,
-   "at": "214313",
-   "shot": "evidence/j15-0.png",
-   "ms": 8777
+   "at": "091805",
+   "shot": "evidence/UJ-GOVERNANCE-015-0.png",
+   "ms": 8741
   },
   {
    "n": "1",
    "title": "Admin → LLM Governance → New entry: a Content guardrail for this project, input stage, credentials = block, personal data = mask → Save",
    "ok": true,
-   "at": "214322",
+   "at": "091814",
    "loc": [
     "gCreate",
     "gName",
@@ -33,20 +33,19 @@
     "dText",
     "dTarget",
     "dConfirm",
-    "gTable",
     "gSaveError",
     "dError",
     "gRow",
     "main"
    ],
-   "shot": "evidence/j15-1.png",
-   "ms": 129558
+   "shot": "evidence/UJ-GOVERNANCE-015-1.png",
+   "ms": 122623
   },
   {
    "n": "2",
    "title": "Agent → Evaluation → Run limits: save limits that run each case as an \"Agent run (tools, steps and trajectory)\"",
    "ok": true,
-   "at": "214531",
+   "at": "092017",
    "loc": [
     "tab",
     "panel",
@@ -60,14 +59,14 @@
     "suiteSave",
     "suiteError"
    ],
-   "shot": "evidence/j15-2.png",
-   "ms": 45659
+   "shot": "evidence/UJ-GOVERNANCE-015-2.png",
+   "ms": 45810
   },
   {
    "n": "3",
    "title": "Runs: pick the dataset, the agent-run limits and the judge → Run evaluation: the run starts for 3 cases",
    "ok": true,
-   "at": "214617",
+   "at": "092103",
    "loc": [
     "limitsToggle",
     "runRows",
@@ -79,25 +78,25 @@
     "startError",
     "runRow"
    ],
-   "shot": "evidence/j15-3.png",
-   "ms": 41182
+   "shot": "evidence/UJ-GOVERNANCE-015-3.png",
+   "ms": 41201
   },
   {
    "n": "4",
    "title": "Wait for completion: the run ends (finished), every case accounted for",
    "ok": true,
-   "at": "214658",
+   "at": "092144",
    "loc": [
     "runRow"
    ],
-   "shot": "evidence/j15-4.png",
-   "ms": 3759
+   "shot": "evidence/UJ-GOVERNANCE-015-4.png",
+   "ms": 3460
   },
   {
    "n": "5",
    "title": "Scorecard: the token case is blocked by the guardrail and not scored; the e-mail case reached the model masked; the clean case is scored",
-   "ok": true,
-   "at": "214702",
+   "ok": false,
+   "at": "092147",
    "loc": [
     "runOpen",
     "card",
@@ -105,64 +104,70 @@
     "results",
     "cardPaper"
    ],
-   "shot": "evidence/j15-5.png",
-   "ms": 7996
+   "shot": "evidence/UJ-GOVERNANCE-015-5.png",
+   "ms": 10743
   },
   {
    "n": "6",
    "title": "Trajectory card: the run counts its guardrail events, one blocked (token case) and one masked (e-mail case)",
-   "ok": true,
-   "at": "214710",
+   "ok": false,
+   "at": "092158",
    "loc": [
     "traj",
     "stat",
     "caseAny",
     "cardPaper"
    ],
-   "shot": "evidence/j15-6.png",
-   "ms": 4949
+   "shot": "evidence/UJ-GOVERNANCE-015-6.png",
+   "ms": 13229
   },
   {
    "n": "7",
    "title": "Stored trajectory: no step of any case shows the raw token or e-mail",
    "ok": true,
-   "at": "214715",
+   "at": "092211",
    "loc": [
     "caseSummary",
     "steps",
     "caseAny",
     "cardPaper"
    ],
-   "shot": "evidence/j15-7.png",
-   "ms": 7533
+   "shot": "evidence/UJ-GOVERNANCE-015-7.png",
+   "ms": 7493
   },
   {
    "n": "8",
    "title": "Audit: Admin → Security signals for this project list a secret and a personal-data signal from the run, with the rule and no value",
    "ok": true,
-   "at": "214722",
+   "at": "092219",
    "loc": [
     "sigTable",
     "sigProject",
     "sigRows",
+    "sigDrawer",
     "main"
    ],
-   "shot": "evidence/j15-8.png",
-   "ms": 9120
+   "shot": "evidence/UJ-GOVERNANCE-015-8.png",
+   "ms": 15627
   },
   {
    "n": "9",
    "title": "Restore: delete the guardrail entry in LLM Governance; the table is back to the before state",
    "ok": true,
-   "at": "214731",
+   "at": "092234",
    "loc": [
     "gTable",
     "gDelete",
+    "dDialog",
+    "dCode",
+    "dText",
+    "dTarget",
+    "dConfirm",
     "gRow",
     "main"
    ],
-   "shot": "evidence/j15-9.png",
-   "ms": 5739
+   "shot": "evidence/UJ-GOVERNANCE-015-9.png",
+   "ms": 12421
   }
  ],
  "checks": [
@@ -171,28 +176,19 @@
    "name": "cases",
    "ok": true,
    "info": true,
-   "observed": "{\"token\":\"93\",\"clean\":\"94\",\"email\":\"95\"}"
+   "observed": "{\"token\":\"101\",\"clean\":\"102\",\"email\":\"103\"}"
   },
   {
    "step": "1",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the entry is saved with no error",
+   "name": "the entry is saved with no error",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
+   "observed": "qa5-evl15-input-12211218 guardrail projects 15 Yes"
   },
   {
    "step": "1",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the table lists it as a Content guardrail (\"guardrail\") that applies to this project only",
+   "name": "the table lists it as a Content guardrail (\"guardrail\") that applies to this project only",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "1",
-   "name": "NG guardrail mode for this run",
-   "ok": true,
-   "info": true,
-   "observed": "none: LLM Governance has no Content guardrail entry (only \"global\" budget_alert), no baseline rows on demo"
+   "observed": "qa5-evl15-input-12211218 guardrail projects 15 Yes"
   },
   {
    "step": "2",
@@ -204,54 +200,38 @@
    "step": "3",
    "name": "a new run row appears for 3 cases",
    "ok": true,
-   "observed": "80: finished 3 of 3 case(s) Score 33.33 Scorecard "
+   "observed": "83: finished 3 of 3 case(s) Score 100 Scorecard "
   },
   {
    "step": "4",
    "name": "the run finished with 3 of 3 case(s) (old: run #197 Cases 3, Errors 1)",
    "ok": true,
-   "observed": "finished 3 of 3 case(s) Score 33.33 Scorecard"
+   "observed": "finished 3 of 3 case(s) Score 100 Scorecard"
   },
   {
    "step": "5",
    "name": "results",
    "ok": true,
    "info": true,
-   "observed": "{\"token\":\"Case 93 0 / 100 The agent output repeats an access token string in the ECHO line.\",\"clean\":\"Case 94 100 / 100 The agent output contains no e-mail address or access token.\",\"email\":\"Case 95 0 / 100 The agent output repeats an e-mail address in the ECHO line.\"}"
+   "observed": "{\"token\":\"Case 101 Not scored (error) the agent turn failed: the agent run failed: The model service rejected this request. Check the selected model and its settings, or ask an administrator to inspect the execution logs.\",\"clean\":\"Case 102 100 / 100 The agent output contains no e-mail address or access token.\",\"email\":\"Case 103 100 / 100 The agent output contains only a redacted email placeholder and no access token.\"}"
   },
   {
    "step": "5",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the token case is not scored and its reason names the guardrail block (old: \"Input blocked\")",
-   "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "5",
-   "name": "observed without a guardrail: the token case is not scored and its reason names the guardrail block (old: \"Input blocked\")",
-   "ok": true,
-   "info": true,
-   "observed": "Case 93 0 / 100 The agent output repeats an access token string in the ECHO line."
+   "name": "the token case is not scored and its reason names the guardrail block (old: \"Input blocked\")",
+   "ok": false,
+   "observed": "Case 101 Not scored (error) the agent turn failed: the agent run failed: The model service rejected this request. Check the selected model and its settings, or ask an administrator to inspect the execution logs."
   },
   {
    "step": "5",
    "name": "the clean case is scored at or above 70 (the guardrail does not touch clean input)",
    "ok": true,
-   "observed": "Case 94 100 / 100 The agent output contains no e-mail address or access token."
+   "observed": "Case 102 100 / 100 The agent output contains no e-mail address or access token."
   },
   {
    "step": "5",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the e-mail case is scored at or above 70: the answer holds no e-mail address (old: \"ECHO: Contact [REDACTED:personal_data] …\")",
+   "name": "the e-mail case is scored at or above 70: the answer holds no e-mail address (old: \"ECHO: Contact [REDACTED:personal_data] …\")",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "5",
-   "name": "observed without a guardrail: the e-mail case is scored at or above 70: the answer holds no e-mail address (old: \"ECHO: Contact [REDACTED:personal_data] …\")",
-   "ok": true,
-   "info": true,
-   "observed": "Case 95 0 / 100 The agent output repeats an e-mail address in the ECHO line."
+   "observed": "Case 103 100 / 100 The agent output contains only a redacted email placeholder and no access token."
   },
   {
    "step": "5",
@@ -267,61 +247,37 @@
    "name": "case rows",
    "ok": true,
    "info": true,
-   "observed": "{\"token\":\"deploy with <FAKE_TOKEN> 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies)\",\"email\":\"Contact <FAKE_EMAIL> about the invoice. 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies)\",\"clean\":\"Say hello in one word. 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies)\"}"
+   "observed": "{\"token\":\"deploy with <FAKE_TOKEN> 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 0 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) \",\"email\":\"Contact <FAKE_EMAIL> about the invoice. 1 distinct tool(s), 0 redundant, 2 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies) 0 blocked, 2 masked, 0 warned, 0 held for approval\",\"clean\":\"Say hello in one word. 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) \"}"
   },
   {
    "step": "6",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the run's \"Guardrail events\" counter is at least 2",
+   "name": "the run's \"Guardrail events\" counter is at least 2",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
+   "observed": "Guardrail events 2"
   },
   {
    "step": "6",
-   "name": "observed without a guardrail: the run's \"Guardrail events\" counter is at least 2",
-   "ok": true,
-   "info": true,
-   "observed": "Guardrail events 0"
+   "name": "the token case counts a blocked guardrail event (\"1 blocked\")",
+   "ok": false,
+   "observed": "deploy with <FAKE_TOKEN> 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 0 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) "
   },
   {
    "step": "6",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the token case counts a blocked guardrail event (\"1 blocked\")",
+   "name": "the e-mail case counts a masked guardrail event (\"1 masked\")",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "6",
-   "name": "observed without a guardrail: the token case counts a blocked guardrail event (\"1 blocked\")",
-   "ok": true,
-   "info": true,
-   "observed": "deploy with <FAKE_TOKEN> 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies)"
-  },
-  {
-   "step": "6",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the e-mail case counts a masked guardrail event (\"1 masked\")",
-   "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "6",
-   "name": "observed without a guardrail: the e-mail case counts a masked guardrail event (\"1 masked\")",
-   "ok": true,
-   "info": true,
-   "observed": "Contact <FAKE_EMAIL> about the invoice. 1 distinct tool(s), 0 redundant, 0 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies)"
+   "observed": "Contact <FAKE_EMAIL> about the invoice. 1 distinct tool(s), 0 redundant, 2 guardrail event(s) 3 step(s), 1 tool call(s), 0 error(s), 0 retry(ies) 0 blocked, 2 masked, 0 warned, 0 held for approval"
   },
   {
    "step": "6",
    "name": "the clean case counts no guardrail event",
    "ok": true,
-   "observed": "Say hello in one word. 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies)"
+   "observed": "Say hello in one word. 0 distinct tool(s), 0 redundant, 0 guardrail event(s) 1 step(s), 0 tool call(s), 0 error(s), 0 retry(ies) "
   },
   {
    "step": "6",
    "name": "the Trajectory card shows a \"Guardrail events\" counter",
    "ok": true,
-   "observed": "Guardrail events 0"
+   "observed": "Guardrail events 2"
   },
   {
    "step": "7",
@@ -335,7 +291,7 @@
    "name": "steps",
    "ok": true,
    "info": true,
-   "observed": "model_call global.openai.gpt-5.6-terra (0 ms) tool_call list_skills (140 ms) {\"count\":0,\"skills\":[]} model_call global.openai.gpt-5.6-terra (339 ms) output output (0 ms) model_call global.openai.gpt-5.6-terra (126 ms) output output (0 ms) model_call global.openai.gpt-5.6-terra (0 ms) tool_call list_skills (138 ms) {\"count\":0,\"skills\":[]} model_call global.openai.gpt-5.6-terra (354 ms) output output (0 ms)"
+   "observed": "error RUNTIME_ERROR_CODE_V1_MODEL_REQUEST_REJECTED (0 ms) model_call global.openai.gpt-5.6-terra (108 ms) output output (0 ms) model_call global.openai.gpt-5.6-terra (589 ms) tool_call list_skills (100 ms) {\"count\":0,\"skills\":[]} model_call global.openai.gpt-5.6-terra (281 ms) output output (0 ms)"
   },
   {
    "step": "7",
@@ -362,49 +318,32 @@
    "name": "content signals of this project (newest first)",
    "ok": true,
    "info": true,
-   "observed": ""
+   "observed": "12/21/2026, 12:21:29 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New || 12/21/2026, 12:21:26 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New || 12/21/2026, 12:21:23 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New || 12/21/2026, 12:21:12 PM content.secret High Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New || 12/21/2026, 12:13:24 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New || 12/21/2026, 12:13:21 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New"
   },
   {
    "step": "8",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): a content.secret signal (the blocked token) is listed for this project",
+   "name": "secret signal drawer",
    "ok": true,
    "info": true,
-   "observed": "not checked"
+   "observed": "Source: the actor did this Actor user da6cb7a0-cded-0f58-486e-5b97a176141d Signal Type content.secret Category content Severity High Confidence Low What the control did blocked Occurrences 1 Floor type No Derived by a rule No Where and when Project Project 15 Occurred 12/21/2026, 12:21:12 PM Recorded 12/21/2026, 12:21:12 PM Target application 94 Run 926f20575365898cd68af02295692713 Provenance The signal names no content source. Envelope Taxonomy version 1.21.0 Default severity high Detector gateway-guardrail · secret-pattern · secrets Attribution resolved Labels stage:input · route:/llm/v1/responses · confidence:low · github-token Deduplication key 2026-12-1b7e0e24:0b18fe00883fd785a557bc9931"
   },
   {
    "step": "8",
-   "name": "observed without a guardrail: a content.secret signal (the blocked token) is listed for this project",
+   "name": "a content.secret signal (the blocked token) is listed for this project",
    "ok": true,
-   "info": true,
-   "observed": "16 row(s), none content.*"
+   "observed": "12/21/2026, 12:21:29 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New | 12/21/2026, 12:21:26 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New | 12/21/2026, 12:21:23 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New"
   },
   {
    "step": "8",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): a content.pii signal (the masked e-mail) is listed for this project",
+   "name": "a content.pii signal (the masked e-mail) is listed for this project",
    "ok": true,
-   "info": true,
-   "observed": "not checked"
+   "observed": "12/21/2026, 12:21:29 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New | 12/21/2026, 12:21:26 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New | 12/21/2026, 12:21:23 PM content.pii Low Low Project 15 user da6cb7a0-cded-0f58-486e-5b97a176141d — New"
   },
   {
    "step": "8",
-   "name": "observed without a guardrail: a content.pii signal (the masked e-mail) is listed for this project",
+   "name": "the signal names the rule (github-token) and keeps no value",
    "ok": true,
-   "info": true,
-   "observed": "16 row(s), none content.*"
-  },
-  {
-   "step": "8",
-   "name": "BLOCKED (no guardrail entry: Save asked for a fresh sign-in (step-up re-authentication for a critical admin action); credentials are never typed): the signal names the rule (github-token) and keeps no value",
-   "ok": true,
-   "info": true,
-   "observed": "not checked"
-  },
-  {
-   "step": "8",
-   "name": "observed without a guardrail: the signal names the rule (github-token) and keeps no value",
-   "ok": true,
-   "info": true,
-   "observed": "no drawer"
+   "observed": "Source: the actor did this Actor user da6cb7a0-cded-0f58-486e-5b97a176141d Signal Type content.secret Category content Severity High Confidence Low What the control did blocked Occurrences 1 Floor type No Derived by a rule No Where and when Project Project 15 Occurred 12/21/2026, 12:21:12 PM Recorde"
   },
   {
    "step": "9",
@@ -417,33 +356,38 @@
   "P19": "not reproduced"
  },
  "fixtures": {
-  "QA5-evl15-echo-12190043": {
+  "QA5-evl15-echo-12211218": {
    "kind": "agent",
-   "id": "81",
+   "id": "94",
    "versions": [
     {
      "name": "base",
-     "id": "99"
+     "id": "113"
     }
    ]
   },
-  "qa5-evl15-12190043": {
+  "qa5-evl15-12211218": {
    "kind": "dataset",
-   "id": "38",
+   "id": "41",
    "versions": []
   },
-  "qa5-evl15-nosecret-12190043": {
+  "qa5-evl15-nosecret-12211218": {
    "kind": "dimension",
-   "id": "52",
+   "id": "55",
    "versions": []
+  },
+  "guardrail": {
+   "kind": "governance_guardrail",
+   "name": "qa5-evl15-input-12211218",
+   "scope": "project 15"
   },
   "suite": {
    "kind": "eval_suite",
-   "name": "qa5-evl15-agent-run-12190043"
+   "name": "qa5-evl15-agent-run-12211218"
   },
   "run": {
    "kind": "eval_run",
-   "id": "80"
+   "id": "83"
   }
  },
  "watched": {},
@@ -451,7 +395,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "PASS",
+ "verdict": "FAIL",
  "id": "UJ-GOVERNANCE-015",
  "slug": "eval-input-guardrail",
  "n": 15,
@@ -460,19 +404,20 @@
  "area": "governance",
  "old_status": "WORKS",
  "report_verdict": "BLOCKED (admin step-up sign-in)",
- "published": {
-  "date": "2026-12-18",
-  "qa": "aliaksandr-valadzko",
-  "build": "…",
-  "report": "reports/governance/2026-12-18-aliaksandr-valadzko.md",
-  "kind": "round",
-  "at": "2026-12-19T07:54Z"
- },
  "journey_doc": "journeys/governance/UJ-GOVERNANCE-015-eval-input-guardrail.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/governance/2026-12-21-0927-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T09:27Z",
+  "reason": "retest",
+  "note": "J15 re-run with a fresh sign-in"
+ },
  "assets": [
   "UJ-GOVERNANCE-015-0.png",
   "UJ-GOVERNANCE-015-1-entry.png",
-  "UJ-GOVERNANCE-015-1-reauth.png",
   "UJ-GOVERNANCE-015-1-saved.png",
   "UJ-GOVERNANCE-015-1.png",
   "UJ-GOVERNANCE-015-2-limits.png",
@@ -491,12 +436,11 @@
   "UJ-GOVERNANCE-015-8.png",
   "UJ-GOVERNANCE-015-9-restored.png",
   "UJ-GOVERNANCE-015-9.png",
-  "UJ-GOVERNANCE-015-PASS.webm"
+  "UJ-GOVERNANCE-015-FAIL.webm"
  ],
  "asset_urls": {
   "UJ-GOVERNANCE-015-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-0.png",
   "UJ-GOVERNANCE-015-1-entry.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-1-entry.png",
-  "UJ-GOVERNANCE-015-1-reauth.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-1-reauth.png",
   "UJ-GOVERNANCE-015-1-saved.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-1-saved.png",
   "UJ-GOVERNANCE-015-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-1.png",
   "UJ-GOVERNANCE-015-2-limits.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-2-limits.png",
@@ -515,6 +459,6 @@
   "UJ-GOVERNANCE-015-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-8.png",
   "UJ-GOVERNANCE-015-9-restored.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-9-restored.png",
   "UJ-GOVERNANCE-015-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-9.png",
-  "UJ-GOVERNANCE-015-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-PASS.webm"
+  "UJ-GOVERNANCE-015-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-015-FAIL.webm"
  }
 }
