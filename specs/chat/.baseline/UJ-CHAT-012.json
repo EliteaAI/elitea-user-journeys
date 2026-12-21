@@ -1,6 +1,12 @@
 {
- "spec": "j12-image-and-file-in-chat.js",
+ "spec": "UJ-CHAT-012-image-and-file-in-chat.js",
  "checks": [
+  {
+   "step": "1",
+   "name": "To completion is turned off in the new chat",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
   {
    "step": "1",
    "name": "Modules lists Image creation and Data Analysis",
@@ -12,6 +18,12 @@
    "name": "Image creation is on and the deployment can run it (old app: on, generates images)",
    "cond": "on.checked === true && runs",
    "defect": "D36"
+  },
+  {
+   "step": "2",
+   "name": "To completion is off before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
   },
   {
    "step": "2",
@@ -51,6 +63,12 @@
   },
   {
    "step": "6",
+   "name": "To completion is off in the agent chat before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
+  {
+   "step": "6",
    "name": "the agent answers with its marker",
    "cond": "(await mainText()).includes(MARKA)",
    "defect": null
@@ -75,6 +93,12 @@
   },
   {
    "step": "8",
+   "name": "To completion is off in the analysis chat before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
+  {
+   "step": "8",
    "name": "Data Analysis is on",
    "cond": "da.checked === true",
    "defect": null
@@ -93,9 +117,21 @@
   },
   {
    "step": "9",
+   "name": "To completion is off in the new chat before the send",
+   "cond": "await rtcIsOff()",
+   "defect": null
+  },
+  {
+   "step": "9",
    "name": "the external image is not loaded; a link labelled \"qa5 external cat\" opens it instead",
    "cond": "loaded === 0 && links.length > 0",
    "defect": "D37"
+  },
+  {
+   "step": "10",
+   "name": "To completion is off in the reopened image chat before the follow-up",
+   "cond": "await rtcIsOff()",
+   "defect": null
   },
   {
    "step": "10",
@@ -113,6 +149,12 @@
    "step": "10",
    "name": "the follow-up after model 2 is answered with its marker",
    "cond": "!!(got[1] && got[1].ok)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "To completion stayed off for both follow-ups after the model switches",
+   "cond": "got.length === 2 && got.every(g => g.rtcOff)",
    "defect": null
   },
   {
