@@ -1,6 +1,6 @@
 # UJ-INDEX-004 — Reindex safely: latest run
 
-**Corresponds to Old app** · run `12211233` · published 2026-12-21 13:10 UTC · Sshchornyi · rerun · demo.elitea.ai · journey verdict **PARTIAL (known D3)** · old app **WORKS** · priority 1
+**Corresponds to Old app** · run `12211233` · published 2026-12-21 13:10 UTC · Sshchornyi · rerun · demo.elitea.ai · journey verdict **PARTIAL (known D3)** · old app **NOT OBSERVED** · priority 1
 
 Journey: [UJ-INDEX-004](../../journeys/index/UJ-INDEX-004-safe-reindex.md) · spec: [UJ-INDEX-004-safe-reindex.js](../../specs/index/journeys/UJ-INDEX-004-safe-reindex.js) · report: [2026-12-21-1310-Sshchornyi-rerun.md](../../reports/index/2026-12-21-1310-Sshchornyi-rerun.md) · [history](../../history/index/UJ-INDEX-004.md) · all files: Release [`evidence-index`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-index)
 

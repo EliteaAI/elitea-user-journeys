@@ -172,7 +172,7 @@
  "title": "Reindex safely",
  "priority": "1",
  "area": "index",
- "old_status": "WORKS",
+ "old_status": "NOT OBSERVED",
  "report_verdict": "PARTIAL (known D3)",
  "journey_doc": "journeys/index/UJ-INDEX-004-safe-reindex.md",
  "published": {
