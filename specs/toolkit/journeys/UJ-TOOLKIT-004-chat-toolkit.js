@@ -89,10 +89,15 @@ await step(2, 'Create Toolkit to GitHub to name, credential, repository, Read fi
     await page.getByRole('button', { name: 'Discard' }).last().click().catch(() => {}); await wait(800);
     await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click().catch(() => {}); await wait(800);
   }
-  // workaround for the chat part: the same toolkit made over the API, then switched on from + to Toolkits
-  const t = await api('POST', `/elitea_core/tools/prompt_lib/${PID}`, { type: 'github', name: TK, settings: { github_configuration: { elitea_title: CRED, private: true }, repository: REPO, active_branch: 'main', base_branch: 'main', selected_tools: ['read_file'] } });
-  tkId = String(t.json?.id || ''); if (tkId) fixtures[TK] = { kind: 'toolkit', id: tkId };
-  info('workaround toolkit (API)', t.status);
+  // workaround for the chat part (D5): the same toolkit made over the API, then switched on from + to Toolkits.
+  // Only when Create did not save it: a second toolkit with the same name makes the + list ambiguous.
+  const createSaved = posts.some(x => x < 300);
+  info('Create saved the toolkit, no API workaround needed', createSaved);
+  if (!createSaved) {
+    const t = await api('POST', `/elitea_core/tools/prompt_lib/${PID}`, { type: 'github', name: TK, settings: { github_configuration: { elitea_title: CRED, private: true }, repository: REPO, active_branch: 'main', base_branch: 'main', selected_tools: ['read_file'] } });
+    tkId = String(t.json?.id || ''); if (tkId) fixtures[TK] = { kind: 'toolkit', id: tkId };
+    info('workaround toolkit (API)', t.status);
+  }
 });
 
 await step(3, 'Switch the toolkit on from + to Toolkits: it becomes a participant of the chat', async () => {
@@ -107,10 +112,13 @@ await step(3, 'Switch the toolkit on from + to Toolkits: it becomes a participan
   await wait(1500);
   await shot('3-switch');
   await page.keyboard.press('Escape'); await wait(500);
-  if (await loc('toolkitsItem').isVisible().catch(() => false)) { await page.mouse.click(10, 870); await wait(500); }   // the + menu stays open after Escape
+  // the + menu stays open after Escape: close it with a click in the chat header area (not at the bottom left: that is the account menu)
   if (await loc('toolkitsItem').isVisible().catch(() => false)) { await page.locator('body').click({ position: { x: 900, y: 150 } }); await wait(500); }
   await wait(1000);
   info('+ menu closed', !(await loc('toolkitsItem').isVisible().catch(() => false)));
+  // the participants live in the side panel, closed by default in the new app (old app: a button with a count badge)
+  const showPanel = page.getByRole('button', { name: 'Show side panel' });
+  if (await showPanel.isVisible().catch(() => false)) { await showPanel.click(); await wait(1000); }
   const t = await bodyText();
   await shot('3-participants');
   await expect('the chat lists the toolkit as a participant', t.includes(TK), t.slice(0, 200));
@@ -132,6 +140,8 @@ await step(5, 'Reload: the toolkit is still a participant of the conversation', 
   const d0 = leaveDialogs;
   await page.reload(); await wait(5000);
   info('a "leave page?" dialog came up on reload after Create', leaveDialogs > d0);
+  const showPanel = page.getByRole('button', { name: 'Show side panel' });
+  if (await showPanel.isVisible().catch(() => false)) { await showPanel.click(); await wait(1000); }
   const t = await bodyText();
   await shot('5-reload');
   await expect('after reload the chat still lists the toolkit', t.includes(TK), page.url().replace(BASE, ''));
