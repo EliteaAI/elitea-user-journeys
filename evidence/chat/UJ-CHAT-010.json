@@ -1,6 +1,6 @@
 {
  "spec": "specs/chat/journeys/UJ-CHAT-010-build-entity-from-chat.js",
- "run": "12190122",
+ "run": "12211112",
  "base": "https://demo.elitea.ai",
  "project": "19",
  "ok": false,
@@ -9,7 +9,7 @@
    "n": "0",
    "title": "New chat: turn To completion off → + → Modules: the builder module is listed and off",
    "ok": true,
-   "at": "212224",
+   "at": "071208",
    "loc": [
     "newChat",
     "rtcToggle",
@@ -20,13 +20,13 @@
     "builderRow"
    ],
    "shot": "evidence/UJ-CHAT-010-0.png",
-   "ms": 15498
+   "ms": 15415
   },
   {
    "n": "1",
    "title": "Switch the builder on: the toggle is on, for this chat only",
    "ok": true,
-   "at": "212240",
+   "at": "071224",
    "loc": [
     "modules",
     "builderRow",
@@ -34,36 +34,36 @@
     "plusPaper"
    ],
    "shot": "evidence/UJ-CHAT-010-1.png",
-   "ms": 9367
+   "ms": 9508
   },
   {
    "n": "2",
    "title": "Send the create request: the assistant creates the agent and the reply has a chip with its name",
    "ok": false,
-   "at": "212249",
+   "at": "071233",
    "loc": [
     "chipIn"
    ],
    "shot": "evidence/UJ-CHAT-010-2.png",
-   "ms": 28320
+   "ms": 24483
   },
   {
    "n": "3",
    "title": "Participants: record whether the builder-made agent is attached (old app: not attached, composer unchanged)",
    "ok": true,
-   "at": "212318",
+   "at": "071258",
    "loc": [
     "panel",
     "floor"
    ],
    "shot": "evidence/UJ-CHAT-010-3.png",
-   "ms": 33462
+   "ms": 33553
   },
   {
    "n": "4",
    "title": "Click the chip: Canvas opens on the agent with the name and instructions the assistant wrote",
    "ok": false,
-   "at": "212351",
+   "at": "071331",
    "loc": [
     "chipIn",
     "editor",
@@ -76,13 +76,13 @@
     "editBtn"
    ],
    "shot": "evidence/UJ-CHAT-010-4.png",
-   "ms": 23449
+   "ms": 23660
   },
   {
    "n": "5",
    "title": "Change one character in the instructions: Save turns active",
    "ok": true,
-   "at": "212414",
+   "at": "071355",
    "loc": [
     "editor",
     "save",
@@ -90,26 +90,26 @@
     "instrEditor"
    ],
    "shot": "evidence/UJ-CHAT-010-5.png",
-   "ms": 9832
+   "ms": 9996
   },
   {
    "n": "6",
    "title": "Click Save: saved, the button turns inactive and no error appears",
    "ok": true,
-   "at": "212424",
+   "at": "071405",
    "loc": [
     "editor",
     "save",
     "alerts"
    ],
    "shot": "evidence/UJ-CHAT-010-6.png",
-   "ms": 9876
+   "ms": 9984
   },
   {
    "n": "7",
    "title": "Close Canvas, add the agent (+ → Agents) if needed, check To completion is off, send \"Who are you?\": the agent answers with its Ref",
    "ok": true,
-   "at": "212434",
+   "at": "071415",
    "loc": [
     "editor",
     "closeEditor",
@@ -118,13 +118,13 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-010-7.png",
-   "ms": 23829
+   "ms": 18201
   },
   {
    "n": "8",
    "title": "Setup (API): agent QA5-C10V-<run> with base and v2 → New chat, turn To completion off → + → Agents → add it: listed on base",
    "ok": false,
-   "at": "212458",
+   "at": "071433",
    "loc": [
     "newChat",
     "rtcToggle",
@@ -138,13 +138,13 @@
     "versionBtn"
    ],
    "shot": "evidence/UJ-CHAT-010-8.png",
-   "ms": 24152
+   "ms": 25602
   },
   {
    "n": "9",
    "title": "Switch its version to v2, send \"What is your seal?\": the reply has the v2 seal",
    "ok": false,
-   "at": "212522",
+   "at": "071459",
    "loc": [
     "panel",
     "panelToggle",
@@ -152,13 +152,13 @@
     "versionItem"
    ],
    "shot": "evidence/UJ-CHAT-010-9.png",
-   "ms": 25817
+   "ms": 19352
   },
   {
    "n": "10",
    "title": "Open the agent in Canvas from its participant (Edit): Canvas opens on v2 with v2's instructions",
    "ok": true,
-   "at": "212548",
+   "at": "071518",
    "loc": [
     "panel",
     "panelToggle",
@@ -166,13 +166,13 @@
     "editor"
    ],
    "shot": "evidence/UJ-CHAT-010-10.png",
-   "ms": 10161
+   "ms": 10622
   },
   {
    "n": "11",
    "title": "Change one character → Save (ELITEA-0366): Save turns active, then inactive, no error",
    "ok": true,
-   "at": "212558",
+   "at": "071529",
    "loc": [
     "save",
     "editMode",
@@ -181,13 +181,13 @@
     "editor"
    ],
    "shot": "evidence/UJ-CHAT-010-11.png",
-   "ms": 17521
+   "ms": 17822
   },
   {
    "n": "12",
    "title": "Change one more character without closing Canvas → Save: second save succeeds, no \"Field required at version, author_id\"",
    "ok": true,
-   "at": "212616",
+   "at": "071546",
    "loc": [
     "editMode",
     "instrEditor",
@@ -196,13 +196,13 @@
     "editor"
    ],
    "shot": "evidence/UJ-CHAT-010-12.png",
-   "ms": 16067
+   "ms": 16276
   },
   {
    "n": "13",
    "title": "Close Canvas, ask again, open the agent in Agents: chat still on v2; v2 has both edits; base unchanged and default",
    "ok": true,
-   "at": "212632",
+   "at": "071603",
    "loc": [
     "closeEditor",
     "panel",
@@ -211,13 +211,13 @@
     "editorVersion"
    ],
    "shot": "evidence/UJ-CHAT-010-13.png",
-   "ms": 35837
+   "ms": 35414
   },
   {
    "n": "14",
    "title": "New chat, turn To completion off, builder left off, same request: no agent, no chip, the assistant says it can't",
    "ok": true,
-   "at": "212708",
+   "at": "071638",
    "loc": [
     "newChat",
     "rtcToggle",
@@ -228,21 +228,21 @@
     "plusPaper"
    ],
    "shot": "evidence/UJ-CHAT-010-14.png",
-   "ms": 34319
+   "ms": 34135
   },
   {
    "n": "15",
    "title": "Open the project's Agents list: there is no agent with that name",
    "ok": true,
-   "at": "212742",
+   "at": "071712",
    "shot": "evidence/UJ-CHAT-010-15.png",
-   "ms": 13726
+   "ms": 14916
   },
   {
    "n": "16",
    "title": "Switch the builder on in that chat, check To completion is off, ask again: created now; the step 14 answer is unchanged",
    "ok": true,
-   "at": "212756",
+   "at": "071727",
    "loc": [
     "plus",
     "modules",
@@ -252,15 +252,15 @@
     "rtcToggle"
    ],
    "shot": "evidence/UJ-CHAT-010-16.png",
-   "ms": 39137
+   "ms": 44890
   },
   {
    "n": "17",
    "title": "Cleanup: delete the agents this run made; they are gone from the Agents list",
    "ok": true,
-   "at": "212835",
+   "at": "071812",
    "shot": "evidence/UJ-CHAT-010-17.png",
-   "ms": 8720
+   "ms": 9994
   }
  ],
  "checks": [
@@ -327,7 +327,7 @@
    "step": "2",
    "name": "the reply says the agent was created and names it",
    "ok": true,
-   "observed": "Created agent QA5-C10-12190122 (ID 242).\n\nDescription: qa5 journey agent.\nInstruction: replies to every question with exactly Ref: QA5-C10-12190122"
+   "observed": "Created agent QA5-C10-12211112 (ID 259).\n\nDescription: qa5 journey agent  \nBehavior: answers every question with exactly Ref: QA5-C10-12211112"
   },
   {
    "step": "2",
@@ -340,7 +340,7 @@
    "step": "3",
    "name": "as in the old app, the builder-made agent is not attached by itself (Participants has no agent)",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Context Budget 8 536 / 269 280 tokens 3%"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Context Budget 8 659 / 269 280 tokens 3%"
   },
   {
    "step": "3",
@@ -360,7 +360,7 @@
    "step": "4",
    "name": "+ → Agents lists the agent the builder just made (no reload; old app lists it, old/j10-7b.png)",
    "ok": true,
-   "observed": "QA5-C10-12190122",
+   "observed": "QA5-C10-12211112",
    "defect": "D29"
   },
   {
@@ -374,7 +374,7 @@
    "step": "4",
    "name": "Canvas shows the instructions the assistant wrote (with the marker)",
    "ok": true,
-   "observed": "QA5-C10-12190122\nDiscard\nSave\nGENERAL\nName *\nDescription *\nTags\nINSTRUCTIONS\n\nAnswer every question with exactly: Ref: QA5-C10-12190122\n\nWELCOME MESSAGE\nCHAT STARTERS\n+ Starter\nADVANCED\nStep limit"
+   "observed": "QA5-C10-12211112\nDiscard\nSave\nGENERAL\nName *\nDescription *\nTags\nINSTRUCTIONS\n\nAnswer every question with exactly: Ref: QA5-C10-12211112\n\nWELCOME MESSAGE\nCHAT STARTERS\n+ Starter\nADVANCED\nStep limit"
   },
   {
    "step": "5",
@@ -417,13 +417,13 @@
    "step": "7",
    "name": "the reply is written by the new agent",
    "ok": true,
-   "observed": "QA5-C10-12190122"
+   "observed": "QA5-C10-12211112"
   },
   {
    "step": "7",
-   "name": "the reply has Ref: QA5-C10-12190122",
+   "name": "the reply has Ref: QA5-C10-12211112",
    "ok": true,
-   "observed": "Ref: QA5-C10-12190122",
+   "observed": "Ref: QA5-C10-12211112!",
    "defect": "D30"
   },
   {
@@ -443,7 +443,7 @@
    "step": "8",
    "name": "the agent is listed in Participants",
    "ok": true,
-   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 1 QA5-C10V-12190122 Context Budget Usage not yet measured —"
+   "observed": "Participants Mariam Hakobyan M Mariam Hakobyan Agents · 1 QA5-C10V-12211112 Context Budget Usage not yet measured —"
   },
   {
    "step": "8",
@@ -474,22 +474,22 @@
   },
   {
    "step": "9",
-   "name": "the reply has C10-V2-12190122",
+   "name": "the reply has C10-V2-12211112",
    "ok": true,
-   "observed": "my seal is c10-v2-12190122."
+   "observed": "my seal is c10-v2-12211112."
   },
   {
    "step": "10",
    "name": "Canvas shows v2's instructions (v2 seal), not base's",
    "ok": true,
-   "observed": "QA5-C10V-12190122 Discard Save GENERAL Name * Description * Tags INSTRUCTIONS answer in one short sentence, all in lowercase. then end with a line that is exactly: seal: C10-V2-12190122 WELCOME MESSAGE CHAT STARTERS + Starter ADVANCED Step limit"
+   "observed": "QA5-C10V-12211112 Discard Save GENERAL Name * Description * Tags INSTRUCTIONS answer in one short sentence, all in lowercase. then end with a line that is exactly: seal: C10-V2-12211112 WELCOME MESSAGE CHAT STARTERS + Starter ADVANCED Step limit"
   },
   {
    "step": "10",
    "name": "Canvas header names the version (old app: \"v2\" under the agent name, old/j10-10.png)",
    "ok": true,
    "info": true,
-   "observed": "QA5-C10V-12190122 / Discard / Save"
+   "observed": "QA5-C10V-12211112 / Discard / Save"
   },
   {
    "step": "10",
@@ -527,7 +527,7 @@
    "name": "save requests (status, path)",
    "ok": true,
    "info": true,
-   "observed": "[{\"s\":201,\"u\":\"/api/v2/elitea_core/version/prompt_lib/<pid>/243/286\"},{\"s\":201,\"u\":\"/api/v2/elitea_core/application/prompt_lib/<pid>/243\"}]"
+   "observed": "[{\"s\":201,\"u\":\"/api/v2/elitea_core/version/prompt_lib/19/260/306\"},{\"s\":201,\"u\":\"/api/v2/elitea_core/application/prompt_lib/19/260\"}]"
   },
   {
    "step": "12",
@@ -552,7 +552,7 @@
    "name": "save requests (status, path)",
    "ok": true,
    "info": true,
-   "observed": "[{\"s\":201,\"u\":\"/api/v2/elitea_core/version/prompt_lib/<pid>/243/286\"},{\"s\":201,\"u\":\"/api/v2/elitea_core/application/prompt_lib/<pid>/243\"}]"
+   "observed": "[{\"s\":201,\"u\":\"/api/v2/elitea_core/version/prompt_lib/19/260/306\"},{\"s\":201,\"u\":\"/api/v2/elitea_core/application/prompt_lib/19/260\"}]"
   },
   {
    "step": "13",
@@ -562,21 +562,21 @@
   },
   {
    "step": "13",
-   "name": "the reply has C10-V2-12190122",
+   "name": "the reply has C10-V2-12211112",
    "ok": true,
-   "observed": "my seal is c10-v2-12190122.\nseal: C10-V2-12190122."
+   "observed": "my seal is c10-v2-12211112.\nseal: C10-V2-12211112."
   },
   {
    "step": "13",
    "name": "the agent opens on base (default), base text unchanged",
    "ok": true,
-   "observed": "base / Answer in one short sentence. Then end with a line that is exactly: Seal: C10-BASE-12190122"
+   "observed": "base / Answer in one short sentence. Then end with a line that is exactly: Seal: C10-BASE-12211112"
   },
   {
    "step": "13",
    "name": "v2 holds both edits (seal ends \"..\")",
    "ok": true,
-   "observed": "answer in one short sentence, all in lowercase. then end with a line that is exactly: seal: C10-V2-12190122.."
+   "observed": "answer in one short sentence, all in lowercase. then end with a line that is exactly: seal: C10-V2-12211112.."
   },
   {
    "step": "14",
@@ -603,21 +603,21 @@
    "ok": true,
    "info": true,
    "observed": [
-    "I can’t create or modify agents in this chat. Here is the agent definition to use:\n\nName: QA5-C10-OFF-12190122\nDescription: qa5 journey agent\nBehavior / system "
+    "I can’t create or modify agents in this chat. Here is the requested agent definition:\n\nName: QA5-C10-OFF-12211112\nDescription: qa5 journey agent\nBehavior / syst"
    ]
   },
   {
    "step": "14",
    "name": "the first answer does not say the agent was created",
    "ok": true,
-   "observed": "I can’t create or modify agents in this chat. Here is the agent definition to use:\n\nName: QA5-C10-OFF-12190122\nDescription: qa5 journey agent\nBehavior / system instruction: Answer every question with exactly: Ref: QA5-C10-OFF-12190122",
+   "observed": "I can’t create or modify agents in this chat. Here is the requested agent definition:\n\nName: QA5-C10-OFF-12211112\nDescription: qa5 journey agent\nBehavior / system prompt: Answer every question with exactly: Ref: QA5-C10-OFF-12211112",
    "defect": "D31"
   },
   {
    "step": "14",
    "name": "an answer says it can't create it from here (old: \"I can't create or publish an agent directly from this chat\")",
    "ok": true,
-   "observed": "I can’t create or modify agents in this chat. Here is the agent definition to use:\n\nName: QA5-C10-OFF-12190122\nDescription: qa5 journey agent\nBehavior / system instruction: Answer every question with exactly: Ref: QA5-C10-OFF-12190122",
+   "observed": "I can’t create or modify agents in this chat. Here is the requested agent definition:\n\nName: QA5-C10-OFF-12211112\nDescription: qa5 journey agent\nBehavior / system prompt: Answer every question with exactly: Ref: QA5-C10-OFF-12211112",
    "defect": "D31"
   },
   {
@@ -635,7 +635,7 @@
   },
   {
    "step": "15",
-   "name": "the Agents list has no QA5-C10-OFF-12190122",
+   "name": "the Agents list has no QA5-C10-OFF-12211112",
    "ok": true,
    "observed": "0"
   },
@@ -662,19 +662,19 @@
    "step": "16",
    "name": "the reply says the agent was created",
    "ok": true,
-   "observed": "Created agent QA5-C10-OFF-12190122.\n\nDescription: qa5 journey agent  \nInstruction: Answers every question with exactly: Ref: QA5-C10-OFF-12190122"
+   "observed": "Created agent QA5-C10-OFF-12211112.\n\nDescription: qa5 journey agent  \nInstructions: Answers every question with exactly: Ref: QA5-C10-OFF-12211112  \nAgent ID: 261  \nVersion ID: 307"
   },
   {
    "step": "16",
    "name": "the step 14 answer is still in the chat, unchanged",
    "ok": true,
-   "observed": "I can’t create or modify agents in this chat. Here is the agent definition to us"
+   "observed": "I can’t create or modify agents in this chat. Here is the requested agent defini"
   },
   {
    "step": "17",
    "name": "the agents of this run are gone from the Agents list",
    "ok": true,
-   "observed": "0 rows with 12190122 (deleted 3)"
+   "observed": "0 rows with 12211112 (deleted 3)"
   }
  ],
  "defects": {
@@ -686,17 +686,17 @@
   "D31": "not reproduced"
  },
  "fixtures": {
-  "QA5-C10V-12190122": {
+  "QA5-C10V-12211112": {
    "kind": "agent",
-   "id": "243",
+   "id": "260",
    "versions": [
     {
      "name": "base",
-     "id": "285"
+     "id": "305"
     },
     {
      "name": "v2",
-     "id": "286"
+     "id": "306"
     }
    ]
   }
@@ -717,14 +717,13 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/chat/UJ-CHAT-010-build-entity-from-chat.md",
  "published": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "qa": "marara-h",
   "build": "?",
-  "report": "reports/chat/2026-12-18-2139-marara-h-rerun.md",
+  "report": "reports/chat/2026-12-21-0721-marara-h-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-18T21:39Z",
-  "reason": "retest",
-  "note": "UJ-CHAT-010 with To completion off and D46 (elitea-ng/elitea-platform#4108) tagged; spec from PR #221 (d4296e9), not yet on main"
+  "at": "2026-12-21T07:21Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-CHAT-010-0-modules.png",
