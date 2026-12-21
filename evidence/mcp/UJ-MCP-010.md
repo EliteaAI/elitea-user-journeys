@@ -1,98 +1,53 @@
-# UJ-MCP-010 — Edit a saved Remote MCP and save or discard the changes: latest run
+# UJ-MCP-010 — Log in and out of an OAuth MCP from its page; the status stays accurate: latest run
 
-**KNOWN** · run `12161347` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS. Minor deviations from TMS** · priority 1
+**KNOWN** · run `12161446` · published 2026-12-16 16:43 UTC · bhargavipatel22 · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS. Minor deviations from TMS** · priority 1
 
-Journey: [UJ-MCP-010](../../journeys/mcp/UJ-MCP-010-edit-remote-mcp.md) · spec: [UJ-MCP-010-edit-remote-mcp.js](../../specs/mcp/journeys/UJ-MCP-010-edit-remote-mcp.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-010.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
+Journey: [UJ-MCP-010](../../journeys/mcp/UJ-MCP-010-mcp-login-logout-oauth.md) · spec: [UJ-MCP-010-mcp-login-logout-oauth.js](../../specs/mcp/journeys/UJ-MCP-010-mcp-login-logout-oauth.js) · report: [2026-12-15-bhargavipatel22.md](../../reports/mcp/2026-12-15-bhargavipatel22.md) · [history](../../history/mcp/UJ-MCP-010.md) · all files: Release [`evidence-mcp`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-mcp)
 
-🎬 **Video of the whole run:** [UJ-MCP-010-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-MCP-010-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **#3951** reproduced
+Known defects: **#3949** reproduced
 
-## Step 0 ✔ Seed one Remote MCP (API)
+## Step 0 ✔ Seed fixture (API): an OAuth Remote MCP with client id and git_secret
 
 
-![UJ-MCP-010-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-0.png)
+![UJ-MCP-010-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-0.png)
 
-## Step 1 ✔ Change the name, save, see it in header, list and after reload (1925)
+## Step 1 ✔ Open the MCP before logging in: status Not Connected with a Login button (3836, 3834, 3838)
 
-- ✔ Save and Discard/Cancel are enabled after the edit → "save=true discard=true"
-- ✔ the header shows the new name → "QA5-J3-edit-12161347-r"
-- ✔ the list shows the new name → "QA5-J3-edit-12161347-r"
-- ✔ the new name persists after reload → "QA5-J3-edit-12161347-r"
+- ✔ status reads Not Connected → "Not Connected"
+- ✔ a Login button is visible and no Logout button → "Login/Logout"
 
-![UJ-MCP-010-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-1.png)
+![UJ-MCP-010-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-1.png)
 
-## Step 2 ✔ Change the URL, save, reload, see it in the form and in Raw Json (1926)
+## Step 2 ✘ Click Login, authorise (grant reused), status becomes Connected with Logout (3836, 3838)
 
-- ✔ Save is enabled after the URL edit → "enabled"
-- ✔ the new URL persists after reload → "https://new-mcp-server.example.com/sse"
-- ✔ Raw Json shows the new url → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://new-mcp-server.example.com/sse\" }, \"type\": \"mcp\" }"
+- ℹ dev goes straight to GitHub on Login; NG first shows an MCP Authorization dialog → "MCP Authorization\nThis MCP server requires OAuth authorization to access its tools. This server requires a pre-registered OAuth application. Please provide your client credentials.\nServer: https://api"
+- ℹ #3949: token exchange answered 5xx (dev: 200) → "[{\"at\":\"091727\",\"status\":502,\"url\":\"/api/v2/elitea_core/mcp_oauth_proxy/20\"}]"
+- ✘ after Login and authorise the status is Connected `[#3949]` → "not-connected | Token exchange failed"
+- ✘ a Logout button replaces Login `[#3949]` → "Logout visible: false"
 
-![UJ-MCP-010-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-2.png)
+![UJ-MCP-010-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-2.png)
+![UJ-MCP-010-2-after-login.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-2-after-login.png)
 
-## Step 3 ✘ Edit the description in Raw Json, see it in the form and after reload (1927)
+## Step 3 ✘ Reload: status stays accurate (3834, TMS 0728)
 
-- ✔ Raw Json contains "name" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✘ Raw Json contains "description" `[#3951]` → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "url" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "timeout" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "cache_ttl" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "ssl_verify" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "enable_caching" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Raw Json contains "selected_tools" → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ Save is enabled after the Raw Json edit → "enabled"
-- ✔ the Form view shows "Updated via raw JSON" → "Updated via raw JSON"
-- ✔ the description persists after reload (Form) → "Updated via raw JSON"
-- ✘ the description persists after reload (Raw Json) `[#3951]` → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+- ✔ status after reload equals status before reload → "not-connected -> not-connected"
+- ✘ after reload the MCP is still Connected `[#3949]` → "not-connected"
 
-![UJ-MCP-010-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-3.png)
-![UJ-MCP-010-3-raw.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-3-raw.png)
+![UJ-MCP-010-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-3.png)
 
-## Step 4 ✔ Edit the description, Discard, nothing is kept (1928)
+## Step 4 ✘ Click Logout and confirm: Login comes back, status Not Connected (2219, 3832, 3834, 3838)
 
-- ✔ Save and Discard/Cancel are enabled → "enabled"
-- ✔ a dialog asks "Are you sure you want to discard changes?" → "Warning / Are you sure you want to discard changes? / Cancel / Discard"
-- ✔ the description reverts to the original → "Updated via raw JSON -> Updated via raw JSON"
-- ✔ Save and Discard/Cancel are disabled again → "save=true discard=true"
+- ℹ Logout not reachable on NG: the login in step 2 never completed (#3949), so logout cannot be exercised → "not-connected"
+- ✘ a Logout button is available to click `[#3949]` → "Logout visible: false"
 
-![UJ-MCP-010-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-4.png)
+![UJ-MCP-010-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-4.png)
 
-## Step 5 ✔ Toggle enable_caching off, save, reload, see it in Raw Json, restore (1929)
+## Step 5 ✔ List page shows no connection badge; status only on the detail page (3834 steps 2-3, 6, 8)
 
-- ✔ enable_caching is checked by default → "checked"
-- ✔ enable_caching stays unchecked after reload → "false"
-- ✔ Raw Json shows "enable_caching": false → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": false, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ enable_caching is back to checked → "true"
+- ℹ list text near the MCP card (dev list has no Connected / Not Connected badge) → "MCPs\nQA5-J10-oauth-12161446\nmcp\nQA5-J8-ctx2-12161443\nmcp\nQA5-J8-ctx-12161443\nmcp\nQA5-J10-oauth-12161438\nmcp\nQA5-J12-ctx-12161436\nmcp\nQA5-J9-gh-two-12161433\nmcp\nQA5-J9-gh-one-12161433\nmcp\nQA5-J9-gh-two-12161430\nmcp\nQA5-J9-gh-one-12161430\nmcp\nQA5-J8-ctx-ng\nmcp\nQA5-J5-slow-1216142
+- ✔ list has no Connected / Not Connected badge, same as dev → "no badge"
 
-![UJ-MCP-010-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-5.png)
-
-## Step 6 ✔ Toggle ssl_verify off, save, reload, see it in Raw Json, restore (1930)
-
-- ✔ ssl_verify is checked by default → "checked"
-- ✔ ssl_verify stays unchecked after reload → "false"
-- ✔ Raw Json shows "ssl_verify": false → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": false, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-- ✔ ssl_verify is back to checked → "true"
-
-![UJ-MCP-010-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-6.png)
-
-## Step 7 ✔ Edit the Headers JSON, save, reload, see it in Raw Json (1931)
-
-- ✔ the Headers editor shows {} by default → "{}"
-- ✔ Save is enabled after the headers edit → "enabled"
-- ✔ Headers show the custom header after reload → "{ \"X-Custom-Header\": \"test-value\" }"
-- ✔ Raw Json holds the custom header → "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"headers\": { \"X-Custom-Header\": \"test-value\" }, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
-
-![UJ-MCP-010-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-7.png)
-
-## Step 8 ✔ Client Secret: Password is the default, switch to Secret, pick git_secret, save, reload (1932)
-
-- ✔ the Secret/Password toggle is shown → "visible"
-- ✔ Password is the default mode → "true"
-- ✔ Secret mode becomes active → "true"
-- ✔ Save is enabled after picking the secret → "enabled"
-- ✔ Secret mode is active after reload → "true"
-- ✔ the saved secret reference git_secret shows after reload → "git_secret on page: true"
-
-![UJ-MCP-010-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-8.png)
-![UJ-MCP-010-8-options.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-8-options.png)
+![UJ-MCP-010-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-017-5.png)
 

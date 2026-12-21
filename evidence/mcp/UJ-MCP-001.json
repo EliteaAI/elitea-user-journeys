@@ -1,0 +1,330 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-001-create-remote-mcp-minimal.js",
+ "run": "12161227",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Fix fixture names",
+   "ok": true,
+   "at": "065742",
+   "shot": "evidence/j1-0.png",
+   "ms": 4929
+  },
+  {
+   "n": "1",
+   "title": "Open the MCP type page, read Local and Remote sections (1949, NG half)",
+   "ok": false,
+   "at": "065747",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "docLink",
+    "filterLocal",
+    "filterRemote"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 15338
+  },
+  {
+   "n": "2",
+   "title": "Open the Remote MCP form: empty, Save disabled (1921)",
+   "ok": false,
+   "at": "065802",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "nameField",
+    "save"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 8565
+  },
+  {
+   "n": "3",
+   "title": "Name missing: Save shows \"Field is required\" and creates nothing (1924)",
+   "ok": true,
+   "at": "065811",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "nameField",
+    "urlField",
+    "save",
+    "required"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 12701
+  },
+  {
+   "n": "4",
+   "title": "URL missing: Save shows \"Field is required\" and creates nothing (1923)",
+   "ok": false,
+   "at": "065823",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "nameField",
+    "save",
+    "required"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 13895
+  },
+  {
+   "n": "5",
+   "title": "Cancel during creation: warning, Discard returns to the MCP list (1960)",
+   "ok": false,
+   "at": "065837",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "nameField",
+    "urlField",
+    "cancel",
+    "dialog",
+    "discard",
+    "listHeading"
+   ],
+   "shot": "evidence/j1-5.png",
+   "ms": 22642
+  },
+  {
+   "n": "6",
+   "title": "Create with name + URL only, open the detail page, see it in the list (1921)",
+   "ok": false,
+   "at": "065900",
+   "loc": [
+    "typeHeading",
+    "remoteCard",
+    "nameField",
+    "urlField",
+    "save",
+    "listHeading",
+    "card"
+   ],
+   "shot": "evidence/j1-6.png",
+   "ms": 18518
+  },
+  {
+   "n": "7",
+   "title": "Open the detail page, go back to the list with the breadcrumb (1961)",
+   "ok": true,
+   "at": "065918",
+   "loc": [
+    "card",
+    "crumb",
+    "listHeading"
+   ],
+   "shot": "evidence/j1-7.png",
+   "ms": 11544
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "heading \"Choose the MCP type\" and the Local message show",
+   "ok": true,
+   "observed": "MCPs\nNew MCP\nChoose the MCP type\nLocal\nRemote\nLOCAL\nStill no local MCP available. Follow creation guides in our Documentation.\nREMOTE\nRemote MCP"
+  },
+  {
+   "step": "1",
+   "name": "Documentation link points to the local-MCP guide (create-and-use-server-stdio)",
+   "ok": false,
+   "observed": "/docs/integrations/mcp/remote-mcp",
+   "defect": "minor-local-docs-link"
+  },
+  {
+   "step": "1",
+   "name": "Remote MCP card is visible",
+   "ok": true,
+   "observed": "Remote MCP"
+  },
+  {
+   "step": "1",
+   "name": "Local filter hides the Remote MCP card",
+   "ok": true,
+   "observed": "MCPs\nNew MCP\nChoose the MCP type\nLocal\nRemote\nNo MCPs found\nTry adjusting your search terms"
+  },
+  {
+   "step": "1",
+   "name": "Remote filter shows the Remote MCP card",
+   "ok": true,
+   "observed": "Remote MCP"
+  },
+  {
+   "step": "2",
+   "name": "the Remote form opens at /mcps/create/mcp",
+   "ok": false,
+   "observed": "/app/mcps/create",
+   "defect": "#3950"
+  },
+  {
+   "step": "2",
+   "name": "Save is disabled on the empty form",
+   "ok": false,
+   "observed": "disabled=false",
+   "defect": "#3950"
+  },
+  {
+   "step": "3",
+   "name": "\"Field is required\" shows under the name",
+   "ok": true,
+   "observed": "errors=1"
+  },
+  {
+   "step": "3",
+   "name": "the page stays on the create form",
+   "ok": true,
+   "observed": "/app/mcps/create"
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled once a name is added",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "4",
+   "name": "\"Field is required\" shows under the URL",
+   "ok": false,
+   "observed": "errors=0 url=/app/mcps/all/174",
+   "defect": "#3950"
+  },
+  {
+   "step": "4",
+   "name": "the page stays on the create form (no MCP created)",
+   "ok": false,
+   "observed": "/app/mcps/all/174",
+   "defect": "#3950"
+  },
+  {
+   "step": "5",
+   "name": "a warning dialog asks to confirm",
+   "ok": true,
+   "observed": "Warning / Are you sure you want to cancel creation of this MCP? / Cancel / Discard"
+  },
+  {
+   "step": "5",
+   "name": "dialog asks to cancel the creation",
+   "ok": true,
+   "observed": "Warning / Are you sure you want to cancel creation of this MCP? / Cancel / Discard"
+  },
+  {
+   "step": "5",
+   "name": "Discard returns to the MCP list, not the type page",
+   "ok": false,
+   "observed": "/app/mcps/create | MCPs\nNew MCP\nChoose the MCP type\nLocal\nRemote\nLOCAL\nStill no local MCP available. Follow creation guides in our Document",
+   "defect": "spec-check-1960-outdated"
+  },
+  {
+   "step": "5",
+   "name": "the cancelled MCP is not in the list",
+   "ok": true,
+   "observed": "absent"
+  },
+  {
+   "step": "6",
+   "name": "Save is enabled with name and URL",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "6",
+   "name": "the detail page opens with the new name",
+   "ok": true,
+   "observed": "/app/mcps/all/176"
+  },
+  {
+   "step": "6",
+   "name": "the new MCP is in the list",
+   "ok": true,
+   "observed": "QA5-J1-min-12161227"
+  },
+  {
+   "step": "6",
+   "name": "its card shows the \"Remote\" type badge",
+   "ok": false,
+   "observed": "badge text on page: mcp,mcp,mcp",
+   "defect": "#3956"
+  },
+  {
+   "step": "7",
+   "name": "the detail page shows a way back (MCPs breadcrumb)",
+   "ok": true,
+   "observed": "crumb"
+  },
+  {
+   "step": "7",
+   "name": "the MCP list shows again",
+   "ok": true,
+   "observed": "/app/mcps/all"
+  },
+  {
+   "step": "7",
+   "name": "the new MCP is still listed",
+   "ok": true,
+   "observed": "QA5-J1-min-12161227"
+  }
+ ],
+ "defects": {
+  "minor-local-docs-link": "reproduced",
+  "#3950": "reproduced",
+  "#3956": "reproduced",
+  "spec-check-1960-outdated": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "065833",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/174"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-001",
+ "slug": "create-remote-mcp-minimal",
+ "n": 1,
+ "title": "Create a Remote MCP with only the required fields and see it in the list",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-001-create-remote-mcp-minimal.md",
+ "assets": [
+  "UJ-MCP-001-0.png",
+  "UJ-MCP-001-1.png",
+  "UJ-MCP-001-2.png",
+  "UJ-MCP-001-3.png",
+  "UJ-MCP-001-4.png",
+  "UJ-MCP-001-5.png",
+  "UJ-MCP-001-6.png",
+  "UJ-MCP-001-7.png",
+  "UJ-MCP-001-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-0.png",
+  "UJ-MCP-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-1.png",
+  "UJ-MCP-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-2.png",
+  "UJ-MCP-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-3.png",
+  "UJ-MCP-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-4.png",
+  "UJ-MCP-001-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-5.png",
+  "UJ-MCP-001-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-6.png",
+  "UJ-MCP-001-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-7.png",
+  "UJ-MCP-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-008-KNOWN.webm"
+ }
+}

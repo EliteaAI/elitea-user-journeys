@@ -1,186 +1,227 @@
 {
- "spec": "specs/mcp/journeys/UJ-MCP-013-find-mcp-in-list.js",
- "run": "12161227",
+ "spec": "specs/mcp/journeys/UJ-MCP-013-pipeline-authorize-mcp-names-toolkit.js",
+ "run": "12161700",
  "base": "https://demo.elitea.ai",
  "project": "20",
  "ok": false,
  "steps": [
   {
    "n": "0",
-   "title": "Seed fixtures (API)",
+   "title": "Seed fixtures (API): OAuth MCP, pipeline with an MCP node, agent with the MCP, nested pipelines",
    "ok": true,
-   "at": "065753",
-   "shot": "evidence/j6-0.png",
-   "ms": 7499
+   "at": "113007",
+   "shot": "evidence/j13-0.png",
+   "ms": 11448
   },
   {
    "n": "1",
-   "title": "Search by name (ELITEA-1941)",
-   "ok": true,
-   "at": "065800",
-   "shot": "evidence/j6-1.png",
-   "ms": 26741
+   "title": "2749 steps 1-5: pipeline page: MCP shows Log in; chat names the toolkit",
+   "ok": false,
+   "at": "113019",
+   "loc": [
+    "testPipeline"
+   ],
+   "shot": "evidence/j13-1.png",
+   "ms": 178923
   },
   {
    "n": "2",
-   "title": "Type filter: Remote (ELITEA-1942)",
+   "title": "2749 steps 6-11: the same pipeline from the Chat page",
    "ok": false,
-   "at": "065827",
-   "shot": "evidence/j6-2.png",
-   "ms": 3385
+   "at": "113317",
+   "shot": "evidence/j13-2.png",
+   "ms": 173561
   },
   {
    "n": "3",
-   "title": "Type filter: Local option (ELITEA-1943)",
+   "title": "2749 steps 12-17: nested pipeline on the pipeline page",
    "ok": false,
-   "at": "065831",
-   "shot": "evidence/j6-3.png",
-   "ms": 3349
+   "at": "113611",
+   "loc": [
+    "testPipeline"
+   ],
+   "shot": "evidence/j13-3.png",
+   "ms": 53932
   },
   {
    "n": "4",
-   "title": "Card / Table view toggle (ELITEA-1944)",
+   "title": "2749 steps 18-23: nested pipeline from the Chat page",
    "ok": false,
-   "at": "065834",
-   "shot": "evidence/j6-4.png",
-   "ms": 3361
+   "at": "113705",
+   "shot": "evidence/j13-4.png",
+   "ms": 53834
   },
   {
    "n": "5",
-   "title": "Mixed types: badge matches the type (ELITEA-1958)",
-   "ok": false,
-   "at": "065837",
-   "shot": "evidence/j6-5.png",
-   "ms": 5050
-  },
-  {
-   "n": "6",
-   "title": "Pin and unpin (ELITEA-1945)",
-   "ok": false,
-   "at": "065842",
-   "shot": "evidence/j6-6.png",
-   "ms": 14817
+   "title": "NO CASE FILE (e): authorise, then the pipeline resumes and the MCP tool runs",
+   "ok": true,
+   "at": "113759",
+   "shot": "evidence/j13-5.png",
+   "ms": 1933
   }
  ],
  "checks": [
   {
    "step": "1",
-   "name": "search box has the dev placeholder \"Search MCPs\"",
+   "name": "TOOLS lists the MCP",
    "ok": true,
-   "observed": "Search MCPs"
+   "observed": "QA5-J13-gh-12161700"
   },
   {
    "step": "1",
-   "name": "searching the DeepWiki fixture name shows only that MCP",
-   "ok": true,
-   "observed": "QA5-J6-deepwiki-12161227"
+   "name": "the MCP shows a Log in button (not authorised)",
+   "ok": false,
+   "observed": "Log in buttons=0",
+   "defect": "#3959"
   },
   {
    "step": "1",
-   "name": "a name that matches nothing shows the empty state",
-   "ok": true,
-   "observed": "0 cards"
+   "name": "the pipeline answers with an authorization card",
+   "ok": false,
+   "observed": "A5-J13-pipe-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
   },
   {
    "step": "1",
-   "name": "clearing the search brings all MCPs back (all three fixtures listed)",
-   "ok": true,
-   "observed": "20 cards"
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "1",
+   "name": "the card has Authorize, Skip and Authorization details",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "1",
+   "name": "the run step names the MCP authorize call",
+   "ok": false,
+   "observed": "ar Test Get my GitHub repositories 3 minutes ago QA5-J13-pipe-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
   },
   {
    "step": "2",
-   "name": "the Types filter offers a Remote option",
+   "name": "the chat shows an authorization card",
    "ok": false,
-   "observed": "Local=false Remote=false",
-   "defect": "#3956"
+   "observed": "e-12161700 This pipeline uses a node type that is not available on this deployment. Open the pipeline to see which node, then remove or replace it. PIPELINE_NODE_TYPE_NOT_AVAILABLE Details for support 3 minutes ago Runs (1) QA5-J13-pipe-12161700 base",
+   "defect": "#3960"
   },
   {
    "step": "2",
-   "name": "Types chips present",
-   "ok": true,
-   "info": true,
-   "observed": "List / New MCP / Folders / All / Pinned / 2 / QA5-j7-folder-12161223 / 0 / QA5-J7-folder / 0 / TYPES / mcp / TB"
-  },
-  {
-   "step": "3",
-   "name": "the Types filter offers a Local option",
+   "name": "the card names the toolkit",
    "ok": false,
-   "observed": "no Local option",
-   "defect": "#3956"
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "2",
+   "name": "the card is readable: Authorize and Skip",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
   },
   {
    "step": "3",
-   "name": "Local filtering",
-   "ok": true,
-   "info": true,
-   "observed": "NOT RUN: Local MCP client not set up (only the option is checked)"
+   "name": "an authorization card appears for the nested agent's MCP",
+   "ok": false,
+   "observed": "Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
+  },
+  {
+   "step": "3",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "3",
+   "name": "the nested context is clear: the run shows inner pipeline > agent",
+   "ok": false,
+   "observed": "ode State End Agent_1 Agent Entrypoint QA5-J13-inner-12161700 {input} Input Output Clear Test Thota Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) Claude Haiku 5.5",
+   "defect": "#3960"
   },
   {
    "step": "4",
-   "name": "a Table view and a Card view button exist",
+   "name": "the chat shows an authorization card for the nested MCP",
    "ok": false,
-   "observed": "table=0 card=0",
-   "defect": "minor-no-table-view"
+   "observed": "tel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) QA5-J13-outer-12161700 base",
+   "defect": "#3960"
+  },
+  {
+   "step": "4",
+   "name": "the card names the toolkit",
+   "ok": false,
+   "observed": "",
+   "defect": "#3960"
+  },
+  {
+   "step": "4",
+   "name": "the nested context is clear: the run shows inner pipeline > agent",
+   "ok": false,
+   "observed": "Chats New Chat Thota Bhargavi Patel Run the main workflow: get my GitHub repositories 1 minute ago QA5-J13-outer-12161700 Delegation refused Agent_1 could not use QA5-J13-gh-12161700 from QA5-J13-inner-12161700. This delegation is not approved. Review delegation Details for support 1 minute ago Runs (1) QA5-J13-outer-12161700 base",
+   "defect": "#3960"
   },
   {
    "step": "5",
-   "name": "each Remote MCP card shows the type badge \"Remote\"",
-   "ok": false,
-   "observed": "QA5-J6-context7-12161227 / mcp",
-   "defect": "#3956"
-  },
-  {
-   "step": "6",
-   "name": "the MCP is not first before pinning (precondition)",
+   "name": "authorise then resume",
    "ok": true,
-   "observed": "QA5-J6-deepwiki-12161227|QA5-J6-mslearn-12161227|QA5-J6-context7-12161227"
-  },
-  {
-   "step": "6",
-   "name": "pinning moves the MCP to the top of the list",
-   "ok": false,
-   "observed": "QA5-J6-deepwiki-12161227|QA5-J6-mslearn-12161227|QA5-J6-context7-12161227",
-   "defect": "#3957"
-  },
-  {
-   "step": "6",
-   "name": "the pin button now says Unpin",
-   "ok": true,
-   "observed": "Unpin QA5-J6-context7-12161227"
-  },
-  {
-   "step": "6",
-   "name": "the Pinned folder count goes up by 1",
-   "ok": true,
-   "observed": "before=2 after=3"
-  },
-  {
-   "step": "6",
-   "name": "unpinning returns the MCP to its place",
-   "ok": true,
-   "observed": "before=2 after=2"
+   "info": true,
+   "observed": "NOT RUN: needs a manual GitHub authorise step"
   }
  ],
  "defects": {
-  "#3956": "reproduced",
-  "minor-no-table-view": "reproduced",
-  "#3957": "reproduced"
+  "#3959": "reproduced",
+  "#3960": "reproduced"
  },
  "fixtures": {
-  "QA5-J6-context7-12161227": {
+  "QA5-J13-gh-12161700": {
    "kind": "mcp",
-   "id": "171",
+   "id": "259",
    "versions": []
   },
-  "QA5-J6-mslearn-12161227": {
-   "kind": "mcp",
-   "id": "172",
-   "versions": []
+  "QA5-J13-pipe-12161700": {
+   "kind": "pipeline",
+   "id": "624",
+   "versions": [
+    {
+     "name": "base",
+     "id": "691"
+    }
+   ]
   },
-  "QA5-J6-deepwiki-12161227": {
-   "kind": "mcp",
-   "id": "173",
-   "versions": []
+  "QA5-J13-agent-12161700": {
+   "kind": "agent",
+   "id": "625",
+   "versions": [
+    {
+     "name": "base",
+     "id": "692"
+    }
+   ]
+  },
+  "QA5-J13-inner-12161700": {
+   "kind": "pipeline",
+   "id": "626",
+   "versions": [
+    {
+     "name": "base",
+     "id": "693"
+    }
+   ]
+  },
+  "QA5-J13-outer-12161700": {
+   "kind": "pipeline",
+   "id": "627",
+   "versions": [
+    {
+     "name": "base",
+     "id": "694"
+    }
+   ]
   }
  },
  "watched": {},
@@ -190,13 +231,13 @@
  "env_suspect": false,
  "verdict": "KNOWN",
  "id": "UJ-MCP-013",
- "slug": "find-mcp-in-list",
- "n": 6,
- "title": "Find an MCP in a busy list: search, type filter, card / table view, pin",
- "priority": "2",
+ "slug": "pipeline-authorize-mcp-names-toolkit",
+ "n": 13,
+ "title": "A pipeline run asks me to authorize an MCP and names it",
+ "priority": "1",
  "area": "mcp",
- "old_status": "DIFFERS",
- "report_verdict": "PARTIAL",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
  "published": {
   "date": "2026-12-15",
   "qa": "bhargavipatel22",
@@ -205,25 +246,33 @@
   "kind": "round",
   "at": "2026-12-16T16:43Z"
  },
- "journey_doc": "journeys/mcp/UJ-MCP-013-find-mcp-in-list.md",
+ "journey_doc": "journeys/mcp/UJ-MCP-013-pipeline-authorize-mcp-names-toolkit.md",
  "assets": [
   "UJ-MCP-013-0.png",
+  "UJ-MCP-013-1-card.png",
+  "UJ-MCP-013-1-tools.png",
   "UJ-MCP-013-1.png",
+  "UJ-MCP-013-2-card.png",
   "UJ-MCP-013-2.png",
+  "UJ-MCP-013-3-card.png",
   "UJ-MCP-013-3.png",
+  "UJ-MCP-013-4-card.png",
   "UJ-MCP-013-4.png",
   "UJ-MCP-013-5.png",
-  "UJ-MCP-013-6.png",
   "UJ-MCP-013-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-MCP-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-0.png",
-  "UJ-MCP-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-1.png",
-  "UJ-MCP-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-2.png",
-  "UJ-MCP-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-3.png",
-  "UJ-MCP-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-4.png",
-  "UJ-MCP-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-5.png",
-  "UJ-MCP-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-6.png",
-  "UJ-MCP-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-KNOWN.webm"
+  "UJ-MCP-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-0.png",
+  "UJ-MCP-013-1-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1-card.png",
+  "UJ-MCP-013-1-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1-tools.png",
+  "UJ-MCP-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-1.png",
+  "UJ-MCP-013-2-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-2-card.png",
+  "UJ-MCP-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-2.png",
+  "UJ-MCP-013-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-3-card.png",
+  "UJ-MCP-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-3.png",
+  "UJ-MCP-013-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-4-card.png",
+  "UJ-MCP-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-4.png",
+  "UJ-MCP-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-5.png",
+  "UJ-MCP-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-020-KNOWN.webm"
  }
 }

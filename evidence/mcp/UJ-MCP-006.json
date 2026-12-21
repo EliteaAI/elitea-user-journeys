@@ -1,0 +1,229 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-006-find-mcp-in-list.js",
+ "run": "12161227",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed fixtures (API)",
+   "ok": true,
+   "at": "065753",
+   "shot": "evidence/j6-0.png",
+   "ms": 7499
+  },
+  {
+   "n": "1",
+   "title": "Search by name (ELITEA-1941)",
+   "ok": true,
+   "at": "065800",
+   "shot": "evidence/j6-1.png",
+   "ms": 26741
+  },
+  {
+   "n": "2",
+   "title": "Type filter: Remote (ELITEA-1942)",
+   "ok": false,
+   "at": "065827",
+   "shot": "evidence/j6-2.png",
+   "ms": 3385
+  },
+  {
+   "n": "3",
+   "title": "Type filter: Local option (ELITEA-1943)",
+   "ok": false,
+   "at": "065831",
+   "shot": "evidence/j6-3.png",
+   "ms": 3349
+  },
+  {
+   "n": "4",
+   "title": "Card / Table view toggle (ELITEA-1944)",
+   "ok": false,
+   "at": "065834",
+   "shot": "evidence/j6-4.png",
+   "ms": 3361
+  },
+  {
+   "n": "5",
+   "title": "Mixed types: badge matches the type (ELITEA-1958)",
+   "ok": false,
+   "at": "065837",
+   "shot": "evidence/j6-5.png",
+   "ms": 5050
+  },
+  {
+   "n": "6",
+   "title": "Pin and unpin (ELITEA-1945)",
+   "ok": false,
+   "at": "065842",
+   "shot": "evidence/j6-6.png",
+   "ms": 14817
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "search box has the dev placeholder \"Search MCPs\"",
+   "ok": true,
+   "observed": "Search MCPs"
+  },
+  {
+   "step": "1",
+   "name": "searching the DeepWiki fixture name shows only that MCP",
+   "ok": true,
+   "observed": "QA5-J6-deepwiki-12161227"
+  },
+  {
+   "step": "1",
+   "name": "a name that matches nothing shows the empty state",
+   "ok": true,
+   "observed": "0 cards"
+  },
+  {
+   "step": "1",
+   "name": "clearing the search brings all MCPs back (all three fixtures listed)",
+   "ok": true,
+   "observed": "20 cards"
+  },
+  {
+   "step": "2",
+   "name": "the Types filter offers a Remote option",
+   "ok": false,
+   "observed": "Local=false Remote=false",
+   "defect": "#3956"
+  },
+  {
+   "step": "2",
+   "name": "Types chips present",
+   "ok": true,
+   "info": true,
+   "observed": "List / New MCP / Folders / All / Pinned / 2 / QA5-j7-folder-12161223 / 0 / QA5-J7-folder / 0 / TYPES / mcp / TB"
+  },
+  {
+   "step": "3",
+   "name": "the Types filter offers a Local option",
+   "ok": false,
+   "observed": "no Local option",
+   "defect": "#3956"
+  },
+  {
+   "step": "3",
+   "name": "Local filtering",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: Local MCP client not set up (only the option is checked)"
+  },
+  {
+   "step": "4",
+   "name": "a Table view and a Card view button exist",
+   "ok": false,
+   "observed": "table=0 card=0",
+   "defect": "minor-no-table-view"
+  },
+  {
+   "step": "5",
+   "name": "each Remote MCP card shows the type badge \"Remote\"",
+   "ok": false,
+   "observed": "QA5-J6-context7-12161227 / mcp",
+   "defect": "#3956"
+  },
+  {
+   "step": "6",
+   "name": "the MCP is not first before pinning (precondition)",
+   "ok": true,
+   "observed": "QA5-J6-deepwiki-12161227|QA5-J6-mslearn-12161227|QA5-J6-context7-12161227"
+  },
+  {
+   "step": "6",
+   "name": "pinning moves the MCP to the top of the list",
+   "ok": false,
+   "observed": "QA5-J6-deepwiki-12161227|QA5-J6-mslearn-12161227|QA5-J6-context7-12161227",
+   "defect": "#3957"
+  },
+  {
+   "step": "6",
+   "name": "the pin button now says Unpin",
+   "ok": true,
+   "observed": "Unpin QA5-J6-context7-12161227"
+  },
+  {
+   "step": "6",
+   "name": "the Pinned folder count goes up by 1",
+   "ok": true,
+   "observed": "before=2 after=3"
+  },
+  {
+   "step": "6",
+   "name": "unpinning returns the MCP to its place",
+   "ok": true,
+   "observed": "before=2 after=2"
+  }
+ ],
+ "defects": {
+  "#3956": "reproduced",
+  "minor-no-table-view": "reproduced",
+  "#3957": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J6-context7-12161227": {
+   "kind": "mcp",
+   "id": "171",
+   "versions": []
+  },
+  "QA5-J6-mslearn-12161227": {
+   "kind": "mcp",
+   "id": "172",
+   "versions": []
+  },
+  "QA5-J6-deepwiki-12161227": {
+   "kind": "mcp",
+   "id": "173",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-006",
+ "slug": "find-mcp-in-list",
+ "n": 6,
+ "title": "Find an MCP in a busy list: search, type filter, card / table view, pin",
+ "priority": "2",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-006-find-mcp-in-list.md",
+ "assets": [
+  "UJ-MCP-006-0.png",
+  "UJ-MCP-006-1.png",
+  "UJ-MCP-006-2.png",
+  "UJ-MCP-006-3.png",
+  "UJ-MCP-006-4.png",
+  "UJ-MCP-006-5.png",
+  "UJ-MCP-006-6.png",
+  "UJ-MCP-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-0.png",
+  "UJ-MCP-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-1.png",
+  "UJ-MCP-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-2.png",
+  "UJ-MCP-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-3.png",
+  "UJ-MCP-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-4.png",
+  "UJ-MCP-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-5.png",
+  "UJ-MCP-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-6.png",
+  "UJ-MCP-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-013-KNOWN.webm"
+ }
+}

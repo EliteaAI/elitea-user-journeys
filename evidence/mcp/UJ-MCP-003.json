@@ -1,0 +1,474 @@
+{
+ "spec": "specs/mcp/journeys/UJ-MCP-003-edit-remote-mcp.js",
+ "run": "12161347",
+ "base": "https://demo.elitea.ai",
+ "project": "20",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed one Remote MCP (API)",
+   "ok": true,
+   "at": "081720",
+   "shot": "evidence/j3-0.png",
+   "ms": 5860
+  },
+  {
+   "n": "1",
+   "title": "Change the name, save, see it in header, list and after reload (1925)",
+   "ok": true,
+   "at": "081726",
+   "loc": [
+    "name",
+    "save",
+    "discard",
+    "card"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 39915
+  },
+  {
+   "n": "2",
+   "title": "Change the URL, save, reload, see it in the form and in Raw Json (1926)",
+   "ok": true,
+   "at": "081806",
+   "loc": [
+    "name",
+    "url",
+    "save",
+    "rawBtn",
+    "cm"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 41936
+  },
+  {
+   "n": "3",
+   "title": "Edit the description in Raw Json, see it in the form and after reload (1927)",
+   "ok": false,
+   "at": "081848",
+   "loc": [
+    "name",
+    "rawBtn",
+    "cm",
+    "save",
+    "formBtn",
+    "desc"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 41654
+  },
+  {
+   "n": "4",
+   "title": "Edit the description, Discard, nothing is kept (1928)",
+   "ok": true,
+   "at": "081930",
+   "loc": [
+    "name",
+    "desc",
+    "save",
+    "discard",
+    "dlg",
+    "dlgDiscard"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 20812
+  },
+  {
+   "n": "5",
+   "title": "Toggle enable_caching off, save, reload, see it in Raw Json, restore (1929)",
+   "ok": true,
+   "at": "081951",
+   "loc": [
+    "name",
+    "caching",
+    "save",
+    "rawBtn",
+    "cm"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 38844
+  },
+  {
+   "n": "6",
+   "title": "Toggle ssl_verify off, save, reload, see it in Raw Json, restore (1930)",
+   "ok": true,
+   "at": "082029",
+   "loc": [
+    "name",
+    "ssl",
+    "save",
+    "rawBtn",
+    "cm"
+   ],
+   "shot": "evidence/j3-6.png",
+   "ms": 38280
+  },
+  {
+   "n": "7",
+   "title": "Edit the Headers JSON, save, reload, see it in Raw Json (1931)",
+   "ok": true,
+   "at": "082108",
+   "loc": [
+    "name",
+    "cm",
+    "desc",
+    "save",
+    "rawBtn"
+   ],
+   "shot": "evidence/j3-7.png",
+   "ms": 29548
+  },
+  {
+   "n": "8",
+   "title": "Client Secret: Password is the default, switch to Secret, pick git_secret, save, reload (1932)",
+   "ok": true,
+   "at": "082137",
+   "loc": [
+    "name",
+    "secretBtn",
+    "passwordBtn",
+    "save"
+   ],
+   "shot": "evidence/j3-8.png",
+   "ms": 32034
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "Save and Discard/Cancel are enabled after the edit",
+   "ok": true,
+   "observed": "save=true discard=true"
+  },
+  {
+   "step": "1",
+   "name": "the header shows the new name",
+   "ok": true,
+   "observed": "QA5-J3-edit-12161347-r"
+  },
+  {
+   "step": "1",
+   "name": "the list shows the new name",
+   "ok": true,
+   "observed": "QA5-J3-edit-12161347-r"
+  },
+  {
+   "step": "1",
+   "name": "the new name persists after reload",
+   "ok": true,
+   "observed": "QA5-J3-edit-12161347-r"
+  },
+  {
+   "step": "2",
+   "name": "Save is enabled after the URL edit",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "2",
+   "name": "the new URL persists after reload",
+   "ok": true,
+   "observed": "https://new-mcp-server.example.com/sse"
+  },
+  {
+   "step": "2",
+   "name": "Raw Json shows the new url",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://new-mcp-server.example.com/sse\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"name\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"description\"",
+   "ok": false,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }",
+   "defect": "#3951"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"url\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"timeout\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"cache_ttl\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"ssl_verify\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"enable_caching\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Raw Json contains \"selected_tools\"",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled after the Raw Json edit",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "3",
+   "name": "the Form view shows \"Updated via raw JSON\"",
+   "ok": true,
+   "observed": "Updated via raw JSON"
+  },
+  {
+   "step": "3",
+   "name": "the description persists after reload (Form)",
+   "ok": true,
+   "observed": "Updated via raw JSON"
+  },
+  {
+   "step": "3",
+   "name": "the description persists after reload (Raw Json)",
+   "ok": false,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }",
+   "defect": "#3951"
+  },
+  {
+   "step": "4",
+   "name": "Save and Discard/Cancel are enabled",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "4",
+   "name": "a dialog asks \"Are you sure you want to discard changes?\"",
+   "ok": true,
+   "observed": "Warning / Are you sure you want to discard changes? / Cancel / Discard"
+  },
+  {
+   "step": "4",
+   "name": "the description reverts to the original",
+   "ok": true,
+   "observed": "Updated via raw JSON -> Updated via raw JSON"
+  },
+  {
+   "step": "4",
+   "name": "Save and Discard/Cancel are disabled again",
+   "ok": true,
+   "observed": "save=true discard=true"
+  },
+  {
+   "step": "5",
+   "name": "enable_caching is checked by default",
+   "ok": true,
+   "observed": "checked"
+  },
+  {
+   "step": "5",
+   "name": "enable_caching stays unchecked after reload",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "5",
+   "name": "Raw Json shows \"enable_caching\": false",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": false, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "5",
+   "name": "enable_caching is back to checked",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "6",
+   "name": "ssl_verify is checked by default",
+   "ok": true,
+   "observed": "checked"
+  },
+  {
+   "step": "6",
+   "name": "ssl_verify stays unchecked after reload",
+   "ok": true,
+   "observed": "false"
+  },
+  {
+   "step": "6",
+   "name": "Raw Json shows \"ssl_verify\": false",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"selected_tools\": [], \"ssl_verify\": false, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "6",
+   "name": "ssl_verify is back to checked",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "7",
+   "name": "the Headers editor shows {} by default",
+   "ok": true,
+   "observed": "{}"
+  },
+  {
+   "step": "7",
+   "name": "Save is enabled after the headers edit",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "7",
+   "name": "Headers show the custom header after reload",
+   "ok": true,
+   "observed": "{ \"X-Custom-Header\": \"test-value\" }"
+  },
+  {
+   "step": "7",
+   "name": "Raw Json holds the custom header",
+   "ok": true,
+   "observed": "{ \"name\": \"QA5-J3-edit-12161347\", \"settings\": { \"cache_ttl\": 300, \"enable_caching\": true, \"headers\": { \"X-Custom-Header\": \"test-value\" }, \"selected_tools\": [], \"ssl_verify\": true, \"timeout\": 300, \"url\": \"https://mcp.context7.com/mcp\" }, \"type\": \"mcp\" }"
+  },
+  {
+   "step": "8",
+   "name": "the Secret/Password toggle is shown",
+   "ok": true,
+   "observed": "visible"
+  },
+  {
+   "step": "8",
+   "name": "Password is the default mode",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "8",
+   "name": "Secret mode becomes active",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "8",
+   "name": "Save is enabled after picking the secret",
+   "ok": true,
+   "observed": "enabled"
+  },
+  {
+   "step": "8",
+   "name": "Secret mode is active after reload",
+   "ok": true,
+   "observed": "true"
+  },
+  {
+   "step": "8",
+   "name": "the saved secret reference git_secret shows after reload",
+   "ok": true,
+   "observed": "git_secret on page: true"
+  }
+ ],
+ "defects": {
+  "#3951": "reproduced"
+ },
+ "fixtures": {
+  "QA5-J3-edit-12161347": {
+   "kind": "mcp",
+   "id": "198",
+   "versions": []
+  }
+ },
+ "watched": {},
+ "server_errors": [
+  {
+   "at": "081828",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/198"
+  },
+  {
+   "at": "081838",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/198"
+  },
+  {
+   "at": "082045",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/198"
+  },
+  {
+   "at": "082055",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/198"
+  },
+  {
+   "at": "082204",
+   "status": 500,
+   "url": "/api/v2/elitea_core/toolkit_available_tools/prompt_lib/20/198"
+  }
+ ],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MCP-003",
+ "slug": "edit-remote-mcp",
+ "n": 3,
+ "title": "Edit a saved Remote MCP and save or discard the changes",
+ "priority": "1",
+ "area": "mcp",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-15",
+  "qa": "bhargavipatel22",
+  "build": "demo.elitea.ai (version not shown in the UI)",
+  "report": "reports/mcp/2026-12-15-bhargavipatel22.md",
+  "kind": "round",
+  "at": "2026-12-16T16:43Z"
+ },
+ "journey_doc": "journeys/mcp/UJ-MCP-003-edit-remote-mcp.md",
+ "assets": [
+  "UJ-MCP-003-0.png",
+  "UJ-MCP-003-1.png",
+  "UJ-MCP-003-2.png",
+  "UJ-MCP-003-3-raw.png",
+  "UJ-MCP-003-3.png",
+  "UJ-MCP-003-4.png",
+  "UJ-MCP-003-5.png",
+  "UJ-MCP-003-6.png",
+  "UJ-MCP-003-7.png",
+  "UJ-MCP-003-8-options.png",
+  "UJ-MCP-003-8.png",
+  "UJ-MCP-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MCP-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-0.png",
+  "UJ-MCP-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-1.png",
+  "UJ-MCP-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-2.png",
+  "UJ-MCP-003-3-raw.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-3-raw.png",
+  "UJ-MCP-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-3.png",
+  "UJ-MCP-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-4.png",
+  "UJ-MCP-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-5.png",
+  "UJ-MCP-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-6.png",
+  "UJ-MCP-003-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-7.png",
+  "UJ-MCP-003-8-options.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-8-options.png",
+  "UJ-MCP-003-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-8.png",
+  "UJ-MCP-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-mcp/UJ-MCP-010-KNOWN.webm"
+ }
+}

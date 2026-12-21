@@ -1,9 +1,9 @@
-# UJ-MCP-008 — Create a Remote MCP with only the required fields and see it in the list: published runs
+# UJ-MCP-008 — Use an MCP in an agent and in chat: published runs
 
 Generated from `runs.jsonl` by `publish.py`, newest first. Kind: round = published by a parity round, rerun = the published spec re-run later (regression or retest).
 
-Journey: [UJ-MCP-008](../../journeys/mcp/UJ-MCP-008-create-remote-mcp-minimal.md) · latest evidence: [UJ-MCP-008](../../evidence/mcp/UJ-MCP-008.md) · spec: [UJ-MCP-008-create-remote-mcp-minimal.js](../../specs/mcp/journeys/UJ-MCP-008-create-remote-mcp-minimal.js) · all mcp runs: [mcp.md](../mcp.md)
+Journey: [UJ-MCP-008](../../journeys/mcp/UJ-MCP-008-use-mcp-in-agent-and-chat.md) · latest evidence: [UJ-MCP-008](../../evidence/mcp/UJ-MCP-008.md) · spec: [UJ-MCP-008-use-mcp-in-agent-and-chat.js](../../specs/mcp/journeys/UJ-MCP-008-use-mcp-in-agent-and-chat.js) · all mcp runs: [mcp.md](../mcp.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 16:43 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12161227` | KNOWN | PARTIAL | #3950, #3956, minor-local-docs-link, spec-check-1960-outdated | [report](../../reports/mcp/2026-12-15-bhargavipatel22.md) |
+| 2026-12-16 16:43 UTC | round | bhargavipatel22 | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12161509` | KNOWN | PARTIAL | #3959, minor-secret-dropdown-labels, minor-subagent-approve-step, minor-subagent-no-version-selector | [report](../../reports/mcp/2026-12-15-bhargavipatel22.md) |
