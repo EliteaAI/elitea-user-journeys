@@ -1,72 +1,73 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js",
- "run": "12161543",
+ "run": "12181007",
  "base": "https://demo.elitea.ai",
- "ok": true,
+ "project": "35",
+ "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed a bucket with 12 files and a folder, and an empty bucket (API)",
    "ok": true,
-   "at": "124333",
+   "at": "070731",
    "shot": "evidence/UJ-ARTIFACT-010-0.png",
-   "ms": 9648
+   "ms": 9634
   },
   {
    "n": "1",
    "title": "Open the big bucket: the first page shows 10 of 13 rows",
    "ok": true,
-   "at": "124343",
+   "at": "070740",
    "shot": "evidence/UJ-ARTIFACT-010-1.png",
-   "ms": 9711
+   "ms": 9764
   },
   {
    "n": "2",
    "title": "Go to the next page and back",
    "ok": true,
-   "at": "124352",
+   "at": "070750",
    "shot": "evidence/UJ-ARTIFACT-010-2.png",
-   "ms": 7771
+   "ms": 7891
   },
   {
    "n": "3",
    "title": "Show more rows per page",
    "ok": true,
-   "at": "124400",
+   "at": "070758",
    "shot": "evidence/UJ-ARTIFACT-010-3.png",
-   "ms": 6389
+   "ms": 6404
   },
   {
    "n": "4",
    "title": "Search inside the bucket",
-   "ok": true,
-   "at": "124407",
+   "ok": false,
+   "at": "070804",
    "shot": "evidence/UJ-ARTIFACT-010-4.png",
-   "ms": 8560
+   "ms": 11673
   },
   {
    "n": "5",
    "title": "Search the bucket list",
    "ok": true,
-   "at": "124415",
+   "at": "070816",
    "shot": "evidence/UJ-ARTIFACT-010-5.png",
-   "ms": 7158
+   "ms": 7192
   },
   {
    "n": "6",
    "title": "Open the empty bucket",
    "ok": true,
-   "at": "124422",
+   "at": "070823",
    "shot": "evidence/UJ-ARTIFACT-010-6.png",
-   "ms": 5473
+   "ms": 5540
   },
   {
    "n": "7",
    "title": "Open a folder, a file and a missing bucket straight from a link",
    "ok": true,
-   "at": "124428",
+   "at": "070829",
    "shot": "evidence/UJ-ARTIFACT-010-7.png",
-   "ms": 12806
+   "ms": 12835
   }
  ],
  "checks": [
@@ -138,9 +139,10 @@
   },
   {
    "step": "4",
-   "name": "a search with no match says no files are shown",
-   "ok": true,
-   "observed": "No files in this bucket"
+   "name": "a search with no match leaves an empty table and does not say the bucket is empty",
+   "ok": false,
+   "observed": "No files in this bucket",
+   "defect": "D1"
   },
   {
    "step": "4",
@@ -152,7 +154,7 @@
    "step": "5",
    "name": "the list narrows to the one matching bucket",
    "ok": true,
-   "observed": "qa5-empty-12161543"
+   "observed": "qa5-empty-12181007"
   },
   {
    "step": "5",
@@ -185,14 +187,16 @@
    "observed": "Bucket not found"
   }
  ],
- "defects": {},
+ "defects": {
+  "D1": "reproduced"
+ },
  "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "PASS",
+ "verdict": "KNOWN",
  "id": "UJ-ARTIFACT-010",
  "slug": "find-fast",
  "n": 10,
@@ -203,14 +207,13 @@
  "report_verdict": "PASS",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-010-find-fast.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-21-1106-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-21T11:06Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-ARTIFACT-010-0.png",
@@ -227,7 +230,8 @@
   "UJ-ARTIFACT-010-6.png",
   "UJ-ARTIFACT-010-7-file-link.png",
   "UJ-ARTIFACT-010-7-folder-link.png",
-  "UJ-ARTIFACT-010-7.png"
+  "UJ-ARTIFACT-010-7.png",
+  "UJ-ARTIFACT-010-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-ARTIFACT-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-0.png",
@@ -244,6 +248,7 @@
   "UJ-ARTIFACT-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-6.png",
   "UJ-ARTIFACT-010-7-file-link.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7-file-link.png",
   "UJ-ARTIFACT-010-7-folder-link.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7-folder-link.png",
-  "UJ-ARTIFACT-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7.png"
+  "UJ-ARTIFACT-010-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-7.png",
+  "UJ-ARTIFACT-010-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-KNOWN.webm"
  }
 }

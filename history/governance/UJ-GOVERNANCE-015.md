@@ -6,4 +6,5 @@ Journey: [UJ-GOVERNANCE-015](../../journeys/governance/UJ-GOVERNANCE-015-eval-in
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 09:27 UTC | rerun (retest) | aliaksandr-valadzko | demo.elitea.ai | ? | `12211218` | FAIL | BLOCKED (admin step-up sign-in) | — | [report](../../reports/governance/2026-12-21-0927-aliaksandr-valadzko-rerun.md) |
 | 2026-12-19 07:54 UTC | round | aliaksandr-valadzko | demo.elitea.ai | … | `12190043` | Corresponds to Old app | BLOCKED (admin step-up sign-in) | — | [report](../../reports/governance/2026-12-18-aliaksandr-valadzko.md) |

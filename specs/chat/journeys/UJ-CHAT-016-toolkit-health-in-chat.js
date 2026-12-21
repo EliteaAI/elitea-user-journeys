@@ -7,6 +7,7 @@
 // Journey:  JOURNEYS.md J14 (PLAN.md row 14) · feature chat · written 2026-12-16 by marara-h
 // Repro:    ./run.sh 14           (from the round folder; ./envcheck.sh first: the browser session must be logged in)
 //           other env:  RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh 14
+// To completion: in each new chat (steps 1, 8, 9) the user turns ∞ To completion off before the first send.
 // Needs:    a project with a default chat model; the project's OLDEST artifact toolkit is used read-only as "the older
 //           toolkit" (any artifact toolkit created before this run); outbound access to api.github.com
 // Fixtures: step 0 over the API, fresh() names: artifact toolkit qa5-tk14-new-<run>; GitHub credential
@@ -57,12 +58,22 @@ var L = {   // var, not const: run.sh wraps the spec in try {}, and loc() (outsi
   replyItems: () => page.locator('xpath=//*[@data-testid="chat-message-item"][.//*[@data-testid="application-answer"]]'),
   regen: scope => scope.getByRole('button', { name: 'Regenerate' }),
   alerts: () => page.locator('[role=alert], .MuiSnackbar-root, [data-testid*=toast]'),
+  rtc: () => page.getByTestId('chat-run-to-completion-toggle').first(),   // ∞ To completion chip (on by default in a new chat)
 };
 
 // ---- helpers ------------------------------------------------------------------------------------
 const openPlus = async () => {
   for (let i = 0; i < 3 && !(await loc('plusMenu').isVisible().catch(() => false)); i++) { await loc('plus').click(); await wait(700); }
   await loc('plusMenu').waitFor({ timeout: 10000 });
+};
+// The user turns ∞ To completion off in each new chat before the first send: one reply per prompt, no goal check
+// adding "Continued automatically" turns, so the last reply is the one Regenerate acts on.
+const rtcOn = async () => (await loc('rtc').getAttribute('aria-pressed').catch(() => null)) === 'true';
+const rtcOff = async tag => {
+  await loc('rtc').waitFor({ timeout: 15000 });
+  if (await rtcOn()) { await loc('rtc').click(); await poll(rtcOn, v => !v, 5000, 300).catch(() => {}); }
+  await shot(`${tag}-rtc-off`, loc('rtc'));
+  await expect('To completion is off after the user turns it off', !(await rtcOn()), await loc('rtc').getAttribute('aria-pressed').catch(() => null));
 };
 const closePlus = async () => {
   for (let i = 0; i < 2 && (await loc('plusMenu').isVisible().catch(() => false)); i++) { await page.mouse.click(5, 300); await wait(500); }
@@ -180,10 +191,11 @@ await step(0, 'Seed (API): newer artifact toolkit, a GitHub toolkit with a broke
 });
 
 // ---- 1 ------------------------------------------------------------------------------------------
-await step(1, 'New chat: + → Toolkits → add the older, the newer and the broken toolkit; the panel lists all three', async () => {
+await step(1, 'New chat, To completion off: + → Toolkits → add the older, the newer and the broken toolkit; the panel lists all three', async () => {
   await openApp('chat', loc('composer'));
   await loc('newChat').click();
   await loc('composer').waitFor({ timeout: 30000 });
+  await rtcOff('1');
   // TMS 0385: an older toolkit can be found by name. dev searches on the server (276 toolkits, `html` from 2026-07 found).
   let found = true;
   try { await addFromPlus('toolkits', older.name); } catch (e) { found = false; await shot('1-not-found', loc('submenu')); await closePlus(); }
@@ -298,10 +310,11 @@ await step(7, 'Fix it: pick a working credential in the toolkit configuration, s
 });
 
 // ---- 8 ------------------------------------------------------------------------------------------
-await step(8, 'Agent with a GitHub toolkit answers; its credential is deleted; Regenerate says it failed and keeps a visible answer', async () => {
+await step(8, 'New chat, To completion off; agent with a GitHub toolkit answers; its credential is deleted; Regenerate says it failed and keeps a visible answer', async () => {
   await openApp('chat', loc('composer'));
   await loc('newChat').click();
   await loc('composer').waitFor({ timeout: 30000 });
+  await rtcOff('8');
   await addFromPlus('agents', N.agent);
   await send('Say hello in one sentence.');
   const r = await waitReply(/Ref: QA5-C14A-|error|cannot/i, 150000);
@@ -324,10 +337,11 @@ await step(8, 'Agent with a GitHub toolkit answers; its credential is deleted; R
 });
 
 // ---- 9 ------------------------------------------------------------------------------------------
-await step(9, 'Published agent answers; it is unpublished; Regenerate shows "Regeneration Failed. Please try again." ≥5 s and keeps the reply', async () => {
+await step(9, 'New chat, To completion off; published agent answers; it is unpublished; Regenerate shows "Regeneration Failed. Please try again." ≥5 s and keeps the reply', async () => {
   await openApp('chat', loc('composer'));
   await loc('newChat').click();
   await loc('composer').waitFor({ timeout: 30000 });
+  await rtcOff('9');
   await addFromPlus('agents', N.pub);
   await send('Say hello in one sentence.');
   const r = await waitReply(/Ref: QA5-C14P-|error|cannot/i, 150000);

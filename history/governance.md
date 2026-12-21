@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 09:27 UTC | rerun (retest) | [UJ-GOVERNANCE-015](governance/UJ-GOVERNANCE-015.md) | eval-input-guardrail | aliaksandr-valadzko | demo.elitea.ai | ? | `12211218` | BLOCKED (admin step-up sign-in) | FAIL | — | [report](../reports/governance/2026-12-21-0927-aliaksandr-valadzko-rerun.md) |
 | 2026-12-19 07:54 UTC | round | [UJ-GOVERNANCE-020](governance/UJ-GOVERNANCE-020.md) | credential-governance | aliaksandr-valadzko | demo.elitea.ai | … | `12190313` | PARTIAL | KNOWN | P6 | [report](../reports/governance/2026-12-18-aliaksandr-valadzko.md) |
 | 2026-12-19 07:54 UTC | round | [UJ-GOVERNANCE-019](governance/UJ-GOVERNANCE-019.md) | analyze-real-traffic | aliaksandr-valadzko | demo.elitea.ai | … | `12190245` | FAIL (no equivalent) | KNOWN | P3 | [report](../reports/governance/2026-12-18-aliaksandr-valadzko.md) |
 | 2026-12-19 07:54 UTC | round | [UJ-GOVERNANCE-018](governance/UJ-GOVERNANCE-018.md) | project-monitoring | aliaksandr-valadzko | demo.elitea.ai | … | `12190228` | FAIL (no equivalent) | KNOWN | P2 | [report](../reports/governance/2026-12-18-aliaksandr-valadzko.md) |

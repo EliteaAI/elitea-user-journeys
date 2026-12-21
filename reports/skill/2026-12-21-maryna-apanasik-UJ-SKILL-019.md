@@ -6,7 +6,7 @@ Scope: does the new platform (https://demo.elitea.ai) deliver the business value
 Journey and sources: `JOURNEYS.md`, `SOURCES.md`, `FEATURE.md`, `work/J19/plan.md` (6 TMS cases). The old-app walk (`old/j19-*.png`) came first; the verdict comes from the recorded run of `specs/j19-skill-chat-template.js`.
 
 QA: maryna-apanasik · started 2026-12-21 · Build: demo.elitea.ai as of 2026-12-21 (project `RUN_PID`)
-Filed: nothing (draft the draft D1 (not filed)).
+Filed: D1 [#4237](https://github.com/elitea-ng/elitea-platform/issues/4237) (P3).
 
 ## Verdicts
 
@@ -28,7 +28,7 @@ Cases: 6 in plan · 6 run · 0 SAME · 6 DIFFERS (`work/J19/table.md`). Whether 
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 (draft, user call) | **High** | **Chat templates (with Skills tab) are missing in NG.** Dev: Chat templates 0 of 5, Skills tab, default template applied to every new chat, one participant active. | `evidence/j19-1..3.png`, the draft D1 (not filed) |
+| D1 | **High** | **Chat templates (with Skills tab) are missing in NG.** Dev: Chat templates 0 of 5, Skills tab, default template applied to every new chat, one participant active. | `evidence/j19-1..3.png`, D1 filed as [#4237](https://github.com/elitea-ng/elitea-platform/issues/4237) (P3), open |
 
 ## TMS cases checked
 

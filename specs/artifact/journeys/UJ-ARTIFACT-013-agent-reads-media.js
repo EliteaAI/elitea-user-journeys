@@ -10,7 +10,8 @@
 //           images (a multimodal model); no model is pinned. The files are plain text and a PNG drawn in the page (no HTML tags)
 // Fixtures: step 0 seeds bucket qa5-media-<run> with qa5-medium.txt (~80k chars) and
 //           qa5-xlarge.txt (~300k chars), an Artifact toolkit with read_file and an agent, over the API; the PNG (marker drawn on a canvas) is uploaded through the UI in step 1; all deleted at the end
-// Known:    D7 (step 1): the demo WAF answers 403 to a real PNG upload (about 1 KB and up); the old app takes it (200).
+// Known:    D7 (step 1): the demo WAF answered 403 to a real PNG upload (about 1 KB and up); fixed on 2026-12-14 (elitea-ng/elitea-platform#3348, closed), kept as a guard.
+//           D9 (step 1): the upload works now, but read_file refuses the PNG ("empty or not text"), so the agent cannot tell the text; the old app reads it; elitea-ng/elitea-platform#4229
 //           D8 (step 4): read_file with start_line/end_line on a >200k-char file still returns content_too_large
 // Evidence: evidence/j13-<VERDICT>.webm · evidence/j13-<step>.png · evidence/j13.json
 cleanShots(248);   // frames go to a public repo: clip right of the sidebar
@@ -80,7 +81,7 @@ try {
     await chatWithAgent(agent.id); chat = chatId();
     const r = await ask(`Use the ${TK} toolkit read_file tool to read the image qa5-pic.png. Tell me exactly what text is written in the image.`);
     await shot('1-reply', await lastMessage());
-    await expect('the reply contains the text drawn in the image (this run\'s marker)', !!r && r.text.includes(MARK), tail(r), { defect: 'D7' });
+    await expect('the reply contains the text drawn in the image (this run\'s marker)', !!r && r.text.includes(MARK), tail(r), { defect: 'D9' });
   });
 
   await step(2, 'A file of about 80k characters is read in full', async () => {

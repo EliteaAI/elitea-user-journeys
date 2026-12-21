@@ -279,7 +279,10 @@ try {
   await step(6, 'Trajectory card: the run counts its guardrail events, one blocked (token case) and one masked (e-mail case)', async () => {
     await loc('traj').scrollIntoViewIfNeeded().catch(() => {});
     const g = await statVal('guardrail');
-    const row = async k => flat(await loc('caseAny', cases[k]).first().innerText().catch(() => ''));
+    // the per-case breakdown ("N blocked, N masked …") sits inside the collapsed <details>, outside its <summary>:
+    // innerText skips it, textContent reads it (diag-j15b, run 12211210)
+    const row = async k => flat(await loc('caseAny', cases[k]).first().innerText().catch(() => '')) + ' ' +
+      flat(await page.getByTestId(`trajectory-guardrail-${cases[k]}`).first().textContent({ timeout: 2000 }).catch(() => ''));
     const tok = await row('token'), mail = await row('email'), cl = await row('clean');
     info('case rows', hide(JSON.stringify({ token: tok, email: mail, clean: cl })).slice(0, 900));
     await shot('6-trajectory', loc('cardPaper'));

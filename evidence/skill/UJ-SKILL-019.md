@@ -6,7 +6,7 @@ Journey: [UJ-SKILL-019](../../journeys/skill/UJ-SKILL-019-chat-template.md) · s
 
 Video of the whole run: [UJ-SKILL-019-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-KNOWN.webm) (download)
 
-Known defects: **D1** reproduced (chat templates missing in NG)
+Known defects: **D1** reproduced (chat templates missing in NG, [#4237](https://github.com/elitea-ng/elitea-platform/issues/4237))
 
 ## Step 1 ✘ Open Settings > General and look for Chat templates
 

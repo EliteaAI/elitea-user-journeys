@@ -57,4 +57,4 @@ Old-app walk only (not in the NG spec because NG has no template): delete a skil
 #### Extra features in NG and notes (not defects)
 - NG Settings > General has other sections (AI configurations, Default modules, Send to cloud, Security signal excerpts); none for chat configuration.
 - NG chats have the side panel "Let the model use project skills" and per-conversation Skills pins (see UJ-SKILL-017), the nearest NG way to bring skills into a chat; it is per chat, not a project default.
-- D1 (draft, see the report): chat templates are missing in NG; user call whether by design.
+- D1 [#4237](https://github.com/elitea-ng/elitea-platform/issues/4237 "[BUG] Chat: chat templates (with the Skills participant tab) are missing in NG"): chat templates are missing in NG (filed 2026-12-21, P3).

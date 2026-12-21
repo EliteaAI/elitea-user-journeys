@@ -1,88 +1,89 @@
 {
  "spec": "specs/artifact/journeys/UJ-ARTIFACT-021-file-types.js",
- "run": "12161606",
+ "run": "12181803",
  "base": "https://demo.elitea.ai",
+ "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed the bucket with the files of every type and open it",
    "ok": true,
-   "at": "130652",
+   "at": "150316",
    "shot": "evidence/UJ-ARTIFACT-021-0.png",
-   "ms": 25380
+   "ms": 25340
   },
   {
    "n": "1",
    "title": "Markdown files and README open rendered, with a way to see the source",
    "ok": true,
-   "at": "130717",
+   "at": "150342",
    "shot": "evidence/UJ-ARTIFACT-021-1.png",
-   "ms": 48087
+   "ms": 48257
   },
   {
    "n": "2",
    "title": "CSV and TSV open as a table",
    "ok": true,
-   "at": "130805",
+   "at": "150430",
    "shot": "evidence/UJ-ARTIFACT-021-2.png",
-   "ms": 24927
+   "ms": 25064
   },
   {
    "n": "3",
    "title": "Mermaid files open as a diagram",
    "ok": true,
-   "at": "130830",
+   "at": "150455",
    "shot": "evidence/UJ-ARTIFACT-021-3.png",
-   "ms": 24970
+   "ms": 25035
   },
   {
    "n": "4",
    "title": "Text and code files open in the editor",
    "ok": true,
-   "at": "130855",
+   "at": "150520",
    "shot": "evidence/UJ-ARTIFACT-021-4.png",
-   "ms": 336956
+   "ms": 337690
   },
   {
    "n": "5",
    "title": "HTML opens rendered",
    "ok": true,
-   "at": "131432",
+   "at": "151058",
    "shot": "evidence/UJ-ARTIFACT-021-5.png",
-   "ms": 13363
+   "ms": 13474
   },
   {
    "n": "6",
    "title": "Images open as pictures",
    "ok": true,
-   "at": "131445",
+   "at": "151111",
    "shot": "evidence/UJ-ARTIFACT-021-6.png",
-   "ms": 128840
+   "ms": 129184
   },
   {
    "n": "7",
    "title": "Word documents show their text",
    "ok": false,
-   "at": "131654",
+   "at": "151320",
    "shot": "evidence/UJ-ARTIFACT-021-7.png",
-   "ms": 24944
+   "ms": 25019
   },
   {
    "n": "8",
    "title": "PDF, spreadsheet, archives, audio, video and slides have no preview, only Download and Delete",
    "ok": true,
-   "at": "131719",
+   "at": "151345",
    "shot": "evidence/UJ-ARTIFACT-021-8.png",
-   "ms": 66991
+   "ms": 67012
   },
   {
    "n": "9",
    "title": "An empty file opens; files over 2 MB are not previewed, except a Word document",
    "ok": false,
-   "at": "131826",
+   "at": "151453",
    "shot": "evidence/UJ-ARTIFACT-021-9.png",
-   "ms": 53283
+   "ms": 53383
   }
  ],
  "checks": [
@@ -1424,14 +1425,13 @@
  "report_verdict": "KNOWN (D4, D7, D15, D16, D17, D18)",
  "journey_doc": "journeys/artifact/UJ-ARTIFACT-021-file-types.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/artifact/2026-12-16-1514-dzianisslava-rerun.md",
+  "report": "reports/artifact/2026-12-21-1106-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:14Z",
-  "reason": "regression",
-  "note": "21 Artifact journeys rerun after the latest deployment: 12 PASS, 7 FAIL, 2 KNOWN. Reproduced defects: D7 (#3348, open), D9 (#3376), D11 (#3381), D16 (#3386; closed issues are manual reopen candidates)."
+  "at": "2026-12-21T11:06Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-ARTIFACT-021-0-bucket.png",
@@ -1447,6 +1447,7 @@
   "UJ-ARTIFACT-021-9-big.png",
   "UJ-ARTIFACT-021-9-empty.png",
   "UJ-ARTIFACT-021-9.png",
+  "UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png",
   "UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png",
@@ -1513,6 +1514,7 @@
   "UJ-ARTIFACT-021-9-big.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-big.png",
   "UJ-ARTIFACT-021-9-empty.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9-empty.png",
   "UJ-ARTIFACT-021-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-9.png",
+  "UJ-ARTIFACT-021-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-KNOWN.webm",
   "UJ-ARTIFACT-021-g-Dockerfile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Dockerfile.png",
   "UJ-ARTIFACT-021-g-LICENSE.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-LICENSE.png",
   "UJ-ARTIFACT-021-g-Makefile.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-021-g-Makefile.png",
