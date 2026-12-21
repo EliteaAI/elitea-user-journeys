@@ -1,89 +1,89 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-002-delegate-subagent.js",
- "run": "12211854",
+ "run": "12211450",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "155439",
+   "at": "115053",
    "shot": "evidence/UJ-AGENT-002-0.png",
-   "ms": 7622
+   "ms": 7180
   },
   {
    "n": "1",
    "title": "Open the parent → Tools: the quick-add row is visible",
    "ok": true,
-   "at": "155446",
+   "at": "115100",
    "shot": "evidence/UJ-AGENT-002-1.png",
-   "ms": 12251
+   "ms": 12516
   },
   {
    "n": "2",
    "title": "Click Agent → search the planner → pick it → Approve and attach",
    "ok": true,
-   "at": "155459",
+   "at": "115113",
    "shot": "evidence/UJ-AGENT-002-2.png",
-   "ms": 14456
+   "ms": 13388
   },
   {
    "n": "2b",
    "title": "Click Pipeline → search the summarizer → pick it",
    "ok": true,
-   "at": "155513",
+   "at": "115126",
    "shot": "evidence/UJ-AGENT-002-2b.png",
-   "ms": 12778
+   "ms": 12818
   },
   {
    "n": "3",
    "title": "In Instructions type / → both are listed",
    "ok": true,
-   "at": "155526",
+   "at": "115139",
    "shot": "evidence/UJ-AGENT-002-3.png",
-   "ms": 9755
+   "ms": 9847
   },
   {
    "n": "4",
    "title": "Pick the planner, add the delegation line, Save → reload keeps it",
    "ok": true,
-   "at": "155536",
+   "at": "115149",
    "shot": "evidence/UJ-AGENT-002-4.png",
-   "ms": 14192
+   "ms": 14230
   },
   {
    "n": "5",
    "title": "Test chat: ask for a plan → the planner answers through the parent",
    "ok": true,
-   "at": "155550",
+   "at": "115203",
    "shot": "evidence/UJ-AGENT-002-5.png",
-   "ms": 19617
+   "ms": 19858
   },
   {
    "n": "6",
    "title": "Open the sub-agent transcript → only the delegated task, no chat history",
    "ok": true,
-   "at": "155610",
+   "at": "115223",
    "shot": "evidence/UJ-AGENT-002-6.png",
-   "ms": 12099
+   "ms": 12802
   },
   {
    "n": "7",
    "title": "Test chat: ask for a summary → the pipeline answers through the parent",
    "ok": true,
-   "at": "155622",
+   "at": "115236",
    "shot": "evidence/UJ-AGENT-002-7.png",
-   "ms": 9023
+   "ms": 12390
   },
   {
    "n": "8",
    "title": "Click Agent → search the Swarm Mode agent → it is listed but not selectable",
    "ok": true,
-   "at": "155631",
+   "at": "115248",
    "shot": "evidence/UJ-AGENT-002-8.png",
-   "ms": 11214
+   "ms": 11297
   }
  ],
  "checks": [
@@ -91,7 +91,7 @@
    "step": "0",
    "name": "the project has a toolkit for the sub-agent",
    "ok": true,
-   "observed": "github toolkit id 10"
+   "observed": "github toolkit id 1"
   },
   {
    "step": "0",
@@ -134,13 +134,13 @@
    "step": "2",
    "name": "the planner is listed in the Agent dropdown",
    "ok": true,
-   "observed": "QA5-planner-12211854"
+   "observed": "QA5-planner-12211450"
   },
   {
    "step": "2",
    "name": "the delegation approval window opens (sub-agent brings a toolkit)",
    "ok": true,
-   "observed": "What QA5-planner-12211854 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\nDecember_ab\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
+   "observed": "What QA5-planner-12211450 will be able to use\nWhen this agent is used as a tool, it can use the following even if the agent using it does not hold them. You approve only what you can access yourself.\ngithub admin-ui\nHosts it can reach: api.github.com\nCancel\nApprove and attach"
   },
   {
    "step": "2",
@@ -153,7 +153,7 @@
    "step": "2",
    "name": "a card for the planner is shown in Tools",
    "ok": true,
-   "observed": "QA5-planner-12211854"
+   "observed": "QA5-planner-12211450"
   },
   {
    "step": "2",
@@ -165,7 +165,7 @@
    "step": "2b",
    "name": "the summarizer is listed in the Pipeline dropdown",
    "ok": true,
-   "observed": "qa5-summarizer-12211854"
+   "observed": "qa5-summarizer-12211450"
   },
   {
    "step": "2b",
@@ -178,41 +178,34 @@
    "step": "2b",
    "name": "a card for the summarizer is shown in Tools",
    "ok": true,
-   "observed": "qa5-summarizer-12211854"
-  },
-  {
-   "step": "3",
-   "name": "parity: Instructions opens in Preview, click Edit mode to type",
-   "ok": true,
-   "info": true,
-   "observed": "Instructions view toggle"
+   "observed": "qa5-summarizer-12211450"
   },
   {
    "step": "3",
    "name": "the / list opens",
    "ok": true,
-   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211854\nAgent\nqa5-summarizer-12211854\nAgent",
+   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211450\nAgent\nqa5-summarizer-12211450\nAgent",
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "the / list has the planner",
    "ok": true,
-   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211854\nAgent\nqa5-summarizer-12211854\nAgent",
+   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211450\nAgent\nqa5-summarizer-12211450\nAgent",
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "the / list has the summarizer",
    "ok": true,
-   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211854\nAgent\nqa5-summarizer-12211854\nAgent",
+   "observed": "MENTION TOOLKIT, MCP, AGENT OR PIPELINE\nQA5-planner-12211450\nAgent\nqa5-summarizer-12211450\nAgent",
    "defect": "D1"
   },
   {
    "step": "4",
    "name": "after reload the instructions keep the planner mention",
    "ok": true,
-   "observed": "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n— for any planning request, call it. For summaries, call the summarizer./QA5-planner-12211854 "
+   "observed": "You are an orchestrator. Delegate work to the tools you have and report their result word for word, including any Ref line.\n— for any planning request, call it. For summaries, call the summarizer./QA5-planner-12211450 "
   },
   {
    "step": "4",
@@ -224,7 +217,7 @@
    "step": "5",
    "name": "the reply carries this run's planner marker",
    "ok": true,
-   "observed": "e goals achieved.\n\nOptimize and scale\nObjective: Improve adoption and build repeatable growth.\nCore actions: Monitor funnel performance, collect customer feedback, fix friction points, refine campaigns, and publish early customer proof.\nSuccess metrics: Activation and retention improve; acquisition cost stays within target; customer satisfaction and referral rates increase.\n\nRef: DLG-PLAN-12211854"
+   "observed": "am.\n\nLaunch: Announce across owned channels, activate sales/partners, and run targeted campaigns or a launch event. Outcome: Strong initial awareness, qualified demand, and early conversions.\n\nOptimize: Monitor adoption, conversion, feedback, and support signals; rapidly fix issues and refine messaging/campaigns. Outcome: Improved retention and sustained post-launch growth.\n\nRef: DLG-PLAN-12211450"
   },
   {
    "step": "5",
@@ -234,42 +227,28 @@
   },
   {
    "step": "6",
-   "name": "parity: transcript pill is inside the \"Worked for\" accordion",
-   "ok": true,
-   "info": true,
-   "observed": "chat answer"
-  },
-  {
-   "step": "6",
-   "name": "parity: the delegated task is under a \"Task brief\" toggle",
-   "ok": true,
-   "info": true,
-   "observed": "transcript panel"
-  },
-  {
-   "step": "6",
    "name": "the transcript shows the delegated task",
    "ok": true,
-   "observed": "Root\n›\nT1 QA5-planner-12211854\nFull view\nClose\nQA5-planner-12211854\nCompleted\nSaved Agent · global.openai.gpt-5.6-terra · 4s · 1 step\n▾ Task brief\nCreate a concise, practical 3-step product launch plan for a generic product. Include the objective, core actions, and success metrics for each step. Return the final plan directly.\nThought for <1s\nSteer\nBidirectional steering — available while a subage"
+   "observed": "Root\n›\nT1 QA5-planner-12211450\nFull view\nClose\nQA5-planner-12211450\nCompleted\nSaved Agent · global.openai.gpt-5.6-terra · 3s · 1 step\n▾ Task brief\nPlan a 3-step product launch. Provide a concise, practical plan with three sequential steps, including key actions and intended outcome for each.\nThought for <1s\nSteer\nBidirectional steering — available while a subagent is running."
   },
   {
    "step": "6",
    "name": "the transcript has no earlier chat turns (no chat_history)",
    "ok": true,
-   "observed": "Root\n›\nT1 QA5-planner-12211854\nFull view\nClose\nQA5-planner-12211854\nCompleted\nSaved Agent · global.openai.gpt-5.6-terra · 4s · 1 step\n▾ Task brief\nCreate a concise, practical 3-step product launch plan for a generic product. Include the objective, core actions, and success metrics for each step. Return the final plan directly.\nThought for <1s\nSteer\nBidirectional steering — available while a subage"
+   "observed": "Root\n›\nT1 QA5-planner-12211450\nFull view\nClose\nQA5-planner-12211450\nCompleted\nSaved Agent · global.openai.gpt-5.6-terra · 3s · 1 step\n▾ Task brief\nPlan a 3-step product launch. Provide a concise, practical plan with three sequential steps, including key actions and intended outcome for each.\nThought for <1s\nSteer\nBidirectional steering — available while a subagent is running."
   },
   {
    "step": "7",
    "name": "the reply carries this run's pipeline marker",
    "ok": true,
-   "observed": "Summary ready. Ref: DLG-PIPE-12211854\n\nHow to proceed? To resume the pipeline - type anything...",
+   "observed": "Summary ready. Ref: DLG-PIPE-12211450\n\nHow to proceed? To resume the pipeline - type anything...",
    "defect": "D2"
   },
   {
    "step": "8",
    "name": "the Swarm Mode agent is listed",
    "ok": true,
-   "observed": "QA5-swarm-12211854"
+   "observed": "QA5-swarm-12211450"
   },
   {
    "step": "8",
@@ -285,43 +264,43 @@
   "D3": "not reproduced"
  },
  "fixtures": {
-  "QA5-planner-12211854": {
+  "QA5-planner-12211450": {
    "kind": "agent",
-   "id": "549",
+   "id": "115",
    "versions": [
     {
      "name": "base",
-     "id": "702"
+     "id": "135"
     }
    ]
   },
-  "qa5-summarizer-12211854": {
+  "qa5-summarizer-12211450": {
    "kind": "pipeline",
-   "id": "550",
+   "id": "116",
    "versions": [
     {
      "name": "base",
-     "id": "703"
+     "id": "136"
     }
    ]
   },
-  "QA5-orch-12211854": {
+  "QA5-orch-12211450": {
    "kind": "agent",
-   "id": "551",
+   "id": "117",
    "versions": [
     {
      "name": "base",
-     "id": "704"
+     "id": "137"
     }
    ]
   },
-  "QA5-swarm-12211854": {
+  "QA5-swarm-12211450": {
    "kind": "agent",
-   "id": "552",
+   "id": "118",
    "versions": [
     {
      "name": "base",
-     "id": "705"
+     "id": "138"
     }
    ]
   }
@@ -343,12 +322,13 @@
  "journey_doc": "journeys/agent/UJ-AGENT-002-delegate-subagent.md",
  "published": {
   "date": "2026-12-21",
-  "qa": "AksanaBakovets",
+  "qa": "aliaksandr-valadzko",
   "build": "?",
-  "report": "reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T16:56Z",
-  "reason": "retest"
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
  },
  "assets": [
   "UJ-AGENT-002-0.png",
@@ -394,31 +374,31 @@
  },
  "heals": [
   {
-   "at": "2026-12-21T15:58Z",
-   "run": "12211746",
+   "at": "2026-12-21T11:53:22Z",
+   "run": "12211431",
    "step": "3",
-   "key": "Instructions editor (instrEd) / Edit mode toggle",
-   "old": "instrEd() used directly",
-   "new": "editMode(): getByRole('group',{name:'Instructions view'}).getByRole('button',{name:'Edit mode'}).click() before typing; also before the reload read in step 4",
-   "why": "Instructions opens in Preview mode; the CodeMirror editor exists only after the </> Edit toggle"
+   "key": "instrEd (+ editInstr helper, steps 3/4)",
+   "old": "page.locator('.cm-content[aria-label=\"Instructions\"]') used directly",
+   "new": "editInstr(): if editor hidden, click getByRole('group',{name:'Instructions view'}).getByRole('button',{name:'Edit mode'}) before every click/type/read of Instructions",
+   "why": "saved agent opens Instructions in a read-only preview by default; the code editor exists only in Edit mode"
   },
   {
-   "at": "2026-12-21T15:58Z",
-   "run": "12211825",
+   "at": "2026-12-21T11:53:22Z",
+   "run": "12211443",
    "step": "6",
-   "key": "transcript pill",
-   "old": "pill clicked directly",
-   "new": "open the 'Worked for' accordion (chat-answer-thought-accordion) first",
-   "why": "the sub-agent transcript pill is hidden inside the collapsed accordion"
+   "key": "transcript pill (action lines)",
+   "old": "pill.click() directly",
+   "new": "expand chat-answer-thought-accordion button, then chat-answer-nested-agent-accordion-summary-*, when the pill is hidden; then pill.click()",
+   "why": "the sub-agent transcript pill now sits inside the collapsed 'Worked for Ns' thoughts / nested-agent accordion"
   },
   {
-   "at": "2026-12-21T15:58Z",
-   "run": "12211837",
+   "at": "2026-12-21T11:53:22Z",
+   "run": "12211447",
    "step": "6",
    "key": "transcript view",
    "old": "page.locator('[role=\"dialog\"], [data-testid*=\"transcript\"]').last()",
-   "new": "getByTestId('chat-transcript-viewer') + expand chat-transcript-task-brief-toggle",
-   "why": "transcript is a side panel; the last match was the steer footer, and the task sits under a collapsed Task brief"
+   "new": "page.getByTestId('chat-transcript-viewer').last() + click chat-transcript-task-brief-toggle when aria-expanded!=true",
+   "why": "transcript is now a side pane with a collapsed Task brief; the old selector's last match was the steer footer (spec read the wrong element, not a product result)"
   }
  ]
 }

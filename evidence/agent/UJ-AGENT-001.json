@@ -1,89 +1,89 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-001-build-prove-version.js",
- "run": "12211942",
+ "run": "12211440",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed: nothing (J1 creates in the UI)",
    "ok": true,
-   "at": "164243",
+   "at": "114021",
    "shot": "evidence/UJ-AGENT-001-0.png",
-   "ms": 4909
+   "ms": 4981
   },
   {
    "n": "1",
    "title": "Agents → New agent: form opens, Save disabled",
    "ok": true,
-   "at": "164248",
+   "at": "114026",
    "shot": "evidence/UJ-AGENT-001-1.png",
-   "ms": 8904
+   "ms": 8010
   },
   {
    "n": "2",
    "title": "Fill Name, Description, Instructions with SCRIBE-1",
    "ok": true,
-   "at": "164257",
+   "at": "114034",
    "shot": "evidence/UJ-AGENT-001-2.png",
-   "ms": 8701
+   "ms": 7242
   },
   {
    "n": "3",
    "title": "Save",
    "ok": true,
-   "at": "164305",
+   "at": "114041",
    "shot": "evidence/UJ-AGENT-001-3.png",
-   "ms": 6589
+   "ms": 6479
   },
   {
    "n": "4",
    "title": "Test chat: send the release message (expect SCRIBE-1)",
    "ok": true,
-   "at": "164312",
+   "at": "114048",
    "shot": "evidence/UJ-AGENT-001-4.png",
-   "ms": 10280
+   "ms": 13362
   },
   {
    "n": "5",
    "title": "Instructions → replace with SCRIBE-2",
    "ok": true,
-   "at": "164322",
+   "at": "114101",
    "shot": "evidence/UJ-AGENT-001-5.png",
-   "ms": 9485
+   "ms": 8944
   },
   {
    "n": "6",
    "title": "Save As Version → v2-caps",
    "ok": true,
-   "at": "164332",
+   "at": "114110",
    "shot": "evidence/UJ-AGENT-001-6.png",
-   "ms": 6750
+   "ms": 6755
   },
   {
    "n": "7",
    "title": "Test chat on v2-caps: same message (expect SCRIBE-2)",
    "ok": true,
-   "at": "164338",
+   "at": "114117",
    "shot": "evidence/UJ-AGENT-001-7.png",
-   "ms": 11173
+   "ms": 20376
   },
   {
    "n": "8",
    "title": "Open version selector: both versions listed, first is default",
    "ok": false,
-   "at": "164350",
+   "at": "114137",
    "shot": "evidence/UJ-AGENT-001-8.png",
-   "ms": 5610
+   "ms": 5693
   },
   {
    "n": "9",
    "title": "Select the first version: instructions show SCRIBE-1",
    "ok": true,
-   "at": "164355",
+   "at": "114143",
    "shot": "evidence/UJ-AGENT-001-9.png",
-   "ms": 5824
+   "ms": 6088
   }
  ],
  "checks": [
@@ -109,7 +109,7 @@
    "step": "3",
    "name": "agent page opens with the name in the header",
    "ok": true,
-   "observed": "QA5-release-scribe-12211942"
+   "observed": "QA5-release-scribe-12211440"
   },
   {
    "step": "3",
@@ -121,13 +121,13 @@
    "step": "4",
    "name": "reply contains this run's SCRIBE-1 marker",
    "ok": true,
-   "observed": "Ref: SCRIBE1-12211942\n\nWhat changed\nFixed login timeout issues to improve sign-in reliability.\nAdded dark mode support."
+   "observed": "Ref: SCRIBE1-12211440\n\nWhat changed\n\nFixed login timeouts for a more reliable sign-in experience.\nAdded dark mode for more comfortable viewing in low-light settings.\n\nRef: REL-12011227"
   },
   {
    "step": "5",
    "name": "instructions now carry SCRIBE-2",
    "ok": true,
-   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE2-12211942. Then give a heading 'WHAT CHANGED' in capitals and one bullet per change."
+   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE2-12211440. Then give a heading 'WHAT CHANGED' in capitals and one bullet per change."
   },
   {
    "step": "5",
@@ -139,19 +139,19 @@
    "step": "6",
    "name": "version selector shows v2-caps",
    "ok": true,
-   "observed": "v2-caps · https://demo.elitea.ai/app/agents/latest/556/711"
+   "observed": "v2-caps · https://demo.elitea.ai/app/agents/latest/102/122"
   },
   {
    "step": "7",
    "name": "reply contains this run's SCRIBE-2 marker",
    "ok": true,
-   "observed": "Ref: SCRIBE2-12211942\n\nWHAT CHANGED\nFixed login timeout issues to improve sign-in reliability.\nAdded dark mode for a more comfortable low-light viewing experience."
+   "observed": "Ref: SCRIBE2-12211440\n\nWHAT CHANGED\nFixed login timeout issues for a more reliable sign-in experience.\nAdded dark mode for more comfortable viewing in low-light settings.\n\nRef: REL-12011227"
   },
   {
    "step": "8",
    "name": "both versions are listed",
    "ok": true,
-   "observed": "v2-caps – 21.12.2026\nAksana Bakovets · Dec 21, 2026, 7:43 PM | base | Set as default | Delete version"
+   "observed": "v2-caps – 21.12.2026\nAliaksandr Valadzko · Dec 21, 2026, 2:41 PM | base | Set as default | Delete version"
   },
   {
    "step": "8",
@@ -164,7 +164,7 @@
    "step": "9",
    "name": "instructions show SCRIBE-1, not SCRIBE-2",
    "ok": true,
-   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE1-12211942. Then give a heading 'What changed' and one bullet per change."
+   "observed": "You write release notes. Start every reply with the line: Ref: SCRIBE1-12211440. Then give a heading 'What changed' and one bullet per change."
   }
  ],
  "defects": {
@@ -172,10 +172,10 @@
  },
  "fixtures": {
   "agent": {
-   "name": "QA5-release-scribe-12211942",
-   "id": "556",
+   "name": "QA5-release-scribe-12211440",
+   "id": "102",
    "firstVersion": "base",
-   "v2Url": "https://demo.elitea.ai/app/agents/latest/556/711"
+   "v2Url": "https://demo.elitea.ai/app/agents/latest/102/122"
   }
  },
  "watched": {},
@@ -195,12 +195,13 @@
  "journey_doc": "journeys/agent/UJ-AGENT-001-build-prove-version.md",
  "published": {
   "date": "2026-12-21",
-  "qa": "AksanaBakovets",
+  "qa": "aliaksandr-valadzko",
   "build": "?",
-  "report": "reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T16:56Z",
-  "reason": "retest"
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
  },
  "assets": [
   "UJ-AGENT-001-0.png",
@@ -231,5 +232,25 @@
   "UJ-AGENT-001-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-8.png",
   "UJ-AGENT-001-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-9.png",
   "UJ-AGENT-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-001-KNOWN.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T11:42:14Z",
+   "run": "12211429",
+   "step": "5",
+   "key": "instr (editInstr helper)",
+   "old": "await instr().click()",
+   "new": "await editInstr(); await instr().click()  // clicks getByRole('group',{name:'Instructions view'}).getByRole('button',{name:'Edit mode'}) when the editor is absent",
+   "why": "saved agent opens Instructions in a read-only preview (agent-instructions-preview); the textbox exists only after the Edit mode toggle"
+  },
+  {
+   "at": "2026-12-21T11:42:14Z",
+   "run": "12211429",
+   "step": "9",
+   "key": "instr (editInstr helper)",
+   "old": "const t = await instr().innerText()",
+   "new": "await editInstr(); const t = await instr().innerText()",
+   "why": "same preview-by-default change; after switching version the Instructions textbox may be in preview again (preventive, step 9 not reached in DRIFT run)"
+  }
+ ]
 }

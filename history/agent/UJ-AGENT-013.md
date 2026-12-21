@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-013](../../journeys/agent/UJ-AGENT-013-welcome-starters.md) Â
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 18:36 UTC | rerun (heal) | aliaksandr-valadzko | demo.elitea.ai | ? | `12211654` | KNOWN | PARTIAL | D1 | [report](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) |
 | 2026-12-11 08:50 UTC | round | AksanaBakovets | demo.elitea.ai | not recorded Â· 2026-12-11 | `12111132` | KNOWN | PARTIAL | D1 | [report](../../reports/agent/2026-12-11-AksanaBakovets.md) |

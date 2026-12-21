@@ -1,81 +1,81 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-006-export-import-fork.js",
- "run": "12101210",
+ "run": "12211508",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed the agent and its sub-pipeline (API)",
    "ok": true,
-   "at": "091030",
-   "shot": "evidence/j6-0.png",
-   "ms": 10064
+   "at": "120830",
+   "shot": "evidence/UJ-AGENT-006-0.png",
+   "ms": 9084
   },
   {
    "n": "1",
    "title": "Export the agent → a file downloads with the agent and the pipeline",
-   "ok": false,
-   "at": "091040",
-   "shot": "evidence/j6-1.png",
-   "ms": 7368
+   "ok": true,
+   "at": "120839",
+   "shot": "evidence/UJ-AGENT-006-1.png",
+   "ms": 7243
   },
   {
    "n": "2",
    "title": "Agents → Import → choose the file → the dialog lists the agent and the pipeline",
-   "ok": false,
-   "at": "091048",
-   "shot": "evidence/j6-2.png",
-   "ms": 11088
+   "ok": true,
+   "at": "120846",
+   "shot": "evidence/UJ-AGENT-006-2.png",
+   "ms": 13119
   },
   {
    "n": "3",
    "title": "Import → success state",
    "ok": true,
-   "at": "091059",
-   "shot": "evidence/j6-3.png",
-   "ms": 8533
+   "at": "120859",
+   "shot": "evidence/UJ-AGENT-006-3.png",
+   "ms": 8555
   },
   {
    "n": "4",
    "title": "Open the copy → the pipeline is attached → the reply carries the original marker",
-   "ok": false,
-   "at": "091107",
-   "shot": "evidence/j6-4.png",
-   "ms": 27866
+   "ok": true,
+   "at": "120908",
+   "shot": "evidence/UJ-AGENT-006-4.png",
+   "ms": 13275
   },
   {
    "n": "5",
    "title": "Marketplace → a published agent → Hire ▾ → Fork → the wizard",
    "ok": true,
-   "at": "091135",
-   "shot": "evidence/j6-5.png",
-   "ms": 9000
+   "at": "120921",
+   "shot": "evidence/UJ-AGENT-006-5.png",
+   "ms": 8913
   },
   {
    "n": "6",
    "title": "Walk the wizard with Fork → Hire → the forked agent opens and shows it was forked",
    "ok": true,
-   "at": "091144",
-   "shot": "evidence/j6-6.png",
-   "ms": 16667
+   "at": "120930",
+   "shot": "evidence/UJ-AGENT-006-6.png",
+   "ms": 16730
   },
   {
    "n": "7",
    "title": "Chat with the fork → a reply without error",
    "ok": true,
-   "at": "091201",
-   "shot": "evidence/j6-7.png",
-   "ms": 9163
+   "at": "120947",
+   "shot": "evidence/UJ-AGENT-006-7.png",
+   "ms": 8585
   },
   {
    "n": "8",
    "title": "Viewer project → Agents: no Import entry, or it is disabled",
    "ok": false,
-   "at": "091210",
-   "shot": "evidence/j6-8.png",
-   "ms": 6365
+   "at": "120955",
+   "shot": "evidence/UJ-AGENT-006-8.png",
+   "ms": 6295
   }
  ],
  "checks": [
@@ -90,7 +90,7 @@
    "step": "0",
    "name": "the agent shows the pipeline under Tools",
    "ok": true,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-porter-pipe-12101210\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all"
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-porter-pipe-12211508\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all"
   },
   {
    "step": "1",
@@ -103,19 +103,19 @@
    "name": "downloaded",
    "ok": true,
    "info": true,
-   "observed": "evidence/j6-qa5-porter-12101210.agent.md"
+   "observed": "evidence/UJ-AGENT-006-qa5-porter-12211508.agent.zip"
   },
   {
    "step": "1",
    "name": "a file downloads (.md / .zip / .json)",
    "ok": true,
-   "observed": "evidence/j6-qa5-porter-12101210.agent.md"
+   "observed": "evidence/UJ-AGENT-006-qa5-porter-12211508.agent.zip"
   },
   {
    "step": "1",
    "name": "the export carries the nested pipeline (a .zip with both, as the old app)",
-   "ok": false,
-   "observed": "evidence/j6-qa5-porter-12101210.agent.md",
+   "ok": true,
+   "observed": "evidence/UJ-AGENT-006-qa5-porter-12211508.agent.zip",
    "defect": "D6"
   },
   {
@@ -123,19 +123,19 @@
    "name": "import preview",
    "ok": true,
    "info": true,
-   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
+   "observed": "Import\nAGENTS TO IMPORT\n2 agents\nQ\nQA5-porter-12211508\nModel: this project's default\nQ\nqa5-porter-pipe-12211508\nAgents\n2\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12211508: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
   },
   {
    "step": "2",
    "name": "the dialog lists the agent",
    "ok": true,
-   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
+   "observed": "Import\nAGENTS TO IMPORT\n2 agents\nQ\nQA5-porter-12211508\nModel: this project's default\nQ\nqa5-porter-pipe-12211508\nAgents\n2\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12211508: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport"
   },
   {
    "step": "2",
    "name": "the dialog lists the nested pipeline",
-   "ok": false,
-   "observed": "Import\nQ\nAGENTS TO IMPORT\nQA5-porter-12101210\nQA5 agent to export / import\nModel: this project's default\nAgents\n1\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12101210: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport",
+   "ok": true,
+   "observed": "Import\nAGENTS TO IMPORT\n2 agents\nQ\nQA5-porter-12211508\nModel: this project's default\nQ\nqa5-porter-pipe-12211508\nAgents\n2\nToolkits\n0\nSkills\n0\nBefore you import\nQA5-porter-12211508: the file names no model, so the import gives them this project's default model and says which.\nCancel\nImport",
    "defect": "D6"
   },
   {
@@ -148,13 +148,13 @@
    "step": "3",
    "name": "the import finishes with the done view",
    "ok": true,
-   "observed": "Import\nImported: QA5-porter-12101210\nQA5-porter-12101210: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
+   "observed": "Import\nImported: QA5-porter-12211508, qa5-porter-pipe-12211508\nQA5-porter-12211508: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
   },
   {
    "step": "3",
    "name": "no \"The import failed\" message",
    "ok": true,
-   "observed": "Import\nImported: QA5-porter-12101210\nQA5-porter-12101210: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
+   "observed": "Import\nImported: QA5-porter-12211508, qa5-porter-pipe-12211508\nQA5-porter-12211508: the file names no model, so it runs on this project's default, global.openai.gpt-5.6-terra (400,000-token context). Change it in the agent's settings.\nCancel\nDone"
   },
   {
    "step": "3",
@@ -163,8 +163,12 @@
    "info": true,
    "observed": [
     {
-     "id": "226",
-     "name": "QA5-porter-12101210"
+     "id": "132",
+     "name": "qa5-porter-pipe-12211508"
+    },
+    {
+     "id": "131",
+     "name": "QA5-porter-12211508"
     }
    ]
   },
@@ -172,20 +176,20 @@
    "step": "3",
    "name": "a new copy of the agent exists",
    "ok": true,
-   "observed": "QA5-porter-12101210"
+   "observed": "qa5-porter-pipe-12211508, QA5-porter-12211508"
   },
   {
    "step": "4",
    "name": "the copy shows the pipeline under Tools",
-   "ok": false,
-   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nElitea MCP Tools\nShow all",
+   "ok": true,
+   "observed": "TOOLS\nToolkit\nMCP\nAgent\nPipeline\nqa5-porter-pipe-12211508\nINTERNAL TOOLS\nAttachments\nImage creation\nData Analysis\nAgent & Pipeline Builder\nShow all",
    "defect": "D6"
   },
   {
    "step": "4",
    "name": "the copy answers with the original marker",
    "ok": true,
-   "observed": "I’m the porter agent, here to assist with your requests. Ref: MOV-ORIG-12101210"
+   "observed": "I am the porter agent, here to assist with your requests. Ref: MOV-ORIG-12211508"
   },
   {
    "step": "5",
@@ -244,7 +248,7 @@
    "step": "7",
    "name": "the fork replies without an error",
    "ok": true,
-   "observed": "I’m Test Case Generator, your QA partner for turning requirements into clear, prioritized, actionable test cases."
+   "observed": "I’m Test Case Generator, an AI QA partner that turns requirements into clear, prioritized, executable test cases."
   },
   {
    "step": "8",
@@ -253,9 +257,10 @@
    "info": true,
    "observed": {
     "import": [
-     "models.applications.export_import.export"
+     "models.applications.export_import.export",
+     "models.applications.export_import.import"
     ],
-    "create": false
+    "create": true
    }
   },
   {
@@ -267,41 +272,41 @@
   }
  ],
  "defects": {
-  "D6": "reproduced",
+  "D6": "not reproduced",
   "D7": "reproduced"
  },
  "fixtures": {
-  "QA5-porter-12101210": {
+  "QA5-porter-12211508": {
    "kind": "agent",
-   "id": "224",
+   "id": "129",
    "versions": [
     {
      "name": "base",
-     "id": "241"
+     "id": "150"
     }
    ]
   },
-  "qa5-porter-pipe-12101210": {
+  "qa5-porter-pipe-12211508": {
    "kind": "pipeline",
-   "id": "225",
+   "id": "130",
    "versions": [
     {
      "name": "base",
-     "id": "242"
+     "id": "151"
     }
    ]
   },
   "exported": {
    "kind": "file",
-   "id": "evidence/j6-qa5-porter-12101210.agent.md"
+   "id": "evidence/UJ-AGENT-006-qa5-porter-12211508.agent.zip"
   },
-  "imported QA5-porter-12101210": {
+  "imported QA5-porter-12211508": {
    "kind": "agent",
-   "id": "226"
+   "id": "131"
   },
   "fork (marketplace)": {
    "kind": "agent",
-   "id": "227",
+   "id": "133",
    "from": "Test Case Generator1"
   }
  },
@@ -319,15 +324,17 @@
  "area": "agent",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-10",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-10-AksanaBakovets-j6.md",
-  "kind": "round",
-  "at": "2026-12-10T09:55Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-006-export-import-fork.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-006-0.png",
   "UJ-AGENT-006-1.png",
@@ -355,5 +362,25 @@
   "UJ-AGENT-006-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-7.png",
   "UJ-AGENT-006-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-8.png",
   "UJ-AGENT-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-006-KNOWN.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T12:10:35Z",
+   "run": "12211504",
+   "step": "2",
+   "key": "openApp('agents') ready locator + action",
+   "old": "openApp('agents', page.getByTestId('agents-import-button'))",
+   "new": "openApp('agents', panelToggle()); await openPanel(); getByTestId('agents-import-button').waitFor()",
+   "why": "Import moved from the Agents page header into the shell side panel (List tab), collapsed by default; helper openPanel() clicks shell-side-panel-toggle when its label is 'Show side panel'"
+  },
+  {
+   "at": "2026-12-21T12:10:35Z",
+   "run": "12211504",
+   "step": "8",
+   "key": "action line before reading agents-import-button",
+   "old": "(none)",
+   "new": "await openPanel();",
+   "why": "same move: without opening the side panel the Viewer check would read 'not shown' and pass falsely"
+  }
+ ]
 }

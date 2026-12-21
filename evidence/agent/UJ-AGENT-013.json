@@ -1,65 +1,65 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-013-welcome-starters.js",
- "run": "12111132",
+ "run": "12211654",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): QA5-greeter (no starters) and QA5-greeter-legacy (non-string starter)",
    "ok": true,
-   "at": "083228",
-   "shot": "evidence/j13-0.png",
-   "ms": 6745
+   "at": "135425",
+   "shot": "evidence/UJ-AGENT-013-0.png",
+   "ms": 6598
   },
   {
    "n": "1",
    "title": "Write the welcome message and add starters until the limit",
    "ok": true,
-   "at": "083235",
-   "shot": "evidence/j13-1.png",
-   "ms": 20322
+   "at": "135431",
+   "shot": "evidence/UJ-AGENT-013-1.png",
+   "ms": 21201
   },
   {
    "n": "2",
    "title": "Save → reload: welcome and all starters are kept",
    "ok": true,
-   "at": "083255",
-   "shot": "evidence/j13-2.png",
-   "ms": 11381
+   "at": "135453",
+   "shot": "evidence/UJ-AGENT-013-2.png",
+   "ms": 14267
   },
   {
    "n": "3",
    "title": "Chat with the agent in a new chat: welcome text and starters are visible",
-   "ok": false,
-   "at": "083307",
-   "shot": "evidence/j13-3.png",
-   "ms": 12138
+   "ok": true,
+   "at": "135507",
+   "shot": "evidence/UJ-AGENT-013-3.png",
+   "ms": 11008
   },
   {
    "n": "4",
    "title": "Click a starter: it is sent and the reply carries the marker",
-   "ok": false,
-   "at": "083319",
-   "shot": "evidence/j13-4.png",
-   "ms": 9918
+   "ok": true,
+   "at": "135518",
+   "shot": "evidence/UJ-AGENT-013-4.png",
+   "ms": 11111
   },
   {
    "n": "5",
    "title": "Add the agent as a participant in an existing chat: starters are offered",
    "ok": false,
-   "at": "083329",
-   "shot": "evidence/j13-5.png",
-   "ms": 27014
+   "at": "135529",
+   "shot": "evidence/UJ-AGENT-013-5.png",
+   "ms": 19806
   },
   {
    "n": "6",
    "title": "Open QA5-greeter-legacy: the editor opens, no error page (non-string starters are rejected by the new API)",
    "ok": true,
-   "at": "083356",
-   "shot": "evidence/j13-6.png",
-   "ms": 11313
+   "at": "135549",
+   "shot": "evidence/UJ-AGENT-013-6.png",
+   "ms": 10027
   }
  ],
  "checks": [
@@ -77,7 +77,7 @@
    "step": "0",
    "name": "both fixtures were created (API)",
    "ok": true,
-   "observed": "{\"g\":\"293\",\"l\":\"294\"}"
+   "observed": "{\"g\":\"153\",\"l\":\"154\"}"
   },
   {
    "step": "1",
@@ -115,46 +115,53 @@
    "step": "2",
    "name": "the welcome message is kept",
    "ok": true,
-   "observed": "Hi from qa5 greeter 12111132"
+   "observed": "Hi from qa5 greeter 12211654"
   },
   {
    "step": "2",
    "name": "all four starters are kept, in order",
    "ok": true,
-   "observed": "[\"Say hello 12111132\",\"Tell me a fact 12111132\",\"Give me a tip 12111132\",\"Summarise yourself 12111132\"]"
+   "observed": "[\"Say hello 12211654\",\"Tell me a fact 12211654\",\"Give me a tip 12211654\",\"Summarise yourself 12211654\"]"
   },
   {
    "step": "3",
    "name": "the welcome message is shown",
-   "ok": false,
-   "observed": "Hi from qa5 greeter 12111132",
+   "ok": true,
+   "observed": "Hi from qa5 greeter 12211654",
    "defect": "D1"
   },
   {
    "step": "3",
    "name": "the starters are shown",
-   "ok": false,
-   "observed": "seen 0/4",
+   "ok": true,
+   "observed": "seen 4/4",
    "defect": "D1"
   },
   {
    "step": "4",
    "name": "a starter tile can be clicked",
-   "ok": false,
-   "observed": "no starter tile in the chat",
+   "ok": true,
+   "observed": "tile found",
    "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "composer after the starter click (old app: the starter fills the input, the user sends it)",
+   "ok": true,
+   "info": true,
+   "observed": "Say hello 12211654"
   },
   {
    "step": "4",
    "name": "the starter text was sent as the user message",
    "ok": true,
-   "observed": "Aksana Bakovets\nSay hello 12111132\nless than a minute ago"
+   "observed": "Aliaksandr Valadzko\nSay hello 12211654\nless than a minute ago"
   },
   {
    "step": "4",
    "name": "the reply contains the marker (no LLM override error)",
    "ok": true,
-   "observed": "Hello 12111132! Ref: GREET-12111132"
+   "observed": "Hello 12211654! Ref: GREET-12211654"
   },
   {
    "step": "5",
@@ -215,14 +222,14 @@
   "D1": "reproduced"
  },
  "fixtures": {
-  "QA5-greeter-12111132": {
+  "QA5-greeter-12211654": {
    "kind": "agent",
-   "id": "293",
+   "id": "153",
    "versions": []
   },
-  "QA5-greeter-legacy-12111132": {
+  "QA5-greeter-legacy-12211654": {
    "kind": "agent",
-   "id": "294",
+   "id": "154",
    "versions": []
   }
  },
@@ -240,15 +247,17 @@
  "area": "agent",
  "old_status": "NOT OBSERVED",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-11",
-  "qa": "AksanaBakovets",
-  "build": "not recorded · 2026-12-11",
-  "report": "reports/agent/2026-12-11-AksanaBakovets-j13.md",
-  "kind": "round",
-  "at": "2026-12-11T08:50Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-013-welcome-starters.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-013-0.png",
   "UJ-AGENT-013-1-starters.png",
@@ -274,5 +283,16 @@
   "UJ-AGENT-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-5.png",
   "UJ-AGENT-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-6.png",
   "UJ-AGENT-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-013-KNOWN.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T12:00:00Z",
+   "run": "12211646",
+   "step": "4",
+   "key": "starter click (clickStarterAndSend helper)",
+   "old": "await tile.last().click()",
+   "new": "await clickStarterAndSend(tile.last())  // click tile, wait for composer value, press Enter, wait for a new chat-message-item",
+   "why": "a starter click fills the composer and does not submit (new useChatBoxActions.handleSendStarter = reset+setValue, same as old ChatBox.onSendConversationStarter); spec assumed auto-send and timed out on messages().first().innerText() with no message in the list"
+  }
+ ]
 }

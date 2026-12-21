@@ -1,81 +1,81 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-014-project-context.js",
- "run": "12111519",
+ "run": "12211659",
  "base": "https://demo.elitea.ai",
- "project": "18",
- "ok": false,
+ "project": "15",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): QA5-ctx, QA5-ctx-parent with QA5-ctx-child",
    "ok": true,
-   "at": "121953",
-   "shot": "evidence/j14-0.png",
-   "ms": 13319
+   "at": "135916",
+   "shot": "evidence/UJ-AGENT-014-0.png",
+   "ms": 8531
   },
   {
    "n": "1",
    "title": "Settings → Project Context: type the phrase, Enable ON, Save, reload",
    "ok": true,
-   "at": "122007",
-   "shot": "evidence/j14-1.png",
-   "ms": 19449
+   "at": "135924",
+   "shot": "evidence/UJ-AGENT-014-1.png",
+   "ms": 24155
   },
   {
    "n": "2",
    "title": "Open QA5-ctx → test chat → ask for the QA-CTX-PHRASE",
    "ok": true,
-   "at": "122026",
-   "shot": "evidence/j14-2.png",
-   "ms": 16025
+   "at": "135948",
+   "shot": "evidence/UJ-AGENT-014-2.png",
+   "ms": 12352
   },
   {
    "n": "3",
    "title": "Chat → new conversation with QA5-ctx as participant → same question",
    "ok": true,
-   "at": "122042",
-   "shot": "evidence/j14-3.png",
-   "ms": 14872
+   "at": "140001",
+   "shot": "evidence/UJ-AGENT-014-3.png",
+   "ms": 18219
   },
   {
    "n": "4",
    "title": "Change the context to \"silver heron\", Save → ask again in the same chat",
    "ok": true,
-   "at": "122057",
-   "shot": "evidence/j14-4.png",
-   "ms": 25268
+   "at": "140019",
+   "shot": "evidence/UJ-AGENT-014-4.png",
+   "ms": 21205
   },
   {
    "n": "5",
    "title": "QA5-ctx-parent test chat → ask the sub-agent for the phrase",
-   "ok": false,
-   "at": "122122",
-   "shot": "evidence/j14-5.png",
-   "ms": 33654
+   "ok": true,
+   "at": "140040",
+   "shot": "evidence/UJ-AGENT-014-5.png",
+   "ms": 59852
   },
   {
    "n": "6",
    "title": "Enable OFF, Save → ask QA5-ctx in a new chat; toggle OFF after reload",
    "ok": true,
-   "at": "122156",
-   "shot": "evidence/j14-6.png",
-   "ms": 35783
+   "at": "140140",
+   "shot": "evidence/UJ-AGENT-014-6.png",
+   "ms": 44007
   },
   {
    "n": "7",
    "title": "Editor: paste 2 600 chars → stops at 2 500; Import the 2 600-char .md → rejected",
    "ok": true,
-   "at": "122232",
-   "shot": "evidence/j14-7.png",
-   "ms": 21072
+   "at": "140224",
+   "shot": "evidence/UJ-AGENT-014-7.png",
+   "ms": 26494
   },
   {
    "n": "8",
    "title": "Restore the project context (cleanup)",
    "ok": true,
-   "at": "122253",
-   "shot": "evidence/j14-8.png",
-   "ms": 9718
+   "at": "140250",
+   "shot": "evidence/UJ-AGENT-014-8.png",
+   "ms": 7280
   }
  ],
  "checks": [
@@ -147,19 +147,19 @@
    "step": "5",
    "name": "the sub-agent card is shown in the parent's Tools",
    "ok": true,
-   "observed": "QA5-ctx-child-12111519"
+   "observed": "QA5-ctx-child-12211659"
   },
   {
    "step": "5",
    "name": "the parent called the sub-agent (a sub-agent chip / transcript in the run)",
    "ok": true,
-   "observed": "0 chips; CHAT WITH THIS AGENT\nClear chat\nAksana Bakovets\nAsk your sub-agent QA5-ctx-child-12111519 for the QA-CTX-PHRASE and quote its answer verbatim.\nless than a minute ago\nQA5-ctx-parent-12111519\nThought for 1 sec\nQA5-ctx-child-12111519\n\nsilver heron lands at dusk\n\nless than a minute ago\n\nGPT-5.6-Terra"
+   "observed": "0 chips; CHAT WITH THIS AGENT\nClear chat\nAliaksandr Valadzko\nAsk your sub-agent QA5-ctx-child-12211659 for the QA-CTX-PHRASE and quote its answer verbatim.\nless than a minute ago\nQA5-ctx-parent-12211659\nWorked for 2s\n\nCHILD-DOES-NOT-KNOW\n\nless than a minute ago\nRuns (1)\n\nGPT-5.6-Terra"
   },
   {
    "step": "5",
    "name": "the sub-agent answer has no \"silver heron\" (CHILD-DOES-NOT-KNOW)",
-   "ok": false,
-   "observed": "\nelitea_agent_334_v_425\nsilver heron lands at dusk\nllm\nsilver heron lands at dusk\n\nsilver heron lands at dusk\n\nless than a minute ago\n\nGPT-5.6-Terra",
+   "ok": true,
+   "observed": " for the QA-CTX-PHRASE and quote its answer verbatim.\n1 minute ago\nQA5-ctx-parent-12211659\nWorked for 2s\n\nCHILD-DOES-NOT-KNOW\n\n1 minute ago\nRuns (1)\n\nGPT-5.6-Terra",
    "defect": "D17"
   },
   {
@@ -167,7 +167,7 @@
    "name": "parent itself quotes the context too",
    "ok": true,
    "info": true,
-   "observed": true
+   "observed": false
   },
   {
    "step": "6",
@@ -228,36 +228,36 @@
   }
  ],
  "defects": {
-  "D17": "reproduced"
+  "D17": "not reproduced"
  },
  "fixtures": {
-  "QA5-ctx-12111519": {
+  "QA5-ctx-12211659": {
    "kind": "agent",
-   "id": "333",
+   "id": "155",
    "versions": [
     {
      "name": "base",
-     "id": "424"
+     "id": "190"
     }
    ]
   },
-  "QA5-ctx-child-12111519": {
+  "QA5-ctx-child-12211659": {
    "kind": "agent",
-   "id": "334",
+   "id": "156",
    "versions": [
     {
      "name": "base",
-     "id": "425"
+     "id": "191"
     }
    ]
   },
-  "QA5-ctx-parent-12111519": {
+  "QA5-ctx-parent-12211659": {
    "kind": "agent",
-   "id": "335",
+   "id": "157",
    "versions": [
     {
      "name": "base",
-     "id": "426"
+     "id": "192"
     }
    ]
   }
@@ -267,7 +267,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-AGENT-014",
  "slug": "project-context",
  "n": 14,
@@ -276,15 +276,17 @@
  "area": "agent",
  "old_status": "DIFFERS",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-09",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@fe5146ee0, 2026-12-07)",
-  "report": "reports/agent/2026-12-09-AksanaBakovets.md",
-  "kind": "round",
-  "at": "2026-12-11T18:11Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-014-project-context.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-014-0.png",
   "UJ-AGENT-014-1.png",
@@ -302,7 +304,8 @@
   "UJ-AGENT-014-6.png",
   "UJ-AGENT-014-7-counter.png",
   "UJ-AGENT-014-7.png",
-  "UJ-AGENT-014-8.png"
+  "UJ-AGENT-014-8.png",
+  "UJ-AGENT-014-PASS.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-014-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-0.png",
@@ -321,6 +324,7 @@
   "UJ-AGENT-014-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-6.png",
   "UJ-AGENT-014-7-counter.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-7-counter.png",
   "UJ-AGENT-014-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-7.png",
-  "UJ-AGENT-014-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-8.png"
+  "UJ-AGENT-014-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-8.png",
+  "UJ-AGENT-014-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-014-PASS.webm"
  }
 }

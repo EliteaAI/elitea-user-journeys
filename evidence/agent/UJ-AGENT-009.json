@@ -1,65 +1,65 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-009-published-version-in-chat.js",
- "run": "12102326",
+ "run": "12211623",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed an agent with 3 versions (API), then publish each version through the UI wizard",
    "ok": true,
-   "at": "202647",
-   "shot": "evidence/j9-0.png",
-   "ms": 81073
+   "at": "132315",
+   "shot": "evidence/UJ-AGENT-009-0.png",
+   "ms": 80799
   },
   {
    "n": "1",
    "title": "Open a chat and add the published agent; the selector shows the latest version",
    "ok": true,
-   "at": "202808",
-   "shot": "evidence/j9-1.png",
-   "ms": 10448
+   "at": "132436",
+   "shot": "evidence/UJ-AGENT-009-1.png",
+   "ms": 10790
   },
   {
    "n": "2",
    "title": "Switch the version to V2, then V1 — each choice sticks",
    "ok": true,
-   "at": "202818",
-   "shot": "evidence/j9-2.png",
-   "ms": 9524
+   "at": "132446",
+   "shot": "evidence/UJ-AGENT-009-2.png",
+   "ms": 10464
   },
   {
    "n": "3",
    "title": "Send \"Who are you?\" — answered by V1, selector still V1",
    "ok": true,
-   "at": "202828",
-   "shot": "evidence/j9-3.png",
-   "ms": 10427
+   "at": "132457",
+   "shot": "evidence/UJ-AGENT-009-3.png",
+   "ms": 9729
   },
   {
    "n": "4",
    "title": "New chat → add the agent → pick V2 → send twice; both replies carry V2",
    "ok": true,
-   "at": "202838",
-   "shot": "evidence/j9-4.png",
-   "ms": 26154
+   "at": "132507",
+   "shot": "evidence/UJ-AGENT-009-4.png",
+   "ms": 27979
   },
   {
    "n": "5",
    "title": "Owner unpublishes V1; reopening the chat tells the user and V1 is not offered",
    "ok": true,
-   "at": "202904",
-   "shot": "evidence/j9-5.png",
-   "ms": 17957
+   "at": "132535",
+   "shot": "evidence/UJ-AGENT-009-5.png",
+   "ms": 19814
   },
   {
    "n": "6",
    "title": "Unpublish V2 and V3; the agent can no longer be picked; history stays visible",
    "ok": true,
-   "at": "202922",
-   "shot": "evidence/j9-6.png",
-   "ms": 35485
+   "at": "132554",
+   "shot": "evidence/UJ-AGENT-009-6.png",
+   "ms": 39687
   }
  ],
  "checks": [
@@ -72,9 +72,9 @@
     "base:draft",
     "v2:draft",
     "v3:draft",
-    "QA5-ver-pub-12102326-v1:published",
-    "QA5-ver-pub-12102326-v2:published",
-    "QA5-ver-pub-12102326-v3:published"
+    "QA5-ver-pub-12211623-v1:published",
+    "QA5-ver-pub-12211623-v2:published",
+    "QA5-ver-pub-12211623-v3:published"
    ]
   },
   {
@@ -100,43 +100,43 @@
    "step": "2",
    "name": "the selector shows V2 after the switch",
    "ok": true,
-   "observed": "QA5-ver-pub-12102326-v2"
+   "observed": "QA5-ver-pub-12211623-v2"
   },
   {
    "step": "2",
    "name": "the selector shows V1 (no revert to V3)",
    "ok": true,
-   "observed": "QA5-ver-pub-12102326-v1"
+   "observed": "QA5-ver-pub-12211623-v1"
   },
   {
    "step": "3",
    "name": "reply carries the V1 marker",
    "ok": true,
-   "observed": "I’m an AI assistant, version one. Ref: VPUB-1"
+   "observed": "I’m an AI assistant here to help with questions, writing, analysis, and problem-solving. Ref: VPUB-1"
   },
   {
    "step": "3",
    "name": "selector still shows V1",
    "ok": true,
-   "observed": "QA5-ver-pub-12102326-v1"
+   "observed": "QA5-ver-pub-12211623-v1"
   },
   {
    "step": "4",
    "name": "1st reply carries the V2 marker",
    "ok": true,
-   "observed": "Please provide your first question. Ref: VPUB-2"
+   "observed": "What is your first question? Ref: VPUB-2"
   },
   {
    "step": "4",
    "name": "2nd reply still carries V2 (no revert to latest)",
    "ok": true,
-   "observed": "Please provide your second question. Ref: VPUB-2"
+   "observed": "What is your second question? Ref: VPUB-2"
   },
   {
    "step": "4",
    "name": "selector stays V2",
    "ok": true,
-   "observed": "QA5-ver-pub-12102326-v2"
+   "observed": "QA5-ver-pub-12211623-v2"
   },
   {
    "step": "5",
@@ -160,13 +160,13 @@
  ],
  "defects": {},
  "fixtures": {
-  "QA5-ver-pub-12102326": {
+  "QA5-ver-pub-12211623": {
    "kind": "agent",
-   "id": "264",
+   "id": "147",
    "versions": [
     {
      "name": "base",
-     "id": "307"
+     "id": "177"
     }
    ]
   }
@@ -185,15 +185,17 @@
  "area": "agent",
  "old_status": "DIFFERS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-10",
-  "qa": "AksanaBakovets",
-  "build": "not exposed",
-  "report": "reports/agent/2026-12-10-AksanaBakovets-j9.md",
-  "kind": "round",
-  "at": "2026-12-10T20:45Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-009-published-version-in-chat.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-009-0.png",
   "UJ-AGENT-009-1-added.png",
@@ -227,5 +229,16 @@
   "UJ-AGENT-009-6-pick.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-6-pick.png",
   "UJ-AGENT-009-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-6.png",
   "UJ-AGENT-009-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-009-PASS.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T16:30:00Z",
+   "run": "12211618",
+   "step": "1",
+   "key": "addAgentToChat helper (selector wait)",
+   "old": "await wait(1200); }",
+   "new": "await wait(1200); await selector().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {}); }",
+   "why": "check counted 'version selector menu' before the participant chip rendered; the step PNG and the next info line both show the selector ('base') — race, not a product defect"
+  }
+ ]
 }

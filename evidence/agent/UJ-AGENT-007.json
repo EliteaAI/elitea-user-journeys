@@ -1,113 +1,113 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-007-compare-versions.js",
- "run": "12101319",
+ "run": "12211600",
  "base": "https://demo.elitea.ai",
- "project": "18",
+ "project": "15",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "101928",
-   "shot": "evidence/j7-0.png",
-   "ms": 6502
+   "at": "130007",
+   "shot": "evidence/UJ-AGENT-007-0.png",
+   "ms": 10510
   },
   {
    "n": "1",
    "title": "One-version agent: no Compare versions",
    "ok": true,
-   "at": "101934",
-   "shot": "evidence/j7-1.png",
-   "ms": 11997
+   "at": "130018",
+   "shot": "evidence/UJ-AGENT-007-1.png",
+   "ms": 17668
   },
   {
    "n": "2",
    "title": "Three-version agent: ⋮ → Compare versions → Compare with v2",
    "ok": true,
-   "at": "101946",
-   "shot": "evidence/j7-2.png",
-   "ms": 19308
+   "at": "130035",
+   "shot": "evidence/UJ-AGENT-007-2.png",
+   "ms": 35395
   },
   {
    "n": "3",
    "title": "Instructions: the added line and the changed marker are marked, the shared first line is not",
    "ok": true,
-   "at": "102005",
-   "shot": "evidence/j7-3.png",
-   "ms": 10800
+   "at": "130111",
+   "shot": "evidence/UJ-AGENT-007-3.png",
+   "ms": 10911
   },
   {
    "n": "4",
    "title": "User Interaction: welcome messages and starters, differences marked",
    "ok": true,
-   "at": "102016",
-   "shot": "evidence/j7-4.png",
-   "ms": 8020
+   "at": "130122",
+   "shot": "evidence/UJ-AGENT-007-4.png",
+   "ms": 8072
   },
   {
    "n": "5",
    "title": "Tools & Skills: v2 lists the toolkit and the sub-agent",
-   "ok": false,
-   "at": "102024",
-   "shot": "evidence/j7-5.png",
-   "ms": 7971
+   "ok": true,
+   "at": "130130",
+   "shot": "evidence/UJ-AGENT-007-5.png",
+   "ms": 8010
   },
   {
    "n": "6",
    "title": "D-A: no Sub-agents section (parity difference)",
    "ok": true,
-   "at": "102032",
-   "shot": "evidence/j7-6.png",
-   "ms": 3487
+   "at": "130138",
+   "shot": "evidence/UJ-AGENT-007-6.png",
+   "ms": 3555
   },
   {
    "n": "7",
    "title": "Change versions → Compare with v3",
    "ok": true,
-   "at": "102036",
-   "shot": "evidence/j7-7.png",
-   "ms": 12041
+   "at": "130141",
+   "shot": "evidence/UJ-AGENT-007-7.png",
+   "ms": 11841
   },
   {
    "n": "8",
    "title": "D-A: no editable field in the dialog → fix base in the editor instead (control)",
    "ok": true,
-   "at": "102048",
-   "shot": "evidence/j7-8.png",
-   "ms": 18613
+   "at": "130153",
+   "shot": "evidence/UJ-AGENT-007-8.png",
+   "ms": 19635
   },
   {
    "n": "9",
    "title": "Test the base version: reply carries the fixed marker",
    "ok": true,
-   "at": "102106",
-   "shot": "evidence/j7-9.png",
-   "ms": 9136
+   "at": "130213",
+   "shot": "evidence/UJ-AGENT-007-9.png",
+   "ms": 10073
   },
   {
    "n": "10",
    "title": "Close both ways: Cancel on the picker, X on the result",
    "ok": true,
-   "at": "102115",
-   "shot": "evidence/j7-10.png",
-   "ms": 13471
+   "at": "130223",
+   "shot": "evidence/UJ-AGENT-007-10.png",
+   "ms": 13466
   },
   {
    "n": "11",
    "title": "D-A: no \"Compare to public version\" item (parity difference)",
    "ok": true,
-   "at": "102129",
-   "shot": "evidence/j7-11.png",
-   "ms": 13814
+   "at": "130236",
+   "shot": "evidence/UJ-AGENT-007-11.png",
+   "ms": 13688
   },
   {
    "n": "12",
    "title": "Viewer project: an agent with 2+ versions → what Compare shows",
    "ok": false,
-   "at": "102143",
-   "shot": "evidence/j7-12.png",
-   "ms": 13709
+   "at": "130250",
+   "shot": "evidence/UJ-AGENT-007-12.png",
+   "ms": 15845
   }
  ],
  "checks": [
@@ -116,7 +116,7 @@
    "name": "artifact toolkit",
    "ok": true,
    "info": true,
-   "observed": "67 qa5-hitl-del"
+   "observed": "42 qa5-hitl-del"
   },
   {
    "step": "0",
@@ -167,7 +167,7 @@
    "step": "2",
    "name": "the result names both versions (base / v2)",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12101319\nv2 · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways answer in bulle"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aliaksandr Valadzko\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12211600\nv2 · Aliaksandr Valadzko\nYou are a helpful assistant for version comparison.\nAlways answer "
   },
   {
    "step": "2",
@@ -187,45 +187,45 @@
    "ok": true,
    "info": true,
    "observed": {
-    "base": "CMP-BASE-1-12101319",
-    "v2": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+    "base": "CMP-BASE-1-12211600",
+    "v2": "\nAlways answer in bullet points. | CMP-V2-2-12211600"
    }
   },
   {
    "step": "3",
    "name": "v2 marks the added \"bullet points\" line",
    "ok": true,
-   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12211600"
   },
   {
    "step": "3",
    "name": "v2 marks its changed Ref marker",
    "ok": true,
-   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319"
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12211600"
   },
   {
    "step": "3",
    "name": "base marks its own Ref marker as the difference",
    "ok": true,
-   "observed": "CMP-BASE-1-12101319"
+   "observed": "CMP-BASE-1-12211600"
   },
   {
    "step": "3",
    "name": "the shared first line is not marked",
    "ok": true,
-   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12101319 || CMP-BASE-1-12101319"
+   "observed": "\nAlways answer in bullet points. | CMP-V2-2-12211600 || CMP-BASE-1-12211600"
   },
   {
    "step": "4",
    "name": "both welcome messages shown",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aksana Bakovets\nHi v1\nv2 · Aksana Bakovets\nHello v2\nConversation starters\nbase · Aksana Bakovets\nStart A\nStart B\nv2 · Aksana Bakovets\nStart A2\nStart B\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aliaksandr Valadzko\nHi v1\nv2 · Aliaksandr Valadzko\nHello v2\nConversation starters\nbase · Aliaksandr Valadzko\nStart A\nStart B\nv2 · Aliaksandr Valadzko\nStart A2\nStart B\nChange versions\nClose"
   },
   {
    "step": "4",
    "name": "both starter lists shown",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aksana Bakovets\nHi v1\nv2 · Aksana Bakovets\nHello v2\nConversation starters\nbase · Aksana Bakovets\nStart A\nStart B\nv2 · Aksana Bakovets\nStart A2\nStart B\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nWelcome message\nbase · Aliaksandr Valadzko\nHi v1\nv2 · Aliaksandr Valadzko\nHello v2\nConversation starters\nbase · Aliaksandr Valadzko\nStart A\nStart B\nv2 · Aliaksandr Valadzko\nStart A2\nStart B\nChange versions\nClose"
   },
   {
    "step": "4",
@@ -238,32 +238,32 @@
    "name": "tools text",
    "ok": true,
    "info": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aliaksandr Valadzko\nv2 · Aliaksandr Valadzko\nqa5-hitl-delToolkit\nQA5-cmp-sub-12211600Agent\nChange versions\nClose"
   },
   {
    "step": "5",
    "name": "v2 lists the sub-agent",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aliaksandr Valadzko\nv2 · Aliaksandr Valadzko\nqa5-hitl-delToolkit\nQA5-cmp-sub-12211600Agent\nChange versions\nClose"
   },
   {
    "step": "5",
    "name": "v2 lists the artifact toolkit",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aksana Bakovets\nv2 · Aksana Bakovets\nqa5-hitl-delagent\nQA5-cmp-sub-12101319agent\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nTools & Skills\nbase · Aliaksandr Valadzko\nv2 · Aliaksandr Valadzko\nqa5-hitl-delToolkit\nQA5-cmp-sub-12211600Agent\nChange versions\nClose"
   },
   {
    "step": "5",
    "name": "toolkit row",
    "ok": true,
    "info": true,
-   "observed": "qa5-hitl-delagent"
+   "observed": "qa5-hitl-delToolkit"
   },
   {
    "step": "5",
    "name": "the toolkit is labelled as a toolkit, not as an agent",
-   "ok": false,
-   "observed": "qa5-hitl-delagent",
+   "ok": true,
+   "observed": "qa5-hitl-delToolkit",
    "defect": "D12"
   },
   {
@@ -276,7 +276,7 @@
    "step": "7",
    "name": "the right column now shows v3",
    "ok": true,
-   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aksana Bakovets\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12101319\nv3 · Aksana Bakovets\nYou are a helpful assistant for version comparison. v3.\nAlways end every answer with: Ref: CMP-V3-3-12101319\nChange versions\nClose"
+   "observed": "Compare versions\nInstructions\nUser Interaction\nTools & Skills\nInstructions\nbase · Aliaksandr Valadzko\nYou are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-1-12211600\nv3 · Aliaksandr Valadzko\nYou are a helpful assistant for version comparison. v3.\nAlways end every answer with: Ref: CMP-V3-3-12211600\nChange versions\nClose"
   },
   {
    "step": "8",
@@ -303,7 +303,7 @@
    "ok": true,
    "info": true,
    "observed": {
-    "id": "257",
+    "id": "162",
     "name": "base",
     "has_fix": true
    }
@@ -312,13 +312,13 @@
    "step": "8",
    "name": "after reload the base Instructions hold the fixed marker",
    "ok": true,
-   "observed": "You are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-9-12101319"
+   "observed": "You are a helpful assistant for version comparison.\nAlways end every answer with: Ref: CMP-BASE-9-12211600"
   },
   {
    "step": "9",
    "name": "the reply ends with the fixed Ref marker",
    "ok": true,
-   "observed": "I’m an AI assistant that helps compare versions, identify differences, and explain changes clearly. Ref: CMP-BASE-9-12101319"
+   "observed": "I’m an AI assistant that helps compare versions, analyze differences, and answer related questions.  \n\nRef: CMP-BASE-9-12211600"
   },
   {
    "step": "10",
@@ -349,15 +349,15 @@
    "name": "viewer project agents",
    "ok": true,
    "info": true,
-   "observed": 49
+   "observed": 89
   },
   {
    "step": "12",
    "name": "the Viewer project has an agent with 2+ versions",
    "ok": true,
    "observed": {
-    "id": "53",
-    "name": "QA SDLC Copilot",
+    "id": "90",
+    "name": "Test Agent",
     "versions": 2
    }
   },
@@ -367,8 +367,8 @@
    "ok": true,
    "info": true,
    "observed": {
-    "id": "53",
-    "name": "QA SDLC Copilot",
+    "id": "90",
+    "name": "Test Agent",
     "versions": 2
    }
   },
@@ -392,7 +392,7 @@
    "info": true,
    "observed": {
     "fork": true,
-    "publish": false
+    "publish": true
    }
   },
   {
@@ -400,7 +400,7 @@
    "name": "viewer toolbar buttons",
    "ok": true,
    "info": true,
-   "observed": "Save As Version · Open in Chats · Save · Cancel"
+   "observed": "Save As Version · Open in Chats · Stop agent · Save · Discard"
   },
   {
    "step": "12",
@@ -411,45 +411,45 @@
   }
  ],
  "defects": {
-  "D12": "reproduced",
+  "D12": "not reproduced",
   "D11": "reproduced"
  },
  "fixtures": {
-  "QA5-cmp-solo-12101319": {
+  "QA5-cmp-solo-12211600": {
    "kind": "agent",
-   "id": "234",
+   "id": "137",
    "versions": [
     {
      "name": "base",
-     "id": "255"
+     "id": "160"
     }
    ]
   },
-  "QA5-cmp-sub-12101319": {
+  "QA5-cmp-sub-12211600": {
    "kind": "agent",
-   "id": "235",
+   "id": "138",
    "versions": [
     {
      "name": "base",
-     "id": "256"
+     "id": "161"
     }
    ]
   },
-  "QA5-cmp-12101319": {
+  "QA5-cmp-12211600": {
    "kind": "agent",
-   "id": "236",
+   "id": "139",
    "versions": [
     {
      "name": "base",
-     "id": "257"
+     "id": "162"
     },
     {
      "name": "v2",
-     "id": "258"
+     "id": "163"
     },
     {
      "name": "v3",
-     "id": "259"
+     "id": "164"
     }
    ]
   }
@@ -468,15 +468,17 @@
  "area": "agent",
  "old_status": "WORKS",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-10",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@027bc175b, 2026-12-08)",
-  "report": "reports/agent/2026-12-10-AksanaBakovets-j7.md",
-  "kind": "round",
-  "at": "2026-12-10T10:40Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-007-compare-versions.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-007-0.png",
   "UJ-AGENT-007-1-menu.png",
@@ -514,5 +516,25 @@
   "UJ-AGENT-007-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-8.png",
   "UJ-AGENT-007-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-9.png",
   "UJ-AGENT-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-007-KNOWN.webm"
- }
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T12:30:00Z",
+   "run": "12211511",
+   "step": "8",
+   "key": "instr ready + editInstr helper",
+   "old": "await openApp(`agents/all/${cmp.id}`, instrEd());",
+   "new": "await openApp(`agents/all/${cmp.id}`, instrReady()); await editInstr();  // instrReady = editor OR agent-instructions-preview; editInstr clicks group 'Instructions view' > button 'Edit mode'",
+   "why": "saved agent opens Instructions in a read-only preview; .cm-content[aria-label=Instructions] exists only after Edit mode, so openApp timed out (product rendered the agent fine, see PNG)"
+  },
+  {
+   "at": "2026-12-21T12:30:00Z",
+   "run": "12211511",
+   "step": "8",
+   "key": "instr ready + editInstr helper (reload read)",
+   "old": "await openApp(`agents/all/${cmp.id}`, instrEd());",
+   "new": "await openApp(`agents/all/${cmp.id}`, instrReady()); await editInstr();",
+   "why": "same preview-by-default change on the post-save reload before reading the editor text (not reached in run 1)"
+  }
+ ]
 }

@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-019](../../journeys/agent/UJ-AGENT-019-modules-builder.md) ·
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 18:36 UTC | rerun (heal) | aliaksandr-valadzko | demo.elitea.ai | ? | `12211808` | FAIL | PARTIAL | — | [report](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) |
 | 2026-12-15 13:42 UTC | round | AksanaBakovets | demo.elitea.ai | Version 7.10.0 · Server 7.10 (J19), otherwise not exposed | `12151303` | KNOWN | PARTIAL | D1 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
