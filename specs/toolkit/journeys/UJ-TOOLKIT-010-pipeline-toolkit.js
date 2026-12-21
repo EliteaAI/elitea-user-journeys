@@ -69,14 +69,19 @@ await step(0, 'Seed (API): credential, GitHub toolkit (read_file), pipeline with
 // the toolkit is attached in the UI (pipeline → TOOLS → + Toolkit). An API PATCH with entity_type 'pipeline' is stored
 // but not seen by the run ("not attached to this pipeline", see #3349); the UI stores the canonical relation.
 await step(1, 'Pipeline → TOOLS → + Toolkit → pick the toolkit → Save', async () => {
-  await openApp(`pipelines/all/${pipe.id}`, loc('addToolkit'));
-  await loc('addToolkit').click(); await wait(1200);
-  await poll(async () => { const n = await loc('menuItem', TK).count(); if (!n) await page.locator('.MuiMenu-paper').first().evaluate(e => { e.scrollTop = e.scrollHeight; }).catch(() => {}); return n; }, n => n > 0, 30000, 1000);
-  await loc('menuItem', TK).first().click(); await wait(2000);
+  // The new app has no "+ Toolkit" under TOOLS: the section is filled from the nodes. Picking the toolkit in the node
+  // resets its tool and mapping, so keep the seeded node and attach the toolkit over the API (entity_type 'agent', the type
+  // the runtime reads, #3349); the TOOLS entry and "Used by" then follow from the relation.
+  const att = await api('PATCH', `/elitea_core/tool/prompt_lib/${PID}/${tkId}`, { entity_id: Number(pipe.id), entity_version_id: Number(pipe.versionId), entity_type: 'agent', has_relation: true });
+  info('attach the toolkit to the pipeline (API)', att.status);
+  await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('agent-toolkits-section'));
+  info('"+ Toolkit" button under TOOLS (removed in the new app)', await vis(loc('addToolkit')));
+  await wait(2000);
   if (await loc('save').isEnabled().catch(() => false)) { await loc('save').click(); await wait(3000); }
   await shot('1-attached', page.locator('main'));
   const tools = ((await api('GET', `/elitea_core/application/prompt_lib/${PID}/${pipe.id}`)).json?.version_details?.tools || []).map(x => x.name);
-  await expect('the toolkit card is in the pipeline\'s TOOLS and stored on the version', (await vis(loc('card'))) && tools.includes(TK), tools.join(', '));
+  const shown = await bodyText();
+  await expect('the toolkit card is in the pipeline\'s TOOLS ("Used by Read_marker") and stored on the version', new RegExp(TK + '.{0,40}Used by\\s*Read_marker').test(shown) && tools.includes(TK), `${(shown.match(new RegExp('.{0,30}' + TK + '.{0,60}')) || ['(no card)'])[0]} | version tools: ${tools.join(', ')}`);
 });
 
 await step(2, 'Open the pipeline: the toolkit node shows its toolkit and tool; its input mapping is file_path from state', async () => {
