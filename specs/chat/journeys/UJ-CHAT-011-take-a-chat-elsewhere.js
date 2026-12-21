@@ -33,7 +33,9 @@ var L = {
   archived: () => page.getByTestId('shell-chats-archived').getByRole('button'),
   archivedRow: name => page.getByTestId('archived-conversation').filter({ hasText: name }),
   dialog: () => page.getByRole('dialog').last(),
+  rtc: () => page.getByTestId('chat-run-to-completion-toggle').first(),   // ∞ To completion chip (on by default in a new chat)
 };
+const rtcOn = async () => (await loc('rtc').getAttribute('aria-pressed').catch(() => null)) === 'true';
 const markers = t => t.split(MARK).length - 1;
 const openMenu = async cid => { const r = L.row(cid); await r.scrollIntoViewIfNeeded(); await r.hover(); await loc('rowMore', cid).click(); await wait(800); };
 const transcript = async () => { await poll(() => messages().count(), n => n > 0, 20000); const n = await messages().count();
@@ -47,8 +49,14 @@ async function grab(click, name) {
   return { file: `evidence/${J}-${name}`, suggested: d.suggestedFilename(), text: Buffer.concat(parts).toString('utf8') };
 }
 
-await step(0, 'Setup (UI): chat QA5-C11-<run> with 2 turns, renamed', async () => {
+await step(0, 'Setup (UI): chat QA5-C11-<run> with 2 turns, To completion off, renamed', async () => {
   await newChat();
+  // The user turns ∞ To completion off before the first send: one reply per prompt, no goal check adding
+  // "Continued automatically" turns, so the chat holds exactly 2 turns for Duplicate / Export / Playback to check.
+  await loc('rtc').waitFor({ timeout: 15000 });
+  if (await rtcOn()) { await loc('rtc').click(); await poll(rtcOn, v => !v, 5000, 300).catch(() => {}); }
+  await shot('0-rtc-off');
+  await expect('To completion is off after the user turns it off', !(await rtcOn()), await loc('rtc').getAttribute('aria-pressed').catch(() => null));
   await send(P1); await waitReply(/Ref: QA5-C11/);
   id = await poll(async () => chatId(), Boolean, 20000, 500);   // the URL gets /chat/<id> a moment after the first reply
   await send(P2); await poll(async () => markers((await transcript()).join('\n')), n => n >= 4, 120000, 1500);
@@ -156,10 +164,13 @@ await step(4, 'Share by link: expiry 1 hour, no password; logged out the link op
 
 await step(5, 'Revoke the link; the open tab shows the link is unavailable', async () => {
   await page.bringToFront();
-  await loc('revoke').first().click(); await wait(1200);
-  const conf = await page.getByRole('dialog').filter({ hasText: /revoke/i }).count();
-  if (conf > 1 || (await page.getByRole('button', { name: /^Revoke$/ }).count()) > 1) { await page.getByRole('button', { name: /^Revoke$/ }).last().click(); await wait(1200); }
-  await wait(1500);
+  await loc('revoke').first().click();
+  // NG asks first: "Revoke link — Revoke this link? …" (Cancel / Revoke). It may open after a moment, so wait for it
+  // (run 12181420 checked after 1.2 s, found none, and left the link active).
+  const confirm = page.getByRole('dialog').filter({ hasText: /Revoke this link\?/ });
+  await confirm.first().waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  if (await confirm.count()) { await confirm.last().getByRole('button', { name: /^Revoke$/ }).click(); await confirm.first().waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {}); }
+  await poll(async () => /Revoked or expired/.test(await loc('linkRow').first().innerText().catch(() => '')), Boolean, 15000, 500).catch(() => {});
   await shot('5-dialog');
   await expect('the link row now reads revoked or expired', /Revoked or expired/.test(await loc('linkRow').first().innerText()), await loc('linkRow').first().innerText());
   const v = globalThis.__j11view; await v.reload().catch(() => {}); await v.waitForTimeout(7000);
