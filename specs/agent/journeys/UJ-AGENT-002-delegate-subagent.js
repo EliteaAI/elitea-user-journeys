@@ -26,6 +26,12 @@ const menu = () => page.locator('.MuiMenu-paper, .MuiPopover-paper').last();
 const card = name => tools().getByTestId('agent-toolkit-card').filter({ hasText: name }).first();
 const instrEd = () => page.locator('.cm-content[aria-label="Instructions"]').first();
 const saveBtn = () => page.getByRole('button', { name: 'Save', exact: true }).first();
+// Instructions opens in Preview mode (agent-instructions-preview); the editor exists only after the </> Edit toggle (heal 2026-12-21).
+async function editMode() {
+  if (await instrEd().count()) return;
+  await page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }).click();
+  await instrEd().waitFor({ timeout: 15000 });
+}
 
 async function openPicker(label, query) {
   await addBtn(label).click();
@@ -120,6 +126,8 @@ await step('2b', 'Click Pipeline → search the summarizer → pick it', async (
 });
 
 await step(3, 'In Instructions type / → both are listed', async () => {
+  await editMode();
+  info('parity: Instructions opens in Preview, click Edit mode to type', 'Instructions view toggle');
   const ed = instrEd();
   await ed.scrollIntoViewIfNeeded();
   await ed.click();
@@ -151,6 +159,7 @@ For any planning request, call ${planner.name}. For summaries, call ${summarizer
   await save();
   await openApp(`agents/all/${orch.id}`, tools());
   // The editor fills in after the version loads (run 12091732 read an empty editor).
+  await editMode();
   const instr = await poll(() => instrEd().innerText().catch(() => ''), t => t.includes(planner.name), 20000, 500) || await instrEd().innerText();
   await expect('after reload the instructions keep the planner mention', instr.includes(planner.name), instr.slice(-300));
   await expect('after reload both tool cards remain', await card(planner.name).isVisible() && await card(summarizer.name).isVisible(), 'cards');
@@ -179,9 +188,18 @@ await step(5, 'Test chat: ask for a plan → the planner answers through the par
 await step(6, 'Open the sub-agent transcript → only the delegated task, no chat history', async () => {
   const tc = page.getByTestId('agent-test-chat');
   const pill = tc.locator('[data-testid="chat-subagent-open-transcript-pill"], [data-testid="chat-subagent-open-transcript"]').last();
+  // The pill sits inside the collapsed "Worked for Ns" accordion: open it like a user would (heal 2026-12-21).
+  const worked = tc.getByTestId('chat-answer-thought-accordion').last().getByRole('button', { name: /Worked for|Thought for/ }).first();
+  if (await worked.count() && (await worked.getAttribute('aria-expanded')) === 'false') { await worked.click(); await wait(800); }
+  info('parity: transcript pill is inside the "Worked for" accordion', 'chat answer');
   if (await pill.count()) {
     await pill.click(); await wait(2500);
-    const view = page.locator('[role="dialog"], [data-testid*="transcript"]').last();
+    // The transcript is a side panel (chat-transcript-viewer); the delegated task sits under a collapsed "Task brief" (heal 2026-12-21).
+    const view = page.getByTestId('chat-transcript-viewer');
+    await view.waitFor({ timeout: 15000 });
+    const brief = view.getByTestId('chat-transcript-task-brief-toggle');
+    if (await brief.count() && (await brief.getAttribute('aria-expanded')) === 'false') { await brief.click(); await wait(600); }
+    info('parity: the delegated task is under a "Task brief" toggle', 'transcript panel');
     const t = await view.innerText().catch(() => '');
     await shot('6-transcript', view);
     await expect('the transcript shows the delegated task', /plan|launch/i.test(t), t.slice(0, 400));

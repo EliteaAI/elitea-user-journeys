@@ -19,6 +19,11 @@ const I1 = `You write release notes. Start every reply with the line: ${M1}. The
 const I2 = `You write release notes. Start every reply with the line: ${M2}. Then give a heading 'WHAT CHANGED' in capitals and one bullet per change.`;
 const saveBtn = () => page.getByTestId('agent-save-button');
 const instr = () => page.getByRole('textbox', { name: 'Instructions' }).first();
+// Instructions open in Preview after a save: switch to Edit mode (the </> toggle) before typing
+async function editMode() {
+  const b = page.getByRole('button', { name: 'Edit mode' });
+  if (await b.count()) { await b.first().click(); await wait(500); }
+}
 const trigger = () => page.getByTestId('version-selector-trigger');
 // the trigger reads '<name>' for base and '<name> – <date>' for later versions
 const vname = async () => (await trigger().innerText()).trim().split(' – ')[0];
@@ -46,6 +51,7 @@ await step(1, 'Agents → New agent: form opens, Save disabled', async () => {
 await step(2, 'Fill Name, Description, Instructions with SCRIBE-1', async () => {
   await page.getByTestId('agent-name-input').fill(NAME);
   await page.getByTestId('agent-description-input').fill('Turns change lists into short release notes.');
+  await editMode();
   await instr().click(); await page.keyboard.insertText(I1);
   await wait(500);
   await expect('Save becomes enabled', await saveBtn().isEnabled(), 'enabled=' + await saveBtn().isEnabled());
@@ -70,6 +76,7 @@ await step(4, 'Test chat: send the release message (expect SCRIBE-1)', async () 
 });
 
 await step(5, 'Instructions → replace with SCRIBE-2', async () => {
+  await editMode();
   await instr().click();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.insertText(I2);
