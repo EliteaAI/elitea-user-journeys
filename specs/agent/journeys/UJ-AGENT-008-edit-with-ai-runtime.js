@@ -21,6 +21,11 @@ let agent, pipe;
 const modal = () => page.getByTestId('ai-edit-instructions-modal');
 const aiBtn = () => page.getByTestId('ai-edit-instructions-button');
 const instrEd = () => page.locator('.cm-content[aria-label="Instructions"]').first();
+// a saved agent opens Instructions in a read-only preview; the editor exists only after the 'Edit mode' toggle
+const instrView = () => page.getByRole('group', { name: 'Instructions view' });
+async function editInstr() {
+  if (!(await instrEd().isVisible())) { await instrView().getByRole('button', { name: 'Edit mode' }).click(); await instrEd().waitFor({ timeout: 15000 }); }
+}
 const field = label => modal().getByLabel(label, { exact: true }).first();
 const startsWith = (txt, word) => new RegExp(`^\\W*${word}\\b`, 'i').test((txt || '').trim());
 
@@ -50,7 +55,8 @@ await step(0, 'Seed fixtures (API)', async () => {
 });
 
 await step(1, 'Open the agent: Instructions shown', async () => {
-  await openApp(`agents/all/${agent.id}`, instrEd());
+  await openApp(`agents/all/${agent.id}`, instrView());
+  await editInstr();
   const txt = await instrEd().innerText();
   await expect('Instructions show PINEAPPLE and the Ref line', /PINEAPPLE/.test(txt) && txt.includes(REF), txt.slice(0, 200));
   await expect('the Edit with AI button is shown', await aiBtn().isVisible().catch(() => false), 'ai-edit-instructions-button');
@@ -79,6 +85,7 @@ await step(4, 'Cancel path: Cancel the review → nothing changes', async () => 
   await btn('Cancel', modal()).click();
   await modal().waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
   await expect('the dialog closes', !(await modal().isVisible().catch(() => false)), 'hidden');
+  await editInstr();
   const txt = await instrEd().innerText();
   await expect('Instructions still say PINEAPPLE', /PINEAPPLE/.test(txt) && !/MANGO/.test(txt), txt.slice(0, 200));
   const save = page.getByTestId('agent-save-button');
@@ -92,12 +99,14 @@ await step(5, 'Repeat → Apply → Save → reload', async () => {
   const ins = await field('Instructions').inputValue();
   await btn('Apply', modal()).click();
   await modal().waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+  await editInstr();
   const inEditor = await instrEd().innerText();
   await expect('Apply writes the proposed Instructions into the editor', /MANGO/.test(inEditor), inEditor.slice(0, 200));
   const save = page.getByTestId('agent-save-button');
   await poll(() => save.isEnabled().catch(() => false), Boolean, 10000, 500);
   await save.click(); await wait(3000);
-  await openApp(`agents/all/${agent.id}`, instrEd());
+  await openApp(`agents/all/${agent.id}`, instrView());
+  await editInstr();
   const after = await instrEd().innerText();
   const desc = await page.getByLabel('Description').first().inputValue().catch(async () => (await page.getByText(DESC).count()) ? DESC : '');
   info('saved instructions', { proposed: ins.slice(0, 200), after: after.slice(0, 200) });
@@ -125,7 +134,10 @@ await step(7, 'A normal chat with the agent: "Hello" → MANGO', async () => {
 });
 
 await step(8, 'Run the pipeline with "Hello" → MANGO', async () => {
-  await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);
+  // the pipeline editor no longer shows a chat composer: 'Chat' (chat-with-pipeline-button) opens the run chat
+  await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-with-pipeline-button'), 90000);
+  await page.getByTestId('chat-with-pipeline-button').click();
+  await composer().waitFor({ timeout: 30000 });
   await send('Hello');
   const r = await waitReply(/MANGO|PINEAPPLE|unavailable|failed|error/i, 180000).catch(() => null) || await lastReply();
   await expect('the pipeline output starts with MANGO', /MANGO/.test(r?.text || '') && !/PINEAPPLE/.test(r?.text || ''), (r?.text || '').slice(0, 300));

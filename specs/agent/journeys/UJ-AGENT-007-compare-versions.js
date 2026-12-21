@@ -24,6 +24,10 @@ const modal = () => page.getByTestId('compare-versions-modal');
 const tab = name => modal().getByRole('tab', { name, exact: true });
 const lifecycle = () => page.getByTestId('agent-lifecycle-menu-button');
 const instrEd = () => page.locator('.cm-content[aria-label="Instructions"]').first();
+// A saved agent opens Instructions in a read-only preview; the code editor exists only after "Edit mode".
+const instrPreview = () => page.getByTestId('agent-instructions-preview');
+const instrReady = () => instrEd().or(instrPreview()).first();
+const editInstr = async () => { if (!(await instrEd().isVisible())) { await page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }).click(); await instrEd().waitFor({ state: 'visible' }); } };
 // Marked (tinted) word segments inside one diff pane: spans with a background colour.
 const marked = pane => pane.evaluate(el => [...el.querySelectorAll('span')]
   .filter(s => { const bg = getComputedStyle(s).backgroundColor; return bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent'; })
@@ -176,7 +180,8 @@ await step(8, 'D-A: no editable field in the dialog → fix base in the editor i
   await modal().waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
   await expect('D-A: Close with nothing unsaved closes at once (no guard to answer)', !(await modal().isVisible().catch(() => false)), 'modal hidden');
   // Control: edit base in the editor, like a user would after reading the diff.
-  await openApp(`agents/all/${cmp.id}`, instrEd());
+  await openApp(`agents/all/${cmp.id}`, instrReady());
+  await editInstr();
   const sel = page.getByTestId('version-selector-trigger');
   info('version shown in the editor', (await sel.innerText().catch(() => '')).trim());
   await instrEd().click();
@@ -189,7 +194,8 @@ await step(8, 'D-A: no editable field in the dialog → fix base in the editor i
   const v = await api('GET', `/elitea_core/application/prompt_lib/${PID}/${cmp.id}`);
   const vers = v.json?.version_details || {};
   info('saved version (API read)', { id: vers.id, name: vers.name, has_fix: String(vers.instructions || '').includes(FIX_REF) });
-  await openApp(`agents/all/${cmp.id}`, instrEd());
+  await openApp(`agents/all/${cmp.id}`, instrReady());
+  await editInstr();
   // CodeMirror mounts empty and fills a moment later: wait for content before reading it.
   const after = await poll(() => instrEd().innerText().catch(() => ''), t => t.includes(FIX_REF), 20000, 500) || await instrEd().innerText();
   await expect('after reload the base Instructions hold the fixed marker', after.includes(FIX_REF), after.slice(0, 300));

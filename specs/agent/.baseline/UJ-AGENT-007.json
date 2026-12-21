@@ -1,0 +1,185 @@
+{
+ "spec": "UJ-AGENT-007-compare-versions.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "no compare icon on a one-version agent",
+   "cond": "(await page.getByTestId('compare-versions-button').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the ⋮ menu has no \"Compare versions\"",
+   "cond": "!items.some(t => /Compare versions/i.test(t))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the ⋮ menu offers \"Compare versions\"",
+   "cond": "await item.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the picker shows Base version and Compare with",
+   "cond": "/Base version/.test(picker) && /Compare with/.test(picker)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the result names both versions (base / v2)",
+   "cond": "/\\bbase\\b/i.test(txt) && /\\bv2\\b/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "D-A: the result has no per-column Save button (read-only port)",
+   "cond": "(await modal().getByRole('button', { name: /^Save/ }).count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "two Instructions panes",
+   "cond": "n >= 2",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "v2 marks the added \"bullet points\" line",
+   "cond": "/bullet/i.test(right)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "v2 marks its changed Ref marker",
+   "cond": "/V2/.test(right)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "base marks its own Ref marker as the difference",
+   "cond": "/BASE/.test(left)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the shared first line is not marked",
+   "cond": "!/helpful assistant for version comparison/.test(right + left)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "both welcome messages shown",
+   "cond": "/Hi v1/.test(txt) && /Hello v2/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "both starter lists shown",
+   "cond": "/Start A2/.test(txt) && /Start B/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the differing words are marked",
+   "cond": "all.some(s => /Hello|v2|A2/.test(s))",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "v2 lists the sub-agent",
+   "cond": "txt.includes(sub.name)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "v2 lists the artifact toolkit",
+   "cond": "txt.includes(toolkitName)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the toolkit is labelled as a toolkit, not as an agent",
+   "cond": "!/agent\\s*$/i.test(label.trim())",
+   "defect": "D12"
+  },
+  {
+   "step": "6",
+   "name": "D-A: the sections are Instructions / User Interaction / Tools & Skills only (no Sub-agents)",
+   "cond": "!tabs.some(t => /Sub-?agents/i.test(t)) && tabs.length === 3",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the right column now shows v3",
+   "cond": "txt.includes(V3_REF) && /\\bv3\\b/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "D-A: the comparison panes are read-only (no editable field)",
+   "cond": "editable === 0",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "D-A: Close with nothing unsaved closes at once (no guard to answer)",
+   "cond": "!(await modal().isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "after reload the base Instructions hold the fixed marker",
+   "cond": "after.includes(FIX_REF)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the reply ends with the fixed Ref marker",
+   "cond": "(r?.text || '').includes(FIX_REF)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "Cancel on the picker closes the dialog",
+   "cond": "await modal().waitFor({ state: 'hidden', timeout: 8000 }).then(() => true, () => false)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "X on the result closes the dialog (no guard)",
+   "cond": "await modal().waitFor({ state: 'hidden', timeout: 8000 }).then(() => true, () => false)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "D-A: the ⋮ menu has no \"Compare to public version\"",
+   "cond": "!items.some(t => /public version/i.test(t))",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "D-A: a fork has no \"Compare to public version\" either",
+   "cond": "!fi.some(t => /public version/i.test(t))",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "the Viewer project has an agent with 2+ versions",
+   "cond": "!!target",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "D-A: a Viewer is offered Compare (new behaviour: read-only compare for any reader)",
+   "cond": "icon > 0 || items.some(t => /Compare versions/i.test(t))",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "a Viewer (no publish permission) is not offered Publish",
+   "cond": "!items.some(t => /^Publish$/i.test(t.trim()))",
+   "defect": "D11"
+  }
+ ]
+}

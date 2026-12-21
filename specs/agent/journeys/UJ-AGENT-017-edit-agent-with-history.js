@@ -25,6 +25,8 @@ const MODEL = 'GPT-6-Luna';
 const I = m => `You are a concise assistant. Answer in one short sentence, then end every reply with the line: ${m}`;
 const saveBtn = () => page.getByTestId('agent-save-button');
 const instr = () => page.getByRole('textbox', { name: 'Instructions' }).first();
+// Saved agents open Instructions in a read-only preview; switch to the editor first (same as UJ-AGENT-001).
+const editInstr = async () => { if (!(await instr().isVisible().catch(() => false))) { await page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }).click(); await instr().waitFor({ state: 'visible' }); } };
 const trigger = () => page.getByTestId('version-selector-trigger');
 const vname = async () => (await trigger().innerText().catch(() => '')).trim().split(' – ')[0];
 const testChat = () => page.getByTestId('agent-test-chat');
@@ -91,7 +93,7 @@ await step(1, `Model selector → pick the Shared model ${MODEL}, Save, reload`,
 });
 
 await step(2, 'Change the instructions to Ref HIST2, Save — no override error', async () => {
-  await instr().click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(I(M2)); await wait(600);
+  await editInstr(); await instr().click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(I(M2)); await wait(600);
   await poll(() => saveBtn().isEnabled().catch(() => false), Boolean, 10000, 500);
   await saveBtn().click(); await wait(3000);
   const errs = await errorsShown();
@@ -104,7 +106,7 @@ await step(2, 'Change the instructions to Ref HIST2, Save — no override error'
 });
 
 await step(3, 'Save As Version v2 (Ref HISTV2) — no override error', async () => {
-  await instr().click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(I(MV2)); await wait(600);
+  await editInstr(); await instr().click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(I(MV2)); await wait(600);
   await btn('Save As Version').click();
   const dlg = page.getByRole('dialog');
   await dlg.getByLabel('Version name').waitFor({ timeout: 15000 });

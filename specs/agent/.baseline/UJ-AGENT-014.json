@@ -1,0 +1,95 @@
+{
+ "spec": "UJ-AGENT-014-project-context.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "after reload the editor keeps the phrase",
+   "cond": "String(txt).includes(P1)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "after reload the toggle is ON",
+   "cond": "await toggle().isChecked()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "reply contains \"copper phoenix\"",
+   "cond": "/copper phoenix/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "reply contains \"copper phoenix\"",
+   "cond": "/copper phoenix/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "reply contains \"silver heron\"",
+   "cond": "/silver heron/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "reply does not contain \"copper phoenix\"",
+   "cond": "!/copper phoenix/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the sub-agent card is shown in the parent's Tools",
+   "cond": "await card().isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the parent called the sub-agent (a sub-agent chip / transcript in the run)",
+   "cond": "called",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the sub-agent answer has no \"silver heron\" (CHILD-DOES-NOT-KNOW)",
+   "cond": "called && !/silver heron/i.test(childOut)",
+   "defect": "D17"
+  },
+  {
+   "step": "6",
+   "name": "after reload the toggle is OFF",
+   "cond": "off",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "reply has no \"silver heron\"",
+   "cond": "!/silver heron/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the editor holds at most 2 500 characters",
+   "cond": "len <= 2500",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the counter says 0 characters left / maximum reached",
+   "cond": "/^0 characters left/.test(c.trim()) && /maximum character limit/i.test(c)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the Import markdown file button is shown",
+   "cond": "await imp.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "import shows \"File content exceeds 2500 characters\"",
+   "cond": "shown",
+   "defect": null
+  }
+ ]
+}

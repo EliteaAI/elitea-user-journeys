@@ -76,13 +76,15 @@ await step(5, 'Try to edit the agent (name field) and save with Ctrl+S; reload s
   await page.getByTestId('shell-elitea-agents').click();
   await page.getByRole('button', { name: 'Confirm', exact: true }).click({ timeout: 8000 }).catch(() => {});   // the app's own unsaved-changes modal
   await wait(2500);
-  await page.getByRole('main').getByText(ANAME, { exact: true }).first().click({ timeout: 20000 });
+  await openApp(`agents/all/${AID}`, page.getByTestId('agent-name-input'));   // by id: an accepted save renames the card, so an exact-name card click never matches
   await page.getByTestId('agent-name-input').waitFor({ timeout: 30000 });
   await wait(1500);
   const again = await page.getByTestId('agent-name-input').inputValue();
   if (again.includes('QA5X')) {   // server accepted a Viewer's save: restore the teammate's agent
     const b = page.getByTestId('agent-name-input');
     await b.fill(ANAME); await page.keyboard.press('Control+s'); await wait(2000);
+    await page.getByTestId('agent-save-button').click({ timeout: 5000 }).catch(() => {}); await wait(2500);
+    info('restored teammate agent name', await b.inputValue());
   }
   info('Save enabled after typing as Viewer', saveEnabled);
   await expect('the name field is read-only for a Viewer', ro === true, `readOnly/disabled=${ro}`, { defect: 'D14' });

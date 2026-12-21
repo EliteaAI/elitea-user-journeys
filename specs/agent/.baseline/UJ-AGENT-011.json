@@ -1,0 +1,77 @@
+{
+ "spec": "UJ-AGENT-011-viewer-agent.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the project is the Viewer project (QA TEAM)",
+   "cond": "(await page.getByText('QA TEAM').count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "agent 53 opens for the Viewer",
+   "cond": "(await page.getByText(ANAME).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Save is disabled",
+   "cond": "await save.isDisabled().catch(() => true)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "Save As Version is hidden or disabled",
+   "cond": "(await sav.count()) === 0 || await sav.first().isDisabled()",
+   "defect": "D13"
+  },
+  {
+   "step": "1",
+   "name": "Cancel/Discard is hidden or disabled",
+   "cond": "(await cancel.count()) === 0 || await cancel.first().isDisabled()",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "no Edit with AI",
+   "cond": "(await bar(/Edit with AI/i).count()) === 0",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "no Delete",
+   "cond": "(await bar(/delete entity/i).count()) === 0",
+   "defect": "D13"
+  },
+  {
+   "step": "2",
+   "name": "name field is read-only",
+   "cond": "ro === true",
+   "defect": "D14"
+  },
+  {
+   "step": "3",
+   "name": "the selector now shows V1",
+   "cond": "/V1/.test(after)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the agent answers the Viewer",
+   "cond": "r.text.trim().length > 0 && !/requires the current execution path|error/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the name field is read-only for a Viewer",
+   "cond": "ro === true",
+   "defect": "D14"
+  },
+  {
+   "step": "5",
+   "name": "after reload the name is unchanged (server refused the save)",
+   "cond": "again === ANAME",
+   "defect": null
+  }
+ ]
+}

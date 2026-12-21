@@ -20,7 +20,7 @@ cleanShots();   // frames go to the public journeys repo: no sidebar, name, proj
 
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 
-const SECOND_PID = '23';   // "Bugs & Features" (round.env says 25: that id answers 403; the Fork dialog lists it as 23)
+const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)
 const TEAM_REF = `Ref: TEAM-${RUN}`, CHILD_REF = `Ref: TCHILD-${RUN}`, SKILL_REF = `Ref: TSKILL-${RUN}`;
 const WELCOME = [...Array.from({ length: 12 }, (_, i) => `Welcome line ${i + 1} of the QA5 team.`), `QA5-WELCOME-END-${RUN}`].join('\n');
 const listUrl = `/elitea_core/applications/prompt_lib/${PID}?limit=100`, createUrl = `/elitea_core/applications/prompt_lib/${PID}`;
@@ -156,7 +156,7 @@ await step(5, 'Open Fork → the dialog offers a project (the own project is not
 });
 
 await step(6, 'Fork into the second project (twice) → the copies are listed there', async () => {
-  const other = (forkOpts.find(o => /Bugs/.test(o))) || '';
+  const other = (forkOpts.find(o => /^QA TEAM$/i.test(o))) || '';
   if (!other) throw new Error(`no second project in the dialog: ${forkOpts.join(' | ')}`);
   for (const n of [1, 2]) {
     await openForkDialog();

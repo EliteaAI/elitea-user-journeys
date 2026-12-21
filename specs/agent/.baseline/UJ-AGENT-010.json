@@ -1,0 +1,83 @@
+{
+ "spec": "UJ-AGENT-010-attachments.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "fixture agent exists",
+   "cond": "!!agent?.id",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Attachments switch is off",
+   "cond": "!(await switchInput().isChecked())",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the attach control is disabled or absent",
+   "cond": "dis !== false",
+   "defect": "D15"
+  },
+  {
+   "step": "2",
+   "name": "the Attachments switch is still ON after reload",
+   "cond": "await switchInput().isChecked()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the attach control is enabled",
+   "cond": "await attachBtn().isEnabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the file chip shows qa5_target.py",
+   "cond": "text.includes(FILE)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no error text is shown",
+   "cond": "(await pageText(/error|failed|not allowed/i)) === 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "reply names the class ${CLASS}",
+   "cond": "r.text.includes(CLASS)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "reply names the function ${FUNC}",
+   "cond": "r.text.includes(FUNC)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the regenerated reply still names the class",
+   "cond": "r.text.includes(CLASS)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the Attachments switch is off after reload",
+   "cond": "!(await switchInput().isChecked())",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the attach control is disabled",
+   "cond": "dis !== false",
+   "defect": "D15"
+  },
+  {
+   "step": "6",
+   "name": "the dropped file is not attached",
+   "cond": "!chipShown",
+   "defect": "D15"
+  }
+ ]
+}
