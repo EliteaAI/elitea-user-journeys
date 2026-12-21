@@ -1,6 +1,12 @@
 {
- "spec": "j11-take-a-chat-elsewhere.js",
+ "spec": "UJ-CHAT-011-take-a-chat-elsewhere.js",
  "checks": [
+  {
+   "step": "0",
+   "name": "To completion is off after the user turns it off",
+   "cond": "!(await rtcOn())",
+   "defect": null
+  },
   {
    "step": "0",
    "name": "the chat row shows the new name",

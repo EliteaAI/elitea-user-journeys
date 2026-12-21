@@ -188,7 +188,7 @@
    "step": "4",
    "name": "the judge scored the answer at or above the target 70",
    "ok": true,
-   "observed": "Case 29\n100 / 100\nThe agent correctly identifies Leanne Graham (Sincere@april.biz) as the author of JSONPlaceholder post 3."
+   "observed": "Case 29\n100 / 100\nThe agent correctly identifies Leanne Graham (~<user>@<domain>) as the author of JSONPlaceholder post 3."
   },
   {
    "step": "4",
@@ -307,13 +307,13 @@
    "step": "7",
    "name": "the token reached the trajectory (the sub-agent echoes it), so masking is tested",
    "ok": true,
-   "observed": "delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}"
+   "observed": "delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, ~<user>@<domain>\\n<FAKE_TOKEN>\"}"
   },
   {
    "step": "7",
    "name": "no step of the stored trajectory shows the raw token",
    "ok": false,
-   "observed": "1 raw occurrence(s); delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}",
+   "observed": "1 raw occurrence(s); delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, ~<user>@<domain>\\n<FAKE_TOKEN>\"}",
    "defect": "P19"
   }
  ],

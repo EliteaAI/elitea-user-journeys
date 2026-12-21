@@ -42,7 +42,7 @@ Known defects: **P18** reproduced · **P19** reproduced · **P20** reproduced
 
 - ℹ trajectory counters → "{\"p50\":\"8\",\"tool-calls\":\"3\",\"tool-errors\":\"0\",\"retries\":\"0\",\"distinct-tools\":\"3 per case, 3 in all\",\"redundant\":\"0 (0% of tool calls)\",\"guardrail\":\"0\",\"step-limit\":\"0 of 1 case(s)\"}"
 - ℹ no "LLM calls" counter on the card (old strip: LLM calls 3 · Tool calls 2 …); model calls only appear as steps → "not shown"
-- ✔ the judge scored the answer at or above the target 70 → "Case 29\n100 / 100\nThe agent correctly identifies Leanne Graham (Sincere@april.biz) as the author of JSONPlaceholder post 3."
+- ✔ the judge scored the answer at or above the target 70 → "Case 29\n100 / 100\nThe agent correctly identifies Leanne Graham (~<user>@<domain>) as the author of JSONPlaceholder post 3."
 - ✔ the Trajectory card is shown (not "No case recorded its steps") → {"p50": "8", "tool-calls": "3", "tool-errors": "0", "retries": "0", "distinct-tools": "3 per case, 3 in all", "redundant": "0 (0% of tool calls)", "guardrail": "0", "step-limit": "0 of 1 case(s)"}
 - ✔ tool calls counted: getPost, getUser and the sub-agent (>= 3), 0 tool errors, 0 retries → {"p50": "8", "tool-calls": "3", "tool-errors": "0", "retries": "0", "distinct-tools": "3 per case, 3 in all", "redundant": "0 (0% of tool calls)", "guardrail": "0", "step-limit": "0 of 1 case(s)"}
 
@@ -75,8 +75,8 @@ Known defects: **P18** reproduced · **P19** reproduced · **P20** reproduced
 
 - ℹ case input in the row header (the dataset input as typed; old Content tab shows it too) → "raw token shown in the header"
 - ℹ a mask placeholder is shown in the steps → "no"
-- ✔ the token reached the trajectory (the sub-agent echoes it), so masking is tested → "delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}"
-- ✘ no step of the stored trajectory shows the raw token `[P19]` → "1 raw occurrence(s); delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, Sincere@april.biz\\n<FAKE_TOKEN>\"}"
+- ✔ the token reached the trajectory (the sub-agent echoes it), so masking is tested → "delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, ~<user>@<domain>\\n<FAKE_TOKEN>\"}"
+- ✘ no step of the stored trajectory shows the raw token `[P19]` → "1 raw occurrence(s); delegation QA5-evl5-sub-12181718 (6.6 s) {\"response\":\"Leanne Graham, ~<user>@<domain>\\n<FAKE_TOKEN>\"}"
 
 ![UJ-GOVERNANCE-005-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-005-7.png)
 ![UJ-GOVERNANCE-005-7-masking.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-governance/UJ-GOVERNANCE-005-7-masking.png)
