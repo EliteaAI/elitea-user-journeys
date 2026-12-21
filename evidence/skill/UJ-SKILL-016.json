@@ -1,302 +1,185 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-016-many-skills.js",
- "run": "12141736",
+ "run": "12211634",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): 51 skills, agent -count (no skills), agent -full (skills 01-49)",
    "ok": true,
-   "at": "133631",
-   "shot": "evidence/j16-0.png",
-   "ms": 17069
+   "at": "123404",
+   "shot": "evidence/UJ-SKILL-016-0.png",
+   "ms": 16501
   },
   {
    "n": "1",
    "title": "Agent -count: Skills shows 0/50 and no search box",
    "ok": true,
-   "at": "133648",
-   "loc": [
-    "counter",
-    "addBtn",
-    "attachedSearch"
-   ],
-   "shot": "evidence/j16-1.png",
-   "ms": 7242
+   "at": "123421",
+   "shot": "evidence/UJ-SKILL-016-1.png",
+   "ms": 7187
   },
   {
    "n": "2",
    "title": "Attach skill 01 with + Skill: counter 1/50",
    "ok": true,
-   "at": "133655",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter"
-   ],
-   "shot": "evidence/j16-2.png",
-   "ms": 6398
+   "at": "123428",
+   "shot": "evidence/UJ-SKILL-016-2.png",
+   "ms": 6330
   },
   {
    "n": "3",
    "title": "Attach skills 02-05: counter 5/50",
    "ok": true,
-   "at": "133702",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter"
-   ],
-   "shot": "evidence/j16-3.png",
-   "ms": 15416
+   "at": "123434",
+   "shot": "evidence/UJ-SKILL-016-3.png",
+   "ms": 15199
   },
   {
    "n": "4",
    "title": "Remove skills 02 and 04: counter 3/50",
    "ok": true,
-   "at": "133717",
-   "loc": [
-    "detach",
-    "confirmRemove",
-    "row",
-    "counter"
-   ],
-   "shot": "evidence/j16-4.png",
-   "ms": 6652
+   "at": "123450",
+   "shot": "evidence/UJ-SKILL-016-4.png",
+   "ms": 6838
   },
   {
    "n": "5",
    "title": "Attach skills 06-10 (8 attached): still no search box",
    "ok": true,
-   "at": "133724",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter",
-    "attachedSearch"
-   ],
-   "shot": "evidence/j16-5.png",
-   "ms": 20447
+   "at": "123456",
+   "shot": "evidence/UJ-SKILL-016-5.png",
+   "ms": 19619
   },
   {
    "n": "6",
    "title": "Attach skill 11 (9 attached): \"Search attached skills\" box appears above the list",
-   "ok": false,
-   "at": "133744",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter",
-    "attachedSearch"
-   ],
-   "shot": "evidence/j16-6.png",
-   "ms": 7805
+   "ok": true,
+   "at": "123516",
+   "shot": "evidence/UJ-SKILL-016-6.png",
+   "ms": 7729
   },
   {
    "n": "7",
    "title": "Attach skill 12 and reload: counter stays 10/50",
    "ok": true,
-   "at": "133752",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter"
-   ],
-   "shot": "evidence/j16-7.png",
-   "ms": 7445
+   "at": "123524",
+   "shot": "evidence/UJ-SKILL-016-7.png",
+   "ms": 7917
   },
   {
    "n": "8",
    "title": "Agent -full: counter 49/50 and + Skill is enabled",
    "ok": true,
-   "at": "133759",
-   "loc": [
-    "counter",
-    "addBtn"
-   ],
-   "shot": "evidence/j16-8.png",
-   "ms": 7208
+   "at": "123532",
+   "shot": "evidence/UJ-SKILL-016-8.png",
+   "ms": 7138
   },
   {
    "n": "9",
    "title": "Attach skill 50 with + Skill: counter 50/50, 50 skills listed",
    "ok": true,
-   "at": "133806",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter",
-    "rows"
-   ],
-   "shot": "evidence/j16-9.png",
-   "ms": 7765
+   "at": "123539",
+   "shot": "evidence/UJ-SKILL-016-9.png",
+   "ms": 7908
   },
   {
    "n": "10",
    "title": "At 50/50 the + Skill button is disabled",
    "ok": true,
-   "at": "133814",
-   "loc": [
-    "section",
-    "addBtn"
-   ],
-   "shot": "evidence/j16-10.png",
-   "ms": 3416
+   "at": "123547",
+   "shot": "evidence/UJ-SKILL-016-10.png",
+   "ms": 3469
   },
   {
    "n": "11",
    "title": "Hover the disabled + Skill: tooltip \"Maximum number of skills reached\"",
-   "ok": false,
-   "at": "133818",
-   "loc": [
-    "addBtn",
-    "tooltip"
-   ],
-   "shot": "evidence/j16-11.png",
-   "ms": 5702
+   "ok": true,
+   "at": "123550",
+   "shot": "evidence/UJ-SKILL-016-11.png",
+   "ms": 5771
   },
   {
    "n": "12",
    "title": "Search the attached list by name: \"ledger\" → 1, \"data\" and \"DATA\" → 3, counter unchanged",
-   "ok": false,
-   "at": "133823",
-   "loc": [
-    "attachedSearch",
-    "counter"
-   ],
-   "shot": "evidence/j16-12.png",
-   "ms": 4771
+   "ok": true,
+   "at": "123556",
+   "shot": "evidence/UJ-SKILL-016-12.png",
+   "ms": 9515
   },
   {
    "n": "13",
    "title": "Search by description only: \"postgresql\" → skill 33",
-   "ok": false,
-   "at": "133828",
-   "loc": [
-    "attachedSearch"
-   ],
-   "shot": "evidence/j16-13.png",
-   "ms": 3363
+   "ok": true,
+   "at": "123605",
+   "shot": "evidence/UJ-SKILL-016-13.png",
+   "ms": 4919
   },
   {
    "n": "14",
    "title": "Search \"xyznonexistent12345\": \"No attached skills match your search.\"; clear → 50 again",
    "ok": false,
-   "at": "133831",
-   "loc": [
-    "attachedSearch"
-   ],
-   "shot": "evidence/j16-14.png",
-   "ms": 4783
+   "at": "123610",
+   "shot": "evidence/UJ-SKILL-016-14.png",
+   "ms": 7991
   },
   {
    "n": "15",
    "title": "Remove skill 50 at the limit: counter 49/50, + Skill enabled again",
    "ok": true,
-   "at": "133836",
-   "loc": [
-    "detach",
-    "confirmRemove",
-    "row",
-    "counter",
-    "addBtn"
-   ],
-   "shot": "evidence/j16-15.png",
-   "ms": 6417
+   "at": "123618",
+   "shot": "evidence/UJ-SKILL-016-15.png",
+   "ms": 6544
   },
   {
    "n": "16",
    "title": "Attach skill 51: back to 50/50 and disabled",
    "ok": true,
-   "at": "133843",
-   "loc": [
-    "addBtn",
-    "pickerSearch",
-    "pickerOption",
-    "row",
-    "counter"
-   ],
-   "shot": "evidence/j16-16.png",
-   "ms": 7845
+   "at": "123625",
+   "shot": "evidence/UJ-SKILL-016-16.png",
+   "ms": 7884
   },
   {
    "n": "17",
    "title": "Reload the full agent: 50/50 and 50 skills listed within 3 s",
    "ok": true,
-   "at": "133851",
-   "loc": [
-    "counter",
-    "rows"
-   ],
-   "shot": "evidence/j16-17.png",
-   "ms": 7309
+   "at": "123633",
+   "shot": "evidence/UJ-SKILL-016-17.png",
+   "ms": 7527
   },
   {
    "n": "18",
    "title": "Skills → Public → a skill → attach it to the full agent: refused, the agent stays at 50/50",
-   "ok": false,
-   "at": "133858",
-   "loc": [
-    "publicCard",
-    "useDialog",
-    "counter",
-    "addBtn"
-   ],
-   "shot": "evidence/j16-18.png",
-   "ms": 29658
+   "ok": true,
+   "at": "123640",
+   "shot": "evidence/UJ-SKILL-016-18.png",
+   "ms": 29722
   },
   {
    "n": "19",
    "title": "Open in Chats with the full agent: 5 `~` skills in one message → MARK-J16-01…05",
    "ok": true,
-   "at": "133928",
-   "loc": [
-    "counter",
-    "addBtn",
-    "openInChats"
-   ],
-   "shot": "evidence/j16-19.png",
-   "ms": 16109
+   "at": "123710",
+   "shot": "evidence/UJ-SKILL-016-19.png",
+   "ms": 20235
   },
   {
    "n": "20",
    "title": "Agent chat panel (control): 5 `~` skills → MARK-J16-01…05",
-   "ok": true,
-   "at": "133944",
-   "loc": [
-    "counter",
-    "addBtn",
-    "clearPanel",
-    "panel"
-   ],
-   "shot": "evidence/j16-20.png",
-   "ms": 48047
+   "ok": false,
+   "at": "123730",
+   "shot": "evidence/UJ-SKILL-016-20.png",
+   "ms": 48012
   },
   {
    "n": "21",
    "title": "Agent chat panel, new chat: 6 `~` skills → \"This message references 6 skills … Maximum allowed is 5 per message.\"",
    "ok": false,
-   "at": "134032",
-   "loc": [
-    "clearPanel",
-    "panel"
-   ],
-   "shot": "evidence/j16-21.png",
-   "ms": 17952
+   "at": "123818",
+   "shot": "evidence/UJ-SKILL-016-21.png",
+   "ms": 18053
   }
  ],
  "checks": [
@@ -351,8 +234,8 @@
   {
    "step": "6",
    "name": "a search box \"Search attached skills\" appears once more than 8 are attached",
-   "ok": false,
-   "observed": "null",
+   "ok": true,
+   "observed": "Search attached skills",
    "defect": "D4"
   },
   {
@@ -394,15 +277,15 @@
   {
    "step": "11",
    "name": "tooltip explains the limit",
-   "ok": false,
-   "observed": "(no tooltip)",
+   "ok": true,
+   "observed": "Maximum number of skills reached",
    "defect": "D5"
   },
   {
    "step": "12",
    "name": "name search filters as you type and ignores case",
-   "ok": false,
-   "observed": "{\"ledger\":null,\"data\":null,\"DATA\":null}",
+   "ok": true,
+   "observed": "{\"ledger\":[\"qa5-j16-12211634-12-ledger\"],\"data\":3,\"DATA\":3}",
    "defect": "D4"
   },
   {
@@ -414,22 +297,22 @@
   {
    "step": "13",
    "name": "description text is searched too",
-   "ok": false,
-   "observed": "null",
+   "ok": true,
+   "observed": "[\"qa5-j16-12211634-33-ember\"]",
    "defect": "D4"
   },
   {
    "step": "14",
    "name": "empty state message for no match",
    "ok": false,
-   "observed": "null",
+   "observed": "[]",
    "defect": "D4"
   },
   {
    "step": "14",
    "name": "clearing the search shows all 50 again",
-   "ok": false,
-   "observed": "null",
+   "ok": true,
+   "observed": "50",
    "defect": "D4"
   },
   {
@@ -472,20 +355,20 @@
    "step": "17",
    "name": "the editor loads 50 skills within 3 s",
    "ok": true,
-   "observed": "1122 ms"
+   "observed": "1301 ms"
   },
   {
    "step": "18",
    "name": "message after Attach",
    "ok": true,
    "info": true,
-   "observed": "(none)"
+   "observed": "Skill limit reached: an agent version can have at most 50 skills."
   },
   {
    "step": "18",
    "name": "a full agent gets no 51st skill (counter stays 50/50)",
-   "ok": false,
-   "observed": "51/50 skills added.",
+   "ok": true,
+   "observed": "50/50 skills added.",
    "defect": "D1"
   },
   {
@@ -498,49 +381,49 @@
   {
    "step": "20",
    "name": "the reply has all 5 markers",
-   "ok": true,
-   "observed": "\nless than a minute ago\nqa5-j16-12141736-full\n\nMARK-J16-01\nMARK-J16-02\nMARK-J16-03\nMARK-J16-04\nMARK-J16-05\n\nless than a minute ago\n\nGPT-5.6-Terra"
+   "ok": false,
+   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\nWorked for <1s\nAgent is running...\n\nGPT-5.6-Terra"
   },
   {
    "step": "21",
    "name": "the message is refused with the per-message limit",
    "ok": false,
-   "observed": "\nless than a minute ago\nqa5-j16-12141736-full\nThought for less than a second\n\nMARK-J16-06\n\nless than a minute ago\n\nGPT-5.6-Terra",
+   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
    "defect": "D3"
   },
   {
    "step": "21",
    "name": "no skill runs when the limit is exceeded",
-   "ok": false,
-   "observed": "\nless than a minute ago\nqa5-j16-12141736-full\nThought for less than a second\n\nMARK-J16-06\n\nless than a minute ago\n\nGPT-5.6-Terra",
+   "ok": true,
+   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
    "defect": "D3"
   }
  ],
  "defects": {
   "D4": "reproduced",
-  "D5": "reproduced",
-  "D1": "reproduced",
+  "D5": "not reproduced",
+  "D1": "not reproduced",
   "D2": "not reproduced",
   "D3": "reproduced"
  },
  "fixtures": {
-  "qa5-j16-12141736-count": {
+  "qa5-j16-12211634-count": {
    "kind": "agent",
-   "id": "25",
+   "id": "68",
    "versions": [
     {
      "name": "base",
-     "id": "32"
+     "id": "77"
     }
    ]
   },
-  "qa5-j16-12141736-full": {
+  "qa5-j16-12211634-full": {
    "kind": "agent",
-   "id": "26",
+   "id": "69",
    "versions": [
     {
      "name": "base",
-     "id": "33"
+     "id": "78"
     }
    ]
   }
@@ -550,7 +433,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-SKILL-016",
  "slug": "many-skills",
  "n": 16,
@@ -559,67 +442,23 @@
  "area": "skill",
  "old_status": "DIFFERS",
  "report_verdict": "KNOWN (D1, D3, D4, D5)",
- "published": {
-  "date": "2026-12-14",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-14",
-  "report": "reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-016.md",
-  "kind": "round",
-  "at": "2026-12-14T13:51Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-016-many-skills.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T14:55Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+ },
  "assets": [
-  "UJ-SKILL-016-0.png",
-  "UJ-SKILL-016-1.png",
-  "UJ-SKILL-016-10.png",
-  "UJ-SKILL-016-11.png",
-  "UJ-SKILL-016-12.png",
-  "UJ-SKILL-016-13.png",
-  "UJ-SKILL-016-14.png",
-  "UJ-SKILL-016-15.png",
-  "UJ-SKILL-016-16.png",
-  "UJ-SKILL-016-17.png",
-  "UJ-SKILL-016-18-dialog.png",
-  "UJ-SKILL-016-18-result.png",
-  "UJ-SKILL-016-18.png",
-  "UJ-SKILL-016-19.png",
-  "UJ-SKILL-016-2.png",
-  "UJ-SKILL-016-20.png",
-  "UJ-SKILL-016-21.png",
-  "UJ-SKILL-016-3.png",
-  "UJ-SKILL-016-4.png",
-  "UJ-SKILL-016-5.png",
-  "UJ-SKILL-016-6.png",
-  "UJ-SKILL-016-7.png",
-  "UJ-SKILL-016-8.png",
-  "UJ-SKILL-016-9.png",
-  "UJ-SKILL-016-KNOWN.webm"
+  "UJ-SKILL-016-1.webm",
+  "UJ-SKILL-016-FAIL.webm"
  ],
  "asset_urls": {
-  "UJ-SKILL-016-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-0.png",
-  "UJ-SKILL-016-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-1.png",
-  "UJ-SKILL-016-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-10.png",
-  "UJ-SKILL-016-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-11.png",
-  "UJ-SKILL-016-12.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-12.png",
-  "UJ-SKILL-016-13.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-13.png",
-  "UJ-SKILL-016-14.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-14.png",
-  "UJ-SKILL-016-15.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-15.png",
-  "UJ-SKILL-016-16.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-16.png",
-  "UJ-SKILL-016-17.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-17.png",
-  "UJ-SKILL-016-18-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-18-dialog.png",
-  "UJ-SKILL-016-18-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-18-result.png",
-  "UJ-SKILL-016-18.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-18.png",
-  "UJ-SKILL-016-19.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-19.png",
-  "UJ-SKILL-016-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-2.png",
-  "UJ-SKILL-016-20.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-20.png",
-  "UJ-SKILL-016-21.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-21.png",
-  "UJ-SKILL-016-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-3.png",
-  "UJ-SKILL-016-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-4.png",
-  "UJ-SKILL-016-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-5.png",
-  "UJ-SKILL-016-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-6.png",
-  "UJ-SKILL-016-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-7.png",
-  "UJ-SKILL-016-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-8.png",
-  "UJ-SKILL-016-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-9.png",
-  "UJ-SKILL-016-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-KNOWN.webm"
+  "UJ-SKILL-016-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-1.webm",
+  "UJ-SKILL-016-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-FAIL.webm"
  }
 }

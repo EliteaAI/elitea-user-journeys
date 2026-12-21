@@ -1,89 +1,89 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-006-catalog-run.js",
- "run": "12071915",
+ "run": "12211548",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed a skill with a fixed answer format and publish it (fixture)",
    "ok": true,
-   "at": "151528",
-   "shot": "evidence/j6-0.png",
-   "ms": 16355
+   "at": "114805",
+   "shot": "evidence/UJ-SKILL-006-0.png",
+   "ms": 16160
   },
   {
    "n": "1",
    "title": "Find the skill in the catalog by name",
    "ok": true,
-   "at": "151545",
-   "shot": "evidence/j6-1.png",
-   "ms": 6922
+   "at": "114821",
+   "shot": "evidence/UJ-SKILL-006-1.png",
+   "ms": 7015
   },
   {
    "n": "2",
    "title": "Open the skill's details",
    "ok": true,
-   "at": "151552",
-   "shot": "evidence/j6-2.png",
-   "ms": 6341
+   "at": "114828",
+   "shot": "evidence/UJ-SKILL-006-2.png",
+   "ms": 6430
   },
   {
    "n": "3",
    "title": "Run it (Try it)",
    "ok": true,
-   "at": "151558",
-   "shot": "evidence/j6-3.png",
-   "ms": 7814
+   "at": "114835",
+   "shot": "evidence/UJ-SKILL-006-3.png",
+   "ms": 7802
   },
   {
    "n": "4",
    "title": "See what the chat runs",
    "ok": false,
-   "at": "151606",
-   "shot": "evidence/j6-4.png",
-   "ms": 6459
+   "at": "114843",
+   "shot": "evidence/UJ-SKILL-006-4.png",
+   "ms": 6597
   },
   {
    "n": "5",
-   "title": "Ask it to review qa5Seal12071915",
+   "title": "Ask it to review qa5Seal12211548",
    "ok": false,
-   "at": "151612",
-   "shot": "evidence/j6-5.png",
-   "ms": 9742
+   "at": "114849",
+   "shot": "evidence/UJ-SKILL-006-5.png",
+   "ms": 72108
   },
   {
    "n": "6",
    "title": "Follow-up: the function name",
-   "ok": false,
-   "at": "151622",
-   "shot": "evidence/j6-6.png",
-   "ms": 6945
+   "ok": true,
+   "at": "115001",
+   "shot": "evidence/UJ-SKILL-006-6.png",
+   "ms": 68938
   },
   {
    "n": "7",
    "title": "Switch the model for this chat and ask for one more review",
-   "ok": false,
-   "at": "151629",
-   "shot": "evidence/j6-7.png",
-   "ms": 11305
+   "ok": true,
+   "at": "115110",
+   "shot": "evidence/UJ-SKILL-006-7.png",
+   "ms": 81717
   },
   {
    "n": "8",
    "title": "Reload the chat",
-   "ok": false,
-   "at": "151640",
-   "shot": "evidence/j6-8.png",
-   "ms": 9939
+   "ok": true,
+   "at": "115232",
+   "shot": "evidence/UJ-SKILL-006-8.png",
+   "ms": 10215
   },
   {
    "n": "9",
    "title": "Delete the chat from the chat list",
    "ok": true,
-   "at": "151650",
-   "shot": "evidence/j6-9.png",
-   "ms": 7042
+   "at": "115242",
+   "shot": "evidence/UJ-SKILL-006-9.png",
+   "ms": 7144
   }
  ],
  "checks": [
@@ -91,7 +91,7 @@
    "step": "0",
    "name": "the skill has a published version",
    "ok": true,
-   "observed": "qa5-pub-12071915"
+   "observed": "qa5-pub-12211548"
   },
   {
    "step": "1",
@@ -110,7 +110,7 @@
    "name": "listing",
    "ok": true,
    "info": true,
-   "observed": "https://demo.elitea.ai/app/marketplace/skills/14"
+   "observed": "https://demo.elitea.ai/app/marketplace/skills/89"
   },
   {
    "step": "2",
@@ -129,17 +129,17 @@
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "6"
+   "observed": "94"
   },
   {
    "step": "3",
    "name": "a chat opens",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/chat/6"
+   "observed": "https://demo.elitea.ai/app/chat/94"
   },
   {
    "step": "3",
-   "name": "the chat is named \"Try: qa5-reviewer-12071915\"",
+   "name": "the chat is named \"Try: qa5-reviewer-12211548\"",
    "ok": true,
    "observed": "name not shown"
   },
@@ -154,7 +154,7 @@
    "name": "pinned row",
    "ok": true,
    "info": true,
-   "observed": "Skills (1) Applied to every reply here, whichever agent or model answers. qa5-reviewer-12071915 Marketplace qa5-pub-12071915 Pinned by you Untrusted"
+   "observed": "Skills (1) Applied to every reply here, whichever agent or model answers. Let the model use project skills The model can find and load skills it is allowed to r"
   },
   {
    "step": "4",
@@ -174,41 +174,41 @@
    "step": "4",
    "name": "the chat shows the skill as pinned",
    "ok": true,
-   "observed": "Skills (1)\n\nApplied to every reply here, whichever agent or model answers.\n\nqa5-reviewer-12071915\n\nMarketplace qa5-pub-1"
+   "observed": "Skills (1)\n\nApplied to every reply here, whichever agent or model answers.\n\nLet the model use project skills\n\nThe model "
   },
   {
    "step": "4",
    "name": "the own published skill is not marked Untrusted",
    "ok": false,
-   "observed": "Skills (1) Applied to every reply here, whichever agent or model answers. qa5-reviewer-12071915 Marketplace qa5-pub-12071915 Pinned by you Untrusted",
+   "observed": "Skills (1) Applied to every reply here, whichever agent or model answers. Let the model use project skills The model can find and load skills it is allowed to r",
    "defect": "D2"
   },
   {
    "step": "5",
    "name": "the reply starts with the skill seal",
    "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "observed": "Elitea\nWorked for <1s\n\nThe runtime operation failed.\n\nINTERNAL\nDetails for support\n1 minute ago",
    "defect": "D1"
   },
   {
    "step": "5",
    "name": "the reply has Summary, Issues and Suggestions",
    "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "observed": "Elitea\nWorked for <1s\n\nThe runtime operation failed.\n\nINTERNAL\nDetails for support\n1 minute ago",
    "defect": "D1"
   },
   {
    "step": "5",
    "name": "the reply names the function",
    "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "observed": "Elitea\nWorked for <1s\n\nThe runtime operation failed.\n\nINTERNAL\nDetails for support\n1 minute ago",
    "defect": "D1"
   },
   {
    "step": "6",
    "name": "the reply names the function",
-   "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "ok": true,
+   "observed": "qa5Seal12211548",
    "defect": "D1"
   },
   {
@@ -234,22 +234,22 @@
   {
    "step": "7",
    "name": "the reply keeps the skill format and names the function",
-   "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\nless than a minute ago",
+   "ok": true,
+   "observed": "Summary: The function is correct for numeric input: it returns twice the value of x.\n\nIssues\n\nqa5Turn12211548: No input validation. A non-numeric string or undefined is coerced by *, so the result is ",
    "defect": "D1"
   },
   {
    "step": "8",
    "name": "earlier replies are shown",
-   "ok": false,
-   "observed": "has qa5Seal12071915: false, qa5Turn12071915: false",
+   "ok": true,
+   "observed": "has qa5Seal12211548: true, qa5Turn12211548: true",
    "defect": "D1"
   },
   {
    "step": "8",
    "name": "the chat is in the chat list",
    "ok": true,
-   "observed": "Try: qa5-reviewer-12071915"
+   "observed": "Try: qa5-reviewer-12211548"
   },
   {
    "step": "9",
@@ -263,17 +263,17 @@
   "D1": "reproduced"
  },
  "fixtures": {
-  "qa5-reviewer-12071915": {
+  "qa5-reviewer-12211548": {
    "kind": "skill",
-   "id": "21",
+   "id": "636",
    "versions": [
     {
      "name": "base",
-     "id": "24"
+     "id": "652"
     },
     {
-     "name": "qa5-pub-12071915",
-     "id": "25"
+     "name": "qa5-pub-12211548",
+     "id": "653"
     }
    ]
   }
@@ -292,51 +292,23 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "FAIL",
- "published": {
-  "date": "2026-12-07",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-07 · round scope: **J6 = UJ-SKILL-006 only**",
-  "report": "reports/skill/2026-12-07-maryna-apanasik.md",
-  "kind": "round",
-  "at": "2026-12-08T06:50Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-006-catalog-run.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T14:55Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+ },
  "assets": [
-  "UJ-SKILL-006-0.png",
-  "UJ-SKILL-006-1.png",
-  "UJ-SKILL-006-KNOWN.webm",
-  "UJ-SKILL-006-2.png",
-  "UJ-SKILL-006-3.png",
-  "UJ-SKILL-006-4-skills.png",
-  "UJ-SKILL-006-4.png",
-  "UJ-SKILL-006-5-reply.png",
-  "UJ-SKILL-006-5.png",
-  "UJ-SKILL-006-6-reply.png",
-  "UJ-SKILL-006-6.png",
-  "UJ-SKILL-006-7-reply.png",
-  "UJ-SKILL-006-7.png",
-  "UJ-SKILL-006-8.png",
-  "UJ-SKILL-006-9-confirm.png",
-  "UJ-SKILL-006-9.png",
+  "UJ-SKILL-006-1.webm",
   "UJ-SKILL-006-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-SKILL-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-0.png",
-  "UJ-SKILL-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-1.png",
-  "UJ-SKILL-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-KNOWN.webm",
-  "UJ-SKILL-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-2.png",
-  "UJ-SKILL-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-3.png",
-  "UJ-SKILL-006-4-skills.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-4-skills.png",
-  "UJ-SKILL-006-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-4.png",
-  "UJ-SKILL-006-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-5-reply.png",
-  "UJ-SKILL-006-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-5.png",
-  "UJ-SKILL-006-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-6-reply.png",
-  "UJ-SKILL-006-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-6.png",
-  "UJ-SKILL-006-7-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-7-reply.png",
-  "UJ-SKILL-006-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-7.png",
-  "UJ-SKILL-006-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-8.png",
-  "UJ-SKILL-006-9-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-9-confirm.png",
-  "UJ-SKILL-006-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-9.png",
+  "UJ-SKILL-006-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-1.webm",
   "UJ-SKILL-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-006-KNOWN.webm"
  }
 }
