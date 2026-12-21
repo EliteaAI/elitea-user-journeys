@@ -101,6 +101,15 @@ await step(2, 'Create Toolkit to GitHub to name, credential, repository, Read fi
 });
 
 await step(3, 'Switch the toolkit on from + to Toolkits: it becomes a participant of the chat', async () => {
+  // The toolkit editor stays "dirty" after Create, so the full page load inside newChat() raises a native "leave page?"
+  // dialog. The CLI run-code aborts on a pending native dialog (FAIL, truncated error, script keeps running unseen).
+  // Neutralise beforeunload (a listener-order trick does not work: the app's listener runs first).
+  await page.evaluate(() => {
+    const pd = Event.prototype.preventDefault;
+    Event.prototype.preventDefault = function () { if (this.type === 'beforeunload') return; return pd.apply(this, arguments); };
+    try { Object.defineProperty(BeforeUnloadEvent.prototype, 'returnValue', { configurable: true, get() { return ''; }, set() {} }); } catch (e) {}
+    window.onbeforeunload = null;
+  }).catch(() => {});
   await newChat();   // the + list is loaded with the page; reopen so the new toolkit is listed
   await loc('plus').click();
   await loc('toolkitsItem').hover(); await wait(800);
