@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-21T11:22Z",
+ "synced_at": "2026-12-21T11:31Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -2112,8 +2112,8 @@
    "created_at": "2026-12-16T15:24:03Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-016",
-    "UJ-MCP-017"
+    "UJ-MCP-009",
+    "UJ-MCP-010"
    ]
   },
   {
@@ -2127,7 +2127,7 @@
    "created_at": "2026-12-16T15:24:08Z",
    "closed_at": "2026-12-17T15:35:18Z",
    "journeys": [
-    "UJ-MCP-008"
+    "UJ-MCP-001"
    ]
   },
   {
@@ -2141,7 +2141,7 @@
    "created_at": "2026-12-16T15:24:12Z",
    "closed_at": "2026-12-18T17:33:20Z",
    "journeys": [
-    "UJ-MCP-009"
+    "UJ-MCP-002"
    ]
   },
   {
@@ -2155,8 +2155,8 @@
    "created_at": "2026-12-16T15:24:16Z",
    "closed_at": "2026-12-17T19:28:32Z",
    "journeys": [
-    "UJ-MCP-009",
-    "UJ-MCP-011"
+    "UJ-MCP-002",
+    "UJ-MCP-004"
    ]
   },
   {
@@ -2170,7 +2170,7 @@
    "created_at": "2026-12-16T15:24:21Z",
    "closed_at": "2026-12-17T15:35:19Z",
    "journeys": [
-    "UJ-MCP-009"
+    "UJ-MCP-002"
    ]
   },
   {
@@ -2184,10 +2184,10 @@
    "created_at": "2026-12-16T15:24:25Z",
    "closed_at": "2026-12-17T17:31:13Z",
    "journeys": [
-    "UJ-MCP-008",
-    "UJ-MCP-010",
-    "UJ-MCP-011",
-    "UJ-MCP-014"
+    "UJ-MCP-001",
+    "UJ-MCP-003",
+    "UJ-MCP-004",
+    "UJ-MCP-007"
    ]
   },
   {
@@ -2201,7 +2201,7 @@
    "created_at": "2026-12-16T15:24:29Z",
    "closed_at": "2026-12-17T17:31:13Z",
    "journeys": [
-    "UJ-MCP-012"
+    "UJ-MCP-005"
    ]
   },
   {
@@ -2215,7 +2215,7 @@
    "created_at": "2026-12-16T15:24:33Z",
    "closed_at": "2026-12-17T18:44:19Z",
    "journeys": [
-    "UJ-MCP-013"
+    "UJ-MCP-006"
    ]
   },
   {
@@ -2229,8 +2229,8 @@
    "created_at": "2026-12-16T15:24:36Z",
    "closed_at": "2026-12-17T18:44:18Z",
    "journeys": [
-    "UJ-MCP-013",
-    "UJ-MCP-014"
+    "UJ-MCP-006",
+    "UJ-MCP-007"
    ]
   },
   {
@@ -2244,7 +2244,7 @@
    "created_at": "2026-12-16T15:24:41Z",
    "closed_at": "2026-12-17T18:44:18Z",
    "journeys": [
-    "UJ-MCP-014"
+    "UJ-MCP-007"
    ]
   },
   {
@@ -2258,9 +2258,9 @@
    "created_at": "2026-12-16T15:24:45Z",
    "closed_at": "2026-12-17T16:07:02Z",
    "journeys": [
-    "UJ-MCP-015",
-    "UJ-MCP-016",
-    "UJ-MCP-018"
+    "UJ-MCP-008",
+    "UJ-MCP-009",
+    "UJ-MCP-011"
    ]
   },
   {
@@ -2274,8 +2274,8 @@
    "created_at": "2026-12-16T15:24:49Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-016",
-    "UJ-MCP-020"
+    "UJ-MCP-009",
+    "UJ-MCP-013"
    ]
   },
   {
@@ -2289,7 +2289,7 @@
    "created_at": "2026-12-16T15:24:53Z",
    "closed_at": "2026-12-17T16:07:03Z",
    "journeys": [
-    "UJ-MCP-019"
+    "UJ-MCP-012"
    ]
   },
   {
@@ -2331,9 +2331,9 @@
    "created_at": "2026-12-17T07:26:00Z",
    "closed_at": "2026-12-17T13:42:51Z",
    "journeys": [
-    "UJ-MCP-008",
-    "UJ-MCP-013",
-    "UJ-MCP-016"
+    "UJ-MCP-001",
+    "UJ-MCP-006",
+    "UJ-MCP-009"
    ]
   },
   {
@@ -2427,7 +2427,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4039",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-17T13:40:19Z",
    "closed_at": "",
@@ -2469,7 +2469,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4059",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-17T18:44:14Z",
    "closed_at": "",
@@ -2569,7 +2569,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4079",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T10:24:03Z",
    "closed_at": "",
@@ -2583,7 +2583,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4081",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P1",
    "author": "marara-h",
    "created_at": "2026-12-18T10:48:12Z",
    "closed_at": "",
@@ -2617,7 +2617,7 @@
    "created_at": "2026-12-18T13:07:25Z",
    "closed_at": "",
    "journeys": [
-    "UJ-MCP-022"
+    "UJ-MCP-015"
    ]
   },
   {
@@ -2626,7 +2626,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4087",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T14:17:30Z",
    "closed_at": "",
@@ -2640,7 +2640,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4089",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T15:17:19Z",
    "closed_at": "",
@@ -2655,7 +2655,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4090",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T16:31:01Z",
    "closed_at": "",
@@ -2669,7 +2669,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4091",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T16:31:52Z",
    "closed_at": "",
@@ -2683,7 +2683,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4094",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T17:34:18Z",
    "closed_at": "",
@@ -2697,7 +2697,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4103",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T19:58:54Z",
    "closed_at": "",
@@ -2712,7 +2712,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4104",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T20:06:37Z",
    "closed_at": "",
@@ -2727,7 +2727,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4106",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T20:15:00Z",
    "closed_at": "",
@@ -2741,7 +2741,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4107",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T20:58:06Z",
    "closed_at": "",
@@ -3357,6 +3357,20 @@
    "closed_at": "",
    "journeys": [
     "UJ-MCP-003"
+   ]
+  },
+  {
+   "number": 4237,
+   "title": "[BUG] Chat: chat templates (with the Skills participant tab) are missing in NG",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4237",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-21T11:22:22Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-019"
    ]
   }
  ]
