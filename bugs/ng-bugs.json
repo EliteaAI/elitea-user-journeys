@@ -1,6 +1,6 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-21T11:58Z",
+ "synced_at": "2026-12-21T12:04Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
   {
@@ -74,6 +74,20 @@
    ]
   },
   {
+   "number": 2014,
+   "title": "[BUG] No error message shown when attempting to remove the last/owner participant from a conversation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2014",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T12:13:41Z",
+   "closed_at": "2026-11-13T20:24:53Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
    "number": 2016,
    "title": "[BUG] Save button unresponsive when editing GitHub toolkit configuration added via chat canvas",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/2016",
@@ -130,6 +144,20 @@
    ]
   },
   {
+   "number": 2030,
+   "title": "[BUG] Canvas toolbar icons become invisible on hover due to insufficient color contrast",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2030",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:20:10Z",
+   "closed_at": "2026-11-14T01:57:11Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
    "number": 2031,
    "title": "[BUG] Pin/Unpin action for chats and folders does not reorder items or display pin status icon",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/2031",
@@ -141,6 +169,20 @@
    "closed_at": "2026-11-14T01:57:10Z",
    "journeys": [
     "UJ-CHAT-007"
+   ]
+  },
+  {
+   "number": 2034,
+   "title": "[BUG] Document editor restricts text editing to matching heading level selection",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2034",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:34:48Z",
+   "closed_at": "2026-11-14T15:10:31Z",
+   "journeys": [
+    "UJ-CHAT-010"
    ]
   },
   {
@@ -211,6 +253,20 @@
    "closed_at": "2026-11-16T18:30:59Z",
    "journeys": [
     "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 2123,
+   "title": "[BUG] Context Budget panel displays stale \"Window\" value without updates and percentage after switching Default Context Settings from Full to Balanced",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2123",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-16T12:15:26Z",
+   "closed_at": "2026-12-09T19:22:18Z",
+   "journeys": [
+    "UJ-CHAT-001"
    ]
   },
   {
@@ -2228,6 +2284,34 @@
    ]
   },
   {
+   "number": 3910,
+   "title": "[BUG] Invited participants not shown as pre-selected on dialog reopen and not reflected in Participants list after chat creation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3910",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:32:20Z",
+   "closed_at": "2026-12-16T17:05:09Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3911,
+   "title": "[BUG] Error notifications displayed at bottom-left instead of top-center as in old environment",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3911",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:36:44Z",
+   "closed_at": "2026-12-16T18:09:10Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
    "number": 3913,
    "title": "[BUG] Thinking steps panel does not display which model or skill was invoked during execution",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3913",
@@ -2393,6 +2477,20 @@
    "closed_at": "2026-12-17T17:31:14Z",
    "journeys": [
     "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 3939,
+   "title": "[BUG] Context Budget panel remains permanently expanded in new environment instead of collapsible on-click behavior (as in old environment)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3939",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:25:37Z",
+   "closed_at": "2026-12-17T16:34:06Z",
+   "journeys": [
+    "UJ-CHAT-001"
    ]
   },
   {
