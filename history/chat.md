@@ -4,6 +4,7 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 07:19 UTC | rerun (retest) | [UJ-CHAT-012](chat/UJ-CHAT-012.md) | image-and-file-in-chat | marara-h | demo.elitea.ai | ? | `12211104` | FAIL | KNOWN | D36 | [report](../reports/chat/2026-12-21-0719-marara-h-rerun.md) |
 | 2026-12-20 20:35 UTC | rerun (regression) | [UJ-CHAT-011](chat/UJ-CHAT-011.md) | take-a-chat-elsewhere | marara-h | demo.elitea.ai | ? | `12210026` | PASS with defects | Corresponds to Old app | — | [report](../reports/chat/2026-12-20-2035-marara-h-rerun.md) |
 | 2026-12-18 21:44 UTC | rerun (retest) | [UJ-CHAT-009](chat/UJ-CHAT-009.md) | answer-clarifying-questions | marara-h | demo.elitea.ai | ? | `12190059` | PASS with defects | FAIL | — | [report](../reports/chat/2026-12-18-2144-marara-h-rerun.md) |
 | 2026-12-18 21:39 UTC | rerun (retest) | [UJ-CHAT-010](chat/UJ-CHAT-010.md) | build-entity-from-chat | marara-h | demo.elitea.ai | ? | `12190122` | PARTIAL | KNOWN | D28, D46 | [report](../reports/chat/2026-12-18-2139-marara-h-rerun.md) |
