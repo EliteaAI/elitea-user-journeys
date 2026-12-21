@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-005](../../journeys/agent/UJ-AGENT-005-sensitive-approval.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 16:56 UTC | rerun (retest) | AksanaBakovets | demo.elitea.ai | ? | `12211801` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-21-1656-AksanaBakovets-rerun.md) |
 | 2026-12-09 21:05 UTC | round | AksanaBakovets | demo.elitea.ai | not exposed (code read at elitea-platform@027bc175b, 2026-12-08) | `12092243` | Corresponds to Old app | PASS | — | [report](../../reports/agent/2026-12-09-AksanaBakovets-j5.md) |
