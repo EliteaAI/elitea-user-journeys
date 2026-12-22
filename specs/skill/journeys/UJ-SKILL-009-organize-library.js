@@ -144,11 +144,11 @@ try {
 
   await step(7, 'Share a skill: copy its link from the skill page', async () => {
     await openApp(`skills/all/${skills[0].id}`, page.getByRole('heading', { name: NAMES[0], level: 1 }));
-    const share = page.getByRole('button', { name: /^(Share|Copy link)$/i }).or(page.getByRole('menuitem', { name: /^(Share|Copy link)$/i }));
+    const share = page.getByRole('button', { name: /^(Share( skill link)?|Copy link)$/i }).or(page.getByRole('menuitem', { name: /^(Share( skill link)?|Copy link)$/i }));
     let has = await vis(share.first());
     if (!has) {   // the action may sit in a ⋮ menu
       const more = page.getByRole('main').getByRole('button', { name: /^(More|More actions|Actions)$/i }).first();
-      if (await vis(more)) { await more.click(); await wait(600); has = await vis(share.first()); await page.keyboard.press('Escape'); }
+      if (await vis(more)) { await more.click(); await wait(600); has = await vis(share.first()); if (!has) await page.keyboard.press('Escape'); }   // keep the menu open when the action is in it: it is clicked below
     }
     const header = (await page.getByRole('main').getByRole('button').allInnerTexts()).map(s => s.trim()).filter(Boolean).slice(0, 12);
     await expect('the skill page has a Share / Copy link action', has, `header buttons: ${header.join(', ')}`, { defect: 'D6' });
