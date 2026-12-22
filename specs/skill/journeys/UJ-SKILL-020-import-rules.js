@@ -1,8 +1,8 @@
-// UJ-SKILL-017 — Import a skill file: what is accepted, what is refused, what a clash does · journey doc journeys/skill/UJ-SKILL-017-import-rules.md · run: ./run.sh UJ-SKILL-017
-// SPEC UJ-SKILL-017 — DRAFT written 2026-12-22, NOT RUN. Locators other than skill-import-input / Import skill dialog are guesses.
+// UJ-SKILL-020 — Import a skill file: what is accepted, what is refused, what a clash does · journey doc journeys/skill/UJ-SKILL-020-import-rules.md · run: ./run.sh UJ-SKILL-020
+// SPEC UJ-SKILL-020 — DRAFT written 2026-12-22, NOT RUN. Locators other than skill-import-input / Import skill dialog are guesses.
 // Needs:    own private project (RUN_PID)
 // Fixtures: files are built in memory; imported skills are listed in `fixtures` for cleanup
-// Evidence: evidence/UJ-SKILL-017-<VERDICT>.webm · evidence/UJ-SKILL-017-<step>.png · evidence/UJ-SKILL-017.json
+// Evidence: evidence/UJ-SKILL-020-<VERDICT>.webm · evidence/UJ-SKILL-020-<step>.png · evidence/UJ-SKILL-020.json
 
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 

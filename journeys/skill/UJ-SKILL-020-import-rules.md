@@ -1,11 +1,11 @@
 ---
-id: "UJ-SKILL-017"
+id: "UJ-SKILL-020"
 title: "Import a skill file: what is accepted, what is refused, what a clash does"
 priority: "2"
 area: "skill"
 feature: "skills"
-round_journey: "J17"
-spec: "specs/skill/journeys/UJ-SKILL-017-import-rules.js"
+round_journey: "J20"
+spec: "specs/skill/journeys/UJ-SKILL-020-import-rules.js"
 old_status: "NOT WALKED"
 old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
@@ -14,7 +14,7 @@ written: "2026-12-22 DzianisSlava (draft, not run)"
 report: "none yet"
 ---
 
-# UJ-SKILL-017 — Import a skill file: what is accepted, what is refused, what a clash does
+# UJ-SKILL-020 — Import a skill file: what is accepted, what is refused, what a clash does
 
 Priority **2** · old app **NOT WALKED** · status **DRAFT: spec written, not run**
 
@@ -22,7 +22,7 @@ Priority **2** · old app **NOT WALKED** · status **DRAFT: spec written, not ru
 |---|---|
 | Goal | A skill file with the right header imports and opens; a wrong file type, missing fields or a bad name is refused with a message that says why; importing a name that exists creates a separate skill |
 | Docs | `how-tos/agents-pipelines/import-export.mdx`, section "Import a Skill" (Files, Required fields, Rules, Same Name, Versions) |
-| Spec | [`UJ-SKILL-017-import-rules.js`](../../specs/skill/journeys/UJ-SKILL-017-import-rules.js) · `./run.sh UJ-SKILL-017` from `specs/skill/` |
+| Spec | [`UJ-SKILL-020-import-rules.js`](../../specs/skill/journeys/UJ-SKILL-020-import-rules.js) · `./run.sh UJ-SKILL-020` from `specs/skill/` |
 | Not repeated here | ZIP and `.skill` packages with files (UJ-SKILL-010), skills inside an agent export (UJ-SKILL-015). The size limits (10 MB per file, 30 MB per version, 500 files) and the Claude plugin ZIP are **not** covered: they need large or special archives; add them after the first run if the area owner wants them |
 
 Goal (user words): *"I load a skill from a file. If the file is wrong I want to be told what is wrong, and I do not want a good skill replaced by accident."*
