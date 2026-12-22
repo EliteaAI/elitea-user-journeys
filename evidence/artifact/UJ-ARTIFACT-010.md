@@ -1,10 +1,8 @@
 # UJ-ARTIFACT-010 — Find and open things fast in a bucket with many files: latest run
 
-**KNOWN** · run `12181007` · published 2026-12-21 11:06 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12211511` · published 2026-12-21 13:57 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-21-1106-dzianisslava-rerun.md](../../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-010.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
-
-🎬 **Video of the whole run:** [UJ-ARTIFACT-010-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+Journey: [UJ-ARTIFACT-010](../../journeys/artifact/UJ-ARTIFACT-010-find-fast.md) · spec: [UJ-ARTIFACT-010-find-fast.js](../../specs/artifact/journeys/UJ-ARTIFACT-010-find-fast.js) · report: [2026-12-21-1357-dzianisslava-rerun.md](../../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-010.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 Known defects: **D1** reproduced
 
@@ -51,7 +49,7 @@ Known defects: **D1** reproduced
 
 ## Step 5 ✔ Search the bucket list
 
-- ✔ the list narrows to the one matching bucket → "qa5-empty-12181007"
+- ✔ the list narrows to the one matching bucket → "qa5-empty-12211511"
 - ✔ a bucket search with no match says so → "No buckets found"
 
 ![UJ-ARTIFACT-010-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-010-5.png)
