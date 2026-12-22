@@ -1,36 +1,36 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-002-prove-tool.js",
- "run": "12141129",
+ "run": "12181617",
  "base": "https://demo.elitea.ai",
- "project": "16",
- "ok": false,
+ "project": "35",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed (API): GitHub credential from the project secret + toolkit with Read file and List branches",
    "ok": true,
-   "at": "072916",
-   "shot": "evidence/j2-0.png",
-   "ms": 5158
+   "at": "131707",
+   "shot": "evidence/UJ-TOOLKIT-002-0.png",
+   "ms": 5105
   },
   {
    "n": "1",
    "title": "Open the toolkit: the Test pane offers its tools",
    "ok": true,
-   "at": "072922",
+   "at": "131712",
    "loc": [
     "toolCombo",
     "pane",
     "toolOption"
    ],
-   "shot": "evidence/j2-1.png",
-   "ms": 6603
+   "shot": "evidence/UJ-TOOLKIT-002-1.png",
+   "ms": 6823
   },
   {
    "n": "2",
    "title": "Read file, File Path = marker file, Run: the marker comes back",
    "ok": true,
-   "at": "072928",
+   "at": "131719",
    "loc": [
     "toolOption",
     "field",
@@ -38,27 +38,27 @@
     "runBtn",
     "result"
    ],
-   "shot": "evidence/j2-2.png",
-   "ms": 7447
+   "shot": "evidence/UJ-TOOLKIT-002-2.png",
+   "ms": 7332
   },
   {
    "n": "3",
    "title": "Copy the result",
-   "ok": false,
-   "at": "072936",
+   "ok": true,
+   "at": "131726",
    "loc": [
     "copyBtn",
     "pane",
     "result"
    ],
-   "shot": "evidence/j2-3.png",
-   "ms": 3363
+   "shot": "evidence/UJ-TOOLKIT-002-3.png",
+   "ms": 5615
   },
   {
    "n": "4",
    "title": "Run a second tool: List branches in repo returns main",
    "ok": true,
-   "at": "072939",
+   "at": "131732",
    "loc": [
     "toolOption",
     "toolCombo",
@@ -66,21 +66,21 @@
     "runBtn",
     "result"
    ],
-   "shot": "evidence/j2-4.png",
-   "ms": 7669
+   "shot": "evidence/UJ-TOOLKIT-002-4.png",
+   "ms": 7539
   },
   {
    "n": "5",
    "title": "Open Run history",
    "ok": true,
-   "at": "072947",
+   "at": "131739",
    "loc": [
     "historyBtn",
     "historyPanel",
     "historyRows"
    ],
-   "shot": "evidence/j2-5.png",
-   "ms": 6342
+   "shot": "evidence/UJ-TOOLKIT-002-5.png",
+   "ms": 6182
   }
  ],
  "checks": [
@@ -94,20 +94,26 @@
    "step": "2",
    "name": "the result shows \"Marker: QA5-TK-4101\"",
    "ok": true,
-   "observed": "The tool ran and returned:\n# QA5 toolkit journeys\n\nMarker: QA5-TK-4101\n\nThis file is read by the Elitea NG toolkit user journeys (UJ-TOOLKIT-*). Do not edit.\n"
+   "observed": "read_file (1.37 s round trip)\nThe tool ran and returned:\nMarker: QA5-TK-4101\n"
   },
   {
    "step": "3",
    "name": "a copy control is offered on the result (old app: Copy markdown / Copy text)",
-   "ok": false,
-   "observed": "copy controls in the Test pane: 0",
+   "ok": true,
+   "observed": "copy controls in the Test pane: 1",
    "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the clipboard holds the marker",
+   "ok": true,
+   "observed": "Marker: QA5-TK-4101\n"
   },
   {
    "step": "4",
    "name": "the result lists the main branch",
    "ok": true,
-   "observed": "The tool ran and returned:\n[\n  {\n    \"name\": \"SamvelSimonyan-patch-1\",\n    \"protected\": false\n  },\n  {\n    \"name\": \"add_test_cases_v1\",\n    \"protected\": false\n  },\n  {\n    \"name\": \"add-random-float-script\",\n    \"protected\": false\n  },\n  {\n    \"name\": \"add-simple-calculator-csharp\",\n    \"protected\": "
+   "observed": "list_branches_in_repo (1.50 s round trip)\nThe tool ran and returned:\n[\n  {\n    \"name\": \"main\",\n    \"protected\": false\n  }\n]"
   },
   {
    "step": "5",
@@ -141,16 +147,16 @@
   }
  ],
  "defects": {
-  "D1": "reproduced"
+  "D1": "not reproduced"
  },
  "fixtures": {
-  "qa5-tk-cred-12141129": {
+  "qa5-tk-cred-12181617": {
    "kind": "credential",
-   "id": "106"
+   "id": "18"
   },
-  "qa5-tk-j2-12141129": {
+  "qa5-tk-j2-12181617": {
    "kind": "toolkit",
-   "id": "41"
+   "id": "240"
   }
  },
  "watched": {},
@@ -158,7 +164,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-TOOLKIT-002",
  "slug": "prove-tool",
  "n": 2,
@@ -167,47 +173,42 @@
  "area": "toolkit",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D1)",
- "published": {
-  "date": "2026-12-11",
-  "qa": "SamvelSimonyan",
-  "build": "…",
-  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
-  "kind": "round",
-  "at": "2026-12-14T07:33Z"
- },
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-002-prove-tool.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
+ },
  "assets": [
   "UJ-TOOLKIT-002-0.png",
   "UJ-TOOLKIT-002-1-tools.png",
   "UJ-TOOLKIT-002-1.png",
-  "UJ-TOOLKIT-002-1.webm",
   "UJ-TOOLKIT-002-2-result.png",
   "UJ-TOOLKIT-002-2.png",
-  "UJ-TOOLKIT-002-2.webm",
   "UJ-TOOLKIT-002-3-copy.png",
   "UJ-TOOLKIT-002-3.png",
-  "UJ-TOOLKIT-002-3.webm",
   "UJ-TOOLKIT-002-4-branches.png",
   "UJ-TOOLKIT-002-4.png",
   "UJ-TOOLKIT-002-5-history.png",
   "UJ-TOOLKIT-002-5.png",
-  "UJ-TOOLKIT-002-KNOWN.webm"
+  "UJ-TOOLKIT-002-PASS.webm"
  ],
  "asset_urls": {
   "UJ-TOOLKIT-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-0.png",
   "UJ-TOOLKIT-002-1-tools.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-1-tools.png",
   "UJ-TOOLKIT-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-1.png",
-  "UJ-TOOLKIT-002-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-1.webm",
   "UJ-TOOLKIT-002-2-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-2-result.png",
   "UJ-TOOLKIT-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-2.png",
-  "UJ-TOOLKIT-002-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-2.webm",
   "UJ-TOOLKIT-002-3-copy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-3-copy.png",
   "UJ-TOOLKIT-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-3.png",
-  "UJ-TOOLKIT-002-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-3.webm",
   "UJ-TOOLKIT-002-4-branches.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-4-branches.png",
   "UJ-TOOLKIT-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-4.png",
   "UJ-TOOLKIT-002-5-history.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-5-history.png",
   "UJ-TOOLKIT-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-5.png",
-  "UJ-TOOLKIT-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-KNOWN.webm"
+  "UJ-TOOLKIT-002-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-002-PASS.webm"
  }
 }

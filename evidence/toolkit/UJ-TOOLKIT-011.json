@@ -1,23 +1,23 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-011-basic-sweep.js",
- "run": "12151156",
+ "run": "12221104",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed (API): a bucket and one toolkit per type (Artifact, Jira, Confluence, ADO Boards, ADO Wiki, Memory)",
    "ok": true,
-   "at": "075652",
-   "shot": "evidence/j11-0.png",
-   "ms": 6986
+   "at": "080426",
+   "shot": "evidence/UJ-TOOLKIT-011-0.png",
+   "ms": 7045
   },
   {
    "n": "1",
    "title": "Artifact, Test pane: Read file returns the content of an uploaded file (write tools: read-only route, by design)",
    "ok": true,
-   "at": "075659",
+   "at": "080433",
    "loc": [
     "toolCombo",
     "pane",
@@ -26,69 +26,69 @@
     "result",
     "runBtn"
    ],
-   "shot": "evidence/j11-1.png",
-   "ms": 78923
+   "shot": "evidence/UJ-TOOLKIT-011-1.png",
+   "ms": 78323
   },
   {
    "n": "2",
    "title": "Artifact read tools (API): grep, list, metadata",
    "ok": true,
-   "at": "075818",
-   "shot": "evidence/j11-2.png",
-   "ms": 7745
+   "at": "080551",
+   "shot": "evidence/UJ-TOOLKIT-011-2.png",
+   "ms": 7738
   },
   {
    "n": "3",
    "title": "Artifact in an agent chat: the agent creates a file and reads it back",
    "ok": true,
-   "at": "075826",
-   "shot": "evidence/j11-3.png",
-   "ms": 289798
+   "at": "080559",
+   "shot": "evidence/UJ-TOOLKIT-011-3.png",
+   "ms": 272057
   },
   {
    "n": "4",
    "title": "Jira: list_projects and search_using_jql return data",
    "ok": true,
-   "at": "080316",
-   "shot": "evidence/j11-4.png",
-   "ms": 7402
+   "at": "081031",
+   "shot": "evidence/UJ-TOOLKIT-011-4.png",
+   "ms": 7351
   },
   {
    "n": "5",
    "title": "Confluence: search_by_title / site_search return pages of the space",
    "ok": true,
-   "at": "080323",
-   "shot": "evidence/j11-5.png",
-   "ms": 5935
+   "at": "081038",
+   "shot": "evidence/UJ-TOOLKIT-011-5.png",
+   "ms": 5142
   },
   {
    "n": "6",
    "title": "ADO Boards and ADO Wiki: search work items, get wiki",
    "ok": true,
-   "at": "080329",
-   "shot": "evidence/j11-6.png",
-   "ms": 12291
+   "at": "081043",
+   "shot": "evidence/UJ-TOOLKIT-011-6.png",
+   "ms": 13116
   },
   {
    "n": "7",
    "title": "Memory: store a fact, then search finds it",
    "ok": true,
-   "at": "080341",
-   "shot": "evidence/j11-7.png",
-   "ms": 33144
+   "at": "081056",
+   "shot": "evidence/UJ-TOOLKIT-011-7.png",
+   "ms": 32912
   },
   {
    "n": "8",
    "title": "Each new toolkit page opens with its form and Test pane",
    "ok": true,
-   "at": "080414",
+   "at": "081129",
    "loc": [
     "toolCombo",
     "pane",
     "nameField"
    ],
-   "shot": "evidence/j11-8.png",
-   "ms": 18815
+   "shot": "evidence/UJ-TOOLKIT-011-8.png",
+   "ms": 16755
   }
  ],
  "checks": [
@@ -96,7 +96,7 @@
    "step": "0",
    "name": "the bucket and all 6 toolkits are created",
    "ok": true,
-   "observed": "bucket 200, toolkits {\"ar\":\"161\",\"jira\":\"162\",\"cf\":\"163\",\"adob\":\"164\",\"adow\":\"165\",\"mem\":\"166\"}"
+   "observed": "bucket 200, toolkits {\"ar\":\"303\",\"jira\":\"304\",\"cf\":\"305\",\"adob\":\"306\",\"adow\":\"307\",\"mem\":\"308\"}"
   },
   {
    "step": "1",
@@ -120,45 +120,45 @@
   },
   {
    "step": "1",
-   "name": "Read file shows the marker QA5-SWEEP-12151156",
+   "name": "Read file shows the marker QA5-SWEEP-12221104",
    "ok": true,
-   "observed": "The tool ran and returned:\nline one\nQA5-SWEEP-12151156\nappended line\n"
+   "observed": "read_file (0.54 s round trip)\nThe tool ran and returned:\nline one\nQA5-SWEEP-12221104\nappended line\n"
   },
   {
    "step": "2",
    "name": "grep_file finds the line",
    "ok": true,
-   "observed": "\"Found 1 match(es) in qa5-sweep.txt:\\n\\n\\n--- Line 3 ---\\n  line one\\n  QA5-SWEEP-12151156\\n> appended line\""
+   "observed": "\"Found 1 match(es) in qa5-sweep.txt:\\n\\n\\n--- Line 3 ---\\n  line one\\n  QA5-SWEEP-12221104\\n> appended line\""
   },
   {
    "step": "2",
    "name": "list_files lists the file",
    "ok": true,
-   "observed": "{\"bucket\":\"qa5tkb-12151156\",\"rows\":[{\"media_type\":\"text/plain\",\"modified\":\"2026-12-15T07:57:01Z\",\"name\":\"qa5-sweep.txt\",\"size\":42}],\"total\":1,\"truncated\":false}"
+   "observed": "{\"bucket\":\"qa5tkb-12221104\",\"rows\":[{\"media_type\":\"text/plain\",\"modified\":\"2026-12-22T08:04:35Z\",\"name\":\"qa5-sweep.txt\",\"size\":42}],\"total\":1,\"truncated\":false}"
   },
   {
    "step": "2",
    "name": "get_file_metadata describes the file",
    "ok": true,
-   "observed": "\"{\\\"__result_status__\\\":\\\"file_metadata\\\",\\\"bucket\\\":\\\"qa5tkb-12151156\\\",\\\"extension\\\":\\\".txt\\\",\\\"filename\\\":\\\"qa5-sweep.txt\\\",\\\"filesize\\\":42,\\\"instruction_for_readFile\\\":{\\\"extra_params\\\":{},\\\"first_class_params\\\":{\\\"end_line\\\":\\\"integer (1-indexed, inclusive) - last line to read. Valid range 1..4. Omit to read to the end.\\\",\\\"start_line\\\":\\\"integer (1-indexed, inclusive) - first line to read. V"
+   "observed": "\"{\\\"__result_status__\\\":\\\"file_metadata\\\",\\\"bucket\\\":\\\"qa5tkb-12221104\\\",\\\"extension\\\":\\\".txt\\\",\\\"filename\\\":\\\"qa5-sweep.txt\\\",\\\"filesize\\\":42,\\\"instruction_for_readFile\\\":{\\\"extra_params\\\":{},\\\"first_class_params\\\":{\\\"end_line\\\":\\\"integer (1-indexed, inclusive) - last line to read. Valid range 1..3. Omit to read to the end.\\\",\\\"start_line\\\":\\\"integer (1-indexed, inclusive) - first line to read. V"
   },
   {
    "step": "3",
    "name": "the reply quotes the file content",
    "ok": true,
-   "observed": "Created /qa5tkb-12151156/chat-qa5-sweep.txt.\n\nContent: \"QA5-SWEEP-12151156-CHAT\""
+   "observed": "Created and read back the file. Its content is:\n\nQA5-SWEEP-12221104-CHAT"
   },
   {
    "step": "3",
    "name": "the file exists in the bucket afterwards",
    "ok": true,
-   "observed": "{\"bucket\":\"qa5tkb-12151156\",\"rows\":[{\"media_type\":\"text/plain; charset=utf-8\",\"modified\":\"2026-12-15T07:59:14Z\",\"name\":\"chat-qa5-sweep.txt\",\"size\":23},{\"media_type\":\"text/plain\",\"modified\":\"2026-12-15T07:57:01Z\",\"name\":\"qa5-sweep.txt\",\"size\":42}],\"total\":2,\"truncated\":false}"
+   "observed": "{\"bucket\":\"qa5tkb-12221104\",\"rows\":[{\"media_type\":\"text/plain; charset=utf-8\",\"modified\":\"2026-12-22T08:06:11Z\",\"name\":\"chat-qa5-sweep.txt\",\"size\":23},{\"media_type\":\"text/plain\",\"modified\":\"2026-12-22T08:04:35Z\",\"name\":\"qa5-sweep.txt\",\"size\":42}],\"total\":2,\"truncated\":false}"
   },
   {
    "step": "3",
    "name": "append_data and edit_file change the file (read_file shows both changes)",
    "ok": true,
-   "observed": "reply: File content:\n\nQA5-SWEEP-12151156-EDITED\n\nappended-by-chat | file: \"QA5-SWEEP-12151156-EDITED\\n\\nappended-by-chat\""
+   "observed": "reply: Elitea\nWorked for 12s\n\nThe model service could not be reached or is temporarily unavailable. Try again; ask an administrator to check the connection if it persists.\n\nMODEL_UNAVAILABLE\nDetails for supp | file: \"QA5-SWEEP-12221104-EDITED\\n\\nappended-by-chat\""
   },
   {
    "step": "3",
@@ -166,7 +166,7 @@
    "ok": true,
    "info": true,
    "observed": {
-    "reply": "Elitea\nGoal: Delete the file chat-qa5-sweep.txt. · Done when: 1 check\nThought for less than a second\n⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-tk-art-12151156.delete_fi",
+    "reply": "Elitea\nWorked for <1s\n⚠️ Sensitive Action Authorization Required\nAgent is about to perform:\nqa5-tk-art-12221104.delete_file\nParameters ▸\nEPAM requires approval before running the sensitive action 'qa5",
     "approval_buttons": 1
    }
   },
@@ -180,19 +180,19 @@
    "step": "4",
    "name": "list_projects returns projects",
    "ok": true,
-   "observed": "\"Found 4 projects:\\n[{\\\"id\\\":\\\"10034\\\",\\\"key\\\":\\\"ASW\\\",\\\"name\\\":\\\"ASW\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":\\\"service_desk\\\"},{\\\"id\\\":\\\"10000\\\",\\\"key\\\":\\\"CRM\\\",\\\"name\\\":\\\"Alita_test\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":\\\"software\\\"},{\\\"id\\\":\\\"10002\\\",\\\"key\\\":\\\"PRIOR\\\",\\\"name\\\":\\\"Prioritization\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":\\\"product_discovery\\\"},{\\\"id\\\":\\\"10001\\\",\\\"key\\\":\\\"SUP\\\",\\\"name\\\":\\\"Support\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":"
+   "observed": "\"Found 2 projects:\\n[{\\\"id\\\":\\\"10000\\\",\\\"key\\\":\\\"CRM\\\",\\\"name\\\":\\\"Alita_test\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":\\\"software\\\"},{\\\"id\\\":\\\"10002\\\",\\\"key\\\":\\\"PRIOR\\\",\\\"name\\\":\\\"Prioritization\\\",\\\"style\\\":\\\"\\\",\\\"type\\\":\\\"product_discovery\\\"}]\""
   },
   {
    "step": "4",
    "name": "search_using_jql returns issues",
    "ok": true,
-   "observed": "project ASW: \"Found 1 Jira issues:\\n[{\\\"assignee\\\":\\\"None\\\",\\\"created\\\":\\\"2026-09-08\\\",\\\"description\\\":{\\\"content\\\":[{\\\"content\\\":[{\\\"text\\\":\\\"Temporary sentinel created to exercise the Remote MCP success path.\\\",\\\"type\\\":\\\"text\\\"}],\\\"type\\\":\\\"paragraph\\\"}],\\\"type\\\":\\\"doc\\\",\\\"version\\\":1},\\\"duedate\\\":null,\\\"id\\\":\\\"10821\\\",\\\"key\\\":\\\"ASW-1\\\",\\\"priority\\\":\\\"Medium\\\",\\\"projectId\\\":\\\"10034\\\",\\\"related_issues\\\":{},\\"
+   "observed": "project CRM: \"Found 3 Jira issues:\\n[{\\\"assignee\\\":\\\"Simonyan Sam\\\",\\\"created\\\":\\\"2026-09-08\\\",\\\"description\\\":{\\\"content\\\":[{\\\"content\\\":[{\\\"text\\\":\\\"Change-detection test marker ZEBRA-7781. Description modified to verify incremental reindexing picks up changes.\\\",\\\"type\\\":\\\"text\\\"}],\\\"type\\\":\\\"paragraph\\\"}],\\\"type\\\":\\\"doc\\\",\\\"version\\\":1},\\\"duedate\\\":null,\\\"id\\\":\\\"10820\\\",\\\"key\\\":\\\"CRM-143\\\",\\\"priority\\\":\\\"M"
   },
   {
    "step": "5",
    "name": "search_by_title or site_search returns pages",
    "ok": true,
-   "observed": "title: \"[{\\\"content\\\":\\\"# Shop AI - QA Test Strategy and Test Data\\\\n\\\\nUpdated to reflect the master Test Plan. This page contains the testing approach, environments, data strategy, and links to test artifacts.\\\\n\\\\n## Strategy\\\\n\\\\n- Test levels: Unit, Integration, End-to-End, Performance, Security, and Regression.\\\\n- Testing types: Functional, Exploratory, Smoke, Sanity, and UAT.\\\\n\\\\n## Environments | site: \"{\\\"page_id\\\":\\\"72974393\\\",\\\"page_title\\\":\\\"Shop AI - Test Plan\\\",\\\"page_url\\\":\\\"https://alitatestsam.atlassian.net/wiki/rest/api/content/72974393\\\",\\\"preview\\\":\\\"@@@hl@@@Test@@@endhl@"
+   "observed": "title: \"Unable to find anything using query (type=page and space=\\\"SD\\\") and (title~\\\"QA\\\"). Check space or query.\" | site: \"{\\\"page_id\\\":\\\"72974393\\\",\\\"page_title\\\":\\\"Shop AI - Test Plan\\\",\\\"page_url\\\":\\\"https://alitatestsam.atlassian.net/wiki/rest/api/content/72974393\\\",\\\"preview\\\":\\\"@@@hl@@@Test@@@endhl@@@ Strategy\\\\nFunctional @@@hl@@@Testing@@@endhl@@@: Validate UI and API functional requirements using manual and automated @@@hl@@@tests@@@endhl@@@...@@@hl@@@Test@@@endhl@@@ Deliverables\\\\n@@@hl@@@Test@@@endhl@@@ Pl"
   },
   {
    "step": "6",
@@ -231,50 +231,50 @@
    "ok": true,
    "info": true,
    "observed": {
-    "ar": "161",
-    "jira": "162",
-    "cf": "163",
-    "adob": "164",
-    "adow": "165",
-    "mem": "166",
-    "ag": "65",
-    "ador": "167"
+    "ar": "303",
+    "jira": "304",
+    "cf": "305",
+    "adob": "306",
+    "adow": "307",
+    "mem": "308",
+    "ag": "273",
+    "ador": "309"
    }
   }
  ],
  "defects": {},
  "fixtures": {
-  "qa5tkb-12151156": {
+  "qa5tkb-12221104": {
    "kind": "bucket",
-   "id": "qa5tkb-12151156"
+   "id": "qa5tkb-12221104"
   },
-  "qa5-tk-art-12151156": {
+  "qa5-tk-art-12221104": {
    "kind": "toolkit",
-   "id": "161"
+   "id": "303"
   },
-  "qa5-tk-jira-12151156": {
+  "qa5-tk-jira-12221104": {
    "kind": "toolkit",
-   "id": "162"
+   "id": "304"
   },
-  "qa5-tk-conf-12151156": {
+  "qa5-tk-conf-12221104": {
    "kind": "toolkit",
-   "id": "163"
+   "id": "305"
   },
-  "qa5-tk-adob-12151156": {
+  "qa5-tk-adob-12221104": {
    "kind": "toolkit",
-   "id": "164"
+   "id": "306"
   },
-  "qa5-tk-adow-12151156": {
+  "qa5-tk-adow-12221104": {
    "kind": "toolkit",
-   "id": "165"
+   "id": "307"
   },
-  "qa5-tk-mem-12151156": {
+  "qa5-tk-mem-12221104": {
    "kind": "toolkit",
-   "id": "166"
+   "id": "308"
   },
-  "qa5-tk-j11-ag-12151156": {
+  "qa5-tk-j11-ag-12221104": {
    "kind": "agent",
-   "id": "65"
+   "id": "273"
   }
  },
  "watched": {},
@@ -291,15 +291,16 @@
  "area": "toolkit",
  "old_status": "?",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-11",
-  "qa": "SamvelSimonyan",
-  "build": "…",
-  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
-  "kind": "round",
-  "at": "2026-12-15T08:05Z"
- },
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-011-basic-sweep.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
+ },
  "assets": [
   "UJ-TOOLKIT-011-0.png",
   "UJ-TOOLKIT-011-1-read.png",

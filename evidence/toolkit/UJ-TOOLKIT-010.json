@@ -1,63 +1,61 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-010-pipeline-toolkit.js",
- "run": "12141758",
+ "run": "12211229",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "35",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed (API): credential, GitHub toolkit (read_file), pipeline with a toolkit node mapped from state",
    "ok": true,
-   "at": "135815",
-   "shot": "evidence/j10-0.png",
-   "ms": 3635
+   "at": "092957",
+   "shot": "evidence/UJ-TOOLKIT-010-0.png",
+   "ms": 3603
   },
   {
    "n": "1",
    "title": "Pipeline → TOOLS → + Toolkit → pick the toolkit → Save",
    "ok": true,
-   "at": "135818",
+   "at": "093000",
    "loc": [
     "addToolkit",
-    "menuItem",
-    "save",
-    "card"
+    "save"
    ],
-   "shot": "evidence/j10-1.png",
-   "ms": 14850
+   "shot": "evidence/UJ-TOOLKIT-010-1.png",
+   "ms": 11629
   },
   {
    "n": "2",
    "title": "Open the pipeline: the toolkit node shows its toolkit and tool; its input mapping is file_path from state",
    "ok": true,
-   "at": "135833",
+   "at": "093012",
    "loc": [
     "heading",
     "node"
    ],
-   "shot": "evidence/j10-2.png",
-   "ms": 13067
+   "shot": "evidence/UJ-TOOLKIT-010-2.png",
+   "ms": 10857
   },
   {
    "n": "3",
    "title": "Run from chat: the node calls read_file and the reply carries the marker",
    "ok": true,
-   "at": "135846",
-   "shot": "evidence/j10-3.png",
-   "ms": 13671
+   "at": "093023",
+   "shot": "evidence/UJ-TOOLKIT-010-3.png",
+   "ms": 11749
   },
   {
    "n": "4",
    "title": "Change the node's tool in the editor: the old input mapping is reset",
    "ok": true,
-   "at": "135900",
+   "at": "093034",
    "loc": [
     "heading",
     "node"
    ],
-   "shot": "evidence/j10-4.png",
-   "ms": 27428
+   "shot": "evidence/UJ-TOOLKIT-010-4.png",
+   "ms": 80248
   }
  ],
  "checks": [
@@ -69,16 +67,30 @@
   },
   {
    "step": "1",
-   "name": "the toolkit card is in the pipeline's TOOLS and stored on the version",
+   "name": "attach the toolkit to the pipeline (API)",
    "ok": true,
-   "observed": "qa5-tk-j10-12141758"
+   "info": true,
+   "observed": 201
+  },
+  {
+   "step": "1",
+   "name": "\"+ Toolkit\" button under TOOLS (removed in the new app)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "1",
+   "name": "the toolkit card is in the pipeline's TOOLS (\"Used by Read_marker\") and stored on the version",
+   "ok": true,
+   "observed": " Enable MCP access Tags TOOLS qa5-tk-j10-12211229 Show tools Used by Read_marker INTERNAL TOOLS Attachments W | version tools: qa5-tk-j10-12211229"
   },
   {
    "step": "2",
    "name": "node card text",
    "ok": true,
    "info": true,
-   "observed": "Read_marker Toolkit Entrypoint"
+   "observed": "Read_marker Toolkit Entrypoint qa5-tk-j10-12211229 › read_file Params 1/1 set Input Output"
   },
   {
    "step": "2",
@@ -90,26 +102,26 @@
    "step": "2",
    "name": "the node editor shows the toolkit and the read_file tool",
    "ok": true,
-   "observed": "l GPT-5.6-Terra Step limit TOOLS Toolkit MCP Agent Pipeline qa5-tk-j10-12141758 Show tools INTERNAL TOOLS Attachments TRIGGERS & SCHEDULES An external system c"
+   "observed": "Node Test Pipeline State End Read_marker Toolkit Entrypoint qa5-tk-j10-12211229 › read_file Params 1/1 set Input Output Toolkit Provides access to a set of too"
   },
   {
    "step": "2",
    "name": "node panel text",
    "ok": true,
    "info": true,
-   "observed": "Read_marker Toolkit Entrypoint Toolkit Provides access to a set of tools or actions. Name * ​ Trigger Chat Message BASIC Toolkit qa5-tk-j10-12141758 Tool read_file INPUT MAPPING (REQUIRED 1) FILE PATH Type Variable Select one option file_path INPUT MAPPING (OPTIONAL 4) ADVANCED Entrypoint Clear Test Hello, Samvel! What can I do for you today? GPT-5.6-Terra"
+   "observed": "Read_marker Toolkit Entrypoint qa5-tk-j10-12211229 › read_file Params 1/1 set Input Output Toolkit Provides access to a set of tools or actions. Name * ​ Trigger Chat Message BASIC Toolkit qa5-tk-j10-12211229 Tool Tool read_file FILE PATH Type Variable Select one option file_path ADVANCED Entrypoint"
   },
   {
    "step": "2",
    "name": "the node editor maps File Path from the state variable file_path",
    "ok": true,
-   "observed": "5-tk-j10-12141758 Tool read_file INPUT MAPPING (REQUIRED 1) FILE PATH Type Variable Select one option file_path INPUT MAPPING (OPTIONAL 4) ADVANCED Entrypoint Clear Test Hello, Samvel! What"
+   "observed": "ssage BASIC Toolkit qa5-tk-j10-12211229 Tool Tool read_file FILE PATH Type Variable Select one option file_path ADVANCED Entrypoint"
   },
   {
    "step": "3",
    "name": "the run's output shows \"QA5-TK-4101\"",
    "ok": true,
-   "observed": "QA5 toolkit journeys\n\nMarker: QA5-TK-4101\n\nThis file is read by the Elitea NG toolkit user journeys (UJ-TOOLKIT-*). Do not edit."
+   "observed": "Marker: QA5-TK-4101"
   },
   {
    "step": "3",
@@ -129,13 +141,13 @@
    "step": "4",
    "name": "with list_branches_in_repo the read_file mapping (File Path variable file_path) is gone",
    "ok": true,
-   "observed": "BASIC Toolkit qa5-tk-j10-12141758 Tool list_branches_in_repo INPUT MAPPING (OPTIONAL 1) MAX COUNT Type Fixed Value "
+   "observed": "BASIC Toolkit qa5-tk-j10-12211229 Tool Tool list_branches_in_repo "
   },
   {
    "step": "4",
    "name": "back on read_file, File Path is offered again without the old variable mapping",
    "ok": true,
-   "observed": "BASIC Toolkit qa5-tk-j10-12141758 Tool read_file INPUT MAPPING (REQUIRED 1) INPUT MAPPING (OPTIONAL 4) START LINE Type Fixed Value REPO NAME Type Fixed Value END LINE Type Fixed Value BRANCH Type Fixed Value "
+   "observed": "BASIC Toolkit qa5-tk-j10-12211229 Tool Tool read_file FILE PATH Type Fixed Value "
   },
   {
    "step": "4",
@@ -143,26 +155,26 @@
    "ok": true,
    "info": true,
    "observed": {
-    "toolkit": "110",
-    "credential": "151",
-    "pipeline": "53",
-    "chat": "114"
+    "toolkit": "274",
+    "credential": "42",
+    "pipeline": "265",
+    "chat": "343"
    }
   }
  ],
  "defects": {},
  "fixtures": {
-  "qa5-tk-cred-12141758": {
+  "qa5-tk-cred-12211229": {
    "kind": "credential",
-   "id": "151"
+   "id": "42"
   },
-  "qa5-tk-j10-12141758": {
+  "qa5-tk-j10-12211229": {
    "kind": "toolkit",
-   "id": "110"
+   "id": "274"
   },
-  "qa5-tk-j10-pipe-12141758": {
+  "qa5-tk-j10-pipe-12211229": {
    "kind": "pipeline",
-   "id": "53"
+   "id": "265"
   }
  },
  "watched": {},
@@ -179,15 +191,16 @@
  "area": "toolkit",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-11",
-  "qa": "SamvelSimonyan",
-  "build": "…",
-  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
-  "kind": "round",
-  "at": "2026-12-14T14:32Z"
- },
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-010-pipeline-toolkit.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
+ },
  "assets": [
   "UJ-TOOLKIT-010-0.png",
   "UJ-TOOLKIT-010-1-attached.png",

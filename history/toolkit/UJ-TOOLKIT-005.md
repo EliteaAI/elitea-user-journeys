@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-005](../../journeys/toolkit/UJ-TOOLKIT-005-least-privilege.
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12210903` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-14 11:37 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141535` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

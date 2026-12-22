@@ -1,23 +1,23 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-009-broken-credential.js",
- "run": "12141639",
+ "run": "12181758",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "35",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed (API): a credential pointing to a missing secret (broken), a toolkit with it, an agent with the toolkit",
    "ok": true,
-   "at": "123941",
-   "shot": "evidence/j9-0.png",
-   "ms": 4148
+   "at": "145808",
+   "shot": "evidence/UJ-TOOLKIT-009-0.png",
+   "ms": 3893
   },
   {
    "n": "1",
    "title": "Toolkit page: the credential shows a warning; its list row offers Open in new tab and Reload",
    "ok": true,
-   "at": "123945",
+   "at": "145812",
    "loc": [
     "topWarn",
     "row",
@@ -26,37 +26,37 @@
     "openTab",
     "reload"
    ],
-   "shot": "evidence/j9-1.png",
-   "ms": 12792
+   "shot": "evidence/UJ-TOOLKIT-009-1.png",
+   "ms": 10616
   },
   {
    "n": "2",
    "title": "Save is warned, never blocked",
    "ok": true,
-   "at": "123958",
+   "at": "145822",
    "loc": [
     "descField",
     "saveBtn"
    ],
-   "shot": "evidence/j9-2.png",
-   "ms": 8000
+   "shot": "evidence/UJ-TOOLKIT-009-2.png",
+   "ms": 7226
   },
   {
    "n": "3",
    "title": "Agent page: the toolkit card shows the credential warning",
    "ok": false,
-   "at": "124006",
+   "at": "145830",
    "loc": [
     "card"
    ],
-   "shot": "evidence/j9-3.png",
-   "ms": 10606
+   "shot": "evidence/UJ-TOOLKIT-009-3.png",
+   "ms": 8005
   },
   {
    "n": "4",
    "title": "Fix the credential (another tab, here API) and press Reload on the toolkit page: the warning clears without a page reload",
    "ok": true,
-   "at": "124016",
+   "at": "145838",
    "loc": [
     "topWarn",
     "row",
@@ -64,20 +64,20 @@
     "reload",
     "indicator"
    ],
-   "shot": "evidence/j9-4.png",
-   "ms": 13937
+   "shot": "evidence/UJ-TOOLKIT-009-4.png",
+   "ms": 11989
   },
   {
    "n": "5",
    "title": "Agent page after the fix: the card warning is gone",
    "ok": true,
-   "at": "124030",
+   "at": "145850",
    "loc": [
     "card",
     "refresh"
    ],
-   "shot": "evidence/j9-5.png",
-   "ms": 9723
+   "shot": "evidence/UJ-TOOLKIT-009-5.png",
+   "ms": 7686
   }
  ],
  "checks": [
@@ -127,7 +127,7 @@
    "step": "2",
    "name": "the toolkit is saved despite the broken credential",
    "ok": true,
-   "observed": "200 · QA5 J9 12141639"
+   "observed": "200 · QA5 J9 12181758"
   },
   {
    "step": "3",
@@ -136,14 +136,14 @@
    "info": true,
    "observed": {
     "status": 200,
-    "body": "{\"valid\":true}"
+    "body": "{\"toolkit_errors\":[{\"loc\":[\"tools\",253,\"__root__\"],\"msg\":\"Authentication failed. The provider rejected this credential.\",\"reason\":\"auth_failed\",\"type\":\"connection_error\"}],\"valid\":true}"
    }
   },
   {
    "step": "3",
    "name": "the agent toolkit card warns about the credential",
    "ok": false,
-   "observed": "0 marks · qa5-tk-j9-12141639 Show tools",
+   "observed": "0 marks · qa5-tk-j9-12181758 Show tools",
    "defect": "D7"
   },
   {
@@ -172,7 +172,7 @@
    "step": "4",
    "name": "no page reload happened",
    "ok": true,
-   "observed": "1:1797252018705.5 → 1:1797252018705.5"
+   "observed": "1:1797605919997.7 → 1:1797605919997.7"
   },
   {
    "step": "5",
@@ -186,9 +186,9 @@
    "ok": true,
    "info": true,
    "observed": {
-    "toolkit": "103",
-    "credential": "144",
-    "agent": "45"
+    "toolkit": "253",
+    "credential": "27",
+    "agent": "255"
    }
   }
  ],
@@ -196,17 +196,17 @@
   "D7": "reproduced"
  },
  "fixtures": {
-  "qa5-tk-cred-bad-12141639": {
+  "qa5-tk-cred-bad-12181758": {
    "kind": "credential",
-   "id": "144"
+   "id": "27"
   },
-  "qa5-tk-j9-12141639": {
+  "qa5-tk-j9-12181758": {
    "kind": "toolkit",
-   "id": "103"
+   "id": "253"
   },
-  "qa5-tk-j9-ag-12141639": {
+  "qa5-tk-j9-ag-12181758": {
    "kind": "agent",
-   "id": "45"
+   "id": "255"
   }
  },
  "watched": {},
@@ -223,15 +223,16 @@
  "area": "toolkit",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D7)",
- "published": {
-  "date": "2026-12-11",
-  "qa": "SamvelSimonyan",
-  "build": "…",
-  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
-  "kind": "round",
-  "at": "2026-12-14T14:32Z"
- },
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
+ },
  "assets": [
   "UJ-TOOLKIT-009-0.png",
   "UJ-TOOLKIT-009-1-toolkit.png",

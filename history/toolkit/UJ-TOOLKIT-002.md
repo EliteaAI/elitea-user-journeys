@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-002](../../journeys/toolkit/UJ-TOOLKIT-002-prove-tool.md) �
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12181617` | Corresponds to Old app | KNOWN (D1) | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-14 07:33 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141129` | KNOWN | KNOWN (D1) | D1 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |
