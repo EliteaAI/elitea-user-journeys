@@ -1,41 +1,33 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-019-chat-template.js",
- "run": "12211218",
+ "run": "12221455",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "1",
    "title": "Open Settings > General and look for Chat templates",
    "ok": false,
-   "at": "081841",
-   "loc": [
-    "generalMark",
-    "templatesTitle",
-    "addTemplate"
-   ],
-   "shot": "evidence/j19-1.png",
-   "ms": 8903
+   "at": "105505",
+   "shot": "evidence/UJ-SKILL-019-1.png",
+   "ms": 8678
   },
   {
    "n": "2",
    "title": "Open a new chat and look for a template-applied participant",
    "ok": false,
-   "at": "081850",
-   "loc": [
-    "newChatInput"
-   ],
-   "shot": "evidence/j19-2.png",
-   "ms": 8284
+   "at": "105514",
+   "shot": "evidence/UJ-SKILL-019-2.png",
+   "ms": 7978
   },
   {
    "n": "3",
    "title": "Ask the API for the project chat templates",
    "ok": false,
-   "at": "081858",
-   "shot": "evidence/j19-3.png",
-   "ms": 3435
+   "at": "105522",
+   "shot": "evidence/UJ-SKILL-019-3.png",
+   "ms": 3369
   }
  ],
  "checks": [
@@ -105,26 +97,33 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D1)",
- "published": {
-  "date": "2026-12-21",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-21",
-  "report": "reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-019.md",
-  "kind": "round",
-  "at": "2026-12-21T09:00Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-019-chat-template.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T11:00Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-017..019 (completes the 001..016 rerun); one subagent session per journey; 019 run with the loc() guard from PR #264"
+ },
  "assets": [
+  "UJ-SKILL-019-1-general.png",
   "UJ-SKILL-019-1.png",
+  "UJ-SKILL-019-1.webm",
+  "UJ-SKILL-019-2-new-chat.png",
   "UJ-SKILL-019-2.png",
   "UJ-SKILL-019-3.png",
   "UJ-SKILL-019-KNOWN.webm"
  ],
  "asset_urls": {
+  "UJ-SKILL-019-1-general.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1-general.png",
   "UJ-SKILL-019-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1.png",
+  "UJ-SKILL-019-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1.webm",
+  "UJ-SKILL-019-2-new-chat.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-2-new-chat.png",
   "UJ-SKILL-019-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-2.png",
   "UJ-SKILL-019-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-3.png",
   "UJ-SKILL-019-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-KNOWN.webm"
- },
- "feature": "skills"
+ }
 }

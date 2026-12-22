@@ -1,65 +1,62 @@
 # UJ-SKILL-010 — Give a skill supporting files and a script: latest run
 
-**KNOWN** · run `12091737` · published 2026-12-10 11:01 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
+**FAIL** · run `12211607` · published 2026-12-21 14:55 UTC · maryna-apanasik · rerun · demo.elitea.ai · journey verdict **FAIL** · old app **WORKS** · priority 1
 
-Journey: [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) · spec: [UJ-SKILL-010-skill-files.js](../../specs/skill/journeys/UJ-SKILL-010-skill-files.js) · report: [2026-12-09-maryna-apanasik.md](../../reports/skill/2026-12-09-maryna-apanasik.md) · [history](../../history/skill/UJ-SKILL-010.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-010](../../journeys/skill/UJ-SKILL-010-skill-files.md) · spec: [UJ-SKILL-010-skill-files.js](../../specs/skill/journeys/UJ-SKILL-010-skill-files.js) · report: [2026-12-21-1455-maryna-apanasik-rerun.md](../../reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md) · [history](../../history/skill/UJ-SKILL-010.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
-🎬 **Video of the whole run:** [UJ-SKILL-010-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-SKILL-010-1.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-1.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D1** reproduced
+Known defects: **D1** not reproduced
 
 ## Step 0 ✔ Seed the agent (API) and build the skill ZIP
 
-- ℹ skill ZIP → "qa5-files-12091737.zip · 1179 bytes · qa5-files-12091737/SKILL.md, qa5-files-12091737/references/rules.md, qa5-files-12091737/scripts/calc.py"
+- ℹ skill ZIP → "qa5-files-12211607.zip · 1179 bytes · qa5-files-12211607/SKILL.md, qa5-files-12211607/references/rules.md, qa5-files-12211607/scripts/calc.py"
 
-![UJ-SKILL-010-0.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-0.png)
 
-## Step 1 ✘ Skills → Import → choose the ZIP
+## Step 1 ✔ Skills → Import → choose the ZIP
 
-- ✘ the Import skill dialog opens for the ZIP `[D1]` → "no dialog; message: \"Only .md files can be imported.\""
+- ✔ the Import skill dialog opens for the ZIP `[D1]` → "Import skill\nqa5-files-12211607\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12211607.zip\nIncluded package files: 2\nCancel\nImport"
+- ✔ the dialog names the skill and counts 2 package files → "Import skill\nqa5-files-12211607\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12211607.zip\nIncluded package files: 2\nCancel\nImport"
 
-![UJ-SKILL-010-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-1.png)
-![UJ-SKILL-010-1-import.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-1-import.png)
 
-## Step 2 ✘ Import; open the skill: Files (2)
+## Step 2 ✔ Import; open the skill: Files (2)
 
-- ✘ the skill page shows the tab Files (2) with both files `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✔ the imported skill appears in the Skills list → "qa5-files-12211607"
+- ✔ the tab reads Files (2) → "Files (2)"
+- ✔ the Files tab lists references/rules.md and scripts/calc.py → "references/rules.md\n74 B · text/markdown | scripts/calc.py\n315 B · text/x-python"
 
-![UJ-SKILL-010-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-2.png)
 
-## Step 3 ✘ Open references/rules.md
+## Step 3 ✔ Open references/rules.md
 
-- ✘ references/rules.md shows -- FILES-RULE-1010 -- `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✔ the file shows the rule line → "# Answer rules\n\n- End every answer with the line `-- FILES-RULE-1010 --`.\n"
 
-![UJ-SKILL-010-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-3.png)
 
-## Step 4 ✘ Attach the skill to the agent (agent editor → Skills)
+## Step 4 ✔ Attach the skill to the agent (agent editor → Skills)
 
-- ✘ the agent shows the skill on its Skills card `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✔ the agent shows the skill on its Skills card → "qa5-files-12211607\nUse when the user asks to add two numbers with the QA5 calculator."
 
-![UJ-SKILL-010-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-4.png)
 
 ## Step 5 ✘ Chat with the agent: add 2 and 3 with the script
 
-- ✘ the reply has CALC-1010 SUM=5 and -- FILES-RULE-1010 -- `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✘ the reply has the script output → "Unable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --"
+- ✔ the reply follows rules.md → "Unable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --"
 
-![UJ-SKILL-010-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-5.png)
 
 ## Step 6 ✘ Look under the answer: result.txt
 
-- ✘ the reply shows the output file result.txt `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✘ the reply shows result.txt → " · Done when: 2 checks\nWorked for 5s\n\nUnable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --\n\nNot done yet: The agent invoked the qa5-files-12211607 calculator script with 2 and 3, but the sandbox was unavailable and no computation output was produced.\nless than a mi
 
-![UJ-SKILL-010-6.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-6.png)
 
-## Step 7 ✘ Export the skill
+## Step 7 ✔ Export the skill
 
-- ✘ Export downloads a .zip with SKILL.md, references/rules.md, scripts/calc.py `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ℹ exported file → "evidence/UJ-SKILL-010-qa5-files-12211607.zip"
+- ✔ the export is a .zip → "qa5-files-12211607.zip"
+- ✔ the ZIP holds SKILL.md and both files → "evidence/UJ-SKILL-010-qa5-files-12211607.zip"
 
-![UJ-SKILL-010-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-7.png)
 
 ## Step 8 ✘ Create version v2: Files (2)
 
-- ✘ version v2 opens with the tab Files (2) `[D1]` → "not reachable: the ZIP import is refused (\"Only .md files can be imported.\")"
+- ✘ spec ran to the end (no exception) → "locator.click: Timeout 30000ms exceeded."
+- error: locator.click: Timeout 30000ms exceeded.
 
-![UJ-SKILL-010-8.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-010-8.png)
 

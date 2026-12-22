@@ -1,8 +1,10 @@
 # UJ-SKILL-018 — Publish a skill safely: latest run
 
-**KNOWN** · run `12211519` · published 2026-12-21 16:00 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 3
+**KNOWN** · run `12221446` · published 2026-12-22 11:00 UTC · maryna-apanasik · rerun · demo.elitea.ai · journey verdict **PARTIAL** · old app **WORKS** · priority 3
 
-Journey: [UJ-SKILL-018](../../journeys/skill/UJ-SKILL-018-publish-safely.md) · spec: [UJ-SKILL-018-publish-safely.js](../../specs/skill/journeys/UJ-SKILL-018-publish-safely.js) · report: [2026-12-21-maryna-apanasik-UJ-SKILL-018.md](../../reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-018.md) · [history](../../history/skill/UJ-SKILL-018.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-018](../../journeys/skill/UJ-SKILL-018-publish-safely.md) · spec: [UJ-SKILL-018-publish-safely.js](../../specs/skill/journeys/UJ-SKILL-018-publish-safely.js) · report: [2026-12-22-1100-maryna-apanasik-rerun.md](../../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) · [history](../../history/skill/UJ-SKILL-018.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+
+🎬 **Video of the whole run:** [UJ-SKILL-018-1.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-1.webm) (download; GitHub doesn't play release videos inline)
 
 Known defects: **U1** reproduced · **U2** not reproduced · **U3** reproduced · **U4** reproduced
 
@@ -74,22 +76,22 @@ Known defects: **U1** reproduced · **U2** not reproduced · **U3** reproduced �
 ## Step 9 ✔ Publish v1.0; the listing is in the Marketplace; an agent has the skill attached
 
 - ✔ Publish is enabled → "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page 
-- ✔ the Marketplace lists the skill (Kind = Skills) → "qa5-j18-12211519-life"
-- ✔ the agent shows the published skill → "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+- ✔ the Marketplace lists the skill (Kind = Skills) → "qa5-j18-12221446-life"
+- ✔ the agent shows the published skill → "qa5-j18-12221446-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
 
 ![UJ-SKILL-018-9.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-9.png)
 
 ## Step 10 ✔ Unpublish: the listing is gone at once and the agent keeps the skill
 
 - ✔ the listing is gone after Unpublish → "cards still listed"
-- ✔ the agent still shows the skill → "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+- ✔ the agent still shows the skill → "qa5-j18-12221446-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
 
 ![UJ-SKILL-018-10.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-10.png)
 
 ## Step 11 ✔ Publish again as v2.0: the skill is listed again
 
 - ✔ Publish is enabled again → "Publish skill | Publishing snapshots this version under a new name and copies it into the public skill catalog. | Published version name | Published version name | ​ | Category | Quality Assurance | Category | Release notes (optional) | Release notes (optional) | Say what changed. The listing page 
-- ✔ the Marketplace lists the skill again, once → "qa5-j18-12211519-life"
+- ✔ the Marketplace lists the skill again, once → "qa5-j18-12221446-life"
 
 ![UJ-SKILL-018-11.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-11.png)
 

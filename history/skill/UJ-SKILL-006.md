@@ -6,4 +6,5 @@ Journey: [UJ-SKILL-006](../../journeys/skill/UJ-SKILL-006-catalog-run.md) · lat
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 14:55 UTC | rerun (retest) | maryna-apanasik | demo.elitea.ai | ? | `12211548` | KNOWN | FAIL | D1, D2 | [report](../../reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md) |
 | 2026-12-07 15:20 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai as of 2026-12-07 · round scope: **J6 = UJ-SKILL-006 only** | `12071915` | KNOWN | FAIL | D1, D2 | [report](../../reports/skill/2026-12-07-maryna-apanasik.md) |
