@@ -1,14 +1,14 @@
 // UJ-TOOLKIT-006 — Write tools ask before they change a real system · journey doc journeys/toolkit/UJ-TOOLKIT-006-sensitive-writes.md · run: ./run.sh UJ-TOOLKIT-006
 // SPEC j6-sensitive-writes — Write tools ask before they change a real system (Confluence, GitHub, Artifact; chat + Test pane)
 // Journey:  JOURNEYS.md J6 (UJ-TOOLKIT-006) · feature toolkits · written 2026-12-14 by SamvelSimonyan
-// Repro:    specs/j6.sh           (makes the GitHub file and 2 Confluence pages, runs ./run.sh 6, removes them;
+// Repro:    ./UJ-TOOLKIT-006.sh   (makes the GitHub file and 2 Confluence pages, runs ./run.sh UJ-TOOLKIT-006, removes them;
 //                                 the new app's Test route runs only read-only tools, so the spec can't seed writes)
 // Needs:    the Guardrails policy of the environment lists confluence to delete_page, github to delete_file and
 //           artifact to delete_file as sensitive (Admin portal to Guardrails; this spec does not change it);
 //           SPEC_VARS REPO + CRED_SECRET (GitHub, as J1) and CONF_CRED (a Confluence credential in the project, e.g.
 //           qa5-tk-conf-cred) + CONF_SPACE (default SD); a tool-calling default model
-// Fixtures: from j6.sh: GH_FILE, M1, P_UPD, P_DEL (ENV.VARS). Seeded here via API: a GitHub credential, a bucket with a file,
-//           3 toolkits with no tool name in common, one agent with all three. All deleted in finally (j6.sh removes its own).
+// Fixtures: from UJ-TOOLKIT-006.sh: GH_FILE, M1, P_UPD, P_DEL (ENV.VARS). Seeded here via API: a GitHub credential, a bucket with a file,
+//           3 toolkits with no tool name in common, one agent with all three. All deleted in finally (UJ-TOOLKIT-006.sh removes its own).
 // Known:    D3 — two toolkits on one agent with the same tool name (github + artifact read_file / delete_file) make every chat fail
 // Evidence: evidence/j6-<VERDICT>.webm · evidence/j6-<step>.png · evidence/j6.json
 
@@ -18,7 +18,7 @@ if (!REPO) throw new Error('SPEC_VARS REPO is not set (round.env)');
 const CRED = fresh('qa5-tk-cred'), GH_TK = fresh('qa5-tk-j6-gh'), CF_TK = fresh('qa5-tk-j6-conf'), AR_TK = fresh('qa5-tk-j6-art');
 const AG = fresh('qa5-tk-j6-ag'), AG3 = fresh('qa5-tk-j6-ag-art'), AG2 = fresh('qa5-tk-j6-ag2'), BUCKET = fresh('qa5-tk-j6'), ART_FILE = `qa5-j6-${RUN}.txt`;
 const GH_FILE = V.GH_FILE, M1 = V.M1, M2 = `${V.M1 || 'x'}-v2`, WHY = `QA5-HOLD-${RUN}`;
-if (!GH_FILE || !V.P_UPD || !V.P_DEL) throw new Error('run J6 with specs/j6.sh (it makes GH_FILE, P_UPD, P_DEL)');
+if (!GH_FILE || !V.P_UPD || !V.P_DEL) throw new Error('run it with ./UJ-TOOLKIT-006.sh (it makes GH_FILE, P_UPD, P_DEL)');
 const ids = { pUpd: V.P_UPD, pDel: V.P_DEL };
 const vis = async l => l.isVisible().catch(() => false);
 
@@ -110,7 +110,7 @@ await step(2, 'Sensitive: delete the Confluence page to a card with confluence.d
   await shot('2-reply', await lastMessage());
   const rt = (r && r.text) || (await lastReply()).text;
   await expect('after Authorize the agent reports the page deleted', /deleted|removed/i.test(rt) && rt.includes(String(ids.pDel)), rt.slice(-200));
-  // that the page is really gone is checked by specs/j6.sh against Confluence (GET → 404): the Test route hangs (504) on a deleted page
+  // that the page is really gone is checked by UJ-TOOLKIT-006.sh against Confluence (v2 status trashed/404): the Test route hangs (504) on a deleted page
   info('reply', (r && r.text || '').slice(-300));
 });
 
