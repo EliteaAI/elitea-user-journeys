@@ -55,6 +55,14 @@ const trigger = () => page.getByTestId('version-selector-trigger');
 const vname = async () => (await trigger().innerText().catch(() => '')).trim().split(' – ')[0];
 const testChat = () => page.getByTestId('agent-test-chat');
 const cm = () => page.locator('.cm-content[aria-label="Instructions"]').first();
+// a saved agent opens Instructions in a read-only preview; the editor exists only after the 'Edit mode' toggle
+async function editInstr(pg = page) {
+  const ed = pg.locator('.cm-content[aria-label="Instructions"]').first();
+  if (!(await ed.isVisible().catch(() => false))) {
+    await pg.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }).click();
+    await ed.waitFor({ state: 'visible', timeout: 15000 });
+  }
+}
 const sw = n => page.getByTestId(`internal-tool-${n}`).locator('input[type=checkbox]');
 const track = n => page.getByTestId(`internal-tool-${n}`).locator('.MuiSwitch-root');
 const states = async () => Object.fromEntries(await page.locator('[data-testid^="internal-tool-"]').evaluateAll(els =>
@@ -66,7 +74,10 @@ async function expandGrid() {
   if (/show all/i.test(await more.innerText())) { await more.click(); await wait(600); }
 }
 async function openAgent(id, versionId) {
+  // a full reload right after a save/switch can raise a beforeunload prompt that ends the runner (run 12211800); same as UJ-AGENT-010
+  await page.evaluate(() => { window.onbeforeunload = null; }).catch(() => {});
   await openApp(`agents/all/${id}${versionId ? '/' + versionId : ''}`, page.getByTestId('agent-toolkits-section'));
+  await editInstr();
   await poll(() => cm().innerText().catch(() => ''), t => t.trim().length > 0, 30000, 500).catch(() => {});
   await expandGrid();
 }
@@ -158,7 +169,11 @@ await step(4, 'Save → reload → both modules ON, others unchanged', async () 
 await step(5, 'Ask User ON → Discard → back to the saved states', async () => {
   await track('ask_user').click(); await wait(600);
   await expect('Ask User is ON before the discard', await sw('ask_user').isChecked(), 'on');
-  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click(); await wait(1200);
+  // 2026-12-21: the header now has a Discard button again (no Cancel); use whichever the page shows
+  const cancelBtn = page.getByRole('button', { name: 'Cancel', exact: true }).first();
+  if (await cancelBtn.isVisible().catch(() => false)) await cancelBtn.click();
+  else await page.getByRole('button', { name: 'Discard', exact: true }).first().click();
+  await wait(1200);
   const dlg = page.getByRole('dialog').filter({ hasText: /discard/i }).last();
   if (await dlg.count()) { await shot('5-discard-dialog'); await dlg.getByRole('button', { name: 'Discard', exact: true }).click(); await wait(2500); }
   // New app: Cancel → Discard leaves the editor for the Agents list (screenshot 5-after-discard); reopen the agent.
@@ -247,7 +262,7 @@ await step(10, 'mod-v2 test chat: "Append the line Ref: MOD-2 to your instructio
   await expect('Thoughts show the Builder module tool calls', calls.length > 0, `${calls.length}: ${calls.join(' | ').slice(0, 200)}`);
   await openAgent(agent.id, v2Id);
   if ((await vname()) !== 'mod-v2') await chooseVersion('mod-v2');
-  let text = await cm().innerText();
+  await editInstr(); let text = await cm().innerText();
   if (!/Ref: MOD-2/.test(text)) {
     // Model variance (run 12150012): the reply announced the patch and stopped without calling the tool. A user answers
     // "go ahead"; allow one such follow-up and record it. A second miss is a real failure.
@@ -257,7 +272,7 @@ await step(10, 'mod-v2 test chat: "Append the line Ref: MOD-2 to your instructio
     info('follow-up reply', r2.text.slice(0, 300));
     await openAgent(agent.id, v2Id);
     if ((await vname()) !== 'mod-v2') await chooseVersion('mod-v2');
-    text = await cm().innerText();
+    await editInstr(); text = await cm().innerText();
   }
   await shot('10-instructions', page.getByTestId('agent-toolkits-section').locator('xpath=ancestor::*[1]'));
   info('instructions after the Builder edit', text);
@@ -269,7 +284,7 @@ await step(11, 'Second tab: instructions → Ref: MOD-3, Save; then the chat app
   try {
     await tab.goto(`${BASE}/app/agents/all/${agent.id}/${v2Id}`);
     const ed = tab.locator('.cm-content[aria-label="Instructions"]').first();
-    await ed.waitFor({ timeout: 60000 }); await tab.waitForTimeout(3000);
+    await tab.getByTestId('agent-save-button').waitFor({ timeout: 60000 }); await tab.waitForTimeout(3000); await editInstr(tab);
     info('second tab', { url: tab.url(), text: (await ed.innerText()).slice(0, 80) });
     await tab.bringToFront(); await ed.click({ timeout: 10000 }); await tab.keyboard.press('ControlOrMeta+a'); await tab.keyboard.insertText('You are a concise assistant.\nRef: MOD-3'); await tab.waitForTimeout(1000);
     const sv = tab.getByTestId('agent-save-button');
@@ -295,7 +310,7 @@ await step(11, 'Second tab: instructions → Ref: MOD-3, Save; then the chat app
   info('tool calls', calls); info('reply', r.text.slice(0, 400));
   await openAgent(agent.id, v2Id);
   if ((await vname()) !== 'mod-v2') await chooseVersion('mod-v2');
-  const text = await cm().innerText();
+  await editInstr(); const text = await cm().innerText();
   info('instructions after the stale patch', text);
   await expect('the stale patch changed nothing: instructions stay Ref: MOD-3, no MOD-4', /Ref: MOD-3/.test(text) && !/MOD-4/.test(text), text.replace(/\n/g, ' ⏎ ').slice(0, 200));
   await expect('the reply reports a conflict', /conflict|changed|stale|refus|modified|mismatch/i.test(r.text), r.text.slice(0, 240));

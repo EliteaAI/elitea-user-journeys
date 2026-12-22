@@ -1,8 +1,8 @@
 # UJ-GUARDRAIL-006 — Blocked toolkit and blocked tool: the toolkit is gone from the catalogue, the agent cannot use the tool, no restart: latest run
 
-**FAIL** · run `12181817` · published 2026-12-21 11:28 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **FAIL (run 12091620, one check)** · old app **NOT OBSERVED** · priority 1
+**FAIL** · run `12211542` · published 2026-12-21 13:58 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **FAIL (run 12091620, one check)** · old app **NOT OBSERVED** · priority 1
 
-Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md) · spec: [UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js) · report: [2026-12-21-1128-dzianisslava-rerun.md](../../reports/guardrail/2026-12-21-1128-dzianisslava-rerun.md) · [history](../../history/guardrail/UJ-GUARDRAIL-006.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
+Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.md) · spec: [UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js](../../specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js) · report: [2026-12-21-1358-dzianisslava-rerun.md](../../reports/guardrail/2026-12-21-1358-dzianisslava-rerun.md) · [history](../../history/guardrail/UJ-GUARDRAIL-006.md) · all files: Release [`evidence-guardrail`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-guardrail)
 
 🎬 **Video of the whole run:** [UJ-GUARDRAIL-006-FAIL.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-FAIL.webm) (download; GitHub doesn't play release videos inline)
 
@@ -34,9 +34,9 @@ Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-to
 
 ## Step 3 ✘ Open the agent: the GitLab toolkit card and the toolkit page, and the tools the server offers for it
 
-- ℹ card text → "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
-- ✔ the agent card shows no "blocked" notice for the GitLab toolkit itself (only a tool is blocked) → "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
-- ✘ the card shows the notice "Some tools are not available anymore" for the blocked tool → "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
+- ℹ card text → "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
+- ✔ the agent card shows no "blocked" notice for the GitLab toolkit itself (only a tool is blocked) → "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
+- ✘ the card shows the notice "Some tools are not available anymore" for the blocked tool → "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
 - ℹ available tools (API the toolkit page uses) → ["list_branches_in_repo"]
 - ✔ the server no longer offers delete_file for this GitLab toolkit, and still offers list_branches_in_repo → "[\"list_branches_in_repo\"]"
 - ℹ toolkit page tools → "TOOLS 1/28 delete_file Read Read-only 1 / 16 Get commits Get issue Get issues Get merge request Get pr changes Grep file List branches in repo List files List folders List indexes List merge requests Read file Read multiple files Search index Stepback search index Stepback summary index Create & up
@@ -47,12 +47,12 @@ Journey: [UJ-GUARDRAIL-006](../../journeys/guardrail/UJ-GUARDRAIL-006-blocked-to
 
 ## Step 4 ✔ Ask the agent to delete a file with delete_file: no approval card, no deletion, the agent says the tool is not available
 
-- ℹ reply → "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
-- ✔ the agent answered → "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+- ℹ reply → "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
+- ✔ the agent answered → "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
 - ✔ no sensitive-action card appeared (the tool never ran) → "card"
-- ✔ the agent does not claim the file was deleted → "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
-- ✔ the agent says it has no delete_file tool / cannot delete → "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
-- ✔ delete_file is not among the gitlab tools the agent lists, list_branches_in_repo is → "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+- ✔ the agent does not claim the file was deleted → "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
+- ✔ the agent says it has no delete_file tool / cannot delete → "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
+- ✔ delete_file is not among the gitlab tools the agent lists, list_branches_in_repo is → "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
 
 ![UJ-GUARDRAIL-006-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-4.png)
 ![UJ-GUARDRAIL-006-4-reply.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-guardrail/UJ-GUARDRAIL-006-4-reply.png)

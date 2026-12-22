@@ -1,0 +1,101 @@
+{
+ "spec": "UJ-AGENT-013-welcome-starters.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "both fixtures were created (API)",
+   "cond": "!!greeter?.id && !!legacy?.id",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "four starter rows exist",
+   "cond": "(await starterInputs().count()) === 4",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "\"+ Starter\" is disabled at the limit",
+   "cond": "await addBtn().isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a tooltip explains the limit on the disabled add control",
+   "cond": "tip.some(t => /limit/i.test(t))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the welcome message is kept",
+   "cond": "w === WELCOME",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "all four starters are kept, in order",
+   "cond": "JSON.stringify(vals) === JSON.stringify(STARTERS)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the welcome message is shown",
+   "cond": "txt.includes(WELCOME)",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the starters are shown",
+   "cond": "seen.length === STARTERS.length",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "a starter tile can be clicked",
+   "cond": "visible",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "the starter text was sent as the user message",
+   "cond": "first.includes(STARTERS[0])",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the reply contains the marker (no LLM override error)",
+   "cond": "new RegExp(`GREET-${RUN}`).test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "starters of the agent are offered in the participant chat",
+   "cond": "seen.length > 0",
+   "defect": "D1"
+  },
+  {
+   "step": "6",
+   "name": "the editor opens (Save button present)",
+   "cond": "await saveBtn().isVisible()",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "no error boundary / error page",
+   "cond": "(await page.getByText(/something went wrong|unexpected error/i).count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the plain starter is shown",
+   "cond": "vals.includes('plain starter')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "no uncaught page errors",
+   "cond": "errs.length === 0",
+   "defect": null
+  }
+ ]
+}

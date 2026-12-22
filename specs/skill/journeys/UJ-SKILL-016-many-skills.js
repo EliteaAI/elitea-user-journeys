@@ -25,7 +25,8 @@ const R = `qa5-j16-${RUN}`;
 const WORDS = 'alpha bravo charlie delta echo foxtrot golf hotel india juliett kilo ledger lima mike dataparser november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu amber birch cedar dune ember fjord grove harbor islet jade kestrel lagoon mesa nectar opal pine quartz reef saffron tundra umber vale willow'.split(' ');
 const nn = n => String(n).padStart(2, '0');
 const sname = n => `${R}-${nn(n)}-${WORDS[n - 1]}`;
-const LIMIT_ERR = /references 6 skills[\s\S]{0,40}Maximum allowed is 5 per message/i;
+// wording of 2026-12-15 build: "This message references 6 skills … Maximum allowed is 5 per message."; since 2026-12-21: "This message uses 6 skills. A message can use at most 5. …"
+const LIMIT_ERR = /(references|uses) 6 skills[\s\S]{0,120}(Maximum allowed is 5 per message|at most 5)/i;
 const skills = {};
 let count, full, publicCopy = null, publicBefore = new Set();
 
@@ -87,6 +88,8 @@ async function panelSend(text) {
   await box.press('Enter'); await wait(3000);
   if ((await box.inputValue()).trim()) { await box.press('Enter'); await wait(2000); }
   await poll(async () => (await loc('panel').innerText()), t => /GPT|Thought|MARK-J16|Maximum allowed|not available/i.test(t.slice(t.lastIndexOf(text.slice(0, 24)))), 120000, 1500);
+  // "GPT" (model label) is on screen from the start: wait until the run has finished before reading the reply
+  await poll(async () => (await loc('panel').innerText()).slice(-1500), t => !/Agent is running/i.test(t), 150000, 1500);
   await wait(4000);
   const t = await loc('panel').innerText();
   return t.slice(t.lastIndexOf(text.slice(0, 24)) + text.length);

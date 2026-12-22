@@ -1,65 +1,65 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-010-attachments.js",
- "run": "12110007",
+ "run": "12211628",
  "base": "https://demo.elitea.ai",
- "project": "18",
- "ok": false,
+ "project": "15",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed agent QA5-files with attachments off (API)",
    "ok": true,
-   "at": "210752",
-   "shot": "evidence/j10-0.png",
-   "ms": 7863
+   "at": "132852",
+   "shot": "evidence/UJ-AGENT-010-0.png",
+   "ms": 6547
   },
   {
    "n": "1",
    "title": "Agent chat with attachments off: the attach control is disabled",
-   "ok": false,
-   "at": "210800",
-   "shot": "evidence/j10-1.png",
-   "ms": 7426
+   "ok": true,
+   "at": "132858",
+   "shot": "evidence/UJ-AGENT-010-1.png",
+   "ms": 8254
   },
   {
    "n": "2",
    "title": "Switch Attachments ON → Save → reload: the switch is still ON",
    "ok": true,
-   "at": "210807",
-   "shot": "evidence/j10-2.png",
-   "ms": 12074
+   "at": "132907",
+   "shot": "evidence/UJ-AGENT-010-2.png",
+   "ms": 11217
   },
   {
    "n": "3",
    "title": "In agent chat attach qa5_target.py: a file chip appears, no error",
    "ok": true,
-   "at": "210819",
-   "shot": "evidence/j10-3.png",
-   "ms": 7159
+   "at": "132918",
+   "shot": "evidence/UJ-AGENT-010-3.png",
+   "ms": 7180
   },
   {
    "n": "4",
    "title": "Ask to summarize the code, name its class and function → reply names both",
    "ok": true,
-   "at": "210826",
-   "shot": "evidence/j10-4.png",
-   "ms": 13723
+   "at": "132925",
+   "shot": "evidence/UJ-AGENT-010-4.png",
+   "ms": 14992
   },
   {
    "n": "5",
    "title": "Regenerate the reply: the new reply still names the class from the file",
    "ok": true,
-   "at": "210840",
-   "shot": "evidence/j10-5.png",
-   "ms": 17056
+   "at": "132940",
+   "shot": "evidence/UJ-AGENT-010-5.png",
+   "ms": 11004
   },
   {
    "n": "6",
    "title": "Attachments OFF → Save → chat: the file cannot be attached",
-   "ok": false,
-   "at": "210857",
-   "shot": "evidence/j10-6.png",
-   "ms": 17295
+   "ok": true,
+   "at": "132951",
+   "shot": "evidence/UJ-AGENT-010-6.png",
+   "ms": 15951
   }
  ],
  "checks": [
@@ -67,7 +67,7 @@
    "step": "0",
    "name": "fixture agent exists",
    "ok": true,
-   "observed": "QA5-files-12110007"
+   "observed": "QA5-files-12211628"
   },
   {
    "step": "1",
@@ -78,8 +78,8 @@
   {
    "step": "1",
    "name": "the attach control is disabled or absent",
-   "ok": false,
-   "observed": "attach button disabled=false",
+   "ok": true,
+   "observed": "attach button disabled=true",
    "defect": "D15"
   },
   {
@@ -110,13 +110,13 @@
    "step": "4",
    "name": "reply names the class Qa5MarkerParser",
    "ok": true,
-   "observed": "a checksum helper.\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a provided log line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt sums all byte values in data and returns the result modulo 256, producing an 8-bit checksum."
+   "observed": "Qa5MarkerParser  \nFunction: parse(self, line)\nStrips leading and trailing whitespace from a log-marker line and returns the cleaned text.\n\nIt also defines:\n\nFunction: qa5_checksum(data: bytes) -> int\nCalculates a simple checksum by summing the byte values in data and returning the result modulo 256."
   },
   {
    "step": "4",
    "name": "reply names the function qa5_checksum",
    "ok": true,
-   "observed": "a checksum helper.\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a provided log line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt sums all byte values in data and returns the result modulo 256, producing an 8-bit checksum."
+   "observed": "Qa5MarkerParser  \nFunction: parse(self, line)\nStrips leading and trailing whitespace from a log-marker line and returns the cleaned text.\n\nIt also defines:\n\nFunction: qa5_checksum(data: bytes) -> int\nCalculates a simple checksum by summing the byte values in data and returning the result modulo 256."
   },
   {
    "step": "5",
@@ -129,7 +129,7 @@
    "step": "5",
    "name": "the regenerated reply still names the class",
    "ok": true,
-   "observed": " code defines:\n\nClass: Qa5MarkerParser\n\nFunction: parse(self, line)\nIt removes leading and trailing whitespace from a log-marker line using line.strip().\n\nFunction: qa5_checksum(data: bytes) -> int\n\nIt computes a simple checksum by summing all byte values in data and returning the result modulo 256."
+   "observed": ")\nIt removes leading and trailing whitespace from a log-marker line using strip() and returns the cleaned text.\n\nIt also includes a standalone function:\n\nFunction: qa5_checksum(data: bytes) -> int\nIt calculates a simple checksum by summing all byte values in data and returning the result modulo 256."
   },
   {
    "step": "5",
@@ -147,29 +147,29 @@
   {
    "step": "6",
    "name": "the attach control is disabled",
-   "ok": false,
-   "observed": "disabled=false",
+   "ok": true,
+   "observed": "disabled=true",
    "defect": "D15"
   },
   {
    "step": "6",
    "name": "the dropped file is not attached",
-   "ok": false,
-   "observed": "chip shown=true",
+   "ok": true,
+   "observed": "chip shown=false",
    "defect": "D15"
   }
  ],
  "defects": {
-  "D15": "reproduced"
+  "D15": "not reproduced"
  },
  "fixtures": {
-  "QA5-files-12110007": {
+  "QA5-files-12211628": {
    "kind": "agent",
-   "id": "269",
+   "id": "148",
    "versions": [
     {
      "name": "base",
-     "id": "317"
+     "id": "183"
     }
    ]
   }
@@ -179,7 +179,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-AGENT-010",
  "slug": "attachments",
  "n": 10,
@@ -188,15 +188,17 @@
  "area": "agent",
  "old_status": "WORKS",
  "report_verdict": "FAIL",
- "published": {
-  "date": "2026-12-11",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@b20ad1527, 2026-12-10)",
-  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
-  "kind": "round",
-  "at": "2026-12-10T21:40Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-010-attachments.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-010-0.png",
   "UJ-AGENT-010-1-attach.png",
@@ -211,7 +213,7 @@
   "UJ-AGENT-010-5.png",
   "UJ-AGENT-010-6-off.png",
   "UJ-AGENT-010-6.png",
-  "UJ-AGENT-010-KNOWN.webm"
+  "UJ-AGENT-010-PASS.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-010-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-0.png",
@@ -227,6 +229,6 @@
   "UJ-AGENT-010-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-5.png",
   "UJ-AGENT-010-6-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-6-off.png",
   "UJ-AGENT-010-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-6.png",
-  "UJ-AGENT-010-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-KNOWN.webm"
+  "UJ-AGENT-010-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-010-PASS.webm"
  }
 }

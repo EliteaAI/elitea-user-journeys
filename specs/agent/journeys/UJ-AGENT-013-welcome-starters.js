@@ -38,7 +38,18 @@ async function openPanels() {
   }
 }
 
-await step(0, 'Seed fixtures (API): QA5-greeter (no starters) and QA5-greeter-legacy (non-string starter)', async () => {
+// A starter click fills the composer with its text (old app ChatBox.onSendConversationStarter does the same:
+// reset + setValue, no submit); the user then sends it. Press Enter once the text is in and wait for the message.
+async function clickStarterAndSend(tile) {
+  await tile.click();
+  const v = await poll(() => composer().inputValue().catch(() => ''), s => s.trim().length > 0, 10000, 300);
+  info('composer after the starter click (old app: the starter fills the input, the user sends it)', v);
+  const before = await messages().count();
+  await composer().press('Enter');
+  await poll(() => messages().count(), n => n > before, 20000, 500);
+}
+
+await step(0,'Seed fixtures (API): QA5-greeter (no starters) and QA5-greeter-legacy (non-string starter)', async () => {
   const mk = async (name, v, desc) => (await api('POST', createUrl, { name, description: desc, type: 'interface', versions: [v] })).json;
   greeter = await mk(fresh('QA5-greeter'), ver(`You are a friendly greeter. Always end every answer with: ${REF}`), 'QA5 welcome/starters journey (UJ-AGENT-013)');
   legacy = await mk(fresh('QA5-greeter-legacy'),
@@ -97,7 +108,7 @@ await step(4, 'Click a starter: it is sent and the reply carries the marker', as
   const visible = await tile.count() > 0;
   await expect('a starter tile can be clicked', visible, visible ? 'tile found' : 'no starter tile in the chat', { defect: 'D1' });
   // Control: the same text typed by hand must reach the agent and carry the marker (isolates the click path from the agent).
-  if (visible) await tile.last().click(); else await send(STARTERS[0]);
+  if (visible) await clickStarterAndSend(tile.last()); else await send(STARTERS[0]);
   const first = await messages().first().innerText();
   await expect('the starter text was sent as the user message', first.includes(STARTERS[0]), first.slice(0, 200));
   const r = await waitReply(new RegExp(`GREET-${RUN}`));

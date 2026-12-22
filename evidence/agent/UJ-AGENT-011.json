@@ -1,6 +1,6 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-011-viewer-agent.js",
- "run": "12110012",
+ "run": "12211638",
  "base": "https://demo.elitea.ai",
  "project": "21",
  "ok": false,
@@ -9,62 +9,52 @@
    "n": "0",
    "title": "Precondition: an agent with 2 versions visible in Viewer project 21",
    "ok": true,
-   "at": "211219",
-   "shot": "evidence/j11-0.png",
-   "ms": 11101
+   "at": "133831",
+   "shot": "evidence/UJ-AGENT-011-0.png",
+   "ms": 7603
   },
   {
    "n": "1",
    "title": "Open the agent as Viewer: no enabled Save / Save As Version / Discard",
    "ok": false,
-   "at": "211231",
-   "shot": "evidence/j11-1.png",
-   "ms": 6237
+   "at": "133838",
+   "shot": "evidence/UJ-AGENT-011-1.png",
+   "ms": 6287
   },
   {
    "n": "2",
    "title": "Action bar: no Edit with AI, no Delete / Publish; fields read-only",
    "ok": false,
-   "at": "211237",
-   "shot": "evidence/j11-2.png",
-   "ms": 6244
+   "at": "133845",
+   "shot": "evidence/UJ-AGENT-011-2.png",
+   "ms": 6260
   },
   {
    "n": "3",
    "title": "Switch the version dropdown to the other version",
    "ok": true,
-   "at": "211243",
-   "shot": "evidence/j11-3.png",
-   "ms": 7116
+   "at": "133851",
+   "shot": "evidence/UJ-AGENT-011-3.png",
+   "ms": 7172
   },
   {
    "n": "4",
    "title": "Chat with the agent",
    "ok": true,
-   "at": "211250",
-   "shot": "evidence/j11-4.png",
-   "ms": 13276
+   "at": "133858",
+   "shot": "evidence/UJ-AGENT-011-4.png",
+   "ms": 10435
   },
   {
    "n": "5",
    "title": "Try to edit the agent (name field) and save with Ctrl+S; reload shows the original",
    "ok": false,
-   "at": "211303",
-   "shot": "evidence/j11-5.png",
-   "ms": 24227
+   "at": "133908",
+   "shot": "evidence/UJ-AGENT-011-5.png",
+   "ms": 37780
   }
  ],
  "checks": [
-  {
-   "step": "0",
-   "name": "project switched in storage",
-   "ok": true,
-   "info": true,
-   "observed": {
-    "from": "18",
-    "to": "21"
-   }
-  },
   {
    "step": "0",
    "name": "the project is the Viewer project (QA TEAM)",
@@ -93,8 +83,8 @@
   {
    "step": "1",
    "name": "Cancel/Discard is hidden or disabled",
-   "ok": false,
-   "observed": "count 1",
+   "ok": true,
+   "observed": "count 0",
    "defect": "D13"
   },
   {
@@ -128,23 +118,28 @@
    "step": "4",
    "name": "the agent answers the Viewer",
    "ok": true,
-   "observed": "Hello—ready to help make quality risks visible and manageable."
+   "observed": "Hello! I’m ready to help you build confidence in quality and delivery."
   },
   {
    "step": "5",
    "name": "UI feedback after Save",
    "ok": true,
    "info": true,
-   "observed": [
-    "Failed to save your changes."
-   ]
+   "observed": []
+  },
+  {
+   "step": "5",
+   "name": "restored teammate agent name",
+   "ok": true,
+   "info": true,
+   "observed": "QA SDLC Copilot"
   },
   {
    "step": "5",
    "name": "Save enabled after typing as Viewer",
    "ok": true,
    "info": true,
-   "observed": true
+   "observed": false
   },
   {
    "step": "5",
@@ -156,8 +151,8 @@
   {
    "step": "5",
    "name": "after reload the name is unchanged (server refused the save)",
-   "ok": true,
-   "observed": "name after reload: \"QA SDLC Copilot\""
+   "ok": false,
+   "observed": "name after reload: \"QA SDLC Copilot QA5X\""
   }
  ],
  "defects": {
@@ -170,7 +165,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-AGENT-011",
  "slug": "viewer-agent",
  "n": 11,
@@ -179,15 +174,17 @@
  "area": "agent",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-11",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@72116ac62, 2026-12-10)",
-  "report": "reports/agent/2026-12-11-AksanaBakovets-j11.md",
-  "kind": "round",
-  "at": "2026-12-10T21:45Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-011-viewer-agent.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-011-0-agent.png",
   "UJ-AGENT-011-0.png",
@@ -199,7 +196,7 @@
   "UJ-AGENT-011-4.png",
   "UJ-AGENT-011-5-after-edit.png",
   "UJ-AGENT-011-5.png",
-  "UJ-AGENT-011-KNOWN.webm"
+  "UJ-AGENT-011-FAIL.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-011-0-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-0-agent.png",
@@ -212,6 +209,26 @@
   "UJ-AGENT-011-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-4.png",
   "UJ-AGENT-011-5-after-edit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-5-after-edit.png",
   "UJ-AGENT-011-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-5.png",
-  "UJ-AGENT-011-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-KNOWN.webm"
- }
+  "UJ-AGENT-011-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-011-FAIL.webm"
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T16:45:00Z",
+   "run": "12211632",
+   "step": "5",
+   "key": "step 5 return-to-agent navigation",
+   "old": "await page.getByRole('main').getByText(ANAME, { exact: true }).first().click({ timeout: 20000 });",
+   "new": "await openApp(`agents/all/${AID}`, page.getByTestId('agent-name-input'));",
+   "why": "the server accepted the Viewer's save, so the list card read 'QA SDLC Copilot QA5X' and the exact-name click timed out before the restore ran (agent 53 left renamed, restored manually via UI); open by id instead"
+  },
+  {
+   "at": "2026-12-21T16:45:00Z",
+   "run": "12211632",
+   "step": "5",
+   "key": "step 5 restore block",
+   "old": "await b.fill(ANAME); await page.keyboard.press('Control+s'); await wait(2000);",
+   "new": "+ agent-save-button click + info('restored teammate agent name')",
+   "why": "Ctrl+S alone is not proven to save; the step's own edit needed the Save click, so the restore uses it too and logs the result"
+  }
+ ]
 }

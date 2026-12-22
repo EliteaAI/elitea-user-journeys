@@ -1,0 +1,191 @@
+{
+ "spec": "UJ-AGENT-020-publish-tree.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent shows the sub-agent and the sub-pipeline under Tools",
+   "cond": "(t || '').includes(child.name) && (t || '').includes(pipe.name)",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "the agent shows its 2 skills",
+   "cond": "attached === 2",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "the editor notes show NOTES-SHIP-20",
+   "cond": "notesVal.includes(NOTES)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "publish is refused (FAIL or an error)",
+   "cond": "v.status === 'FAIL' || !!v.err || !!v.blocked",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the message names GPT-6-Luna (old: \"Model \\'…\\' used by parent agent is project-specific\")",
+   "cond": "/gpt-6-luna/i.test(v.all.replace(/qa5-ship[\\w-]*/gi, ''))",
+   "defect": "D22"
+  },
+  {
+   "step": "1",
+   "name": "the message says the model is project-specific / not shared",
+   "cond": "/not shared|project-specific|private/i.test(v.all)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "publish is refused (FAIL or an error)",
+   "cond": "v.status === 'FAIL' || !!v.err || !!v.blocked",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the message names the sub-agent QA5-ship-child",
+   "cond": "v.all.includes(child.name)",
+   "defect": "D22"
+  },
+  {
+   "step": "2",
+   "name": "the agent stays unpublished (not in the catalog)",
+   "cond": "!(await catalogHas(main.name))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "validation status is PASS or WARN",
+   "cond": "/^(PASS|WARN)/.test(v.status)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no finding names the sub-pipeline qa5-ship-pipe",
+   "cond": "!v.report.includes(pipe.name)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no finding quotes the TODO line of the pipeline YAML",
+   "cond": "!/TODO/.test(v.report)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the report has at least one entry for the agent itself (old: findings exist for the parent or the sub-agent)",
+   "cond": "/Warnings\\s+\\S/.test(v.report) || /Recommendations\\s+\\S/.test(v.report)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the first tab still shows the Validation step with Publish",
+   "cond": "await finalPublish().isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Publish is refused with a reason (old: \"Agent was modified since validation\")",
+   "cond": "open && /modified|changed|again|re-?validat|no longer|stale|invalid/i.test(err || body.slice(-500))",
+   "defect": "D23"
+  },
+  {
+   "step": "4",
+   "name": "nothing was published: the catalog has no QA5-ship",
+   "cond": "!inCatalog",
+   "defect": "D23"
+  },
+  {
+   "step": "5",
+   "name": "validation passes again with skill C attached",
+   "cond": "/^(PASS|WARN)/.test(v.status)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the dialog closes after Publish",
+   "cond": "closed",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the catalog lists QA5-ship",
+   "cond": "found",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the catalog has no separate item for the skills (3801)",
+   "cond": "!/qa5-ship-[abc]-/.test(skillText)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the catalog agent answers with SKILL-SHIP-C (the skill attached while the first validation was open)",
+   "cond": "txt.includes(SK_C)",
+   "defect": "D26"
+  },
+  {
+   "step": "6",
+   "name": "the file carries the editor notes NOTES-SHIP-20 (3758)",
+   "cond": "t.includes(NOTES)",
+   "defect": "D24"
+  },
+  {
+   "step": "6",
+   "name": "no FAKE-SECRET-20 anywhere in the file (5008-8)",
+   "cond": "!t.includes(SECRET)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "Fork parameters show the editor notes NOTES-SHIP-20 (3761)",
+   "cond": "txt.includes(NOTES) || /editor notes/i.test(txt)",
+   "defect": "D25"
+  },
+  {
+   "step": "7",
+   "name": "the fork says a copy was created",
+   "cond": "/A copy was created/.test(notice || '')",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the fork has the editor notes NOTES-SHIP-20 (3762)",
+   "cond": "vals.includes(NOTES)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "no FAKE-SECRET-20 on the copied toolkit (5008-6)",
+   "cond": "!page_.includes(SECRET) && !inputs.includes(SECRET)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "validation passes for the agent without notes",
+   "cond": "/^(PASS|WARN)/.test(v.status)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the export downloads without an error",
+   "cond": "f.bytes > 0 && !/undefined|\\[object/i.test(f.text), `${f.name}, ${f.bytes} bytes`); await expect('the notes field is empty or null (3759)', !/NOTES-SHIP/.test(f.text) && !/notes:\\s*\\S*[A-Za-z0-9]{3,}/.test(noteLine.replace(/null|\"\"|''/g, '')), noteLine); await shot('9');",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the notes field is empty or null (3759)",
+   "cond": "!/NOTES-SHIP/.test(f.text) && !/notes:\\s*\\S*[A-Za-z0-9]{3,}/.test(noteLine.replace(/null|\"\"|''/g, ''))",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the catalog has neither QA5-ship nor QA5-ship-empty",
+   "cond": "await poll(async () => !(await catalogHas(main.name)) && !(await catalogHas(empty.name)), Boolean, 90000, 5000)",
+   "defect": null
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "spec": "UJ-AGENT-008-edit-with-ai-runtime.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "Instructions show PINEAPPLE and the Ref line",
+   "cond": "/PINEAPPLE/.test(txt) && txt.includes(REF)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Edit with AI button is shown",
+   "cond": "await aiBtn().isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a review form with proposed changes appears",
+   "cond": "ok",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the proposed Instructions use MANGO and keep the Ref line",
+   "cond": "/MANGO/.test(ins) && ins.includes(REF)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a new Description is proposed",
+   "cond": "desc.trim() && desc.trim() !== DESC",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the Description field holds the old text again",
+   "cond": "(await field('Description').inputValue()) === DESC",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the Instructions still propose MANGO",
+   "cond": "/MANGO/.test(await field('Instructions').inputValue())",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the dialog closes",
+   "cond": "!(await modal().isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Instructions still say PINEAPPLE",
+   "cond": "/PINEAPPLE/.test(txt) && !/MANGO/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the second draft is generated",
+   "cond": "ok",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Apply writes the proposed Instructions into the editor",
+   "cond": "/MANGO/.test(inEditor)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload the Instructions say MANGO and keep the Ref line",
+   "cond": "/MANGO/.test(after) && after.includes(REF)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the Description is unchanged",
+   "cond": "desc === DESC",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the test-chat reply starts with MANGO",
+   "cond": "startsWith(r?.text, 'MANGO')",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the chat reply starts with MANGO",
+   "cond": "startsWith(r?.text, 'MANGO')",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the pipeline output starts with MANGO",
+   "cond": "/MANGO/.test(r?.text || '') && !/PINEAPPLE/.test(r?.text || '')",
+   "defect": null
+  }
+ ]
+}

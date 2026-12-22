@@ -6,6 +6,7 @@ Journey: [UJ-ARTIFACT-013](../../journeys/artifact/UJ-ARTIFACT-013-agent-reads-m
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 13:57 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12211531` | KNOWN | PARTIAL | D9 | [report](../../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
 | 2026-12-21 11:06 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12210837` | KNOWN | PARTIAL | D7 | [report](../../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) |
 | 2026-12-16 15:14 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12161548` | KNOWN | PARTIAL | D7 | [report](../../reports/artifact/2026-12-16-1514-dzianisslava-rerun.md) |
 | 2026-12-11 14:42 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12111736` | KNOWN | PARTIAL | D7, D8 | [report](../../reports/artifact/2026-12-11-1442-dzianisslava-rerun.md) |
