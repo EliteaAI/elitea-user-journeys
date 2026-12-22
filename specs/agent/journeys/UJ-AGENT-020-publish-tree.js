@@ -28,7 +28,7 @@ cleanShots();   // frames go to the public journeys repo: no sidebar, name, proj
 
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 
-const FORK_PID = '23';
+const FORK_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)
 const ENV_LEFTOVERS = ['415', '428'];   // published copies left by the first two runs of this spec (killed run 12141918, run 12142000)
 const SECRET = 'FAKE-SECRET-20', NOTES = 'NOTES-SHIP-20';
 const SK_A = `SKILL-SHIP-A-${RUN}`, SK_B = `SKILL-SHIP-B-${RUN}`, SK_C = `SKILL-SHIP-C-${RUN}`;
@@ -76,7 +76,8 @@ const finalPublish = () => dlg().getByRole('button', { name: /^Publish$/ }).last
 async function catalogHas(name, kind = '') {
   await openApp(`marketplace?${kind ? `kind=${kind}&` : ''}query=${encodeURIComponent(name)}`, page.getByTestId('marketplace'));
   await wait(3000);
-  return (await page.getByTestId('marketplace').innerText()).includes(name);
+  // read the result cards only: the page text also holds the "Search: <name>" filter chip
+  return (await page.getByTestId('marketplace-card').allInnerTexts().catch(() => [])).some(t => t.includes(name));
 }
 // Pick a version of the open agent in the version selector by (part of) its name.
 async function selectVersion(rx) {
@@ -300,7 +301,7 @@ await step(7, 'Fork the published agent into a second project → Fork parameter
   await page.getByTestId('fork-target-project').click(); await wait(600);
   forkOpts = (await page.getByRole('option').allInnerTexts()).map(s => s.trim());
   info('project options', forkOpts);
-  const other = forkOpts.find(o => /Bugs/.test(o));
+  const other = forkOpts.find(o => /^QA TEAM$/i.test(o));
   if (!other) throw new Error(`no second project in the dialog: ${forkOpts.join(' | ')}`);
   await page.getByRole('option', { name: other, exact: true }).click(); await wait(400);
   await d.getByRole('button', { name: 'Fork', exact: true }).click();
@@ -357,7 +358,10 @@ await step(9, 'An agent without editor notes: publish, export → notes empty, n
 });
 
 await step(10, 'Cleanup: unpublish both agents, delete the fork', async () => {
-  const targets = [main.id, empty.id, ...(ENV_LEFTOVERS || [])];
+  const own = ((await api('GET', listUrl)).json?.rows || []).map(r => String(r.id));
+  const left = (ENV_LEFTOVERS || []).filter(id => own.includes(id));   // ids of demo project 18; skip those absent from PID
+  info('leftover ids present in this project', left);
+  const targets = [main.id, empty.id, ...left];
   for (const id of targets) {
     await openApp(`agents/all/${id}`, lifecycle());
     await page.getByTestId('version-selector-trigger').click().catch(() => {}); await wait(700);

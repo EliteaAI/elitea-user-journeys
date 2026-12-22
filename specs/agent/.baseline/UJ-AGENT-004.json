@@ -1,0 +1,137 @@
+{
+ "spec": "UJ-AGENT-004-publish-catalog-unpublish.js",
+ "checks": [
+  {
+   "step": "1",
+   "name": "the publish dialog opens on Preparation",
+   "cond": "/Preparation/.test(await stepName())",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "with nothing set the wizard stays on Preparation",
+   "cond": "/Preparation/.test(s1)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "it names each missing condition (name, category, terms)",
+   "cond": "errs.name + errs.category + errs.terms >= 2",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Continue is enabled once all three are set",
+   "cond": "await cont().isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the wizard is on Validation",
+   "cond": "/Validation/.test(await stepName())",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "validation FAILs with at least one critical issue",
+   "cond": "/FAIL/.test(txt) && crit.length > 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Publish is refused: the wizard stays on Validation and says why",
+   "cond": "/Validation/.test(await stepName()) && /cannot be published until validation passes/.test(after)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "nothing was published",
+   "cond": "!(d.json?.versions || []).some(v => v.status === 'published')",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "validation passes (no critical issues)",
+   "cond": "!/FAIL/.test(txt.split('Critical issues')[0]) && critical(txt) === ''",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Publish is enabled",
+   "cond": "await cont().isEnabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "publish succeeds — ENV CONFIG: the admin guardrail \"Block Agent Publishing\" is on (403, handler.go:1201); steps 6–9 skipped",
+   "cond": "false",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "publish succeeds (the dialog closes, no error)",
+   "cond": "!(await dlg().isVisible().catch(() => false)) && !err",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the listing card is shown in the Marketplace",
+   "cond": "shown",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply contains the marker",
+   "cond": "(r?.text || '').includes(REF)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the ⋮ menu offers Unpublish",
+   "cond": "await un.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the notice \"This version is no longer published.\" is shown",
+   "cond": "noticed",
+   "defect": "D8"
+  },
+  {
+   "step": "8",
+   "name": "the Marketplace search no longer finds it",
+   "cond": "gone",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "earlier messages are still visible",
+   "cond": "n >= 2 && body.includes(REF)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "the chat says the agent/version is no longer published",
+   "cond": "unpub || panel > 0 || /no longer/i.test(notice)",
+   "defect": "D9"
+  },
+  {
+   "step": "9",
+   "name": "the composer is disabled",
+   "cond": "disabled",
+   "defect": "D9"
+  },
+  {
+   "step": "10",
+   "name": "control: the description raises no critical finding",
+   "cond": "!/description/i.test(critical(txt))",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "control: Publish is enabled",
+   "cond": "await cont().isEnabled().catch(() => false)",
+   "defect": null
+  }
+ ]
+}

@@ -26,6 +26,8 @@ const menu = () => page.locator('.MuiMenu-paper, .MuiPopover-paper').last();
 const card = name => tools().getByTestId('agent-toolkit-card').filter({ hasText: name }).first();
 const instrEd = () => page.locator('.cm-content[aria-label="Instructions"]').first();
 const saveBtn = () => page.getByRole('button', { name: 'Save', exact: true }).first();
+// A saved agent opens Instructions in a read-only preview (run 12211431): switch to Edit mode like a user would.
+const editInstr = async () => { if (!(await instrEd().isVisible().catch(() => false))) { const b = page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }); await b.scrollIntoViewIfNeeded(); await b.click(); await instrEd().waitFor({ state: 'visible' }); } };
 
 async function openPicker(label, query) {
   await addBtn(label).click();
@@ -120,6 +122,7 @@ await step('2b', 'Click Pipeline → search the summarizer → pick it', async (
 });
 
 await step(3, 'In Instructions type / → both are listed', async () => {
+  await editInstr();
   const ed = instrEd();
   await ed.scrollIntoViewIfNeeded();
   await ed.click();
@@ -143,7 +146,7 @@ await step(4, 'Pick the planner, add the delegation line, Save → reload keeps 
     await hdr.locator('xpath=../..').getByText(planner.name, { exact: true }).first().click();
     await page.keyboard.type(' — for any planning request, call it. For summaries, call the summarizer.', { delay: 10 });
   } else {
-    await instrEd().click(); await page.keyboard.press('ControlOrMeta+End');
+    await editInstr(); await instrEd().click(); await page.keyboard.press('ControlOrMeta+End');
     await page.keyboard.type(`
 For any planning request, call ${planner.name}. For summaries, call ${summarizer.name}.`, { delay: 5 });
     info('mention typed by name (D1)', planner.name);
@@ -151,6 +154,7 @@ For any planning request, call ${planner.name}. For summaries, call ${summarizer
   await save();
   await openApp(`agents/all/${orch.id}`, tools());
   // The editor fills in after the version loads (run 12091732 read an empty editor).
+  await editInstr();
   const instr = await poll(() => instrEd().innerText().catch(() => ''), t => t.includes(planner.name), 20000, 500) || await instrEd().innerText();
   await expect('after reload the instructions keep the planner mention', instr.includes(planner.name), instr.slice(-300));
   await expect('after reload both tool cards remain', await card(planner.name).isVisible() && await card(summarizer.name).isVisible(), 'cards');
@@ -180,8 +184,15 @@ await step(6, 'Open the sub-agent transcript → only the delegated task, no cha
   const tc = page.getByTestId('agent-test-chat');
   const pill = tc.locator('[data-testid="chat-subagent-open-transcript-pill"], [data-testid="chat-subagent-open-transcript"]').last();
   if (await pill.count()) {
+    // The pill now sits inside the collapsed "Worked for" thoughts and the nested-agent accordion (run 12211443): open them like a user.
+    if (!(await pill.isVisible().catch(() => false))) { await tc.getByTestId('chat-answer-thought-accordion').last().getByRole('button').first().click(); await wait(1000); }
+    const nested = tc.locator('[data-testid^="chat-answer-nested-agent-accordion-summary-"]').last();
+    if (!(await pill.isVisible().catch(() => false)) && await nested.count()) { await nested.click(); await wait(1000); }
     await pill.click(); await wait(2500);
-    const view = page.locator('[role="dialog"], [data-testid*="transcript"]').last();
+    // The transcript is now a side pane (chat-transcript-viewer) with a collapsed Task brief (run 12211447): open the brief like a user.
+    const view = page.getByTestId('chat-transcript-viewer').last();
+    const brief = view.getByTestId('chat-transcript-task-brief-toggle').first();
+    if (await brief.count() && (await brief.getAttribute('aria-expanded')) !== 'true') { await brief.click(); await wait(1000); }
     const t = await view.innerText().catch(() => '');
     await shot('6-transcript', view);
     await expect('the transcript shows the delegated task', /plan|launch/i.test(t), t.slice(0, 400));

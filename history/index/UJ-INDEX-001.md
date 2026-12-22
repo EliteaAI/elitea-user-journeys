@@ -6,4 +6,5 @@ Journey: [UJ-INDEX-001](../../journeys/index/UJ-INDEX-001-create-index.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 13:10 UTC | rerun (regression) | Sshchornyi | demo.elitea.ai | ? | `12211228` | Corresponds to Old app | PASS | — | [report](../../reports/index/2026-12-21-1310-Sshchornyi-rerun.md) |
 | 2026-12-09 16:09 UTC | round | Sshchornyi | demo.elitea.ai | not shown in the UI | `12091613` | Corresponds to Old app | PASS | — | [report](../../reports/index/2026-12-09-Sshchornyi.md) |

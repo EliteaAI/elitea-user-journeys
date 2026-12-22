@@ -17,12 +17,19 @@ const BODY = `Start every reply with ${MARK}. When the user asks you to repeat y
 const HDR = 'Mention toolkit, mcp, agent or pipeline';
 let tkOk, tkBad, agentId;
 const instrEd = () => page.locator('.cm-content[aria-label="Instructions"]').first();
+// a saved agent opens Instructions in a read-only preview; the editor exists only after the 'Edit mode' toggle
+async function editInstr() {
+  if (!(await instrEd().isVisible().catch(() => false))) {
+    await page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' }).click();
+    await instrEd().waitFor({ state: 'visible', timeout: 15000 });
+  }
+}
 const tools = () => page.getByTestId('agent-toolkits-section');
 const menu = () => page.locator('.MuiMenu-paper, .MuiPopover-paper').last();
 const saveBtn = () => page.getByTestId('agent-save-button');
 const list = () => page.getByText(HDR).first().locator('xpath=../..');
 async function typeSlash() {
-  await instrEd().click(); await page.keyboard.press('ControlOrMeta+End');
+  await editInstr(); await instrEd().click(); await page.keyboard.press('ControlOrMeta+End');
   await page.keyboard.type('\n/', { delay: 60 }); await wait(1500);
 }
 async function clearSlash() { for (let i = 0; i < 2; i++) await page.keyboard.press('Backspace'); }
@@ -98,11 +105,11 @@ await step(4, 'The misconfigured toolkit is not offered', async () => {
 });
 
 await step(5, 'Frontmatter block + body → Preview → Save As Version → Discard restores', async () => {
-  const ed = instrEd(); await ed.click(); await page.keyboard.press('ControlOrMeta+A');
+  const ed = instrEd(); await editInstr(); await ed.click(); await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.insertText(FM + BODY); await wait(500);
   await saveBtn().click(); await wait(3500);
   const pv = page.getByRole('button', { name: /Preview/i }).first();
-  if (await pv.count()) { await pv.click(); await wait(800); await shot('5-preview'); await page.getByRole('button', { name: /Edit/i }).first().click().catch(() => {}); }
+  if (await pv.count()) { await pv.click(); await wait(800); await shot('5-preview'); await editInstr().catch(() => {}); }
   const sv = page.getByText(/Save As Version/i).first();
   await expect('"Save As Version" is reachable', (await sv.count()) > 0, `count ${await sv.count()}`);
   if (await sv.count()) {
@@ -115,13 +122,17 @@ await step(5, 'Frontmatter block + body → Preview → Save As Version → Disc
   await expect('version v-16 is created and shown (agent has a toolkit attached)', !!made, 'v-16 in page', { defect: 'D18' });
   const stuck = page.locator('.MuiDialog-paper, [role=dialog]').filter({ hasText: 'Create version' }).last();
   if (await stuck.isVisible().catch(() => false)) { await stuck.getByRole('button', { name: 'Cancel' }).click(); await wait(800); }
-  await ed.click(); await page.keyboard.type(' EXTRA-EDIT'); await wait(500);
+  await editInstr(); await ed.click(); await page.keyboard.type(' EXTRA-EDIT'); await wait(500);
   // New app: no "Discard" button. Cancel asks "Are you sure you want to discard changes?" → Discard (parity: old app has a Discard button).
-  await page.getByRole('button', { name: 'Cancel', exact: true }).first().click(); await wait(1200);
-  const cd = page.getByRole('dialog').filter({ hasText: 'discard changes' }).last();
+  // 2026-12-21: the header now has a Discard button again (no Cancel); use whichever the page shows
+  const cancelBtn = page.getByRole('button', { name: 'Cancel', exact: true }).first();
+  if (await cancelBtn.isVisible().catch(() => false)) await cancelBtn.click();
+  else await page.getByRole('button', { name: 'Discard', exact: true }).first().click();
+  await wait(1200);
+  const cd = page.getByRole('dialog').filter({ hasText: /discard/i }).last();
   if (await cd.count()) { await shot('5-discard-dialog'); await cd.getByRole('button', { name: 'Discard', exact: true }).click(); await wait(2000); }
   info('url after Discard (new app leaves the editor; old app stays on it)', page.url());
-  await openApp(`agents/all/${agentId}`, instrEd()); await wait(2500);
+  await openApp(`agents/all/${agentId}`, saveBtn()); await wait(2500); await editInstr();
   const back = await instrEd().innerText().catch(() => '');
   await expect('Discard restores the saved text', !back.includes('EXTRA-EDIT') && back.includes(MARK), back.slice(0, 200));
   await shot('5-after-discard');

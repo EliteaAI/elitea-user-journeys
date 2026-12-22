@@ -22,7 +22,7 @@ cleanShots();   // frames go to the public journeys repo: no sidebar, name, proj
 
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 
-const SECOND_PID = '23';   // team project, user is admin (plan said 25: no access there on demo; user decision 2026-12-14)
+const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)
 const VIEWER_PID = '21';  // same user is Viewer
 const Q = 'What is the code phrase of project PC-21? Quote it exactly, or say UNKNOWN.';
 const MARK = `PC21-Mixed-${RUN}`;
@@ -272,7 +272,10 @@ await step(9, 'Add "Return all text in lowercase" → run the pipeline → conte
   await setText('QA project PC-21; the code phrase is cobalt otter. Return all text in lowercase.');
   await save();
   const run = async (n) => {
-    await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-message-input').first(), 90000);
+    // the pipeline editor no longer shows a chat composer: 'Chat' (chat-with-pipeline-button) opens the run chat
+    await openApp(`pipelines/all/${pipe.id}`, page.getByTestId('chat-with-pipeline-button'), 90000);
+    await page.getByTestId('chat-with-pipeline-button').click();
+    await composer().waitFor({ timeout: 30000 });
     await send('Say hello to PC-21.');
     const r = await waitReply(/Ref:|failed|error|unavailable/i, 180000).catch(() => null) || await lastReply();
     await shot(`9-run${n}`, await lastMessage());

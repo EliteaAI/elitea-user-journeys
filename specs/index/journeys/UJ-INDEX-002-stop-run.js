@@ -52,14 +52,15 @@ await step(1, 'Start index', async () => {
 await step(2, 'Click Stop', async () => {
   const stop = page.getByRole('button', { name: /stop/i }).first();
   await stop.click();
-  // new app asks "Are you sure to stop the indexing process?" (Cancel / Discard)
+  // new app asks "Are you sure to stop the indexing process?" (Cancel / Stop)
   const dlg = page.getByRole('dialog', { name: 'Warning' });
   await expect('stop confirmation shown', await dlg.getByText(/sure to stop the indexing/i).isVisible({ timeout: 10000 }).catch(() => false), 'dialog');
   await shot('2-dialog');
   const labels = await dlg.getByRole('button').allInnerTexts();
   // D2: both footer buttons are negative ("Cancel" / "Discard"); no button says Stop / Yes / Confirm
   await expect('dialog has an affirmative button (Stop/Yes/Confirm)', labels.some(l => /^\s*(stop|yes|confirm|ok)\s*$/i.test(l)), `buttons: ${labels.join(' | ')}`, { defect: 'D2' });
-  await dlg.getByRole('button', { name: 'Discard' }).click();
+  // 2026-12-21: the footer buttons are now "Cancel" / "Stop" (D2 fixed); the confirm button used to be "Discard"
+  await dlg.getByRole('button', { name: 'Stop', exact: true }).click();
   // D1: run keeps spinning. Look for a real status, not the disabled form "Cancel" button
   const main = page.locator('main');
   const stopped = await poll(async () => /\bStopped\b|\bCancell?ed\b/.test(await main.innerText()) && !/In Progress/.test(await main.innerText()), x => x, 60000).catch(() => false);

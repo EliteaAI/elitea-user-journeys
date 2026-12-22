@@ -1,6 +1,6 @@
 {
  "spec": "specs/index/journeys/UJ-INDEX-007-chunking-config.js",
- "run": "12161520",
+ "run": "12211241",
  "base": "https://demo.elitea.ai",
  "project": "17",
  "ok": true,
@@ -9,57 +9,57 @@
    "n": "0",
    "title": "Seed the bucket with docx, md, xlsx and a toolkit",
    "ok": true,
-   "at": "132033",
-   "shot": "evidence/j7-0.png",
-   "ms": 5818
+   "at": "104120",
+   "shot": "evidence/UJ-INDEX-007-0.png",
+   "ms": 5891
   },
   {
    "n": "1",
    "title": "Add index → Chunking Config shows the defaults",
    "ok": true,
-   "at": "132039",
-   "shot": "evidence/j7-1.png",
-   "ms": 8201
+   "at": "104126",
+   "shot": "evidence/UJ-INDEX-007-1.png",
+   "ms": 8331
   },
   {
    "n": "2",
    "title": "Replace the config with per-type limits; name the index; Index",
    "ok": true,
-   "at": "132047",
-   "shot": "evidence/j7-2.png",
-   "ms": 12237
+   "at": "104134",
+   "shot": "evidence/UJ-INDEX-007-2.png",
+   "ms": 12279
   },
   {
    "n": "3",
    "title": "Wait for completion: 3 files indexed",
    "ok": true,
-   "at": "132059",
-   "shot": "evidence/j7-3.png",
-   "ms": 36531
+   "at": "104146",
+   "shot": "evidence/UJ-INDEX-007-3.png",
+   "ms": 35087
   },
   {
    "n": "4",
    "title": "Configuration tab shows the entered config",
    "ok": true,
-   "at": "132136",
-   "shot": "evidence/j7-4.png",
-   "ms": 6815
+   "at": "104221",
+   "shot": "evidence/UJ-INDEX-007-4.png",
+   "ms": 6869
   },
   {
    "n": "5",
    "title": "Search the marker words (Cut Off 0, Search Top 100)",
    "ok": true,
-   "at": "132142",
-   "shot": "evidence/j7-5.png",
-   "ms": 107363
+   "at": "104228",
+   "shot": "evidence/UJ-INDEX-007-5.png",
+   "ms": 107387
   },
   {
    "n": "6",
    "title": "Measure chunks per type: docx < md < xlsx",
    "ok": true,
-   "at": "132330",
-   "shot": "evidence/j7-6.png",
-   "ms": 100347
+   "at": "104416",
+   "shot": "evidence/UJ-INDEX-007-6.png",
+   "ms": 96430
   }
  ],
  "checks": [
@@ -115,13 +115,13 @@
    "name": "page",
    "ok": true,
    "info": true,
-   "observed": "Toolkits & Indexes QA5-chunk-tk-12161520 Configuration Indexes Save Cancel INDEXES qa5-chunk-12161520 16.12.2026 0 / 3 qa5-chunk-12161520 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 [] "
+   "observed": "Toolkits & Indexes QA5-chunk-tk-12211241 Configuration Indexes Save Discard INDEXES qa5-chunk-12211241 21.12.2026 0 / 3 qa5-chunk-12211241 Schedule Reindex Delete Run Configuration History Tool Search Index Cut Off (0 - 1) 0.1 Extended Search 1 [] Filter 1 {} Full Text Search 1 {} Output Fields 1 []"
   },
   {
    "step": "3",
    "name": "no Failed state",
    "ok": true,
-   "observed": "Toolkits & Indexes QA5-chunk-tk-12161520 Configuration Indexes Save Cancel INDEXES qa5-chunk-12161520 16.12.2026 0 / 3 qa5-chunk-12161520 Schedule Reindex Delete Run Configuration History Tool Search "
+   "observed": "Toolkits & Indexes QA5-chunk-tk-12211241 Configuration Indexes Save Discard INDEXES qa5-chunk-12211241 21.12.2026 0 / 3 qa5-chunk-12211241 Schedule Reindex Delete Run Configuration History Tool Search"
   },
   {
    "step": "3",
@@ -154,13 +154,13 @@
    "name": "chat",
    "ok": true,
    "info": true,
-   "observed": "t\": \"qa5-chunk-12161520\", \"chunk_id\": 64, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-chunk.docx\", \"source\": \"qa5-chunk.docx\", \"title\": \"qa5-chunk.docx\" }, \"page_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 1 minute ago"
+   "observed": "\": \"qa5-chunk-12211241\", \"chunk_id\": 64, \"chunk_type\": \"document\", \"headers\": \"\", \"method_name\": \"text\", \"object_key\": \"qa5-chunk.docx\", \"source\": \"qa5-chunk.docx\", \"title\": \"qa5-chunk.docx\" }, \"page_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 2 minutes ago"
   },
   {
    "step": "5",
    "name": "docx marker found, from qa5-chunk.docx",
    "ok": true,
-   "observed": "_content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 1 minute ago",
+   "observed": "content\": \" docxword23x36 docxword23x37 docxword23x38 docxword23x39 docxword23x40\\n\\nDOCX paragraph 24: docxword24x01 docxword24x02 docxword24x03 docxword24x04 docxword24x05 docxword24x06 docxword24x07 docxword24x08 docxword24x09 docxword24x10 docxword\", \"score\": 0.6970275640487671 } ] 2 minutes ago",
    "defect": "D7"
   },
   {
@@ -269,9 +269,9 @@
   "D7": "not reproduced"
  },
  "fixtures": {
-  "QA5-chunk-tk-12161520": {
+  "QA5-chunk-tk-12211241": {
    "kind": "toolkit",
-   "id": "53",
+   "id": "69",
    "versions": []
   }
  },
@@ -289,15 +289,16 @@
  "area": "index",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-09",
-  "qa": "Sshchornyi",
-  "build": "not shown in the UI",
-  "report": "reports/index/2026-12-09-Sshchornyi.md",
-  "kind": "round",
-  "at": "2026-12-16T13:27Z"
- },
  "journey_doc": "journeys/index/UJ-INDEX-007-chunking-config.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "Sshchornyi",
+  "build": "?",
+  "report": "reports/index/2026-12-21-1310-Sshchornyi-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T13:10Z",
+  "reason": "regression"
+ },
  "assets": [
   "UJ-INDEX-007-0.png",
   "UJ-INDEX-007-1.png",

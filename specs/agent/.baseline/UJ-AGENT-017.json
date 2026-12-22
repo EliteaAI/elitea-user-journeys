@@ -1,0 +1,161 @@
+{
+ "spec": "UJ-AGENT-017-edit-agent-with-history.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the test chat holds the 3 seeded exchanges",
+   "cond": "n >= 6",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the option ${MODEL} carries the Shared (globe) icon",
+   "cond": "(await opt.locator(GLOBE).count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the toolbar shows the picked model at once",
+   "cond": "(await modelName().innerText()).includes(MODEL)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "after reload the model is still ${MODEL}",
+   "cond": "label.includes(MODEL)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "after reload the Shared indicator (globe icon) is still shown",
+   "cond": "await isShared()",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Save raises no error / LLM-override toast",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the Save button is disabled again (nothing unsaved)",
+   "cond": "await saveBtn().isDisabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the test chat (with history) answers with HIST2",
+   "cond": "r.text.includes(`HIST2-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save As Version raises no error / LLM-override toast",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the version selector shows v2",
+   "cond": "(await vname()) === 'v2'",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "v2 keeps the model ${MODEL}",
+   "cond": "(await modelName().innerText()).includes(MODEL)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "switching to base raises no error",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the selector shows base",
+   "cond": "(await vname()) === baseName",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "base answers with HIST2",
+   "cond": "r.text.includes(`HIST2-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "switching to v2 raises no error",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the version list marks v2 as selected (check mark)",
+   "cond": "/^v2\\b/.test(selText)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "v2 answers with HISTV2",
+   "cond": "r.text.includes(`HISTV2-${RUN}`)",
+   "defect": "D18"
+  },
+  {
+   "step": "5",
+   "name": "the version menu offers \"Set as default\"",
+   "cond": "await item.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the \"Set as default?\" dialog names v2",
+   "cond": "/\\bv2\\b/.test(named)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Set as default raises no error",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after reload the Default marker is on v2",
+   "cond": "/^v2\\b/.test(defText)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "only one version carries the Default marker",
+   "cond": "(await def.count()) === 1",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the Model settings modal opens with Cancel and Apply",
+   "cond": "/Cancel/.test(txt) && /Apply/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Apply closes the modal",
+   "cond": "!(await modal.isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "Apply / Save raise no error",
+   "cond": "errs.length === 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "after reload v2 still runs on ${MODEL}",
+   "cond": "label.includes(MODEL)",
+   "defect": null
+  }
+ ]
+}

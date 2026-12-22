@@ -6,4 +6,5 @@ Journey: [UJ-AGENT-020](../../journeys/agent/UJ-AGENT-020-publish-tree.md) · la
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 18:36 UTC | rerun (heal) | aliaksandr-valadzko | demo.elitea.ai | ? | `12211834` | FAIL | PARTIAL | D26 | [report](../../reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md) |
 | 2026-12-15 13:42 UTC | round | AksanaBakovets | demo.elitea.ai | Version 7.10.0 · Server 7.10 (J19), otherwise not exposed | `12151500` | KNOWN | PARTIAL | D22, D23, D24, D25, D26 | [report](../../reports/agent/2026-12-09-AksanaBakovets.md) |
