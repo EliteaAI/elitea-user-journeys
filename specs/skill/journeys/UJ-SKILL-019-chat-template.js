@@ -16,6 +16,7 @@ var L = {
   newChatInput: () => page.getByTestId('chat-message-input'),
   anyTemplateText: () => page.getByText(/chat template/i),
 };
+if (typeof loc !== 'function') { var loc = (key, ...args) => L[key](...args); }
 
 await step(1, 'Open Settings > General and look for Chat templates', async () => {
   await openApp('settings/project-general', loc('generalMark'));
