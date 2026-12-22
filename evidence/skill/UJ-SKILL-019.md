@@ -1,10 +1,10 @@
 # UJ-SKILL-019 — Start chats from a template with a skill: latest run
 
-**KNOWN** · run `12211218` · published 2026-12-21 09:00 UTC · maryna-apanasik · round · demo.elitea.ai · journey verdict **KNOWN (D1)** · old app **WORKS** · priority 3
+**KNOWN** · run `12221455` · published 2026-12-22 11:00 UTC · maryna-apanasik · rerun · demo.elitea.ai · journey verdict **KNOWN (D1)** · old app **WORKS** · priority 3
 
-Journey: [UJ-SKILL-019](../../journeys/skill/UJ-SKILL-019-chat-template.md) · spec: [UJ-SKILL-019-chat-template.js](../../specs/skill/journeys/UJ-SKILL-019-chat-template.js) · report: [2026-12-21-maryna-apanasik-UJ-SKILL-019.md](../../reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-019.md) · [history](../../history/skill/UJ-SKILL-019.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-019](../../journeys/skill/UJ-SKILL-019-chat-template.md) · spec: [UJ-SKILL-019-chat-template.js](../../specs/skill/journeys/UJ-SKILL-019-chat-template.js) · report: [2026-12-22-1100-maryna-apanasik-rerun.md](../../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) · [history](../../history/skill/UJ-SKILL-019.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
-🎬 **Video of the whole run:** [UJ-SKILL-019-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** [UJ-SKILL-019-1.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1.webm) (download; GitHub doesn't play release videos inline)
 
 Known defects: **D1** reproduced
 
@@ -15,6 +15,7 @@ Known defects: **D1** reproduced
 - ✘ a "+ Template" button is offered `[D1]` → "no such button"
 
 ![UJ-SKILL-019-1.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1.png)
+![UJ-SKILL-019-1-general.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-1-general.png)
 
 ## Step 2 ✘ Open a new chat and look for a template-applied participant
 
@@ -22,6 +23,7 @@ Known defects: **D1** reproduced
 - ✘ the new chat mentions or applies a chat template `[D1]` → "no template text on the page"
 
 ![UJ-SKILL-019-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-2.png)
+![UJ-SKILL-019-2-new-chat.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-019-2-new-chat.png)
 
 ## Step 3 ✘ Ask the API for the project chat templates
 

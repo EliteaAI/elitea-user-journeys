@@ -6,4 +6,5 @@ Journey: [UJ-SKILL-017](../../journeys/skill/UJ-SKILL-017-skill-from-intent.md) 
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 11:00 UTC | rerun (retest) | maryna-apanasik | demo.elitea.ai | ? | `12221440` | FAIL | FAIL | D1, D2 | [report](../../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) |
 | 2026-12-21 09:43 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai, web bundle `index-c-7UEJYb.js` (redeployed on 2026-12-16) | `12162013` | KNOWN | FAIL | D1, D2 | [report](../../reports/skill/2026-12-16-maryna-apanasik-UJ-SKILL-017.md) |

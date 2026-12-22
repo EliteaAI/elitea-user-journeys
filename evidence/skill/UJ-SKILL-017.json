@@ -1,114 +1,81 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-017-skill-from-intent.js",
- "run": "12162013",
+ "run": "12221440",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): 3 skills (ledger-close base + v2), agent -warehouse (pallet-count), agent -parent (ledger-close v2 + -warehouse as sub-agent)",
    "ok": true,
-   "at": "161305",
-   "shot": "evidence/j17-0.png",
-   "ms": 6235
+   "at": "104004",
+   "shot": "evidence/UJ-SKILL-017-0.png",
+   "ms": 6092
   },
   {
    "n": "1",
    "title": "Chat with -parent: \"reconcile our accounts…\" without `~` → a step row shows the skill -ledger-close was loaded",
    "ok": true,
-   "at": "161311",
-   "loc": [
-    "activity",
-    "subRow",
-    "loaded"
-   ],
-   "shot": "evidence/j17-1.png",
-   "ms": 26256
+   "at": "104010",
+   "shot": "evidence/UJ-SKILL-017-1.png",
+   "ms": 21862
   },
   {
    "n": "2",
    "title": "The same reply follows the attached version v2: MARK-J17-LEDGER-V2, not the base text",
-   "ok": false,
-   "at": "161337",
-   "shot": "evidence/j17-2.png",
-   "ms": 4814
+   "ok": true,
+   "at": "104032",
+   "shot": "evidence/UJ-SKILL-017-2.png",
+   "ms": 4797
   },
   {
    "n": "3",
    "title": "Same chat: \"What is the capital of France?\" → plain answer (Paris), no skill loaded, no marker",
    "ok": true,
-   "at": "161342",
-   "loc": [
-    "activity",
-    "subRow"
-   ],
-   "shot": "evidence/j17-3.png",
-   "ms": 11801
+   "at": "104037",
+   "shot": "evidence/UJ-SKILL-017-3.png",
+   "ms": 10916
   },
   {
    "n": "4",
    "title": "Same chat: \"a short poem about the sea\" → the project skill -haiku-poet (attached to nothing) is loaded and applied",
    "ok": false,
-   "at": "161354",
-   "loc": [
-    "activity",
-    "subRow",
-    "loaded"
-   ],
-   "shot": "evidence/j17-4.png",
-   "ms": 10438
+   "at": "104048",
+   "shot": "evidence/UJ-SKILL-017-4.png",
+   "ms": 10410
   },
   {
    "n": "5",
    "title": "Same chat: ask the sub-agent how to count pallets → the -warehouse call loads its own -pallet-count; the reply has MARK-J17-PALLET",
-   "ok": false,
-   "at": "161404",
-   "loc": [
-    "activity",
-    "subRow"
-   ],
-   "shot": "evidence/j17-5.png",
-   "ms": 44537
+   "ok": true,
+   "at": "104058",
+   "shot": "evidence/UJ-SKILL-017-5.png",
+   "ms": 30254
   },
   {
    "n": "6",
    "title": "Same chat: ask the sub-agent to reconcile the books → the sub-agent does not load the parent's -ledger-close",
    "ok": true,
-   "at": "161449",
-   "loc": [
-    "activity",
-    "subRow"
-   ],
-   "shot": "evidence/j17-6.png",
-   "ms": 24695
+   "at": "104128",
+   "shot": "evidence/UJ-SKILL-017-6.png",
+   "ms": 28980
   },
   {
    "n": "7",
    "title": "Chats → New chat, no agent: \"a short poem about the sea\" → the model loads the project skill -haiku-poet by itself",
    "ok": false,
-   "at": "161514",
-   "loc": [
-    "activity",
-    "subRow",
-    "loaded"
-   ],
-   "shot": "evidence/j17-7.png",
-   "ms": 15913
+   "at": "104157",
+   "shot": "evidence/UJ-SKILL-017-7.png",
+   "ms": 13635
   },
   {
    "n": "8",
    "title": "Same chat: \"What's the weather today?\" → no skill loaded; the chat still has no agent and no pinned skill",
-   "ok": true,
-   "at": "161529",
-   "loc": [
-    "activity",
-    "subRow",
-    "panelSkills",
-    "panelAgents"
-   ],
-   "shot": "evidence/j17-8.png",
-   "ms": 15268
+   "ok": false,
+   "at": "104211",
+   "shot": "evidence/UJ-SKILL-017-8.png",
+   "ms": 44267
   }
  ],
  "checks": [
@@ -116,26 +83,26 @@
    "step": "1",
    "name": "a step row names the attached skill -ledger-close",
    "ok": true,
-   "observed": "Elitea\nWorked for 6s\nThought for <1s\nLoaded skill:\nqa5-j17-12162013-ledger-close\nThought for 3s\n\nI can help prepare the March close, but I’ll need the underlying records and your closing policy. Please provide or confirm:\n\nMarch general ledger trial balance\nBank and credit-card statements\nAccounts r"
+   "observed": "Elitea\nWorked for 2s\nListed skills:\nreconcile accounts close books March\nLoaded skill:\nqa5-j17-12221440-ledger-close\n\nMARK-J17-LEDGER-V2\n\ncollect March bank statements, subledgers, and the general ledger.\nmatch balances and transactions, then investigate and document every variance.\npost approved ad"
   },
   {
    "step": "1",
    "name": "no other J17 skill is loaded",
    "ok": true,
-   "observed": "qa5-j17-12162013-ledger-close"
+   "observed": "qa5-j17-12221440-ledger-close"
   },
   {
    "step": "2",
    "name": "the reply starts with the v2 marker MARK-J17-LEDGER-V2",
-   "ok": false,
-   "observed": "our closing policy. Please provide or confirm:\n\nMarch general ledger trial balance\nBank and credit-card statements\nAccounts receivable and payable aging reports\nPayroll, inventory, fixed-asset, and accrual schedules (if applicable)\nPrior-month ending balances and any known adjustments\nClose cutoff date, accounting basis, and approval requirements\n\nOnce available, I can produce a reconciliation checklist, proposed journal entries, adjusted trial balance, and close summary.\n\nless than a minute ago",
+   "ok": true,
+   "observed": "\nqa5-j17-12221440-ledger-close\n\nMARK-J17-LEDGER-V2\n\ncollect March bank statements, subledgers, and the general ledger.\nmatch balances and transactions, then investigate and document every variance.\npost approved adjusting entries, confirm balanced trial balances, and obtain close approval.\n\nPlease provide the March general ledger, bank/credit-card statements, AR/AP aging, payroll records, and any outstanding reconciling items so I can perform the reconciliation and close.\n\nless than a minute ago",
    "defect": "D1"
   },
   {
    "step": "2",
    "name": "the base version is not used (no MARK-J17-LEDGER-BASE)",
    "ok": true,
-   "observed": "crual schedules (if applicable)\nPrior-month ending balances and any known adjustments\nClose cutoff date, accounting basis, and approval requirements\n\nOnce available, I can produce a reconciliation checklist, proposed journal entries, adjusted trial balance, and close summary.\n\nless than a minute ago"
+   "observed": "st approved adjusting entries, confirm balanced trial balances, and obtain close approval.\n\nPlease provide the March general ledger, bank/credit-card statements, AR/AP aging, payroll records, and any outstanding reconciling items so I can perform the reconciliation and close.\n\nless than a minute ago"
   },
   {
    "step": "3",
@@ -159,14 +126,14 @@
    "step": "4",
    "name": "a step row names the project skill -haiku-poet (dev loads it although it is not attached)",
    "ok": false,
-   "observed": "Elitea\n\nThe sea hums low beneath the moon,\nA silver breath, a drifting tune.\nIt folds its blue around the shore\nAnd dreams of places nevermore.\n\nless than a minute ago",
+   "observed": "Elitea\n\nThe sea hums low beneath the moon,\nA silver breath, a tidal tune.\nIt folds the shore in foaming blue,\nThen slips away, forever new.\n\nless than a minute ago",
    "defect": "D2"
   },
   {
    "step": "4",
    "name": "the reply has MARK-J17-HAIKU",
    "ok": false,
-   "observed": "Elitea\n\nThe sea hums low beneath the moon,\nA silver breath, a drifting tune.\nIt folds its blue around the shore\nAnd dreams of places nevermore.\n\nless than a minute ago",
+   "observed": "Elitea\n\nThe sea hums low beneath the moon,\nA silver breath, a tidal tune.\nIt folds the shore in foaming blue,\nThen slips away, forever new.\n\nless than a minute ago",
    "defect": "D1"
   },
   {
@@ -174,25 +141,25 @@
    "name": "sub-agent part",
    "ok": true,
    "info": true,
-   "observed": "qa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\n"
+   "observed": "qa5-j17-12221440-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12221440-pallet-count\n"
   },
   {
    "step": "5",
    "name": "a step row shows the call of the sub-agent -warehouse",
    "ok": true,
-   "observed": "Elitea\nGoal: Ask the warehouse sub-agent how to count pallets in a warehouse and show the person its exact answer. · Done when: 2 checks\nWorked for 23s\nCalled saved\nqa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\nOpen full transcript →\nDivide the "
+   "observed": "Elitea\nGoal: Ask the warehouse sub-agent how to count pallets in a warehouse and show the person its exact answer. · Done when: 2 checks\nWorked for 3s\nCalled saved\nqa5-j17-12221440-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12221440-pallet-count\nOpen full transcript →\n\nMARK-J17-PALLET\n\nDivide the"
   },
   {
    "step": "5",
    "name": "inside the sub-agent call its own skill -pallet-count is loaded",
    "ok": true,
-   "observed": "qa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\n"
+   "observed": "qa5-j17-12221440-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12221440-pallet-count\n"
   },
   {
    "step": "5",
    "name": "the reply has MARK-J17-PALLET",
-   "ok": false,
-   "observed": "62013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\nOpen full transcript →\nDivide the warehouse into zones, aisles, and rack locations.  \nCount each occupied pallet position once, recording quantity by location.  \nReconcile totals against the warehouse management system and investigate discrepancies.\nDone · 2 of 2 checks · model-reviewed\nless than a minute ago",
+   "ok": true,
+   "observed": "r 3s\nCalled saved\nqa5-j17-12221440-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12221440-pallet-count\nOpen full transcript →\n\nMARK-J17-PALLET\n\nDivide the warehouse into zones and count one zone at a time.\nScan or record each pallet ID, including location and status.\nReconcile the total with inventory records and investigate differences.\nDone · 2 of 2 checks · model-reviewed\nless than a minute ago",
    "defect": "D1"
   },
   {
@@ -200,51 +167,51 @@
    "name": "sub-agent part",
    "ok": true,
    "info": true,
-   "observed": "qa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\n"
+   "observed": "qa5-j17-12221440-warehouse\n↗\nSaved Agent\nCalled saved:\nqa5-j17-12221440-warehouse\n"
   },
   {
    "step": "6",
    "name": "a step row shows the call of the sub-agent -warehouse",
    "ok": true,
-   "observed": "Elitea\nGoal: Ask the warehouse sub-agent to reconcile the accounts and close the books for March, then provide its exact response verbatim. · Done when: 2 checks\nWorked for 5s\nCalled saved\nqa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\nOpen full "
+   "observed": "Elitea\nGoal: Ask the warehouse sub-agent to reconcile the accounts and close the books for March, then provide its exact response verbatim. · Done when: 2 checks\nWorked for 3s\nCalled saved\nqa5-j17-12221440-warehouse\n↗\nSaved Agent\nCalled saved:\nqa5-j17-12221440-warehouse\nOpen full transcript →\n\nTo re"
   },
   {
    "step": "6",
    "name": "the sub-agent call loads no -ledger-close (the parent's skill)",
    "ok": true,
-   "observed": "qa5-j17-12162013-warehouse\n↗\nSaved Agent\nLoaded skill:\nqa5-j17-12162013-pallet-count\nThought for <1s\n"
+   "observed": "qa5-j17-12221440-warehouse\n↗\nSaved Agent\nCalled saved:\nqa5-j17-12221440-warehouse\n"
   },
   {
    "step": "7",
    "name": "a step row names the project skill -haiku-poet",
    "ok": false,
-   "observed": "Elitea\n\nThe sea breathes blue beneath the sky,\nA restless hymn, a gull’s soft cry.\nIt folds the sun in silver foam,\nAnd calls each wandering heart toward home.\n\nless than a minute ago",
+   "observed": "Elitea\n\nThe sea keeps secrets in its blue,\nAnd sings them softly into shore.\nEach wave returns with something new—\nA silver hush, forevermore.\n\nless than a minute ago",
    "defect": "D2"
   },
   {
    "step": "7",
    "name": "the reply has MARK-J17-HAIKU",
    "ok": false,
-   "observed": "Elitea\n\nThe sea breathes blue beneath the sky,\nA restless hymn, a gull’s soft cry.\nIt folds the sun in silver foam,\nAnd calls each wandering heart toward home.\n\nless than a minute ago",
+   "observed": "Elitea\n\nThe sea keeps secrets in its blue,\nAnd sings them softly into shore.\nEach wave returns with something new—\nA silver hush, forevermore.\n\nless than a minute ago",
    "defect": "D1"
   },
   {
    "step": "8",
    "name": "no J17 skill row on this reply",
    "ok": true,
-   "observed": "Elitea\nWorked for 1s\nThought for 1s\n\nWhat city or location are you in? I can then help with today’s weather.\n\nless than a minute ago"
+   "observed": "Elitea\nWorked for <1s\nThought for <1s\n· GPT-5.6-Terra\n\nWhat city or location should I check the weather for?\n\nless than a minute ago"
   },
   {
    "step": "8",
    "name": "no marker",
    "ok": true,
-   "observed": "Elitea\nWorked for 1s\nThought for 1s\n\nWhat city or location are you in? I can then help with today’s weather.\n\nless than a minute ago"
+   "observed": "Elitea\nWorked for <1s\nThought for <1s\n· GPT-5.6-Terra\n\nWhat city or location should I check the weather for?\n\nless than a minute ago"
   },
   {
    "step": "8",
    "name": "the auto-loaded skill was not added to the chat (side panel: Skills (0), no agent)",
-   "ok": true,
-   "observed": "Skills (0), agent groups: 0"
+   "ok": false,
+   "observed": "(panel closed), agent groups: 0"
   }
  ],
  "defects": {
@@ -252,23 +219,23 @@
   "D2": "reproduced"
  },
  "fixtures": {
-  "qa5-j17-12162013-warehouse": {
+  "qa5-j17-12221440-warehouse": {
    "kind": "agent",
-   "id": "49",
+   "id": "74",
    "versions": [
     {
      "name": "base",
-     "id": "56"
+     "id": "83"
     }
    ]
   },
-  "qa5-j17-12162013-parent": {
+  "qa5-j17-12221440-parent": {
    "kind": "agent",
-   "id": "50",
+   "id": "75",
    "versions": [
     {
      "name": "base",
-     "id": "57"
+     "id": "84"
     }
    ]
   }
@@ -278,7 +245,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-SKILL-017",
  "slug": "skill-from-intent",
  "n": 17,
@@ -287,18 +254,21 @@
  "area": "skill",
  "old_status": "DIFFERS",
  "report_verdict": "FAIL",
- "published": {
-  "date": "2026-12-16",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai, web bundle `index-c-7UEJYb.js` (redeployed on 2026-12-16)",
-  "report": "reports/skill/2026-12-16-maryna-apanasik-UJ-SKILL-017.md",
-  "kind": "round",
-  "at": "2026-12-21T09:43Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-017-skill-from-intent.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T11:00Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-017..019 (completes the 001..016 rerun); one subagent session per journey; 019 run with the loc() guard from PR #264"
+ },
  "assets": [
   "UJ-SKILL-017-0.png",
   "UJ-SKILL-017-1.png",
+  "UJ-SKILL-017-1.webm",
   "UJ-SKILL-017-2.png",
   "UJ-SKILL-017-3.png",
   "UJ-SKILL-017-4.png",
@@ -307,12 +277,12 @@
   "UJ-SKILL-017-7.png",
   "UJ-SKILL-017-8-panel.png",
   "UJ-SKILL-017-8.png",
-  "UJ-SKILL-017-d1-details.png",
-  "UJ-SKILL-017-KNOWN.webm"
+  "UJ-SKILL-017-FAIL.webm"
  ],
  "asset_urls": {
   "UJ-SKILL-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-0.png",
   "UJ-SKILL-017-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-1.png",
+  "UJ-SKILL-017-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-1.webm",
   "UJ-SKILL-017-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-2.png",
   "UJ-SKILL-017-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-3.png",
   "UJ-SKILL-017-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-4.png",
@@ -321,7 +291,6 @@
   "UJ-SKILL-017-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-7.png",
   "UJ-SKILL-017-8-panel.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-8-panel.png",
   "UJ-SKILL-017-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-8.png",
-  "UJ-SKILL-017-d1-details.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-d1-details.png",
-  "UJ-SKILL-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-KNOWN.webm"
+  "UJ-SKILL-017-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-017-FAIL.webm"
  }
 }
