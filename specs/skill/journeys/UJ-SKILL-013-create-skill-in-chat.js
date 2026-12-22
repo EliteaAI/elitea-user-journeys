@@ -21,7 +21,8 @@
 // the UI (text, control, row), never an api() response; a known defect is asserted as the CORRECT behaviour and tagged
 // { defect: 'Dn' }; no ids or names from earlier runs, no tokens, no credentials.
 
-const BUILDER = /^(Elitea Builder|Skills Builder)$/;
+// module label by build: 'Skills Builder' (2026-12-14), 'Elitea Builder' (old app), 'Agent & Pipeline Builder' (demo 2026-12-21)
+const BUILDER_LABELS = ['Elitea Builder', 'Skills Builder', 'Agent & Pipeline Builder'];
 let RUN, NAME_A, NAME_B, chatUrl, linkHref, builderLabel = '';
 const created = [];
 const modSwitch = label => page.getByText(label, { exact: true }).locator('xpath=ancestor::*[.//input[@type="checkbox"]][1]').locator('input[type=checkbox]').first();
@@ -34,6 +35,7 @@ const openModules = async () => {
 const closeMenus = async () => {
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
   if (await page.getByText('Ask User', { exact: true }).isVisible().catch(() => false)) { await page.mouse.click(700, 150); await page.mouse.click(700, 150); }
+  await page.mouse.move(5, 5); await wait(600);   // leave the module rows, so no tooltip ("Data Analysis") stays over the composer
 };
 const cardText = () => page.getByText(/Question \d of \d/).first();
 const hasCard = () => cardText().isVisible().catch(() => false);
@@ -65,7 +67,7 @@ await step(1, 'New chat, switch the builder module and Ask User on', async () =>
   await newChat();
   await openModules();
   const labels = await page.locator('li, label, [role=menuitem]').allInnerTexts();
-  builderLabel = ['Elitea Builder', 'Skills Builder'].find(l => labels.some(t => t.trim() === l)) || '';
+  builderLabel = BUILDER_LABELS.find(l => labels.some(t => t.trim() === l)) || '';
   info('builder module label in this build', builderLabel || 'none');
   const found = !!builderLabel;
   await expect('the Modules list has a skill-builder module (Elitea Builder or Skills Builder)', found, labels.join(' | ').slice(0, 300));
@@ -99,7 +101,10 @@ await step(2, 'Ask with full information', async () => {
 await step(3, 'Open the skill from the chat', async () => {
   await page.goto(chatUrl); await composer().waitFor({ timeout: 60000 });
   const link = page.getByRole('link', { name: NAME_A }).last();
-  await link.waitFor({ timeout: 30000 });
+  if (!(await link.waitFor({ timeout: 30000 }).then(() => true, () => false))) {   // no link in the reply (step 2 reports it): fail here with a reason instead of an exception, so steps 4-6 still run
+    await expect('the link opens the skill itself (editor with its instructions)', false, `the reply has no link named ${NAME_A}: ${(await lastReply()).text.slice(0, 160)}`);
+    return;
+  }
   const [pop] = await Promise.all([page.context().waitForEvent('page', { timeout: 15000 }).catch(() => null), link.click()]);
   const target = pop || page;
   await wait(5000);
