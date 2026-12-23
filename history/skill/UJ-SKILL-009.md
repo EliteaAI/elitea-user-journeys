@@ -6,5 +6,6 @@ Journey: [UJ-SKILL-009](../../journeys/skill/UJ-SKILL-009-organize-library.md) �
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 07:05 UTC | rerun (retest) | maryna-apanasik | demo.elitea.ai | ? | `12221413` | Corresponds to Old app | PARTIAL | — | [report](../../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
 | 2026-12-21 14:55 UTC | rerun (retest) | maryna-apanasik | demo.elitea.ai | ? | `12211602` | FAIL | PARTIAL | — | [report](../../reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md) |
 | 2026-12-04 08:56 UTC | round | maryna-apanasik | demo.elitea.ai | demo.elitea.ai (version not shown in the UI) | `12041235` | KNOWN | PARTIAL | D6 | [report](../../reports/skill/2026-12-04-maryna-apanasik.md) |

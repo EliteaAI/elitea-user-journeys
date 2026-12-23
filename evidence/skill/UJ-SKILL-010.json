@@ -1,6 +1,6 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-010-skill-files.js",
- "run": "12211607",
+ "run": "12221621",
  "base": "https://demo.elitea.ai",
  "project": "33",
  "ok": false,
@@ -9,74 +9,73 @@
    "n": "0",
    "title": "Seed the agent (API) and build the skill ZIP",
    "ok": true,
-   "at": "120713",
+   "at": "122145",
    "shot": "evidence/UJ-SKILL-010-0.png",
-   "ms": 5107
+   "ms": 5098
   },
   {
    "n": "1",
    "title": "Skills → Import → choose the ZIP",
    "ok": true,
-   "at": "120718",
+   "at": "122150",
    "shot": "evidence/UJ-SKILL-010-1.png",
-   "ms": 8046
+   "ms": 8199
   },
   {
    "n": "2",
    "title": "Import; open the skill: Files (2)",
    "ok": true,
-   "at": "120726",
+   "at": "122158",
    "shot": "evidence/UJ-SKILL-010-2.png",
-   "ms": 11469
+   "ms": 11548
   },
   {
    "n": "3",
    "title": "Open references/rules.md",
    "ok": true,
-   "at": "120737",
+   "at": "122210",
    "shot": "evidence/UJ-SKILL-010-3.png",
-   "ms": 5318
+   "ms": 5287
   },
   {
    "n": "4",
    "title": "Attach the skill to the agent (agent editor → Skills)",
    "ok": true,
-   "at": "120743",
+   "at": "122215",
    "shot": "evidence/UJ-SKILL-010-4.png",
-   "ms": 8645
+   "ms": 8738
   },
   {
    "n": "5",
    "title": "Chat with the agent: add 2 and 3 with the script",
    "ok": false,
-   "at": "120751",
+   "at": "122224",
    "shot": "evidence/UJ-SKILL-010-5.png",
-   "ms": 21541
+   "ms": 30707
   },
   {
    "n": "6",
    "title": "Look under the answer: result.txt",
    "ok": false,
-   "at": "120813",
+   "at": "122255",
    "shot": "evidence/UJ-SKILL-010-6.png",
-   "ms": 3404
+   "ms": 3385
   },
   {
    "n": "7",
    "title": "Export the skill",
    "ok": true,
-   "at": "120816",
+   "at": "122258",
    "shot": "evidence/UJ-SKILL-010-7.png",
-   "ms": 8107
+   "ms": 8195
   },
   {
    "n": "8",
    "title": "Create version v2: Files (2)",
    "ok": false,
-   "at": "120824",
-   "error": "locator.click: Timeout 30000ms exceeded.",
-   "shot": "evidence/UJ-SKILL-010-8-error.png",
-   "ms": 33647
+   "at": "122306",
+   "shot": "evidence/UJ-SKILL-010-8.png",
+   "ms": 10193
   }
  ],
  "checks": [
@@ -85,26 +84,26 @@
    "name": "skill ZIP",
    "ok": true,
    "info": true,
-   "observed": "qa5-files-12211607.zip · 1179 bytes · qa5-files-12211607/SKILL.md, qa5-files-12211607/references/rules.md, qa5-files-12211607/scripts/calc.py"
+   "observed": "qa5-files-12221621.zip · 1179 bytes · qa5-files-12221621/SKILL.md, qa5-files-12221621/references/rules.md, qa5-files-12221621/scripts/calc.py"
   },
   {
    "step": "1",
    "name": "the Import skill dialog opens for the ZIP",
    "ok": true,
-   "observed": "Import skill\nqa5-files-12211607\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12211607.zip\nIncluded package files: 2\nCancel\nImport",
+   "observed": "Import skill\nqa5-files-12221621\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12221621.zip\nIncluded package files: 2\nCancel\nImport",
    "defect": "D1"
   },
   {
    "step": "1",
    "name": "the dialog names the skill and counts 2 package files",
    "ok": true,
-   "observed": "Import skill\nqa5-files-12211607\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12211607.zip\nIncluded package files: 2\nCancel\nImport"
+   "observed": "Import skill\nqa5-files-12221621\n\nUse when the user asks to add two numbers with the QA5 calculator.\n\nFile: qa5-files-12221621.zip\nIncluded package files: 2\nCancel\nImport"
   },
   {
    "step": "2",
    "name": "the imported skill appears in the Skills list",
    "ok": true,
-   "observed": "qa5-files-12211607"
+   "observed": "qa5-files-12221621"
   },
   {
    "step": "2",
@@ -128,69 +127,75 @@
    "step": "4",
    "name": "the agent shows the skill on its Skills card",
    "ok": true,
-   "observed": "qa5-files-12211607\nUse when the user asks to add two numbers with the QA5 calculator."
+   "observed": "qa5-files-12221621\nUse when the user asks to add two numbers with the QA5 calculator."
   },
   {
    "step": "5",
    "name": "the reply has the script output",
    "ok": false,
-   "observed": "Unable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --"
+   "observed": "Unable to run the calculator script because its sandbox is unavailable.\n-- FILES-RULE-1010 --"
   },
   {
    "step": "5",
    "name": "the reply follows rules.md",
    "ok": true,
-   "observed": "Unable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --"
+   "observed": "Unable to run the calculator script because its sandbox is unavailable.\n-- FILES-RULE-1010 --"
   },
   {
    "step": "6",
    "name": "the reply shows result.txt",
    "ok": false,
-   "observed": " · Done when: 2 checks\nWorked for 5s\n\nUnable to run the calculator script: sandbox unavailable.\n-- FILES-RULE-1010 --\n\nNot done yet: The agent invoked the qa5-files-12211607 calculator script with 2 and 3, but the sandbox was unavailable and no computation output was produced.\nless than a minute ago"
+   "observed": "Elitea\nGoal: Use the qa5-files-12221621 skill and its calculator script to add 2 and 3. · Done when: 2 checks\nWorked for 10s\n\nUnable to run the calculator script because its sandbox is unavailable.\n-- FILES-RULE-1010 --\n\nless than a minute ago"
   },
   {
    "step": "7",
    "name": "exported file",
    "ok": true,
    "info": true,
-   "observed": "evidence/UJ-SKILL-010-qa5-files-12211607.zip"
+   "observed": "evidence/UJ-SKILL-010-qa5-files-12221621.zip"
   },
   {
    "step": "7",
    "name": "the export is a .zip",
    "ok": true,
-   "observed": "qa5-files-12211607.zip"
+   "observed": "qa5-files-12221621.zip"
   },
   {
    "step": "7",
    "name": "the ZIP holds SKILL.md and both files",
    "ok": true,
-   "observed": "evidence/UJ-SKILL-010-qa5-files-12211607.zip"
+   "observed": "evidence/UJ-SKILL-010-qa5-files-12221621.zip"
   },
   {
    "step": "8",
-   "name": "spec ran to the end (no exception)",
+   "name": "v2 shows the tab Files (2)",
    "ok": false,
-   "observed": "locator.click: Timeout 30000ms exceeded."
+   "observed": "Files (0)"
+  },
+  {
+   "step": "8",
+   "name": "v2 lists both files",
+   "ok": false,
+   "observed": ""
   }
  ],
  "defects": {
   "D1": "not reproduced"
  },
  "fixtures": {
-  "QA5-Files-Agent-12211607": {
+  "QA5-Files-Agent-12221621": {
    "kind": "agent",
-   "id": "60",
+   "id": "77",
    "versions": [
     {
      "name": "base",
-     "id": "67"
+     "id": "86"
     }
    ]
   },
-  "qa5-files-12211607": {
+  "qa5-files-12221621": {
    "kind": "skill",
-   "id": "649",
+   "id": "846",
    "created": "UI import"
   }
  },
@@ -199,7 +204,6 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: 'Create skill version' }).getByRole('button', { name: /^(Create|Save)$/ }).last()\u001b[22m\n\n    at evalmachine.<anonymous>:489:67\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:483:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:70189:13",
  "verdict": "FAIL",
  "id": "UJ-SKILL-010",
  "slug": "skill-files",
@@ -211,14 +215,14 @@
  "report_verdict": "FAIL",
  "journey_doc": "journeys/skill/UJ-SKILL-010-skill-files.md",
  "published": {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "qa": "maryna-apanasik",
   "build": "?",
-  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "report": "reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T14:55Z",
+  "at": "2026-12-23T07:05Z",
   "reason": "retest",
-  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+  "note": "Rerun of UJ-SKILL-008, 009, 010, 013 and 016 on 2026-12-22 after the spec fixes (#264, #268); the 2026-12-21 runs of these five failed on spec timeouts"
  },
  "assets": [
   "UJ-SKILL-010-1.webm",

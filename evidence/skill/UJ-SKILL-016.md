@@ -1,12 +1,12 @@
 # UJ-SKILL-016 — Equip an agent with many skills: latest run
 
-**FAIL** · run `12211634` · published 2026-12-21 14:55 UTC · maryna-apanasik · rerun · demo.elitea.ai · journey verdict **KNOWN (D1, D3, D4, D5)** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12221432` · published 2026-12-23 07:05 UTC · maryna-apanasik · rerun · demo.elitea.ai · journey verdict **KNOWN (D1, D3, D4, D5)** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) · spec: [UJ-SKILL-016-many-skills.js](../../specs/skill/journeys/UJ-SKILL-016-many-skills.js) · report: [2026-12-21-1455-maryna-apanasik-rerun.md](../../reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md) · [history](../../history/skill/UJ-SKILL-016.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
+Journey: [UJ-SKILL-016](../../journeys/skill/UJ-SKILL-016-many-skills.md) · spec: [UJ-SKILL-016-many-skills.js](../../specs/skill/journeys/UJ-SKILL-016-many-skills.js) · report: [2026-12-23-0705-maryna-apanasik-rerun.md](../../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) · [history](../../history/skill/UJ-SKILL-016.md) · all files: Release [`evidence-skill`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-skill)
 
 🎬 **Video of the whole run:** [UJ-SKILL-016-1.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-1.webm) (download; GitHub doesn't play release videos inline)
 
-Known defects: **D1** not reproduced · **D2** not reproduced · **D3** reproduced · **D4** reproduced · **D5** not reproduced
+Known defects: **D1** not reproduced · **D2** not reproduced · **D3** not reproduced · **D4** reproduced · **D5** not reproduced
 
 ## Step 0 ✔ Seed fixtures (API): 51 skills, agent -count (no skills), agent -full (skills 01-49)
 
@@ -74,13 +74,13 @@ Known defects: **D1** not reproduced · **D2** not reproduced · **D3** reproduc
 
 ## Step 12 ✔ Search the attached list by name: "ledger" → 1, "data" and "DATA" → 3, counter unchanged
 
-- ✔ name search filters as you type and ignores case `[D4]` → "{\"ledger\":[\"qa5-j16-12211634-12-ledger\"],\"data\":3,\"DATA\":3}"
+- ✔ name search filters as you type and ignores case `[D4]` → "{\"ledger\":[\"qa5-j16-12221432-12-ledger\"],\"data\":3,\"DATA\":3}"
 - ✔ counter still shows the total, not the filtered count → "50/50 skills added."
 
 
 ## Step 13 ✔ Search by description only: "postgresql" → skill 33
 
-- ✔ description text is searched too `[D4]` → "[\"qa5-j16-12211634-33-ember\"]"
+- ✔ description text is searched too `[D4]` → "[\"qa5-j16-12221432-33-ember\"]"
 
 
 ## Step 14 ✘ Search "xyznonexistent12345": "No attached skills match your search."; clear → 50 again
@@ -105,7 +105,7 @@ Known defects: **D1** not reproduced · **D2** not reproduced · **D3** reproduc
 
 - ✔ 50/50 after the reload → "50/50 skills added."
 - ✔ 50 skills listed → "50"
-- ✔ the editor loads 50 skills within 3 s → "1301 ms"
+- ✔ the editor loads 50 skills within 3 s → "1311 ms"
 
 
 ## Step 18 ✔ Skills → Public → a skill → attach it to the full agent: refused, the agent stays at 50/50
@@ -119,14 +119,14 @@ Known defects: **D1** not reproduced · **D2** not reproduced · **D3** reproduc
 - ✔ the reply has all 5 markers `[D2]` → "MARK-J16-01\nMARK-J16-02\nMARK-J16-03\nMARK-J16-04\nMARK-J16-05"
 
 
-## Step 20 ✘ Agent chat panel (control): 5 `~` skills → MARK-J16-01…05
+## Step 20 ✔ Agent chat panel (control): 5 `~` skills → MARK-J16-01…05
 
-- ✘ the reply has all 5 markers → "\nless than a minute ago\nqa5-j16-12211634-full\nWorked for <1s\nAgent is running...\n\nGPT-5.6-Terra"
+- ✔ the reply has all 5 markers → "\nless than a minute ago\nqa5-j16-12221432-full\nWorked for 2s\n\nMARK-J16-01\nMARK-J16-02\nMARK-J16-03\nMARK-J16-04\nMARK-J16-05\n\nless than a minute ago\n\nGPT-5.6-Terra"
 
 
-## Step 21 ✘ Agent chat panel, new chat: 6 `~` skills → "This message references 6 skills … Maximum allowed is 5 per message."
+## Step 21 ✔ Agent chat panel, new chat: 6 `~` skills → "This message references 6 skills … Maximum allowed is 5 per message."
 
-- ✘ the message is refused with the per-message limit `[D3]` → "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra"
-- ✔ no skill runs when the limit is exceeded `[D3]` → "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra"
+- ✔ the message is refused with the per-message limit `[D3]` → "\nless than a minute ago\nqa5-j16-12221432-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra"
+- ✔ no skill runs when the limit is exceeded `[D3]` → "\nless than a minute ago\nqa5-j16-12221432-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra"
 
 
