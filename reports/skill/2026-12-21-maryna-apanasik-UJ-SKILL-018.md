@@ -9,7 +9,7 @@ Journey: [UJ-SKILL-018](../../journeys/skill/UJ-SKILL-018-publish-safely.md) (5 
 (`old/j18-*.png`) came first. The NG verdict comes from the recorded run of `specs/skill/journeys/UJ-SKILL-018-publish-safely.js`.
 
 QA: maryna-apanasik · 2026-12-21 · Build: demo.elitea.ai (skill publishing allowed again for the round)
-Filed: nothing yet (D1 is a draft).
+Filed: D1 [#4240](https://github.com/elitea-ng/elitea-platform/issues/4240) (P2).
 
 ## Verdicts
 
@@ -33,7 +33,7 @@ See the journey page (5 rows: 2595, 2596, 2597, 2598, 2599). TMS outdated: 2598 
 
 | # | Severity | Finding | Status |
 |---|---|---|---|
-| D1 | Medium | An API key in a skill's instructions is only a warning; Publish stays enabled (the old app blocks it). Step 5 | not filed yet |
+| D1 | Medium | An API key in a skill's instructions is only a warning; Publish stays enabled (the old app blocks it). Step 5 | filed [#4240](https://github.com/elitea-ng/elitea-platform/issues/4240) (P2), open |
 
 Also noted: U1 no Publishing Terms / checkbox / 3-step bar (design), U4 a missing icon warns (NG decision, #3359), U5 the stale-token message shows an API path (cosmetic); U2 (placeholder) is the same as the old app.
 
