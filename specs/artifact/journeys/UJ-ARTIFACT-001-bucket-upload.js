@@ -21,7 +21,7 @@ const row = name => page.getByText(name, { exact: true }).first();
 
 async function createBucket(name) {
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill(name);
-  const form = page.getByRole('textbox', { name: 'Retention (days)' });
+  const form = page.getByRole('textbox', { name: 'Retention', exact: true });
   for (let i = 0; i < 3 && await form.isVisible().catch(() => false); i++) {
     await btn('Create bucket').click(); await wait(1500);
   }
