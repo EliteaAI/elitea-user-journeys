@@ -17,7 +17,7 @@ const B1 = fresh('qa5-ret');
 const B2 = fresh('qa5-retui');
 const B3 = fresh('qa5-retnone');
 const vis = async l => l.isVisible().catch(() => false);
-const retField = () => page.getByRole('textbox', { name: 'Retention (days)' });
+const retField = () => page.getByRole('textbox', { name: 'Retention', exact: true });
 const nameField = () => page.getByRole('textbox', { name: 'Name', exact: true });
 const saveBtn = () => page.getByRole('button', { name: 'Save bucket' });
 const bucketInfo = async () => {
