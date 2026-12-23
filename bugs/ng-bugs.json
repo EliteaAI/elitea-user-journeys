@@ -1,8 +1,288 @@
 {
  "repo": "elitea-ng/elitea-platform",
- "synced_at": "2026-12-21T11:29Z",
+ "synced_at": "2026-12-22T12:10Z",
  "rule": "an issue of the repo whose body has a 'Reproduce with journey UJ-…' line (file-ng-bug Notes) and that is a bug: issue type Bug, label bug or a title starting with [BUG]",
  "bugs": [
+  {
+   "number": 1964,
+   "title": "[BUG] Participants panel \"+N\" overflow indicator is not clickable/expandable to show hidden chat participants",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/1964",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-12T13:50:29Z",
+   "closed_at": "2026-11-12T23:22:52Z",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 1969,
+   "title": "[BUG] No toggle/option available to enable image generation capability in chat",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/1969",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-12T14:11:58Z",
+   "closed_at": "2026-11-13T04:46:52Z",
+   "journeys": [
+    "UJ-CHAT-012"
+   ]
+  },
+  {
+   "number": 1970,
+   "title": "[BUG] LLM responds to @mention messages intended for other users instead of ignoring or passing them through",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/1970",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-12T14:14:52Z",
+   "closed_at": "2026-11-13T02:28:03Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 1971,
+   "title": "[BUG] Agent creation dialog in chat leaves blank black panel instead of reverting to default view after agent is created",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/1971",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-12T14:21:14Z",
+   "closed_at": "2026-11-12T23:22:57Z",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 1972,
+   "title": "[BUG] Canvas mode editor fails to load agent content, displaying blank editing area",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/1972",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-12T14:23:40Z",
+   "closed_at": "2026-11-12T23:22:59Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 2014,
+   "title": "[BUG] No error message shown when attempting to remove the last/owner participant from a conversation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2014",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T12:13:41Z",
+   "closed_at": "2026-11-13T20:24:53Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 2016,
+   "title": "[BUG] Save button unresponsive when editing GitHub toolkit configuration added via chat canvas",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2016",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-13T12:23:14Z",
+   "closed_at": "2026-11-13T20:24:54Z",
+   "journeys": [
+    "UJ-CHAT-016"
+   ]
+  },
+  {
+   "number": 2020,
+   "title": "[BUG] Agent/pipeline chat fails with \"requires the current execution path\" error on every message",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2020",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P1",
+   "author": "marara-h",
+   "created_at": "2026-11-13T12:39:48Z",
+   "closed_at": "2026-12-17T13:42:47Z",
+   "journeys": [
+    "UJ-CHAT-002"
+   ]
+  },
+  {
+   "number": 2026,
+   "title": "[BUG] Agent \"Stop\" button has low-contrast/invisible styling in Light theme",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2026",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:03:45Z",
+   "closed_at": "2026-11-13T22:25:10Z",
+   "journeys": [
+    "UJ-CHAT-004"
+   ]
+  },
+  {
+   "number": 2029,
+   "title": "[BUG] Chat message bubbles do not display sender name/role labels",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2029",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:14:04Z",
+   "closed_at": "2026-11-14T15:10:30Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 2030,
+   "title": "[BUG] Canvas toolbar icons become invisible on hover due to insufficient color contrast",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2030",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:20:10Z",
+   "closed_at": "2026-11-14T01:57:11Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 2031,
+   "title": "[BUG] Pin/Unpin action for chats and folders does not reorder items or display pin status icon",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2031",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:27:11Z",
+   "closed_at": "2026-11-14T01:57:10Z",
+   "journeys": [
+    "UJ-CHAT-007"
+   ]
+  },
+  {
+   "number": 2034,
+   "title": "[BUG] Document editor restricts text editing to matching heading level selection",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2034",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:34:48Z",
+   "closed_at": "2026-11-14T15:10:31Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 2037,
+   "title": "[BUG] Attached file/image thumbnail/chip disappears from chat interaction window after message is sent",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2037",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-13T13:45:04Z",
+   "closed_at": "2026-11-14T01:57:08Z",
+   "journeys": [
+    "UJ-CHAT-005"
+   ]
+  },
+  {
+   "number": 2117,
+   "title": "[BUG] \"Agent & Pipeline Builder\" module option missing from the Chat module toggle/search list",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2117",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-16T11:40:31Z",
+   "closed_at": "2026-12-09T19:22:18Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 2118,
+   "title": "[BUG] Agent edits in Canvas mode are not persisted",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2118",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-16T11:49:52Z",
+   "closed_at": "2026-11-16T18:30:55Z",
+   "journeys": [
+    "UJ-CHAT-010"
+   ]
+  },
+  {
+   "number": 2121,
+   "title": "[BUG] \"X\" (close/remove) button on selected Agent/Pipeline participant fails to revert chat input to LLM mode",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2121",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-16T11:58:53Z",
+   "closed_at": "2026-11-16T18:30:58Z",
+   "journeys": [
+    "UJ-CHAT-024"
+   ]
+  },
+  {
+   "number": 2122,
+   "title": "[BUG] Chat execution fails with \"invalid input\" error after tagging a user with @mention and reverting to chat with llm",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2122",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-16T12:11:45Z",
+   "closed_at": "2026-11-16T18:30:59Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 2123,
+   "title": "[BUG] Context Budget panel displays stale \"Window\" value without updates and percentage after switching Default Context Settings from Full to Balanced",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2123",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-11-16T12:15:26Z",
+   "closed_at": "2026-12-09T19:22:18Z",
+   "journeys": [
+    "UJ-CHAT-001"
+   ]
+  },
+  {
+   "number": 2136,
+   "title": "[BUG] Chat execution fails with \"invalid input\" error after tagging a user with @mention before sending a prompt",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/2136",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-11-16T13:06:51Z",
+   "closed_at": "2026-12-17T13:42:43Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
   {
    "number": 3348,
    "title": "[BUG] Artifacts: PNG upload fails with HTTP 403 on demo",
@@ -30,6 +310,34 @@
    "closed_at": "2026-12-09T18:29:30Z",
    "journeys": [
     "UJ-ARTIFACT-009"
+   ]
+  },
+  {
+   "number": 3360,
+   "title": "[BUG] Chat conversation fails with \"execution path\" error when starting a published skill via \"Try it\" from Marketplace",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3360",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "",
+   "author": "marara-h",
+   "created_at": "2026-12-07T13:00:17Z",
+   "closed_at": "2026-12-09T19:22:16Z",
+   "journeys": [
+    "UJ-SKILL-006"
+   ]
+  },
+  {
+   "number": 3362,
+   "title": "[BUG] \"Image creation\" toggle enabled but agent returns text prompt instead of generated image due to unavailable built-in capability",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3362",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-07T13:37:23Z",
+   "closed_at": "2026-12-09T19:22:17Z",
+   "journeys": [
+    "UJ-CHAT-012"
    ]
   },
   {
@@ -523,7 +831,8 @@
    "created_at": "2026-12-10T13:28:12Z",
    "closed_at": "2026-12-18T17:33:18Z",
    "journeys": [
-    "UJ-SKILL-010"
+    "UJ-SKILL-010",
+    "UJ-SKILL-012"
    ]
   },
   {
@@ -875,6 +1184,20 @@
    "closed_at": "2026-12-12T04:55:58Z",
    "journeys": [
     "UJ-CHAT-003"
+   ]
+  },
+  {
+   "number": 3559,
+   "title": "[BUG] Chats panel header toolbar is not sticky and scrolls out of view with the chat list",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3559",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-11T09:51:13Z",
+   "closed_at": "2026-12-12T01:20:41Z",
+   "journeys": [
+    "UJ-CHAT-007"
    ]
   },
   {
@@ -1962,6 +2285,90 @@
    ]
   },
   {
+   "number": 3909,
+   "title": "[BUG] \"Add Participants\" dialog in new environment missing \"Whole team\" bulk-add option present in old environment",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3909",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:16:35Z",
+   "closed_at": "2026-12-16T17:05:10Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3910,
+   "title": "[BUG] Invited participants not shown as pre-selected on dialog reopen and not reflected in Participants list after chat creation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3910",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:32:20Z",
+   "closed_at": "2026-12-16T17:05:09Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3911,
+   "title": "[BUG] Error notifications displayed at bottom-left instead of top-center as in old environment",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3911",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:36:44Z",
+   "closed_at": "2026-12-16T18:09:10Z",
+   "journeys": [
+    "UJ-CHAT-008"
+   ]
+  },
+  {
+   "number": 3913,
+   "title": "[BUG] Thinking steps panel does not display which model or skill was invoked during execution",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3913",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:46:55Z",
+   "closed_at": "2026-12-16T18:09:09Z",
+   "journeys": [
+    "UJ-CHAT-022"
+   ]
+  },
+  {
+   "number": 3914,
+   "title": "[BUG] Response countdown/timer continues running after output has already been generated and displayed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3914",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T08:47:59Z",
+   "closed_at": "2026-12-16T18:09:09Z",
+   "journeys": [
+    "UJ-CHAT-001"
+   ]
+  },
+  {
+   "number": 3915,
+   "title": "[BUG] Clicking \"1 needs you\" indicator does not navigate/filter to the specific chat requiring user interaction",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3915",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T09:01:08Z",
+   "closed_at": "2026-12-16T18:09:10Z",
+   "journeys": [
+    "UJ-CHAT-009"
+   ]
+  },
+  {
    "number": 3927,
    "title": "[BUG] Chat: with Ask User on, the ask_user call fails with \"The runtime operation failed.\" (INTERNAL), no question card",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3927",
@@ -1979,12 +2386,12 @@
    "number": 3931,
    "title": "[BUG] Chat: a # or @ mention does not pick who answers; another participant answers (regression of #3535)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3931",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-16T14:23:33Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T07:23:49Z",
    "journeys": [
     "UJ-CHAT-002"
    ]
@@ -2063,12 +2470,12 @@
    "number": 3937,
    "title": "[BUG] Chat: + > Agents still does not list an agent the builder just created (regression of #3744)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3937",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-16T14:23:59Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T07:23:51Z",
    "journeys": [
     "UJ-CHAT-010"
    ]
@@ -2088,15 +2495,29 @@
    ]
   },
   {
+   "number": 3939,
+   "title": "[BUG] Context Budget panel remains permanently expanded in new environment instead of collapsible on-click behavior (as in old environment)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/3939",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "marara-h",
+   "created_at": "2026-12-16T14:25:37Z",
+   "closed_at": "2026-12-17T16:34:06Z",
+   "journeys": [
+    "UJ-CHAT-001"
+   ]
+  },
+  {
    "number": 3940,
    "title": "[BUG] Toolkits: a schedule that is on never runs at its time, so the new file is not indexed",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/3940",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P1",
    "author": "Sshchornyi",
    "created_at": "2026-12-16T14:35:12Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T10:20:13Z",
    "journeys": [
     "UJ-INDEX-008"
    ]
@@ -2427,7 +2848,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4039",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-17T13:40:19Z",
    "closed_at": "",
@@ -2453,12 +2874,12 @@
    "number": 4052,
    "title": "[BUG] Artifacts: the New bucket form does not say that a name must start with a letter",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4052",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "dzianisslava",
    "created_at": "2026-12-17T14:57:25Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T10:20:15Z",
    "journeys": [
     "UJ-ARTIFACT-001"
    ]
@@ -2469,7 +2890,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4059",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-17T18:44:14Z",
    "closed_at": "",
@@ -2495,12 +2916,12 @@
    "number": 4067,
    "title": "[BUG] Chat: with the Orchestrator on, a skill named in the message is not found; Direct LLM finds it",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4067",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-17T20:02:36Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T07:23:50Z",
    "journeys": [
     "UJ-CHAT-023"
    ]
@@ -2509,12 +2930,12 @@
    "number": 4075,
    "title": "[BUG] Artifacts: a file search with no match says \"No files in this bucket\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4075",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "dzianisslava",
    "created_at": "2026-12-18T07:05:54Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T10:20:16Z",
    "journeys": [
     "UJ-ARTIFACT-010"
    ]
@@ -2523,12 +2944,12 @@
    "number": 4076,
    "title": "[BUG] Artifacts: the bucket retention field takes whole days only; v1 offers Days, Weeks, Months and Years",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4076",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "dzianisslava",
    "created_at": "2026-12-18T07:55:19Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T10:20:16Z",
    "journeys": [
     "UJ-ARTIFACT-001",
     "UJ-ARTIFACT-011"
@@ -2553,12 +2974,12 @@
    "number": 4078,
    "title": "[BUG] Pipelines: a pipeline exported after a Save in the editor cannot be imported (max_tokens must be non-negative)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4078",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "bhargavipatel22",
    "created_at": "2026-12-18T09:39:40Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:53:49Z",
    "journeys": [
     "UJ-PIPELINE-010"
    ]
@@ -2569,7 +2990,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4079",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T10:24:03Z",
    "closed_at": "",
@@ -2583,7 +3004,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4081",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P1",
    "author": "marara-h",
    "created_at": "2026-12-18T10:48:12Z",
    "closed_at": "",
@@ -2596,12 +3017,12 @@
    "number": 4082,
    "title": "[BUG] Pipelines: the schedule card has no setting for what a scheduled run does at an approval step",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4082",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "dzianisslava",
    "created_at": "2026-12-18T12:18:53Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:53:50Z",
    "journeys": [
     "UJ-GUARDRAIL-010"
    ]
@@ -2626,7 +3047,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4087",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T14:17:30Z",
    "closed_at": "",
@@ -2640,7 +3061,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4089",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T15:17:19Z",
    "closed_at": "",
@@ -2655,7 +3076,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4090",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T16:31:01Z",
    "closed_at": "",
@@ -2669,7 +3090,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4091",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T16:31:52Z",
    "closed_at": "",
@@ -2683,7 +3104,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4094",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T17:34:18Z",
    "closed_at": "",
@@ -2695,12 +3116,12 @@
    "number": 4103,
    "title": "[BUG] Thinking step displays \"Failed\" status with raw error instead of informational message when optional context/skill is not found",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4103",
-   "state": "open",
-   "state_reason": "",
-   "priority": "",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T19:58:54Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T07:23:50Z",
    "journeys": [
     "UJ-CHAT-009",
     "UJ-CHAT-022"
@@ -2712,7 +3133,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4104",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T20:06:37Z",
    "closed_at": "",
@@ -2727,7 +3148,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4106",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P2",
    "author": "marara-h",
    "created_at": "2026-12-18T20:15:00Z",
    "closed_at": "",
@@ -2741,7 +3162,7 @@
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4107",
    "state": "open",
    "state_reason": "",
-   "priority": "",
+   "priority": "P3",
    "author": "marara-h",
    "created_at": "2026-12-18T20:58:06Z",
    "closed_at": "",
@@ -2893,12 +3314,12 @@
    "number": 4136,
    "title": "[BUG] Agent Evaluation: the run form shows no cost estimate and no remaining project budget",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4136",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T08:43:00Z",
-   "closed_at": "",
+   "closed_at": "2026-12-21T23:55:07Z",
    "journeys": [
     "UJ-GOVERNANCE-010",
     "UJ-GOVERNANCE-012"
@@ -2922,12 +3343,12 @@
    "number": 4138,
    "title": "[BUG] Agent Evaluation: no import of dataset cases from a CSV or JSON file",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4138",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T08:45:26Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T04:15:26Z",
    "journeys": [
     "UJ-GOVERNANCE-002"
    ]
@@ -2936,12 +3357,12 @@
    "number": 4139,
    "title": "[BUG] Agent Evaluation: no way to add a dataset case from a chat turn or a run (From chats & runs)",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4139",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T08:45:28Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T04:15:27Z",
    "journeys": [
     "UJ-GOVERNANCE-002"
    ]
@@ -2979,12 +3400,12 @@
    "number": 4142,
    "title": "[BUG] Agent Evaluation: run cost is never settled, the Consumption card has no Settling or Settled state",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4142",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:01:52Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:37:48Z",
    "journeys": [
     "UJ-GOVERNANCE-009"
    ]
@@ -3053,12 +3474,12 @@
    "number": 4147,
    "title": "[BUG] Agent Evaluation: trajectory tool steps show no arguments, only the tool name, the duration and the output",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4147",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:05:07Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:37:50Z",
    "journeys": [
     "UJ-GOVERNANCE-005"
    ]
@@ -3081,12 +3502,12 @@
    "number": 4149,
    "title": "[BUG] Agent Evaluation: no final-answer time, so a slow tool and a slow answer step look the same in a run comparison",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4149",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:06:31Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:37:51Z",
    "journeys": [
     "UJ-GOVERNANCE-007"
    ]
@@ -3095,12 +3516,12 @@
    "number": 4150,
    "title": "[BUG] Agent Evaluation: the run comparison has no Latency p95, Agent tokens or Tool calls rows",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4150",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:06:48Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:52:59Z",
    "journeys": [
     "UJ-GOVERNANCE-007"
    ]
@@ -3109,12 +3530,12 @@
    "number": 4151,
    "title": "[BUG] Agent Evaluation: no \"Slower than reference\" badge on a run that is slower than its reference run",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4151",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:06:52Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:52:59Z",
    "journeys": [
     "UJ-GOVERNANCE-007"
    ]
@@ -3123,12 +3544,12 @@
    "number": 4152,
    "title": "[BUG] Agent Evaluation: the run comparison gives no Better / Worse / Within noise verdict and has no noise rule",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4152",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:07:01Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:52:58Z",
    "journeys": [
     "UJ-GOVERNANCE-007"
    ]
@@ -3137,12 +3558,12 @@
    "number": 4153,
    "title": "[BUG] Agent Evaluation: the run comparison matches no cases: no \"Compared on M of N\", overlap rule or \"Newly timed out\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4153",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:07:10Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:53:00Z",
    "journeys": [
     "UJ-GOVERNANCE-007"
    ]
@@ -3151,12 +3572,12 @@
    "number": 4154,
    "title": "[BUG] Agent Evaluation: the trajectory step list is flat, a sub-agent's calls are not nested under the parent call",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4154",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:07:10Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:37:50Z",
    "journeys": [
     "UJ-GOVERNANCE-005"
    ]
@@ -3165,12 +3586,12 @@
    "number": 4155,
    "title": "[BUG] Agent Evaluation: the run limits form gives no hint for a cost-only limit or for \"Only report it\"",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4155",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:09:47Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:53:00Z",
    "journeys": [
     "UJ-GOVERNANCE-009"
    ]
@@ -3194,12 +3615,12 @@
    "number": 4157,
    "title": "[BUG] Agent Evaluation: several run limits get no verdict each, the run shows one \"Token limit reached\" note only",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4157",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:10:24Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T01:53:01Z",
    "journeys": [
     "UJ-GOVERNANCE-009"
    ]
@@ -3222,12 +3643,12 @@
    "number": 4159,
    "title": "[BUG] Admin budgets: the budget dialog does not warn when a new limit is already below this month's spend",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4159",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:10:43Z",
-   "closed_at": "",
+   "closed_at": "2026-12-21T23:55:07Z",
    "journeys": [
     "UJ-GOVERNANCE-012"
    ]
@@ -3264,12 +3685,12 @@
    "number": 4162,
    "title": "[BUG] Agent Evaluation: the scheduled re-evaluation scores only the published release, never a new or changed version",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4162",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:11:31Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T02:54:59Z",
    "journeys": [
     "UJ-GOVERNANCE-016"
    ]
@@ -3278,12 +3699,12 @@
    "number": 4163,
    "title": "[BUG] Agent Evaluation: no per-case usage and no per-agent split, so sub-agent and timed-out case spend is hidden",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4163",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P3",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-19T09:11:43Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T08:37:49Z",
    "journeys": [
     "UJ-GOVERNANCE-010",
     "UJ-GOVERNANCE-011"
@@ -3335,12 +3756,12 @@
    "number": 4232,
    "title": "[BUG] Agent Evaluation: a case blocked by the input guardrail reads as a model error and counts 0 guardrail events",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4232",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P2",
    "author": "aliaksandr-valadzko",
    "created_at": "2026-12-21T09:48:19Z",
-   "closed_at": "",
+   "closed_at": "2026-12-21T15:25:47Z",
    "journeys": [
     "UJ-GOVERNANCE-015"
    ]
@@ -3349,12 +3770,12 @@
    "number": 4236,
    "title": "[BUG] MCPs: an existing MCP cannot be saved, Max Tool Description Length is empty and required",
    "url": "https://github.com/elitea-ng/elitea-platform/issues/4236",
-   "state": "open",
-   "state_reason": "",
+   "state": "closed",
+   "state_reason": "completed",
    "priority": "P1",
    "author": "bhargavipatel22",
    "created_at": "2026-12-21T11:10:39Z",
-   "closed_at": "",
+   "closed_at": "2026-12-22T06:35:42Z",
    "journeys": [
     "UJ-MCP-003"
    ]
@@ -3371,6 +3792,175 @@
    "closed_at": "",
    "journeys": [
     "UJ-SKILL-019"
+   ]
+  },
+  {
+   "number": 4238,
+   "title": "[BUG] Indexes: the indexing summary does not name the files that were skipped, not indexed or failed",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4238",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-21T11:31:29Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-INDEX-006"
+   ]
+  },
+  {
+   "number": 4239,
+   "title": "[BUG] Indexes: a new index writes two History entries, an empty \"Created\" row and a \"Reindexed\" row for the first run",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4239",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "Sshchornyi",
+   "created_at": "2026-12-21T11:31:34Z",
+   "closed_at": "2026-12-22T10:20:15Z",
+   "journeys": [
+    "UJ-INDEX-006"
+   ]
+  },
+  {
+   "number": 4240,
+   "title": "[BUG] Skills: Publish allows a skill with an API key in its instructions (warning only)",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4240",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-21T11:39:05Z",
+   "closed_at": "2026-12-21T15:25:47Z",
+   "journeys": [
+    "UJ-SKILL-018"
+   ]
+  },
+  {
+   "number": 4255,
+   "title": "[BUG] Agents: a new agent shows no default version in the version selector",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4255",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P3",
+   "author": "AksanaBakovets",
+   "created_at": "2026-12-21T15:29:40Z",
+   "closed_at": "2026-12-22T10:20:14Z",
+   "journeys": [
+    "UJ-AGENT-001"
+   ]
+  },
+  {
+   "number": 4333,
+   "title": "[BUG] Agents: the Python sandbox switch saves with 201, but is off again after a reload",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4333",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:08Z",
+   "closed_at": "2026-12-22T10:20:13Z",
+   "journeys": [
+    "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 4334,
+   "title": "[BUG] Agents: a fork of an agent with two versions gets its sub-agent twice",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4334",
+   "state": "closed",
+   "state_reason": "completed",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:11Z",
+   "closed_at": "2026-12-22T10:20:14Z",
+   "journeys": [
+    "UJ-AGENT-018",
+    "UJ-AGENT-020"
+   ]
+  },
+  {
+   "number": 4335,
+   "title": "[BUG] Chat: + → Tools does not offer the Project Context builder, although the deployment reports it",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4335",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:14Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-021"
+   ]
+  },
+  {
+   "number": 4336,
+   "title": "[BUG] Agents: Copy on a test-chat reply shows no confirmation",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4336",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "aliaksandr-valadzko",
+   "created_at": "2026-12-21T19:05:17Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-AGENT-019"
+   ]
+  },
+  {
+   "number": 4372,
+   "title": "[BUG] Skills: a new skill version does not copy Ignore project context from its base",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4372",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-22T09:17:41Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-011"
+   ]
+  },
+  {
+   "number": 4373,
+   "title": "[BUG] Skills: the create form accepts an invalid skill name, with no error and Save enabled",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4373",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-22T10:47:25Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-001"
+   ]
+  },
+  {
+   "number": 4374,
+   "title": "[BUG] Agents: the attached skill card has no version switch, so an agent cannot pin a skill version",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4374",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P2",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-22T11:29:38Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-003"
+   ]
+  },
+  {
+   "number": 4375,
+   "title": "[BUG] Skills: the Publish dialog has no Publishing Terms and no agree checkbox",
+   "url": "https://github.com/elitea-ng/elitea-platform/issues/4375",
+   "state": "open",
+   "state_reason": "",
+   "priority": "P3",
+   "author": "MarynaApanasik",
+   "created_at": "2026-12-22T11:29:40Z",
+   "closed_at": "",
+   "journeys": [
+    "UJ-SKILL-018"
    ]
   }
  ]

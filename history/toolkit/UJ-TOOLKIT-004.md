@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-004](../../journeys/toolkit/UJ-TOOLKIT-004-chat-toolkit.md)
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12211056` | Corresponds to Old app | KNOWN (D5) | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-14 11:21 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141517` | KNOWN | KNOWN (D5) | D5 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

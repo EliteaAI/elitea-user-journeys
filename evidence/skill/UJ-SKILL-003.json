@@ -1,65 +1,65 @@
 {
  "spec": "specs/skill/j3-versions.js",
- "run": "12011155",
+ "run": "12211542",
  "base": "https://demo.elitea.ai",
- "project": "15",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "085558",
-   "shot": "evidence/j3-0.png",
-   "ms": 5509
+   "at": "114248",
+   "shot": "evidence/UJ-SKILL-003-0.png",
+   "ms": 5754
   },
   {
    "n": "1",
    "title": "Create v2 with different text and save it",
    "ok": true,
-   "at": "085604",
-   "shot": "evidence/j3-1.png",
-   "ms": 12984
+   "at": "114253",
+   "shot": "evidence/UJ-SKILL-003-1.png",
+   "ms": 13350
   },
   {
    "n": "2",
    "title": "Compare versions shows both markers",
    "ok": true,
-   "at": "085617",
-   "shot": "evidence/j3-2.png",
-   "ms": 6624
+   "at": "114307",
+   "shot": "evidence/UJ-SKILL-003-2.png",
+   "ms": 6579
   },
   {
    "n": "3",
    "title": "Agent A: switch the attached skill to v2 on its card",
    "ok": false,
-   "at": "085624",
-   "shot": "evidence/j3-3.png",
-   "ms": 8451
+   "at": "114313",
+   "shot": "evidence/UJ-SKILL-003-3.png",
+   "ms": 7180
   },
   {
    "n": "4",
    "title": "Agent A answers with v2",
    "ok": false,
-   "at": "085632",
-   "shot": "evidence/j3-4.png",
-   "ms": 16242
+   "at": "114321",
+   "shot": "evidence/UJ-SKILL-003-4.png",
+   "ms": 20131
   },
   {
    "n": "5",
    "title": "Agent B still answers with base",
    "ok": true,
-   "at": "085648",
-   "shot": "evidence/j3-5.png",
-   "ms": 17210
+   "at": "114341",
+   "shot": "evidence/UJ-SKILL-003-5.png",
+   "ms": 19143
   },
   {
    "n": "6",
    "title": "Set v2 as default; agent B keeps base",
    "ok": true,
-   "at": "085705",
-   "shot": "evidence/j3-6.png",
-   "ms": 33019
+   "at": "114400",
+   "shot": "evidence/UJ-SKILL-003-6.png",
+   "ms": 24567
   }
  ],
  "checks": [
@@ -67,7 +67,7 @@
    "step": "1",
    "name": "the version dropdown lists base and v2",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/skills/all/20/26"
+   "observed": "https://demo.elitea.ai/app/skills/all/631/646"
   },
   {
    "step": "2",
@@ -80,20 +80,20 @@
    "name": "card text",
    "ok": true,
    "info": true,
-   "observed": "qa5-haiku-reply-12011155\nUse when the user asks for a haiku or a short poem."
+   "observed": "qa5-haiku-reply-12211542\nUse when the user asks for a haiku or a short poem."
   },
   {
    "step": "3",
    "name": "the card shows a version name that opens a version list",
    "ok": false,
-   "observed": "qa5-haiku-reply-12011155\nUse when the user asks for a haiku or a short poem.",
+   "observed": "qa5-haiku-reply-12211542\nUse when the user asks for a haiku or a short poem.",
    "defect": "D3"
   },
   {
    "step": "3",
    "name": "the card shows v2 after the switch",
    "ok": false,
-   "observed": "qa5-haiku-reply-12011155\nUse when the user asks for a haiku or a short poem.",
+   "observed": "qa5-haiku-reply-12211542\nUse when the user asks for a haiku or a short poem.",
    "defect": "D3"
   },
   {
@@ -107,57 +107,57 @@
    "step": "4",
    "name": "reply contains Seal: HK-V2-2",
    "ok": false,
-   "observed": "Amber Leaves Drift\nCool Breezes Sweep The Hills\nAutumn Hushes Gold  \n\nSeal: HK-BASE-1",
+   "observed": "Amber Leaves Drift Down\nCool Winds Whisper Through Bare Branches\nAutumn Breathes Soft Gold\nSeal: HK-BASE-1",
    "defect": "D3"
   },
   {
    "step": "5",
    "name": "reply contains Seal: HK-BASE-1",
    "ok": true,
-   "observed": "Amber Leaves Drift\nCool Winds Sweep Quiet Fields\nAutumn Hums Soft Gold\nSeal: HK-BASE-1"
+   "observed": "Amber Leaves Drift\nCool Winds Whisper Through Bare Branches\nDusk Holds Golden Light\nSeal: HK-BASE-1"
   },
   {
    "step": "6",
    "name": "agent B still answers with Seal: HK-BASE-1 after Set default",
    "ok": true,
-   "observed": "Winter Moonlight Glows\nPines Hold Their Breath In Snow\nDawn Stirs Frozen Streams\nSeal: HK-BASE-1"
+   "observed": "Soft Snow Hushes Pines\nMoonlight Fills The Frozen Fields\nWinter Dreams In White\nSeal: HK-BASE-1"
   }
  ],
  "defects": {
   "D3": "reproduced"
  },
  "fixtures": {
-  "qa5-haiku-reply-12011155": {
+  "qa5-haiku-reply-12211542": {
    "kind": "skill",
-   "id": "20",
+   "id": "631",
    "versions": [
     {
      "name": "base",
-     "id": "25"
+     "id": "645"
     },
     {
      "name": "v2",
-     "id": "26"
+     "id": "646"
     }
    ]
   },
-  "QA5-Ver-A-12011155": {
+  "QA5-Ver-A-12211542": {
    "kind": "agent",
-   "id": "28",
+   "id": "55",
    "versions": [
     {
      "name": "base",
-     "id": "31"
+     "id": "62"
     }
    ]
   },
-  "QA5-Ver-B-12011155": {
+  "QA5-Ver-B-12211542": {
    "kind": "agent",
-   "id": "29",
+   "id": "56",
    "versions": [
     {
      "name": "base",
-     "id": "32"
+     "id": "63"
     }
    ]
   }
@@ -176,45 +176,23 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-01",
-  "qa": "aliaksandr-valadzko",
-  "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
-  "report": "reports/skill/2026-12-01-aliaksandr-valadzko.md",
-  "at": "2026-12-01T11:16Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-003-versions.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T14:55Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+ },
  "assets": [
-  "UJ-SKILL-003-0.png",
-  "UJ-SKILL-003-1-dropdown.png",
-  "UJ-SKILL-003-1.png",
-  "UJ-SKILL-003-2.png",
-  "UJ-SKILL-003-3-card.png",
-  "UJ-SKILL-003-3.png",
-  "UJ-SKILL-003-4-reply.png",
-  "UJ-SKILL-003-4.png",
-  "UJ-SKILL-003-5-reply.png",
-  "UJ-SKILL-003-5.png",
-  "UJ-SKILL-003-6-default.png",
-  "UJ-SKILL-003-6-reply.png",
-  "UJ-SKILL-003-6.png",
+  "UJ-SKILL-003-1.webm",
   "UJ-SKILL-003-KNOWN.webm"
  ],
  "asset_urls": {
-  "UJ-SKILL-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-0.png",
-  "UJ-SKILL-003-1-dropdown.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-1-dropdown.png",
-  "UJ-SKILL-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-1.png",
-  "UJ-SKILL-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-2.png",
-  "UJ-SKILL-003-3-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-3-card.png",
-  "UJ-SKILL-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-3.png",
-  "UJ-SKILL-003-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-4-reply.png",
-  "UJ-SKILL-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-4.png",
-  "UJ-SKILL-003-5-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-5-reply.png",
-  "UJ-SKILL-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-5.png",
-  "UJ-SKILL-003-6-default.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-6-default.png",
-  "UJ-SKILL-003-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-6-reply.png",
-  "UJ-SKILL-003-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-6.png",
+  "UJ-SKILL-003-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-1.webm",
   "UJ-SKILL-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-003-KNOWN.webm"
  }
 }

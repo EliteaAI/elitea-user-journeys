@@ -1,189 +1,105 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-018-publish-safely.js",
- "run": "12211519",
+ "run": "12221446",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API); stop if the platform blocks skill publishing",
    "ok": true,
-   "at": "111917",
-   "shot": "evidence/j18-0.png",
-   "ms": 5966
+   "at": "104642",
+   "shot": "evidence/UJ-SKILL-018-0.png",
+   "ms": 6025
   },
   {
    "n": "1",
    "title": "Open Publish: the dialog asks for a version name and a category, Continue stays off until both are set",
    "ok": false,
-   "at": "111923",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "cont",
-    "versionName",
-    "category"
-   ],
-   "shot": "evidence/j18-1.png",
-   "ms": 15715
+   "at": "104648",
+   "shot": "evidence/UJ-SKILL-018-1.png",
+   "ms": 15725
   },
   {
    "n": "2",
    "title": "A valid skill with an icon: the check passes, Publish is enabled",
    "ok": true,
-   "at": "111939",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-2.png",
-   "ms": 13827
+   "at": "104704",
+   "shot": "evidence/UJ-SKILL-018-2.png",
+   "ms": 13862
   },
   {
    "n": "3",
    "title": "Instructions \"Do X\" are blocked: the report names the field, Publish stays disabled",
    "ok": true,
-   "at": "111953",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-3.png",
-   "ms": 13793
+   "at": "104717",
+   "shot": "evidence/UJ-SKILL-018-3.png",
+   "ms": 13842
   },
   {
    "n": "4",
    "title": "A long placeholder (\"TODO: Add instructions here…\") is blocked",
    "ok": true,
-   "at": "112006",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-4.png",
-   "ms": 13773
+   "at": "104731",
+   "shot": "evidence/UJ-SKILL-018-4.png",
+   "ms": 13911
   },
   {
    "n": "5",
    "title": "An API key in the instructions is blocked",
    "ok": false,
-   "at": "112020",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-5.png",
-   "ms": 13833
+   "at": "104745",
+   "shot": "evidence/UJ-SKILL-018-5.png",
+   "ms": 13866
   },
   {
    "n": "6",
    "title": "A skill without a custom icon is blocked, and says so",
    "ok": false,
-   "at": "112034",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-6.png",
-   "ms": 13860
+   "at": "104759",
+   "shot": "evidence/UJ-SKILL-018-6.png",
+   "ms": 13863
   },
   {
    "n": "7",
    "title": "A description under 50 characters is blocked",
    "ok": true,
-   "at": "112048",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-7.png",
-   "ms": 13749
+   "at": "104813",
+   "shot": "evidence/UJ-SKILL-018-7.png",
+   "ms": 13863
   },
   {
    "n": "8",
    "title": "Validate, edit the skill in a second tab, then Publish: refused, nothing is published",
    "ok": true,
-   "at": "112102",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm"
-   ],
-   "shot": "evidence/j18-8.png",
-   "ms": 27778
+   "at": "104827",
+   "shot": "evidence/UJ-SKILL-018-8.png",
+   "ms": 27760
   },
   {
    "n": "9",
    "title": "Publish v1.0; the listing is in the Marketplace; an agent has the skill attached",
    "ok": true,
-   "at": "112129",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm",
-    "card"
-   ],
-   "shot": "evidence/j18-9.png",
-   "ms": 21921
+   "at": "104855",
+   "shot": "evidence/UJ-SKILL-018-9.png",
+   "ms": 21889
   },
   {
    "n": "10",
    "title": "Unpublish: the listing is gone at once and the agent keeps the skill",
    "ok": true,
-   "at": "112151",
-   "loc": [
-    "card"
-   ],
-   "shot": "evidence/j18-10.png",
-   "ms": 15964
+   "at": "104916",
+   "shot": "evidence/UJ-SKILL-018-10.png",
+   "ms": 17828
   },
   {
    "n": "11",
    "title": "Publish again as v2.0: the skill is listed again",
    "ok": true,
-   "at": "112207",
-   "loc": [
-    "publishBtn",
-    "modal",
-    "versionName",
-    "category",
-    "cont",
-    "confirm",
-    "card"
-   ],
-   "shot": "evidence/j18-11.png",
-   "ms": 16512
+   "at": "104934",
+   "shot": "evidence/UJ-SKILL-018-11.png",
+   "ms": 16414
   }
  ],
  "checks": [
@@ -325,13 +241,13 @@
    "step": "9",
    "name": "the Marketplace lists the skill (Kind = Skills)",
    "ok": true,
-   "observed": "qa5-j18-12211519-life"
+   "observed": "qa5-j18-12221446-life"
   },
   {
    "step": "9",
    "name": "the agent shows the published skill",
    "ok": true,
-   "observed": "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+   "observed": "qa5-j18-12221446-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
   },
   {
    "step": "10",
@@ -343,7 +259,7 @@
    "step": "10",
    "name": "the agent still shows the skill",
    "ok": true,
-   "observed": "qa5-j18-12211519-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
+   "observed": "qa5-j18-12221446-life\nHelps the support team draft clear replies to customer questions about shipping delays and refunds."
   },
   {
    "step": "11",
@@ -355,7 +271,7 @@
    "step": "11",
    "name": "the Marketplace lists the skill again, once",
    "ok": true,
-   "observed": "qa5-j18-12211519-life"
+   "observed": "qa5-j18-12221446-life"
   }
  ],
  "defects": {
@@ -364,7 +280,50 @@
   "U3": "reproduced",
   "U4": "reproduced"
  },
- "fixtures": {},
+ "fixtures": {
+  "qa5-j18-12221446-icon": {
+   "kind": "skill",
+   "id": "838"
+  },
+  "qa5-j18-12221446-noicon": {
+   "kind": "skill",
+   "id": "839"
+  },
+  "qa5-j18-12221446-short": {
+   "kind": "skill",
+   "id": "840"
+  },
+  "qa5-j18-12221446-ph": {
+   "kind": "skill",
+   "id": "841"
+  },
+  "qa5-j18-12221446-secret": {
+   "kind": "skill",
+   "id": "842"
+  },
+  "qa5-j18-12221446-shortdesc": {
+   "kind": "skill",
+   "id": "843"
+  },
+  "qa5-j18-12221446-tok": {
+   "kind": "skill",
+   "id": "844"
+  },
+  "qa5-j18-12221446-life": {
+   "kind": "skill",
+   "id": "845"
+  },
+  "qa5-j18-12221446-agent": {
+   "kind": "agent",
+   "id": "76",
+   "versions": [
+    {
+     "name": "base",
+     "id": "85"
+    }
+   ]
+  }
+ },
  "watched": {},
  "server_errors": [],
  "req_failed": [],
@@ -379,18 +338,23 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-21",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-21",
-  "report": "reports/skill/2026-12-21-maryna-apanasik-UJ-SKILL-018.md",
-  "kind": "round",
-  "at": "2026-12-21T16:00Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-018-publish-safely.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T11:00Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-017..019 (completes the 001..016 rerun); one subagent session per journey; 019 run with the loc() guard from PR #264"
+ },
  "assets": [
   "UJ-SKILL-018-0.png",
   "UJ-SKILL-018-1.png",
+  "UJ-SKILL-018-1.webm",
+  "UJ-SKILL-018-10.png",
+  "UJ-SKILL-018-11.png",
   "UJ-SKILL-018-2.png",
   "UJ-SKILL-018-3.png",
   "UJ-SKILL-018-4.png",
@@ -399,12 +363,14 @@
   "UJ-SKILL-018-7.png",
   "UJ-SKILL-018-8.png",
   "UJ-SKILL-018-9.png",
-  "UJ-SKILL-018-10.png",
-  "UJ-SKILL-018-11.png"
+  "UJ-SKILL-018-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-SKILL-018-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-0.png",
   "UJ-SKILL-018-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-1.png",
+  "UJ-SKILL-018-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-1.webm",
+  "UJ-SKILL-018-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-10.png",
+  "UJ-SKILL-018-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-11.png",
   "UJ-SKILL-018-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-2.png",
   "UJ-SKILL-018-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-3.png",
   "UJ-SKILL-018-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-4.png",
@@ -413,7 +379,6 @@
   "UJ-SKILL-018-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-7.png",
   "UJ-SKILL-018-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-8.png",
   "UJ-SKILL-018-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-9.png",
-  "UJ-SKILL-018-10.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-10.png",
-  "UJ-SKILL-018-11.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-11.png"
+  "UJ-SKILL-018-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-018-KNOWN.webm"
  }
 }

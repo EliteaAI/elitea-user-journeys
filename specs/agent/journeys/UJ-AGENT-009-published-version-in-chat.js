@@ -41,6 +41,7 @@ async function addAgentToChat() {
   await page.getByRole('menuitem', { name: 'Agents' }).click();
   await page.getByRole('menuitem', { name: new RegExp(NAME) }).first().click({ timeout: 15000 });
   await wait(1200);
+  await selector().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});   // the participant chip renders after the menu closes
 }
 // Publish one version through the UI wizard: ⋮ → Publish → name, category, terms → Continue → Validation → Publish.
 // The validator refuses a version without tags (critical, see J4), so a tag is typed and saved on the version first.

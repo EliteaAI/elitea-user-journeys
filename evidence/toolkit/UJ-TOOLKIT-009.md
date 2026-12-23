@@ -1,8 +1,8 @@
 # UJ-TOOLKIT-009 — Notice and fix a broken credential: latest run
 
-**KNOWN** · run `12141639` · published 2026-12-14 14:32 UTC · SamvelSimonyan · round · demo.elitea.ai · journey verdict **KNOWN (D7)** · old app **WORKS** · priority 2
+**KNOWN** · run `12181758` · published 2026-12-22 12:35 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **KNOWN (D7)** · old app **WORKS** · priority 2
 
-Journey: [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md) · spec: [UJ-TOOLKIT-009-broken-credential.js](../../specs/toolkit/journeys/UJ-TOOLKIT-009-broken-credential.js) · report: [2026-12-11-SamvelSimonyan.md](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) · [history](../../history/toolkit/UJ-TOOLKIT-009.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
+Journey: [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credential.md) · spec: [UJ-TOOLKIT-009-broken-credential.js](../../specs/toolkit/journeys/UJ-TOOLKIT-009-broken-credential.js) · report: [2026-12-22-1235-dzianisslava-rerun.md](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) · [history](../../history/toolkit/UJ-TOOLKIT-009.md) · all files: Release [`evidence-toolkit`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-toolkit)
 
 🎬 **Video of the whole run:** [UJ-TOOLKIT-009-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -27,15 +27,15 @@ Known defects: **D7** reproduced
 ## Step 2 ✔ Save is warned, never blocked
 
 - ℹ warning before save → "no dialog"
-- ✔ the toolkit is saved despite the broken credential → "200 · QA5 J9 12141639"
+- ✔ the toolkit is saved despite the broken credential → "200 · QA5 J9 12181758"
 
 ![UJ-TOOLKIT-009-2.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-2.png)
 ![UJ-TOOLKIT-009-2-saved.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-2-saved.png)
 
 ## Step 3 ✘ Agent page: the toolkit card shows the credential warning
 
-- ℹ version validator of the agent (the card warning comes from its toolkit_errors) → {"status": 200, "body": "{\"valid\":true}"}
-- ✘ the agent toolkit card warns about the credential `[D7]` → "0 marks · qa5-tk-j9-12141639 Show tools"
+- ℹ version validator of the agent (the card warning comes from its toolkit_errors) → {"status": 200, "body": "{\"toolkit_errors\":[{\"loc\":[\"tools\",253,\"__root__\"],\"msg\":\"Authentication failed. The provider rejected this credential.\",\"reason\":\"auth_failed\",\"type\":\"connection_error\"}],\"valid\":true}"}
+- ✘ the agent toolkit card warns about the credential `[D7]` → "0 marks · qa5-tk-j9-12181758 Show tools"
 
 ![UJ-TOOLKIT-009-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-3.png)
 ![UJ-TOOLKIT-009-3-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-3-card.png)
@@ -45,7 +45,7 @@ Known defects: **D7** reproduced
 - ℹ fix: credential now uses the working secret → {"put": 200, "check": true}
 - ✔ after Reload the row warning is gone → "gone"
 - ✔ after Reload the page warning is gone → "gone"
-- ✔ no page reload happened → "1:1797252018705.5 → 1:1797252018705.5"
+- ✔ no page reload happened → "1:1797605919997.7 → 1:1797605919997.7"
 
 ![UJ-TOOLKIT-009-4.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-4.png)
 ![UJ-TOOLKIT-009-4-after-reload.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-4-after-reload.png)
@@ -54,7 +54,7 @@ Known defects: **D7** reproduced
 ## Step 5 ✔ Agent page after the fix: the card warning is gone
 
 - ✔ no credential warning on the agent card → "0 marks"
-- ℹ fixtures kept (test data, per the QA) → {"toolkit": "103", "credential": "144", "agent": "45"}
+- ℹ fixtures kept (test data, per the QA) → {"toolkit": "253", "credential": "27", "agent": "255"}
 
 ![UJ-TOOLKIT-009-5.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-5.png)
 ![UJ-TOOLKIT-009-5-card.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-009-5-card.png)

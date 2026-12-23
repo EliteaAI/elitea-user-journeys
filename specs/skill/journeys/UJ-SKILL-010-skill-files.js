@@ -155,10 +155,10 @@ await step(7, 'Export the skill', async () => {
 await step(8, 'Create version v2: Files (2)', async () => {
   if (blocked) return unreachable('version v2 opens with the tab Files (2)');
   await page.getByRole('button', { name: 'New version', exact: true }).click();
-  const m = page.getByRole('dialog').filter({ hasText: 'Create skill version' });
+  const m = page.getByRole('dialog').filter({ has: page.getByTestId('skill-version-name-input') });
   await m.waitFor({ timeout: 15000 });
   await page.getByTestId('skill-version-name-input').fill('v2');
-  await m.getByRole('button', { name: /^(Create|Save)$/ }).last().click();
+  await m.getByRole('button', { name: 'Confirm' }).click();
   await poll(() => m.isVisible(), v => !v, 30000);
   await poll(() => page.getByTestId('version-selector-trigger').innerText().catch(() => ''), t => /v2/.test(t), 30000);
   const tab = await filesTab().innerText();

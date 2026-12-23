@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-009](../../journeys/toolkit/UJ-TOOLKIT-009-broken-credentia
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12181758` | KNOWN | KNOWN (D7) | D7 | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-14 14:32 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141639` | KNOWN | KNOWN (D7) | D7 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

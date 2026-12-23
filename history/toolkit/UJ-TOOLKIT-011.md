@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-011](../../journeys/toolkit/UJ-TOOLKIT-011-basic-sweep.md) 
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12221104` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-15 08:05 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12151156` | Corresponds to Old app | PASS | — | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

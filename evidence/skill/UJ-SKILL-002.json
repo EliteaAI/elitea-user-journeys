@@ -1,65 +1,65 @@
 {
  "spec": "specs/skill/j2-reuse-agents.js",
- "run": "12011150",
+ "run": "12211540",
  "base": "https://demo.elitea.ai",
- "project": "15",
+ "project": "33",
  "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API)",
    "ok": true,
-   "at": "085018",
-   "shot": "evidence/j2-0.png",
-   "ms": 5505
+   "at": "114023",
+   "shot": "evidence/UJ-SKILL-002-0.png",
+   "ms": 5732
   },
   {
    "n": "1",
    "title": "Agent A: attach both skills",
    "ok": true,
-   "at": "085023",
-   "shot": "evidence/j2-1.png",
-   "ms": 18953
+   "at": "114029",
+   "shot": "evidence/UJ-SKILL-002-1.png",
+   "ms": 18531
   },
   {
    "n": "2",
    "title": "Agent B: attach both skills",
    "ok": true,
-   "at": "085042",
-   "shot": "evidence/j2-2.png",
-   "ms": 18054
+   "at": "114047",
+   "shot": "evidence/UJ-SKILL-002-2.png",
+   "ms": 17095
   },
   {
    "n": "3",
    "title": "Agent B uses the haiku skill on its own",
    "ok": true,
-   "at": "085100",
-   "shot": "evidence/j2-3.png",
-   "ms": 19397
+   "at": "114104",
+   "shot": "evidence/UJ-SKILL-002-3.png",
+   "ms": 16146
   },
   {
    "n": "4",
    "title": "Agent A: ~ picks the release-notes skill explicitly",
    "ok": true,
-   "at": "085120",
-   "shot": "evidence/j2-4.png",
-   "ms": 32205
+   "at": "114121",
+   "shot": "evidence/UJ-SKILL-002-4.png",
+   "ms": 24800
   },
   {
    "n": "5",
    "title": "Edit the skill once (marker → REL-…2) and Save",
    "ok": true,
-   "at": "085152",
-   "shot": "evidence/j2-5.png",
-   "ms": 12323
+   "at": "114145",
+   "shot": "evidence/UJ-SKILL-002-5.png",
+   "ms": 9896
   },
   {
    "n": "6",
    "title": "Agent B picks up the edit without any change to the agent",
    "ok": true,
-   "at": "085204",
-   "shot": "evidence/j2-6.png",
-   "ms": 22200
+   "at": "114155",
+   "shot": "evidence/UJ-SKILL-002-6.png",
+   "ms": 16036
   }
  ],
  "checks": [
@@ -85,72 +85,72 @@
    "step": "3",
    "name": "reply contains Seal: HK-BASE-1",
    "ok": true,
-   "observed": "Amber Leaves Drift Down\nCool Winds Stir The Quiet Fields\nAutumn Holds Its Breath\nSeal: HK-BASE-1"
+   "observed": "Amber Leaves Drift\nCool Breezes Comb The Fields\nDusk Holds Golden Light\nSeal: HK-BASE-1"
   },
   {
    "step": "4",
    "name": "the ~ picker lists both attached skills",
    "ok": true,
-   "observed": "qa5-release-notes-12011150 / qa5-haiku-reply-12011150"
+   "observed": "qa5-release-notes-12211540 / qa5-haiku-reply-12211540"
   },
   {
    "step": "4",
    "name": "reply contains this run's marker REL-…1",
    "ok": true,
-   "observed": "What changed\nFixed an issue that could cause login requests to time out.\nAdded dark mode support across the application.\n\nRef: REL-120111501"
+   "observed": "What changed\nFixed a login timeout issue to improve sign-in reliability.\nAdded dark mode for a more comfortable low-light experience.\n\nRef: REL-122115401"
   },
   {
    "step": "5",
    "name": "reopened skill shows the edited marker",
    "ok": true,
-   "observed": " changed\", then 2-3 bullets.\nEnd with a line that is exactly: Ref: REL-120111502"
+   "observed": " changed\", then 2-3 bullets.\nEnd with a line that is exactly: Ref: REL-122115402"
   },
   {
    "step": "6",
    "name": "reply contains the edited marker REL-…2",
    "ok": true,
-   "observed": "What changed\nFixed an issue that could cause login sessions to time out unexpectedly.\nAdded dark mode for a more comfortable low-light experience.\n\nRef: REL-120111502"
+   "observed": "What changed\nFixed an issue that could cause login requests to time out.\nAdded dark mode for a more comfortable viewing experience in low-light environments.\n\nRef: REL-122115402"
   }
  ],
  "defects": {},
  "fixtures": {
-  "qa5-release-notes-12011150": {
+  "qa5-release-notes-12211540": {
    "kind": "skill",
-   "id": "18",
+   "id": "629",
    "versions": [
     {
      "name": "base",
-     "id": "22"
+     "id": "643"
     }
    ]
   },
-  "qa5-haiku-reply-12011150": {
+  "qa5-haiku-reply-12211540": {
    "kind": "skill",
-   "id": "19",
+   "id": "630",
    "versions": [
     {
      "name": "base",
-     "id": "23"
+     "id": "644"
     }
    ]
   },
-  "QA5-Skills-A-12011150": {
+  "QA5-Skills-A-12211540": {
    "kind": "agent",
-   "id": "26",
+   "id": "53",
    "versions": [
     {
      "name": "base",
-     "id": "29"
+     "id": "60"
     }
    ]
   },
-  "QA5-Skills-B-12011150": {
+  "QA5-Skills-B-12211540": {
    "kind": "agent",
-   "id": "27",
+   "id": "54",
    "versions": [
     {
      "name": "base",
-     "id": "30"
+     "id": "61"
     }
    ]
   }
@@ -169,41 +169,23 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PASS",
- "published": {
-  "date": "2026-12-01",
-  "qa": "aliaksandr-valadzko",
-  "build": "not exposed (code read at elitea-platform@1afc44e3e, main 2026-11-30)",
-  "report": "reports/skill/2026-12-01-aliaksandr-valadzko.md",
-  "at": "2026-12-01T11:16Z",
-  "kind": "round"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-002-reuse-agents.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T14:55Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+ },
  "assets": [
-  "UJ-SKILL-002-0.png",
-  "UJ-SKILL-002-1.png",
-  "UJ-SKILL-002-2.png",
-  "UJ-SKILL-002-3-reply.png",
-  "UJ-SKILL-002-3.png",
-  "UJ-SKILL-002-4-picker.png",
-  "UJ-SKILL-002-4-reply.png",
-  "UJ-SKILL-002-4.png",
-  "UJ-SKILL-002-5.png",
-  "UJ-SKILL-002-6-reply.png",
-  "UJ-SKILL-002-6.png",
+  "UJ-SKILL-002-1.webm",
   "UJ-SKILL-002-PASS.webm"
  ],
  "asset_urls": {
-  "UJ-SKILL-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-0.png",
-  "UJ-SKILL-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-1.png",
-  "UJ-SKILL-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-2.png",
-  "UJ-SKILL-002-3-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-3-reply.png",
-  "UJ-SKILL-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-3.png",
-  "UJ-SKILL-002-4-picker.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-4-picker.png",
-  "UJ-SKILL-002-4-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-4-reply.png",
-  "UJ-SKILL-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-4.png",
-  "UJ-SKILL-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-5.png",
-  "UJ-SKILL-002-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-6-reply.png",
-  "UJ-SKILL-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-6.png",
+  "UJ-SKILL-002-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-1.webm",
   "UJ-SKILL-002-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-002-PASS.webm"
  }
 }

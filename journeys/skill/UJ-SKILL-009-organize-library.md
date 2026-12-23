@@ -51,3 +51,20 @@ private and put it in a **Pinned** group (`how-tos/entity-management/organizing-
 **Folder** column.
 Control run for J4: for step 7, open the skill by its page address (the link a user would share) and compare with the
 toolkit page's **Copy link**, so a missing action is the skill editor, not the platform.
+
+#### J9 — TMS cases checked (dev = source of truth)
+4 cases run in this round (run `12221413`, 2026-12-22): 3 same, 1 differ, 0 blocked by an existing issue. Not run: ELITEA-2433 tagging flow (tags are seeded over the API). ELITEA-4331 (Share link in Run History) belongs to UJ-SKILL-007.
+
+| TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
+|---|---|---|---|---|---|
+| ELITEA-3751 | Search skills by name (step 1) | WORKS | SAME | The list narrows to the searched skill and clearing the search lists all 4. NG filters as you type; dev filters after **Enter**. Not run: part of a name, a name with no match | none |
+| ELITEA-3752 | Search skills by tag (step 2) | WORKS | SAME | One tag shows the skills with it; two tags show only the skills with both (AND); clearing lists all 4 | none |
+| ELITEA-2435 | Skill pin and unpin (step 5) | WORKS | DIFFERS | NG shows **Unpin** on the card and lists the skill in a **Pinned** group; the card stays in its place. Dev moves the card to the top and has no Pinned group. Not run: pin from the skill page menu, unpin, the "no longer pinned" state | none: design change, the new docs describe the Pinned group |
+| ELITEA-2439 | Copy link copies a valid URL to the skill and version (step 7) | WORKS | SAME | The skill page has a Share / Copy link action and a "copied" toast. Not run: the version in the link, opening the pasted link in a new tab | [#3399](https://github.com/elitea-ng/elitea-platform/issues/3399) (closed, fixed; no longer reproduces on 2026-12-22) |
+
+#### J9 — Extra features in NG and notes (not defects)
+- Folders: dev opens a folder from the filters panel (`?folder=<id>`) and shows a blank view when it is empty; NG keeps the folder in the address as `?entity_folder=` and says "No skills yet". The emptied folder stays in both. No TMS case covers folders.
+- Remove from folder: dev has it in the card's folder-icon menu, not in the ⋮ menu as the old docs say.
+- Table view: NG shows Name & Description, Authors, Created, Folder and Actions; dev has no Folder column. No TMS case covers the table.
+- Dev has Share at two places of the skill ⋮ menu (VERSION and SKILL); NG has one action on the skill page.
+- The 2026-12-21 run stopped at the tag filter because of a spec problem. The 2026-12-22 run passes all 18 checks.

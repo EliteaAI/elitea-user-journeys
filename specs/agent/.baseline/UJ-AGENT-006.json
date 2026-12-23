@@ -1,0 +1,113 @@
+{
+ "spec": "UJ-AGENT-006-export-import-fork.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent shows the pipeline under Tools",
+   "cond": "await poll(async () => (await tools().innerText()).includes(pipe.name), Boolean, 15000)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the export icon is shown",
+   "cond": "await exp.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a file downloads (.md / .zip / .json)",
+   "cond": "/\\.(md|zip|json)$/i.test(file)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the export carries the nested pipeline (a .zip with both, as the old app)",
+   "cond": "/\\.zip$/i.test(file)",
+   "defect": "D6"
+  },
+  {
+   "step": "2",
+   "name": "the dialog lists the agent",
+   "cond": "txt.includes(porter.name)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the dialog lists the nested pipeline",
+   "cond": "txt.includes(pipe.name)",
+   "defect": "D6"
+  },
+  {
+   "step": "2",
+   "name": "no refusal is shown",
+   "cond": "(await page.getByTestId('agents-import-refusal').count()) === 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the import finishes with the done view",
+   "cond": "done",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no \"The import failed\" message",
+   "cond": "!/The import failed/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a new copy of the agent exists",
+   "cond": "!!copy",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the copy shows the pipeline under Tools",
+   "cond": "/porter-pipe/i.test(t)",
+   "defect": "D6"
+  },
+  {
+   "step": "4",
+   "name": "the copy answers with the original marker",
+   "cond": "(r?.text || '').includes(ORIG)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the hire wizard opens",
+   "cond": "/Version|Choose a version/.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the review says Fork",
+   "cond": "/Fork/.test(review)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the fork completes",
+   "cond": "done",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the forked agent shows it was forked",
+   "cond": "/fork/i.test(body)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the fork replies without an error",
+   "cond": "!!r?.done && !/error|failed|refused/i.test(r.text || '')",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "a Viewer has no usable Import",
+   "cond": "!shown || !enabled",
+   "defect": "D7"
+  }
+ ]
+}

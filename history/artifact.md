@@ -4,6 +4,11 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 13:57 UTC | rerun (retest) | [UJ-ARTIFACT-013](artifact/UJ-ARTIFACT-013.md) | agent-reads-media | dzianisslava | demo.elitea.ai | ? | `12211531` | PARTIAL | KNOWN | D9 | [report](../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
+| 2026-12-21 13:57 UTC | rerun (retest) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | ? | `12211518` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D16 | [report](../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
+| 2026-12-21 13:57 UTC | rerun (retest) | [UJ-ARTIFACT-014](artifact/UJ-ARTIFACT-014.md) | chat-output | dzianisslava | demo.elitea.ai | ? | `12211517` | PARTIAL | KNOWN | D9 | [report](../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
+| 2026-12-21 13:57 UTC | rerun (retest) | [UJ-ARTIFACT-011](artifact/UJ-ARTIFACT-011.md) | retention | dzianisslava | demo.elitea.ai | ? | `12211513` | PASS | KNOWN | D1 | [report](../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
+| 2026-12-21 13:57 UTC | rerun (retest) | [UJ-ARTIFACT-010](artifact/UJ-ARTIFACT-010.md) | find-fast | dzianisslava | demo.elitea.ai | ? | `12211511` | PASS | KNOWN | D1 | [report](../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) |
 | 2026-12-21 11:06 UTC | rerun (retest) | [UJ-ARTIFACT-013](artifact/UJ-ARTIFACT-013.md) | agent-reads-media | dzianisslava | demo.elitea.ai | ? | `12210837` | PARTIAL | KNOWN | D7 | [report](../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) |
 | 2026-12-21 11:06 UTC | rerun (retest) | [UJ-ARTIFACT-021](artifact/UJ-ARTIFACT-021.md) | file-types | dzianisslava | demo.elitea.ai | ? | `12181803` | KNOWN (D4, D7, D15, D16, D17, D18) | KNOWN | D16 | [report](../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) |
 | 2026-12-21 11:06 UTC | rerun (retest) | [UJ-ARTIFACT-014](artifact/UJ-ARTIFACT-014.md) | chat-output | dzianisslava | demo.elitea.ai | ? | `12181801` | PARTIAL | KNOWN | D9 | [report](../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) |

@@ -1,0 +1,83 @@
+{
+ "spec": "UJ-AGENT-015-published-model-override.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent has a published version (API read after the UI publish)",
+   "cond": "pub > 0",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the chat names the published agent",
+   "cond": "(await page.getByTestId('participants-section-Agents').innerText().catch(() => '')).includes(bot.name)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the model chip shows the owner model A",
+   "cond": "(await chip()).includes(MODEL_A)",
+   "defect": "D20"
+  },
+  {
+   "step": "2",
+   "name": "the model chip shows GPT-6-Luna at once",
+   "cond": "(await chip()).includes(MODEL_B)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply contains OVR-1",
+   "cond": "(r?.text || '').includes('OVR-1')",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "no override error on screen",
+   "cond": "(await errorBanner()) === 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the reply comes from the picked model (GPT-6-Luna says OpenAI/ChatGPT, not Claude/Anthropic; ctrl-j15-model-identity)",
+   "cond": "!/claude|anthropic/i.test(r?.text || '')",
+   "defect": "D19"
+  },
+  {
+   "step": "4",
+   "name": "the starter is offered in the new chat",
+   "cond": "shown",
+   "defect": "D16"
+  },
+  {
+   "step": "4",
+   "name": "the reply contains OVR-1",
+   "cond": "(r?.text || '').includes('OVR-1')",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "no override error on screen",
+   "cond": "(await errorBanner()) === 0",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply in the team project contains OVR-1",
+   "cond": "(r?.text || '').includes('OVR-1')",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the team-project reply comes from the picked model, not Claude",
+   "cond": "!/claude|anthropic/i.test(r?.text || '')",
+   "defect": "D19"
+  },
+  {
+   "step": "6",
+   "name": "the owner agent still uses model A",
+   "cond": "(await chip()).includes(MODEL_A)",
+   "defect": null
+  }
+ ]
+}

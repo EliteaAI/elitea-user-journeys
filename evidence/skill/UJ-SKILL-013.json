@@ -1,65 +1,65 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-013-create-skill-in-chat.js",
- "run": "12141317",
+ "run": "12221728",
  "base": "https://demo.elitea.ai",
- "project": "<RUN_PID>",
+ "project": "33",
  "ok": false,
  "steps": [
   {
    "n": "0",
    "title": "Pick unique names and check they are free (API)",
    "ok": true,
-   "at": "091742",
-   "shot": "evidence/j13-0.png",
-   "ms": 8869
+   "at": "132836",
+   "shot": "evidence/UJ-SKILL-013-0.png",
+   "ms": 8840
   },
   {
    "n": "1",
    "title": "New chat, switch the builder module and Ask User on",
    "ok": true,
-   "at": "091751",
-   "shot": "evidence/j13-1.png",
-   "ms": 15661
+   "at": "132845",
+   "shot": "evidence/UJ-SKILL-013-1.png",
+   "ms": 15351
   },
   {
    "n": "2",
    "title": "Ask with full information",
-   "ok": true,
-   "at": "091806",
-   "shot": "evidence/j13-2.png",
-   "ms": 15254
+   "ok": false,
+   "at": "132900",
+   "shot": "evidence/UJ-SKILL-013-2.png",
+   "ms": 192436
   },
   {
    "n": "3",
    "title": "Open the skill from the chat",
    "ok": false,
-   "at": "091822",
-   "shot": "evidence/j13-3.png",
-   "ms": 25880
+   "at": "133213",
+   "shot": "evidence/UJ-SKILL-013-3.png",
+   "ms": 34513
   },
   {
    "n": "4",
    "title": "Check the chat's participants",
    "ok": true,
-   "at": "091847",
-   "shot": "evidence/j13-4.png",
-   "ms": 7392
+   "at": "133247",
+   "shot": "evidence/UJ-SKILL-013-4.png",
+   "ms": 6475
   },
   {
    "n": "5",
    "title": "Ask with too little information, answer the card",
-   "ok": true,
-   "at": "091855",
-   "shot": "evidence/j13-5.png",
-   "ms": 49271
+   "ok": false,
+   "at": "133254",
+   "shot": "evidence/UJ-SKILL-013-5.png",
+   "ms": 136975
   },
   {
    "n": "6",
    "title": "Builder module off: no skill is created",
    "ok": true,
-   "at": "091944",
-   "shot": "evidence/j13-6.png",
-   "ms": 44676
+   "at": "133511",
+   "shot": "evidence/UJ-SKILL-013-6.png",
+   "ms": 43696
   }
  ],
  "checks": [
@@ -67,32 +67,32 @@
    "step": "0",
    "name": "neither name is in the Skills list yet",
    "ok": true,
-   "observed": "qa5-chlog-091744: false, qa5-nobuilder-091744: false"
+   "observed": "qa5-chlog-132838: false, qa5-nobuilder-132838: false"
   },
   {
    "step": "1",
    "name": "builder module label in this build",
    "ok": true,
    "info": true,
-   "observed": "Skills Builder"
+   "observed": "Agent & Pipeline Builder"
   },
   {
    "step": "1",
    "name": "the Modules list has a skill-builder module (Elitea Builder or Skills Builder)",
    "ok": true,
-   "observed": "Today\n1 needs you\nCreate a skill called 'qa5-nobuilder-073750'. Desc\nFinished\nCreate a skill for onboarding\nFinished\nCreate a skill called 'qa5-chlog-073750'. Descript\nFinished\nCreate a skill called 'qa5-chlog-073544'. Descript\nFinished, unread\nCreate a skill for onboarding\nNeeds your input\nCreate a"
+   "observed": "Today\nQA5-Files-Agent-12221621\nFinished\nShort Poem About the Sea\nFinished\nqa5-j17-12221440-parent\nFinished\nqa5-j16-12221432-full\nFinished\nCreate Recipe Idea Skill\nFinished, unread\nOnboarding Checklist Skill\nFinished\nGit Changelog Skill Creation\nFinished\nCreate Changelog Skill\nFinished\nYesterday\n17\nP"
   },
   {
    "step": "1",
-   "name": "Skills Builder and Ask User are on",
+   "name": "Agent & Pipeline Builder and Ask User are on",
    "ok": true,
    "observed": "before: builder false, ask user false"
   },
   {
    "step": "2",
-   "name": "the chat names the new skill qa5-chlog-091744 as a link",
-   "ok": true,
-   "observed": "/app/skills/58"
+   "name": "the chat names the new skill qa5-chlog-132838 as a link",
+   "ok": false,
+   "observed": "f git commit messages into a user-friendly changelog.\nInstructions: Groups raw commit messages into Added, Changed, and Fixed, with one short plain-language bullet per item.\nSkill ID: 847\nVersion: 872"
   },
   {
    "step": "2",
@@ -102,29 +102,21 @@
   },
   {
    "step": "2",
-   "name": "the Skills list has the skill qa5-chlog-091744",
+   "name": "the Skills list has the skill qa5-chlog-132838",
    "ok": true,
    "observed": "matches: 1"
   },
   {
    "step": "3",
-   "name": "link target",
-   "ok": true,
-   "info": true,
-   "observed": "https://demo.elitea.ai/app/skills/58"
-  },
-  {
-   "step": "3",
    "name": "the link opens the skill itself (editor with its instructions)",
    "ok": false,
-   "observed": "no skill editor at https://demo.elitea.ai/app/skills/58 (the Skills list is shown instead)",
-   "defect": "D1"
+   "observed": "the reply has no link named qa5-chlog-132838: Created the skill qa5-chlog-132838.\n\nDescription: Turns a list of git commit messages into a user-friendly changelog.\nInstructions: Groups raw commit messages i"
   },
   {
    "step": "4",
    "name": "the new skill is not a participant of the chat",
    "ok": true,
-   "observed": "Participants / Maryna Apanasik / M / Maryna Apanasik"
+   "observed": "Participants / No participants"
   },
   {
    "step": "4",
@@ -135,49 +127,18 @@
   {
    "step": "5",
    "name": "a question card appears (1 to 4 questions) and no skill is created before it is answered",
-   "ok": true,
-   "observed": "Question 1 of 3"
-  },
-  {
-   "step": "5",
-   "name": "questions in the card",
-   "ok": true,
-   "info": true,
-   "observed": "3"
-  },
-  {
-   "step": "5",
-   "name": "the card had 1 to 4 questions",
-   "ok": true,
-   "observed": "questions: 3"
-  },
-  {
-   "step": "5",
-   "name": "after the answers the reply names the new skill as a link",
-   "ok": true,
-   "observed": "Created the Onboarding Assistant skill for guided employee onboarding checklists and progress tracking."
-  },
-  {
-   "step": "5",
-   "name": "the question card does not come back",
-   "ok": true,
-   "observed": "card visible: false"
-  },
-  {
-   "step": "5",
-   "name": "the Skills list has the skill \"Onboarding Assistant\"",
-   "ok": true,
-   "observed": "matches: 1 (skills before: 21)"
+   "ok": false,
+   "observed": "no card within 120 s"
   },
   {
    "step": "6",
    "name": "the reply has no skill link (nothing was created)",
    "ok": true,
-   "observed": "ave access to a skill-creation tool or API in this chat, so I can’t verify or actually create it. Use the following configuration:\n\nName: qa5-nobuilder-091744\nDescription: Turns a list of ingredients into a recipe idea.\nInstructions: Given a list of ingredients, suggest one simple recipe with steps."
+   "observed": "Elitea\nWorked for <1s"
   },
   {
    "step": "6",
-   "name": "the Skills list has no skill qa5-nobuilder-091744",
+   "name": "the Skills list has no skill qa5-nobuilder-132838",
    "ok": true,
    "observed": "exact matches: 0"
   },
@@ -189,16 +150,14 @@
    "observed": "builder was off"
   }
  ],
- "defects": {
-  "D1": "reproduced"
- },
+ "defects": {},
  "fixtures": {},
  "watched": {},
  "server_errors": [],
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "FAIL",
  "id": "UJ-SKILL-013",
  "slug": "create-skill-in-chat",
  "n": 13,
@@ -207,57 +166,21 @@
  "area": "skill",
  "old_status": "WORKS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-14",
-  "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-14 (chat module list still has **Skills Builder** / **Project Context Builder**, i.e. predates TMS 5181 / EliteaAI/elitea_issues#7383 unified Elitea Builder). Code read at elitea-platform origin/main 5d280bc8. Old app: dev.elitea.ai 2.0.8, project 824 · round scope: **J13 = UJ-SKILL-013 only**, browser sessions `demo8` (`demo10` was busy with the parallel round `skills-j12`) and `old13`.",
-  "report": "reports/skill/2026-12-14-maryna-apanasik-UJ-SKILL-013.md",
-  "kind": "round",
-  "at": "2026-12-14T09:34Z"
- },
  "journey_doc": "journeys/skill/UJ-SKILL-013-create-skill-in-chat.md",
+ "published": {
+  "date": "2026-12-23",
+  "qa": "maryna-apanasik",
+  "build": "?",
+  "report": "reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-23T07:05Z",
+  "reason": "retest",
+  "note": "Rerun of UJ-SKILL-008, 009, 010, 013 and 016 on 2026-12-22 after the spec fixes (#264, #268); the 2026-12-21 runs of these five failed on spec timeouts"
+ },
  "assets": [
-  "UJ-SKILL-013-0-skills-list.png",
-  "UJ-SKILL-013-0.png",
-  "UJ-SKILL-013-1-modules-on.png",
-  "UJ-SKILL-013-1.png",
-  "UJ-SKILL-013-1.webm",
-  "UJ-SKILL-013-2-full-request.png",
-  "UJ-SKILL-013-2-skills-list.png",
-  "UJ-SKILL-013-2.png",
-  "UJ-SKILL-013-3-link-target.png",
-  "UJ-SKILL-013-3.png",
-  "UJ-SKILL-013-4-participants.png",
-  "UJ-SKILL-013-4.png",
-  "UJ-SKILL-013-5-after-answers.png",
-  "UJ-SKILL-013-5-card.png",
-  "UJ-SKILL-013-5.png",
-  "UJ-SKILL-013-6-builder-off-reply.png",
-  "UJ-SKILL-013-6-builder-off.png",
-  "UJ-SKILL-013-6-skills-list.png",
-  "UJ-SKILL-013-6.png",
-  "UJ-SKILL-013-KNOWN.webm"
+  "UJ-SKILL-013-FAIL.webm"
  ],
  "asset_urls": {
-  "UJ-SKILL-013-0-skills-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-0-skills-list.png",
-  "UJ-SKILL-013-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-0.png",
-  "UJ-SKILL-013-1-modules-on.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-1-modules-on.png",
-  "UJ-SKILL-013-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-1.png",
-  "UJ-SKILL-013-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-1.webm",
-  "UJ-SKILL-013-2-full-request.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-2-full-request.png",
-  "UJ-SKILL-013-2-skills-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-2-skills-list.png",
-  "UJ-SKILL-013-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-2.png",
-  "UJ-SKILL-013-3-link-target.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-3-link-target.png",
-  "UJ-SKILL-013-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-3.png",
-  "UJ-SKILL-013-4-participants.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-4-participants.png",
-  "UJ-SKILL-013-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-4.png",
-  "UJ-SKILL-013-5-after-answers.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-5-after-answers.png",
-  "UJ-SKILL-013-5-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-5-card.png",
-  "UJ-SKILL-013-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-5.png",
-  "UJ-SKILL-013-6-builder-off-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-6-builder-off-reply.png",
-  "UJ-SKILL-013-6-builder-off.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-6-builder-off.png",
-  "UJ-SKILL-013-6-skills-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-6-skills-list.png",
-  "UJ-SKILL-013-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-6.png",
-  "UJ-SKILL-013-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-KNOWN.webm"
+  "UJ-SKILL-013-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-013-FAIL.webm"
  }
 }

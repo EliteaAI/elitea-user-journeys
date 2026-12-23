@@ -1,8 +1,8 @@
 # UJ-ARTIFACT-011 — Keep storage tidy with retention: latest run
 
-**KNOWN** · run `12181100` · published 2026-12-21 11:06 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
+**KNOWN** · run `12211513` · published 2026-12-21 13:57 UTC · dzianisslava · rerun · demo.elitea.ai · journey verdict **PASS** · old app **WORKS. Minor deviations from TMS** · priority 2
 
-Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-21-1106-dzianisslava-rerun.md](../../reports/artifact/2026-12-21-1106-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
+Journey: [UJ-ARTIFACT-011](../../journeys/artifact/UJ-ARTIFACT-011-retention.md) · spec: [UJ-ARTIFACT-011-retention.js](../../specs/artifact/journeys/UJ-ARTIFACT-011-retention.js) · report: [2026-12-21-1357-dzianisslava-rerun.md](../../reports/artifact/2026-12-21-1357-dzianisslava-rerun.md) · [history](../../history/artifact/UJ-ARTIFACT-011.md) · all files: Release [`evidence-artifact`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-artifact)
 
 🎬 **Video of the whole run:** [UJ-ARTIFACT-011-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-KNOWN.webm) (download; GitHub doesn't play release videos inline)
 
@@ -38,6 +38,7 @@ Known defects: **D1** reproduced
 - ✔ the policy is still 10 days after Cancel → "Retention Policy: 10 days"
 
 ![UJ-ARTIFACT-011-3.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-3.png)
+![UJ-ARTIFACT-011-3-error.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-3-error.png)
 
 ## Step 4 ✔ Save a new retention
 
@@ -64,8 +65,8 @@ Known defects: **D1** reproduced
 
 ## Step 7 ✔ Editing the retention of a pinned bucket keeps it pinned
 
-- ✔ the bucket is pinned (Unpin is offered) → "Unpin qa5-ret-12181100"
-- ✔ the bucket is still pinned → "Unpin qa5-ret-12181100"
+- ✔ the bucket is pinned (Unpin is offered) → "Unpin qa5-ret-12211513"
+- ✔ the bucket is still pinned → "Unpin qa5-ret-12211513"
 - ✔ the pinned bucket now says 30 days → "Retention Policy: 30 days"
 
 ![UJ-ARTIFACT-011-7.png](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-artifact/UJ-ARTIFACT-011-7.png)

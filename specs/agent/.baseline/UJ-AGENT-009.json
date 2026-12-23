@@ -1,0 +1,71 @@
+{
+ "spec": "UJ-AGENT-009-published-version-in-chat.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "three versions are published (API read after the UI publish)",
+   "cond": "pubCount === 3",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the version selector is shown for the added agent",
+   "cond": "(await selector().count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the selector shows V2 after the switch",
+   "cond": "(await selectorText()).includes(seeded.label[2])",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the selector shows V1 (no revert to V3)",
+   "cond": "(await selectorText()).includes(seeded.label[1])",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "reply carries the V1 marker",
+   "cond": "r.text.includes(REF(1))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "selector still shows V1",
+   "cond": "(await selectorText()).includes(seeded.label[1])",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "1st reply carries the V2 marker",
+   "cond": "r1.text.includes(REF(2))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "2nd reply still carries V2 (no revert to latest)",
+   "cond": "r2.text.includes(REF(2))",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "selector stays V2",
+   "cond": "(await selectorText()).includes(seeded.label[2])",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the user is told that the version is unpublished",
+   "cond": "notice > 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the step-4 chat still shows its history (both V2 replies)",
+   "cond": "hist >= 2",
+   "defect": null
+  }
+ ]
+}

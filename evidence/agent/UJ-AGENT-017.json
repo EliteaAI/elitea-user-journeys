@@ -1,65 +1,65 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-017-edit-agent-with-history.js",
- "run": "12111652",
+ "run": "12211736",
  "base": "https://demo.elitea.ai",
- "project": "18",
- "ok": false,
+ "project": "15",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed: agent QA5-hist (Ref HIST1) + 3 test-chat messages",
    "ok": true,
-   "at": "135237",
-   "shot": "evidence/j17-0.png",
-   "ms": 57366
+   "at": "143614",
+   "shot": "evidence/UJ-AGENT-017-0.png",
+   "ms": 32189
   },
   {
    "n": "1",
    "title": "Model selector → pick the Shared model GPT-6-Luna, Save, reload",
    "ok": true,
-   "at": "135334",
-   "shot": "evidence/j17-1.png",
-   "ms": 28354
+   "at": "143646",
+   "shot": "evidence/UJ-AGENT-017-1.png",
+   "ms": 16778
   },
   {
    "n": "2",
    "title": "Change the instructions to Ref HIST2, Save — no override error",
    "ok": true,
-   "at": "135403",
-   "shot": "evidence/j17-2.png",
-   "ms": 19206
+   "at": "143703",
+   "shot": "evidence/UJ-AGENT-017-2.png",
+   "ms": 20837
   },
   {
    "n": "3",
    "title": "Save As Version v2 (Ref HISTV2) — no override error",
    "ok": true,
-   "at": "135422",
-   "shot": "evidence/j17-3.png",
-   "ms": 13243
+   "at": "143724",
+   "shot": "evidence/UJ-AGENT-017-3.png",
+   "ms": 12348
   },
   {
    "n": "4",
    "title": "Switch to base, then to v2 — selected version marked, each answers with its own Ref",
-   "ok": false,
-   "at": "135435",
-   "shot": "evidence/j17-4.png",
-   "ms": 239231
+   "ok": true,
+   "at": "143736",
+   "shot": "evidence/UJ-AGENT-017-4.png",
+   "ms": 32462
   },
   {
    "n": "5",
    "title": "Set v2 as default — default marker on v2",
    "ok": true,
-   "at": "135834",
-   "shot": "evidence/j17-5.png",
-   "ms": 28778
+   "at": "143808",
+   "shot": "evidence/UJ-AGENT-017-5.png",
+   "ms": 18065
   },
   {
    "n": "6",
    "title": "Open Model settings for v2 — modal opens, Apply closes it, model kept",
    "ok": true,
-   "at": "135903",
-   "shot": "evidence/j17-6.png",
-   "ms": 22767
+   "at": "143827",
+   "shot": "evidence/UJ-AGENT-017-6.png",
+   "ms": 15879
   }
  ],
  "checks": [
@@ -109,7 +109,7 @@
    "step": "2",
    "name": "the test chat (with history) answers with HIST2",
    "ok": true,
-   "observed": "Hi!\nRef: HIST2-12111652"
+   "observed": "Hi!\nRef: HIST2-12211736"
   },
   {
    "step": "3",
@@ -121,7 +121,7 @@
    "step": "3",
    "name": "the version selector shows v2",
    "ok": true,
-   "observed": "v2 – 11.12.2026"
+   "observed": "v2 – 21.12.2026"
   },
   {
    "step": "3",
@@ -145,7 +145,7 @@
    "step": "4",
    "name": "base answers with HIST2",
    "ok": true,
-   "observed": "Hi again!\nRef: HIST2-12111652"
+   "observed": "Hi again!\nRef: HIST2-12211736"
   },
   {
    "step": "4",
@@ -157,20 +157,20 @@
    "step": "4",
    "name": "the version list marks v2 as selected (check mark)",
    "ok": true,
-   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM"
+   "observed": "v2 – 21.12.2026\nAliaksandr Valadzko · Dec 21, 2026, 5:37 PM"
   },
   {
    "step": "4",
    "name": "v2 answers with HISTV2",
-   "ok": false,
-   "observed": "",
+   "ok": true,
+   "observed": "What would you like me to do once more?\nRef: HISTV2-12211736",
    "defect": "D18"
   },
   {
    "step": "5",
    "name": "the version menu offers \"Set as default\"",
    "ok": true,
-   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM · base · Set as default · Delete version"
+   "observed": "v2 – 21.12.2026\nAliaksandr Valadzko · Dec 21, 2026, 5:37 PM · base · Set as default · Delete version"
   },
   {
    "step": "5",
@@ -188,7 +188,7 @@
    "step": "5",
    "name": "after reload the Default marker is on v2",
    "ok": true,
-   "observed": "v2 – 11.12.2026\nAksana Bakovets · Dec 11, 2026, 4:54 PM\nDEFAULT"
+   "observed": "v2 – 21.12.2026\nAliaksandr Valadzko · Dec 21, 2026, 5:37 PM\nDEFAULT"
   },
   {
    "step": "5",
@@ -200,14 +200,14 @@
    "step": "6",
    "name": "the Model settings modal opens with Cancel and Apply",
    "ok": true,
-   "observed": "Model settings\n\nReasoning effort\n\nMedium\n\nLow\nMedium\nHigh\n\nMax tokens\n\nMax: 128000\nAuto\nCustom\n​\nVision\nReasoning\nCancel\nApply"
+   "observed": "Model settings\n\nReasoning effort\n\nAlways on\n\nThis model always thinks and cannot be switched off.\n\nMax tokens\n\nMax: 128000\nAuto\nCustom\n​\nVision\nReasoning\nCancel\nApply"
   },
   {
    "step": "6",
    "name": "settings shown",
    "ok": true,
    "info": true,
-   "observed": "Model settings Reasoning effort Medium Low Medium High Max tokens Max: 128000 Auto Custom ​ Vision Reasoning Cancel Apply"
+   "observed": "Model settings Reasoning effort Always on This model always thinks and cannot be switched off. Max tokens Max: 128000 Auto Custom ​ Vision Reasoning Cancel Apply"
   },
   {
    "step": "6",
@@ -229,16 +229,16 @@
   }
  ],
  "defects": {
-  "D18": "reproduced"
+  "D18": "not reproduced"
  },
  "fixtures": {
-  "QA5-hist-12111652": {
+  "QA5-hist-12211736": {
    "kind": "agent",
-   "id": "346",
+   "id": "164",
    "versions": [
     {
      "name": "base",
-     "id": "443"
+     "id": "203"
     }
    ]
   }
@@ -248,7 +248,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-AGENT-017",
  "slug": "edit-agent-with-history",
  "n": 17,
@@ -257,15 +257,17 @@
  "area": "agent",
  "old_status": "DIFFERS",
  "report_verdict": "PASS with defects",
- "published": {
-  "date": "2026-12-11",
-  "qa": "AksanaBakovets",
-  "build": "not exposed (code read at elitea-platform@152a0a25e, 2026-12-10)",
-  "report": "reports/agent/2026-12-11-AksanaBakovets-j17.md",
-  "kind": "round",
-  "at": "2026-12-11T14:27Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-017-edit-agent-with-history.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-017-0.png",
   "UJ-AGENT-017-1-menu.png",
@@ -275,12 +277,13 @@
   "UJ-AGENT-017-3.png",
   "UJ-AGENT-017-4-base-reply.png",
   "UJ-AGENT-017-4-menu.png",
+  "UJ-AGENT-017-4-v2-reply.png",
   "UJ-AGENT-017-4.png",
   "UJ-AGENT-017-5-menu.png",
   "UJ-AGENT-017-5.png",
   "UJ-AGENT-017-6-modal.png",
   "UJ-AGENT-017-6.png",
-  "UJ-AGENT-017-KNOWN.webm"
+  "UJ-AGENT-017-PASS.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-017-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-0.png",
@@ -291,11 +294,32 @@
   "UJ-AGENT-017-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-3.png",
   "UJ-AGENT-017-4-base-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4-base-reply.png",
   "UJ-AGENT-017-4-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4-menu.png",
+  "UJ-AGENT-017-4-v2-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4-v2-reply.png",
   "UJ-AGENT-017-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-4.png",
   "UJ-AGENT-017-5-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5-menu.png",
   "UJ-AGENT-017-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-5.png",
   "UJ-AGENT-017-6-modal.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6-modal.png",
   "UJ-AGENT-017-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-6.png",
-  "UJ-AGENT-017-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-KNOWN.webm"
- }
+  "UJ-AGENT-017-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-017-PASS.webm"
+ },
+ "heals": [
+  {
+   "at": "2026-12-21T17:40:00Z",
+   "run": "12211733",
+   "step": "2",
+   "key": "instr (editInstr helper)",
+   "old": "await instr().click(); ...",
+   "new": "await editInstr(); await instr().click(); ...  // clicks getByRole('group',{name:'Instructions view'}).getByRole('button',{name:'Edit mode'}) when the editor is absent",
+   "why": "saved agent page opens Instructions in a read-only preview; the editor textbox exists only after the Edit mode toggle (same as UJ-AGENT-001)"
+  },
+  {
+   "at": "2026-12-21T17:40:00Z",
+   "run": "12211733",
+   "step": "3",
+   "key": "instr (editInstr helper)",
+   "old": "await instr().click(); ...",
+   "new": "await editInstr(); await instr().click(); ...",
+   "why": "same preview-by-default change (preventive: step 3 also edits Instructions)"
+  }
+ ]
 }

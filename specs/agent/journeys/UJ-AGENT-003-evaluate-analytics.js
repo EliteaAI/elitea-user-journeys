@@ -167,6 +167,10 @@ await step(7, 'Control run: case 3 now expects EVL-NOPE-9 → run again → lowe
   const u = await api('PUT', `/elitea_core/eval_dataset_case/prompt_lib/${PID}/${ds.id}/${c3.id}`, { input: c3.input, expected_output: 'Ref: EVL-NOPE-9' });
   info('case 3 expectation changed (fixture data)', `HTTP ${u.status}`);
   await openRuns();
+  // The comparison names the latest earlier run of this agent. With D5 fixed, step 2 also starts a run against the
+  // agent-only dimension, so that is not always run 1: take the newest row that is there before the control run.
+  await poll(async () => (await runIds()).length, n => n >= 1, 30000, 1000);
+  const prevRun = (await runIds()).sort((a, b) => b - a)[0];
   run2 = await startRun('7', 1);
   const t = await waitDone(run2);
   await expect('the control run finished 3 of 3', /^finished/m.test(t) && /3 of 3 case/.test(t), t);
@@ -180,6 +184,6 @@ await step(7, 'Control run: case 3 now expects EVL-NOPE-9 → run again → lowe
   await card().locator('[data-testid="run-comparison-headline"], [data-testid="run-comparison-none"]').first().waitFor({ timeout: 30000 }).catch(() => {});
   const cmpT = await cmp.innerText().catch(() => '');
   await shot('7-comparison', card());
-  await expect('"Compared with the previous run" names run 1', cmpT.includes('Compared with the previous run') && cmpT.includes(`run ${run1}`), cmpT || ct.slice(0, 300));
+  await expect('"Compared with the previous run" names the latest earlier run', cmpT.includes('Compared with the previous run') && cmpT.includes(`run ${prevRun}`), cmpT || ct.slice(0, 300));
   await expect('the comparison shows a negative Overall score change', /Overall score[\s\S]*[-−]\s?\d/.test(cmpT), cmpT);
 });

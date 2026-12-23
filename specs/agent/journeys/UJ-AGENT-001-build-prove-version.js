@@ -19,6 +19,11 @@ const I1 = `You write release notes. Start every reply with the line: ${M1}. The
 const I2 = `You write release notes. Start every reply with the line: ${M2}. Then give a heading 'WHAT CHANGED' in capitals and one bullet per change.`;
 const saveBtn = () => page.getByTestId('agent-save-button');
 const instr = () => page.getByRole('textbox', { name: 'Instructions' }).first();
+// a saved agent opens Instructions in a read-only preview; the editor exists only after the 'Edit mode' toggle
+const instrEditMode = () => page.getByRole('group', { name: 'Instructions view' }).getByRole('button', { name: 'Edit mode' });
+async function editInstr() {
+  if (!(await instr().isVisible())) { await instrEditMode().click(); await instr().waitFor({ timeout: 15000 }); }
+}
 const trigger = () => page.getByTestId('version-selector-trigger');
 // the trigger reads '<name>' for base and '<name> – <date>' for later versions
 const vname = async () => (await trigger().innerText()).trim().split(' – ')[0];
@@ -70,6 +75,7 @@ await step(4, 'Test chat: send the release message (expect SCRIBE-1)', async () 
 });
 
 await step(5, 'Instructions → replace with SCRIBE-2', async () => {
+  await editInstr();
   await instr().click();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.insertText(I2);
@@ -116,6 +122,7 @@ await step(9, 'Select the first version: instructions show SCRIBE-1', async () =
   await page.locator('[role="option"], [role="menuitem"]').filter({ hasText: first }).filter({ hasNotText: 'v2-caps' }).first().click();
   await poll(vname, v => v === first, 30000);
   await wait(1500);
+  await editInstr();
   const t = await instr().innerText();
   await expect('instructions show SCRIBE-1, not SCRIBE-2', t.includes(`SCRIBE1-${RUN}`) && !t.includes(`SCRIBE2-${RUN}`), t.slice(0, 200));
 });

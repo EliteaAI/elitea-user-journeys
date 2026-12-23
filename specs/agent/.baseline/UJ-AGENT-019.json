@@ -1,0 +1,209 @@
+{
+ "spec": "UJ-AGENT-019-modules-builder.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the fixture opens with every module off",
+   "cond": "Object.values(s).every(v => !v)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Builder module is listed once",
+   "cond": "n === 1",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "${title} is listed once",
+   "cond": "n === 1 && txt === title",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "+ ${label} opens its list",
+   "cond": "open > 0",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "before the switches Save is disabled",
+   "cond": "await saveBtn().isDisabled()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Save is enabled",
+   "cond": "await saveBtn().isEnabled()",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Cancel (the Discard of this app) is shown",
+   "cond": "await page.getByRole('button', { name: 'Cancel', exact: true }).first().isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "Python sandbox and Planner are ON in the grid",
+   "cond": "s.pyodide && s.planner",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "Save is disabled again after saving",
+   "cond": "await saveBtn().isDisabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload Python sandbox + Planner are ON",
+   "cond": "s.pyodide && s.planner",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload no other module is ON",
+   "cond": "Object.entries(s).every(([k, v]) => k === 'pyodide' || k === 'planner' ? true : !v)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "Ask User is ON before the discard",
+   "cond": "await sw('ask_user').isChecked()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "after Discard Ask User is OFF, Python sandbox + Planner stay ON",
+   "cond": "!s.ask_user && s.pyodide && s.planner",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "mod-v2 shows Builder ON and Python sandbox OFF",
+   "cond": "s.internal_mcp && !s.pyodide",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "mod-v2 keeps Planner ON",
+   "cond": "s.planner",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "base: Python sandbox ON, Builder OFF",
+   "cond": "s.pyodide && !s.internal_mcp",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "mod-v2: Builder ON, Python sandbox OFF",
+   "cond": "s.internal_mcp && !s.pyodide",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "base again: Python sandbox ON, Builder OFF",
+   "cond": "s.pyodide && !s.internal_mcp",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "Thoughts show a Python sandbox tool call",
+   "cond": "calls.length > 0 && !skipped",
+   "defect": "D1"
+  },
+  {
+   "step": "8",
+   "name": "the reply has MOD-PY-42",
+   "cond": "/MOD-PY-42/.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "control: the Planner switch drives a tool call in the same chat",
+   "cond": "calls2.length > 0",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "a toast after the copy click",
+   "cond": "t1.length > 0",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "Thoughts show the Builder module tool calls",
+   "cond": "calls.length > 0",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "instructions = Ref: MOD-1 + Ref: MOD-2, nothing else lost",
+   "cond": "/Ref: MOD-1/.test(text) && /Ref: MOD-2/.test(text) && /concise assistant/.test(text)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "Save is enabled after the instructions edit",
+   "cond": "live",
+   "defect": "D2"
+  },
+  {
+   "step": "11",
+   "name": "the second tab saved MOD-3 (Save disabled again)",
+   "cond": "await sv.isDisabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the stale patch changed nothing: instructions stay Ref: MOD-3, no MOD-4",
+   "cond": "/Ref: MOD-3/.test(text) && !/MOD-4/.test(text)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the reply reports a conflict",
+   "cond": "/conflict|changed|stale|refus|modified|mismatch/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "mod-v2 offers \"Delete version\"",
+   "cond": "await item.isEnabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "a confirmation modal opens",
+   "cond": "await dlg.isVisible()",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "a click inside the modal keeps it open",
+   "cond": "await dlg.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "a click on the overlay closes it",
+   "cond": "!(await dlg.isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "the default version has Delete disabled",
+   "cond": "dis",
+   "defect": null
+  },
+  {
+   "step": "12",
+   "name": "mod-v2 is gone from the version list",
+   "cond": "!left.some(t => /^mod-v2\\b/.test(t.trim()))",
+   "defect": null
+  }
+ ]
+}

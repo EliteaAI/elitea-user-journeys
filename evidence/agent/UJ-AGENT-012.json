@@ -1,57 +1,57 @@
 {
  "spec": "specs/agent/journeys/UJ-AGENT-012-safe-publish.js",
- "run": "12111051",
+ "run": "12211641",
  "base": "https://demo.elitea.ai",
- "project": "18",
- "ok": false,
+ "project": "15",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed fixtures (API): agent, broken-LLM agent, skill with TODO + fake key, attach the skill",
    "ok": true,
-   "at": "075150",
-   "shot": "evidence/j12-0.png",
-   "ms": 7032
+   "at": "134119",
+   "shot": "evidence/UJ-AGENT-012-0.png",
+   "ms": 6806
   },
   {
    "n": "1",
    "title": "Attach the skill is set; the agent shows it; the lifecycle menu offers Publish",
    "ok": true,
-   "at": "075157",
-   "shot": "evidence/j12-1.png",
-   "ms": 14539
+   "at": "134126",
+   "shot": "evidence/UJ-AGENT-012-1.png",
+   "ms": 14289
   },
   {
    "n": "2",
    "title": "Publish → Preparation → Continue: validation findings name the skill",
-   "ok": false,
-   "at": "075211",
-   "shot": "evidence/j12-2.png",
-   "ms": 56285
+   "ok": true,
+   "at": "134140",
+   "shot": "evidence/UJ-AGENT-012-2.png",
+   "ms": 55811
   },
   {
    "n": "3",
    "title": "Fix the skill (no TODO, no key) → re-open Publish → Continue → PASS",
    "ok": true,
-   "at": "075308",
-   "shot": "evidence/j12-3.png",
-   "ms": 53802
+   "at": "134236",
+   "shot": "evidence/UJ-AGENT-012-3.png",
+   "ms": 53078
   },
   {
    "n": "4",
    "title": "Open QA5-broken-llm → Publish → Continue: blocked with a message about the model",
    "ok": true,
-   "at": "075402",
-   "shot": "evidence/j12-4.png",
-   "ms": 50674
+   "at": "134329",
+   "shot": "evidence/UJ-AGENT-012-4.png",
+   "ms": 51164
   },
   {
    "n": "5",
    "title": "Block Agent Publishing: Publish disabled with a reason when on; N/A when off",
-   "ok": false,
-   "at": "075452",
-   "shot": "evidence/j12-5.png",
-   "ms": 8932
+   "ok": true,
+   "at": "134420",
+   "shot": "evidence/UJ-AGENT-012-5.png",
+   "ms": 8070
   }
  ],
  "checks": [
@@ -63,9 +63,19 @@
   },
   {
    "step": "1",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "21",
+    "to": "15"
+   }
+  },
+  {
+   "step": "1",
    "name": "the agent page lists the attached skill",
    "ok": true,
-   "observed": "qa5-bad-skill-12111051"
+   "observed": "qa5-bad-skill-12211641"
   },
   {
    "step": "1",
@@ -84,33 +94,33 @@
    "name": "validation report text",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 338\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nCancel\nPublish"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 184\nCritical issues\nskill: qa5-bad-skill-12211641Skill content contains placeholder textReplace placeholder text with actual instructions\nskill: qa5-bad-skill-12211641Skill content may contain a secret or API keyRemove the secret from the skill content and use a credential or vault-backed configuration instead\nWarnings\nagent: QA5-safe-12211641 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12211641'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish"
   },
   {
    "step": "2",
    "name": "validation status is FAIL",
-   "ok": false,
-   "observed": "status=\"WARN\" err=\"\"",
+   "ok": true,
+   "observed": "status=\"FAIL\" err=\"\"",
    "defect": "D-VAL-SCAN"
   },
   {
    "step": "2",
    "name": "a finding names the skill",
-   "ok": false,
-   "observed": "qa5-bad-skill-12111051",
+   "ok": true,
+   "observed": "qa5-bad-skill-12211641",
    "defect": "D-VAL-SCAN"
   },
   {
    "step": "2",
    "name": "a placeholder finding is shown",
-   "ok": false,
+   "ok": true,
    "observed": "placeholder/TODO in the report",
    "defect": "D-VAL-SCAN"
   },
   {
    "step": "2",
    "name": "an API-key finding is shown",
-   "ok": false,
+   "ok": true,
    "observed": "key/secret in the report",
    "defect": "D-VAL-SCAN"
   },
@@ -123,7 +133,7 @@
   {
    "step": "2",
    "name": "the wizard says the version cannot be published until validation passes",
-   "ok": false,
+   "ok": true,
    "observed": "blocked message",
    "defect": "D-VAL-SCAN"
   },
@@ -138,7 +148,7 @@
    "name": "validation report text (after the fix)",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 338\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nCancel\nPublish"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nWARNValidation WARN for version 184\nWarnings\nagent: QA5-safe-12211641 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12211641'\nCancel\nPublish"
   },
   {
    "step": "3",
@@ -163,7 +173,7 @@
    "name": "validation report text (broken llm)",
    "ok": true,
    "info": true,
-   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 339\nCritical issues\nLLM model settings are incomplete (missing model_project_id) — re-select the LLM model in the agent editor before publishing\nWarnings\nno conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12111051'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish\n"
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nFAILValidation FAIL for version 185\nCritical issues\nagent: QA5-broken-llm-12211641 (base), model: global.openai.gpt-5.6-lunaLLM model settings are incomplete (missing model_project_id) — re-select the LLM model in the agent editor before publishing\nWarnings\nagent: QA5-broken-llm-12211641 (base)no conversation starters — users won't know how to begin\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'qa5-pub-12211641'\nValidation failed. Fix the critical issues above, then run validation again.\nThis version cannot be published until validation passes.\nCancel\nPublish\n"
   },
   {
    "step": "4",
@@ -179,7 +189,14 @@
   },
   {
    "step": "5",
-   "name": "block state at run time (Publish item)",
+   "name": "precondition: is_publish_blocked (admin setting)",
+   "ok": true,
+   "info": true,
+   "observed": false
+  },
+  {
+   "step": "5",
+   "name": "Publish item in the lifecycle menu",
    "ok": true,
    "info": true,
    "observed": {
@@ -189,10 +206,10 @@
   },
   {
    "step": "5",
-   "name": "Publish is disabled while Block Agent Publishing is on",
-   "ok": false,
-   "observed": "Publish is ENABLED in the lifecycle menu while the block is on. Reported: a publish attempt returns 403. Not clicked in this run.",
-   "defect": "D-PUB-BLOCK"
+   "name": "step 5 N/A",
+   "ok": true,
+   "info": true,
+   "observed": "Block Agent Publishing is OFF: Publish enabled is the correct state. Turn the block on and re-run."
   },
   {
    "step": "5",
@@ -210,23 +227,22 @@
   }
  ],
  "defects": {
-  "D-VAL-SCAN": "reproduced",
-  "D-PUB-BLOCK": "reproduced"
+  "D-VAL-SCAN": "not reproduced"
  },
  "fixtures": {
-  "QA5-safe-12111051": {
+  "QA5-safe-12211641": {
    "kind": "agent",
-   "id": "290",
+   "id": "149",
    "versions": [
     {
      "name": "base",
-     "id": "338"
+     "id": "184"
     }
    ]
   },
-  "QA5-broken-llm-12111051": {
+  "QA5-broken-llm-12211641": {
    "kind": "agent",
-   "id": "291",
+   "id": "150",
    "versions": []
   }
  },
@@ -235,7 +251,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-AGENT-012",
  "slug": "safe-publish",
  "n": 12,
@@ -244,15 +260,17 @@
  "area": "agent",
  "old_status": "DIFFERS",
  "report_verdict": "PARTIAL",
- "published": {
-  "date": "2026-12-11",
-  "qa": "AksanaBakovets",
-  "build": "not exposed",
-  "report": "reports/agent/2026-12-11-AksanaBakovets.md",
-  "kind": "round",
-  "at": "2026-12-11T08:22Z"
- },
  "journey_doc": "journeys/agent/UJ-AGENT-012-safe-publish.md",
+ "published": {
+  "date": "2026-12-21",
+  "qa": "aliaksandr-valadzko",
+  "build": "?",
+  "report": "reports/agent/2026-12-21-1836-aliaksandr-valadzko-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-21T18:36Z",
+  "reason": "heal",
+  "note": "Full agent re-run, each journey in a fresh session; 15 specs healed (spec PR #259); project 23 replaced by QA Team (21); my user is not a Viewer in 21, so Viewer checks there are not verifiable"
+ },
  "assets": [
   "UJ-AGENT-012-0.png",
   "UJ-AGENT-012-1.png",
@@ -266,7 +284,7 @@
   "UJ-AGENT-012-4-report.png",
   "UJ-AGENT-012-4.png",
   "UJ-AGENT-012-5.png",
-  "UJ-AGENT-012-KNOWN.webm"
+  "UJ-AGENT-012-PASS.webm"
  ],
  "asset_urls": {
   "UJ-AGENT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-0.png",
@@ -281,6 +299,6 @@
   "UJ-AGENT-012-4-report.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-4-report.png",
   "UJ-AGENT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-4.png",
   "UJ-AGENT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-5.png",
-  "UJ-AGENT-012-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-KNOWN.webm"
+  "UJ-AGENT-012-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-agent/UJ-AGENT-012-PASS.webm"
  }
 }

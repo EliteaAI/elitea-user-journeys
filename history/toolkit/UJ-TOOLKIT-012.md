@@ -6,5 +6,6 @@ Journey: [UJ-TOOLKIT-012](../../journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-req
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12181800` | Corresponds to Old app | PARTIAL | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-16 15:31 UTC | rerun (regression) | dzianisslava | demo.elitea.ai | ? | `12161658` | Corresponds to Old app | PARTIAL | — | [report](../../reports/toolkit/2026-12-16-1531-dzianisslava-rerun.md) |
 | 2026-12-15 10:36 UTC | round | dzianisslava | demo.elitea.ai | demo.elitea.ai, 2026-12-15 | `12151006` | KNOWN | PARTIAL | D1 | [report](../../reports/toolkit/2026-12-15-dzianisslava.md) |

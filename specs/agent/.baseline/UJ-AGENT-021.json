@@ -1,0 +1,185 @@
+{
+ "spec": "UJ-AGENT-021-project-context-ai.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the earlier chat exists and answered",
+   "cond": "/\\/chat\\/\\d+/.test(chat0)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "a draft is shown in the review form",
+   "cond": "draft1.outcome === 'review'",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "draft contains \"amber falcon\"",
+   "cond": "/amber falcon/i.test(draft1.draft || '')",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "draft length is at most 2 500",
+   "cond": "(draft1.draft || '').length > 0 && (draft1.draft || '').length <= 2500 && !draft1.exceeded",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the editor holds the draft (amber falcon) and the counter is within 2 500",
+   "cond": "/amber falcon/i.test(txt) && txt.length <= 2500",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "an error naming the 2 500 limit with the prompt kept, or a draft of at most 2 500 characters",
+   "cond": "okErr || okDraft",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the text in the editor is unchanged",
+   "cond": "(await editorText()) === before",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the result is within 2 500 characters",
+   "cond": "r.outcome === 'review' ? txt.length <= 2500 : false",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "\"amber falcon\" is kept",
+   "cond": "/amber falcon/i.test(txt)",
+   "defect": "D2"
+  },
+  {
+   "step": "4",
+   "name": "no corruption after 3 switches",
+   "cond": "after === before",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the text is kept after reload",
+   "cond": "/amber falcon/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the toggle is ON after reload",
+   "cond": "await toggle().isChecked()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the chat created before gets \"amber falcon\"",
+   "cond": "/amber falcon/i.test(r1.text)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "a new chat gets \"amber falcon\"",
+   "cond": "/amber falcon/i.test(r2.text)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the existing agent answers \"amber falcon\"",
+   "cond": "/amber falcon/i.test(r1.text)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the new agent answers \"amber falcon\"",
+   "cond": "/amber falcon/i.test(r2.text)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "reply has \"cobalt otter\"",
+   "cond": "/cobalt otter/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "reply has no \"amber falcon\"",
+   "cond": "!/amber falcon/i.test(r.text)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the Project Context builder module is offered",
+   "cond": "await row.count() > 0",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the reply has the draft or the limit error",
+   "cond": "/PC-21|2500|limit|draft/i.test(full)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the stored Project Context is unchanged (the builder returns a draft, it does not save)",
+   "cond": "after === before",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "run with the context ON finishes, marker keeps its capitals",
+   "cond": "a.text.includes(MARK)",
+   "defect": null
+  },
+  {
+   "step": "9",
+   "name": "run with the context OFF finishes, marker keeps its capitals",
+   "cond": "b.text.includes(MARK)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the editor is available in team project 23 (admin)",
+   "cond": "can",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "the text is kept after reload in project 23",
+   "cond": "/teal heron/i.test(txt)",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "a viewer has no Build with AI button",
+   "cond": "gen === 0",
+   "defect": null
+  },
+  {
+   "step": "10",
+   "name": "a viewer cannot Save",
+   "cond": "!sv",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the editor stops at 2 500 characters",
+   "cond": "len <= 2500",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "the counter says the maximum is reached",
+   "cond": "/0\\s+characters left/.test(c) && /maximum character limit/i.test(c)",
+   "defect": null
+  },
+  {
+   "step": "11",
+   "name": "no error is shown",
+   "cond": "errs.length === 0",
+   "defect": null
+  }
+ ]
+}

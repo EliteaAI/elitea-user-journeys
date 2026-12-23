@@ -1,0 +1,149 @@
+{
+ "spec": "UJ-AGENT-002-delegate-subagent.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the project has a toolkit for the sub-agent",
+   "cond": "!!toolkitId",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "the Tools section is visible",
+   "cond": "await tools().isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "\"${l}\" quick-add button is shown and enabled",
+   "cond": "(await b.count()) > 0 && on",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the planner is listed in the Agent dropdown",
+   "cond": "await row.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the delegation approval window opens (sub-agent brings a toolkit)",
+   "cond": "opened",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a card for the planner is shown in Tools",
+   "cond": "await card(planner.name).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the row says \"Delegation approved\"",
+   "cond": "/Delegation approved/i.test(stText)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the summarizer is listed in the Pipeline dropdown",
+   "cond": "await row.isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "a card for the summarizer is shown in Tools",
+   "cond": "await card(summarizer.name).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "the / list opens",
+   "cond": "shown",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the / list has the planner",
+   "cond": "txt.includes(planner.name)",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the / list has the summarizer",
+   "cond": "txt.includes(summarizer.name)",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "after reload the instructions keep the planner mention",
+   "cond": "instr.includes(planner.name)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "after reload both tool cards remain",
+   "cond": "await card(planner.name).isVisible() && await card(summarizer.name).isVisible()",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the reply carries this run\\'s planner marker",
+   "cond": "r.text.includes(PLAN)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "a sub-agent chip / transcript pill is shown",
+   "cond": "(await deleg.count()) > 0",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the transcript shows the delegated task",
+   "cond": "/plan|launch/i.test(t)",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the transcript has no earlier chat turns (no chat_history)",
+   "cond": "!/Use the planner\\./.test(t) || (t.match(/Plan a 3-step/g) || []).length <= 1",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the expanded thoughts name the planner call",
+   "cond": "t.includes(planner.name)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply carries this run\\'s pipeline marker",
+   "cond": "r.text.includes(PIPE)",
+   "defect": "D2"
+  },
+  {
+   "step": "8",
+   "name": "the Swarm Mode agent is listed",
+   "cond": "listed",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "the Swarm Mode agent cannot be selected (disabled, with a reason)",
+   "cond": "disabled",
+   "defect": "D3"
+  },
+  {
+   "step": "8",
+   "name": "the click is refused with a reason",
+   "cond": "/cannot be added/i.test(msg)",
+   "defect": null
+  },
+  {
+   "step": "8",
+   "name": "no card for the Swarm Mode agent appears",
+   "cond": "!attached",
+   "defect": null
+  }
+ ]
+}

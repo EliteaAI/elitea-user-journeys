@@ -1,0 +1,113 @@
+{
+ "spec": "UJ-AGENT-018-publish-team-refork.js",
+ "checks": [
+  {
+   "step": "0",
+   "name": "the skill attaches to the sub-agent and the sub-agent to the team (API)",
+   "cond": "a.status < 300 && r.status < 300",
+   "defect": null
+  },
+  {
+   "step": "0",
+   "name": "the team shows its sub-agent under Tools",
+   "cond": "(tools || '').includes(child.name)",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "validation reports no critical finding (sub-agent included)",
+   "cond": "crit === '' && !/FAIL/.test(txt.split('Critical issues')[0])",
+   "defect": null
+  },
+  {
+   "step": "1",
+   "name": "no model finding",
+   "cond": "!/model/i.test(txt.replace(/Version name/g, ''))",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "Publish is enabled after validation",
+   "cond": "await btn.isEnabled().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "2",
+   "name": "the dialog closes and the version is listed",
+   "cond": "!(await dlg().isVisible().catch(() => false))",
+   "defect": null
+  },
+  {
+   "step": "3",
+   "name": "a 13-line welcome is clamped and offers Show more (old app, TMS 4120)",
+   "cond": "await page.locator('main').getByRole('button', { name: /^Show more$/i }).isVisible().catch(() => false)",
+   "defect": "D21"
+  },
+  {
+   "step": "4",
+   "name": "Show more is there to open the full welcome (see step 3, D21)",
+   "cond": "false",
+   "defect": "D21"
+  },
+  {
+   "step": "4",
+   "name": "the full welcome already ends with its last line",
+   "cond": "(await page.locator('main').innerText()).includes(`QA5-WELCOME-END-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the full welcome ends with its last line",
+   "cond": "(await page.locator('main').innerText()).includes(`QA5-WELCOME-END-${RUN}`)",
+   "defect": null
+  },
+  {
+   "step": "4",
+   "name": "the button becomes Show less",
+   "cond": "await page.locator('main').getByRole('button', { name: /^Show less$/i }).isVisible().catch(() => false)",
+   "defect": null
+  },
+  {
+   "step": "5",
+   "name": "the dialog offers another project to fork into",
+   "cond": "forkOpts.some(o => o && o !== 'Select project')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "fork ${n} says a copy was created",
+   "cond": "/A copy was created/.test(notice || '')",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "two forks of the team are in the list",
+   "cond": "forks.length >= 2",
+   "defect": null
+  },
+  {
+   "step": "6",
+   "name": "the sub-agent travelled with the fork",
+   "cond": "rows.some(r => r.name.startsWith(child.name)) || text.includes(child.name)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the second fork's name is unchanged",
+   "cond": "nm === second.name",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply carries a sub-agent marker (TCHILD or TSKILL)",
+   "cond": "txt.includes(CHILD_REF) || txt.includes(SKILL_REF)",
+   "defect": null
+  },
+  {
+   "step": "7",
+   "name": "the reply carries the team marker",
+   "cond": "txt.includes(TEAM_REF)",
+   "defect": null
+  }
+ ]
+}

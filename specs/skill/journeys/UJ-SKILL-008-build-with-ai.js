@@ -150,7 +150,12 @@ await step(10, 'Build the skill there with AI and save it', async () => {
   await field('Name').fill(AGENTGEN);   // the name is the attach key below; the draft name is checked in step 4
   await textBtn('Save').click();
   await poll(() => page.url(), u => !/skills\/create/.test(u), 30000);
+  // Since D1 was fixed, Save returns to the agent editor (/agents/all/<id>), so the skill id is no longer in the URL: look it up by its run-stamped name.
   agentSkillId = (page.url().match(/\/skills\/all\/(\d+)/) || [])[1];
+  if (!agentSkillId) {
+    const l = await api('GET', `/elitea_core/skills/prompt_lib/${PID}?limit=100&query=${encodeURIComponent(AGENTGEN)}`);
+    agentSkillId = String((l.json?.items || l.json?.rows || []).find(r => r.name === AGENTGEN)?.id || '') || undefined;
+  }
   const back = new RegExp(`/agents/all/${agent.id}`).test(page.url());
   await expect('back in the agent editor with the new skill attached',
     back && await page.getByText(AGENTGEN).first().isVisible().catch(() => false), page.url(), { defect: 'D1' });
@@ -166,6 +171,14 @@ await step(11, 'Reopen the agent', async () => {
 
 await step(12, 'Control: attach the same skill by hand from the picker', async () => {
   await expect('the skill from step 10 exists', !!agentSkillId, agentSkillId || page.url());
+  // Since D1 was fixed the skill is already attached after step 10, and the picker greys it out: detach it (saved), then pick it by hand.
+  await openApp(`agents/all/${agent.id}`, page.getByTestId('agent-add-skill-button'));
+  const detach = page.getByTestId(`agent-detach-skill-${agentSkillId}`);
+  if (await detach.isVisible().catch(() => false)) {
+    await detach.click(); await dismissConfirm(/^(Detach|Remove|Delete|Confirm|Yes)$/);
+    await detach.waitFor({ state: 'hidden', timeout: 15000 });
+    await textBtn('Save').click().catch(() => {}); await wait(3000);
+  }
   await attachSkill(agent.id, agentSkillId, AGENTGEN.slice(0, 16));
   await page.getByTestId('agent-skills-counter').scrollIntoViewIfNeeded().catch(() => {});
   const counter = await skillsCounter().catch(() => '');

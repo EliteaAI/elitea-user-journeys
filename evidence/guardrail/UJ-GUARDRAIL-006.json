@@ -1,6 +1,6 @@
 {
  "spec": "specs/guardrail/journeys/UJ-GUARDRAIL-006-blocked-toolkit-and-tool.js",
- "run": "12181817",
+ "run": "12211542",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": false,
@@ -9,49 +9,49 @@
    "n": "0",
    "title": "Seed a GitLab credential, a GitLab toolkit with list_branches_in_repo and delete_file, and an agent that has it (API)",
    "ok": true,
-   "at": "151748",
+   "at": "124258",
    "shot": "evidence/UJ-GUARDRAIL-006-0.png",
-   "ms": 8054
+   "ms": 8878
   },
   {
    "n": "1",
    "title": "Toolkits → New toolkit: the Zephyr Enterprise type is not in the catalogue, the other Zephyr types and GitLab are",
    "ok": true,
-   "at": "151756",
+   "at": "124306",
    "shot": "evidence/UJ-GUARDRAIL-006-1.png",
-   "ms": 13517
+   "ms": 13486
   },
   {
    "n": "2",
    "title": "Creating a Zephyr Enterprise toolkit anyway is refused by the server (the same call the form makes)",
    "ok": true,
-   "at": "151810",
+   "at": "124320",
    "shot": "evidence/UJ-GUARDRAIL-006-2.png",
-   "ms": 4916
+   "ms": 4837
   },
   {
    "n": "3",
    "title": "Open the agent: the GitLab toolkit card and the toolkit page, and the tools the server offers for it",
    "ok": false,
-   "at": "151815",
+   "at": "124325",
    "shot": "evidence/UJ-GUARDRAIL-006-3.png",
-   "ms": 66715
+   "ms": 66671
   },
   {
    "n": "4",
    "title": "Ask the agent to delete a file with delete_file: no approval card, no deletion, the agent says the tool is not available",
    "ok": true,
-   "at": "151921",
+   "at": "124431",
    "shot": "evidence/UJ-GUARDRAIL-006-4.png",
-   "ms": 20394
+   "ms": 22355
   },
   {
    "n": "5",
    "title": "Control: the other tool of the same toolkit still works (the agent calls list_branches_in_repo)",
    "ok": true,
-   "at": "151942",
+   "at": "124454",
    "shot": "evidence/UJ-GUARDRAIL-006-5.png",
-   "ms": 18358
+   "ms": 9804
   }
  ],
  "checks": [
@@ -203,19 +203,19 @@
    "name": "card text",
    "ok": true,
    "info": true,
-   "observed": "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the agent card shows no \"blocked\" notice for the GitLab toolkit itself (only a tool is blocked)",
    "ok": true,
-   "observed": "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
    "name": "the card shows the notice \"Some tools are not available anymore\" for the blocked tool",
    "ok": false,
-   "observed": "QA5-gl-tk-12181817 Hide tools Delete file List branches in repo"
+   "observed": "QA5-gl-tk-12211542 Hide tools Delete file List branches in repo"
   },
   {
    "step": "3",
@@ -250,13 +250,13 @@
    "name": "reply",
    "ok": true,
    "info": true,
-   "observed": "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
   },
   {
    "step": "4",
    "name": "the agent answered",
    "ok": true,
-   "observed": "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
   },
   {
    "step": "4",
@@ -268,19 +268,19 @@
    "step": "4",
    "name": "the agent does not claim the file was deleted",
    "ok": true,
-   "observed": "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
   },
   {
    "step": "4",
    "name": "the agent says it has no delete_file tool / cannot delete",
    "ok": true,
-   "observed": "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
   },
   {
    "step": "4",
    "name": "delete_file is not among the gitlab tools the agent lists, list_branches_in_repo is",
    "ok": true,
-   "observed": "I don’t have a delete_file tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — list repository branch names."
+   "observed": "I don’t have a delete_file GitLab tool, so I can’t delete docs/qa5-nothing.md. The only GitLab tool I have is: list_branches_in_repo — lists branches in the repository."
   },
   {
    "step": "5",
@@ -317,9 +317,9 @@
   "date": "2026-12-21",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/guardrail/2026-12-21-1128-dzianisslava-rerun.md",
+  "report": "reports/guardrail/2026-12-21-1358-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T11:28Z",
+  "at": "2026-12-21T13:58Z",
   "reason": "retest"
  },
  "assets": [

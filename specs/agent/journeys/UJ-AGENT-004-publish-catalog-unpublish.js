@@ -55,7 +55,8 @@ async function closeDlg() {
 async function catalogHas(name) {
   await openApp(`marketplace?query=${encodeURIComponent(name)}`, page.getByTestId('marketplace'));
   await wait(2500);
-  return (await page.getByTestId('marketplace').innerText()).includes(name);
+  // The "Search: <name>" filter chip carries the name even with zero results: look at the listing only.
+  return (await page.getByTestId('marketplace').innerText()).split(`Search: ${name}`).join('').includes(name);
 }
 
 await step(0, 'Seed the agent without a description + a control with one (API)', async () => {

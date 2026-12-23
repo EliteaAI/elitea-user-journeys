@@ -12,7 +12,7 @@
 // Evidence: evidence/j15-<VERDICT>.webm · evidence/j15-<step>.png · evidence/j15.json
 page.on('dialog', d => { d.accept().catch(() => {}); });
 
-const SECOND_PID = '23';
+const SECOND_PID = '21';   // QA Team; 23 not accessible to every QA (rerun 2026-12-21)
 const MODEL_A = 'Claude Haiku 5.5', MODEL_B = 'GPT-6-Luna';
 const STARTER = `Which model are you? ${RUN}`;
 const INSTR = 'You are a QA assistant used to check which model answers. Start each reply with OVR-1 and then state your model name in one short sentence. Keep every answer under thirty words.';
@@ -22,8 +22,10 @@ const cont = () => dlg().getByRole('button', { name: /^(Continue|Publish)$/ }).l
 let bot;
 
 // Catalog → card → Try in chat (the new app's "Start Chat"). Waits for the composer.
-async function startChatFromCatalog() {
-  await openApp(`marketplace?query=${encodeURIComponent(bot.name)}`, page.getByTestId('marketplace'));
+// keepProject: navigate without openApp's ensureProject(), which would reset the storage project back to PID.
+async function startChatFromCatalog(keepProject = false) {
+  if (keepProject) { await page.goto(`${BASE}/app/marketplace?query=${encodeURIComponent(bot.name)}`, { timeout: 60000 }); await page.getByTestId('marketplace').waitFor({ timeout: 60000 }); }
+  else await openApp(`marketplace?query=${encodeURIComponent(bot.name)}`, page.getByTestId('marketplace'));
   await wait(2500);
   await page.getByTestId('marketplace').getByText(bot.name, { exact: true }).first().click();
   await page.getByTestId('marketplace-try-in-chat').click({ timeout: 30000 });
@@ -115,7 +117,8 @@ await step(4, 'New chat from the catalog → click the starter (model B picked a
 
 await step(5, 'Repeat steps 2–3 in the team project', async () => {
   await page.evaluate(id => { for (const s of [sessionStorage, localStorage]) s.setItem('el.project.id', id); }, SECOND_PID);
-  await startChatFromCatalog();
+  await startChatFromCatalog(true);
+  info('project shown in the chat (must be the team project)', await page.title());
   await showAgentPanel();
   await pickModel(MODEL_B);
   await send('What is the capital of Spain?');
