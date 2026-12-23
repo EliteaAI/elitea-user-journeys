@@ -1,12 +1,12 @@
 // UJ-AGENT-023 — Move work from the old app to the new one: a file exported by dev opens in NG · journey doc journeys/agent/UJ-AGENT-023-old-app-file-into-ng.md · run: ./run.sh UJ-AGENT-023
 // SPEC UJ-AGENT-023 — DRAFT written 2026-12-22, NOT RUN. Locators are those of UJ-AGENT-006 (import dialog, test chat, toolkits section); other locators are guesses.
-// Needs:    own private project (RUN_PID). Optional RUN_OLD_FILE=<path to a file exported from dev.elitea.ai>
+// Needs:    own private project (RUN_PID). Optional real old-app file: SPEC_VARS="OLD_FILE:'/path/to/file'" in round.env (run-code has no require/process)
 // Fixtures: imported copies are listed in `fixtures` for cleanup
 // Evidence: evidence/UJ-AGENT-023-<VERDICT>.webm · evidence/UJ-AGENT-023-<step>.png · evidence/UJ-AGENT-023.json
 
 page.on('dialog', d => { info('dialog accepted', d.type()); d.accept().catch(() => {}); });
 
-const fs = require('fs'), path = require('path');
+const V = ENV.VARS || {};
 const MARK = `QA5-OLD-${RUN}`, AG = `QA5-oldfile-${RUN}`;
 const newestUrl = `/elitea_core/applications/prompt_lib/${PID}?limit=50&sort_by=created_at&sort_order=desc`;
 const dlg = () => page.getByTestId('agents-import-dialog');
@@ -34,7 +34,15 @@ let file, synthetic_used = false, copy, exported;
 
 async function importFile(f, label) {
   await openApp('agents', page.getByTestId('agents-import-button'));
-  await page.getByTestId('agents-import-input').setInputFiles(f);
+  try {
+    await page.getByTestId('agents-import-input').setInputFiles(f);
+  } catch (e) {
+    if (typeof f !== 'string') throw e;   // a bad real path falls back to the synthetic file once
+    info('old file', { source: 'real path not usable, falling back to synthetic', err: String(e.message || e).slice(0, 120) });
+    synthetic_used = true;
+    f = file = { name: `${AG}.agent.md`, mimeType: 'text/markdown', buffer: Buffer.from(synthetic) };
+    await page.getByTestId('agents-import-input').setInputFiles(f);
+  }
   const opened = await dlg().waitFor({ timeout: 20000 }).then(() => true, () => false);
   await wait(1500);
   const txt = opened ? await dlg().innerText() : '';
@@ -52,11 +60,12 @@ async function confirmImport(label) {
 }
 
 await step(0, 'Choose the old file (real or synthetic)', async () => {
-  const real = process.env.RUN_OLD_FILE;
-  if (real && fs.existsSync(real)) {
-    file = real;
-    info('old file', { source: 'real (RUN_OLD_FILE)', name: path.basename(real), bytes: fs.statSync(real).size });
-  } else {
+  const real = V.OLD_FILE || null;
+  if (real) {
+    file = real;   // path string; setInputFiles validates it at upload time (importFile falls back to synthetic)
+    info('old file', { source: 'real (SPEC_VARS OLD_FILE)', name: String(real).split('/').pop() });
+  }
+  if (!file) {
     synthetic_used = true;
     file = { name: `${AG}.agent.md`, mimeType: 'text/markdown', buffer: Buffer.from(synthetic) };
     info('old file', { source: 'synthetic: docs format, NOT a real export from dev', name: file.name });
@@ -111,7 +120,10 @@ await step(5, 'Export the copy from NG → the header keeps the main keys', asyn
   info('exported', exported);
   await expect('a file downloads', /\.(md|zip)$/i.test(exported), exported);
   if (/\.md$/i.test(exported)) {
-    const head = fs.readFileSync(`${OUT}/${exported}`, 'utf8').split('\n').slice(0, 40).join('\n');
+    // run-code has no fs: read the downloaded file through a file:// navigation, then leave it.
+    await page.goto(`file://${OUT}/${exported}`).catch(() => {});
+    const bodyText = await page.evaluate(() => document.body?.innerText || '').catch(() => '');
+    const head = bodyText.split('\n').slice(0, 40).join('\n');
     info('NG export header', head);
     await expect('the NG file keeps name, description and agent_type', /^name:/m.test(head) && /^description:/m.test(head) && /^agent_type:/m.test(head), head.slice(0, 400));
   }

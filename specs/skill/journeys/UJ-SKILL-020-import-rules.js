@@ -12,7 +12,7 @@ const skillMd = (name, desc) => `---\nname: ${name}\n${desc === null ? '' : `des
 const importBtn = () => page.getByTestId('skill-import-button');
 
 async function openSkills() {
-  await openApp('skills', () => page.locator('body'));
+  await openApp('skills', page.locator('body'));
   if (!(await importBtn().isVisible().catch(() => false))) {
     await page.getByRole('button', { name: 'Show side panel' }).click().catch(() => {});
     await importBtn().waitFor({ timeout: 10000 }).catch(() => {});
@@ -32,8 +32,8 @@ async function tryImport(file, label) {
 }
 
 const skillsNamed = async () => {
-  const r = await api('GET', `/elitea_core/applications/prompt_lib/${PID}?limit=100&agents_type=skill`);
-  return (r.json?.rows || []).filter(x => x.name === SK);
+  const r = await api('GET', `/elitea_core/skills/prompt_lib/${PID}?limit=100`);
+  return (r.json?.items || r.json?.rows || []).filter(x => x.name === SK);
 };
 
 await step(0, 'Open Skills; the Import button is visible', async () => {
@@ -66,7 +66,7 @@ await step(3, 'A .txt file is refused with the file-type message', async () => {
   await openSkills();
   const r = await tryImport({ name: `${SK}.txt`, mimeType: 'text/plain', buffer: Buffer.from('not a skill') }, '3');
   await expect('no import dialog opens for a .txt file', !r.opened, r.text.slice(0, 200));
-  await expect('the message says only .md, .zip or .skill can be imported', /Only \.md, \.zip or \.skill/i.test(r.text), r.text.slice(0, 300));
+  await expect('the message says only .md, .zip or .skill can be imported', /Only \.md,\s*\.zip,?\s*or\s*\.skill/i.test(r.text), r.text.slice(0, 300));
 });
 
 await step(4, 'An .md without description is refused or flagged', async () => {
