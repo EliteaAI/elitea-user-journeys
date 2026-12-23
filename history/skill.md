@@ -4,6 +4,11 @@ Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; 
 
 | Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 07:05 UTC | rerun (retest) | [UJ-SKILL-013](skill/UJ-SKILL-013.md) | create-skill-in-chat | maryna-apanasik | demo.elitea.ai | ? | `12221728` | PARTIAL | FAIL | — | [report](../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
+| 2026-12-23 07:05 UTC | rerun (retest) | [UJ-SKILL-010](skill/UJ-SKILL-010.md) | skill-files | maryna-apanasik | demo.elitea.ai | ? | `12221621` | FAIL | FAIL | — | [report](../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
+| 2026-12-23 07:05 UTC | rerun (retest) | [UJ-SKILL-016](skill/UJ-SKILL-016.md) | many-skills | maryna-apanasik | demo.elitea.ai | ? | `12221432` | KNOWN (D1, D3, D4, D5) | KNOWN | D4 | [report](../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
+| 2026-12-23 07:05 UTC | rerun (retest) | [UJ-SKILL-009](skill/UJ-SKILL-009.md) | organize-library | maryna-apanasik | demo.elitea.ai | ? | `12221413` | PARTIAL | Corresponds to Old app | — | [report](../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
+| 2026-12-23 07:05 UTC | rerun (retest) | [UJ-SKILL-008](skill/UJ-SKILL-008.md) | build-with-ai | maryna-apanasik | demo.elitea.ai | ? | `12221354` | PARTIAL | Corresponds to Old app | — | [report](../reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md) |
 | 2026-12-22 11:00 UTC | rerun (retest) | [UJ-SKILL-019](skill/UJ-SKILL-019.md) | chat-template | maryna-apanasik | demo.elitea.ai | ? | `12221455` | KNOWN (D1) | KNOWN | D1 | [report](../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) |
 | 2026-12-22 11:00 UTC | rerun (retest) | [UJ-SKILL-018](skill/UJ-SKILL-018.md) | publish-safely | maryna-apanasik | demo.elitea.ai | ? | `12221446` | PARTIAL | KNOWN | U1, U3, U4 | [report](../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) |
 | 2026-12-22 11:00 UTC | rerun (retest) | [UJ-SKILL-017](skill/UJ-SKILL-017.md) | skill-from-intent | maryna-apanasik | demo.elitea.ai | ? | `12221440` | FAIL | FAIL | D1, D2 | [report](../reports/skill/2026-12-22-1100-maryna-apanasik-rerun.md) |

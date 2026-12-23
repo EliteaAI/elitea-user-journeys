@@ -54,3 +54,21 @@ New-app differences known from code (FEATURE §4, §6), to be confirmed by the s
 ⚠ new docs: "Select **Generate with AI** in the General section" [ng docs menus/skills.mdx]. NG docs (agents.mdx:34) say a picker's **Create new** "takes you to that resource's own creation form". They do not mention returning or attaching.
 
 Control run for J8: step 12 (attach by hand) separates "auto-attach missing" (D1) from "attach broken". If step 4 shows no draft, run Generate once more on a fresh `/skills/create` without the mocked failure. If that works, the failure path is at fault. If it does not, it is the draft service (ENV).
+
+#### J8 — TMS cases checked (dev = source of truth)
+6 cases run in this round (run `12221354`, 2026-12-22): 6 same, 0 differ, 0 blocked by an existing issue. Not run (the journey has no step for them): ELITEA-1992 field validation, 1996 Back to prompt keeps the prompt, 1997 Cancel behavior, 2000 creation failure stays on the review step, 4283 review shows no front matter.
+
+| TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
+|---|---|---|---|---|---|
+| ELITEA-1988 | Build with AI, complete happy path (steps 1, 4–6) | WORKS | SAME | Name, Description and Instructions are filled; an edited Description reaches the form and the skill page. NG makes the skill with **Use draft** and **Save** on the page; dev has **Create Skill** in the dialog. Not run: the loading text, suggested tools, editing Name and Instructions in the draft | none |
+| ELITEA-1999 | Build with AI from the agent: skill attached, back in the agent (steps 9–12) | WORKS | SAME | **Create new** opens the form in the same tab and remembers the agent. After saving the agent shows the skill (`1/50 skills added.`), kept after reopen. Attaching by hand also works | [#3480](https://github.com/elitea-ng/elitea-platform/issues/3480) (closed, fixed; no longer reproduces on 2026-12-22) |
+| ELITEA-2001 | Generation failure shows an error and allows a retry (steps 3–4) | WORKS | SAME | The error is shown in the dialog, the prompt stays, **Generate** works again, and the old error is gone below the new draft. The failure is simulated with a mocked 503 | [#3481](https://github.com/elitea-ng/elitea-platform/issues/3481) (closed, fixed; no longer reproduces on 2026-12-22) |
+| ELITEA-2611 | Edit with AI: happy path, navigation, errors (steps 7–8) | WORKS | SAME | The review proposes the new rule and the marker; **Apply**, **Save** and a reload keep the edit. Not run: per-change checkboxes, closing without Apply, errors | none |
+| ELITEA-2613 | Edit with AI: skill permissions (step 7) | WORKS | SAME | The button is shown to the owner and the dialog opens. Not run: roles Editor and Viewer, the 50 000-character limit | none |
+| ELITEA-5252 | AI-assist structured output, skill Edit with AI (steps 4, 7) | WORKS | SAME | Name, Description and Instructions come back filled and the review shows the updated Instructions. Not run: that the review has no front matter, repeats per model | none |
+
+#### J8 — Extra features in NG and notes (not defects)
+- NG has no **Create Skill** button in the "Generate skill with AI" dialog: **Use draft** closes it and the skill is saved on the page. Dev creates the skill from the dialog. This comes from the code and was not asserted in the run.
+- NG has no **Back to prompt** and no per-change checkboxes in Edit with AI (**Apply** takes the whole proposal). Known from the code, not asserted in the run.
+- The failed generation is a mocked 503, so the run records one server error on purpose.
+- The 2026-12-21 run of this journey stopped at the last step because of a spec problem, not a defect. The 2026-12-22 run passes all 22 checks.

@@ -59,3 +59,22 @@ Expected new-app differences (known before the run, from the code and the first 
 
 Control run for J13: if step 2 creates no skill, send the same prompt again with **Skills Builder** on in a fresh chat and look
 at the **Skills** list before judging; an LLM that does not call the tool is a model failure, not a missing feature.
+
+#### J13 — TMS cases checked (dev = source of truth)
+7 cases run in this round (run `12221728`, 2026-12-22): 2 same, 4 differ, 1 blocked by an existing issue. Not run: ELITEA-5205 (general questions trigger no Builder call). ELITEA-3368 and 3369 (Project Context) belong to another feature; ELITEA-3370 and 3372 have no case file.
+
+| TMS id | Case | Dev (source of truth) | NG | Difference from dev | Bug |
+|---|---|---|---|---|---|
+| ELITEA-3366 | Skill creation with complete info; the chip opens the skill (steps 2–4) | WORKS | DIFFERS | The skill is created, is in the Skills list and is not a participant of the chat. The reply says "Created the skill …" with the name as plain text and **no link**, so the skill cannot be opened from the chat. Dev shows a chip that opens the skill in a side Canvas | [#4390](https://github.com/elitea-ng/elitea-platform/issues/4390) (open) (the earlier [#3695](https://github.com/elitea-ng/elitea-platform/issues/3695) (closed) was about a link to the wrong page) |
+| ELITEA-3367 | Creation with missing info triggers Ask User (step 5) | WORKS | DIFFERS | "Create a skill for onboarding" with Ask User on: no question card in 120 seconds; the builder creates a skill at once from its own guesses. Dev shows "Question 1/2 … 2/2" and creates the skill after the answers | [#4391](https://github.com/elitea-ng/elitea-platform/issues/4391) (open) |
+| ELITEA-5202 | Under-specified request asks clarifying questions (step 5) | WORKS | DIFFERS | Same as 3367: no card, the skill is created before any answer | [#4391](https://github.com/elitea-ng/elitea-platform/issues/4391) (open) |
+| ELITEA-3371 | Multi-question navigation, progress, types (step 5) | WORKS | BLOCKED | No question card appears, so Question 1 of N, Next, Back and Submit cannot be run | [#4391](https://github.com/elitea-ng/elitea-platform/issues/4391) (open) |
+| ELITEA-5181 | Elitea Builder replaces the three builder modules (step 1) | WORKS | DIFFERS | The chat Modules list has one builder module, named **Agent & Pipeline Builder**; dev names it **Elitea Builder**. **Ask User** and the builder switch on. Not run: tooltip, Agent MODULES, Settings DEFAULT MODULES | none: naming, owners decide |
+| ELITEA-5182 | Toggle stores and removes only `internal_mcp` (step 1) | WORKS | SAME | Both modules switch on. Not run: the stored `meta.internal_tools`, switch off, an existing conversation | none |
+| ELITEA-5185 | Builder off: no Builder tool call (step 6) | WORKS | SAME | With the builder off the reply has no skill link and no skill is created. Not run: edit and delete requests, the trace | none |
+
+#### J13 — Extra features in NG and notes (not defects)
+- The module is now called **Agent & Pipeline Builder**. The run of 2026-12-14 found **Skills Builder**; the spec accepts both names and Elitea Builder.
+- With Ask User on and the first try failing, the reply of the vague request still shows "the workspace server became unreachable while applying it" before it says the skill was created.
+- The red "Blocked" line after a saved skill ([#3696](https://github.com/elitea-ng/elitea-platform/issues/3696) (closed)) did not appear in this run.
+- The 2026-12-21 run of this journey stopped at step 1 because of a spec problem (the module list). The 2026-12-22 run reads the new module name.

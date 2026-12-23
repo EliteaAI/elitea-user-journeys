@@ -1,6 +1,6 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-016-many-skills.js",
- "run": "12211634",
+ "run": "12221432",
  "base": "https://demo.elitea.ai",
  "project": "33",
  "ok": false,
@@ -9,177 +9,177 @@
    "n": "0",
    "title": "Seed fixtures (API): 51 skills, agent -count (no skills), agent -full (skills 01-49)",
    "ok": true,
-   "at": "123404",
+   "at": "103241",
    "shot": "evidence/UJ-SKILL-016-0.png",
-   "ms": 16501
+   "ms": 15193
   },
   {
    "n": "1",
    "title": "Agent -count: Skills shows 0/50 and no search box",
    "ok": true,
-   "at": "123421",
+   "at": "103257",
    "shot": "evidence/UJ-SKILL-016-1.png",
-   "ms": 7187
+   "ms": 7204
   },
   {
    "n": "2",
    "title": "Attach skill 01 with + Skill: counter 1/50",
    "ok": true,
-   "at": "123428",
+   "at": "103304",
    "shot": "evidence/UJ-SKILL-016-2.png",
-   "ms": 6330
+   "ms": 6350
   },
   {
    "n": "3",
    "title": "Attach skills 02-05: counter 5/50",
    "ok": true,
-   "at": "123434",
+   "at": "103310",
    "shot": "evidence/UJ-SKILL-016-3.png",
-   "ms": 15199
+   "ms": 15538
   },
   {
    "n": "4",
    "title": "Remove skills 02 and 04: counter 3/50",
    "ok": true,
-   "at": "123450",
+   "at": "103326",
    "shot": "evidence/UJ-SKILL-016-4.png",
-   "ms": 6838
+   "ms": 6691
   },
   {
    "n": "5",
    "title": "Attach skills 06-10 (8 attached): still no search box",
    "ok": true,
-   "at": "123456",
+   "at": "103332",
    "shot": "evidence/UJ-SKILL-016-5.png",
-   "ms": 19619
+   "ms": 19593
   },
   {
    "n": "6",
    "title": "Attach skill 11 (9 attached): \"Search attached skills\" box appears above the list",
    "ok": true,
-   "at": "123516",
+   "at": "103352",
    "shot": "evidence/UJ-SKILL-016-6.png",
-   "ms": 7729
+   "ms": 7855
   },
   {
    "n": "7",
    "title": "Attach skill 12 and reload: counter stays 10/50",
    "ok": true,
-   "at": "123524",
+   "at": "103400",
    "shot": "evidence/UJ-SKILL-016-7.png",
-   "ms": 7917
+   "ms": 7702
   },
   {
    "n": "8",
    "title": "Agent -full: counter 49/50 and + Skill is enabled",
    "ok": true,
-   "at": "123532",
+   "at": "103407",
    "shot": "evidence/UJ-SKILL-016-8.png",
-   "ms": 7138
+   "ms": 7130
   },
   {
    "n": "9",
    "title": "Attach skill 50 with + Skill: counter 50/50, 50 skills listed",
    "ok": true,
-   "at": "123539",
+   "at": "103415",
    "shot": "evidence/UJ-SKILL-016-9.png",
-   "ms": 7908
+   "ms": 7752
   },
   {
    "n": "10",
    "title": "At 50/50 the + Skill button is disabled",
    "ok": true,
-   "at": "123547",
+   "at": "103422",
    "shot": "evidence/UJ-SKILL-016-10.png",
-   "ms": 3469
+   "ms": 3453
   },
   {
    "n": "11",
    "title": "Hover the disabled + Skill: tooltip \"Maximum number of skills reached\"",
    "ok": true,
-   "at": "123550",
+   "at": "103426",
    "shot": "evidence/UJ-SKILL-016-11.png",
-   "ms": 5771
+   "ms": 5708
   },
   {
    "n": "12",
    "title": "Search the attached list by name: \"ledger\" → 1, \"data\" and \"DATA\" → 3, counter unchanged",
    "ok": true,
-   "at": "123556",
+   "at": "103431",
    "shot": "evidence/UJ-SKILL-016-12.png",
-   "ms": 9515
+   "ms": 9392
   },
   {
    "n": "13",
    "title": "Search by description only: \"postgresql\" → skill 33",
    "ok": true,
-   "at": "123605",
+   "at": "103441",
    "shot": "evidence/UJ-SKILL-016-13.png",
-   "ms": 4919
+   "ms": 4917
   },
   {
    "n": "14",
    "title": "Search \"xyznonexistent12345\": \"No attached skills match your search.\"; clear → 50 again",
    "ok": false,
-   "at": "123610",
+   "at": "103446",
    "shot": "evidence/UJ-SKILL-016-14.png",
-   "ms": 7991
+   "ms": 7897
   },
   {
    "n": "15",
    "title": "Remove skill 50 at the limit: counter 49/50, + Skill enabled again",
    "ok": true,
-   "at": "123618",
+   "at": "103454",
    "shot": "evidence/UJ-SKILL-016-15.png",
-   "ms": 6544
+   "ms": 6468
   },
   {
    "n": "16",
    "title": "Attach skill 51: back to 50/50 and disabled",
    "ok": true,
-   "at": "123625",
+   "at": "103500",
    "shot": "evidence/UJ-SKILL-016-16.png",
-   "ms": 7884
+   "ms": 7647
   },
   {
    "n": "17",
    "title": "Reload the full agent: 50/50 and 50 skills listed within 3 s",
    "ok": true,
-   "at": "123633",
+   "at": "103508",
    "shot": "evidence/UJ-SKILL-016-17.png",
-   "ms": 7527
+   "ms": 7551
   },
   {
    "n": "18",
    "title": "Skills → Public → a skill → attach it to the full agent: refused, the agent stays at 50/50",
    "ok": true,
-   "at": "123640",
+   "at": "103515",
    "shot": "evidence/UJ-SKILL-016-18.png",
-   "ms": 29722
+   "ms": 29551
   },
   {
    "n": "19",
    "title": "Open in Chats with the full agent: 5 `~` skills in one message → MARK-J16-01…05",
    "ok": true,
-   "at": "123710",
+   "at": "103545",
    "shot": "evidence/UJ-SKILL-016-19.png",
-   "ms": 20235
+   "ms": 21077
   },
   {
    "n": "20",
    "title": "Agent chat panel (control): 5 `~` skills → MARK-J16-01…05",
-   "ok": false,
-   "at": "123730",
+   "ok": true,
+   "at": "103606",
    "shot": "evidence/UJ-SKILL-016-20.png",
-   "ms": 48012
+   "ms": 52634
   },
   {
    "n": "21",
    "title": "Agent chat panel, new chat: 6 `~` skills → \"This message references 6 skills … Maximum allowed is 5 per message.\"",
-   "ok": false,
-   "at": "123818",
+   "ok": true,
+   "at": "103659",
    "shot": "evidence/UJ-SKILL-016-21.png",
-   "ms": 18053
+   "ms": 18167
   }
  ],
  "checks": [
@@ -285,7 +285,7 @@
    "step": "12",
    "name": "name search filters as you type and ignores case",
    "ok": true,
-   "observed": "{\"ledger\":[\"qa5-j16-12211634-12-ledger\"],\"data\":3,\"DATA\":3}",
+   "observed": "{\"ledger\":[\"qa5-j16-12221432-12-ledger\"],\"data\":3,\"DATA\":3}",
    "defect": "D4"
   },
   {
@@ -298,7 +298,7 @@
    "step": "13",
    "name": "description text is searched too",
    "ok": true,
-   "observed": "[\"qa5-j16-12211634-33-ember\"]",
+   "observed": "[\"qa5-j16-12221432-33-ember\"]",
    "defect": "D4"
   },
   {
@@ -355,7 +355,7 @@
    "step": "17",
    "name": "the editor loads 50 skills within 3 s",
    "ok": true,
-   "observed": "1301 ms"
+   "observed": "1311 ms"
   },
   {
    "step": "18",
@@ -381,21 +381,21 @@
   {
    "step": "20",
    "name": "the reply has all 5 markers",
-   "ok": false,
-   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\nWorked for <1s\nAgent is running...\n\nGPT-5.6-Terra"
+   "ok": true,
+   "observed": "\nless than a minute ago\nqa5-j16-12221432-full\nWorked for 2s\n\nMARK-J16-01\nMARK-J16-02\nMARK-J16-03\nMARK-J16-04\nMARK-J16-05\n\nless than a minute ago\n\nGPT-5.6-Terra"
   },
   {
    "step": "21",
    "name": "the message is refused with the per-message limit",
-   "ok": false,
-   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
+   "ok": true,
+   "observed": "\nless than a minute ago\nqa5-j16-12221432-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
    "defect": "D3"
   },
   {
    "step": "21",
    "name": "no skill runs when the limit is exceeded",
    "ok": true,
-   "observed": "\nless than a minute ago\nqa5-j16-12211634-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
+   "observed": "\nless than a minute ago\nqa5-j16-12221432-full\n\nThis message uses 6 skills. A message can use at most 5. Remove a ~skill mention or a picked skill, then send.\n\nDetails for support\nless than a minute ago\n\nGPT-5.6-Terra",
    "defect": "D3"
   }
  ],
@@ -404,26 +404,26 @@
   "D5": "not reproduced",
   "D1": "not reproduced",
   "D2": "not reproduced",
-  "D3": "reproduced"
+  "D3": "not reproduced"
  },
  "fixtures": {
-  "qa5-j16-12211634-count": {
+  "qa5-j16-12221432-count": {
    "kind": "agent",
-   "id": "68",
+   "id": "72",
    "versions": [
     {
      "name": "base",
-     "id": "77"
+     "id": "81"
     }
    ]
   },
-  "qa5-j16-12211634-full": {
+  "qa5-j16-12221432-full": {
    "kind": "agent",
-   "id": "69",
+   "id": "73",
    "versions": [
     {
      "name": "base",
-     "id": "78"
+     "id": "82"
     }
    ]
   }
@@ -433,7 +433,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "KNOWN",
  "id": "UJ-SKILL-016",
  "slug": "many-skills",
  "n": 16,
@@ -444,21 +444,21 @@
  "report_verdict": "KNOWN (D1, D3, D4, D5)",
  "journey_doc": "journeys/skill/UJ-SKILL-016-many-skills.md",
  "published": {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "qa": "maryna-apanasik",
   "build": "?",
-  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "report": "reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T14:55Z",
+  "at": "2026-12-23T07:05Z",
   "reason": "retest",
-  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+  "note": "Rerun of UJ-SKILL-008, 009, 010, 013 and 016 on 2026-12-22 after the spec fixes (#264, #268); the 2026-12-21 runs of these five failed on spec timeouts"
  },
  "assets": [
   "UJ-SKILL-016-1.webm",
-  "UJ-SKILL-016-FAIL.webm"
+  "UJ-SKILL-016-KNOWN.webm"
  ],
  "asset_urls": {
   "UJ-SKILL-016-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-1.webm",
-  "UJ-SKILL-016-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-FAIL.webm"
+  "UJ-SKILL-016-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-016-KNOWN.webm"
  }
 }

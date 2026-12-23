@@ -1,114 +1,113 @@
 {
  "spec": "specs/skill/journeys/UJ-SKILL-008-build-with-ai.js",
- "run": "12211557",
+ "run": "12221354",
  "base": "https://demo.elitea.ai",
  "project": "33",
- "ok": false,
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed an agent with no skills (API)",
    "ok": true,
-   "at": "115716",
+   "at": "095446",
    "shot": "evidence/UJ-SKILL-008-0.png",
-   "ms": 5124
+   "ms": 5075
   },
   {
    "n": "1",
    "title": "Open New Skill and the AI generator",
    "ok": true,
-   "at": "115721",
+   "at": "095451",
    "shot": "evidence/UJ-SKILL-008-1.png",
-   "ms": 6574
+   "ms": 6379
   },
   {
    "n": "2",
    "title": "Try to generate with an empty description",
    "ok": true,
-   "at": "115728",
+   "at": "095458",
    "shot": "evidence/UJ-SKILL-008-2.png",
-   "ms": 6552
+   "ms": 6534
   },
   {
    "n": "3",
    "title": "Describe the skill and Generate while the draft service fails (503, mocked)",
    "ok": true,
-   "at": "115734",
+   "at": "095504",
    "shot": "evidence/UJ-SKILL-008-3.png",
-   "ms": 7834
+   "ms": 7822
   },
   {
    "n": "4",
    "title": "Generate again (service back)",
    "ok": true,
-   "at": "115742",
+   "at": "095512",
    "shot": "evidence/UJ-SKILL-008-4.png",
-   "ms": 45980
+   "ms": 51958
   },
   {
    "n": "5",
    "title": "Change the draft Description and take the draft",
    "ok": true,
-   "at": "115828",
+   "at": "095604",
    "shot": "evidence/UJ-SKILL-008-5.png",
-   "ms": 6677
+   "ms": 6631
   },
   {
    "n": "6",
    "title": "Save the new skill",
    "ok": true,
-   "at": "115835",
+   "at": "095611",
    "shot": "evidence/UJ-SKILL-008-6.png",
-   "ms": 6443
+   "ms": 6372
   },
   {
    "n": "7",
    "title": "Edit with AI: describe the change and generate",
    "ok": true,
-   "at": "115841",
+   "at": "095617",
    "shot": "evidence/UJ-SKILL-008-7.png",
-   "ms": 10428
+   "ms": 19429
   },
   {
    "n": "8",
    "title": "Apply and Save, then reload the skill",
    "ok": true,
-   "at": "115852",
+   "at": "095637",
    "shot": "evidence/UJ-SKILL-008-8.png",
-   "ms": 8845
+   "ms": 8713
   },
   {
    "n": "9",
    "title": "Agent > Skills + Skill > Create new",
    "ok": true,
-   "at": "115901",
+   "at": "095645",
    "shot": "evidence/UJ-SKILL-008-9.png",
-   "ms": 14524
+   "ms": 14649
   },
   {
    "n": "10",
    "title": "Build the skill there with AI and save it",
    "ok": true,
-   "at": "115915",
+   "at": "095700",
    "shot": "evidence/UJ-SKILL-008-10.png",
-   "ms": 15597
+   "ms": 17013
   },
   {
    "n": "11",
    "title": "Reopen the agent",
    "ok": true,
-   "at": "115931",
+   "at": "095717",
    "shot": "evidence/UJ-SKILL-008-11.png",
-   "ms": 5752
+   "ms": 5659
   },
   {
    "n": "12",
    "title": "Control: attach the same skill by hand from the picker",
-   "ok": false,
-   "at": "115937",
-   "error": "locator.click: Timeout 15000ms exceeded.",
-   "shot": "evidence/UJ-SKILL-008-12-error.png",
-   "ms": 22433
+   "ok": true,
+   "at": "095723",
+   "shot": "evidence/UJ-SKILL-008-12.png",
+   "ms": 46708
   }
  ],
  "checks": [
@@ -140,7 +139,7 @@
    "step": "3",
    "name": "the prompt is kept",
    "ok": true,
-   "observed": "Create a skill named qa5-j8-gen-12211557 that reviews release notes for clarity and lists unclear sentences. Every reply must end with the exact line: Seal: J8-GEN-12211557"
+   "observed": "Create a skill named qa5-j8-gen-12221354 that reviews release notes for clarity and lists unclear sentences. Every reply must end with the exact line: Seal: J8-GEN-12221354"
   },
   {
    "step": "3",
@@ -152,19 +151,19 @@
    "step": "4",
    "name": "the draft Name is the one asked for",
    "ok": true,
-   "observed": "qa5-j8-gen-12211557"
+   "observed": "qa5-j8-gen-12221354"
   },
   {
    "step": "4",
    "name": "the draft Description is filled",
    "ok": true,
-   "observed": "Review release notes for clarity and identify sentences that are unclear, ambiguous, incomplete, or difficult to understand. Provide a concise list of the problematic sentences with brief explanations"
+   "observed": "Reviews release notes for clarity and identifies sentences that are unclear, ambiguous, incomplete, or difficult to understand. Produces a focused list of unclear sentences with concise explanations."
   },
   {
    "step": "4",
    "name": "the draft Instructions carry the Seal line",
    "ok": true,
-   "observed": "s.\n6. Keep the review focused on clarity rather than validating technical accuracy, implementation details, or product behavior.\n7. Ensure every reply ends with this exact line:\n\nSeal: J8-GEN-12211557"
+   "observed": "  - **Suggested clarification:** [optional clearer wording]\n\nIf there are no issues, use:\n\n## Unclear sentences\n\nNo unclear sentences found.\n\nEnd every reply with the exact line:\nSeal: J8-GEN-12221354"
   },
   {
    "step": "4",
@@ -177,56 +176,56 @@
    "step": "5",
    "name": "the New Skill form holds the draft name",
    "ok": true,
-   "observed": "qa5-j8-gen-12211557"
+   "observed": "qa5-j8-gen-12221354"
   },
   {
    "step": "5",
    "name": "the New Skill form holds the edited Description",
    "ok": true,
-   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12211557"
+   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12221354"
   },
   {
    "step": "6",
    "name": "the skill page opens",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/skills/all/638"
+   "observed": "https://demo.elitea.ai/app/skills/all/766"
   },
   {
    "step": "6",
    "name": "it shows the name and the edited Description",
    "ok": true,
-   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12211557"
+   "observed": "Edited by QA: reviews release notes for clarity. Ref: J8-EDIT-12221354"
   },
   {
    "step": "7",
    "name": "the review proposes the new rule and the marker, with Apply",
    "ok": true,
-   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\nReview the provided release notes for clarity.\n\n1. When the user sends an empty message, reply exactly: Nothing to review.\n2. Read the release notes carefully and evaluate each sentence for ambiguity, vagueness, missing context, confusing wording, undefined terms, unclear scope, or grammatical issues that materially a"
+   "observed": "Edit instructions with AI\nProposed changes\nName *\nName *\nDescription\nDescription\n# Release Notes Clarity Review\n\nWhen the user sends an empty message, reply exactly:\nNothing to review.\nDo not add any other text, including the Seal line.\n\nReview the provided release notes for clarity. Focus on identifying sentences that a reader may find ambiguous, vague, confusing, incomplete, overly technical wit"
   },
   {
    "step": "8",
    "name": "the editor holds the applied instructions",
    "ok": true,
-   "observed": "used on clarity rather than validating technical accuracy, implementation details, or product behavior.\n8. Ensure every reply ends with this exact line:\n\nSeal: J8-GEN-12211557\n\nRef: J8-AIEDIT-12211557"
+   "observed": "ation:** [optional clearer wording]\n\nIf there are no issues, use:\n\n## Unclear sentences\n\nNo unclear sentences found.\n\nEnd every reply with the exact line:\nSeal: J8-GEN-12221354\nRef: J8-AIEDIT-12221354"
   },
   {
    "step": "8",
    "name": "after reload the Instructions keep the AI edit",
    "ok": true,
-   "observed": "ot list unnecessary issues.\n7. Keep the review focused on clarity rather than validating technical accuracy, implementation details, or product behavior.\n8. Ensure every reply ends with this exact line:\n\nSeal: J8-GEN-12211557\n\nRef: J8-AIEDIT-12211557"
+   "observed": "ar:** [brief explanation]\n  - **Suggested clarification:** [optional clearer wording]\n\nIf there are no issues, use:\n\n## Unclear sentences\n\nNo unclear sentences found.\n\nEnd every reply with the exact line:\nSeal: J8-GEN-12221354\nRef: J8-AIEDIT-12221354"
   },
   {
    "step": "9",
    "name": "the skill form opens in this tab and remembers the agent to return to",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/skills/create?return_url=%2Fagents%2Fall%2F58%3Fname%3Dqa5-j8-agent-12211557&source_application_id=%2258%22",
+   "observed": "https://demo.elitea.ai/app/skills/create?return_url=%2Fagents%2Fall%2F71%3Fname%3Dqa5-j8-agent-12221354&source_application_id=%2271%22",
    "defect": "D1"
   },
   {
    "step": "10",
    "name": "back in the agent editor with the new skill attached",
    "ok": true,
-   "observed": "https://demo.elitea.ai/app/agents/all/58?name=qa5-j8-agent-12211557",
+   "observed": "https://demo.elitea.ai/app/agents/all/71?name=qa5-j8-agent-12221354",
    "defect": "D1"
   },
   {
@@ -239,14 +238,14 @@
   {
    "step": "12",
    "name": "the skill from step 10 exists",
-   "ok": false,
-   "observed": "https://demo.elitea.ai/app/agents/all/58?name=qa5-j8-agent-12211557"
+   "ok": true,
+   "observed": "767"
   },
   {
    "step": "12",
-   "name": "spec ran to the end (no exception)",
-   "ok": false,
-   "observed": "locator.click: Timeout 15000ms exceeded."
+   "name": "picked by hand, the agent shows it attached",
+   "ok": true,
+   "observed": "1/50 skills added."
   }
  ],
  "defects": {
@@ -254,13 +253,13 @@
   "D1": "not reproduced"
  },
  "fixtures": {
-  "qa5-j8-agent-12211557": {
+  "qa5-j8-agent-12221354": {
    "kind": "agent",
-   "id": "58",
+   "id": "71",
    "versions": [
     {
      "name": "base",
-     "id": "65"
+     "id": "80"
     }
    ]
   }
@@ -268,16 +267,15 @@
  "watched": {},
  "server_errors": [
   {
-   "at": "115738",
+   "at": "095508",
    "status": 503,
    "url": "/api/v2/elitea_core/generate_skill_draft/prompt_lib/33"
   }
  ],
  "req_failed": [],
  "page_errors": [],
- "env_suspect": true,
- "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('agent-skill-option-undefined')\u001b[22m\n\n    at attachSkill (evalmachine.<anonymous>:309:59)\n    at async evalmachine.<anonymous>:497:3\n    at async step (evalmachine.<anonymous>:62:9)\n    at async evalmachine.<anonymous>:495:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:70189:13",
- "verdict": "FAIL",
+ "env_suspect": false,
+ "verdict": "PASS",
  "id": "UJ-SKILL-008",
  "slug": "build-with-ai",
  "n": 8,
@@ -288,21 +286,21 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/skill/UJ-SKILL-008-build-with-ai.md",
  "published": {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "qa": "maryna-apanasik",
   "build": "?",
-  "report": "reports/skill/2026-12-21-1455-maryna-apanasik-rerun.md",
+  "report": "reports/skill/2026-12-23-0705-maryna-apanasik-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-21T14:55Z",
+  "at": "2026-12-23T07:05Z",
   "reason": "retest",
-  "note": "Rerun of UJ-SKILL-001..016 after application fixes; one subagent session per journey"
+  "note": "Rerun of UJ-SKILL-008, 009, 010, 013 and 016 on 2026-12-22 after the spec fixes (#264, #268); the 2026-12-21 runs of these five failed on spec timeouts"
  },
  "assets": [
   "UJ-SKILL-008-1.webm",
-  "UJ-SKILL-008-FAIL.webm"
+  "UJ-SKILL-008-PASS.webm"
  ],
  "asset_urls": {
   "UJ-SKILL-008-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-1.webm",
-  "UJ-SKILL-008-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-FAIL.webm"
+  "UJ-SKILL-008-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-skill/UJ-SKILL-008-PASS.webm"
  }
 }
