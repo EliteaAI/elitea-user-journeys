@@ -6,4 +6,5 @@ Journey: [UJ-TOOLKIT-007](../../journeys/toolkit/UJ-TOOLKIT-007-index-reindex.md
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 12:35 UTC | rerun (retest) | dzianisslava | demo.elitea.ai | ? | `12181630` | Corresponds to Old app | KNOWN (D4) | — | [report](../../reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md) |
 | 2026-12-14 10:17 UTC | round | SamvelSimonyan | demo.elitea.ai | … | `12141403` | KNOWN | KNOWN (D4) | D4 | [report](../../reports/toolkit/2026-12-11-SamvelSimonyan.md) |

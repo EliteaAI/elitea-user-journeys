@@ -1,23 +1,23 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-007-index-reindex.js",
- "run": "12141403",
+ "run": "12181630",
  "base": "https://demo.elitea.ai",
- "project": "16",
- "ok": false,
+ "project": "35",
+ "ok": true,
  "steps": [
   {
    "n": "0",
    "title": "Seed (API): GitHub credential + toolkit with index_data, search tools, embedding model",
    "ok": true,
-   "at": "100346",
-   "shot": "evidence/j7-0.png",
-   "ms": 23291
+   "at": "133044",
+   "shot": "evidence/UJ-TOOLKIT-007-0.png",
+   "ms": 23527
   },
   {
    "n": "1",
-   "title": "Index 1 \"qa5all12141403\": branch qa5-tk-j7, whitelist qa5-tk-idx/* (all 3 files)",
+   "title": "Index 1 \"qa5all12181630\": branch qa5-tk-j7, whitelist qa5-tk-idx/* (all 3 files)",
    "ok": true,
-   "at": "100409",
+   "at": "133108",
    "loc": [
     "indexesTab",
     "addIndex",
@@ -28,14 +28,14 @@
     "counter",
     "skipped"
    ],
-   "shot": "evidence/j7-1.png",
-   "ms": 56294
+   "shot": "evidence/UJ-TOOLKIT-007-1.png",
+   "ms": 57263
   },
   {
    "n": "2",
-   "title": "Index 2 \"qa5md12141403\": whitelist *.md only (alpha.md, beta.md)",
+   "title": "Index 2 \"qa5md12181630\": whitelist *.md only (alpha.md, beta.md)",
    "ok": true,
-   "at": "100506",
+   "at": "133205",
    "loc": [
     "indexesTab",
     "addIndex",
@@ -47,27 +47,27 @@
     "skipped",
     "card"
    ],
-   "shot": "evidence/j7-2.png",
-   "ms": 87037
+   "shot": "evidence/UJ-TOOLKIT-007-2.png",
+   "ms": 88660
   },
   {
    "n": "3",
    "title": "The run summary is readable (categories, not raw JSON)",
    "ok": true,
-   "at": "100633",
+   "at": "133334",
    "loc": [
     "card",
     "toggler",
     "summary"
    ],
-   "shot": "evidence/j7-3.png",
-   "ms": 8580
+   "shot": "evidence/UJ-TOOLKIT-007-3.png",
+   "ms": 8559
   },
   {
    "n": "4",
-   "title": "Change the source (alpha.md v1 to v2 on GitHub branch qa5-tk-j7) and Reindex \"qa5all12141403\"",
+   "title": "Change the source (alpha.md v1 to v2 on GitHub branch qa5-tk-j7) and Reindex \"qa5all12181630\"",
    "ok": true,
-   "at": "100641",
+   "at": "133342",
    "loc": [
     "indexesTab",
     "card",
@@ -77,21 +77,21 @@
     "counter",
     "skipped"
    ],
-   "shot": "evidence/j7-4.png",
-   "ms": 72115
+   "shot": "evidence/UJ-TOOLKIT-007-4.png",
+   "ms": 72194
   },
   {
    "n": "5",
    "title": "History records the reindex run; a search finds the v2 marker",
-   "ok": false,
-   "at": "100753",
+   "ok": true,
+   "at": "133455",
    "loc": [
     "toggler",
     "card",
     "query"
    ],
-   "shot": "evidence/j7-5.png",
-   "ms": 106972
+   "shot": "evidence/UJ-TOOLKIT-007-5.png",
+   "ms": 106922
   }
  ],
  "checks": [
@@ -112,7 +112,7 @@
    "step": "1",
    "name": "the run finishes (no In Progress, no Failed)",
    "ok": true,
-   "observed": "Toolkits & Indexes qa5-tk-j7-12141403 Configuration Indexes Save Cancel INDEXES qa5all12141403 14.12.2026 0 / 3 qa5all12141403 Schedule Reindex Delete Run Configuration History Tool Search Index Cut O"
+   "observed": "Toolkits & Indexes qa5-tk-j7-12181630 Configuration Indexes Save Discard INDEXES qa5all12181630 18.12.2026 0 / 3 qa5all12181630 Schedule Reindex Delete Run Configuration History Tool Search Index Cut "
   },
   {
    "step": "1",
@@ -124,7 +124,7 @@
    "step": "2",
    "name": "both index cards are listed",
    "ok": true,
-   "observed": "qa5all12141403 · qa5md12141403"
+   "observed": "qa5all12181630 · qa5md12181630"
   },
   {
    "step": "2",
@@ -157,13 +157,13 @@
    "step": "4",
    "name": "the source file now carries the v2 marker (changed by the agent with update_file)",
    "ok": true,
-   "observed": "QA5-TK-7-12141403-v2"
+   "observed": "QA5-TK-7-12181630-v2"
   },
   {
    "step": "4",
    "name": "the reindex finishes (no In Progress, no Failed)",
    "ok": true,
-   "observed": "Toolkits & Indexes qa5-tk-j7-12141403 Configuration Indexes Save Cancel INDEXES qa5md12141403 14.12.2026 0 / 2 qa5all12141403 14.12.2026 1 / 3 qa5all12141403 Schedule Reindex Delete Run Configuration "
+   "observed": "Toolkits & Indexes qa5-tk-j7-12181630 Configuration Indexes Save Discard INDEXES qa5md12181630 18.12.2026 0 / 2 qa5all12181630 18.12.2026 1 / 3 qa5all12181630 Schedule Reindex Delete Run Configuration"
   },
   {
    "step": "4",
@@ -182,27 +182,27 @@
    "step": "5",
    "name": "the History tab lists more than one run",
    "ok": true,
-   "observed": "Toolkits & Indexes qa5-tk-j7-12141403 Configuration Indexes Save Cancel INDEXES qa5md12141403 14.12.2026 0 / 2 qa5all12141403 14.12.2026 1 / 3 qa5all12141403 Schedule Reindex Delete Run Configuration History Event Date Reindexed 14-12-2026, 02:07 PM Reindexed 14-12-2026, 02:04 PM Created 14-12-2026, 02:04 PM ✅ 1 document indexed 2 documents already indexed (unchanged) Assistant Successfully reinde"
+   "observed": "Toolkits & Indexes qa5-tk-j7-12181630 Configuration Indexes Save Discard INDEXES qa5md12181630 18.12.2026 0 / 2 qa5all12181630 18.12.2026 1 / 3 qa5all12181630 Schedule Reindex Delete Run Configuration History Event Date Reindexed 18-12-2026, 04:34 PM Reindexed 18-12-2026, 04:31 PM Created 18-12-2026, 04:31 PM ✅ 1 document indexed 2 documents already indexed (unchanged) Assistant Successfully reind"
   },
   {
    "step": "5",
    "name": "History message for the manual reindex (Schedule is off)",
    "ok": true,
    "info": true,
-   "observed": "Assistant Successfully reindexed by schedule { \"reindexed\": 1, \"indexed\": undefined } 1 minute ago"
+   "observed": "Assistant Successfully reindexed { \"indexed\": 1, \"total\": 3 } 1 minute ago"
   },
   {
    "step": "5",
    "name": "the History run message has no raw \"undefined\" and no \"by schedule\" for a manual reindex",
-   "ok": false,
-   "observed": "Assistant Successfully reindexed by schedule { \"reindexed\": 1, \"indexed\": undefined } 1 minute ago",
+   "ok": true,
+   "observed": "Assistant Successfully reindexed { \"indexed\": 1, \"total\": 3 } 1 minute ago",
    "defect": "D4"
   },
   {
    "step": "5",
-   "name": "a search of \"qa5all12141403\" returns the v2 marker",
+   "name": "a search of \"qa5all12181630\" returns the v2 marker",
    "ok": true,
-   "observed": "Assistant Tool result: [ { \"metadata\": { \"branch\": \"qa5-tk-j7\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"commit_hash\": \"28751337f4e31bb15bf129f9d2f545d4064de785078ee10c0b82eddeb58cbf35\", \"file_path\": \"qa5-tk-idx/alpha.md\", \"filename\": \"qa5-tk-idx/alpha.md\", \"headers\": \"QA5 alpha\", \"method_name\": \"m"
+   "observed": "Assistant Tool result: [ { \"metadata\": { \"branch\": \"qa5-tk-j7\", \"chunk_id\": 1, \"chunk_type\": \"document\", \"commit_hash\": \"43647a72d914fe5aac27737917796d097791b6a4df14eed8dd44867b81947092\", \"file_path\": \"qa5-tk-idx/alpha.md\", \"filename\": \"qa5-tk-idx/alpha.md\", \"headers\": \"Alpha\", \"method_name\": \"markd"
   },
   {
    "step": "5",
@@ -210,22 +210,22 @@
    "ok": true,
    "info": true,
    "observed": {
-    "toolkit": "90",
-    "credential": "124"
+    "toolkit": "245",
+    "credential": "21"
    }
   }
  ],
  "defects": {
-  "D4": "reproduced"
+  "D4": "not reproduced"
  },
  "fixtures": {
-  "qa5-tk-j7-12141403": {
+  "qa5-tk-j7-12181630": {
    "kind": "toolkit",
-   "id": "90"
+   "id": "245"
   },
-  "qa5-tk-cred-12141403": {
+  "qa5-tk-cred-12181630": {
    "kind": "credential",
-   "id": "124"
+   "id": "21"
   }
  },
  "watched": {},
@@ -233,7 +233,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "KNOWN",
+ "verdict": "PASS",
  "id": "UJ-TOOLKIT-007",
  "slug": "index-reindex",
  "n": 7,
@@ -242,26 +242,24 @@
  "area": "toolkit",
  "old_status": "WORKS",
  "report_verdict": "KNOWN (D4)",
- "published": {
-  "date": "2026-12-11",
-  "qa": "SamvelSimonyan",
-  "build": "…",
-  "report": "reports/toolkit/2026-12-11-SamvelSimonyan.md",
-  "kind": "round",
-  "at": "2026-12-14T10:17Z"
- },
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-007-index-reindex.md",
+ "published": {
+  "date": "2026-12-22",
+  "qa": "dzianisslava",
+  "build": "?",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
+  "kind": "rerun",
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
+ },
  "assets": [
   "UJ-TOOLKIT-007-0.png",
   "UJ-TOOLKIT-007-1-all.png",
   "UJ-TOOLKIT-007-1.png",
-  "UJ-TOOLKIT-007-1.webm",
   "UJ-TOOLKIT-007-2-both.png",
   "UJ-TOOLKIT-007-2.png",
-  "UJ-TOOLKIT-007-2.webm",
   "UJ-TOOLKIT-007-3-summary.png",
   "UJ-TOOLKIT-007-3.png",
-  "UJ-TOOLKIT-007-3.webm",
   "UJ-TOOLKIT-007-4-after.png",
   "UJ-TOOLKIT-007-4-dialog.png",
   "UJ-TOOLKIT-007-4-source-change.png",
@@ -269,21 +267,18 @@
   "UJ-TOOLKIT-007-5-history.png",
   "UJ-TOOLKIT-007-5-search.png",
   "UJ-TOOLKIT-007-5.png",
-  "UJ-TOOLKIT-007-form-qa5all12141403.png",
-  "UJ-TOOLKIT-007-form-qa5md12141403.png",
-  "UJ-TOOLKIT-007-KNOWN.webm"
+  "UJ-TOOLKIT-007-PASS.webm",
+  "UJ-TOOLKIT-007-form-qa5all12181630.png",
+  "UJ-TOOLKIT-007-form-qa5md12181630.png"
  ],
  "asset_urls": {
   "UJ-TOOLKIT-007-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-0.png",
   "UJ-TOOLKIT-007-1-all.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-1-all.png",
   "UJ-TOOLKIT-007-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-1.png",
-  "UJ-TOOLKIT-007-1.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-1.webm",
   "UJ-TOOLKIT-007-2-both.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-2-both.png",
   "UJ-TOOLKIT-007-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-2.png",
-  "UJ-TOOLKIT-007-2.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-2.webm",
   "UJ-TOOLKIT-007-3-summary.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-3-summary.png",
   "UJ-TOOLKIT-007-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-3.png",
-  "UJ-TOOLKIT-007-3.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-3.webm",
   "UJ-TOOLKIT-007-4-after.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-4-after.png",
   "UJ-TOOLKIT-007-4-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-4-dialog.png",
   "UJ-TOOLKIT-007-4-source-change.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-4-source-change.png",
@@ -291,8 +286,8 @@
   "UJ-TOOLKIT-007-5-history.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-5-history.png",
   "UJ-TOOLKIT-007-5-search.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-5-search.png",
   "UJ-TOOLKIT-007-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-5.png",
-  "UJ-TOOLKIT-007-form-qa5all12141403.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-form-qa5all12141403.png",
-  "UJ-TOOLKIT-007-form-qa5md12141403.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-form-qa5md12141403.png",
-  "UJ-TOOLKIT-007-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-KNOWN.webm"
+  "UJ-TOOLKIT-007-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-PASS.webm",
+  "UJ-TOOLKIT-007-form-qa5all12181630.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-form-qa5all12181630.png",
+  "UJ-TOOLKIT-007-form-qa5md12181630.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-007-form-qa5md12181630.png"
  }
 }

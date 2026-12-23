@@ -1,6 +1,6 @@
 {
  "spec": "specs/toolkit/journeys/UJ-TOOLKIT-012-toolkit-name-required.js",
- "run": "12161658",
+ "run": "12181800",
  "base": "https://demo.elitea.ai",
  "project": "35",
  "ok": true,
@@ -9,15 +9,15 @@
    "n": "0",
    "title": "Preconditions: a GitHub configuration exists (nothing is seeded)",
    "ok": true,
-   "at": "135854",
+   "at": "150038",
    "shot": "evidence/UJ-TOOLKIT-012-0.png",
-   "ms": 1842
+   "ms": 1869
   },
   {
    "n": "1",
    "title": "Toolkits & Indexes → New toolkit → GitHub: the form opens with an empty Toolkit Name",
    "ok": true,
-   "at": "135856",
+   "at": "150040",
    "loc": [
     "addBtn",
     "card",
@@ -26,48 +26,48 @@
     "nameField"
    ],
    "shot": "evidence/UJ-TOOLKIT-012-1.png",
-   "ms": 11398
+   "ms": 9019
   },
   {
    "n": "2",
    "title": "Fill Repository and leave Toolkit Name empty",
    "ok": true,
-   "at": "135907",
+   "at": "150049",
    "loc": [
     "repoField",
     "nameField"
    ],
    "shot": "evidence/UJ-TOOLKIT-012-2.png",
-   "ms": 4100
+   "ms": 4134
   },
   {
    "n": "3",
    "title": "Click Save: the form says Toolkit Name is required and stays open",
    "ok": true,
-   "at": "135912",
+   "at": "150053",
    "loc": [
     "saveBtn"
    ],
    "shot": "evidence/UJ-TOOLKIT-012-3.png",
-   "ms": 8072
+   "ms": 8045
   },
   {
    "n": "4",
    "title": "Back to the list: no toolkit was created",
    "ok": true,
-   "at": "135920",
+   "at": "150101",
    "loc": [
     "addBtn",
     "card"
    ],
    "shot": "evidence/UJ-TOOLKIT-012-4.png",
-   "ms": 5510
+   "ms": 5569
   },
   {
    "n": "5",
    "title": "Control: with a name filled the same form creates the toolkit",
    "ok": true,
-   "at": "135925",
+   "at": "150107",
    "loc": [
     "addBtn",
     "typeSearch",
@@ -77,7 +77,7 @@
     "saveBtn"
    ],
    "shot": "evidence/UJ-TOOLKIT-012-5.png",
-   "ms": 12185
+   "ms": 12210
   }
  ],
  "checks": [
@@ -87,7 +87,7 @@
    "ok": true,
    "info": true,
    "observed": {
-    "toolkit": "qa5-tf-12161658",
+    "toolkit": "qa5-tf-12181800",
     "repository": "EliteaAI/elitea-testing-public"
    }
   },
@@ -96,7 +96,7 @@
    "name": "toolkit cards before",
    "ok": true,
    "info": true,
-   "observed": 3
+   "observed": 16
   },
   {
    "step": "1",
@@ -114,7 +114,7 @@
    "step": "3",
    "name": "the form shows a \"required\" message for Toolkit Name",
    "ok": true,
-   "observed": "Toolkits & Indexes New Toolkit Save Cancel CONFIGURATION Toolkit Name * Field is required Description Github Configuration * qa5-gh-public Embedding Model text-embedding-3-small Embedding Model Active Branch Base Branch Repository * TOOLS 0/45 Read Read-only 0 / 27 Get commit changes Get commits Get",
+   "observed": "Toolkits & Indexes New Toolkit Save Cancel CONFIGURATION Toolkit Name * Field is required Description Github Configuration * qa5-tk-cred-12181759 Embedding Model text-embedding-3-small Embedding Model Active Branch Base Branch Repository * TOOLS 0/45 Read Read-only 0 / 27 Get commit changes Get comm",
    "defect": "D1"
   },
   {
@@ -128,20 +128,20 @@
    "step": "4",
    "name": "the number of toolkit cards is unchanged",
    "ok": true,
-   "observed": "before 3 · after 3",
+   "observed": "before 16 · after 16",
    "defect": "D1"
   },
   {
    "step": "5",
    "name": "the toolkit opens after Save",
    "ok": true,
-   "observed": "/app/toolkits/all/209"
+   "observed": "/app/toolkits/all/256"
   },
   {
    "step": "5",
    "name": "its page shows the name",
    "ok": true,
-   "observed": "qa5-tf-12161658"
+   "observed": "qa5-tf-12181800"
   },
   {
    "step": "5",
@@ -149,8 +149,8 @@
    "ok": true,
    "info": true,
    "observed": {
-    "id": "209",
-    "name": "qa5-tf-12161658",
+    "id": "256",
+    "name": "qa5-tf-12181800",
     "status": 204
    }
   }
@@ -175,14 +175,13 @@
  "report_verdict": "PARTIAL",
  "journey_doc": "journeys/toolkit/UJ-TOOLKIT-012-toolkit-name-required.md",
  "published": {
-  "date": "2026-12-16",
+  "date": "2026-12-22",
   "qa": "dzianisslava",
   "build": "?",
-  "report": "reports/toolkit/2026-12-16-1531-dzianisslava-rerun.md",
+  "report": "reports/toolkit/2026-12-22-1235-dzianisslava-rerun.md",
   "kind": "rerun",
-  "at": "2026-12-16T15:31Z",
-  "reason": "regression",
-  "note": "1 Toolkit journey rerun after the latest deployment: UJ-TOOLKIT-012 PASS; D1 not reproduced. Recording retained locally only."
+  "at": "2026-12-22T12:35Z",
+  "reason": "retest"
  },
  "assets": [
   "UJ-TOOLKIT-012-0.png",
@@ -195,7 +194,8 @@
   "UJ-TOOLKIT-012-4-list.png",
   "UJ-TOOLKIT-012-4.png",
   "UJ-TOOLKIT-012-5-created.png",
-  "UJ-TOOLKIT-012-5.png"
+  "UJ-TOOLKIT-012-5.png",
+  "UJ-TOOLKIT-012-PASS.webm"
  ],
  "asset_urls": {
   "UJ-TOOLKIT-012-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-0.png",
@@ -208,6 +208,7 @@
   "UJ-TOOLKIT-012-4-list.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-4-list.png",
   "UJ-TOOLKIT-012-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-4.png",
   "UJ-TOOLKIT-012-5-created.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-5-created.png",
-  "UJ-TOOLKIT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-5.png"
+  "UJ-TOOLKIT-012-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-5.png",
+  "UJ-TOOLKIT-012-PASS.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-toolkit/UJ-TOOLKIT-012-PASS.webm"
  }
 }
