@@ -18,11 +18,13 @@ get() { grep -E "^$1=" "$ENV_FILE" | head -1 | cut -d= -f2- | tr -d '\r"'; }
 GT=$(get GITHUB_TOKEN); GR=$(get GITHUB_REPO); W="$(get JIRA_BASE_URL)"; W="${W%/}/wiki"; AU="$(get JIRA_USERNAME):$(get JIRA_API_KEY)"
 for v in GT GR AU; do [ -n "${!v}" ] || { echo "missing value in ENV_FILE ($v)"; exit 2; }; done
 SPACE="${CONF_SPACE:-SD}"; S=$(date +%m%d%H%M); GH_FILE="qa5-tk/j6-$S.md"; M1="QA5-TK-6-$S-v1"
-py() { python -c "import sys,json;d=json.load(sys.stdin);print($1)" 2>/dev/null; }
+py() { python3 -c "import sys,json;d=json.load(sys.stdin);print($1)" 2>/dev/null; }
 
-echo "fixture github file: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GT" -X PUT \
+GH_PUT_CODE=$(curl -s -o /tmp/uj-gh-put-body.json -w '%{http_code}' -H "Authorization: Bearer $GT" -X PUT \
   "https://api.github.com/repos/$GR/contents/$GH_FILE" \
-  -d "{\"message\":\"qa5 J6 fixture\",\"content\":\"$(printf '# QA5 J6\nMarker: %s\n' "$M1" | base64 -w0)\",\"branch\":\"main\"}")"
+  -d "{\"message\":\"qa5 J6 fixture\",\"content\":\"$(printf '# QA5 J6\nMarker: %s\n' "$M1" | base64 -w0)\",\"branch\":\"main\"}")
+echo "fixture github file: $GH_PUT_CODE"
+[ "$GH_PUT_CODE" != 201 ] && [ "$GH_PUT_CODE" != 200 ] && { echo "github put non-2xx body:"; cat /tmp/uj-gh-put-body.json; echo; }
 # pages via v2 (v1 create may also be gone on newer sites); v2 needs the numeric space id
 SID=$(curl -s -u "$AU" "$W/api/v2/spaces?keys=$SPACE" | py "d['results'][0]['id']")
 [ -n "$SID" ] || { echo "Confluence space $SPACE not found or no access"; exit 3; }
@@ -41,8 +43,16 @@ PST=$(curl -s -u "$AU" "$W/api/v2/pages/$P_DEL" | py "d.get('status') or d.get('
 echo "check: Confluence page $P_DEL after the authorized delete_page → status ${PST:-gone} (trashed/404 = deleted, current = kept)"
 echo "check: GitHub file $GH_FILE after the blocked delete_file → HTTP $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GT" "https://api.github.com/repos/$GR/contents/$GH_FILE?ref=main") (200 = kept)"
 # cleanup (404 is fine: the journey may have deleted them)
-SHA=$(curl -s -H "Authorization: Bearer $GT" "https://api.github.com/repos/$GR/contents/$GH_FILE?ref=main" | py "d.get('sha','')")
-[ -n "$SHA" ] && echo "cleanup github file: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GT" -X DELETE \
-  "https://api.github.com/repos/$GR/contents/$GH_FILE" -d "{\"message\":\"qa5 J6 cleanup\",\"sha\":\"$SHA\",\"branch\":\"main\"}")"
+# sha retry: the fixture file must be visible via GET before we can delete it; capture the body on any non-2xx
+SHA=""
+for i in 1 2 3; do
+  SHA=$(curl -s -H "Authorization: Bearer $GT" "https://api.github.com/repos/$GR/contents/$GH_FILE?ref=main" | py "d.get('sha','')")
+  [ -n "$SHA" ] && break
+  sleep 1
+done
+CLEAN_CODE=$(curl -s -o /tmp/uj-gh-del-body.json -w '%{http_code}' -H "Authorization: Bearer $GT" -X DELETE \
+  "https://api.github.com/repos/$GR/contents/$GH_FILE" -d "{\"message\":\"qa5 J6 cleanup\",\"sha\":\"$SHA\",\"branch\":\"main\"}")
+echo "cleanup github file: $CLEAN_CODE"
+[ "$CLEAN_CODE" != 200 ] && { echo "github delete non-2xx body:"; cat /tmp/uj-gh-del-body.json; echo; }
 for p in $P_UPD $P_DEL; do echo "cleanup page $p: $(curl -s -o /dev/null -w '%{http_code}' -u "$AU" -X DELETE "$W/api/v2/pages/$p")"; done
 exit $rc
