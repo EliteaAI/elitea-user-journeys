@@ -1,0 +1,12 @@
+# model_configuration: run history
+
+Generated from `runs.jsonl` by `publish.py`. Every published run, newest first; one page per journey under [`model_configuration/`](model_configuration/). Only the latest run's video and screenshots are kept (Release `evidence-model_configuration`); older runs keep their verdicts and reports here.
+
+| Published (UTC) | Kind | ID | Journey | QA | Env | Build | Run | NG verdict | NG run verdict | Defects | Report |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-006](model_configuration/UJ-MODELCONFIG-006.md) | page-picker | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281746` | PARTIAL | KNOWN | D4 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-005](model_configuration/UJ-MODELCONFIG-005.md) | refusal-message | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281631` | FAIL | KNOWN | D3 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-004](model_configuration/UJ-MODELCONFIG-004.md) | test-connection | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281629` | PARTIAL | KNOWN | D1 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-003](model_configuration/UJ-MODELCONFIG-003.md) | tier-defaults | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281627` | PARTIAL | KNOWN | D1 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-002](model_configuration/UJ-MODELCONFIG-002.md) | incomplete-save | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281620` | FAIL | KNOWN | D2 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
+| 2026-12-28 14:08 UTC | round | [UJ-MODELCONFIG-001](model_configuration/UJ-MODELCONFIG-001.md) | add-model-use | SamvelSimonyan | demo.elitea.ai | demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read | `12281611` | FAIL | KNOWN | D1 | [report](../reports/model_configuration/2026-12-28-SamvelSimonyan.md) |
