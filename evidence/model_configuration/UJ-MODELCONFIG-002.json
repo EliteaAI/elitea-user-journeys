@@ -1,0 +1,146 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-002-incomplete-save.js",
+ "run": "12281620",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none; the create form opens",
+   "ok": true,
+   "at": "122017",
+   "loc": [
+    "testConn",
+    "displayName"
+   ],
+   "shot": "evidence/j2-0.png",
+   "ms": 5717
+  },
+  {
+   "n": "1",
+   "title": "Type only the display name: Save is enabled or says why not",
+   "ok": true,
+   "at": "122023",
+   "loc": [
+    "displayName",
+    "save"
+   ],
+   "shot": "evidence/j2-1.png",
+   "ms": 4836
+  },
+  {
+   "n": "2",
+   "title": "Save: a message names the missing required field and the form stays open",
+   "ok": false,
+   "at": "122028",
+   "loc": [
+    "save"
+   ],
+   "shot": "evidence/j2-2.png",
+   "ms": 12178
+  },
+  {
+   "n": "3",
+   "title": "AI Providers: no new incomplete card, or the card says why it is not usable",
+   "ok": false,
+   "at": "122040",
+   "loc": [
+    "section",
+    "card"
+   ],
+   "shot": "evidence/j2-3.png",
+   "ms": 7604
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the LLM model create form opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/settings/create-configuration/llm_model"
+  },
+  {
+   "step": "1",
+   "name": "Save enabled with only the display name",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "1",
+   "name": "Save is enabled (old app) or disabled with a visible reason",
+   "ok": true,
+   "observed": "enabled=true"
+  },
+  {
+   "step": "2",
+   "name": "a message says which required field is missing (old app: \"Model name is required.\" …)",
+   "ok": false,
+   "observed": "[]",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "the form stays open (nothing saved)",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/settings/model-configuration?reveal=%22167%22",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "incomplete model card",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-mc-inc-12281620 Not usable • Local"
+  },
+  {
+   "step": "3",
+   "name": "nothing incomplete was saved (old app), or its card says why it is not usable",
+   "ok": false,
+   "observed": "qa5-mc-inc-12281620 Not usable • Local",
+   "defect": "D2"
+  }
+ ],
+ "defects": {
+  "D2": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-002",
+ "slug": "incomplete-save",
+ "n": 2,
+ "title": "A wrong form tells me what is wrong",
+ "priority": "1",
+ "area": "model_configuration",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-002-incomplete-save.md",
+ "assets": [
+  "UJ-MODELCONFIG-002-0.png",
+  "UJ-MODELCONFIG-002-1.png",
+  "UJ-MODELCONFIG-002-2.png",
+  "UJ-MODELCONFIG-002-3.png",
+  "UJ-MODELCONFIG-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-002-0.png",
+  "UJ-MODELCONFIG-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-002-1.png",
+  "UJ-MODELCONFIG-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-002-2.png",
+  "UJ-MODELCONFIG-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-002-3.png",
+  "UJ-MODELCONFIG-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-002-KNOWN.webm"
+ }
+}

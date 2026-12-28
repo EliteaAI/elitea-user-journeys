@@ -1,0 +1,161 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-004-test-connection.js",
+ "run": "12281629",
+ "base": "https://demo.elitea.ai",
+ "project": "16",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none; the edit form of gpt-6-astra-2026-09-03 opens",
+   "ok": true,
+   "at": "123001",
+   "loc": [
+    "card",
+    "testConn",
+    "modelName"
+   ],
+   "shot": "evidence/j4-0.png",
+   "ms": 6950
+  },
+  {
+   "n": "1",
+   "title": "Test connection on the saved model: success with its duration",
+   "ok": true,
+   "at": "123008",
+   "loc": [
+    "testConn"
+   ],
+   "shot": "evidence/j4-1.png",
+   "ms": 7402
+  },
+  {
+   "n": "2",
+   "title": "Model name qa5-no-such-model (not saved) → Test connection: a failure that names the model / \"not found\"",
+   "ok": true,
+   "at": "123016",
+   "loc": [
+    "modelName",
+    "testConn"
+   ],
+   "shot": "evidence/j4-2.png",
+   "ms": 6518
+  },
+  {
+   "n": "3",
+   "title": "Cancel; reopen the model: nothing was changed",
+   "ok": true,
+   "at": "123022",
+   "loc": [
+    "cancel",
+    "testConn",
+    "modelName"
+   ],
+   "shot": "evidence/j4-3.png",
+   "ms": 8570
+  },
+  {
+   "n": "4",
+   "title": "AI Providers → Check connections: the card result agrees with Test connection",
+   "ok": false,
+   "at": "123031",
+   "loc": [
+    "cancel",
+    "checkAll",
+    "card"
+   ],
+   "shot": "evidence/j4-4.png",
+   "ms": 17555
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the edit form of gpt-6-astra-2026-09-03 opens",
+   "ok": true,
+   "observed": "https://demo.elitea.ai/app/settings/edit-configuration/164"
+  },
+  {
+   "step": "1",
+   "name": "Test connection says \"Connected in N s\"",
+   "ok": true,
+   "observed": "Connected in 2.7 s"
+  },
+  {
+   "step": "2",
+   "name": "the earlier result is cleared after the change (ELITEA-4168)",
+   "ok": true,
+   "info": true,
+   "observed": "true"
+  },
+  {
+   "step": "2",
+   "name": "Test connection fails and says the model was not found",
+   "ok": true,
+   "observed": "Model not found"
+  },
+  {
+   "step": "3",
+   "name": "Model name is still gpt-6-astra-2026-09-03",
+   "ok": true,
+   "observed": "gpt-6-astra-2026-09-03"
+  },
+  {
+   "step": "4",
+   "name": "card after Check connections",
+   "ok": true,
+   "info": true,
+   "observed": "gpt-6-astra-2026-09-03 Not usable • Local High-Tier Low-Tier"
+  },
+  {
+   "step": "4",
+   "name": "the card does not call the model unusable after it connected (step 1)",
+   "ok": false,
+   "observed": "gpt-6-astra-2026-09-03 Not usable • Local High-Tier Low-Tier",
+   "defect": "D1"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-004",
+ "slug": "test-connection",
+ "n": 4,
+ "title": "Prove a model works before relying on it",
+ "priority": "2",
+ "area": "model_configuration",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-004-test-connection.md",
+ "assets": [
+  "UJ-MODELCONFIG-004-0.png",
+  "UJ-MODELCONFIG-004-1.png",
+  "UJ-MODELCONFIG-004-2.png",
+  "UJ-MODELCONFIG-004-3.png",
+  "UJ-MODELCONFIG-004-4.png",
+  "UJ-MODELCONFIG-004-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-004-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-0.png",
+  "UJ-MODELCONFIG-004-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-1.png",
+  "UJ-MODELCONFIG-004-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-2.png",
+  "UJ-MODELCONFIG-004-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-3.png",
+  "UJ-MODELCONFIG-004-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-4.png",
+  "UJ-MODELCONFIG-004-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-004-KNOWN.webm"
+ }
+}
