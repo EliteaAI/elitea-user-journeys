@@ -2,9 +2,12 @@
 
 One file per journey (`UJ-FORK-NNN-<slug>.md`). Priority 1 = highest. Old app = the journey in the old ELITEA app (WORKS · WORKS. Minor deviations from TMS = works, but not as its docs/TMS say · BROKEN · NOT OBSERVED). NG Last run = the spec's latest published run in Elitea NG (Corresponds to Old app = every check passed · KNOWN = only known defects reproduce · FAIL); Published = when it was published (UTC), by whom, round or rerun; History = every published run of the journey; Related NG Bugs = every bug of elitea-ng/elitea-platform that names the journey, open first, with its status (open · closed · closed, but reproduced = the journey failed again after the close) ([all](../../bugs/README.md)). All journeys: [MAPPING.md](../../MAPPING.md).
 
+<!-- notes -->
+<!-- /notes -->
+
 | ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
 |---|---|---|---|---|---|---|---|---|---|
-| [UJ-FORK-001](UJ-FORK-001-fork-chosen-version-to-team.md) | Copy my agent's chosen version into a team project and keep working on it there | 1 | WORKS. Minor deviations from TMS | FAIL | 2026-12-28 06:45 UTC · maryna-apanasik · round | [spec](../../specs/fork/journeys/UJ-FORK-001-fork-chosen-version-to-team.js) | [evidence](../../evidence/fork/UJ-FORK-001.md) | [history](../../history/fork/UJ-FORK-001.md) | — |
+| [UJ-FORK-001](UJ-FORK-001-fork-chosen-version-to-team.md) | Copy my agent's chosen version into a team project and keep working on it there | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-28 14:03 UTC · maryna-apanasik · round | [spec](../../specs/fork/journeys/UJ-FORK-001-fork-chosen-version-to-team.js) | [evidence](../../evidence/fork/UJ-FORK-001.md) | [history](../../history/fork/UJ-FORK-001.md) | — |
 
 ## Why these journeys (round 2026-12-28, maryna-apanasik)
 

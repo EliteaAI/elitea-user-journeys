@@ -14,35 +14,33 @@ Filed: not filed (no GitHub issues from this round)
 
 | # | Journey | Verdict | Business value delivered? | Run |
 |---|---|---|---|---|
-| J1 | UJ-FORK-001 Copy my agent's chosen version into a team project and keep working on it there | **BLOCKED** (steps 3-6; step 2 FAIL, D1) | Not testable on this account: demo offers it **one** project (the source), so the Fork dialog's list is empty. Same journey into the invisibly preselected source project (control) reproduces the story: one version, v2 config and notes preserved, "Forked from" in both views, rename leaves the source alone; but no "Fork Complete" / "Got it" (D2) and Fork is enabled with no project (D1) | `FAIL (BLOCKED)` · `evidence/j1-FAIL.webm`; control `KNOWN` · `evidence/ctrl-fork-same-project-KNOWN.webm` |
+| J1 | UJ-FORK-001 Copy my agent's chosen version into a team project and keep working on it there | **PARTIAL** (D1, D2) | Yes, with two deviations: the v2 copy lands in the other project with exactly one version, config and Editor notes preserved, "Forked from" in card and table, rename leaves the source alone. But Fork is enabled with no project picked (D1) and there is no "Fork Complete" / "Got it", so the user is not taken to the copy (D2) | `KNOWN` · `evidence/j1-KNOWN.webm` |
+
+Source = project <RUN_PID> "QA TEAM" (`RUN_PID`), target = project <RUN_PID> "project_user_65" (`RUN_VARS="TARGET:'project_user_65'"`), session `fk009-demo`. The earlier BLOCKED result (account with one project) is superseded by this run.
 
 ## Evidence per journey
 
-**J1. Copy my agent's chosen version into a team project** — spec `specs/j1-fork-chosen-version-to-team.js`, run `12280944` → `FAIL`
-(step 3 stops with `BLOCKED: …a second project the account can write to is needed`), video `evidence/j1-FAIL.webm`, result `evidence/j1.json`
-- Step 0 → three versions seeded, opens on v2 (`evidence/j1-0.png`).
-- Step 1 → the open version is v2, not the latest v3; the page shows `Ref: FORK-V2` (`evidence/j1-1.png`).
-- Step 2 → "Fork parameters" opens; main entity name + "Type: agent"; EDITOR NOTES of v2 shown as plain text, no input holds them; the project list holds only "Select project"; **Fork is enabled** with nothing picked (D1) (`evidence/j1-2.png`, `evidence/j1-2-options.png`). Source-project exclusion is not decidable (no other project to compare).
-- Step 3 → **BLOCKED**: no target in the list; the spec removes its fixture and stops (`evidence/j1-3-error.png`). Steps 4-6 not run in the journey spec.
-- Control `ctrl-fork-same-project` (run `12280942`, `KNOWN`, D1 + D2 reproduced; earlier run 12280940 FAIL = spec bug: read `is_forked` from the wrong field, fixed): same steps, forking into the preselected source project.
-  - Step 3: Fork works with no pick; the dialog closes with the notice "A copy was created in the chosen project." and the page stays on the source (`evidence/ctrl-fork-same-project-3.png`).
-  - Step 4: the copy has exactly one version named `v2` (old app names it `base`), `Ref: FORK-V2`, welcome `FORK-WELCOME`, starter, Editor notes equal to v2's, marked forked (`evidence/ctrl-fork-same-project-4.png`).
-  - Step 5: card view shows the text "Forked from" (aria "Forked from another entity. Switch to the table view to open the original."); table view shows a "Forked from" link that opens the source (`evidence/ctrl-fork-same-project-5.png`, `evidence/ctrl-ng-list-card.png`, `evidence/ctrl-ng-list-table.png`).
-  - Step 6: renaming the copy leaves the source's name unchanged (`evidence/ctrl-fork-same-project-6.png`).
-- Interactive control, Fork with no project picked: `POST /elitea_core/fork/prompt_lib/<source project>` is sent, `GET export_import…?fork=true&follow_version_ids=<v2>` before it (`evidence/ctrl-fork-no-project.png`).
-- Attempts on the journey spec: run 1 DRIFT (`loc()` cannot see a block-scoped `L`), run 2 FAIL (fixture reuse crash, see F2), run 3 FAIL/BLOCKED (final). Retry cap reached for `j1`.
+**J1. Copy my agent's chosen version into a team project** - spec `specs/j1-fork-chosen-version-to-team.js`, run `12281705` -> `KNOWN` (known D1, D2 reproduced), video `evidence/j1-KNOWN.webm`, result `evidence/j1.json`
+- Step 0 -> three versions seeded; opens on v2 (`evidence/j1-0.png`). Step 1 -> open version is v2, not the latest v3; `Ref: FORK-V2` shown (`evidence/j1-1.png`).
+- Step 2 -> "Fork parameters"; main entity + "Type: agent"; Editor notes of v2 shown as plain text (no input holds them); the project list holds `Select project` and `project_user_65` only, so **the source project is excluded** (PASS); **Fork is enabled with nothing picked** (D1) (`evidence/j1-2.png`, `evidence/j1-2-options.png`).
+- Step 3 -> project picked, Fork: the dialog closes with the notice "A copy was created in the chosen project."; no "Fork Complete" view, no Got it (D2) (`evidence/j1-3.png`).
+- Step 4 -> the browser stays on the source (D2). The copy in the target project (opened by id): one version named `v2` (old app: `base`), `Ref: FORK-V2`, welcome `FORK-WELCOME`, Editor notes equal to v2's, marked forked (`evidence/j1-4.png`).
+- Step 5 -> card view shows the text "Forked from"; table view shows a "Forked from" link that opens the source (old app: non-clickable tooltip icon) (`evidence/j1-5.png`, `evidence/ctrl-ng-list-card.png`, `evidence/ctrl-ng-list-table.png`).
+- Step 6 -> the copy renamed to `...-renamed`; the source keeps its name (`evidence/j1-6.png`). Step 7 -> both fixtures deleted (API).
+- Controls: `ctrl-fork-same-project` (earlier, single-project account) forked into the invisibly preselected source project and reproduced D1 + D2 (`evidence/ctrl-fork-same-project-KNOWN.webm`); interactive Fork with nothing picked sent `POST /fork/...` into the source project (`evidence/ctrl-fork-no-project.png`).
+- Attempts: run 1 DRIFT (`loc()` cannot see a block-scoped `L`); run 2 FAIL (fixture reuse crash, F2); run 3 FAIL/BLOCKED (one project); run 4 (FORCE=1, user's call) FAIL, spec error: `openApp()` always switched back to `RUN_PID`, so the copy was opened in the wrong project and step 6 timed out (F9, fixed with `openAt()`); run 5 (FORCE=1) `KNOWN`.
 
-Old app (dev.elitea.ai) walked first, 2026-12-28: `old/j1-*.png`; summary in `JOURNEYS.md` §J1 "Old app — observed".
+Old app (dev.elitea.ai) walked first, 2026-12-28: `old/j1-*.png`; summary in `JOURNEYS.md` section J1 "Old app - observed".
 
 ## Defects / quality findings
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 | **Medium** | **Fork is enabled with no project picked; the dialog preselects the SOURCE project invisibly (select shows blank), so Fork copies into the source project.** Old app: nothing preselected, Fork disabled until a project is picked, the source project is not selectable. Docs (old and NG) say forking into the same project is not supported. Repro 3/3 (control clicks and the spec). Cause: `EntityLifecycleControls.tsx:256` passes `defaultProjectId={projectId}` (the source) and `ForkEntityDialog.tsx:50-53` seeds the select with it, while `useForkTargetProjects.ts` filters the source out of the options. On a single-project account the user forks into the same project without noticing. | `./run.sh 1` step 2 (check tagged D1); `evidence/j1-2.png`; `evidence/ctrl-fork-no-project.png`; old `old/j1-4.png` |
+| D1 | **Medium** | **Fork is enabled with no project picked; the dialog preselects the SOURCE project invisibly (select shows blank), so Fork copies into the source project.** Old app: nothing preselected, Fork disabled until a project is picked, the source project is not selectable. Docs (old and NG) say forking into the same project is not supported. Repro 5/5 (single-project controls and the two-project run 12281705, where the list holds only the target and Fork is still enabled). Cause: `EntityLifecycleControls.tsx:256` passes `defaultProjectId={projectId}` (the source) and `ForkEntityDialog.tsx:50-53` seeds the select with it, while `useForkTargetProjects.ts` filters the source out of the options. On a single-project account the user forks into the same project without noticing. | `./run.sh 1` step 2 (check tagged D1); `evidence/j1-2.png`; `evidence/ctrl-fork-no-project.png`; old `old/j1-4.png` |
 | D2 | **Medium** | **No "Fork Complete" view and no "Got it": after Fork the dialog closes with the notice "A copy was created in the chosen project." and the browser stays on the source; the user is not taken to the copy.** Old app: "Fork Complete" with the forked entity list and **Got it**, which opens the fork in the target project (TMS 0668, 1893, 0678 steps 4-5). Repro 2/2 (control runs). Cause: `EntityLifecycleControls.tsx:259-275` (`onSuccess` closes the dialog and sets a notice; no completion state). Parity manifest ACT-042 / API-002 are "todo". | `ctrl-fork-same-project` steps 3 and 4 (checks tagged D2); `evidence/ctrl-fork-same-project-3.png`, `-4.png`; old `old/j1-7.png`, `old/j1-8.png` |
 | I1 | Info | The fork's single version keeps the source version's name (`v2`); the old app renames it `base`. Config is identical. | `evidence/ctrl-fork-same-project.json` (info row step 4) |
 | I2 | Info | "Forked from": old app = non-clickable tooltip icon in both views (tooltip names the source); NG = text "Forked from" in card (hint to use the table), clickable link in table that opens the source. NG is closer to TMS 0670 than the old app. | `evidence/ctrl-ng-list-*.png`; `old/j1-11h.png` |
-| I3 | Info | Fork list holds no project besides the source for this account on demo today (projects 18, 21, 23, 25, 35, 1 answer 403). Earlier rounds (UJ-AGENT-018) forked into other projects; access changed. | `evidence/j1-2-options.png` |
+| I3 | Info | Source exclusion works: with two projects the list holds only the other project (`evidence/j1-2-options.png`). |
 
 Severity: High = a journey's core value is blocked with no workaround · Medium = value reachable only by a workaround or a documented
 rule is not enforced · Low = friction, cosmetic, recoverable · Info = observation, no change asked.
@@ -54,8 +52,8 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 | N | Spec | Steps | Needs in the project | Known defects asserted | Last run |
 |---|---|---|---|---|---|
-| 1 | `specs/j1-fork-chosen-version-to-team.js` | 0-7 | two writable projects (source `RUN_PID`, target = a second one); `RUN_VARS="TARGET:'<name>'"` optional | D1 (step 2) | `12280944` `FAIL` (BLOCKED at step 3) |
-| ctrl | `specs/ctrl-fork-same-project.js` | 0-7 | one project | D1, D2 | `12280942` `KNOWN` |
+| 1 | `specs/j1-fork-chosen-version-to-team.js` | 0-7 | two writable projects (source `RUN_PID`, target = a second one); `RUN_VARS="TARGET:'<name>'"` optional | D1 (step 2), D2 (steps 3, 4) | `12281705` `KNOWN` |
+| ctrl | `specs/ctrl-fork-same-project.js` | 0-7 | one project | D1, D2 | `12281707` `KNOWN` (project <RUN_PID>) |
 
 ## Parity differences (by design / docs, not defects)
 
@@ -69,7 +67,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 ## Test data left
 
-- None: old fixtures (agent 15 in the old source project, fork 1147 in the old target project) and every NG `qa5-fork-*` agent were deleted. No browser session left except `fk001-old`, `fk001-demo` (closed at the end).
+- None: old fixtures and every NG `qa5-fork-*` agent of this round were deleted (spec step 7 and by hand). `fk001-old` closed; `fk009-demo` (not mine) left open.
 
 Nothing filed. Tracker for elitea-ng defects: *ask the user*.
 
@@ -91,4 +89,5 @@ Nothing filed. Tracker for elitea-ng defects: *ask the user*.
 | F5 | document-user-journeys / old walk | Old "Forked from" is a disabled link (tooltip only) in card and table; TMS 0670 / 0678 say clickable. Old Fork Complete lands on `/app/agents/all/<id>` and the project selector switches to the target | 6 calls to find out | gotcha | `references/old-app-exploration.md` (old UI facts); TMS 0670/0678 outdated | open |
 | F6 | verify-ng-application / NG payload | `POST /elitea_core/versions/prompt_lib/{pid}/{app}` ignores `notes` / `meta.notes`; a following `PUT /elitea_core/version/…/{versionId}` with `notes` and `meta.notes` sets them (Editor notes of a version) | 4 calls | payload | `references/ng-api.md` | open |
 | F7 | verify-ng-application / login | A new session name needs its own login; the persistent profile of an older session (`ud-pj19-chrome`) copied to `ud-<new session>-chrome` before `open --persistent` came up already signed in (SSO) | 3 calls | gotcha | `references/ui-gotchas.md` (confirm with the user whether this is acceptable) | open |
+| F9 | verify-ng-application / harness | `openApp()` always switches the project back to `RUN_PID` (`ensureProject`), so a spec that must open a page in ANOTHER project (a fork target) lands in the wrong project: marker checks fail and the next `openApp` times out. Spec-side fix: `setProject(pid)` + `page.goto` (`openAt`) | 1 FORCE run | tool | `harness/lib/_helpers.js`: `openApp(route, ready, { pid })` | open |
 | F8 | verify-ng-application / controls | A control run for "no second project" is cheap: let the spec's step 3 click Fork without choosing (NG preselects the source project). Found only because the hidden preselect exists | 2 calls | fact | `references/verdict-rules.md` §control | open |

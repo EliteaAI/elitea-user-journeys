@@ -6,4 +6,4 @@ Journey: [UJ-FORK-001](../../journeys/fork/UJ-FORK-001-fork-chosen-version-to-te
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 06:45 UTC | round | maryna-apanasik | demo.elitea.ai | not exposed in the UI (code read at elitea-platform@948ad1b8c, main 2026-12-24) | `12280944` | FAIL | BLOCKED (steps 3-6; step 2 FAIL, D1) | D1 | [report](../../reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-001.md) |
+| 2026-12-28 14:03 UTC | round | maryna-apanasik | demo.elitea.ai | not exposed in the UI (code read at elitea-platform@948ad1b8c, main 2026-12-24) | `12281705` | KNOWN | PARTIAL (D1, D2) | D1, D2 | [report](../../reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-001.md) |

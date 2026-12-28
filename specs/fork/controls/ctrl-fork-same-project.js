@@ -48,6 +48,13 @@ async function mkVersion(base, name, instructions, extra = {}) {
   if (r.status >= 300) throw new Error(`version ${name}: HTTP ${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
   return String(r.json.id);
 }
+// openApp() always switches back to RUN_PID: open a page of ANOTHER project (the fork's) by setting the project first.
+async function openAt(pid, route, ready) {
+  await setProject(pid);
+  await page.goto(`${BASE}/app/${route}`, { timeout: 60000 });
+  await poll(async () => (await ready.first().isVisible().catch(() => false)), Boolean, 60000, 1000);
+  await wait(1500); await dismiss();
+}
 async function openFork() {
   await setProject(PID);
   await openApp(`agents/all/${src.id}/${v2Vid}`, L.lifecycle());
@@ -136,7 +143,7 @@ await step(4, 'Got it → the fork opens in the target project: one version, con
   if (!copy) await blocked('copy not found');
   fixtures.copy = { kind: 'agent', id: String(copy.id) };
   await expect('after Got it the browser is on the fork', landed.includes(`/agents/all/${copy.id}`), landed.replace(BASE, ''), { defect: 'D2' });
-  if (!page.url().includes(`/${copy.id}`)) { await setProject(targetPid); await openApp(`agents/all/${copy.id}`, L.nameInput()); }   // NG stays on the source: open the copy
+  if (!page.url().includes(`/${copy.id}`)) await openAt(targetPid, `agents/all/${copy.id}`, L.nameInput());   // NG stays on the source: open the copy
   const txt = await page.locator('main').innerText();
   await expect('the page shows the v2 instructions marker', txt.includes(V2_REF) || (await page.content()).includes(V2_REF), V2_REF);
   await expect('the page shows the v2 welcome message', txt.includes(WELCOME2) || (await page.content()).includes(WELCOME2), WELCOME2);
@@ -150,8 +157,7 @@ await step(4, 'Got it → the fork opens in the target project: one version, con
 
 await step(5, '"Forked from": card and table view', async () => {
   if (!copy) await blocked('no fork (step 3)');
-  await setProject(targetPid);
-  await openApp('agents', page.locator('main'));
+  await openAt(targetPid, 'agents/all', page.locator('main'));
   await wait(2500);
   const has = async () => (await page.locator('main').innerText()).includes('Forked from') || (await page.locator('[data-testid*="fork" i],[aria-label*="Forked from"]').count()) > 0;
   await expect('card view: the fork shows a "Forked from" indicator', await has(), 'list text');
@@ -166,13 +172,11 @@ await step(5, '"Forked from": card and table view', async () => {
 await step(6, 'Rename the fork → the source keeps its name', async () => {
   if (!copy) await blocked('no fork (step 3)');
   renamed = `${srcName}-renamed`;
-  await setProject(targetPid);
-  await openApp(`agents/all/${copy.id}`, L.nameInput());
+  await openAt(targetPid, `agents/all/${copy.id}`, L.nameInput());
   await L.nameInput().click(); await L.nameInput().fill(renamed);
   await poll(() => L.save().isEnabled().catch(() => false), Boolean, 10000, 500);
   await L.save().click(); await wait(2500);
-  await setProject(PID);
-  await openApp(`agents/all/${src.id}`, L.nameInput());
+  await openAt(PID, `agents/all/${src.id}`, L.nameInput());
   const nm = await L.nameInput().inputValue();
   await expect('the source agent still has its own name', nm === srcName, `"${nm}" vs "${srcName}"`);
   const fk = (await api('GET', `/elitea_core/application/prompt_lib/${targetPid}/${copy.id}`)).json || {};
