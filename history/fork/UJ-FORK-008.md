@@ -4,4 +4,4 @@ Journey: [UJ-FORK-008](../../journeys/fork/UJ-FORK-008-fork-keeps-settings.md) Â
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-28 | round | maryna-apanasik | demo.elitea.ai | not exposed | `12280938` | NOT RUN | PARTIAL | D1, D2, D3 | [report](../../reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-008.md) |
+| 2026-12-28 | round | maryna-apanasik | demo.elitea.ai | not exposed | `12281049` | KNOWN | PARTIAL | D1, D2, D3 | [report](../../reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-008.md) |

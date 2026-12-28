@@ -4,24 +4,23 @@ Journey: [UJ-FORK-008](../../journeys/fork/UJ-FORK-008-fork-keeps-settings.md) �
 
 ## Verdict
 
-**NG: NOT RUN as a verdict.** The spec used its three runs (1 + 2 retries) on harness and spec setup problems before any product check ran:
-run 1 and 2 crashed on a native file chooser that blocks playwright-cli (Avatar upload), run 3 on a "leave page?" dialog left by my own
-interactive probe. `run.sh` refuses a fourth run; lifting the cap needs the user's `FORCE=1`. The spec is fixed (hidden-input upload, dialog accept) and
-`RUN_PID=<RUN_PID> ./run.sh UJ-FORK-008` needs one run. The table is what I saw with interactive `./pw` on fresh fixtures (not a verdict).
+**NG run: KNOWN** (run `12281049`, project `<RUN_PID>`): steps 0, 1, 2, 4, 5, 7, 8 pass or are info; D1 (steps 1, 6), D2 (step 3) and D3 (step 9) reproduce. Journey verdict **PARTIAL**.
+The first three runs of the spec crashed on harness and setup problems before any product check ran (two on the native file chooser behind the
+Avatar upload, one on a leave-page dialog left by my own probe); the fourth is a `FORCE=1` run the user approved.
 
-| Step | Result by hand on NG | Dev |
+| Step | NG (run 12281049) | Dev |
 |---|---|---|
-| 1 source: starters, notes, avatar upload | 8 starters, notes, avatar saved. No Auto-discovery switch (D1) | 4/4 starters, notes, switch OFF |
+| 1 source: starters, notes, avatar upload | 8 starters, notes, avatar "Own file" saved; no Auto-discovery switch (D1) | 4/4 starters, notes, switch OFF |
 | 2 Fork dialog | name, type, editor notes | same plus details |
 | 3 Fork | notice "A copy was created…", stays on the source (D2) | "Fork Complete", Got it opens the fork |
-| 4 starters/notes/welcome on the fork | all kept, in order | all kept |
-| 5 model | fork keeps the missing model name (API read); the editor displays the project default | first model of the list |
-| 6 Auto-discovery | no switch on source or fork (D1) | OFF kept |
-| 7 avatar | Still travelled | not applicable (icon only) |
-| 8 fork answers | NOT RUN: project usage budget used up (NG), composer covered (old) | NOT RUN |
-| 9 notes A → B → C | C carries B's notes, A unchanged. Fork dialog right after Save shows A's notes (D3) | kept |
+| 4 starters/notes/welcome | all kept, in order, no wrong banner | all kept |
+| 5 model | editor shows the project default (GPT-5.6-Terra); stored name stays the missing model (API read, info) | first model of the list |
+| 6 Auto-discovery | no switch on the fork (D1) | OFF kept |
+| 7 avatar | Still travelled ("Own file") | not applicable |
+| 8 fork answers | NOT RUN: usage budget used up | NOT RUN |
+| 9 notes A → B → C | C carries B's notes, A unchanged; dialog right after Save shows A's notes (D3) | kept |
 
-## Defects (seen by hand, not filed)
+## Defects (not filed)
 
 | ID | Severity | What | Evidence |
 |---|---|---|---|
@@ -39,7 +38,7 @@ interactive probe. `run.sh` refuses a fourth run; lifting the cap needs the user
 
 ## Test data
 
-Created and deleted by id: NG project `<RUN_PID>`: five `qa5-fk8-*` agents (source, forks, leftovers of the crashed runs); old: source in the private project and two forks. Nothing left.
+Created and deleted by id: NG project `<RUN_PID>`: eight `qa5-fk8-*` agents over the round (sources, forks, leftovers of the crashed runs; the last run's three: source and two forks); old: source in the private project and two forks. Nothing left.
 
 ## Skill feedback
 

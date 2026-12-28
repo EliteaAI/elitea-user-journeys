@@ -16,7 +16,7 @@ report: "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-008.md"
 
 # UJ-FORK-008 — What travels with a fork: model fallback, starters above the limit, Auto-discovery, editor notes, avatar
 
-Priority **2** · old app **WORKS** · NG run: **not run as a verdict** (retry cap reached, see the report); the NG column below is what I saw by hand.
+Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12281049`, 2026-12-28, FORCE=1 run after the retry cap; D1, D2, D3 reproduce). The last NG column is from that run and my hand checks.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ Priority **2** · old app **WORKS** · NG run: **not run as a verdict** (retry c
 Fork target: a second project you can edit, given as `SPEC_VARS="TARGET:'<project name>',TARGET_PID:'<id>'"`; without it the fork goes
 into the project the NG dialog preselects (the run's own project). The demo account of this round had one project only.
 
-| Step | Action (UI) | Old app — observed (dev.elitea.ai, 2026-12-28) | New app — expected | NG, seen by hand (not a run) |
+| Step | Action (UI) | Old app — observed (dev.elitea.ai, 2026-12-28) | New app — expected | NG, observed |
 |---|---|---|---|---|
 | 0 | Seed (API): `qa5-fk8-src-<run>`: starters, editor notes `FK8 editor notes original <run>`, welcome, instructions `Ref: FK8-SRC-<run>`, a model no project lists, (old) Auto-discovery OFF | created in the own project; **old limit is 4 starters** (400 "cannot exceed 4 items, got 8" on create and on save), so the old source has 4/4 | fixtures exist | NG accepts 8 starters over the API (UI limit 4) |
 | 1 | Open the source | editor shows "4/4 starters added.", Editor notes, Auto-discovery switch **OFF** under General; NG only: Avatar tab | 8 starters in order, notes, an Auto-discovery switch (OFF), avatar still uploaded and saved ("Own file") | 8 starters, notes, avatar upload works; **no Auto-discovery switch anywhere** |
@@ -39,7 +39,7 @@ into the project the NG dialog preselects (the run's own project). The demo acco
 | 5 | The fork's model | the missing model is replaced by the first model of the list (`global.anthropic.claude-sonnet-5-5`), also shown in the test panel | a model the project lists | editor shows the project default (GPT-5.6-Terra) but **the stored model name stays the missing one** (read by API, not a verdict) |
 | 6 | Auto-discovery on the fork | switch **OFF** (also `version_discovery_switch` → `discovery_off: true`) | switch OFF | no switch to read (see step 1) |
 | 7 | Avatar | old app has an icon only: **not applicable** (the old fork lost a set `icon_meta`: `{}`) | the Still slot shows "Own file" on the fork | Still travelled ("Own file", pack in the fork) |
-| 8 | Ask the fork "Who are you?" | not run: the old test panel's composer was covered by tips and a 91 % budget banner | reply with `Ref: FK8-SRC-<run>` | not run: "The usage budget for this work is used up." |
+| 8 | Ask the fork "Who are you?" | not run: the old test panel's composer was covered by tips and a 91 % budget banner | reply with `Ref: FK8-SRC-<run>` | NOT RUN in the run too: "The usage budget for this work is used up." |
 | 9 | Notes over forks A → B (edit, Save) → fork B → C | C (fork of the edited B) carries B's notes; A unchanged; the dialog of B shows B's notes; forking B into the project that already holds A works (a duplicate-name banner appears in the editor) | same | C carries B's notes, A unchanged; **the dialog opened right after Save still shows A's notes** (fresh page load shows B's) |
 
 Docs vs observed: TMS 4846 expects 8 starters above a limit of 3; the old limit here is 4 and cannot be exceeded without an admin who
@@ -47,7 +47,7 @@ lowers it after the agent exists, so the old run kept 4/4. Old docs say the mode
 exactly that. Old docs say forking into the same project is unsupported: observed, the dialog lists the other project only.
 
 Control run: a fork of an agent with a model the project lists must keep that model, and a fork dialog opened after a page reload must show the
-edited notes; the second one was run by hand (shows B's notes), so the stale preview is limited to the page that saved.
+edited notes; in the run the dialog after a reload shows B's notes, so the stale preview is limited to the page that saved.
 
 ## TMS cases checked
 
