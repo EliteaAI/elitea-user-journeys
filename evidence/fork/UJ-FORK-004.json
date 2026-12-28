@@ -1,0 +1,274 @@
+{
+ "spec": "UJ-FORK-004",
+ "run": "12280950",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the tree: main pipeline → agent + nested pipeline → agent (API)",
+   "ok": true,
+   "at": "055035",
+   "shot": "evidence/UJ-FORK-004-0.png",
+   "ms": 6568
+  },
+  {
+   "n": "1",
+   "title": "Run the main pipeline v2 in the source project: the marker and the nested calls",
+   "ok": false,
+   "at": "055041",
+   "shot": "evidence/UJ-FORK-004-1.png",
+   "ms": 164848
+  },
+  {
+   "n": "2",
+   "title": "Menu → Fork → \"Fork parameters\": main entity, nested entities, Fork disabled, project list",
+   "ok": false,
+   "at": "055326",
+   "shot": "evidence/UJ-FORK-004-2.png",
+   "ms": 14113
+  },
+  {
+   "n": "3",
+   "title": "Pick the target project → Fork → the copies are created",
+   "ok": false,
+   "at": "055340",
+   "shot": "evidence/UJ-FORK-004-3.png",
+   "ms": 3336
+  },
+  {
+   "n": "4",
+   "title": "The target project holds copies of the main pipeline, the nested pipeline and both agents",
+   "ok": false,
+   "at": "055344",
+   "shot": "evidence/UJ-FORK-004-4.png",
+   "ms": 3299
+  },
+  {
+   "n": "5",
+   "title": "The fork of the main pipeline has one version and is linked to the copies of its sub-entities",
+   "ok": false,
+   "at": "055347",
+   "shot": "evidence/UJ-FORK-004-5.png",
+   "ms": 3322
+  },
+  {
+   "n": "6",
+   "title": "Run the fork in the target project: same output as the source, nested copies called",
+   "ok": false,
+   "at": "055350",
+   "shot": "evidence/UJ-FORK-004-6.png",
+   "ms": 3295
+  },
+  {
+   "n": "7",
+   "title": "Edit the source afterwards: the source changes, the fork stays as forked",
+   "ok": false,
+   "at": "055354",
+   "shot": "evidence/UJ-FORK-004-7.png",
+   "ms": 3314
+  },
+  {
+   "n": "8",
+   "title": "Clean up the fixtures (API)",
+   "ok": true,
+   "at": "055357",
+   "shot": "evidence/UJ-FORK-004-8.png",
+   "ms": 3708
+  }
+ ],
+ "checks": [
+  {
+   "step": "1",
+   "name": "the pipeline opens on v2 (route carries the v2 id)",
+   "ok": true,
+   "observed": "/app/pipelines/all/125/154?name=qa5-fk4-main-12280950"
+  },
+  {
+   "step": "1",
+   "name": "the source run prints the v2 marker",
+   "ok": false,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n2 minutes ago"
+  },
+  {
+   "step": "1",
+   "name": "the base marker is not in the reply",
+   "ok": true,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for suppor"
+  },
+  {
+   "step": "2",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the dialog title reads \"Fork parameters\"",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCan"
+  },
+  {
+   "step": "2",
+   "name": "the main entity is the pipeline, type pipeline",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "Fork is disabled until a project is picked",
+   "ok": false,
+   "observed": "Fork button",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "a \"Nested entities\" section lists the nested pipeline and both agents",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "BLOCKED: the Fork dialog offers no project besides \"Select project\" (the account has only the source project <RUN_PID>); a second project the account can write to is needed",
+   "ok": false,
+   "observed": "the Fork dialog offers no project besides \"Select project\" (the account has only the source project <RUN_PID>); a second project the account can write to is needed"
+  },
+  {
+   "step": "4",
+   "name": "BLOCKED: no fork (step 3)",
+   "ok": false,
+   "observed": "no fork (step 3)"
+  },
+  {
+   "step": "5",
+   "name": "BLOCKED: no fork (step 3-4)",
+   "ok": false,
+   "observed": "no fork (step 3-4)"
+  },
+  {
+   "step": "6",
+   "name": "BLOCKED: no fork (step 3-4)",
+   "ok": false,
+   "observed": "no fork (step 3-4)"
+  },
+  {
+   "step": "7",
+   "name": "BLOCKED: no fork (step 3-4)",
+   "ok": false,
+   "observed": "no fork (step 3-4)"
+  },
+  {
+   "step": "8",
+   "name": "delete source main",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source p2",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source a1",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source a2",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "cleanup requests were sent",
+   "ok": true,
+   "observed": "see info rows"
+  }
+ ],
+ "defects": {
+  "D2": "reproduced",
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fk4-a1-12280950": {
+   "kind": "agent",
+   "id": "122",
+   "versions": [
+    {
+     "name": "base",
+     "id": "147"
+    }
+   ]
+  },
+  "qa5-fk4-a2-12280950": {
+   "kind": "agent",
+   "id": "123",
+   "versions": [
+    {
+     "name": "base",
+     "id": "149"
+    }
+   ]
+  },
+  "qa5-fk4-p2-12280950": {
+   "kind": "pipeline",
+   "id": "124",
+   "versions": [
+    {
+     "name": "base",
+     "id": "151"
+    }
+   ]
+  },
+  "qa5-fk4-main-12280950": {
+   "kind": "pipeline",
+   "id": "125",
+   "versions": [
+    {
+     "name": "base",
+     "id": "153"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "FAIL",
+ "id": "UJ-FORK-004",
+ "slug": "fork-nested-pipeline-tree",
+ "n": 4,
+ "title": "Fork a pipeline with nested pipelines and agents, run it in the target, independent of the source",
+ "priority": "1",
+ "area": "fork",
+ "old_status": "WORKS",
+ "report_verdict": "BLOCKED · run FAIL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-28",
+  "report": "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-004.md"
+ },
+ "journey_doc": "journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md"
+}
