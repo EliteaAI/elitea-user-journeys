@@ -1,0 +1,185 @@
+{
+ "spec": "specs/fork/journeys/UJ-FORK-001-fork-chosen-version-to-team.js",
+ "run": "12280944",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent with three versions (API)",
+   "ok": true,
+   "at": "054418",
+   "shot": "evidence/j1-0.png",
+   "ms": 10776
+  },
+  {
+   "n": "1",
+   "title": "Open the agent on its non-latest version v2",
+   "ok": true,
+   "at": "054428",
+   "shot": "evidence/j1-1.png",
+   "ms": 4734
+  },
+  {
+   "n": "2",
+   "title": "Menu → Fork → \"Fork parameters\": source project excluded, Fork disabled, Editor notes read-only",
+   "ok": false,
+   "at": "054433",
+   "shot": "evidence/j1-2.png",
+   "ms": 15494
+  },
+  {
+   "n": "3",
+   "title": "Pick the target project → Fork → the copy is created",
+   "ok": false,
+   "at": "054449",
+   "error": "BLOCKED: the Fork dialog offers no project besides \"Select project\" (account has only the source project <RUN_PID>); a second project the account can write to is needed",
+   "kind": "crash",
+   "shot": "evidence/j1-3-error.png",
+   "ms": 1990
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent opens on version v2 (route carries the v2 id)",
+   "ok": true,
+   "observed": "/app/agents/all/118/142?name=qa5-fork-12280944"
+  },
+  {
+   "step": "1",
+   "name": "the open version is v2, not the latest v3 (the route carries the v2 id)",
+   "ok": true,
+   "observed": "/app/agents/all/118/142?name=qa5-fork-12280944"
+  },
+  {
+   "step": "1",
+   "name": "the v2 instructions carry the v2 marker",
+   "ok": true,
+   "observed": "Ref: FORK-V2-12280944"
+  },
+  {
+   "step": "2",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fork-12280944\nType: agent\nEDITOR NOTES\nEditor note FORK-NOTE-12280944: keep v2 for the team\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the dialog title reads \"Fork parameters\"",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fork-12280944\nType: agent\nEDITOR NOT"
+  },
+  {
+   "step": "2",
+   "name": "the main entity is the agent, type agent",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fork-12280944\nType: agent\nEDITOR NOTES\nEditor note FORK-NOTE-12280944: keep v2 for the team\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "Fork is disabled until a project is picked",
+   "ok": false,
+   "observed": "Fork button",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the Editor notes of v2 are shown",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fork-12280944\nType: agent\nEDITOR NOTES\nEditor note FORK-NOTE-12280944: keep v2 for the team\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the Editor notes are read-only (no input holds them)",
+   "ok": true,
+   "observed": "no field with the note"
+  },
+  {
+   "step": "2",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "source exclusion not decidable: the dialog offers no project at all",
+   "ok": true,
+   "info": true,
+   "observed": "options: Select project; source: Private"
+  },
+  {
+   "step": "3",
+   "name": "delete source",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "3",
+   "name": "spec ran to the end (no exception)",
+   "ok": false,
+   "observed": "Error: BLOCKED: the Fork dialog offers no project besides \"Select project\" (account has only the source project <RUN_PID>); a second project the account can write to is needed"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fork-12280944": {
+   "kind": "agent",
+   "id": "118",
+   "versions": [
+    {
+     "name": "base",
+     "id": "141"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "error": "Error: BLOCKED: the Fork dialog offers no project besides \"Select project\" (account has only the source project <RUN_PID>); a second project the account can write to is needed\n    at blocked (evalmachine.<anonymous>:438:71)\n    at async evalmachine.<anonymous>:504:26\n    at async step (evalmachine.<anonymous>:74:9)\n    at async evalmachine.<anonymous>:501:1\n    at async evalmachine.<anonymous>:3:20\n    at async C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:70189:13\n    at async waitForCompletion (C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:66316:15)\n    at async _Tab._raceAgainstModalStates (C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:67481:18)\n    at async _Tab.waitForCompletion (C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:67488:9)\n    at async Object.handle (C:\\Users\\MarynaApanasik\\AppData\\Roaming\\npm\\node_modules\\@playwright\\cli\\node_modules\\playwright-core\\lib\\coreBundle.js:70185:11)",
+ "verdict": "FAIL",
+ "id": "UJ-FORK-001",
+ "slug": "fork-chosen-version-to-team",
+ "n": 1,
+ "title": "Copy my agent's chosen version into a team project and keep working on it there",
+ "priority": "1",
+ "area": "fork",
+ "old_status": "DIFFERS",
+ "report_verdict": "BLOCKED (steps 3-6; step 2 FAIL, D1)",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "maryna-apanasik",
+  "build": "not exposed in the UI (code read at elitea-platform@948ad1b8c, main 2026-12-24)",
+  "report": "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-001.md",
+  "kind": "round",
+  "at": "2026-12-28T06:45Z"
+ },
+ "journey_doc": "journeys/fork/UJ-FORK-001-fork-chosen-version-to-team.md",
+ "assets": [
+  "UJ-FORK-001-0.png",
+  "UJ-FORK-001-1.png",
+  "UJ-FORK-001-2-options.png",
+  "UJ-FORK-001-2.png",
+  "UJ-FORK-001-3-error.png",
+  "UJ-FORK-001-FAIL.webm"
+ ],
+ "asset_urls": {
+  "UJ-FORK-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-0.png",
+  "UJ-FORK-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-1.png",
+  "UJ-FORK-001-2-options.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-2-options.png",
+  "UJ-FORK-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-2.png",
+  "UJ-FORK-001-3-error.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-3-error.png",
+  "UJ-FORK-001-FAIL.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-FAIL.webm"
+ }
+}
