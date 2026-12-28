@@ -2,7 +2,7 @@
  "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-001-add-model-use.js",
  "run": "12281611",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "",
  "ok": false,
  "steps": [
   {

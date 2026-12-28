@@ -2,7 +2,7 @@
  "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-004-test-connection.js",
  "run": "12281629",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "",
  "ok": false,
  "steps": [
   {

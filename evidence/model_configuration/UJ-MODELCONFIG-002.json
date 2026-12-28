@@ -2,7 +2,7 @@
  "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-002-incomplete-save.js",
  "run": "12281620",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "",
  "ok": false,
  "steps": [
   {

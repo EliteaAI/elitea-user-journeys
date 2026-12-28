@@ -2,7 +2,7 @@
  "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-005-refusal-message.js",
  "run": "12281631",
  "base": "https://demo.elitea.ai",
- "project": "16",
+ "project": "",
  "ok": false,
  "steps": [
   {
