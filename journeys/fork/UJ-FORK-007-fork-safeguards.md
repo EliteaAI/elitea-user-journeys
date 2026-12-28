@@ -1,0 +1,79 @@
+---
+id: "UJ-FORK-007"
+title: "Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit"
+priority: "2"
+area: "fork"
+feature: "forking"
+round_journey: "J7"
+spec: "specs/fork/journeys/UJ-FORK-007-fork-safeguards.js"
+old_status: "DIFFERS"
+old_app: "dev.elitea.ai"
+ng_app: "demo.elitea.ai"
+tms_cases: "ELITEA-0669, ELITEA-4309, ELITEA-4315, ELITEA-4141"
+written: "2026-12-28 maryna-apanasik"
+---
+
+# UJ-FORK-007 — Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit
+
+Priority **2** · old app **WORKS. Minor deviations from TMS**
+
+| | |
+|---|---|
+| Spec | [`UJ-FORK-007-fork-safeguards.js`](../../specs/fork/journeys/UJ-FORK-007-fork-safeguards.js) · `RUN_PID=<project> ./run.sh UJ-FORK-007` from `specs/fork/` |
+| Evidence (latest run) | [UJ-FORK-007 evidence](../../evidence/fork/UJ-FORK-007.md): verdict, a result per step |
+| Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/fork/UJ-FORK-007.md) |
+
+Goal: *"I open Fork on my own agent and change my mind: Cancel or X must leave nothing behind. I fork the same agent
+again and again: every fork is its own copy, with no refusal. I fork an agent that already holds the maximum number of
+skills: the dialog tells me the count and the copy keeps every skill."*
+Old TMS: ELITEA-0669 (cancel leaves no partial entity), ELITEA-4309 (same agent forked repeatedly into one project),
+ELITEA-4315 (rapid forks), ELITEA-4141 (agent with 50 skills, limit 10; #7233).
+Old UI path: agent → ⋮ → Fork → "Fork parameters" (PROJECT, MAIN ENTITY, Skills) → Cancel / X / Fork → "Fork Complete" → Got it.
+New app entry: editor ⋮ → Fork (`agent-lifecycle/ui/ForkEntityDialog.tsx`, `EntityLifecycleControls.tsx`). Parity manifest:
+`API-002 forkAgent`, `PERM-029`, `ACT-042`, `ACT-044` are **todo**.
+
+Docs disagree. Old docs (`asp/forking.mdx`) say both "You can fork the same Catalog agent into the same target project
+more than once" and "Some items have already existed: ELITEA prevents duplicate forks of the same entity to the same
+project", and "forking to the same project is not supported". **Observed on dev:** a second fork of the same agent is
+accepted and makes a second copy with the same name and a new id; the source project is not offered as a target.
+
+| Step | Action (UI) | Old app (observed 2026-12-28, private project → "Bugs & Features") | New app — expected (in UI) |
+|---|---|---|---|
+| 0 | Seed over API: agent `qa5-fk007-<run>` (`Ref: FK007-<run>`); agent `qa5-fk007-full-<run>` with 50 attached skills | an agent in the private project; for the 50-skill case the J16 agent `qa5-j16-…-full` (`50/50 skills added.`) was reused read-only | fixtures exist, counter `50/50` |
+| 1 | Open ⋮ → Fork; read the dialog; Cancel | dialog **Fork parameters**: PROJECT (placeholder **Select project**, only **Bugs & Features** offered, the source project is not), MAIN ENTITY with name and `Type: agent`, **Show details**, credentials warning, **Cancel** / **Fork**. Cancel closes it; the user stays on the agent; the target has no copy (`old/fk007-1-dialog.png`, `old/fk007-1-selected.png`, `old/fk007-1-cancelled.png`) | the same dialog; PROJECT shows a name or a prompt, not a blank field; Cancel closes it; one agent with the name in the list |
+| 2 | Open Fork, choose the project, close with X | dialog closes, nothing created in the target (`old/fk007-2-closed-x.png`) | the same |
+| 3 | Fork into the project | **Fork Complete** dialog: `FORKED: 1 Agents: <name>`; **Got it** opens the copy in the target project (`old/fk007-3-fork1.png`, `old/fk007-3-fork1-landing.png`); the copy's version meta carries `parent_entity_id` / `parent_project_id` | a confirmation naming the agent; the list shows two agents with the name; the copy is marked "Forked from" |
+| 4 | Fork the same agent again | no warning, no refusal: **Fork Complete** again; the target now holds two copies with the same name and different ids (`old/fk007-4-refork-result.png`) | a third agent with the name, no "already exists" message, copies differ |
+| 5 | Fork the agent that has 50 skills (the limit) | the dialog has a **Skills** section: `50 of 50 skills selected (the target project allows at most 50 per agent)`, one ticked card per skill (`old/fk007-5-skills-dialog.png`); Fork Complete lists `1 agents` and `50 skills`; the copy has all 50 (`old/fk007-5-skills-result.png`) | the dialog states the count and the limit; the copy shows `50/50 skills added.` |
+| 6 | Fork when the target limit is lower than the skill count | **NOT RUN**: needs an admin to lower `max_skills_per_agent` (the env limit is 50, TMS 4141 assumes 10); a QA must not change shared admin settings | not run |
+
+Docs vs observed: the env limit is **50 skills per agent**, not 10 (4141) or 5 (EliteaSkills); the dialog shows a count
+line instead of "40 warnings"; #7233's generic toast is not what the dialog shows when the count is within the limit.
+
+## New app
+
+Run `12281049` on demo.elitea.ai, project `<RUN_PID>` (the QA account has this one project only): **KNOWN**, D1, D2 and D3 reproduce, every other check passes.
+
+| Step | New app (observed) |
+|---|---|
+| 1 | Dialog: **Fork parameters**, MAIN ENTITY with name and `Type: agent`, **Cancel**, **Fork**. Cancel closes it, the user stays on the agent, one agent with the name in the list. **D1:** the PROJECT field is blank (a zero-width space) and its list has no options, because the current project is preselected but is not in the option list (the source project is filtered out, #954); dev shows the placeholder **Select project** |
+| 2 | X closes the dialog, nothing is created |
+| 3 | Fork creates a second agent with the same name, marked "Forked from". **D2:** there is no **Fork Complete** dialog and no jump to the copy, only a one-line notice "A copy was created in the chosen project." and the user stays on the source |
+| 4 | A second fork gives a third agent, no refusal, no "already exists" message; the copies have different ids and keep the instructions marker |
+| 5 | The 50-skill agent forks and the copy shows `50/50 skills added.`. The fork also made its own 50 skills (the same names) in the target, as dev does. **D3:** the dialog has no Skills section and no "50 of 50 skills selected (the target project allows at most 50 per agent)" line |
+| 6 | NOT RUN, as on dev (needs an admin to lower the limit) |
+
+Root causes (code read, elitea-platform 948ad1b8c): D1 `ForkEntityDialog.tsx:58` seeds the select with `defaultProjectId` = the source project, which `useForkTargetProjects.ts` has filtered out of the options. D2 `EntityLifecycleControls.tsx` closes the dialog and shows a notice on success, with no result view and no navigation. D3 `ForkEntityDialog.tsx` renders the main entity and editor notes only. The cross-project case (a target other than the source) could not be run: the account sees no second project.
+
+## TMS cases checked
+
+| TMS id | Case | Dev | NG |
+|---|---|---|---|
+| ELITEA-0669 | Cancel / X leaves no partial entity | WORKS | SAME in the source project (no copy after Cancel or X); D1 blank PROJECT |
+| ELITEA-4309 | Fork the same agent repeatedly | WORKS (a second fork checked) | SAME: two forks give two copies, no refusal; D2 no Fork Complete |
+| ELITEA-4315 | Rapid forks | NOT RUN: forks are one click each, sequential only | NOT RUN |
+| ELITEA-4141 | 50 skills, limit 10 | PARTLY RUN: limit 50, at-limit fork checked; lowered limit needs admin | PARTLY RUN: the at-limit fork keeps 50/50; D3 no Skills section |
+
+Control run: the first fork (step 3) separates "fork broken" from "re-fork broken"; it works, so the re-fork result in step 4 stands.
+
+Not covered: forking a toolkit or a pipeline, the Viewer permission, forking from the Marketplace, the over-limit message and rapid parallel forks.

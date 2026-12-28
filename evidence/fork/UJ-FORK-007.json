@@ -1,0 +1,306 @@
+{
+ "spec": "UJ-FORK-007",
+ "run": "12281049",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the agent and the 50-skill agent (API)",
+   "ok": true,
+   "at": "064940",
+   "loc": [
+    "menu"
+   ],
+   "shot": "evidence/UJ-FORK-007-0.png",
+   "ms": 19553
+  },
+  {
+   "n": "1",
+   "title": "Open Fork, then Cancel → nothing is created",
+   "ok": false,
+   "at": "064959",
+   "loc": [
+    "menu",
+    "forkItem",
+    "dlg",
+    "projectSel",
+    "cancel",
+    "search",
+    "searchBtn",
+    "cardNames"
+   ],
+   "shot": "evidence/UJ-FORK-007-1.png",
+   "ms": 23766
+  },
+  {
+   "n": "2",
+   "title": "Open Fork, close with X → nothing is created",
+   "ok": true,
+   "at": "065023",
+   "loc": [
+    "menu",
+    "forkItem",
+    "dlg",
+    "closeX",
+    "search",
+    "searchBtn",
+    "cardNames"
+   ],
+   "shot": "evidence/UJ-FORK-007-2.png",
+   "ms": 19665
+  },
+  {
+   "n": "3",
+   "title": "Fork my agent into the project → a second copy, with a confirmation",
+   "ok": false,
+   "at": "065043",
+   "loc": [
+    "menu",
+    "forkItem",
+    "dlg",
+    "forkBtn",
+    "search",
+    "searchBtn",
+    "cardNames"
+   ],
+   "shot": "evidence/UJ-FORK-007-3.png",
+   "ms": 20952
+  },
+  {
+   "n": "4",
+   "title": "Fork the same agent again → a third copy, no \"already exists\" refusal",
+   "ok": true,
+   "at": "065104",
+   "loc": [
+    "menu",
+    "forkItem",
+    "dlg",
+    "forkBtn",
+    "search",
+    "searchBtn",
+    "cardNames"
+   ],
+   "shot": "evidence/UJ-FORK-007-4.png",
+   "ms": 25648
+  },
+  {
+   "n": "5",
+   "title": "Fork the agent that has 50 skills (at the limit) → the copy keeps all 50",
+   "ok": false,
+   "at": "065129",
+   "loc": [
+    "counter",
+    "menu",
+    "forkItem",
+    "dlg",
+    "forkBtn"
+   ],
+   "shot": "evidence/UJ-FORK-007-5.png",
+   "ms": 28783
+  },
+  {
+   "n": "6",
+   "title": "Fork into a project that already holds the maximum — over the limit",
+   "ok": true,
+   "at": "065158",
+   "shot": "evidence/UJ-FORK-007-6.png",
+   "ms": 1893
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "skills seeded and attached",
+   "ok": true,
+   "info": true,
+   "observed": 50
+  },
+  {
+   "step": "0",
+   "name": "the fixture agent opens in the editor",
+   "ok": true,
+   "observed": "qa5-fk007-12281049"
+  },
+  {
+   "step": "1",
+   "name": "dialog text",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "1",
+   "name": "the dialog is titled \"Fork parameters\"",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "1",
+   "name": "it names the agent being forked (MAIN ENTITY) and its type",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "1",
+   "name": "PROJECT field shows",
+   "ok": true,
+   "info": true,
+   "observed": "(blank)"
+  },
+  {
+   "step": "1",
+   "name": "the PROJECT field shows a project name or a \"Select project\" prompt, never a blank",
+   "ok": false,
+   "observed": "\"\"",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "Cancel closes the dialog",
+   "ok": true,
+   "observed": "fork-entity-dialog gone"
+  },
+  {
+   "step": "1",
+   "name": "the user stays on the source agent",
+   "ok": true,
+   "observed": "/app/agents/all/133?name=qa5-fk007-12281049"
+  },
+  {
+   "step": "1",
+   "name": "exactly one agent with this name is in the Agents list",
+   "ok": true,
+   "observed": "cards named qa5-fk007-12281049"
+  },
+  {
+   "step": "2",
+   "name": "X closes the dialog",
+   "ok": true,
+   "observed": "fork-entity-dialog gone"
+  },
+  {
+   "step": "2",
+   "name": "the user stays on the source agent",
+   "ok": true,
+   "observed": "/app/agents/all/133?name=qa5-fk007-12281049"
+  },
+  {
+   "step": "2",
+   "name": "still exactly one agent with this name",
+   "ok": true,
+   "observed": "cards named qa5-fk007-12281049"
+  },
+  {
+   "step": "3",
+   "name": "a \"Fork Complete\" confirmation names the forked agent (as the old app: \"1 agents: <name>\", Got it)",
+   "ok": false,
+   "observed": "a notice appeared, no Fork Complete dialog",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "copy ids",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "137"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "the Agents list now shows two agents with this name",
+   "ok": true,
+   "observed": "cards named qa5-fk007-12281049"
+  },
+  {
+   "step": "3",
+   "name": "the copy shows \"Forked from\" its source",
+   "ok": true,
+   "observed": "entity-card-forked-from"
+  },
+  {
+   "step": "4",
+   "name": "no \"already exist\" / error message appears",
+   "ok": true,
+   "observed": "P\nProject:\nPrivate\nChats\nToday\nqa5-fk4-main-12280950\nFinished\nqa5-fk4c-3-12280942\nFinished\nqa5-fk4c-2-12280942\nFinished\nqa5-fk4c-1-12280942\nFinished\nqa5-fk4-main-12280936\nFinished\nPrevious 7 days\n35\nPrevious 30 days\n43\n1 needs you\nArchived\nApplications\nArtifacts\nMarketplace\nWorkshop\nAgents\nPipelines"
+  },
+  {
+   "step": "4",
+   "name": "the Agents list shows three agents with this name",
+   "ok": true,
+   "observed": "cards named qa5-fk007-12281049"
+  },
+  {
+   "step": "4",
+   "name": "the two copies are different agents",
+   "ok": true,
+   "observed": "137, 138"
+  },
+  {
+   "step": "4",
+   "name": "the second copy opens as its own agent and keeps the instructions marker",
+   "ok": true,
+   "observed": "138"
+  },
+  {
+   "step": "5",
+   "name": "the source agent shows 50/50 skills",
+   "ok": true,
+   "observed": "50/50 skills added."
+  },
+  {
+   "step": "5",
+   "name": "dialog text",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12281049\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "5",
+   "name": "the dialog has a Skills section saying \"50 of 50 skills selected (the target project allows at most 50 per agent)\"",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12281049\nType: agent\nCancel\nFork",
+   "defect": "D3"
+  },
+  {
+   "step": "5",
+   "name": "a copy of the 50-skill agent exists",
+   "ok": true,
+   "observed": "139"
+  },
+  {
+   "step": "5",
+   "name": "the copy shows 50/50 skills, none dropped",
+   "ok": true,
+   "observed": "50/50 skills added."
+  },
+  {
+   "step": "6",
+   "name": "NOT RUN",
+   "ok": true,
+   "info": true,
+   "observed": "the over-limit message (#7233) needs max_skills_per_agent < 50 set by an admin; the env limit is 50 and a 50-skill agent is the maximum"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fk007-12281049": {
+   "kind": "agent"
+  },
+  "qa5-fk007-full-12281049": {
+   "kind": "agent"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN"
+}
