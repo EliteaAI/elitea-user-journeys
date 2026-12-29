@@ -67,8 +67,9 @@ UJ-SKILL-005 lists Fork in its NG equivalent but never walks it; its step 5 (Add
 - **Model budget** of the demo project: step 8 (and any chat) needs the usage budget reset or another project; then `RUN_PID=<project> ./run.sh UJ-FORK-006`.
 
 ## Test data left
-- NG: none (the spec's `finally` unpublished the version and deleted the agent, the copy and the original; first-run leftovers deleted by hand).
-- Dev (not deleted: the auto-mode safety check blocked the delete call and the clean-up is left to the QA): in the QA's private project the skills `qa5-fk6-12280530` and the fork `code-reviewer` (made on 2026-12-28 05:32 UTC, source "Catalog"); in "Bugs & Features" the fork `qa5-fk6-12280530`, the agent `qa5-fk6-agent-12280530` and the chat "Run QA5 fork check using…".
+
+- NG: nothing left.
+- Dev: the round's test skills, forks, agent and chat are still in the QA's private project and in "Bugs & Features" (the delete was blocked in auto mode; the QA cleans up by hand).
 
 ## Skill feedback
 
