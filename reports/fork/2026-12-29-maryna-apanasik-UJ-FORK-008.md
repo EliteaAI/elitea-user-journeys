@@ -4,7 +4,7 @@ Journey: [UJ-FORK-008](../../journeys/fork/UJ-FORK-008-fork-keeps-settings.md) Â
 
 ## Verdict
 
-**NG run: KNOWN** (run `12292118`, `FORCE=1` approved for this verdict run; two earlier runs of the day were spent fixing the spec, see Skill feedback). Journey verdict **PARTIAL (D0, D1, D2, D3, D5)**: everything the fork should carry arrives, five defects reproduce.
+**NG run: KNOWN** (run `12292118`, run approved by the QA after the retry cap; two earlier runs of the day were spent fixing the spec, see Skill feedback). Journey verdict **PARTIAL (D0, D1, D2, D3, D5)**: everything the fork should carry arrives, five defects reproduce.
 
 | Step | NG (run 12292118, source -> `<TARGET_PROJECT>`) | Product / spec |
 |---|---|---|

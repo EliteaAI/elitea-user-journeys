@@ -16,7 +16,7 @@ report: "reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-008.md"
 
 # UJ-FORK-008 — What travels with a fork: model fallback, starters above the limit, Auto-discovery, editor notes, avatar
 
-Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12292118`, 2026-12-29, cross-project, FORCE=1; D0 [#4950](https://github.com/EliteaAI/elitea_issues/issues/4950), D1 [#4955](https://github.com/EliteaAI/elitea_issues/issues/4955), D2 [#4951](https://github.com/EliteaAI/elitea_issues/issues/4951), D3 [#4956](https://github.com/EliteaAI/elitea_issues/issues/4956), D5 new reproduce). The last NG column is from the 2026-12-28 run and hand checks; the 2026-12-29 run is in the [report](../../reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-008.md).
+Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12292118`, 2026-12-29, cross-project, a run the QA approved after the retry cap; D0 [#4950](https://github.com/EliteaAI/elitea_issues/issues/4950), D1 [#4955](https://github.com/EliteaAI/elitea_issues/issues/4955), D2 [#4951](https://github.com/EliteaAI/elitea_issues/issues/4951), D3 [#4956](https://github.com/EliteaAI/elitea_issues/issues/4956), D5 new reproduce). The last NG column is from the 2026-12-28 run and hand checks; the 2026-12-29 run is in the [report](../../reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-008.md).
 
 | | |
 |---|---|
@@ -33,7 +33,7 @@ fork (D5: the stored missing model name is kept), step 5 still reads the stored 
 
 | Step | Action (UI) | Old app — observed (dev.elitea.ai, 2026-12-28) | New app — expected | NG, observed |
 |---|---|---|---|---|
-| 0 | Seed (API): `qa5-fk8-src-<run>`: starters, editor notes `FK8 editor notes original <run>`, welcome, instructions `Ref: FK8-SRC-<run>`, a model no project lists, (old) Auto-discovery OFF | created in the own project; **old limit is 4 starters** (400 "cannot exceed 4 items, got 8" on create and on save), so the old source has 4/4 | fixtures exist | NG accepts 8 starters over the API (UI limit 4) |
+| 0 | Seed (API): <test name>: starters, editor notes `FK8 editor notes original <run>`, welcome, instructions `Ref: FK8-SRC-<run>`, a model no project lists, (old) Auto-discovery OFF | created in the own project; **old limit is 4 starters** (400 "cannot exceed 4 items, got 8" on create and on save), so the old source has 4/4 | set up | NG accepts 8 starters over the API (UI limit 4) |
 | 1 | Open the source | editor shows "4/4 starters added.", Editor notes, Auto-discovery switch **OFF** under General; NG only: Avatar tab | 8 starters in order, notes, an Auto-discovery switch (OFF), avatar still uploaded and saved ("Own file") | 8 starters, notes, avatar upload works; **no Auto-discovery switch anywhere** |
 | 2 | ⋮ → Fork | "Fork parameters": Project ("Select project", only the *other* project is offered), Main entity + "Type: agent", Show details with description, instructions, welcome, starters, Editor notes, Step limit | dialog with the agent name, type, the open version's editor notes | PROJECT preselected (own project), name, type, Editor notes |
 | 3 | Fork | "Fork Complete — 1 Agents", **Got it** opens the fork (new id, `is_forked`) | a copy is created and the app opens it (NG docs: "takes you to it") | notice "A copy was created in the chosen project."; the app **stays on the source** |
@@ -48,22 +48,32 @@ Docs vs observed: TMS 4846 expects 8 starters above a limit of 3; the old limit 
 lowers it after the agent exists, so the old run kept 4/4. Old docs say the model "falls back to the first model in the list": observed
 exactly that. Old docs say forking into the same project is unsupported: observed, the dialog lists the other project only.
 
-Control run: a fork of an agent with a model the project lists must keep that model, and a fork dialog opened after a page reload must show the
+Extra check run: a fork of an agent with a model the project lists must keep that model, and a fork dialog opened after a page reload must show the
 edited notes; in the run the dialog after a reload shows B's notes, so the stale preview is limited to the page that saved.
 
-## TMS cases checked
+#### TMS cases checked (dev = source of truth; NG run 12281049)
 
-| TMS case | Step of the case | Journey step | Dev | NG |
-|---|---|---|---|---|
-| ELITEA-4846 | 3-4 fork keeps all starters | 1, 4 | kept (4/4: limit 4, not 3) | kept (8) |
-| ELITEA-4846 | 1-2 Save As Version, 5-7 Public fork, 8 limit restore | — | not run (needs admin to change the limit; Public fork not walked) | not run |
-| ELITEA-5721 | 5 fork keeps Auto-discovery OFF (agent) | 1, 6 | OFF kept | no switch in NG |
-| ELITEA-5721 | 1-4 Save As Version, Markdown export/import, toolkit fork | — | not run | not run |
-| ELITEA-3767 | 1-30 notes over A → B → C | 9 | kept | kept; dialog stale after Save |
+Cases in plan: 3 · Run: 9 · Same: 3 · Differs: 4 · Blocked: 0 · Not run: 5
 
-## Extra features in NG and notes
+| TMS id | Case / step | TMS expected | Dev (source of truth) | NG (demo) | Difference from dev | Bug |
+|---|---|---|---|---|---|---|
+| ELITEA-3767 | Editor notes over forks, steps 1-6: create agent A, enter and save notes, verify, record id | Agent created and saved; notes show "Original notes"; id recorded | PARTLY RUN: source made through the API, not through the UI; the editor shows the notes (spec step 1) | PARTLY RUN: source made by seed, not through the UI; the editor shows the notes (spec step 1) | none | none |
+| ELITEA-3767 | Editor notes over forks, steps 7-9: Fork on A, check the notes in the dialog, Fork | Fork modal opens; preview shows "Original notes"; fork completes | WORKS | SAME | none (spec step 2, notes/man-2-dialog.png) | none |
+| ELITEA-3767 | Editor notes over forks, steps 10-13: open fork B, name, notes inherited, record id | Page of B loads; name marks the fork; notes inherited from A | WORKS | DIFFERS | After Fork the app stays on the source and does not open the copy; the copy's notes are equal to the source's (spec step 3, notes/man-3-after-fork.png) | [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) |
+| ELITEA-3767 | Editor notes over forks, steps 14-19: edit notes in B, save, reload, verify | Field cleared and refilled; B saved; after reload "Modified in B" persists | WORKS | SAME | none (spec step 9) | none |
+| ELITEA-3767 | Editor notes over forks, steps 20-22: Fork on B, check the notes in the dialog, Fork | Fork modal preview shows B's current notes; fork completes | WORKS | DIFFERS | The dialog opened right after Save still shows A's notes; after a fresh page load it shows B's (spec step 9, notes/man-7-dialogB.png, notes/man-8-dialogB-fresh.png) | [#4956](https://github.com/elitea-ng/elitea-platform/issues/4956) (open) |
+| ELITEA-3767 | Editor notes over forks, steps 23-26: open fork C, name, notes inherited from B, record id | Page of C loads; name marks the fork of B; notes "Modified in B" | WORKS | DIFFERS | C carries B's notes, but the app stays on the source after Fork and does not open C (spec steps 3 and 9, notes/man-3-after-fork.png) | [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) |
+| ELITEA-3767 | Editor notes over forks, steps 27-30: back to A, notes unchanged by B and C | A still shows "Original notes"; not affected by B's edit or C's creation | WORKS | SAME | none (spec step 9: A unchanged) | none |
+| ELITEA-4846 | Starters above the limit, steps 1-2: Save As Version, open the version, hover + Starter | New version created without a limit error; "8/3" over limit, all 8 in order, tooltip | NOT RUN: not walked in this journey | NOT RUN: not walked in this journey | none | none |
+| ELITEA-4846 | Starters above the limit, steps 3-4: fork the source to a team project, open the fork | Fork completes without a limit error; "8/3", all 8 starters in source order | TMS OUTDATED: dev limit is 4 starters, not 3 | PARTLY RUN: the fork kept all 8 starters in source order (spec steps 1, 4); the over-limit counter and tooltip were not recorded | dev refuses 8 starters (400), so the source had 4/4 and the fork kept all 4 in order (spec steps 0, 1, 4); NG kept all 8; an over-limit source on dev needs an admin to lower the limit | none |
+| ELITEA-4846 | Starters above the limit, steps 5-7: fork the public agent from the Public catalog, open it, chat with it | Fork completes; "K/3" with K starters in order, tags and welcome message carried; all K reachable | NOT RUN: not walked in this journey | NOT RUN: not walked in this journey | none | none |
+| ELITEA-4846 | Starters above the limit, step 8: delete copies and forks, restore the original limit, check the source | The source still has 8 | NOT RUN: not walked in this journey; the limit cannot be changed without an admin | NOT RUN: not walked in this journey | none | none |
+| ELITEA-5721 | Auto-discovery kept, steps 1-2: Save As Version, switch ON, Save As Version again | copy-1 OFF; copy-2 ON | NOT RUN: not walked in this journey | NOT RUN: not walked in this journey | none | none |
+| ELITEA-5721 | Auto-discovery kept, steps 3-4: Markdown export, import into the other project | `.md` of OFF versions has `discovery_off: true`; imported versions keep their setting | NOT RUN: not walked in this journey | NOT RUN: not walked in this journey | none | none |
+| ELITEA-5721 | Auto-discovery kept, step 5: fork the agent and the artifact toolkit into the other project | The forked copies have Auto-discovery OFF | PARTLY RUN: agent fork only | DIFFERS | Dev: the agent fork keeps the switch OFF; the toolkit fork was not walked. NG: the agent editor has no Auto-discovery switch and the fork data has no `discovery_off`, so the setting cannot be read (spec steps 1, 6, notes/man-4-fork-top.png) | [#4955](https://github.com/elitea-ng/elitea-platform/issues/4955) (open) |
+
+#### Extra features in NG and notes (not defects)
 
 - NG has an **Avatar** tab (Still, Idle, Thinking, Speaking, Working, Waiting); the fork carries the pack (NG docs: "copied with its files").
 - NG fork into the same project works (old: only other projects are listed).
-- Fork leaves the fork's `Forked from:` line and `origin_*` data in the fork; once the editor showed a wrong "Forked from <unrelated listing>" banner (probe fork of version id 96, not repeated).
-- Not covered: toolkit forks, forking a Public/Marketplace agent, nested agents and skills, Save As Version, export/import (other fork journeys).
+- Fork leaves the fork's `Forked from:` line and `origin_*` data in the fork; once the editor showed a wrong "Forked from" banner for an unrelated listing on a fork of a never-published agent (seen once, not repeated).

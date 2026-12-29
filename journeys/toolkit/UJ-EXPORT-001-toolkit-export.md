@@ -11,7 +11,7 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "none found (check TMS before the first run)"
 written: "2026-12-24 DzianisSlava (first run 2026-12-28, FAIL)"
-report: "run 12281425 FAIL: Export is disabled for this account (permission gate to verify), step 2 no download; old app has no Export for toolkits"
+report: "run 12281425 FAIL, then re-read as BLOCKED: toolkit Export is not implemented yet in either app (team answer 2026-12-28); the disabled button is not a permission gate or a bug; old app has no Export for toolkits"
 ---
 
 # UJ-EXPORT-001 — Export a toolkit on its own
@@ -35,3 +35,5 @@ Priority **2** · old app **NOT WALKED** · status **DRAFT: spec written, not ru
 | 5 | Export as a user without the permission | not observable in old app | Export is disabled (to verify: needs a second account; not checked in a single session) |
 
 Unverified in this draft: the Export control locator and the permission name (step 1); the file name and layout (steps 2–3); the secret-free guarantee for a toolkit file (step 4); the permission gate (step 5).
+
+Update 2026-12-28: the team confirmed that toolkit Export is not added yet in the old app or the new app. The disabled Export button on demo (run 12281425, steps 1-2) is therefore expected, not a permission gate and not a bug. Run this journey again when toolkit Export ships.
