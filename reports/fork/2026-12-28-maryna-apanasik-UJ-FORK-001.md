@@ -38,7 +38,7 @@ Source = project <RUN_PID> "QA TEAM" (`RUN_PID`), target = project <RUN_PID> "pr
 - Step 3 -> project picked, Fork: the dialog closes with the notice "A copy was created in the chosen project."; no "Fork Complete" view, no Got it (D2) (`evidence/j1-3.png`).
 - Step 4 -> the browser stays on the source (D2). The copy in the target project (opened by id): one version named `v2` (old app: `base`), `Ref: FORK-V2`, welcome `FORK-WELCOME`, Editor notes equal to v2's, marked forked (`evidence/j1-4.png`).
 - Step 5 -> card view shows the text "Forked from"; table view shows a "Forked from" link that opens the source (old app: non-clickable tooltip icon) (`evidence/j1-5.png`, `evidence/ctrl-ng-list-card.png`, `evidence/ctrl-ng-list-table.png`).
-- Step 6 -> the copy renamed to `...-renamed`; the source keeps its name (`evidence/j1-6.png`). Step 7 -> both fixtures deleted (API).
+- Step 6 -> the copy renamed to `...-renamed`; the source keeps its name (`evidence/j1-6.png`). Step 7 -> both test data deleted (API).
 - Controls: `ctrl-fork-same-project` (earlier, single-project account) forked into the invisibly preselected source project and reproduced D1 + D2 (`evidence/ctrl-fork-same-project-KNOWN.webm`); interactive Fork with nothing picked sent `POST /fork/...` into the source project (`evidence/ctrl-fork-no-project.png`).
 - Attempts: run 1 DRIFT (`loc()` cannot see a block-scoped `L`); run 2 FAIL (fixture reuse crash, F2); run 3 FAIL/BLOCKED (one project); run 4 (FORCE=1, user's call) FAIL, spec error: `openApp()` always switched back to `RUN_PID`, so the copy was opened in the wrong project and step 6 timed out (F9, fixed with `openAt()`); run 5 (FORCE=1) `KNOWN`.
 
@@ -79,7 +79,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 ## Test data left
 
-- None: old fixtures and every NG `qa5-fork-*` agent of this round were deleted (spec step 7 and by hand). `fk001-old` closed; `fk009-demo` (not mine) left open.
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 Filed 2026-12-29: D1 [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open), D2 [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open).
 
