@@ -21,7 +21,7 @@ Priority **1** · old app **NOT WALKED** · status **DRAFT: spec written, not ru
 | | |
 |---|---|
 | Goal | A file that the old app (dev.elitea.ai) exported imports into NG and the copy works; the same file shape the other way round is checked by the second half of the journey |
-| Docs | `how-tos/agents-pipelines/import-export.mdx`: export file structure, "different ELITEA environments"; `forking.mdx`: "When to Fork vs. Export/Import" |
+| Docs | `docs/asp/import-export.mdx`: export file structure, "different ELITEA environments"; `forking.mdx`: "When to Fork vs. Export/Import" |
 | Spec | [`UJ-AGENT-023-old-app-file-into-ng.js`](../../specs/agent/journeys/UJ-AGENT-023-old-app-file-into-ng.js) · `./run.sh UJ-AGENT-023` from `specs/agent/` |
 | Not repeated here | export and import inside NG (UJ-AGENT-006, UJ-PIPELINE-010) |
 
