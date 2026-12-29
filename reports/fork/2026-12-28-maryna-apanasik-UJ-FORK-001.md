@@ -10,6 +10,17 @@ recorded run of the journey's repro spec (video, a screenshot per step, a JSON r
 QA: maryna-apanasik · started 2026-12-28 · Build: not exposed in the UI (code read at elitea-platform@948ad1b8c, main 2026-12-24)
 Filed: not filed (no GitHub issues from this round)
 
+## Summary
+
+- **Status:** Partial
+- **Completion:** 8 of 8 steps executed (100 %) · 0 of 8 blocked or not run (0 %) · 5 of 8 steps passed with no defect (63 %), steps 2, 3, 4 hit known defects · checks 28 of 31 passed (run `12281705`)
+- **Defects found:**
+  - [Major] D1: Fork is enabled with no project picked. The dialog preselects the source project but the select looks blank, so Fork copies into the source project. Step 2. Evidence: `evidence/j1-2.png`, `evidence/ctrl-fork-no-project.png`, old `old/j1-4.png`. Filed as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950).
+  - [Major] D2: there is no "Fork Complete" view and no Got it. The browser stays on the source and the user is not taken to the copy. Steps 3–4. Evidence: `evidence/j1-3.png`, `evidence/ctrl-fork-same-project-3.png`, `-4.png`, old `old/j1-7.png`, `old/j1-8.png`. Filed as [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951).
+  - Info (no defect): I1 the forked version keeps its name `v2` (old app: `base`); I2 "Forked from" is a clickable link in the table view.
+- **Confidence:** High. Both defects reproduced in 5 of 5 runs (the two-project run and the controls), the causes were found in the code (`EntityLifecycleControls.tsx`, `ForkEntityDialog.tsx`), and every other check passed in a real second project.
+- **Reason for Partial:** the main value works: the v2 copy lands in the other project with one version, its config and Editor notes, "Forked from" is shown, and renaming the copy leaves the source alone. So this is not a Fail. It is not a Pass because two documented safeguards are missing: Fork without a picked project (D1) and the Fork Complete / Got it step (D2).
+
 ## Verdicts
 
 | # | Journey | Verdict | Business value delivered? | Run |
