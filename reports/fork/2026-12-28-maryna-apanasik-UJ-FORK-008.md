@@ -57,7 +57,7 @@ Avatar upload, one on a leave-page dialog left by my own probe); the fourth is a
 
 ## Test data
 
-Created and deleted by id: NG project `<RUN_PID>`: eight `qa5-fk8-*` agents over the round (sources, forks, leftovers of the crashed runs; the last run's three: source and two forks); old: source in the private project and two forks. Nothing left.
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 ## Skill feedback
 
