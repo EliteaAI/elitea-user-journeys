@@ -8,7 +8,7 @@ Scope: does the new platform (elitea-ng/elitea-platform, https://demo.elitea.ai)
 recorded run of the journey's repro spec (video, a screenshot per step, a JSON result in `evidence/`).
 
 QA: maryna-apanasik · started 2026-12-28 · Build: not exposed in the UI (code read at elitea-platform@948ad1b8c, main 2026-12-24)
-Filed: not filed (no GitHub issues from this round)
+Filed: 2026-12-29: D1 [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) · D2 [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open)
 
 ## Summary
 
@@ -18,6 +18,7 @@ Filed: not filed (no GitHub issues from this round)
   - [Major] D1: Fork is enabled with no project picked. The dialog preselects the source project but the select looks blank, so Fork copies into the source project. Step 2. Evidence: `evidence/j1-2.png`, `evidence/ctrl-fork-no-project.png`, old `old/j1-4.png`. Filed as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950).
   - [Major] D2: there is no "Fork Complete" view and no Got it. The browser stays on the source and the user is not taken to the copy. Steps 3–4. Evidence: `evidence/j1-3.png`, `evidence/ctrl-fork-same-project-3.png`, `-4.png`, old `old/j1-7.png`, `old/j1-8.png`. Filed as [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951).
   - Info (no defect): I1 the forked version keeps its name `v2` (old app: `base`); I2 "Forked from" is a clickable link in the table view.
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** High. Both defects reproduced in 5 of 5 runs (the two-project run and the controls), the causes were found in the code (`EntityLifecycleControls.tsx`, `ForkEntityDialog.tsx`), and every other check passed in a real second project.
 - **Reason for Partial:** the main value works: the v2 copy lands in the other project with one version, its config and Editor notes, "Forked from" is shown, and renaming the copy leaves the source alone. So this is not a Fail. It is not a Pass because two documented safeguards are missing: Fork without a picked project (D1) and the Fork Complete / Got it step (D2).
 
@@ -47,8 +48,8 @@ Old app (dev.elitea.ai) walked first, 2026-12-28: `old/j1-*.png`; summary in `JO
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 | **Medium** | **Fork is enabled with no project picked; the dialog preselects the SOURCE project invisibly (select shows blank), so Fork copies into the source project.** Old app: nothing preselected, Fork disabled until a project is picked, the source project is not selectable. Docs (old and NG) say forking into the same project is not supported. Repro 5/5 (single-project controls and the two-project run 12281705, where the list holds only the target and Fork is still enabled). Cause: `EntityLifecycleControls.tsx:256` passes `defaultProjectId={projectId}` (the source) and `ForkEntityDialog.tsx:50-53` seeds the select with it, while `useForkTargetProjects.ts` filters the source out of the options. On a single-project account the user forks into the same project without noticing. | `./run.sh 1` step 2 (check tagged D1); `evidence/j1-2.png`; `evidence/ctrl-fork-no-project.png`; old `old/j1-4.png` |
-| D2 | **Medium** | **No "Fork Complete" view and no "Got it": after Fork the dialog closes with the notice "A copy was created in the chosen project." and the browser stays on the source; the user is not taken to the copy.** Old app: "Fork Complete" with the forked entity list and **Got it**, which opens the fork in the target project (TMS 0668, 1893, 0678 steps 4-5). Repro 2/2 (control runs). Cause: `EntityLifecycleControls.tsx:259-275` (`onSuccess` closes the dialog and sets a notice; no completion state). Parity manifest ACT-042 / API-002 are "todo". | `ctrl-fork-same-project` steps 3 and 4 (checks tagged D2); `evidence/ctrl-fork-same-project-3.png`, `-4.png`; old `old/j1-7.png`, `old/j1-8.png` |
+| D1 | **Medium** | **Fork is enabled with no project picked; the dialog preselects the SOURCE project invisibly (select shows blank), so Fork copies into the source project.** Old app: nothing preselected, Fork disabled until a project is picked, the source project is not selectable. Docs (old and NG) say forking into the same project is not supported. Repro 5/5 (single-project controls and the two-project run 12281705, where the list holds only the target and Fork is still enabled). Cause: `EntityLifecycleControls.tsx:256` passes `defaultProjectId={projectId}` (the source) and `ForkEntityDialog.tsx:50-53` seeds the select with it, while `useForkTargetProjects.ts` filters the source out of the options. On a single-project account the user forks into the same project without noticing. | `./run.sh 1` step 2 (check tagged D1); `evidence/j1-2.png`; `evidence/ctrl-fork-no-project.png`; old `old/j1-4.png` · [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) |
+| D2 | **Medium** | **No "Fork Complete" view and no "Got it": after Fork the dialog closes with the notice "A copy was created in the chosen project." and the browser stays on the source; the user is not taken to the copy.** Old app: "Fork Complete" with the forked entity list and **Got it**, which opens the fork in the target project (TMS 0668, 1893, 0678 steps 4-5). Repro 2/2 (control runs). Cause: `EntityLifecycleControls.tsx:259-275` (`onSuccess` closes the dialog and sets a notice; no completion state). Parity manifest ACT-042 / API-002 are "todo". | `ctrl-fork-same-project` steps 3 and 4 (checks tagged D2); `evidence/ctrl-fork-same-project-3.png`, `-4.png`; old `old/j1-7.png`, `old/j1-8.png` · [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) |
 | I1 | Info | The fork's single version keeps the source version's name (`v2`); the old app renames it `base`. Config is identical. | `evidence/ctrl-fork-same-project.json` (info row step 4) |
 | I2 | Info | "Forked from": old app = non-clickable tooltip icon in both views (tooltip names the source); NG = text "Forked from" in card (hint to use the table), clickable link in table that opens the source. NG is closer to TMS 0670 than the old app. | `evidence/ctrl-ng-list-*.png`; `old/j1-11h.png` |
 | I3 | Info | Source exclusion works: with two projects the list holds only the other project (`evidence/j1-2-options.png`). |
@@ -80,7 +81,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 - None: old fixtures and every NG `qa5-fork-*` agent of this round were deleted (spec step 7 and by hand). `fk001-old` closed; `fk009-demo` (not mine) left open.
 
-Nothing filed. Tracker for elitea-ng defects: *ask the user*.
+Filed 2026-12-29: D1 [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open), D2 [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open).
 
 ## Not covered by this journey (seen or known)
 
