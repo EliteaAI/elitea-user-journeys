@@ -2,6 +2,17 @@
 
 Journey: [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) · env: demo.elitea.ai (project `<RUN_PID>`, the QA's private project; the account has no second project) · old app: dev.elitea.ai 2.0.8 (private project, fork target "Bugs & Features") · build: not exposed in the UI · code read at elitea-platform main 948ad1b8c.
 
+## Summary
+
+- **Status:** Partial
+- **Completion:** 6 of 7 steps executed (86 %) · 1 of 7 not run (14 %: step 6, over-limit fork, needs an admin to lower the skill limit) · 3 of 7 steps passed with no defect (43 %), steps 1, 3, 5 hit defects · checks 24 of 27 passed (run `12281049`, `FORCE=1` after three spec-side failures)
+- **Defects found:**
+  - [Major] D3: the Fork dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …` with ticks). The copy keeps all 50 skills, so no data is lost. Step 5. Evidence: run `12281049` step 5; `ForkEntityDialog.tsx`.
+  - [Minor] D1: the PROJECT field is blank, Fork is enabled, and the fork goes into the source project. Step 1. Evidence: run `12281049` step 1. Same cause as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950).
+  - [Minor] D2: after Fork there is no "Fork Complete" dialog and no jump to the copy, only a one-line notice. Step 3. Evidence: run `12281049` step 3. Same as [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951).
+- **Confidence:** Medium. All three defects are seen in the UI and confirmed by the code, and Cancel, X and the second fork pass. But the account had one project, so every fork went into the source project. Cancel or fork into another project, and the over-limit message (step 6), were not shown.
+- **Reason for Partial:** the safeguards that were checked work: Cancel and X create nothing, a second fork makes an independent copy, and the 50-skill copy keeps all skills. So it is not a Fail. It is not a Pass because the dialog misses the Skills section (D3), the project prompt (D1) and the completion step (D2), and step 6 was not run.
+
 ## Verdict
 
 | # | Journey | Verdict | Run | Notes |
