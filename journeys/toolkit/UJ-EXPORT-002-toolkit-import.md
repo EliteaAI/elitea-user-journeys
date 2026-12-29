@@ -1,6 +1,5 @@
 ---
 id: "UJ-EXPORT-002"
-status: "DRAFT"
 title: "Import an exported toolkit file"
 priority: "2"
 area: "toolkit"
