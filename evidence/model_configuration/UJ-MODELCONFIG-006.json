@@ -1,0 +1,158 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-006-page-picker.js",
+ "run": "12281746",
+ "base": "https://demo.elitea.ai",
+ "project": "",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none; the page opens with its tabs and model sections",
+   "ok": true,
+   "at": "134632",
+   "loc": [
+    "tab",
+    "tier",
+    "picker"
+   ],
+   "shot": "evidence/j6-0.png",
+   "ms": 10798
+  },
+  {
+   "n": "1",
+   "title": "OpenAI Template tab: base URL, server URL, project and a code sample for a model",
+   "ok": true,
+   "at": "134643",
+   "loc": [
+    "tab"
+   ],
+   "shot": "evidence/j6-1.png",
+   "ms": 8858
+  },
+  {
+   "n": "2",
+   "title": "Pick GPT-6.1-Sol in the \"Model\" selector; reload: the pick stays (or is saved)",
+   "ok": false,
+   "at": "134652",
+   "loc": [
+    "picker",
+    "option",
+    "chips",
+    "tab"
+   ],
+   "shot": "evidence/j6-2.png",
+   "ms": 18948
+  },
+  {
+   "n": "3",
+   "title": "Restore: the project Default is what it was",
+   "ok": true,
+   "at": "134711",
+   "loc": [
+    "tab",
+    "tier"
+   ],
+   "shot": "evidence/j6-3.png",
+   "ms": 7859
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "sections shown (old app: all seven, shared models listed in each)",
+   "ok": true,
+   "info": true,
+   "observed": "LLMs | AI Credentials"
+  },
+  {
+   "step": "0",
+   "name": "the LLMs section and the Default selector are shown",
+   "ok": true,
+   "observed": "{\"def\":\"GPT-6.1-Terra\",\"pick\":\"GPT-6.1-Terra\"}"
+  },
+  {
+   "step": "1",
+   "name": "template fields",
+   "ok": true,
+   "info": true,
+   "observed": "OpenAI-BaseURL: https://demo.elitea.ai/llm/v1 | Server URL: https://demo.elitea.ai/api/v2 | Model: GPT-6.1-Terra"
+  },
+  {
+   "step": "1",
+   "name": "the template shows non-empty base URL, server URL, project and code",
+   "ok": true,
+   "observed": "all present"
+  },
+  {
+   "step": "2",
+   "name": "the selector shows GPT-6.1-Sol right after the pick",
+   "ok": true,
+   "observed": "GPT-6.1-Sol"
+  },
+  {
+   "step": "2",
+   "name": "changing the model sends a save request (#4833 expects an auto-save or a Save button)",
+   "ok": false,
+   "observed": "no request",
+   "defect": "D4"
+  },
+  {
+   "step": "2",
+   "name": "after reload the selector still shows GPT-6.1-Sol",
+   "ok": false,
+   "observed": "GPT-6.1-Terra",
+   "defect": "D4"
+  },
+  {
+   "step": "3",
+   "name": "Default is back to what it was",
+   "ok": true,
+   "observed": "{\"before\":\"GPT-6.1-Terra\",\"now\":\"GPT-6.1-Terra\"}"
+  }
+ ],
+ "defects": {
+  "D4": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-006",
+ "slug": "page-picker",
+ "n": 6,
+ "title": "See the page and pick a model",
+ "priority": "2",
+ "area": "model_configuration",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-006-page-picker.md",
+ "assets": [
+  "UJ-MODELCONFIG-006-0.png",
+  "UJ-MODELCONFIG-006-1.png",
+  "UJ-MODELCONFIG-006-2.png",
+  "UJ-MODELCONFIG-006-2a.png",
+  "UJ-MODELCONFIG-006-2b.png",
+  "UJ-MODELCONFIG-006-3.png",
+  "UJ-MODELCONFIG-006-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-006-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-0.png",
+  "UJ-MODELCONFIG-006-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-1.png",
+  "UJ-MODELCONFIG-006-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-2.png",
+  "UJ-MODELCONFIG-006-2a.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-2a.png",
+  "UJ-MODELCONFIG-006-2b.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-2b.png",
+  "UJ-MODELCONFIG-006-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-3.png",
+  "UJ-MODELCONFIG-006-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-006-KNOWN.webm"
+ }
+}

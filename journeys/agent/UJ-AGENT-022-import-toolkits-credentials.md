@@ -21,7 +21,7 @@ Priority **1** · old app **NOT WALKED** · status **DRAFT: spec written, not ru
 | | |
 |---|---|
 | Goal | An agent file with toolkits imports into a project, the toolkits come without credentials, the import says which ones need setup, and a second import reuses the toolkit instead of duplicating it |
-| Docs | `how-tos/agents-pipelines/import-export.mdx`: "What gets imported", "Toolkits During Import", Security Note |
+| Docs | `docs/asp/import-export.mdx`: "What gets imported", "Toolkits During Import", Security Note |
 | Related issues | elitea_issues #3723, #3806, #2209, #3802 (all closed or open, see the history of each before filing anything) |
 | Spec | [`UJ-AGENT-022-import-toolkits-credentials.js`](../../specs/agent/journeys/UJ-AGENT-022-import-toolkits-credentials.js) · `./run.sh UJ-AGENT-022` from `specs/agent/` |
 | Not repeated here | nested agents and fork (UJ-AGENT-006), skills (UJ-SKILL-015) |
