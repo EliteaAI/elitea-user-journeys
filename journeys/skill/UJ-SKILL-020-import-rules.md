@@ -21,7 +21,7 @@ Priority **2** · old app **NOT WALKED** · status **DRAFT: spec written, not ru
 | | |
 |---|---|
 | Goal | A skill file with the right header imports and opens; a wrong file type, missing fields or a bad name is refused with a message that says why; importing a name that exists creates a separate skill |
-| Docs | `how-tos/agents-pipelines/import-export.mdx`, section "Import a Skill" (Files, Required fields, Rules, Same Name, Versions) |
+| Docs | `docs/asp/import-export.mdx`, section "Import a Skill" (Files, Required fields, Rules, Same Name, Versions) |
 | Spec | [`UJ-SKILL-020-import-rules.js`](../../specs/skill/journeys/UJ-SKILL-020-import-rules.js) · `./run.sh UJ-SKILL-020` from `specs/skill/` |
 | Not repeated here | ZIP and `.skill` packages with files (UJ-SKILL-010), skills inside an agent export (UJ-SKILL-015). The size limits (10 MB per file, 30 MB per version, 500 files) and the Claude plugin ZIP are **not** covered: they need large or special archives; add them after the first run if the area owner wants them |
 
