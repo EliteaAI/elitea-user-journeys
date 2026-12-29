@@ -4,7 +4,7 @@
 
 Journey: [UJ-FORK-001](../../journeys/fork/UJ-FORK-001-fork-chosen-version-to-team.md) · spec: [UJ-FORK-001-fork-chosen-version-to-team.js](../../specs/fork/journeys/UJ-FORK-001-fork-chosen-version-to-team.js) · report: [2026-12-28-maryna-apanasik.md](../../reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-001.md) · [history](../../history/fork/UJ-FORK-001.md) · all files: Release [`evidence-fork`](https://github.com/EliteaAI/elitea-user-journeys/releases/tag/evidence-fork)
 
-🎬 **Video of the whole run:** [UJ-FORK-001-KNOWN.webm](https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-001-KNOWN.webm) (download; GitHub doesn't play release videos inline)
+🎬 **Video of the whole run:** UJ-FORK-001-KNOWN.webm (not published: the video is not redacted yet)
 
 Known defects: **D1** reproduced · **D2** reproduced
 
