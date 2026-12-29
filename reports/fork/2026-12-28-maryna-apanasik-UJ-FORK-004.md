@@ -4,13 +4,16 @@ Scope: one journey, UJ-FORK-004 — fork a pipeline with a nested pipeline and a
 Dev (https://dev.elitea.ai, QA's own project, fork target "Bugs & Features") is the source of truth; NG = https://demo.elitea.ai, the QA's private project.
 QA: maryna-apanasik · Build: demo.elitea.ai as of 2026-12-28 (no version in the UI; code read at elitea-platform 948ad1b8c)
 
+Filed: 2026-12-29: D1 [#4953](https://github.com/elitea-ng/elitea-platform/issues/4953) (open) · D2 is the symptom of [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) (filed from UJ-FORK-001)
+
 ## Summary
 
 - **Status:** Partial (blocked)
 - **Completion:** 3 of 9 steps executed (33 %: 0 seed, 2 Fork dialog, 8 clean up) · 6 of 9 blocked (67 %: step 1 usage budget used up, step 3 no second project, steps 4–7 depend on step 3) · checks 11 of 19 passed (run `12280950`)
 - **Defects found:**
-  - [Major] D1: the NG Fork dialog has no "Nested entities" section; dev lists every agent and pipeline that will be copied. Step 2. Evidence: run `12280950` step 2, `evidence/UJ-FORK-004-2.png`; `ForkEntityDialog.tsx` renders only the main entity and notes.
+  - [Major] D1: the NG Fork dialog has no "Nested entities" section; dev lists every agent and pipeline that will be copied. Step 2. Evidence: run `12280950` step 2, `evidence/UJ-FORK-004-2.png`; `ForkEntityDialog.tsx` renders only the main entity and notes. Filed as [#4953](https://github.com/elitea-ng/elitea-platform/issues/4953) (open).
   - [Minor] D2: Fork stays enabled before a project is picked (dev: disabled). Step 2. Evidence: run `12280950` step 2. Same symptom as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (filed from UJ-FORK-001).
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** Low for the journey as a whole: the fork itself, running the forked tree and the independence check (steps 3–7) never ran on NG. High for D1 and D2 alone: both are seen in the UI and confirmed by the code.
 - **Reason for Partial:** not a Pass because the core of the journey (fork the tree, run it in the target, check it is independent of the source) was not shown. Not a Fail because nothing that was blocked failed: the steps stopped on the environment (one project on the account, usage budget used up), not on the product. Needed to finish: a second writable project and a budget reset, then `RUN_VARS="TARGET:'<name>'" ./run.sh UJ-FORK-004`.
 
@@ -29,12 +32,12 @@ Steps (NG): 0 seed PASS · 1 source run BLOCKED (usage budget used up) · 2 Fork
 - Fork run: same marker and tool calls as the source. After editing the source (marker `-EDITED`) the source prints it, the fork does not. Pipeline cards in the target show "Forked from - Original pipeline".
 - Screens: round folder `old/j4-*.png` (not published). Fixtures deleted afterwards (8 entities).
 
-## Defects (not filed; drafts)
+## Defects
 
 | # | Severity | Symptom | Evidence |
 |---|---|---|---|
-| D1 | Medium (parity) | NG Fork dialog has no "Nested entities" section; dev lists every agent and pipeline that will be copied | run 12280950 step 2; `ForkEntityDialog.tsx` renders only the main entity and notes |
-| D2 | Low | Fork stays enabled before a project is chosen (dev: disabled); `onConfirm` ignores the click | run 12280950 step 2 |
+| D1 | Medium (parity) | NG Fork dialog has no "Nested entities" section; dev lists every agent and pipeline that will be copied | run 12280950 step 2; `ForkEntityDialog.tsx` renders only the main entity and notes · [#4953](https://github.com/elitea-ng/elitea-platform/issues/4953) (open) |
+| D2 | Low | Fork stays enabled before a project is chosen (dev: disabled); `onConfirm` ignores the click | run 12280950 step 2 · [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) |
 
 ## Blocked, and what is needed
 - **No second project.** `GET /projects/project/default/<public>` and the Fork picker list only the QA's private project; the picker shows only "Select project". Needed: an account (or membership) with a second writable project on demo, then `RUN_VARS="TARGET:'<name>'" RUN_PID=<private> ./run.sh UJ-FORK-004`.
