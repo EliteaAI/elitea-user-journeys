@@ -4,6 +4,16 @@ Scope: one journey, UJ-FORK-004 — fork a pipeline with a nested pipeline and a
 Dev (https://dev.elitea.ai, QA's own project, fork target "Bugs & Features") is the source of truth; NG = https://demo.elitea.ai, the QA's private project.
 QA: maryna-apanasik · Build: demo.elitea.ai as of 2026-12-28 (no version in the UI; code read at elitea-platform 948ad1b8c)
 
+## Summary
+
+- **Status:** Partial (blocked)
+- **Completion:** 3 of 9 steps executed (33 %: 0 seed, 2 Fork dialog, 8 clean up) · 6 of 9 blocked (67 %: step 1 usage budget used up, step 3 no second project, steps 4–7 depend on step 3) · checks 11 of 19 passed (run `12280950`)
+- **Defects found:**
+  - [Major] D1: the NG Fork dialog has no "Nested entities" section; dev lists every agent and pipeline that will be copied. Step 2. Evidence: run `12280950` step 2, `evidence/UJ-FORK-004-2.png`; `ForkEntityDialog.tsx` renders only the main entity and notes.
+  - [Minor] D2: Fork stays enabled before a project is picked (dev: disabled). Step 2. Evidence: run `12280950` step 2. Same symptom as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (filed from UJ-FORK-001).
+- **Confidence:** Low for the journey as a whole: the fork itself, running the forked tree and the independence check (steps 3–7) never ran on NG. High for D1 and D2 alone: both are seen in the UI and confirmed by the code.
+- **Reason for Partial:** not a Pass because the core of the journey (fork the tree, run it in the target, check it is independent of the source) was not shown. Not a Fail because nothing that was blocked failed: the steps stopped on the environment (one project on the account, usage budget used up), not on the product. Needed to finish: a second writable project and a budget reset, then `RUN_VARS="TARGET:'<name>'" ./run.sh UJ-FORK-004`.
+
 ## Verdict
 
 | # | Journey | Verdict | Run | Notes |
