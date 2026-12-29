@@ -4,6 +4,18 @@ Scope: one journey, UJ-FORK-006 — fork a Catalog skill to edit it: read-only u
 Dev (https://dev.elitea.ai 2.0.8, QA's own project, fork target "Bugs & Features") is the source of truth; NG = https://demo.elitea.ai, the QA's private project.
 QA: maryna-apanasik · Build: demo.elitea.ai as of 2026-12-28 (no version in the UI; code read at elitea-platform main, `features/skills`, `features/agent-lifecycle`)
 
+## Summary
+
+- **Status:** Partial
+- **Completion:** 8 of 9 steps executed (89 %) · 1 of 9 blocked (11 %: step 8, usage budget used up) · 6 of 9 steps passed with no defect (67 %), steps 2 and 6 hit defects · checks 17 of 22 passed (run `12281010`, control `12281002`)
+- **Defects found:**
+  - [Critical] D3: Publish does not carry the package files into the published snapshot, so the copy has Files (0) and cannot follow its reference file. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2.
+  - [Major] D2: Publish does not carry the run setting "Ignore project context" into the published snapshot; the copy has it off although the source had it on. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2.
+  - [Major] D1 (known): a new skill version opens with Files (0). [#4389](https://github.com/elitea-ng/elitea-platform/issues/4389) is closed, but the fix is not on demo. Step 2. Evidence: run `12281010` step 2.
+  - Environment, not a product defect: D4, the project's model usage budget is used up, so step 8 (agent reply) is blocked.
+- **Confidence:** Medium. D2 and D3 reproduce, and the control run puts the loss at Publish, not at the copy. But the dev side of publish was not walked (the dev publish wizard fails on `user_token`), so the parity is compared against forking my own skill on dev, not a published one. The agent reply (step 8) was not seen.
+- **Reason for Partial:** the read-only Catalog listing, the copy made by "Add to an agent", the editable copy with the v2 text and the edit independence all work, so it is not a Fail. It is not a Pass because the copy loses its files (D3) and its run setting (D2), and the end-to-end check that the agent follows the copied rule file was blocked by the budget.
+
 ## Verdict
 
 | # | Journey | Verdict | Run | Notes |
