@@ -1,0 +1,196 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-003-tier-defaults.js",
+ "run": "12281627",
+ "base": "https://demo.elitea.ai",
+ "project": "",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none; the three dropdowns show",
+   "ok": true,
+   "at": "122800",
+   "loc": [
+    "tier"
+   ],
+   "shot": "evidence/j3-0.png",
+   "ms": 10290
+  },
+  {
+   "n": "1",
+   "title": "Low-tier dropdown: shared low-tier models plus the project's own low-tier model",
+   "ok": false,
+   "at": "122810",
+   "loc": [
+    "tier"
+   ],
+   "shot": "evidence/j3-1.png",
+   "ms": 8087
+  },
+  {
+   "n": "2",
+   "title": "High-tier dropdown: the same rule for high tier",
+   "ok": false,
+   "at": "122818",
+   "loc": [
+    "tier"
+   ],
+   "shot": "evidence/j3-2.png",
+   "ms": 7461
+  },
+  {
+   "n": "3",
+   "title": "Pick Low-tier = GPT-6-Luna; reload: the choice stays",
+   "ok": true,
+   "at": "122826",
+   "loc": [
+    "tier",
+    "option"
+   ],
+   "shot": "evidence/j3-3.png",
+   "ms": 11684
+  },
+  {
+   "n": "4",
+   "title": "Pick Default = Claude Haiku 5.5; reload; a new chat starts on it",
+   "ok": true,
+   "at": "122837",
+   "loc": [
+    "tier",
+    "option"
+   ],
+   "shot": "evidence/j3-4.png",
+   "ms": 18882
+  },
+  {
+   "n": "5",
+   "title": "Restore the project Default model (a tier, once set, has no \"None\" to go back to — same on dev)",
+   "ok": true,
+   "at": "122856",
+   "loc": [
+    "tier",
+    "option"
+   ],
+   "shot": "evidence/j3-5.png",
+   "ms": 15608
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "Default, High-tier and Low-tier dropdowns are shown",
+   "ok": true,
+   "observed": "{\"def\":\"GPT-5.6-Terra\",\"high\":\"None\",\"low\":\"GPT-6-Luna\"}"
+  },
+  {
+   "step": "1",
+   "name": "Low-tier options",
+   "ok": true,
+   "info": true,
+   "observed": "Claude Haiku 5.5 | GPT-6-Luna"
+  },
+  {
+   "step": "1",
+   "name": "Low-tier lists the shared low-tier model GPT-6-Luna",
+   "ok": true,
+   "observed": "Claude Haiku 5.5 | GPT-6-Luna"
+  },
+  {
+   "step": "1",
+   "name": "Low-tier lists the project's own low-tier model gpt-6-astra-2026-09-03 (old app lists its own model)",
+   "ok": false,
+   "observed": "Claude Haiku 5.5 | GPT-6-Luna",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "High-tier options",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-5.6-Terra | GPT-6.1-Sol"
+  },
+  {
+   "step": "2",
+   "name": "High-tier lists the project's own high-tier model gpt-6-astra-2026-09-03",
+   "ok": false,
+   "observed": "GPT-5.6-Terra | GPT-6.1-Sol",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "Low-tier shows GPT-6-Luna after reload",
+   "ok": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "4",
+   "name": "Default shows Claude Haiku 5.5 after reload",
+   "ok": true,
+   "observed": "Claude Haiku 5.5"
+  },
+  {
+   "step": "4",
+   "name": "a new chat's model is Claude Haiku 5.5",
+   "ok": true,
+   "observed": "Claude Haiku 5.5"
+  },
+  {
+   "step": "5",
+   "name": "Low-tier after the journey (cannot be cleared in the UI, dev neither)",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-6-Luna"
+  },
+  {
+   "step": "5",
+   "name": "Default is back to what it was",
+   "ok": true,
+   "observed": "{\"before\":{\"def\":\"GPT-5.6-Terra\",\"high\":\"None\",\"low\":\"GPT-6-Luna\"},\"now\":{\"def\":\"GPT-5.6-Terra\",\"low\":\"GPT-6-Luna\"}}"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-003",
+ "slug": "tier-defaults",
+ "n": 3,
+ "title": "Set the project's Default / High / Low model",
+ "priority": "1",
+ "area": "model_configuration",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-003-tier-defaults.md",
+ "assets": [
+  "UJ-MODELCONFIG-003-0.png",
+  "UJ-MODELCONFIG-003-1.png",
+  "UJ-MODELCONFIG-003-2.png",
+  "UJ-MODELCONFIG-003-3.png",
+  "UJ-MODELCONFIG-003-4.png",
+  "UJ-MODELCONFIG-003-5.png",
+  "UJ-MODELCONFIG-003-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-003-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-0.png",
+  "UJ-MODELCONFIG-003-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-1.png",
+  "UJ-MODELCONFIG-003-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-2.png",
+  "UJ-MODELCONFIG-003-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-3.png",
+  "UJ-MODELCONFIG-003-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-4.png",
+  "UJ-MODELCONFIG-003-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-5.png",
+  "UJ-MODELCONFIG-003-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-003-KNOWN.webm"
+ }
+}

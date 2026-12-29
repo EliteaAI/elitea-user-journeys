@@ -1,0 +1,105 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-005-refusal-message.js",
+ "run": "12281631",
+ "base": "https://demo.elitea.ai",
+ "project": "",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none; Usage shows the project budget",
+   "ok": true,
+   "at": "123158",
+   "loc": [
+    "limit"
+   ],
+   "shot": "evidence/j5-0.png",
+   "ms": 5730
+  },
+  {
+   "n": "1",
+   "title": "Chat on each model → \"hi\": a reply, or a refusal that names the real cause",
+   "ok": false,
+   "at": "123203",
+   "loc": [
+    "rawOn",
+    "modelPicker",
+    "pickerOption",
+    "details",
+    "rawOff"
+   ],
+   "shot": "evidence/j5-1.png",
+   "ms": 42455
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "Usage shows the project budget limit",
+   "ok": true,
+   "observed": "Unlimited"
+  },
+  {
+   "step": "1",
+   "name": "Claude Haiku 5.5",
+   "ok": true,
+   "info": true,
+   "observed": "MODEL_BUDGET_EXHAUSTED: Elitea The usage budget for this work is used up. Refusals are reported to your administrators. View project usage Details for support less than a minute ago"
+  },
+  {
+   "step": "1",
+   "name": "GPT-5.6-Terra",
+   "ok": true,
+   "info": true,
+   "observed": "MODEL_BUDGET_EXHAUSTED: Elitea The usage budget for this work is used up. Refusals are reported to your administrators. View project usage Details for support less than a minute ago"
+  },
+  {
+   "step": "1",
+   "name": "no refusal blames the budget while the project budget is Unlimited",
+   "ok": false,
+   "observed": "Claude Haiku 5.5: MODEL_BUDGET_EXHAUSTED; GPT-5.6-Terra: MODEL_BUDGET_EXHAUSTED",
+   "defect": "D3"
+  }
+ ],
+ "defects": {
+  "D3": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-005",
+ "slug": "refusal-message",
+ "n": 5,
+ "title": "When a model refuses, the message says why",
+ "priority": "3",
+ "area": "model_configuration",
+ "old_status": "NOT OBSERVED",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-005-refusal-message.md",
+ "assets": [
+  "UJ-MODELCONFIG-005-0.png",
+  "UJ-MODELCONFIG-005-1-1.png",
+  "UJ-MODELCONFIG-005-1-2.png",
+  "UJ-MODELCONFIG-005-1.png",
+  "UJ-MODELCONFIG-005-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-005-0.png",
+  "UJ-MODELCONFIG-005-1-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-005-1-1.png",
+  "UJ-MODELCONFIG-005-1-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-005-1-2.png",
+  "UJ-MODELCONFIG-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-005-1.png",
+  "UJ-MODELCONFIG-005-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-005-KNOWN.webm"
+ }
+}
