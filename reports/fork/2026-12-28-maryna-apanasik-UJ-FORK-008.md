@@ -2,6 +2,18 @@
 
 Journey: [UJ-FORK-008](../../journeys/fork/UJ-FORK-008-fork-keeps-settings.md) · env: demo.elitea.ai (project `<RUN_PID>`, the QA's private project; the account has no second project) · old app: dev.elitea.ai 2.0.8 (private project and "Bugs & Features" as fork target) · build: not exposed in the UI · code read at elitea-platform main 948ad1b8c.
 
+## Summary
+
+- **Status:** Partial
+- **Completion:** 9 of 10 steps executed (90 %) · 1 of 10 not run (10 %: step 8, fork answers, usage budget used up) · 5 of 10 steps passed with no defect or as info (50 %), steps 1, 3, 6, 9 hit defects (run `12281049`, `FORCE=1` after three harness/setup crashes)
+- **Defects found:**
+  - [Major] D1: the agent editor has no Auto-discovery switch and the fork data has no `discovery_off`. Old app: an OFF switch under General that survives the fork (TMS 5721). Steps 1 and 6. Evidence: `fork-j8/notes/man-4-fork-top.png`, old `old/j8-1-source.png`, `old/j8-8-chat-C.png`.
+  - [Major] (unverified): a fork of an agent on a missing model keeps the missing model name (only `model_project_id` changes), while the NG docs promise a fallback; the editor hides this by showing the default. Step 5. Evidence: API read of both versions. The consequence was not shown (budget).
+  - [Minor] D2: after Fork the app stays on the source; NG docs and the old app open the copy. Step 3. Evidence: `fork-j8/notes/man-3-after-fork.png`, old `old/j8-4-fork-opened.png`. Same as [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951).
+  - [Minor] D3: the Fork dialog's Editor notes preview shows the notes as loaded, not as just saved, until a reload (TMS 3767 step 21). The fork itself is right. Step 9. Evidence: `fork-j8/notes/man-7-dialogB.png`, `man-8-dialogB-fresh.png`.
+- **Confidence:** Medium. D1–D3 are seen in the UI. But the missing-model case was set up with a model name that no project lists (not a real second project with another model list), the model finding is from the API only, and the fork's answers (step 8) were not seen.
+- **Reason for Partial:** starters, welcome message, Editor notes, avatar and the A → B → C notes chain all travel with the fork, so it is not a Fail. It is not a Pass because Auto-discovery is missing (D1), the user is not taken to the copy (D2), the dialog preview is stale (D3), the model fallback is unproven, and step 8 was blocked.
+
 ## Verdict
 
 **NG run: KNOWN** (run `12281049`, project `<RUN_PID>`): steps 0, 1, 2, 4, 5, 7, 8 pass or are info; D1 (steps 1, 6), D2 (step 3) and D3 (step 9) reproduce. Journey verdict **PARTIAL**.
