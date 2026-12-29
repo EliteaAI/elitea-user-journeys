@@ -8,6 +8,7 @@ One file per journey (`UJ-FORK-NNN-<slug>.md`). Priority 1 = highest. Old app = 
 | ID | Journey | Priority | Old app | NG Last run | Published | Spec | Evidence | History | Related NG Bugs |
 |---|---|---|---|---|---|---|---|---|---|
 | [UJ-FORK-001](UJ-FORK-001-fork-chosen-version-to-team.md) | Copy my agent's chosen version into a team project and keep working on it there | 1 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-28 14:03 UTC · maryna-apanasik · round | [spec](../../specs/fork/journeys/UJ-FORK-001-fork-chosen-version-to-team.js) | [evidence](../../evidence/fork/UJ-FORK-001.md) | [history](../../history/fork/UJ-FORK-001.md) | [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950 "[BUG] Agents: Fork is enabled with no project picked, the dialog preselects the source project invisibly") (P2) open<br>[#4951](https://github.com/elitea-ng/elitea-platform/issues/4951 "[BUG] Agents: Fork shows no 'Fork Complete' and does not open the copy") (P2) open |
+| [UJ-FORK-007](UJ-FORK-007-fork-safeguards.md) | Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit | 2 | WORKS. Minor deviations from TMS | KNOWN | 2026-12-28 07:00 UTC · maryna-apanasik · round | [spec](../../specs/fork/journeys/UJ-FORK-007-fork-safeguards.js) | [evidence](../../evidence/fork/UJ-FORK-007.md) | [history](../../history/fork/UJ-FORK-007.md) | none filed |
 
 ## Why these journeys (round 2026-12-28, maryna-apanasik)
 
