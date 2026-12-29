@@ -60,6 +60,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 |---|---|---|---|---|---|
 | [UJ-FORK-001](../../journeys/fork/UJ-FORK-001-fork-chosen-version-to-team.md) | Copy my agent's chosen version into a team project and keep working on it there | 1 | [`UJ-FORK-001-fork-chosen-version-to-team.js`](journeys/UJ-FORK-001-fork-chosen-version-to-team.js) | `./run.sh UJ-FORK-001` | [evidence](../../evidence/fork/UJ-FORK-001.md) |
 | [UJ-FORK-004](../../journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md) | Fork a pipeline with nested pipelines and agents, run it in the target, independent of the source | 1 | [`UJ-FORK-004-fork-nested-pipeline-tree.js`](journeys/UJ-FORK-004-fork-nested-pipeline-tree.js) | `./run.sh UJ-FORK-004` | [evidence](../../evidence/fork/UJ-FORK-004.md) |
+| [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) | Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit | 2 | [`UJ-FORK-007-fork-safeguards.js`](journeys/UJ-FORK-007-fork-safeguards.js) | `./run.sh UJ-FORK-007` | [evidence](../../evidence/fork/UJ-FORK-007.md) |
 
 ## Controls
 
