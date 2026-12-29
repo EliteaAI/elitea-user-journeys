@@ -2,14 +2,17 @@
 
 Journey: [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) · env: demo.elitea.ai (project `<RUN_PID>`, the QA's private project; the account has no second project) · old app: dev.elitea.ai 2.0.8 (private project, fork target "Bugs & Features") · build: not exposed in the UI · code read at elitea-platform main 948ad1b8c.
 
+Filed: 2026-12-29: D3 [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open) · D1 is [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) · D2 is [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) (both filed from UJ-FORK-001)
+
 ## Summary
 
 - **Status:** Partial
 - **Completion:** 6 of 7 steps executed (86 %) · 1 of 7 not run (14 %: step 6, over-limit fork, needs an admin to lower the skill limit) · 3 of 7 steps passed with no defect (43 %), steps 1, 3, 5 hit defects · checks 24 of 27 passed (run `12281049`, `FORCE=1` after three spec-side failures)
 - **Defects found:**
-  - [Major] D3: the Fork dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …` with ticks). The copy keeps all 50 skills, so no data is lost. Step 5. Evidence: run `12281049` step 5; `ForkEntityDialog.tsx`.
+  - [Major] D3: the Fork dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …` with ticks). The copy keeps all 50 skills, so no data is lost. Step 5. Evidence: run `12281049` step 5; `ForkEntityDialog.tsx`. Filed as [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open).
   - [Minor] D1: the PROJECT field is blank, Fork is enabled, and the fork goes into the source project. Step 1. Evidence: run `12281049` step 1. Same cause as [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950).
   - [Minor] D2: after Fork there is no "Fork Complete" dialog and no jump to the copy, only a one-line notice. Step 3. Evidence: run `12281049` step 3. Same as [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951).
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** Medium. All three defects are seen in the UI and confirmed by the code, and Cancel, X and the second fork pass. But the account had one project, so every fork went into the source project. Cancel or fork into another project, and the over-limit message (step 6), were not shown.
 - **Reason for Partial:** the safeguards that were checked work: Cancel and X create nothing, a second fork makes an independent copy, and the 50-skill copy keeps all skills. So it is not a Fail. It is not a Pass because the dialog misses the Skills section (D3), the project prompt (D1) and the completion step (D2), and step 6 was not run.
 
@@ -27,21 +30,21 @@ The first three spec runs failed on spec problems (see Skill feedback); the four
 - A second fork of the same own agent into the same target is accepted: a second copy, same name, new id, no "already existed" message. "Re-forking" in the old docs is right; "Some items have already existed" did not appear.
 - The source project is not offered as a target ("forking to the same project is not supported" is right).
 - Dialog for a 50-skill agent: `50 of 50 skills selected (the target project allows at most 50 per agent)`, one tick per skill; Fork Complete lists the agent and 50 skills; the copy keeps all of them. The env limit is 50 per agent (TMS 4141 assumes 10, EliteaSkills 5).
-- Not run: the over-limit message (#7233) needs an admin to lower `max_skills_per_agent`; rapid parallel forks (ELITEA-4315).
+- Not run: the over-limit message ([#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed)) needs an admin to lower `max_skills_per_agent`; rapid parallel forks (ELITEA-4315).
 
-## Defects (filed afterwards: D1 #4950, D2 #4951, D3 #4954; cross-project rerun in the [2026-12-29 report](2026-12-29-maryna-apanasik-UJ-FORK-007.md))
+## Defects (cross-project rerun: [2026-12-29 report](2026-12-29-maryna-apanasik-UJ-FORK-007.md))
 
 | # | Severity | Symptom | Root cause / evidence |
 |---|---|---|---|
-| D1 | Low | The Fork dialog's PROJECT field is blank and offers no project when the account has one project; Fork is enabled and forks into the source project. Dev shows "Select project" and excludes the source | `ForkEntityDialog.tsx` seeds the select with `defaultProjectId` (the source project) which `useForkTargetProjects.ts` removes from the options (#954); run 12281049 step 1 |
-| D2 | Low | After Fork there is no "Fork Complete" dialog and no jump to the copy, only a one-line notice; the user stays on the source. NG docs say the user is taken to the copy | `EntityLifecycleControls.tsx` onFork success branch; run step 3 |
-| D3 | Medium | The dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …`, ticks). The copy keeps all 50 skills, so no data is lost | `ForkEntityDialog.tsx` renders the main entity and editor notes only; run step 5 |
+| D1 | Low | The Fork dialog's PROJECT field is blank and offers no project when the account has one project; Fork is enabled and forks into the source project. Dev shows "Select project" and excludes the source | `ForkEntityDialog.tsx` seeds the select with `defaultProjectId` (the source project) which `useForkTargetProjects.ts` removes from the options ([#954](https://github.com/elitea-ng/elitea-platform/issues/954) (closed)); run 12281049 step 1 · [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) |
+| D2 | Low | After Fork there is no "Fork Complete" dialog and no jump to the copy, only a one-line notice; the user stays on the source. NG docs say the user is taken to the copy | `EntityLifecycleControls.tsx` onFork success branch; run step 3 · [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) |
+| D3 | Medium | The dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …`, ticks). The copy keeps all 50 skills, so no data is lost | `ForkEntityDialog.tsx` renders the main entity and editor notes only; run step 5 · [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open) |
 
 Parity manifest items API-002 forkAgent, PERM-029, ACT-042, ACT-044 are still `todo`; this journey exercises the first and the last by UI.
 
 ## Not covered / not run
 - A fork target other than the source project: the QA account sees no second project on demo, so the cross-project cancel and fork are unproven.
-- Over-limit message (#7233), rapid parallel forks, Viewer permission, toolkits and pipelines (see UJ-FORK-004), fork of a published listing.
+- Over-limit message ([#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed)), rapid parallel forks, Viewer permission, toolkits and pipelines (see UJ-FORK-004), fork of a published listing.
 - Video frames of the dialog also show the sidebar and user name: redact (`redact_frames.py`) before the Release upload; none are in this PR.
 
 ## Test data

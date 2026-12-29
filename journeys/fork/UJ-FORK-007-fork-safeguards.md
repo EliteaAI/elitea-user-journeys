@@ -27,7 +27,7 @@ Goal: *"I open Fork on my own agent and change my mind: Cancel or X must leave n
 again and again: every fork is its own copy, with no refusal. I fork an agent that already holds the maximum number of
 skills: the dialog tells me the count and the copy keeps every skill."*
 Old TMS: ELITEA-0669 (cancel leaves no partial entity), ELITEA-4309 (same agent forked repeatedly into one project),
-ELITEA-4315 (rapid forks), ELITEA-4141 (agent with 50 skills, limit 10; #7233).
+ELITEA-4315 (rapid forks), ELITEA-4141 (agent with 50 skills, limit 10; [#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed)).
 Old UI path: agent → ⋮ → Fork → "Fork parameters" (PROJECT, MAIN ENTITY, Skills) → Cancel / X / Fork → "Fork Complete" → Got it.
 New app entry: editor ⋮ → Fork (`agent-lifecycle/ui/ForkEntityDialog.tsx`, `EntityLifecycleControls.tsx`). Parity manifest:
 `API-002 forkAgent`, `PERM-029`, `ACT-042`, `ACT-044` are **todo**.
@@ -48,7 +48,7 @@ accepted and makes a second copy with the same name and a new id; the source pro
 | 6 | Fork when the target limit is lower than the skill count | **NOT RUN**: needs an admin to lower `max_skills_per_agent` (the env limit is 50, TMS 4141 assumes 10); a QA must not change shared admin settings | not run |
 
 Docs vs observed: the env limit is **50 skills per agent**, not 10 (4141) or 5 (EliteaSkills); the dialog shows a count
-line instead of "40 warnings"; #7233's generic toast is not what the dialog shows when the count is within the limit.
+line instead of "40 warnings"; the generic toast of [#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed) is not what the dialog shows when the count is within the limit.
 
 ## New app
 
@@ -58,7 +58,7 @@ First run `12281049` (2026-12-28, same-project only: the account then saw no sec
 
 | Step | New app (observed) |
 |---|---|
-| 1 | (2026-12-28, same project) Dialog: **Fork parameters**, MAIN ENTITY with name and `Type: agent`, **Cancel**, **Fork**. Cancel closes it, the user stays on the agent, one agent with the name in the list. **D1:** the PROJECT field is blank (a zero-width space) and its list has no options, because the current project is preselected but is not in the option list (the source project is filtered out, #954); dev shows the placeholder **Select project** |
+| 1 | (2026-12-28, same project) Dialog: **Fork parameters**, MAIN ENTITY with name and `Type: agent`, **Cancel**, **Fork**. Cancel closes it, the user stays on the agent, one agent with the name in the list. **D1:** the PROJECT field is blank (a zero-width space) and its list has no options, because the current project is preselected but is not in the option list (the source project is filtered out, [#954](https://github.com/elitea-ng/elitea-platform/issues/954) (closed)); dev shows the placeholder **Select project** |
 | 2 | X closes the dialog, nothing is created |
 | 3 | Fork creates a second agent with the same name, marked "Forked from". **D2:** there is no **Fork Complete** dialog and no jump to the copy, only a one-line notice "A copy was created in the chosen project." and the user stays on the source |
 | 4 | A second fork gives a third agent, no refusal, no "already exists" message; the copies have different ids and keep the instructions marker |
@@ -67,15 +67,25 @@ First run `12281049` (2026-12-28, same-project only: the account then saw no sec
 
 Root causes (code read, elitea-platform 948ad1b8c): D1 `ForkEntityDialog.tsx:58` seeds the select with `defaultProjectId` = the source project, which `useForkTargetProjects.ts` has filtered out of the options. D2 `EntityLifecycleControls.tsx` closes the dialog and shows a notice on success, with no result view and no navigation. D3 `ForkEntityDialog.tsx` renders the main entity and editor notes only. The cross-project case was run on 2026-12-29 (run `12292053`): with a second project in the list the PROJECT field is still blank until a project is picked (D1); picking the target by name works.
 
-## TMS cases checked
+#### TMS cases checked (dev = source of truth; NG run 12281049)
 
-| TMS id | Case | Dev | NG |
-|---|---|---|---|
-| ELITEA-0669 | Cancel / X leaves no partial entity | WORKS | SAME in the source project (no copy after Cancel or X); D1 blank PROJECT |
-| ELITEA-4309 | Fork the same agent repeatedly | WORKS (a second fork checked) | SAME: two forks give two copies, no refusal; D2 no Fork Complete |
-| ELITEA-4315 | Rapid forks | NOT RUN: forks are one click each, sequential only | NOT RUN |
-| ELITEA-4141 | 50 skills, limit 10 | PARTLY RUN: limit 50, at-limit fork checked; lowered limit needs admin | PARTLY RUN: the at-limit fork keeps 50/50; D3 no Skills section |
+Cases in plan: 4 · Run: 8 · Same: 2 · Differs: 4 · Blocked: 0 · Not run: 2
 
-Control run: the first fork (step 3) separates "fork broken" from "re-fork broken"; it works, so the re-fork result in step 4 stands.
+| TMS id | Case / step | TMS expected | Dev (source of truth) | NG (demo) | Difference from dev | Bug |
+|---|---|---|---|---|---|---|
+| ELITEA-0669 | Fork wizard cancel: steps 1-2 open the wizard, select a target project | Wizard opens; target project selected | WORKS | DIFFERS | PROJECT field is blank (zero-width space) and its list has no options, dev shows the placeholder "Select project" and offers a project (spec step 1) | [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) |
+| ELITEA-0669 | Fork wizard cancel: steps 3-6 Cancel or X, target list, source agent | Wizard closes; agents list opens; agent absent in target; source agent accessible | WORKS | SAME | none (checked in the source project only, the account has no second project; Cancel and X leave one agent with the name, user stays on the source, spec steps 1-2) | none |
+| ELITEA-4309 | Fork the same agent again: steps 1-4 open Catalog, select the published agent, Fork, choose project | Catalog loads; agent details; Fork dialog; target project shown | PARTLY RUN: own agent forked from the editor menu, not from the Catalog | DIFFERS | Same path as dev (own agent, editor menu); PROJECT field blank, see ELITEA-0669 steps 1-2 (spec step 3) | [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) |
+| ELITEA-4309 | Fork the same agent again: steps 5-7 confirm third and fourth fork, wait | HTTP 200 (not 400); third and fourth fork created | PARTLY RUN: a second fork of the same agent accepted, no refusal; third and fourth fork not walked | DIFFERS | Second fork also accepted, third agent with the name, no "already exists" message; but no Fork Complete dialog and no jump to the copy, only a one-line notice "A copy was created in the chosen project." (spec steps 3-4) | [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) |
+| ELITEA-4309 | Fork the same agent again: steps 8-11 target list, all copies, unique ids, independent editing | All forks listed; each has a distinct id; each editable on its own | PARTLY RUN: copies listed with different ids; independent editing not walked | PARTLY RUN: copies listed with different ids (spec step 4), second copy opens as its own agent; editing each one not walked | none | none |
+| ELITEA-4315 | Rapid forks: steps 1-10 three forks before the previous completes, HTTP codes, count, ids, database check | No HTTP 500 or timeout; all forks created with unique ids; no orphaned records | NOT RUN: forks are one click each, only sequential forks were run | NOT RUN: not run on dev | none | none |
+| ELITEA-4141 | 50-skill agent fork: step 1 set max_skills_per_agent to 10 | Limit is 10 | TMS OUTDATED: env limit is 50 per agent; lowering it needs an admin | NOT RUN: blocked, admin needed to lower the limit | none | none |
+| ELITEA-4141 | 50-skill agent fork: steps 2-5 open the agent, Fork, review warnings, complete | Fork completes; 40 warnings about dropped skills | TMS OUTDATED: the Fork dialog has a Skills section "50 of 50 skills selected (the target project allows at most 50 per agent)" and per-skill ticks; Fork Complete lists 1 agent and 50 skills; no warnings | DIFFERS | The 50-skill agent forks, but the dialog has no Skills section and no count line (spec step 5) | [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open) |
+| ELITEA-4141 | 50-skill agent fork: steps 6-7 open the copy, count skills | Exactly 10 skills; counter 10/10 | TMS OUTDATED: the copy has all 50, counter 50/50 | SAME | none (copy shows 50/50 skills added, spec step 5) | none |
+| ELITEA-4141 | 50-skill agent fork: steps 8-10 which skills kept, warnings or notifications, compare with first 10 | First 10 kept; 40 warnings; match the source's first 10; original unchanged | TMS OUTDATED: all 50 kept, the dialog gives a count line instead of 40 warnings | PARTLY RUN: all 50 kept, as dev; dropped-skill warnings and the original's skill list not walked | none | none |
 
-Not covered: forking a toolkit or a pipeline, the Viewer permission, forking from the Marketplace, the over-limit message and rapid parallel forks.
+#### Extra features in NG and notes (not defects)
+
+- On both apps a second fork of the same agent is accepted and makes another copy with the same name and a new id; the old docs that say duplicate forks are prevented do not match what the app does.
+- The environment limit is 50 skills per agent, not the 10 the old test case assumes; the dialog on dev shows a count line instead of "40 warnings".
+- On NG the fork of the 50-skill agent also creates its own 50 skills in the target project, the same as dev.
