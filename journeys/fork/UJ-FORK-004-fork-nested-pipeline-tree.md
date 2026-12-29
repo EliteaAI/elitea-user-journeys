@@ -35,7 +35,7 @@ Priority **1** · old app **WORKS**
 | # | Step | Old app (dev, walked 2026-12-28) | NG expected |
 |---|---|---|---|
 | 0 | Seed the tree over the API (4 entities, base + v2 each, v2 linked) | done (API) | same |
-| 1 | Open `main` on v2 and run it from Test Pipeline / Chat | reply `Ref: QA5-<run>-MAINV2`; the run shows 3 tool calls: a1, p2, p2 ▸ a2 | same marker, no base marker |
+| 1 | Open `main` on v2 and run it from Test Pipeline / Chat | reply `Ref: `…-MAINV2`; the run shows 3 tool calls: a1, p2, p2 ▸ a2 | same marker, no base marker |
 | 2 | ⋮ → Fork: "Fork parameters" | PROJECT picker ("Select project"), MAIN ENTITY (name, Type: pipeline), **NESTED ENTITIES** (a1 agent, p2 pipeline, a2 agent), Show details, credentials warning; Fork disabled until a project is chosen; only "Bugs & Features" is offered | same dialog; Fork disabled |
 | 3 | Pick the target → Fork | "Fork Complete": FORKED: 2 Pipelines (main, p2), 2 Agents (a1, a2); Got it | success view or notice naming 2 pipelines and 2 agents |
 | 4 | The target holds the copies | main, p2, a1, a2 each once (same names, new ids, all `is_forked`, source project recorded) | same |

@@ -26,7 +26,7 @@ Filed: 2026-12-29: D1 [#4953](https://github.com/elitea-ng/elitea-platform/issue
 Steps (NG): 0 seed PASS · 1 source run BLOCKED (usage budget used up) · 2 Fork dialog: title and main entity PASS, nested entities section MISSING (D1), Fork not disabled (D2), project list "Select project" only · 3 fork BLOCKED (no second project) · 4-7 not run (depend on 3) · 8 clean up PASS.
 
 ## Old app (dev), observed 2026-12-28, project of the QA, target "Bugs & Features"
-- Tree: main (pipeline v2) → a1 (agent v2), → p2 (pipeline v2) → a2 (agent v2). Test Pipeline reply `Ref: QA5-<run>-MAINV2`; thinking steps list a1, p2, p2 ▸ a2.
+- Tree: main (pipeline v2) → a1 (agent v2), → p2 (pipeline v2) → a2 (agent v2). Test Pipeline reply `Ref: `…-MAINV2`; thinking steps list a1, p2, p2 ▸ a2.
 - ⋮ → Fork: "Fork parameters": PROJECT, MAIN ENTITY (Type: pipeline), NESTED ENTITIES (a1, p2, a2), Fork disabled until a project is chosen; the picker offers one project.
 - "Fork Complete": FORKED: 2 Pipelines (main, p2), 2 Agents (a1, a2). Got it opens the fork in the target: version `base`, tools a1 and p2 on `base`.
 - Fork run: same marker and tool calls as the source. After editing the source (marker `-EDITED`) the source prints it, the fork does not. Pipeline cards in the target show "Forked from - Original pipeline".
@@ -47,7 +47,8 @@ Steps (NG): 0 seed PASS · 1 source run BLOCKED (usage budget used up) · 2 Fork
 Fork of an agent, of a published (Catalog) agent, of a toolkit; table view of "Forked from" and its link target; field-by-field comparison of the copy (ELITEA-5013 field list); re-fork into the same project (duplicate names); fork permission (PERM-029); credentials left behind; model fallback in the target.
 
 ## Test data left
-None (sources and forks deleted over the API; first-run leftovers deleted by hand).
+
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 ## Skill feedback
 
