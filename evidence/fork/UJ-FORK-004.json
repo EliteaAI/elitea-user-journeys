@@ -1,6 +1,6 @@
 {
- "spec": "UJ-FORK-004",
- "run": "12280950",
+ "spec": "specs/fork/journeys/UJ-FORK-004-fork-nested-pipeline-tree.js",
+ "run": "12292152",
  "base": "https://demo.elitea.ai",
  "project": "<RUN_PID>",
  "ok": false,
@@ -9,73 +9,73 @@
    "n": "0",
    "title": "Seed the tree: main pipeline → agent + nested pipeline → agent (API)",
    "ok": true,
-   "at": "055035",
+   "at": "175216",
    "shot": "evidence/UJ-FORK-004-0.png",
-   "ms": 6568
+   "ms": 8165
   },
   {
    "n": "1",
    "title": "Run the main pipeline v2 in the source project: the marker and the nested calls",
-   "ok": false,
-   "at": "055041",
+   "ok": true,
+   "at": "175225",
    "shot": "evidence/UJ-FORK-004-1.png",
-   "ms": 164848
+   "ms": 102470
   },
   {
    "n": "2",
    "title": "Menu → Fork → \"Fork parameters\": main entity, nested entities, Fork disabled, project list",
    "ok": false,
-   "at": "055326",
+   "at": "175407",
    "shot": "evidence/UJ-FORK-004-2.png",
-   "ms": 14113
+   "ms": 16194
   },
   {
    "n": "3",
    "title": "Pick the target project → Fork → the copies are created",
    "ok": false,
-   "at": "055340",
+   "at": "175423",
    "shot": "evidence/UJ-FORK-004-3.png",
-   "ms": 3336
+   "ms": 10192
   },
   {
    "n": "4",
    "title": "The target project holds copies of the main pipeline, the nested pipeline and both agents",
-   "ok": false,
-   "at": "055344",
+   "ok": true,
+   "at": "175434",
    "shot": "evidence/UJ-FORK-004-4.png",
-   "ms": 3299
+   "ms": 10975
   },
   {
    "n": "5",
    "title": "The fork of the main pipeline has one version and is linked to the copies of its sub-entities",
-   "ok": false,
-   "at": "055347",
+   "ok": true,
+   "at": "175444",
    "shot": "evidence/UJ-FORK-004-5.png",
-   "ms": 3322
+   "ms": 27731
   },
   {
    "n": "6",
    "title": "Run the fork in the target project: same output as the source, nested copies called",
-   "ok": false,
-   "at": "055350",
+   "ok": true,
+   "at": "175512",
    "shot": "evidence/UJ-FORK-004-6.png",
-   "ms": 3295
+   "ms": 25431
   },
   {
    "n": "7",
    "title": "Edit the source afterwards: the source changes, the fork stays as forked",
-   "ok": false,
-   "at": "055354",
+   "ok": true,
+   "at": "175538",
    "shot": "evidence/UJ-FORK-004-7.png",
-   "ms": 3314
+   "ms": 104195
   },
   {
    "n": "8",
-   "title": "Clean up the fixtures (API)",
+   "title": "Clean up the fixtures (API, by exact run name)",
    "ok": true,
-   "at": "055357",
+   "at": "175722",
    "shot": "evidence/UJ-FORK-004-8.png",
-   "ms": 3708
+   "ms": 5996
   }
  ],
  "checks": [
@@ -83,38 +83,33 @@
    "step": "1",
    "name": "the pipeline opens on v2 (route carries the v2 id)",
    "ok": true,
-   "observed": "/app/pipelines/all/125/154?name=qa5-fk4-main-12280950"
+   "observed": "/app/pipelines/all/163/251?name=qa5-fk4-main-12292152"
   },
   {
    "step": "1",
-   "name": "the source run prints the v2 marker",
-   "ok": false,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n2 minutes ago"
-  },
-  {
-   "step": "1",
-   "name": "the base marker is not in the reply",
+   "name": "NOT RUN: the source run cannot answer in this project",
    "ok": true,
-   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for suppor"
+   "info": true,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago"
   },
   {
    "step": "2",
    "name": "fork dialog",
    "ok": true,
    "info": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12292152\nType: pipeline\nCancel\nFork"
   },
   {
    "step": "2",
    "name": "the dialog title reads \"Fork parameters\"",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCan"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12292152\nType: pipeline\nCan"
   },
   {
    "step": "2",
    "name": "the main entity is the pipeline, type pipeline",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12292152\nType: pipeline\nCancel\nFork"
   },
   {
    "step": "2",
@@ -125,9 +120,23 @@
   },
   {
    "step": "2",
+   "name": "PROJECT field shows",
+   "ok": true,
+   "info": true,
+   "observed": "(blank)"
+  },
+  {
+   "step": "2",
+   "name": "the PROJECT field shows a prompt or a project, never a blank",
+   "ok": false,
+   "observed": "\"\"",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
    "name": "a \"Nested entities\" section lists the nested pipeline and both agents",
    "ok": false,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12280950\nType: pipeline\nCancel\nFork",
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk4-main-12292152\nType: pipeline\nCancel\nFork",
    "defect": "D1"
   },
   {
@@ -136,118 +145,312 @@
    "ok": true,
    "info": true,
    "observed": [
-    "Select project"
+    "Select project",
+    "<TARGET_PROJECT>"
    ]
   },
   {
    "step": "3",
-   "name": "BLOCKED: the Fork dialog offers no project besides \"Select project\" (the account has only the source project <RUN_PID>); a second project the account can write to is needed",
+   "name": "Fork becomes enabled once a project is picked",
+   "ok": true,
+   "observed": "<TARGET_PROJECT>"
+  },
+  {
+   "step": "3",
+   "name": "after Fork",
+   "ok": true,
+   "info": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "the fork reports success (any success message)",
+   "ok": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "a \"Fork Complete\" view names 2 Pipelines and 2 Agents (old app)",
    "ok": false,
-   "observed": "the Fork dialog offers no project besides \"Select project\" (the account has only the source project <RUN_PID>); a second project the account can write to is needed"
+   "observed": "notice:A copy was created in the chosen project.",
+   "defect": "D3"
   },
   {
    "step": "4",
-   "name": "BLOCKED: no fork (step 3)",
-   "ok": false,
-   "observed": "no fork (step 3)"
+   "name": "the target project has \"qa5-fk4-main-12292152\" exactly once",
+   "ok": true,
+   "observed": "1 found"
+  },
+  {
+   "step": "4",
+   "name": "the target project has \"qa5-fk4-p2-12292152\" exactly once",
+   "ok": true,
+   "observed": "1 found"
+  },
+  {
+   "step": "4",
+   "name": "the target project has \"qa5-fk4-a1-12292152\" exactly once",
+   "ok": true,
+   "observed": "1 found"
+  },
+  {
+   "step": "4",
+   "name": "the target project has \"qa5-fk4-a2-12292152\" exactly once",
+   "ok": true,
+   "observed": "1 found"
+  },
+  {
+   "step": "4",
+   "name": "the copies are not the source entities (new ids)",
+   "ok": true,
+   "observed": "165,167,166,168"
+  },
+  {
+   "step": "4",
+   "name": "the nested pipeline copy is a pipeline, the agent copies are not",
+   "ok": true,
+   "observed": "pipeline / openai / openai"
   },
   {
    "step": "5",
-   "name": "BLOCKED: no fork (step 3-4)",
-   "ok": false,
-   "observed": "no fork (step 3-4)"
+   "name": "the fork page lists the agent tool and the nested pipeline tool by name",
+   "ok": true,
+   "observed": "Pipelines\nqa5-fk4-main-12292152\nv2 – 29.12.2026\nSave As Version\nSave\nDiscard\nChat\nGENERAL\nName *\nDescription\nEnable MCP access\nTags\nTOOLS\nqa5-fk4-a1-12292152\nv2\nUsed by\nSub\nqa5-fk4-p2-12292152\nv2\nUsed"
+  },
+  {
+   "step": "5",
+   "name": "exactly one version (the forked one)",
+   "ok": true,
+   "observed": "versions: v2"
+  },
+  {
+   "step": "5",
+   "name": "the version is linked to the TARGET copies of a1 and p2, not to the source ones",
+   "ok": true,
+   "observed": "166,167"
+  },
+  {
+   "step": "5",
+   "name": "each link points to the copy's own (only) version, the selected one",
+   "ok": true,
+   "observed": "195,196"
+  },
+  {
+   "step": "5",
+   "name": "no link points to a source entity",
+   "ok": true,
+   "observed": "links checked"
+  },
+  {
+   "step": "5",
+   "name": "the nested pipeline copy is linked to the target copy of a2",
+   "ok": true,
+   "observed": "p2 → a2"
+  },
+  {
+   "step": "5",
+   "name": "the main copy keeps the selected version (v2 content: its marker, not the base one)",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: Sub\nnodes:\n  - id: Sub\n    type: agent\n    input: "
+  },
+  {
+   "step": "5",
+   "name": "the a1 copy has one version and it is the selected one (A1V2, not the base)",
+   "ok": true,
+   "observed": "1 version(s): Reply with one line: Ref: QA5-12292152-A1V2"
+  },
+  {
+   "step": "5",
+   "name": "the a2 copy has one version and it is the selected one (A2V2, not the base)",
+   "ok": true,
+   "observed": "1 version(s): Reply with one line: Ref: QA5-12292152-A2V2"
+  },
+  {
+   "step": "5",
+   "name": "the nested pipeline copy keeps the selected version (v2: Deep → agent a2)",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: Deep\nnodes:\n  - id: Deep\n    type: agent\n    input"
+  },
+  {
+   "step": "5",
+   "name": "Forked from marks on the target pipelines list (card + table)",
+   "ok": true,
+   "info": true,
+   "observed": 2
+  },
+  {
+   "step": "5",
+   "name": "the target pipelines list marks the copies as \"Forked from\" (main and nested pipeline: at least 2)",
+   "ok": true,
+   "observed": "2"
   },
   {
    "step": "6",
-   "name": "BLOCKED: no fork (step 3-4)",
-   "ok": false,
-   "observed": "no fork (step 3-4)"
+   "name": "the fork run prints the same marker as the source (…-MAINV2)",
+   "ok": true,
+   "observed": "Ref: QA5-12292152-MAINV2\n\nHow to proceed? To resume the pipeline - type anything..."
+  },
+  {
+   "step": "6",
+   "name": "the base marker is not in the reply (the selected version was forked)",
+   "ok": true,
+   "observed": "Ref: QA5-12292152-MAINV2\n\nHow to proceed? To resume the pipeline - type anything"
+  },
+  {
+   "step": "6",
+   "name": "the run called the nested agent and the nested pipeline",
+   "ok": true,
+   "observed": "steps in the reply"
   },
   {
    "step": "7",
-   "name": "BLOCKED: no fork (step 3-4)",
-   "ok": false,
-   "observed": "no fork (step 3-4)"
+   "name": "the source edit was accepted",
+   "ok": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "7",
+   "name": "the source now stores …-MAINV2-EDITED",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: Sub\nnodes:\n  - id: Sub\n    type: agent\n    input: "
+  },
+  {
+   "step": "7",
+   "name": "the fork still stores …-MAINV2 (unchanged, no EDITED)",
+   "ok": true,
+   "observed": "state:\n  input:\n    type: str\n  messages:\n    type: list\nentry_point: Sub\nnodes:\n  - id: Sub\n    type: agent\n    input: "
+  },
+  {
+   "step": "7",
+   "name": "NOT RUN: the source run after the edit cannot answer",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea\n\nThis agent turn requires the current execution path.\n\nDetails for support\n1 minute ago"
   },
   {
    "step": "8",
-   "name": "delete source main",
+   "name": "delete fork main qa5-fk4-main-12292152",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
   },
   {
    "step": "8",
-   "name": "delete source p2",
+   "name": "delete fork p2 qa5-fk4-p2-12292152",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
   },
   {
    "step": "8",
-   "name": "delete source a1",
+   "name": "delete fork a1 qa5-fk4-a1-12292152",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
   },
   {
    "step": "8",
-   "name": "delete source a2",
+   "name": "delete fork a2 qa5-fk4-a2-12292152",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
   },
   {
    "step": "8",
-   "name": "cleanup requests were sent",
+   "name": "delete source main qa5-fk4-main-12292152",
    "ok": true,
-   "observed": "see info rows"
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source p2 qa5-fk4-p2-12292152",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source a1 qa5-fk4-a1-12292152",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete source a2 qa5-fk4-a2-12292152",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "nothing of this run remains in the source or the target project",
+   "ok": true,
+   "observed": "8 deleted; left: none"
   }
  ],
  "defects": {
   "D2": "reproduced",
-  "D1": "reproduced"
+  "D1": "reproduced",
+  "D3": "reproduced"
  },
  "fixtures": {
-  "qa5-fk4-a1-12280950": {
+  "qa5-fk4-a1-12292152": {
    "kind": "agent",
-   "id": "122",
+   "id": "160",
    "versions": [
     {
      "name": "base",
-     "id": "147"
+     "id": "244"
     }
    ]
   },
-  "qa5-fk4-a2-12280950": {
+  "qa5-fk4-a2-12292152": {
    "kind": "agent",
-   "id": "123",
+   "id": "161",
    "versions": [
     {
      "name": "base",
-     "id": "149"
+     "id": "246"
     }
    ]
   },
-  "qa5-fk4-p2-12280950": {
+  "qa5-fk4-p2-12292152": {
    "kind": "pipeline",
-   "id": "124",
+   "id": "162",
    "versions": [
     {
      "name": "base",
-     "id": "151"
+     "id": "248"
     }
    ]
   },
-  "qa5-fk4-main-12280950": {
+  "qa5-fk4-main-12292152": {
    "kind": "pipeline",
-   "id": "125",
+   "id": "163",
    "versions": [
     {
      "name": "base",
-     "id": "153"
+     "id": "250"
     }
    ]
+  },
+  "copy-main": {
+   "kind": "pipeline",
+   "id": "165"
+  },
+  "copy-p2": {
+   "kind": "pipeline",
+   "id": "167"
+  },
+  "copy-a1": {
+   "kind": "agent",
+   "id": "166"
+  },
+  "copy-a2": {
+   "kind": "agent",
+   "id": "168"
   }
  },
  "watched": {},
@@ -255,7 +458,7 @@
  "req_failed": [],
  "page_errors": [],
  "env_suspect": false,
- "verdict": "FAIL",
+ "verdict": "KNOWN",
  "id": "UJ-FORK-004",
  "slug": "fork-nested-pipeline-tree",
  "n": 4,
@@ -263,12 +466,14 @@
  "priority": "1",
  "area": "fork",
  "old_status": "WORKS",
- "report_verdict": "BLOCKED · run FAIL",
+ "report_verdict": "PARTIAL (D1, D2, D3)",
+ "journey_doc": "journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md",
  "published": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "qa": "maryna-apanasik",
-  "build": "demo.elitea.ai as of 2026-12-28",
-  "report": "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-004.md"
- },
- "journey_doc": "journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md"
+  "build": "demo.elitea.ai as of 2026-12-29",
+  "report": "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-004.md",
+  "kind": "round",
+  "at": "2026-12-29T17:58Z"
+ }
 }
