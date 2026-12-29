@@ -1,0 +1,172 @@
+{
+ "spec": "specs/model_configuration/journeys/UJ-MODELCONFIG-001-add-model-use.js",
+ "run": "12281611",
+ "base": "https://demo.elitea.ai",
+ "project": "",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed: none (credential already in project); the credential is listed under AI Credentials",
+   "ok": true,
+   "at": "121150",
+   "loc": [
+    "section",
+    "card"
+   ],
+   "shot": "evidence/j1-0.png",
+   "ms": 7939
+  },
+  {
+   "n": "1",
+   "title": "Add an LLM model on the credential and Test connection",
+   "ok": true,
+   "at": "121158",
+   "loc": [
+    "testConn",
+    "displayName",
+    "credCombo",
+    "option",
+    "modelName",
+    "maxOut"
+   ],
+   "shot": "evidence/j1-1.png",
+   "ms": 14774
+  },
+  {
+   "n": "2",
+   "title": "Save: the new card is listed and is not \"Not usable\"",
+   "ok": false,
+   "at": "121212",
+   "loc": [
+    "save",
+    "card"
+   ],
+   "shot": "evidence/j1-2.png",
+   "ms": 8818
+  },
+  {
+   "n": "3",
+   "title": "Chat (Orchestrator off): the new model is in \"Select LLM Model\"",
+   "ok": false,
+   "at": "121221",
+   "loc": [
+    "orchestratorOn",
+    "modelPicker"
+   ],
+   "shot": "evidence/j1-3.png",
+   "ms": 13473
+  },
+  {
+   "n": "4",
+   "title": "Pick it and send: the reply carries the marker",
+   "ok": false,
+   "at": "121235",
+   "loc": [
+    "modelPicker",
+    "pickerOption",
+    "orchestratorOff"
+   ],
+   "shot": "evidence/j1-4.png",
+   "ms": 160471
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the AI credential \"Dial\" is listed",
+   "ok": true,
+   "observed": "Dial"
+  },
+  {
+   "step": "1",
+   "name": "Test connection says the model is reachable (\"Connected in N s\")",
+   "ok": true,
+   "observed": "Connected"
+  },
+  {
+   "step": "2",
+   "name": "the new model card is listed",
+   "ok": true,
+   "observed": "qa5-mc-12281611 Not usable • Local"
+  },
+  {
+   "step": "2",
+   "name": "the new model is ready (old app: \"OK • Local\"), not \"Not usable\"",
+   "ok": false,
+   "observed": "qa5-mc-12281611 Not usable • Local",
+   "defect": "D1"
+  },
+  {
+   "step": "3",
+   "name": "the chat model list offers the new model qa5-mc-12281611",
+   "ok": false,
+   "observed": "Claude Haiku 5.5, GPT-5.6-Terra, GPT-6-Luna, GPT-6.1-Sol",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "picked",
+   "ok": true,
+   "info": true,
+   "observed": "not in the list — control: sending on GPT-5.6-Terra"
+  },
+  {
+   "step": "4",
+   "name": "the new model answers with this run's marker",
+   "ok": false,
+   "observed": "model not selectable (step 3)",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "control: GPT-5.6-Terra answers with the marker",
+   "ok": true,
+   "info": true,
+   "observed": "Elitea\n\nThe usage budget for this work is used up.\n\nRefusals are reported to your administrators.\n\nView project usage\nDetails for support\n2 minutes ago"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-MODELCONFIG-001",
+ "slug": "add-model-use",
+ "n": 1,
+ "title": "Add our own model and use it",
+ "priority": "1",
+ "area": "model_configuration",
+ "old_status": "WORKS",
+ "report_verdict": "FAIL",
+ "published": {
+  "date": "2026-12-28",
+  "qa": "SamvelSimonyan",
+  "build": "demo.elitea.ai **Version 8.1.0 · Server 8.1** (account menu); code read",
+  "report": "reports/model_configuration/2026-12-28-SamvelSimonyan.md",
+  "kind": "round",
+  "at": "2026-12-28T14:08Z"
+ },
+ "journey_doc": "journeys/model_configuration/UJ-MODELCONFIG-001-add-model-use.md",
+ "assets": [
+  "UJ-MODELCONFIG-001-0.png",
+  "UJ-MODELCONFIG-001-1.png",
+  "UJ-MODELCONFIG-001-2.png",
+  "UJ-MODELCONFIG-001-3.png",
+  "UJ-MODELCONFIG-001-4.png",
+  "UJ-MODELCONFIG-001-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-MODELCONFIG-001-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-0.png",
+  "UJ-MODELCONFIG-001-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-1.png",
+  "UJ-MODELCONFIG-001-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-2.png",
+  "UJ-MODELCONFIG-001-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-3.png",
+  "UJ-MODELCONFIG-001-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-4.png",
+  "UJ-MODELCONFIG-001-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-model_configuration/UJ-MODELCONFIG-001-KNOWN.webm"
+ }
+}
