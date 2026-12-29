@@ -1,6 +1,6 @@
 {
  "spec": "UJ-FORK-007",
- "run": "12281049",
+ "run": "12292053",
  "base": "https://demo.elitea.ai",
  "project": "<RUN_PID>",
  "ok": false,
@@ -9,104 +9,123 @@
    "n": "0",
    "title": "Seed the agent and the 50-skill agent (API)",
    "ok": true,
-   "at": "064940",
+   "at": "165332",
    "loc": [
     "menu"
    ],
    "shot": "evidence/UJ-FORK-007-0.png",
-   "ms": 19553
+   "ms": 20700
   },
   {
    "n": "1",
    "title": "Open Fork, then Cancel → nothing is created",
    "ok": false,
-   "at": "064959",
+   "at": "165353",
    "loc": [
     "menu",
     "forkItem",
     "dlg",
     "projectSel",
+    "targetSel",
     "cancel",
     "search",
     "searchBtn",
-    "cardNames"
+    "cardNames",
+    "rows"
    ],
    "shot": "evidence/UJ-FORK-007-1.png",
-   "ms": 23766
+   "ms": 29218
   },
   {
    "n": "2",
    "title": "Open Fork, close with X → nothing is created",
    "ok": true,
-   "at": "065023",
+   "at": "165422",
    "loc": [
     "menu",
     "forkItem",
     "dlg",
+    "targetSel",
     "closeX",
     "search",
     "searchBtn",
-    "cardNames"
+    "cardNames",
+    "rows"
    ],
    "shot": "evidence/UJ-FORK-007-2.png",
-   "ms": 19665
+   "ms": 24793
   },
   {
    "n": "3",
-   "title": "Fork my agent into the project → a second copy, with a confirmation",
+   "title": "Fork my agent into the project → a copy there, with a confirmation",
    "ok": false,
-   "at": "065043",
+   "at": "165447",
    "loc": [
     "menu",
     "forkItem",
     "dlg",
+    "targetSel",
     "forkBtn",
     "search",
     "searchBtn",
-    "cardNames"
+    "cardNames",
+    "rows",
+    "cardForkedFrom",
+    "rowForkedFrom"
    ],
    "shot": "evidence/UJ-FORK-007-3.png",
-   "ms": 20952
+   "ms": 33224
   },
   {
    "n": "4",
    "title": "Fork the same agent again → a third copy, no \"already exists\" refusal",
    "ok": true,
-   "at": "065104",
+   "at": "165520",
    "loc": [
     "menu",
     "forkItem",
     "dlg",
+    "targetSel",
     "forkBtn",
     "search",
     "searchBtn",
-    "cardNames"
+    "cardNames",
+    "rows"
    ],
    "shot": "evidence/UJ-FORK-007-4.png",
-   "ms": 25648
+   "ms": 30426
   },
   {
    "n": "5",
    "title": "Fork the agent that has 50 skills (at the limit) → the copy keeps all 50",
    "ok": false,
-   "at": "065129",
+   "at": "165550",
    "loc": [
     "counter",
     "menu",
     "forkItem",
     "dlg",
+    "targetSel",
     "forkBtn"
    ],
    "shot": "evidence/UJ-FORK-007-5.png",
-   "ms": 28783
+   "ms": 33885
   },
   {
    "n": "6",
    "title": "Fork into a project that already holds the maximum — over the limit",
    "ok": true,
-   "at": "065158",
+   "at": "165624",
    "shot": "evidence/UJ-FORK-007-6.png",
-   "ms": 1893
+   "ms": 1942
+  },
+  {
+   "n": "7",
+   "title": "Clean up the fixtures: copies and forked skills in the target, sources in the source project (API)",
+   "ok": true,
+   "at": "165626",
+   "shot": "evidence/UJ-FORK-007-7.png",
+   "ms": 17117
   }
  ],
  "checks": [
@@ -119,28 +138,35 @@
   },
   {
    "step": "0",
+   "name": "target project resolved by name",
+   "ok": true,
+   "info": true,
+   "observed": "<TARGET_PROJECT>"
+  },
+  {
+   "step": "0",
    "name": "the fixture agent opens in the editor",
    "ok": true,
-   "observed": "qa5-fk007-12281049"
+   "observed": "qa5-fk007-12292053"
   },
   {
    "step": "1",
    "name": "dialog text",
    "ok": true,
    "info": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12292053\nType: agent\nCancel\nFork"
   },
   {
    "step": "1",
    "name": "the dialog is titled \"Fork parameters\"",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12292053\nType: agent\nCancel\nFork"
   },
   {
    "step": "1",
    "name": "it names the agent being forked (MAIN ENTITY) and its type",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12281049\nType: agent\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-12292053\nType: agent\nCancel\nFork"
   },
   {
    "step": "1",
@@ -158,6 +184,22 @@
   },
   {
    "step": "1",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; source: <SOURCE_PROJECT>"
+  },
+  {
+   "step": "1",
    "name": "Cancel closes the dialog",
    "ok": true,
    "observed": "fork-entity-dialog gone"
@@ -166,13 +208,35 @@
    "step": "1",
    "name": "the user stays on the source agent",
    "ok": true,
-   "observed": "/app/agents/all/133?name=qa5-fk007-12281049"
+   "observed": "/app/agents/all/141?name=qa5-fk007-12292053"
   },
   {
    "step": "1",
    "name": "exactly one agent with this name is in the Agents list",
    "ok": true,
-   "observed": "cards named qa5-fk007-12281049"
+   "observed": "agents named qa5-fk007-12292053"
+  },
+  {
+   "step": "1",
+   "name": "Cancel left nothing in the target project (API)",
+   "ok": true,
+   "observed": "agents named qa5-fk007-12292053 in <TARGET_PROJECT>"
+  },
+  {
+   "step": "2",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; source: <SOURCE_PROJECT>"
   },
   {
    "step": "2",
@@ -184,13 +248,35 @@
    "step": "2",
    "name": "the user stays on the source agent",
    "ok": true,
-   "observed": "/app/agents/all/133?name=qa5-fk007-12281049"
+   "observed": "/app/agents/all/141?name=qa5-fk007-12292053"
   },
   {
    "step": "2",
    "name": "still exactly one agent with this name",
    "ok": true,
-   "observed": "cards named qa5-fk007-12281049"
+   "observed": "agents named qa5-fk007-12292053"
+  },
+  {
+   "step": "2",
+   "name": "X left nothing in the target project (API)",
+   "ok": true,
+   "observed": "agents named qa5-fk007-12292053 in <TARGET_PROJECT>"
+  },
+  {
+   "step": "3",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; source: <SOURCE_PROJECT>"
   },
   {
    "step": "3",
@@ -205,44 +291,86 @@
    "ok": true,
    "info": true,
    "observed": [
-    "137"
+    "147"
    ]
   },
   {
    "step": "3",
-   "name": "the Agents list now shows two agents with this name",
+   "name": "the Agents list of the target project shows 1 agent(s) with this name",
    "ok": true,
-   "observed": "cards named qa5-fk007-12281049"
+   "observed": "agents named qa5-fk007-12292053 in <TARGET_PROJECT>"
   },
   {
    "step": "3",
-   "name": "the copy shows \"Forked from\" its source",
+   "name": "the copy shows \"Forked from\" its source (card or table view)",
    "ok": true,
-   "observed": "entity-card-forked-from"
+   "observed": "entity-card-forked-from / entity-row-forked-from"
+  },
+  {
+   "step": "3",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "33",
+    "to": "21"
+   }
+  },
+  {
+   "step": "3",
+   "name": "the source project still has exactly one such agent",
+   "ok": true,
+   "observed": "agents named qa5-fk007-12292053 in the source"
+  },
+  {
+   "step": "4",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "4",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; source: <SOURCE_PROJECT>"
   },
   {
    "step": "4",
    "name": "no \"already exist\" / error message appears",
    "ok": true,
-   "observed": "P\nProject:\nPrivate\nChats\nToday\nqa5-fk4-main-12280950\nFinished\nqa5-fk4c-3-12280942\nFinished\nqa5-fk4c-2-12280942\nFinished\nqa5-fk4c-1-12280942\nFinished\nqa5-fk4-main-12280936\nFinished\nPrevious 7 days\n35\nPrevious 30 days\n43\n1 needs you\nArchived\nApplications\nArtifacts\nMarketplace\nWorkshop\nAgents\nPipelines"
+   "observed": "Q\nProject:\n<SOURCE_PROJECT>\nChats\nPinned\nhi all, nice purple\nArchived\nApplications\nArtifacts\nMarketplace\nWorkshop\nAgents\nPipelines\nSkills\nToolkits & Indexes\nMCPs\nMA\nMaryna Apanasik\n, Account menu\nAgents\nqa5-fk007-12292053\nbase\nSave As Version\nOpen in Chats\nStop agent\nA copy was created in the chosen project."
   },
   {
    "step": "4",
-   "name": "the Agents list shows three agents with this name",
+   "name": "the Agents list of the target project shows 2 agents with this name",
    "ok": true,
-   "observed": "cards named qa5-fk007-12281049"
+   "observed": "agents named qa5-fk007-12292053 in <TARGET_PROJECT>"
   },
   {
    "step": "4",
    "name": "the two copies are different agents",
    "ok": true,
-   "observed": "137, 138"
+   "observed": "147, 148"
   },
   {
    "step": "4",
    "name": "the second copy opens as its own agent and keeps the instructions marker",
    "ok": true,
-   "observed": "138"
+   "observed": "148"
+  },
+  {
+   "step": "5",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "33",
+    "to": "21"
+   }
   },
   {
    "step": "5",
@@ -255,20 +383,43 @@
    "name": "dialog text",
    "ok": true,
    "info": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12281049\nType: agent\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12292053\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "5",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "5",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; source: <SOURCE_PROJECT>"
   },
   {
    "step": "5",
    "name": "the dialog has a Skills section saying \"50 of 50 skills selected (the target project allows at most 50 per agent)\"",
    "ok": false,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12281049\nType: agent\nCancel\nFork",
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk007-full-12292053\nType: agent\nCancel\nFork",
    "defect": "D3"
   },
   {
    "step": "5",
-   "name": "a copy of the 50-skill agent exists",
+   "name": "a copy of the 50-skill agent exists in the target project",
    "ok": true,
-   "observed": "139"
+   "observed": "149"
+  },
+  {
+   "step": "5",
+   "name": "skill records named like the fixture skills: source / target project",
+   "ok": true,
+   "info": true,
+   "observed": "50 / 50 (the fork creates NEW skill records for the copy; same project: 50 = 50 + 50 new)"
   },
   {
    "step": "5",
@@ -282,6 +433,47 @@
    "ok": true,
    "info": true,
    "observed": "the over-limit message (#7233) needs max_skills_per_agent < 50 set by an admin; the env limit is 50 and a 50-skill agent is the maximum"
+  },
+  {
+   "step": "7",
+   "name": "delete agent qa5-fk007-12292053 #147 in 33",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "7",
+   "name": "delete agent qa5-fk007-12292053 #148 in 33",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "7",
+   "name": "delete agent qa5-fk007-full-12292053 #149 in 33",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "7",
+   "name": "delete agent qa5-fk007-12292053 #141 in 21",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "7",
+   "name": "delete agent qa5-fk007-full-12292053 #142 in 21",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "7",
+   "name": "nothing of this run is left in the source and target projects",
+   "ok": true,
+   "observed": "105 deleted, 0 left"
   }
  ],
  "defects": {
@@ -290,10 +482,10 @@
   "D3": "reproduced"
  },
  "fixtures": {
-  "qa5-fk007-12281049": {
+  "qa5-fk007-12292053": {
    "kind": "agent"
   },
-  "qa5-fk007-full-12281049": {
+  "qa5-fk007-full-12292053": {
    "kind": "agent"
   }
  },

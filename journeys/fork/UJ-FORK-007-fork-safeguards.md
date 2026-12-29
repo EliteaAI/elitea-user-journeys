@@ -19,7 +19,7 @@ Priority **2** · old app **WORKS. Minor deviations from TMS**
 
 | | |
 |---|---|
-| Spec | [`UJ-FORK-007-fork-safeguards.js`](../../specs/fork/journeys/UJ-FORK-007-fork-safeguards.js) · `RUN_PID=<project> ./run.sh UJ-FORK-007` from `specs/fork/` |
+| Spec | [`UJ-FORK-007-fork-safeguards.js`](../../specs/fork/journeys/UJ-FORK-007-fork-safeguards.js) · `RUN_PID=<project> RUN_VARS="TARGET:'<second project name>'" ./run.sh UJ-FORK-007` from `specs/fork/` (without TARGET: same-project behaviour) |
 | Evidence (latest run) | [UJ-FORK-007 evidence](../../evidence/fork/UJ-FORK-007.md): verdict, a result per step |
 | Status | [MAPPING.md](../../MAPPING.md) · [history](../../history/fork/UJ-FORK-007.md) |
 
@@ -52,18 +52,20 @@ line instead of "40 warnings"; #7233's generic toast is not what the dialog show
 
 ## New app
 
-Run `12281049` on demo.elitea.ai, project `<RUN_PID>` (the QA account has this one project only): **KNOWN**, D1, D2 and D3 reproduce, every other check passes.
+Latest run `12292053` (2026-12-29, cross-project: source project `<RUN_PID>` to a second project picked by name in the Fork dialog): **KNOWN**, D1, D2 and D3 reproduce ([#4950](https://github.com/EliteaAI/elitea_issues/issues/4950), [#4951](https://github.com/EliteaAI/elitea_issues/issues/4951), [#4954](https://github.com/EliteaAI/elitea_issues/issues/4954)), every other check passes: Cancel and X leave nothing in the target (API), the copy lands in the target (the source keeps one agent) and is marked "Forked from", a second fork gives a second copy, the 50-skill copy shows 50/50. Observation: the fork creates NEW skill records for the copy (50 in the source, 50 more in the target). Report: [2026-12-29](../../reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-007.md).
+
+First run `12281049` (2026-12-28, same-project only: the account then saw no second project): **KNOWN**, same defects.
 
 | Step | New app (observed) |
 |---|---|
-| 1 | Dialog: **Fork parameters**, MAIN ENTITY with name and `Type: agent`, **Cancel**, **Fork**. Cancel closes it, the user stays on the agent, one agent with the name in the list. **D1:** the PROJECT field is blank (a zero-width space) and its list has no options, because the current project is preselected but is not in the option list (the source project is filtered out, #954); dev shows the placeholder **Select project** |
+| 1 | (2026-12-28, same project) Dialog: **Fork parameters**, MAIN ENTITY with name and `Type: agent`, **Cancel**, **Fork**. Cancel closes it, the user stays on the agent, one agent with the name in the list. **D1:** the PROJECT field is blank (a zero-width space) and its list has no options, because the current project is preselected but is not in the option list (the source project is filtered out, #954); dev shows the placeholder **Select project** |
 | 2 | X closes the dialog, nothing is created |
 | 3 | Fork creates a second agent with the same name, marked "Forked from". **D2:** there is no **Fork Complete** dialog and no jump to the copy, only a one-line notice "A copy was created in the chosen project." and the user stays on the source |
 | 4 | A second fork gives a third agent, no refusal, no "already exists" message; the copies have different ids and keep the instructions marker |
 | 5 | The 50-skill agent forks and the copy shows `50/50 skills added.`. The fork also made its own 50 skills (the same names) in the target, as dev does. **D3:** the dialog has no Skills section and no "50 of 50 skills selected (the target project allows at most 50 per agent)" line |
 | 6 | NOT RUN, as on dev (needs an admin to lower the limit) |
 
-Root causes (code read, elitea-platform 948ad1b8c): D1 `ForkEntityDialog.tsx:58` seeds the select with `defaultProjectId` = the source project, which `useForkTargetProjects.ts` has filtered out of the options. D2 `EntityLifecycleControls.tsx` closes the dialog and shows a notice on success, with no result view and no navigation. D3 `ForkEntityDialog.tsx` renders the main entity and editor notes only. The cross-project case (a target other than the source) could not be run: the account sees no second project.
+Root causes (code read, elitea-platform 948ad1b8c): D1 `ForkEntityDialog.tsx:58` seeds the select with `defaultProjectId` = the source project, which `useForkTargetProjects.ts` has filtered out of the options. D2 `EntityLifecycleControls.tsx` closes the dialog and shows a notice on success, with no result view and no navigation. D3 `ForkEntityDialog.tsx` renders the main entity and editor notes only. The cross-project case was run on 2026-12-29 (run `12292053`): with a second project in the list the PROJECT field is still blank until a project is picked (D1); picking the target by name works.
 
 ## TMS cases checked
 

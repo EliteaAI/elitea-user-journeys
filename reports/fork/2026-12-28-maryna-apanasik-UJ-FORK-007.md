@@ -18,7 +18,7 @@ The first three spec runs failed on spec problems (see Skill feedback); the four
 - Dialog for a 50-skill agent: `50 of 50 skills selected (the target project allows at most 50 per agent)`, one tick per skill; Fork Complete lists the agent and 50 skills; the copy keeps all of them. The env limit is 50 per agent (TMS 4141 assumes 10, EliteaSkills 5).
 - Not run: the over-limit message (#7233) needs an admin to lower `max_skills_per_agent`; rapid parallel forks (ELITEA-4315).
 
-## Defects (not filed; drafts)
+## Defects (filed afterwards: D1 #4950, D2 #4951, D3 #4954; cross-project rerun in the [2026-12-29 report](2026-12-29-maryna-apanasik-UJ-FORK-007.md))
 
 | # | Severity | Symptom | Root cause / evidence |
 |---|---|---|---|
