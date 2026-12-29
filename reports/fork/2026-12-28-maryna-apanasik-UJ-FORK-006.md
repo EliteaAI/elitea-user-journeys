@@ -4,15 +4,18 @@ Scope: one journey, UJ-FORK-006 — fork a Catalog skill to edit it: read-only u
 Dev (https://dev.elitea.ai 2.0.8, QA's own project, fork target "Bugs & Features") is the source of truth; NG = https://demo.elitea.ai, the QA's private project.
 QA: maryna-apanasik · Build: demo.elitea.ai as of 2026-12-28 (no version in the UI; code read at elitea-platform main, `features/skills`, `features/agent-lifecycle`)
 
+Filed: 2026-12-29: D2 [#4959](https://github.com/elitea-ng/elitea-platform/issues/4959) (open) · D3 [#4958](https://github.com/elitea-ng/elitea-platform/issues/4958) (open) · D1 is [#4389](https://github.com/elitea-ng/elitea-platform/issues/4389) (closed, still reproduces)
+
 ## Summary
 
 - **Status:** Partial
 - **Completion:** 8 of 9 steps executed (89 %) · 1 of 9 blocked (11 %: step 8, usage budget used up) · 6 of 9 steps passed with no defect (67 %), steps 2 and 6 hit defects · checks 17 of 22 passed (run `12281010`, control `12281002`)
 - **Defects found:**
-  - [Critical] D3: Publish does not carry the package files into the published snapshot, so the copy has Files (0) and cannot follow its reference file. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2.
-  - [Major] D2: Publish does not carry the run setting "Ignore project context" into the published snapshot; the copy has it off although the source had it on. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2.
+  - [Critical] D3: Publish does not carry the package files into the published snapshot, so the copy has Files (0) and cannot follow its reference file. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2. Filed as [#4958](https://github.com/elitea-ng/elitea-platform/issues/4958) (open).
+  - [Major] D2: Publish does not carry the run setting "Ignore project context" into the published snapshot; the copy has it off although the source had it on. Step 6. Evidence: run `12281010` step 6, control `12281002` steps 1–2. Filed as [#4959](https://github.com/elitea-ng/elitea-platform/issues/4959) (open).
   - [Major] D1 (known): a new skill version opens with Files (0). [#4389](https://github.com/elitea-ng/elitea-platform/issues/4389) is closed, but the fix is not on demo. Step 2. Evidence: run `12281010` step 2.
   - Environment, not a product defect: D4, the project's model usage budget is used up, so step 8 (agent reply) is blocked.
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** Medium. D2 and D3 reproduce, and the control run puts the loss at Publish, not at the copy. But the dev side of publish was not walked (the dev publish wizard fails on `user_token`), so the parity is compared against forking my own skill on dev, not a published one. The agent reply (step 8) was not seen.
 - **Reason for Partial:** the read-only Catalog listing, the copy made by "Add to an agent", the editable copy with the v2 text and the edit independence all work, so it is not a Fail. It is not a Pass because the copy loses its files (D3) and its run setting (D2), and the end-to-end check that the agent follows the copied rule file was blocked by the budget.
 
@@ -22,7 +25,7 @@ QA: maryna-apanasik · Build: demo.elitea.ai as of 2026-12-28 (no version in the
 |---|---|---|---|---|
 | J6 | Fork a Catalog skill to edit it (UJ-FORK-006) | **PARTIAL** · run KNOWN (D1, D2, D3 reproduce; step 8 blocked by D4) | `12281010` | old app WORKS |
 
-Steps (NG): 0 seed PASS · 1 run setting PASS · 2 new version: files lost (D1, #4389 closed but reproduced) · 3 publish PASS · 4 Catalog listing PASS (text only, no input, hint "add it to your project") · 5 Add to an agent: copy created PASS · 6 copy: v2 text PASS, editable PASS, version `base` PASS, **Files (0)** (D3), **Ignore project context off** (D2) · 7 edit and independence PASS · 8 agent reply BLOCKED (usage budget used up, D4).
+Steps (NG): 0 seed PASS · 1 run setting PASS · 2 new version: files lost (D1, [#4389](https://github.com/elitea-ng/elitea-platform/issues/4389) (closed, still reproduces)) · 3 publish PASS · 4 Catalog listing PASS (text only, no input, hint "add it to your project") · 5 Add to an agent: copy created PASS · 6 copy: v2 text PASS, editable PASS, version `base` PASS, **Files (0)** (D3), **Ignore project context off** (D2) · 7 edit and independence PASS · 8 agent reply BLOCKED (usage budget used up, D4).
 Control `ctrl-fork-base-files` (run `12281002`): the BASE version has Files (2) and the switch on, but its **published snapshot** already reads Files (0) and switch off, and so does the copy: the loss is at **Publish**, not at the copy.
 
 ## Old app (dev), observed 2026-12-28
@@ -34,13 +37,13 @@ Control `ctrl-fork-base-files` (run `12281002`): the BASE version has Files (2) 
 - Not walked on dev: publish (the publish wizard fails there on `user_token` and the Catalog is shared). A published Catalog skill that is not mine (`code-reviewer`) was forked instead.
 - Screens: round folder `fork-j6/old/j6-*.png` (not published).
 
-## Defects (not filed; drafts)
+## Defects
 
 | # | Severity | Symptom | Evidence |
 |---|---|---|---|
 | D1 | Medium (known) | A new skill version opens with **Files (0)**; [#4389](https://github.com/elitea-ng/elitea-platform/issues/4389) is closed but the fix is not on demo | run 12281010 step 2 |
-| D2 | Medium | **Publish** does not carry the run setting **Ignore project context** into the published snapshot; the copy has it off although the source had it on | run 12281010 step 6; control run 12281002 steps 1–2 |
-| D3 | High | **Publish** does not carry the package files into the published snapshot; the copy has **Files (0)** and cannot follow a reference file. Dev keeps both when you fork your own skill (not a published one: dev publish was not walked) | run 12281010 step 6; control run 12281002 steps 1–2 |
+| D2 | Medium | **Publish** does not carry the run setting **Ignore project context** into the published snapshot; the copy has it off although the source had it on | run 12281010 step 6; control run 12281002 steps 1–2 · [#4959](https://github.com/elitea-ng/elitea-platform/issues/4959) (open) |
+| D3 | High | **Publish** does not carry the package files into the published snapshot; the copy has **Files (0)** and cannot follow a reference file. Dev keeps both when you fork your own skill (not a published one: dev publish was not walked) | run 12281010 step 6; control run 12281002 steps 1–2 · [#4958](https://github.com/elitea-ng/elitea-platform/issues/4958) (open) |
 | D4 | environment | the project's model usage budget is used up ("The usage budget for this work is used up."): no agent reply, step 8 BLOCKED (also UJ-FORK-004, same day) | run 12281010 step 8 |
 
 ## Skill-fork behaviours NOT covered by UJ-SKILL-005 / UJ-SKILL-010 / UJ-FORK-006
