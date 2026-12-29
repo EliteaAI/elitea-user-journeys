@@ -2,19 +2,26 @@
 
 Journey: [UJ-FORK-009](../../journeys/fork/UJ-FORK-009-fork-own-skill-to-another-project.md) · env: demo.elitea.ai (project `<RUN_PID>`, the QA's private project; the account has no second project) · old app: dev.elitea.ai 2.0.8 (private project, "Bugs & Features" as fork target) · build: not exposed in the UI · code read at elitea-platform main 948ad1b8c.
 
+Filed: 2026-12-29: D1 [#4957](https://github.com/elitea-ng/elitea-platform/issues/4957) (open) · D2, D3 (code read) and the disabled Publish button are not filed
+
 ## Summary
 
 - **Status:** Fail
 - **Completion:** 3 of 10 steps executed (30 %: 0 seed, 1–2 Fork item and dialog, both FAIL on D1) · 7 of 10 not run (70 %: step 3 Publish stopped on a disabled button, steps 4–9 not run because the retry cap was reached) (run `12281656`, run 3 of 3)
 - **Defects found:**
-  - [Critical] D1: a skill has no Fork item and no project picker (checked in the editor toolbar, the editor ⋮ menu and the list card actions); Fork parameters, Fork Complete and Got it do not exist for skills. Dev has them in the VERSION menu. Steps 1–2. Evidence: `UJ-FORK-009-1.png`, `UJ-FORK-009-hand-editor-menu.png`, `UJ-FORK-009-hand-card.png`, `UJ-FORK-009-2.png`; dev `old/j9-1-fork-dialog.png`, `j9-2-fork-projects.png`, `j9-3-fork-complete.png`.
+  - [Critical] D1: a skill has no Fork item and no project picker (checked in the editor toolbar, the editor ⋮ menu and the list card actions); Fork parameters, Fork Complete and Got it do not exist for skills. Dev has them in the VERSION menu. Steps 1–2. Evidence: `UJ-FORK-009-1.png`, `UJ-FORK-009-hand-editor-menu.png`, `UJ-FORK-009-hand-card.png`, `UJ-FORK-009-2.png`; dev `old/j9-1-fork-dialog.png`, `j9-2-fork-projects.png`, `j9-3-fork-complete.png`. Filed as [#4957](https://github.com/elitea-ng/elitea-platform/issues/4957) (open).
   - [Major] (cause not isolated): in the "Publish skill" dialog the Publish button stayed disabled for 30 s with every field filled. Step 3. Evidence: `UJ-FORK-009-3-error.png`. It could be the spec or the environment; the retry cap left no run to tell.
   - [Minor] D2 (code read, not run): a skill copy shows no "Forked from" link and no fork mark on its card; dev shows both. Step 6. Evidence: dev `old/j9-9-copy-information.png`, `j9-11-bf-list-forks.png`; code `SkillTrustPanel`.
   - [Minor] D3 (code read, not run): the Marketplace skill listing has no Export; dev's Discover preview has ⋮ → Export (ELITEA-4918 step 3). Step 8. Evidence: dev `old/j9-13-discover-preview.png`; code `SkillListing.tsx`.
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** High for the Fail: D1 was checked in every UI place a Fork could be (toolbar, ⋮ menu, card actions) and the code has no skill fork path. Low for steps 3–9 and for D2 and D3, which are code-read expectations not confirmed by a run.
 - **Reason for Partial:** not applicable (Fail). The journey's core action, forking my own skill into another project, does not exist in NG, so the business value is not delivered at any step.
 
 ## Verdict
+
+| # | Journey | Verdict | Run | Notes |
+|---|---|---|---|---|
+| J9 | Fork my own skill into another project (UJ-FORK-009) | **FAIL** (parity gap) · run KNOWN (D1 reproduces; steps 3–9 not run) | `12281656` | old app WORKS |
 
 **NG: FAIL (parity gap), run KNOWN (D1).** Run `12281656` (run 3 of 3, source project `<RUN_PID>` = a team project; the QA account's private demo project has the usage-budget problem and was not used). Runs 1 and 2 failed on the spec (icon dialog locator, then the Publish dialog having no Continue step); run 3 reproduces **D1** and then stops at step 3: the **Publish** button in the "Publish skill" dialog stayed disabled for 30 s although name, category and notes were filled. The retry cap (1 run + 2 retries) is used, `FORCE` is the user's call, so steps 3-9 were **not run**.
 
@@ -43,11 +50,11 @@ Two projects are visible to the account now, but the product still offers no way
 - Not walked: publish on dev (it fails on `user_token`, as in UJ-FORK-006), fork failures (target without the model, partial result 207): not arrangeable with this account.
 - Screens: round folder `fork-j9/old/j9-*.png` (not published).
 
-## Defects (not filed; drafts)
+## Defects (D1 filed; D2, D3 and the Publish button not filed)
 
 | # | Severity | Symptom | Evidence |
 |---|---|---|---|
-| D1 | High (parity gap) | A skill has no Fork item and no project picker (editor toolbar, editor ⋮ menu and list card actions checked in the UI); Fork parameters / Fork Complete / Got it do not exist for skills. Dev has them in the VERSION menu | run 12281656 steps 1-2; dev `old/j9-1-fork-dialog.png`, `j9-2-fork-projects.png`, `j9-3-fork-complete.png` |
+| D1 | High (parity gap) | A skill has no Fork item and no project picker (editor toolbar, editor ⋮ menu and list card actions checked in the UI); Fork parameters / Fork Complete / Got it do not exist for skills. Dev has them in the VERSION menu | run 12281656 steps 1-2; dev `old/j9-1-fork-dialog.png`, `j9-2-fork-projects.png`, `j9-3-fork-complete.png` · [#4957](https://github.com/elitea-ng/elitea-platform/issues/4957) (open) |
 | D2 | Low (code read, not run) | A skill copy shows no "Forked from" link and no fork mark on its card; dev shows both | dev `old/j9-9-copy-information.png`, `j9-11-bf-list-forks.png` |
 | D3 | Low (code read, not run) | The Marketplace skill listing has no Export; dev's Discover preview has ⋮ → Export (ELITEA-4918 step 3) | dev `old/j9-13-discover-preview.png`; code `SkillListing.tsx` |
 | ? | Medium (unexplained) | "Publish skill" dialog: the Publish button stayed disabled with every field filled (step 3, runs 2 and 3) | `UJ-FORK-009-3-error.png` |
