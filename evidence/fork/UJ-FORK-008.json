@@ -1,0 +1,482 @@
+{
+ "spec": "UJ-FORK-008",
+ "run": "12292118",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the source agent (API): 8 starters, notes, welcome, a model no project lists",
+   "ok": true,
+   "at": "171849",
+   "loc": [
+    "name"
+   ],
+   "shot": "evidence/UJ-FORK-008-0.png",
+   "ms": 9665
+  },
+  {
+   "n": "1",
+   "title": "Source editor: 8 starters (over the limit), editor notes, Auto-discovery, upload an avatar still",
+   "ok": false,
+   "at": "171858",
+   "loc": [
+    "startersSection",
+    "starters",
+    "notesBox",
+    "discovery",
+    "avatarTab",
+    "stillUpload",
+    "stillSource",
+    "save"
+   ],
+   "shot": "evidence/UJ-FORK-008-1.png",
+   "ms": 17523
+  },
+  {
+   "n": "2",
+   "title": "Open ⋮ → Fork: the dialog names the agent and shows its editor notes",
+   "ok": false,
+   "at": "171916",
+   "loc": [
+    "name",
+    "menu",
+    "forkItem",
+    "dialog",
+    "target"
+   ],
+   "shot": "evidence/UJ-FORK-008-2.png",
+   "ms": 18199
+  },
+  {
+   "n": "3",
+   "title": "Fork → a copy is created and the app opens it",
+   "ok": false,
+   "at": "171934",
+   "loc": [
+    "dialog",
+    "notice"
+   ],
+   "shot": "evidence/UJ-FORK-008-3.png",
+   "ms": 12249
+  },
+  {
+   "n": "4",
+   "title": "The fork keeps the 8 starters in order, the welcome and the editor notes",
+   "ok": true,
+   "at": "171946",
+   "loc": [
+    "name",
+    "startersSection",
+    "starters",
+    "notesBox",
+    "testChat"
+   ],
+   "shot": "evidence/UJ-FORK-008-4.png",
+   "ms": 9652
+  },
+  {
+   "n": "5",
+   "title": "The fork's model is one the project lists (the source's model is missing)",
+   "ok": true,
+   "at": "171956",
+   "loc": [
+    "name",
+    "model"
+   ],
+   "shot": "evidence/UJ-FORK-008-5.png",
+   "ms": 6913
+  },
+  {
+   "n": "6",
+   "title": "Auto-discovery stays OFF on the fork",
+   "ok": false,
+   "at": "172003",
+   "loc": [
+    "name",
+    "discovery"
+   ],
+   "shot": "evidence/UJ-FORK-008-6.png",
+   "ms": 6824
+  },
+  {
+   "n": "7",
+   "title": "The avatar still travels with the fork",
+   "ok": true,
+   "at": "172010",
+   "loc": [
+    "name",
+    "avatarTab",
+    "stillSource"
+   ],
+   "shot": "evidence/UJ-FORK-008-7.png",
+   "ms": 8746
+  },
+  {
+   "n": "8",
+   "title": "The fork answers with the source's marker",
+   "ok": false,
+   "at": "172019",
+   "loc": [
+    "name",
+    "testChat"
+   ],
+   "shot": "evidence/UJ-FORK-008-8.png",
+   "ms": 160616
+  },
+  {
+   "n": "9",
+   "title": "Editor notes over two forks: A → B (edited) → C; A stays",
+   "ok": false,
+   "at": "172259",
+   "loc": [
+    "name",
+    "notesBox",
+    "save",
+    "menu",
+    "forkItem",
+    "dialog",
+    "target",
+    "notice"
+   ],
+   "shot": "evidence/UJ-FORK-008-9.png",
+   "ms": 45155
+  },
+  {
+   "n": "10",
+   "title": "Clean up: the source and the forks in both projects (API, exact run name only)",
+   "ok": true,
+   "at": "172344",
+   "shot": "evidence/UJ-FORK-008-10.png",
+   "ms": 4292
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "target project resolved by name",
+   "ok": true,
+   "info": true,
+   "observed": "<TARGET_PROJECT>"
+  },
+  {
+   "step": "0",
+   "name": "the source opens with its name",
+   "ok": true,
+   "observed": "qa5-fk8-src-12292118"
+  },
+  {
+   "step": "1",
+   "name": "the source shows all 8 starters in order",
+   "ok": true,
+   "observed": "Starter 1 FK8-12292118 | Starter 2 FK8-12292118 | Starter 3 FK8-12292118 | Starter 4 FK8-12292118 | Starter 5 FK8-12292118 | Starter 6 FK8-12292118 | Starter 7 FK8-12292118 | Starter 8 FK8-12292118"
+  },
+  {
+   "step": "1",
+   "name": "the source shows its editor notes",
+   "ok": true,
+   "observed": "FK8 editor notes original 12292118"
+  },
+  {
+   "step": "1",
+   "name": "the editor has an Auto-discovery switch (old app: General, under the description)",
+   "ok": false,
+   "observed": "no Auto-discovery text on the editor",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "the Still slot shows \"Own file\" after the upload",
+   "ok": true,
+   "observed": "Own file"
+  },
+  {
+   "step": "2",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR NOTES\nFK8 editor notes original 12292118\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the dialog is titled Fork parameters",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR "
+  },
+  {
+   "step": "2",
+   "name": "the dialog names the agent and its type",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR NOTES\nFK8 editor notes original 12292118\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the dialog shows the open version's editor notes",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR NOTES\nFK8 editor notes original 12292118\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the PROJECT field shows a project name or a \"Select project\" prompt, never a blank",
+   "ok": false,
+   "observed": "\"\"",
+   "defect": "D0"
+  },
+  {
+   "step": "2",
+   "name": "PROJECT field before choosing",
+   "ok": true,
+   "info": true,
+   "observed": "(blank)"
+  },
+  {
+   "step": "2",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "2",
+   "name": "the project the agent lives in is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET_PROJECT>; own: <SOURCE_PROJECT>"
+  },
+  {
+   "step": "2",
+   "name": "target project",
+   "ok": true,
+   "info": true,
+   "observed": "<TARGET_PROJECT>"
+  },
+  {
+   "step": "3",
+   "name": "fork notice",
+   "ok": true,
+   "info": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "the fork reports a created copy (old: \"Fork Complete\")",
+   "ok": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "the app opens the copy (NG docs: \"takes you to it\"; old: Got it opens the fork)",
+   "ok": false,
+   "observed": "https://demo.elitea.ai/app/agents/all/146?name=qa5-fk8-src-12292118",
+   "defect": "D2"
+  },
+  {
+   "step": "3",
+   "name": "one fork exists in the target project",
+   "ok": true,
+   "observed": "rows named qa5-fk8-src-12292118 besides the source: 1"
+  },
+  {
+   "step": "3",
+   "name": "the source project got no extra copy",
+   "ok": true,
+   "observed": "no extra row in the source project"
+  },
+  {
+   "step": "4",
+   "name": "the fork shows all 8 starters in source order",
+   "ok": true,
+   "observed": "Starter 1 FK8-12292118 | Starter 2 FK8-12292118 | Starter 3 FK8-12292118 | Starter 4 FK8-12292118 | Starter 5 FK8-12292118 | Starter 6 FK8-12292118 | Starter 7 FK8-12292118 | Starter 8 FK8-12292118"
+  },
+  {
+   "step": "4",
+   "name": "the fork shows the source's editor notes",
+   "ok": true,
+   "observed": "FK8 editor notes original 12292118"
+  },
+  {
+   "step": "4",
+   "name": "the fork is not labelled as forked from an unrelated Marketplace listing (old: no banner for a fork of a private agent)",
+   "ok": true,
+   "observed": "Forked from:"
+  },
+  {
+   "step": "5",
+   "name": "model selector text",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-6.1-Terra"
+  },
+  {
+   "step": "5",
+   "name": "PARITY: old app stores the first model of the list on the fork; NG editor shows a model name",
+   "ok": true,
+   "info": true,
+   "observed": "GPT-6.1-Terra"
+  },
+  {
+   "step": "5",
+   "name": "INFO stored model on the fork (API): the stored name is kept, the editor shows the project default",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-ghost-model-not-in-any-project"
+  },
+  {
+   "step": "5",
+   "name": "the fork's editor shows a model the project lists",
+   "ok": true,
+   "observed": "GPT-6.1-Terra"
+  },
+  {
+   "step": "6",
+   "name": "the fork's editor has an Auto-discovery switch",
+   "ok": false,
+   "observed": "Auto-discovery text",
+   "defect": "D1"
+  },
+  {
+   "step": "7",
+   "name": "the fork's Still slot shows \"Own file\"",
+   "ok": true,
+   "observed": "Own file"
+  },
+  {
+   "step": "8",
+   "name": "the reply carries the source's marker (the fork runs on a model that exists)",
+   "ok": false,
+   "observed": "y\n\nThe model service rejected this request. Check the selected model and its settings, or ask an administrator to inspect the execution logs.\n\nMODEL_REQUEST_REJECTED\n\nDetails for support\n2 minutes ago",
+   "defect": "D5"
+  },
+  {
+   "step": "9",
+   "name": "right after Save the fork dialog already shows B's new notes (TMS 3767 step 21)",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR NOTES\nFK8 editor notes original 12292118\nCancel\nFork",
+   "defect": "D3"
+  },
+  {
+   "step": "9",
+   "name": "B shows the edited notes after a reload",
+   "ok": true,
+   "observed": "FK8 editor notes MODIFIED IN B 12292118"
+  },
+  {
+   "step": "9",
+   "name": "the fork dialog of B shows B's current notes",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk8-src-12292118\nType: agent\nEDITOR NOTES\nFK8 editor notes MODIFIED IN B 12292118\nCancel\nFork"
+  },
+  {
+   "step": "9",
+   "name": "PROJECT field before choosing",
+   "ok": true,
+   "info": true,
+   "observed": "(blank)"
+  },
+  {
+   "step": "9",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<SOURCE_PROJECT>"
+   ]
+  },
+  {
+   "step": "9",
+   "name": "the project the agent lives in is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <SOURCE_PROJECT>; own: <TARGET_PROJECT>"
+  },
+  {
+   "step": "9",
+   "name": "second fork notice",
+   "ok": true,
+   "info": true,
+   "observed": "A copy was created in the chosen project."
+  },
+  {
+   "step": "9",
+   "name": "a second fork C exists in the source project",
+   "ok": true,
+   "observed": "rows: 1"
+  },
+  {
+   "step": "9",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "33",
+    "to": "21"
+   }
+  },
+  {
+   "step": "9",
+   "name": "C carries B's edited notes",
+   "ok": true,
+   "observed": "FK8 editor notes MODIFIED IN B 12292118"
+  },
+  {
+   "step": "9",
+   "name": "A still has the original notes",
+   "ok": true,
+   "observed": "FK8 editor notes original 12292118"
+  },
+  {
+   "step": "10",
+   "name": "delete agent qa5-fk8-src-12292118 #152 in <TARGET_PROJECT>",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "10",
+   "name": "delete agent qa5-fk8-src-12292118 #147 in <RUN_PID>",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "10",
+   "name": "delete agent qa5-fk8-src-12292118 #146 in <RUN_PID>",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "10",
+   "name": "nothing of this run is left in the source and target projects",
+   "ok": true,
+   "observed": "3 deleted, 0 left"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D0": "reproduced",
+  "D2": "reproduced",
+  "D5": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fk8-src-12292118": {
+   "kind": "agent"
+  },
+  "forkB": {
+   "kind": "agent"
+  },
+  "forkC": {
+   "kind": "agent"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN"
+}

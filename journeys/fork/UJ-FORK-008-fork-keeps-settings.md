@@ -11,12 +11,12 @@ old_app: "dev.elitea.ai"
 ng_app: "demo.elitea.ai"
 tms_cases: "ELITEA-4846, 5721, 3767"
 written: "2026-12-28 maryna-apanasik"
-report: "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-008.md"
+report: "reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-008.md"
 ---
 
 # UJ-FORK-008 — What travels with a fork: model fallback, starters above the limit, Auto-discovery, editor notes, avatar
 
-Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12281049`, 2026-12-28, FORCE=1 run after the retry cap; D1, D2, D3 reproduce). The last NG column is from that run and my hand checks.
+Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12292118`, 2026-12-29, cross-project, FORCE=1; D0 [#4950](https://github.com/EliteaAI/elitea_issues/issues/4950), D1 [#4955](https://github.com/EliteaAI/elitea_issues/issues/4955), D2 [#4951](https://github.com/EliteaAI/elitea_issues/issues/4951), D3 [#4956](https://github.com/EliteaAI/elitea_issues/issues/4956), D5 new reproduce). The last NG column is from the 2026-12-28 run and hand checks; the 2026-12-29 run is in the [report](../../reports/fork/2026-12-29-maryna-apanasik-UJ-FORK-008.md).
 
 | | |
 |---|---|
@@ -26,8 +26,10 @@ Priority **2** · old app **WORKS** · NG run: **KNOWN** (run `12281049`, 2026-1
 | Parity manifest | `API-002 forkAgent`, `API-104 forkedFromApplicationDetails`, `ACT-042`, `ACT-044` are **todo** |
 | Spec | [`UJ-FORK-008-fork-keeps-settings.js`](../../specs/fork/journeys/UJ-FORK-008-fork-keeps-settings.js) · `RUN_PID=<RUN_PID> ./run.sh UJ-FORK-008` from `specs/fork/` |
 
-Fork target: a second project you can edit, given as `SPEC_VARS="TARGET:'<project name>',TARGET_PID:'<id>'"`; without it the fork goes
-into the project the NG dialog preselects (the run's own project). The demo account of this round had one project only.
+Fork target: a second project you can write to, by NAME: `RUN_VARS="TARGET:'<project name>'"` (picked by name in the Fork dialog); without it the fork goes
+into the project the NG dialog preselects (the run's own project). Step 9 forks B back into the source project, because the dialog does not offer
+B's own project. The spec ends with a cleanup step (step 10, exact run name only). Run 2026-12-29: step 8 answered `MODEL_REQUEST_REJECTED` on the
+fork (D5: the stored missing model name is kept), step 5 still reads the stored name by API as info.
 
 | Step | Action (UI) | Old app — observed (dev.elitea.ai, 2026-12-28) | New app — expected | NG, observed |
 |---|---|---|---|---|
