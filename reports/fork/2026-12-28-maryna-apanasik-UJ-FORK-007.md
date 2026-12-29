@@ -48,7 +48,8 @@ Parity manifest items API-002 forkAgent, PERM-029, ACT-042, ACT-044 are still `t
 - Video frames of the dialog also show the sidebar and user name: redact (`redact_frames.py`) before the Release upload; none are in this PR.
 
 ## Test data
-Demo project `<RUN_PID>`: 5 `qa5-fk007-*` agents and 100 `qa5-fk007-full-*` skills of this run (and of the earlier failed runs) deleted by id. Dev: one agent in the private project and, in "Bugs & Features", 3 forks and 50 forked skills, deleted by id. Nothing left.
+
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 ## Skill feedback
 

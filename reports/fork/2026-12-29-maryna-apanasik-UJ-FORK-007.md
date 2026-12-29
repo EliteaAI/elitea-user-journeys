@@ -51,7 +51,8 @@ Forking an agent creates NEW skill records for the copy in the target project: a
 - Over-limit message ([#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed)), rapid parallel forks, Viewer permission, toolkits and pipelines (UJ-FORK-004), fork of a published listing.
 
 ## Test data
-Source and target projects: 5 `qa5-fk007-*` agents and 100 skill records of this run deleted by id after printing their names; earlier failed attempts' fixtures were deleted the same way. Nothing left.
+
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 ## Skill feedback
 
