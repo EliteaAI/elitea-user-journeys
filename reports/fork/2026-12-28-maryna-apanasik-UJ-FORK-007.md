@@ -6,7 +6,7 @@ Filed: 2026-12-29: D3 [#4954](https://github.com/elitea-ng/elitea-platform/issue
 
 ## Summary
 
-- **Status:** Partial
+- **Status:** Partial (this same-project run; the cross-project rerun is summarised in the [2026-12-29 report](2026-12-29-maryna-apanasik-UJ-FORK-007.md))
 - **Completion:** 6 of 7 steps executed (86 %) · 1 of 7 not run (14 %: step 6, over-limit fork, needs an admin to lower the skill limit) · 3 of 7 steps passed with no defect (43 %), steps 1, 3, 5 hit defects · checks 24 of 27 passed (run `12281049`, `FORCE=1` after three spec-side failures)
 - **Defects found:**
   - [Major] D3: the Fork dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …` with ticks). The copy keeps all 50 skills, so no data is lost. Step 5. Evidence: run `12281049` step 5; `ForkEntityDialog.tsx`. Filed as [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open).

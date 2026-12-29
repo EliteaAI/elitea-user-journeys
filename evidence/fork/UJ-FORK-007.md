@@ -6,7 +6,7 @@ Journey: [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) · sp
 
 Video and screenshots are not part of this PR (Release `evidence-fork` is uploaded separately).
 
-Known defects: **D1** reproduced ([#4950](https://github.com/EliteaAI/elitea_issues/issues/4950)) · **D2** reproduced ([#4951](https://github.com/EliteaAI/elitea_issues/issues/4951)) · **D3** reproduced ([#4954](https://github.com/EliteaAI/elitea_issues/issues/4954))
+Known defects: **D1** reproduced ([#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open)) · **D2** reproduced ([#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open)) · **D3** reproduced ([#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open))
 
 ## Step 0 ✔ Seed the agent and the 50-skill agent (API)
 

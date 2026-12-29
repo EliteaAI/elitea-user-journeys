@@ -2,6 +2,20 @@
 
 Journey: [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) · env: demo.elitea.ai, the QA's source project forking into a second project the same account can write to (fork target picked by NAME in the Fork dialog) · earlier same-project round: [2026-12-28 report](2026-12-28-maryna-apanasik-UJ-FORK-007.md) (the old-app walk and TMS table are there; unchanged) · build: not exposed in the UI.
 
+Filed: 2026-12-29: D1 [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open) · D2 [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open) · D3 [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open)
+
+## Summary
+
+- **Status:** Partial
+- **Completion:** 7 of 8 steps executed (88 %: 0–5 and 7 clean up) · 1 of 8 not run (12 %: step 6, over-limit fork, needs an admin to lower the skill limit) · 4 of 8 steps passed with no defect (50 %: 0, 2, 4, 7), steps 1, 3, 5 hit known defects (run `12292053`, source project into a second project)
+- **Defects found:**
+  - [Major] D3: the Fork dialog has no Skills section: no count, no limit line, no per-skill choice (dev: `50 of 50 skills selected …` with ticks). The copy in the target keeps all 50 skills. Step 5. Evidence: run `12292053` step 5. [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open).
+  - [Minor] D1: the PROJECT field stays blank until a project is picked, also with a real target in the list; Fork is enabled. Step 1. Evidence: run `12292053` step 1. [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open).
+  - [Minor] D2: after Fork there is no "Fork Complete" dialog and no jump to the copy, only a one-line notice. Step 3. Evidence: run `12292053` step 3. [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open).
+- **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
+- **Confidence:** High. The cross-project run settles what the 2026-12-28 same-project run left open: Cancel and X leave nothing in the target (checked over the API), the copy lands in the target and the source is unchanged, a second fork gives a second independent copy, and D1–D3 reproduce with a real second project. Only step 6 is unseen.
+- **Reason for Partial:** every safeguard that was checked works, so it is not a Fail. It is not a Pass because the dialog misses the Skills section (D3), the project prompt (D1) and the completion step (D2), and the over-limit case (step 6) was not run.
+
 ## Verdict
 
 | # | Journey | Verdict | Run | Notes |
@@ -23,9 +37,9 @@ Forking an agent creates NEW skill records for the copy in the target project: a
 
 | # | Severity | Issue | Reproduced here |
 |---|---|---|---|
-| D1 | Low | [#4950](https://github.com/EliteaAI/elitea_issues/issues/4950): the PROJECT field of the Fork dialog is blank, Fork is enabled | step 1 |
-| D2 | Low | [#4951](https://github.com/EliteaAI/elitea_issues/issues/4951): no "Fork Complete" dialog, no jump to the copy | step 3 |
-| D3 | Medium | [#4954](https://github.com/EliteaAI/elitea_issues/issues/4954): no Skills section ("n of 50 skills selected") in the dialog | step 5 |
+| D1 | Low | [#4950](https://github.com/elitea-ng/elitea-platform/issues/4950) (open): the PROJECT field of the Fork dialog is blank, Fork is enabled | step 1 |
+| D2 | Low | [#4951](https://github.com/elitea-ng/elitea-platform/issues/4951) (open): no "Fork Complete" dialog, no jump to the copy | step 3 |
+| D3 | Medium | [#4954](https://github.com/elitea-ng/elitea-platform/issues/4954) (open): no Skills section ("n of 50 skills selected") in the dialog | step 5 |
 
 ## Spec changes in this rerun (the earlier haiku verdict run 12292033 failed on spec errors, not product)
 - The target is now read from `RUN_VARS="TARGET:'<project name>'"` and picked by name in the Fork dialog (no id in the spec; without TARGET the old same-project behaviour is kept).
@@ -34,7 +48,7 @@ Forking an agent creates NEW skill records for the copy in the target project: a
 - Cleanup removes the copies and the forked skill records in the target as well as the sources (exact run names; the skills list pages by 20 and reports `total`, so counts use `total`).
 
 ## Not covered / not run
-- Over-limit message (#7233), rapid parallel forks, Viewer permission, toolkits and pipelines (UJ-FORK-004), fork of a published listing.
+- Over-limit message ([#7233](https://github.com/EliteaAI/elitea_issues/issues/7233) (closed)), rapid parallel forks, Viewer permission, toolkits and pipelines (UJ-FORK-004), fork of a published listing.
 
 ## Test data
 Source and target projects: 5 `qa5-fk007-*` agents and 100 skill records of this run deleted by id after printing their names; earlier failed attempts' fixtures were deleted the same way. Nothing left.
