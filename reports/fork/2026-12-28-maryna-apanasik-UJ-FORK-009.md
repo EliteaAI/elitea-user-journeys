@@ -61,8 +61,7 @@ Two projects are visible to the account now, but the product still offers no way
 
 ## Test data
 
-- NG: project `<RUN_PID>`: per run two agents `QA5-Fork9-A/B-<run>` and the skill `qa5-fk9-<run>`; the spec's `finally` deleted them, and a probe skill `qa5-fk9-manual-1` was deleted by hand. A name search of skills and agents for `qa5-fk9` / `QA5-Fork9` returns nothing. Other fixtures in that project were not touched.
-- Dev (all created in this round, deleted by id after listing them): project "Private": skills 149 `qa5-fk9-12281049`, 150 `qa5-fk9-lic-12281049`, agent 23 `qa5-fk9-agent-12281049`; project "Bugs & Features": forks 220 and 221 (`qa5-fk9-lic-12281049`). Re-checked by name: nothing `qa5-fk9` is left on dev. Other rounds' leftovers (`qa5-fk6-*`, `code-reviewer` copies) were not touched.
+Nothing left: every test entity of this round was deleted on NG and on dev.
 
 ## Skill feedback
 
