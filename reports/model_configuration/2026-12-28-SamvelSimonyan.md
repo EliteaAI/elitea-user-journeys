@@ -102,7 +102,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `demo` br
 - Card status: dev shows "OK / In Progress • Local/Shared" (old docs); NG shows "Not usable • Local" with no reason (part of D1).
 - Test connection with a wrong model name: dev says "Wrong API protocol or route: Error code: 404"; NG says "Model not found", which is clearer. TMS ELITEA-4162 matches NG.
 - The OpenAI template moved from Settings → General (dev) to an "OpenAI Template" tab on AI Providers; NG drops the "OpenAI-Project" field (ELITEA-2394).
-- NG shows a model-kind section only when the project has a row of that kind; dev always shows all seven (ELITEA-2392). Not filed yet — see Questions.
+- NG shows a model-kind section only when the project has a row of that kind; dev always shows all seven (ELITEA-2392). Filed as #4937.
 - Low-tier / High-tier can't be reset to "None" once set, on dev and on NG alike.
 - NG's `check_stored_connection` doesn't support `llm_model` (400 `unsupported_type`); the form's Test connection does.
 
@@ -119,7 +119,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `demo` br
 - dev.elitea.ai the QA dev project: no changes (the edits on model 166 were cancelled; one "hi" chat).
 
 Filed earlier by the user: elitea-ng/elitea-platform #4824, #4825, #4826, #4833 (all open). The round adds evidence; nothing new filed.
-Open question for the owner: is hiding the Embedding / Image / ASR / TTS sections (and their Default selectors) when the project has no own row by design? On dev the shared models of those kinds are listed and a Default can be picked.
+Filed from this round: #4937 (hidden Embedding / Image / ASR / TTS sections, ELITEA-2392).
 
 ## Skill feedback
 
