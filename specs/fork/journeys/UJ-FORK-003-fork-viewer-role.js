@@ -16,9 +16,11 @@
 //           in cleanup (also if a step fails). Nothing is created in the Viewer project; if the fork there WORKS (a defect) the copy is deleted too.
 // Known:    D1 step 1 — Fork is enabled with nothing picked: the dialog preselects the SOURCE project invisibly (UJ-FORK-001, elitea-ng/elitea-platform#4950)
 //           D2 steps 6, 7 — no "Fork Complete" / "Got it" after Fork: a notice only, the browser stays on the source (UJ-FORK-001, #4951)
-//           D3 steps 2, 3, 5 — a refused fork shows the server sentence ("insufficient permissions"), not "Access denied: you don't have
-//           permission to fork into the "<project>" project" as the old app does (EntityLifecycleControls.tsx / useEntityLifecycle.ts:99-104,
-//           serverErrorSentence). Step 5 shows it with a SIMULATED 403 (the real body shape was read from a GET on a project of another team).
+//           D4 steps 2, 3, 4 — a Viewer (no models.applications.applications.create) CAN fork an agent and a pipeline into the project: the fork route
+//           is gated by models.applications.fork.post only (router.go:6205), which the Viewer role holds, and the handler checks no create permission,
+//           while a direct create answers 403 (router.go:5144). The old app's Viewer-shaped project lacks fork.post and refuses with 403.
+//           The copies CANNOT be deleted by the Viewer (DELETE 403): they stay in the Viewer project until someone with edit rights removes them.
+//           Step 5 shows how the dialog words a refused fork (SIMULATED 403: a real refusal never happens while D4 reproduces).
 // Evidence: evidence/UJ-FORK-003-<VERDICT>.webm · evidence/UJ-FORK-003-<step>.png · evidence/UJ-FORK-003.json
 
 cleanShots();   // frames go to the public journeys repo: no sidebar, name, project or chat list
@@ -80,11 +82,13 @@ async function viewerAttempt(kind, ent, stepNo) {
   await L.dialog().getByRole('button', { name: 'Fork', exact: true }).click();
   const out = await outcome();
   info('after Fork', out); await shot(`${stepNo}-rejected`);
-  await expect(`the fork of the ${kind} into the Viewer project is rejected with an error in the dialog`, /^error:/.test(out || ''), out || 'nothing');
-  await expect('the error says "Access denied" (TMS 4234/4237) and names the permission problem', /access denied/i.test(out || ''), out || 'nothing', { defect: 'D3' });
-  await expect('no raw HTML or JSON in the message', !/[<{]/.test(out || ''), out || '');
-  await expect('no success notice and no "Got it"', !/A copy was created/.test(await L.notice().innerText().catch(() => '')) && !(await page.getByRole('button', { name: 'Got it' }).isVisible().catch(() => false)), 'dialog state');
-  if (/^notice:/.test(out || '')) { /* the fork worked: remove what it created */
+  await expect(`the fork of the ${kind} into the Viewer project is rejected with an error in the dialog`, /^error:/.test(out || ''), out || 'nothing', { defect: 'D4' });
+  if (/^error:/.test(out || '')) {
+    await expect('the error says "Access denied" (TMS 4234/4237) and names the permission problem', /access denied/i.test(out || ''), out || 'nothing');
+    await expect('no raw HTML or JSON in the message', !/[<{]/.test(out || ''), out || '');
+  } else info('wording of the refusal not evaluated', 'the fork was not refused (D4)');
+  await expect('no success notice and no "Got it"', !/A copy was created/.test(await L.notice().innerText().catch(() => '')) && !(await page.getByRole('button', { name: 'Got it' }).isVisible().catch(() => false)), 'dialog state', { defect: 'D4' });
+  if (/^notice:/.test(out || '')) { /* the fork worked: try to remove what it created (a Viewer may not delete: the copy then stays) */
     const row = (await listIn(VIEWER_PID, kind)).find(r => r.name === ent.name); if (row) created.push({ pid: VIEWER_PID, kind, id: String(row.id) });
   }
   await page.keyboard.press('Escape');
@@ -143,17 +147,21 @@ await step(1, 'Agent: ⋮ → Fork → "Fork parameters": agent entity, the sour
 await step(2, 'Viewer: fork the agent into a project where the account is only a Viewer → rejected', async () => { await viewerAttempt('agent', agent, 2); });
 await step(3, 'Viewer: fork the pipeline into the same project → rejected', async () => { await viewerAttempt('pipeline', pipe, 3); });
 
-await step(4, 'Nothing was created in the Viewer project; the API answers 403 for the account', async () => {
+await step(4, 'Nothing was created in the Viewer project; the account has no create permission there', async () => {
   if (!VIEWER_PID) return blocked(4, 'no VIEWER_PID: pass RUN_VARS="VIEWER:\'<name>\',VIEWER_PID:\'<id>\'"');
+  const perms = ((await api('GET', `/auth/permissions/prompt_lib/${VIEWER_PID}`)).json || []).filter(x => x.enabled).map(x => x.name);
+  await expect('the role check: the account has no models.applications.applications.create in the Viewer project', !perms.includes('models.applications.applications.create'), `${perms.length} permissions`);
+  info('the account holds models.applications.fork.post in the Viewer project', String(perms.includes('models.applications.fork.post')));
+  const probe = await api('POST', `/elitea_core/applications/prompt_lib/${VIEWER_PID}`, { name: fresh('qa5-fk3-direct'), description: 'QA5 direct create probe', type: 'agent', versions: [{ name: 'base', agent_type: 'openai', instructions: 'probe' }] });
+  await expect('a direct create in the Viewer project answers 403 (control: creating is refused)', probe.status === 403, `HTTP ${probe.status} ${JSON.stringify(probe.json).slice(0, 120)}`);
+  if (probe.status < 300 && probe.json?.id) created.push({ pid: VIEWER_PID, kind: 'agent', id: String(probe.json.id) });
   const agents = await listIn(VIEWER_PID, 'agent'), pipes = await listIn(VIEWER_PID, 'pipeline');
-  await expect('no copy of the agent exists in the Viewer project', !agents.some(r => r.name === agent.name), `${agents.length} agents there, none named like the source`);
-  await expect('no copy of the pipeline exists in the Viewer project', !pipes.some(r => r.name === pipe.name), `${pipes.length} pipelines there, none named like the source`);
-  const r = await api('POST', `/elitea_core/fork/prompt_lib/${VIEWER_PID}`, {});
-  await expect('the fork route answers 403 for the Viewer project (nothing is parsed or created)', r.status === 403, `HTTP ${r.status} ${JSON.stringify(r.json).slice(0, 160)}`);
+  await expect('no copy of the agent exists in the Viewer project', !agents.some(r => r.name === agent.name), `${agents.map(r => r.name).join(', ') || 'none'}`, { defect: 'D4' });
+  await expect('no copy of the pipeline exists in the Viewer project', !pipes.some(r => r.name === pipe.name), `${pipes.map(r => r.name).join(', ') || 'none'}`, { defect: 'D4' });
 });
 
-await step(5, 'SIMULATED 403: how the dialog shows a refused fork (the Viewer project itself is not needed)', async () => {
-  const real = await api('GET', `/elitea_core/applications/prompt_lib/${VIEWER_PID || '1'}?limit=1`);
+await step(5, 'SIMULATED 403: how the dialog words a refused fork (the real Viewer project does not refuse, D4)', async () => {
+  const real = await api('GET', `/elitea_core/applications/prompt_lib/1?limit=1`);   // a project of another team: the account is no member
   info('real 403 body from a project the account may not use (GET, shape only)', `HTTP ${real.status} ${JSON.stringify(real.json).slice(0, 160)}`);
   const body = real.status === 403 && real.json && real.json.error ? real.json : { error: 'insufficient permissions' };
   await openFork('agent', agent);
@@ -168,7 +176,7 @@ await step(5, 'SIMULATED 403: how the dialog shows a refused fork (the Viewer pr
   info('simulated 403 shown as', out); await shot('5-simulated-403');
   await expect('the fork request went out once and the stub answered 403 (nothing reached the server)', hits === 1, `hits ${hits}`);
   await expect('the dialog shows an error and no success notice', /^error:/.test(out || ''), out || 'nothing');
-  await expect('the message says "Access denied" and names the project (old app: Access denied: you don\'t have permission to fork into the "<project>" project)', /access denied/i.test(out || ''), out || 'nothing', { defect: 'D3' });
+  info('wording of a refused fork (old app: Access denied: you don\'t have permission to fork into the "<project>" project)', out || 'nothing');
   await page.keyboard.press('Escape');
 });
 

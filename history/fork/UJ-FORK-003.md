@@ -6,4 +6,4 @@ Journey: [UJ-FORK-003](../../journeys/fork/UJ-FORK-003-fork-viewer-role.md) · l
 
 | Published (UTC) | Kind | QA | Env | Build | Run | NG run verdict | Journey verdict | Defects | Report |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 09:53 UTC | round | maryna-apanasik | demo.elitea.ai | not exposed in the UI (code read at the local elitea-platform checkout, 2026-12-30) | `12301339` | KNOWN | PARTIAL (D1, D2, D3 candidate; Viewer steps BLOCKED) | D1, D2, D3 | [report](../../reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-003.md) |
+| 2026-12-30 10:37 UTC | round | maryna-apanasik | demo.elitea.ai | not exposed in the UI (code read at the local elitea-platform checkout, 2026-12-30) | `12301429` | KNOWN | FAIL (D4; D1, D2 known) | D1, D2, D4 | [report](../../reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-003.md) |
