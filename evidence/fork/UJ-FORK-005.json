@@ -151,7 +151,7 @@
    "info": true,
    "observed": [
     "Select project",
-    "Fork test",
+    "<VIEWER_PROJECT>",
     "<TARGET_PROJECT>"
    ]
   },
