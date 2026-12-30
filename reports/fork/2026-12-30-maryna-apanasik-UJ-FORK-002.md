@@ -9,16 +9,16 @@ own? Journey and sources: `JOURNEYS.md`, `FEATURE.md`, `SOURCES.md`. Fixtures we
 observed in the UI** and comes from a recorded run of the journey's repro spec (video, a screenshot per step, a JSON result in `evidence/`).
 
 QA: maryna-apanasik · started 2026-12-30 · Build: not exposed in the UI (code read at elitea-platform@3c27b2aa6, main 2026-12-29)
-Filed: not yet (D1 and D3 are drafts in `bugs/`; D2 is user call #1)
+Filed: D1 #4972, D2 #4974, D3 #4973 (elitea-ng/elitea-platform)
 
 ## Summary
 
 - **Status:** Partial
 - **Completion:** 10 of 10 steps executed (100 %) · 0 of 10 blocked or not run (0 %) · 6 of 10 steps passed with no defect (60 %), steps 3, 4, 5, 6 hit known defects · checks 32 of 36 passed (run `12301434`). On the old app 3 of 10 steps could not be walked (publishing by the publisher and of the fork needs the user's browser sign-in)
 - **Defects found:**
-  - [Major] D1: the table "Forked from" link of a fork opens `/app/agents/all/<source id>` in the current project, so a source in the Catalog or in another project gives "Agent not found". Step 4. Evidence: `evidence/j2-4-link-result.png`, `evidence/ctrl-forked-from-team-agent-2-link-result.png`, old `old/j2-15-table-view.png` (icon only, not clickable).
-  - [Major] D2: no "Compare to public version", no Your version / Public version pickers; NG offers "Upstream update available" + "Review update" (three-way Base / Theirs / Ours) instead. Steps 5-6. Evidence: `evidence/j2-5.png`, `evidence/j2-6-review.png`, old `old/j2-11-compare-dialog.png`, `old/j2-16-diff-local-edit.png`. A design deviation, left to the user (user call #1), not filed.
-  - [Minor] D3: a fork made from Agent Hub arrives without the tags of the published version, so publishing the fork fails validation until a tag is added. Step 3 (and 8). Evidence: `evidence/j2-3-fork.png`, `evidence/j2-8.png`.
+  - [Major] D1 (elitea-ng/elitea-platform#4972): the table "Forked from" link of a fork opens `/app/agents/all/<source id>` in the current project, so a source in the Catalog or in another project gives "Agent not found". Step 4. Evidence: `evidence/j2-4-link-result.png`, `evidence/ctrl-forked-from-team-agent-2-link-result.png`, old `old/j2-15-table-view.png` (icon only, not clickable).
+  - [Minor] D2 (elitea-ng/elitea-platform#4974, P3, feature-or-bug question open for the owners): no "Compare to public version", no Your version / Public version pickers; NG offers "Upstream update available" + "Review update" (three-way Base / Theirs / Ours) instead. Steps 5-6. Evidence: `evidence/j2-5.png`, `evidence/j2-6-review.png`, old `old/j2-11-compare-dialog.png`, `old/j2-16-diff-local-edit.png`. Filed as #4974 below Major because it may be a design change; the owners decide.
+  - [Minor] D3 (elitea-ng/elitea-platform#4973): a fork made from Agent Hub arrives without the tags of the published version, so publishing the fork fails validation until a tag is added. Step 3 (and 8). Evidence: `evidence/j2-3-fork.png`, `evidence/j2-8.png`.
   - Info (no defect): I1 the publisher's later changes are visible next to my local edit (three-way); I2 Install next to Fork, version history with Deprecate / Yank in the listing; I3 the fork lands in the current project, the Hire wizard has no project choice (user call #2).
 - **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below.
 - **Confidence:** Medium. D1 reproduced in 5 of 5 observations (3 journey runs, 2 control runs), D2 and D3 in every run that reached them (D3 also by hand), causes for D1 found in the code (`applicationRows.ts`). Medium and not High because the dev side of steps 6 and 8 could not be walked (a real newer public version and the publication of the fork), so those comparisons rest on the TMS text and on the NG behaviour.
@@ -51,9 +51,9 @@ Old app (dev.elitea.ai) walked first, 2026-12-30: `old/j2-*.png`; summary in `JO
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| D1 | **Medium** | **The table "Forked from" link of a fork opens "Agent not found" when the source is in the Catalog or in another project.** The link opens `/app/agents/all/<parent_entity_id>` in the current project (`applicationRows.ts`). Old app: a tooltip icon that names the source, not clickable. TMS 0670 expects a link to the correct source. Repro 5/5 (3 journey runs, 2 control runs). Workaround: find the source by name. | `./run.sh 2` step 4; `ctrl-forked-from-team-agent`; `evidence/j2-4-link-result.png` |
-| D2 | **Medium** | **No "Compare to public version", no version pickers.** NG offers "Upstream update available: <version>" and a three-way "Review the upstream update" (Base / Theirs / Ours, Keep theirs / Keep ours / Edit, "Propose the merge") on forks of published agents. The function (publisher's change next to my edit, nothing saved on close) is there; the menu item, the pickers, the "only on forks of public" rule as TMS 5142-5151 write it are not. Closed #1630 built the three-way update. A design deviation: user call #1. | `./run.sh 2` steps 5, 6; `evidence/j2-6-review.png` |
-| D3 | **Low** | **A fork made from Agent Hub arrives without the tags of the published version** (category travels). Publishing the fork then fails validation ("no tags defined") until a tag is added. Old app copies the tags. Repro in 2 runs and by hand. | `./run.sh 2` steps 3, 8; `evidence/j2-3-fork.png` |
+| D1 (#4972) | **Medium** | **The table "Forked from" link of a fork opens "Agent not found" when the source is in the Catalog or in another project.** The link opens `/app/agents/all/<parent_entity_id>` in the current project (`applicationRows.ts`). Old app: a tooltip icon that names the source, not clickable. TMS 0670 expects a link to the correct source. Repro 5/5 (3 journey runs, 2 control runs). Workaround: find the source by name. | `./run.sh 2` step 4; `ctrl-forked-from-team-agent`; `evidence/j2-4-link-result.png` |
+| D2 (#4974) | **Low** | **No "Compare to public version", no version pickers.** NG offers "Upstream update available: <version>" and a three-way "Review the upstream update" (Base / Theirs / Ours, Keep theirs / Keep ours / Edit, "Propose the merge") on forks of published agents. The function (publisher's change next to my edit, nothing saved on close) is there; the menu item, the pickers, the "only on forks of public" rule as TMS 5142-5151 write it are not. Closed #1630 built the three-way update. A design deviation: user call #1. | `./run.sh 2` steps 5, 6; `evidence/j2-6-review.png` |
+| D3 (#4973) | **Low** | **A fork made from Agent Hub arrives without the tags of the published version** (category travels). Publishing the fork then fails validation ("no tags defined") until a tag is added. Old app copies the tags. Repro in 2 runs and by hand. | `./run.sh 2` steps 3, 8; `evidence/j2-3-fork.png` |
 | I1 | Info | The fork's single version keeps the name `base`, as in the old app. | `evidence/j2.json` (info row step 3) |
 | I2 | Info | NG forks into the current project: the Hire wizard has no project choice and no "Fork Complete" / "Got it" (user call #2). | `evidence/j2-2-review.png`; old `old/j2-7-fork-dialog.png` |
 | I3 | Info | The Agent Hub listing offers Install (read-only, pinned) next to Fork, a version history with Deprecate and Yank, and the status column names the origin ("Draft · Forked from <name> pub-v1"). | `evidence/j2-1-listing.png`, `evidence/j2-4-table.png` |
@@ -86,7 +86,7 @@ Each journey replays with `./run.sh N` from this folder (log in to the `PW_SESSI
 
 Nothing left: every `qa5-fk2-*` agent of this round was unpublished and deleted on NG (both projects) and on dev.
 
-Filed: not yet. Drafts: `bugs/D1.md`, `bugs/D3.md`; `bugs/user-call.md` (3 rows); `work/J2/existing-issues.md`. Tracker for elitea-ng defects: *ask the user*.
+Filed: D1 elitea-ng/elitea-platform#4972 (bug, P1), D3 #4973 (bug, P3), D2 #4974 (bug, P3, with the feature-or-bug question as first comment).
 
 ## Not covered by this journey (seen or known)
 
