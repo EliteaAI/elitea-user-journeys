@@ -19,4 +19,6 @@ Known defects: **D1** reproduced (step 2) · **D2** reproduced (step 2) · **D3*
 | 8 Catalog: Hire → Fork asks which toolkits to bind (observation) | pass (Hire -> Fork -> Bindings asks to bind the tavily and MCP toolkits) |
 | 9 Clean up the fixtures (API) | pass (fixtures removed) |
 
+Reason for Partial: the dev Catalog steps (TMS 4065 steps 6-8, dev side of 5008 steps 1-4 and 8) are NOT RUN because the dev sign-in is not available and the dev publish wizard fails (`User token not found`).
+
 Videos and screenshots are not in git (Release `evidence-fork` is uploaded by the publish script, not in this PR).

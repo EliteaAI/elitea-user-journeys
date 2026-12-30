@@ -3,14 +3,14 @@
 # fork: UJ-FORK-005 on demo.elitea.ai (2026-12-30)
 
 Scope: one journey, UJ-FORK-005. An agent whose toolkits hold credentials (a tavily toolkit with a credential, an MCP toolkit with a token header) is published and forked into another project. Does a secret travel anywhere? Does the user see a warning, re-enter the credential, and the copy works? Do the toolkit menu actions work without exposing the credential?
-Dev (https://dev.elitea.ai, the QA's own project, fork target "Bugs & Features") is the source of truth; NG = https://demo.elitea.ai, source = the QA's private project, target = "<TARGET_PROJECT>" (picked by name in the Fork dialog).
+Dev (https://dev.elitea.ai, the QA's own project, fork target "<TARGET_PROJECT>") is the source of truth; NG = https://demo.elitea.ai, source = the QA's private project, target = "<TARGET_PROJECT>" (picked by name in the Fork dialog).
 QA: maryna-apanasik · started 2026-12-30 · Build: demo.elitea.ai as of 2026-12-30 (no version in the UI; code read at elitea-platform@3c27b2aa6)
 Filed: D1 [#4976](https://github.com/elitea-ng/elitea-platform/issues/4976) (open) · D2 [#4977](https://github.com/elitea-ng/elitea-platform/issues/4977) (open) · D3 [#4978](https://github.com/elitea-ng/elitea-platform/issues/4978) (open). Only dummy secrets (`fk5-dummy-<run>`) were used.
 
 ## Summary
 
 - **Status:** Partial
-- **Completion:** 10 of 10 steps executed on NG (100 %) · 8 of 10 steps passed with no defect (80 %), steps 2 and 7 hit the known defects D1-D3 · checks 35 of 38 passed (run `12301639`) · the dev Catalog part (publish, fork of the Catalog agent, dev side of TMS 5008 steps 1-4 and 8, TMS 4065 steps 6-8) is NOT RUN: it needs a live dev sign-in
+- **Completion:** 10 of 10 steps executed on NG (100 %) · 8 of 10 steps passed with no defect (80 %), steps 2 and 7 hit the known defects D1-D3 · checks 35 of 38 passed (run `12301639`) · the dev Catalog part (publish, fork of the Catalog agent, dev side of TMS 5008 steps 1-4 and 8, TMS 4065 steps 6-8) is NOT RUN: the dev sign-in is not available and the dev publish wizard fails (`User token not found`)
 - **Defects found:**
   - [Minor] D1: the Fork dialog lists only the main entity; the agent's toolkits are not shown (dev lists "Tools: mcp, tavily" under Main entity and Nested entities). Step 2. Evidence: `evidence/j5-2.png`, `evidence/j5-2-dialog.png`, old `old/j5-4-fork-dialog.png`. Filed as [#4976](https://github.com/elitea-ng/elitea-platform/issues/4976) (open).
   - [Minor] D2: the Fork dialog has no note that credentials must be provided manually (dev: "For any toolkits requiring authentication, you will need to manually provide the necessary credentials ..."). The user only learns it on the copy ("Credential setup required"). Step 2. Evidence: `evidence/j5-2.png`, old `old/j5-4-fork-dialog.png`. Filed as [#4977](https://github.com/elitea-ng/elitea-platform/issues/4977) (open).
@@ -20,7 +20,7 @@ Filed: D1 [#4976](https://github.com/elitea-ng/elitea-platform/issues/4976) (ope
   - Info (no defect): I1 the copy keeps the credential reference (the credential's title) in the tavily toolkit where dev empties it; I2 NG's plain export carries both toolkits with `{{secret.<hash>}}` placeholders (vault names, not values); I3 the Catalog Hire -> Fork wizard asks the user to bind toolkits (it does not carry them, TMS 4065 expects that it does); I4 an agent with an unreachable remote MCP toolkit refuses to run ("A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE"); dev not compared.
 - **Severity scale:** Critical / Major / Minor here = High / Medium / Low in the defects table below. A leaked secret would be at least Major: none leaked.
 - **Confidence:** High for "no secret travels" (0 hits in 10 scans over the API and the UI), for the carried toolkits and for "the copy works after the credential is re-entered": with the unreachable MCP toolkit detached the copy answers with the run marker. Medium for the dev comparison of the Catalog flow (not walked on dev).
-- **Reason for Partial:** the story works end to end and no secret leaked, but the user is told about the credentials only after the fork (D1, D2), the toolkit menu is thinner than dev (D3), and the dev Catalog part is NOT RUN, so the Catalog fork cannot be compared with dev.
+- **Reason for Partial:** the dev Catalog steps (TMS 4065 steps 6-8, the dev side of 5008 steps 1-4 and 8) are NOT RUN because the dev sign-in is not available and the dev publish wizard fails (`User token not found`); the NG part is as in run 12301639 (the story works end to end, no secret leaked, but the user is told about the credentials only after the fork (D1, D2) and the toolkit menu is thinner than dev (D3)).
 
 ## Verdicts
 
@@ -40,7 +40,7 @@ Steps (NG, source private project -> target "<TARGET_PROJECT>", run 12301639):
 - 8 PASS (observation): Catalog listing -> Hire -> Fork -> Bindings step asks to bind tavily and mcp toolkits of the target; no secret in the wizard
 - 9 clean up PASS (unpublished; fork, source agent, 4 toolkits, 2 credentials deleted)
 
-## Old app (dev), observed 2026-12-30, project of the QA, target "Bugs & Features"
+## Old app (dev), observed 2026-12-30, project of the QA, target "<TARGET_PROJECT>"
 - Agent with a tavily toolkit (credential) and an MCP toolkit (Authorization + ordinary header) attached. The tavily card says "Invalid Tavily API key" (dummy key), the MCP card "disconnected - Log in".
 - Version menu -> Fork -> "Fork parameters": Project (Select project), Main entity with Tools (mcp, tavily), Nested entities with the same Tools, the text "For any toolkits requiring authentication, you will need to manually provide the necessary credentials", Fork disabled until a project is picked.
 - "Fork Complete": Forked 1 agents, 2 toolkits; "2 toolkit(s) need(s) additional configuration"; Got it opens the copy in the target project.
