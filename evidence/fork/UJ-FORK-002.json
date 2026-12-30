@@ -1,0 +1,544 @@
+{
+ "spec": "specs/fork/journeys/UJ-FORK-002-fork-published-agent.js",
+ "run": "12301434",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed the publisher agent (published as pub-v1) and a local agent (API)",
+   "ok": true,
+   "at": "103425",
+   "shot": "evidence/j2-0.png",
+   "ms": 7258
+  },
+  {
+   "n": "1",
+   "title": "Open Agent Hub and find the published agent",
+   "ok": true,
+   "at": "103432",
+   "shot": "evidence/j2-1.png",
+   "ms": 12748
+  },
+  {
+   "n": "2",
+   "title": "Fork it into my project (Hire → Fork)",
+   "ok": true,
+   "at": "103445",
+   "shot": "evidence/j2-2.png",
+   "ms": 18854
+  },
+  {
+   "n": "3",
+   "title": "The fork opens in my project with the published version's configuration and names its origin",
+   "ok": false,
+   "at": "103503",
+   "shot": "evidence/j2-3.png",
+   "ms": 9208
+  },
+  {
+   "n": "4",
+   "title": "\"Forked from\" in card view and table view points to the published original",
+   "ok": false,
+   "at": "103513",
+   "shot": "evidence/j2-4.png",
+   "ms": 26680
+  },
+  {
+   "n": "5",
+   "title": "Compare to Public Version is offered on the fork and not on a local agent",
+   "ok": false,
+   "at": "103539",
+   "shot": "evidence/j2-5.png",
+   "ms": 21443
+  },
+  {
+   "n": "6",
+   "title": "The publisher releases pub-v2 and I edit my fork: the publisher's change shows next to my edit",
+   "ok": false,
+   "at": "103601",
+   "shot": "evidence/j2-6.png",
+   "ms": 20726
+  },
+  {
+   "n": "7",
+   "title": "The comparison is read-only: closing it changes neither my fork nor the publisher's agent",
+   "ok": true,
+   "at": "103621",
+   "shot": "evidence/j2-7.png",
+   "ms": 10632
+  },
+  {
+   "n": "8",
+   "title": "Publish the fork to Agent Hub on its own",
+   "ok": true,
+   "at": "103632",
+   "shot": "evidence/j2-8.png",
+   "ms": 41139
+  },
+  {
+   "n": "9",
+   "title": "Clean up the fixtures (API)",
+   "ok": true,
+   "at": "103713",
+   "shot": "evidence/j2-9.png",
+   "ms": 3992
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "published",
+   "ok": true,
+   "info": true,
+   "observed": "pub-v1: listing 117"
+  },
+  {
+   "step": "0",
+   "name": "the publisher agent is published (version pub-v1 listed)",
+   "ok": true,
+   "observed": "{\"catalog_agent_id\":\"117\",\"catalog_version_id\":\"117\",\"public_agent_id\":\"180\",\"public_version_id\":\"281\",\"release_id\":\"116\",\"source_version_id\":\"280\",\"version_name\":\"pub-v1\"}"
+  },
+  {
+   "step": "1",
+   "name": "the published agent is listed in Agent Hub",
+   "ok": true,
+   "observed": "qa5-fk2-pub-12301434"
+  },
+  {
+   "step": "1",
+   "name": "the listing shows the version pub-v1",
+   "ok": true,
+   "observed": "Marketplace\nqa5-fk2-pub-12301434\nqa5-fk2-pub-12301434\npub-v1\n0\nHire\nTry in chat\nOverview\nCategory: Quality Assurance · by the publisher\nQA5 fork2 publisher ag"
+  },
+  {
+   "step": "2",
+   "name": "fork wizard step 1",
+   "ok": true,
+   "info": true,
+   "observed": "Hire qa5-fk2-pub-12301434\nStep 1 of 4: Version\nChoose a version\npub-v1 (current)\nCancel\nNext"
+  },
+  {
+   "step": "2",
+   "name": "the wizard offers the published version pub-v1",
+   "ok": true,
+   "observed": "Hire qa5-fk2-pub-12301434\nStep 1 of 4: Version\nChoose a version\npub-v1 (current)\nCancel\nNext"
+  },
+  {
+   "step": "2",
+   "name": "step 2 has Fork selected (\"an editable copy that remembers the version it came from\")",
+   "ok": true,
+   "observed": "Hire qa5-fk2-pub-12301434\nStep 2 of 4: Mode\nChoose how to hire\nInstall (recommended)\nThe definition is read-only and pinned to this version. Upgrades are your choice.\nFork\nYou get an editable copy. It"
+  },
+  {
+   "step": "2",
+   "name": "target project choice in the wizard (old app: Fork parameters has a Project select, source project not offered)",
+   "ok": true,
+   "info": true,
+   "observed": "none: the fork lands in the current project"
+  },
+  {
+   "step": "2",
+   "name": "after Hire",
+   "ok": true,
+   "info": true,
+   "observed": "Hired. The agent is in your Workshop."
+  },
+  {
+   "step": "2",
+   "name": "the wizard confirms the fork (\"Fork Complete\" in the old app)",
+   "ok": true,
+   "observed": "Hired. The agent is in your Workshop."
+  },
+  {
+   "step": "2",
+   "name": "a \"Got it\" button leading to the fork is shown (old app)",
+   "ok": true,
+   "observed": "Open the agent / Got it"
+  },
+  {
+   "step": "3",
+   "name": "after the wizard the browser is on the fork",
+   "ok": true,
+   "observed": "/app/agents/all/190?name=qa5-fk2-pub-12301434"
+  },
+  {
+   "step": "3",
+   "name": "the page says it was forked from the published agent and version",
+   "ok": true,
+   "observed": "Forked from qa5-fk2-pub-12301434 pub-v1. Open the listing Edit bindings"
+  },
+  {
+   "step": "3",
+   "name": "the instructions carry the publisher's marker",
+   "ok": true,
+   "observed": "Ref: PUB-V1-12301434"
+  },
+  {
+   "step": "3",
+   "name": "versions of the fork",
+   "ok": true,
+   "info": true,
+   "observed": "base (old app: \"base\")"
+  },
+  {
+   "step": "3",
+   "name": "exactly one version",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "3",
+   "name": "the publisher's tag travelled with the fork (old app: tags are copied)",
+   "ok": false,
+   "observed": "Tags field empty",
+   "defect": "D3"
+  },
+  {
+   "step": "4",
+   "name": "table view: the fork row shows a \"Forked from\" link",
+   "ok": true,
+   "observed": "qa5-fk2-pub-12301434"
+  },
+  {
+   "step": "4",
+   "name": "table view: the row names the source and version",
+   "ok": true,
+   "observed": "qa5-fk2-pub-12301434 QA5 fork2 publisher agent Forked from Draft · Forked from qa5-fk2-pub-12301434 pub-v1 MA Dec 30"
+  },
+  {
+   "step": "4",
+   "name": "table link opens",
+   "ok": true,
+   "info": true,
+   "observed": "/app/agents/all/117 — \"Agent not found\""
+  },
+  {
+   "step": "4",
+   "name": "the table link opens the published original (listing or agent), not an error page",
+   "ok": false,
+   "observed": "/app/agents/all/117 | Agents\nAgent\nAgent not found\nThis agent no longer exists.",
+   "defect": "D1"
+  },
+  {
+   "step": "4",
+   "name": "card view: the fork shows \"Forked from\"",
+   "ok": true,
+   "observed": "list text"
+  },
+  {
+   "step": "5",
+   "name": "fork: lifecycle menu",
+   "ok": true,
+   "info": true,
+   "observed": "Share version link | Fork | Publish | Share agent link | Release history | Governance"
+  },
+  {
+   "step": "5",
+   "name": "fork: version menu",
+   "ok": true,
+   "info": true,
+   "observed": "base\nDEFAULT | Set as default | Delete version"
+  },
+  {
+   "step": "5",
+   "name": "the fork offers \"Compare to public version\"",
+   "ok": false,
+   "observed": "Share version link | Fork | Publish | Share agent link | Release history | Governance | base\nDEFAULT | Set as default | Delete version",
+   "defect": "D2"
+  },
+  {
+   "step": "5",
+   "name": "local agent: menus",
+   "ok": true,
+   "info": true,
+   "observed": "Share version link | Fork | Publish | Share agent link | Release history | Governance | base\nDEFAULT | Set as default | Delete version"
+  },
+  {
+   "step": "5",
+   "name": "a local (non-fork) agent does not offer \"Compare to public version\"",
+   "ok": true,
+   "observed": "Share version link | Fork | Publish | Share agent link | Release history | Governance | base\nDEFAULT | Set as default | Delete version"
+  },
+  {
+   "step": "5",
+   "name": "a local agent shows no \"Forked from\" / upstream-update notice",
+   "ok": true,
+   "observed": "Agents\nqa5-fk2-local-12301434\nbase\nSave As Version\nOpen in Chats\nCopy to project\nStop agent\nSave\nDiscard\nConfiguration\nP"
+  },
+  {
+   "step": "6",
+   "name": "the fork page shows the instructions with my local edit",
+   "ok": true,
+   "observed": "LOCAL EDIT 12301434"
+  },
+  {
+   "step": "6",
+   "name": "the fork tells that the publisher released a newer version (pub-v2)",
+   "ok": true,
+   "observed": "Upstream update available: pub-v2. See the versions"
+  },
+  {
+   "step": "6",
+   "name": "a way to compare with the publisher's version is offered",
+   "ok": true,
+   "observed": "Review update"
+  },
+  {
+   "step": "6",
+   "name": "review dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Review the upstream update\nBase is pub-v1, theirs is pub-v2, ours is your draft base.\nInstructions Conflict: both sides changed it\n\nBase\n\nYou are PUB, a publisher test agent used to check forking of public agents. Answer every question in one short sentence and end with the line below.\nRef: PUB-V1-12301434\n\nTheirs\n\nYou are PUB, a publisher test agent used to check forking of public agents. Answer every question in one short sentence and end with the line below.\nRef: PUB-V2-12301434\n\nOurs\n\nYou are PUB, a publisher test agent used to check forking of public agents. Answer every question in one short sentence and end with the line below.\nRef: PUB-V1-12301434\nLOCAL EDIT 12301434\nKeep theirs\nKeep"
+  },
+  {
+   "step": "6",
+   "name": "the dialog opens",
+   "ok": true,
+   "observed": "Review the upstream update\nBase is pub-v1, theirs is pub-v2, ours is your draft "
+  },
+  {
+   "step": "6",
+   "name": "the publisher's change (pub-v2 instructions and welcome message) is shown",
+   "ok": true,
+   "observed": "Review the upstream update\nBase is pub-v1, theirs is pub-v2, ours is your draft base.\nInstructions Conflict: both sides changed it\n\nBase\n\nYou are PUB, a publisher test agent used to check forking of p"
+  },
+  {
+   "step": "6",
+   "name": "my local edit is shown on the same screen",
+   "ok": true,
+   "observed": "LOCAL EDIT 12301434"
+  },
+  {
+   "step": "6",
+   "name": "the dialog has public/your version pickers (old app: Your version / Public version)",
+   "ok": false,
+   "observed": "comboboxes: 0",
+   "defect": "D2"
+  },
+  {
+   "step": "7",
+   "name": "apply button state",
+   "ok": true,
+   "info": true,
+   "observed": "disabled until every conflict is resolved"
+  },
+  {
+   "step": "7",
+   "name": "the compared texts are not editable text fields",
+   "ok": true,
+   "observed": "text fields: 0"
+  },
+  {
+   "step": "7",
+   "name": "my fork still has my edit and the v1 text (nothing was merged)",
+   "ok": true,
+   "observed": "instructions"
+  },
+  {
+   "step": "7",
+   "name": "the fork still has exactly one version (no new version was created)",
+   "ok": true,
+   "observed": "base"
+  },
+  {
+   "step": "8",
+   "name": "tag added by hand before publishing",
+   "ok": true,
+   "info": true,
+   "observed": "qa_parity"
+  },
+  {
+   "step": "8",
+   "name": "validation report",
+   "ok": true,
+   "info": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nPASSValidation PASS for version 224\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'fork-pub-v1'\nCancel\nPublish"
+  },
+  {
+   "step": "8",
+   "name": "validation of the fork passes (tags and instructions travelled with the fork)",
+   "ok": true,
+   "observed": "Publish version\nPreparation\nValidation\nPublishing\nPASSValidation PASS for version 224\nRecommendations\nconsider a semantic version like 1.0.0 instead of 'fork-pub-v1'\nCancel\nPublish"
+  },
+  {
+   "step": "8",
+   "name": "the fork's version is published",
+   "ok": true,
+   "observed": "base:draft,fork-pub-v1:published"
+  },
+  {
+   "step": "8",
+   "name": "Agent Hub lists two separate entries: the original and the fork",
+   "ok": true,
+   "observed": "entries named qa5-fk2-pub-12301434: 2"
+  },
+  {
+   "step": "8",
+   "name": "the fork has its own entry with version fork-pub-v1",
+   "ok": true,
+   "observed": "entry with fork-pub-v1"
+  },
+  {
+   "step": "8",
+   "name": "its page differs from the original agent's page",
+   "ok": true,
+   "observed": "/app/marketplace/agents/143 vs /app/marketplace/agents/141"
+  },
+  {
+   "step": "8",
+   "name": "the new entry can be forked again",
+   "ok": true,
+   "observed": "Choose how to hire"
+  },
+  {
+   "step": "9",
+   "name": "unpublish fork version",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "9",
+   "name": "unpublish pub-v2",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "9",
+   "name": "unpublish pub-v1",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 409"
+  },
+  {
+   "step": "9",
+   "name": "delete fork",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete local agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete publisher agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "cleanup requests were sent",
+   "ok": true,
+   "observed": "see info rows"
+  }
+ ],
+ "defects": {
+  "D3": "reproduced",
+  "D1": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fk2-pub-12301434": {
+   "kind": "agent",
+   "id": "180",
+   "versions": [
+    {
+     "name": "base",
+     "id": "280"
+    }
+   ]
+  },
+  "qa5-fk2-local-12301434": {
+   "kind": "agent",
+   "id": "189",
+   "versions": [
+    {
+     "name": "base",
+     "id": "223"
+    }
+   ]
+  },
+  "fork": {
+   "kind": "agent",
+   "id": "190"
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-FORK-002",
+ "slug": "fork-published-agent",
+ "n": 2,
+ "title": "Fork a published agent into my project and keep working on it as a fork",
+ "priority": "1",
+ "area": "fork",
+ "old_status": "DIFFERS",
+ "report_verdict": "PARTIAL (D1, D2, D3)",
+ "published": {
+  "date": "2026-12-30",
+  "qa": "maryna-apanasik",
+  "build": "not exposed in the UI (code read at elitea-platform@3c27b2aa6, main 2026-12-29)",
+  "report": "reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-002.md",
+  "kind": "round",
+  "at": "2026-12-30T10:42Z"
+ },
+ "journey_doc": "journeys/fork/UJ-FORK-002-fork-published-agent.md",
+ "assets": [
+  "UJ-FORK-002-0.png",
+  "UJ-FORK-002-1-listing.png",
+  "UJ-FORK-002-1.png",
+  "UJ-FORK-002-2-review.png",
+  "UJ-FORK-002-2.png",
+  "UJ-FORK-002-3-fork.png",
+  "UJ-FORK-002-3.png",
+  "UJ-FORK-002-4-card.png",
+  "UJ-FORK-002-4-link-result.png",
+  "UJ-FORK-002-4-table.png",
+  "UJ-FORK-002-4.png",
+  "UJ-FORK-002-5-local.png",
+  "UJ-FORK-002-5.png",
+  "UJ-FORK-002-6-review.png",
+  "UJ-FORK-002-6.png",
+  "UJ-FORK-002-7-after-close.png",
+  "UJ-FORK-002-7.png",
+  "UJ-FORK-002-8-own-listing.png",
+  "UJ-FORK-002-8.png",
+  "UJ-FORK-002-9.png",
+  "UJ-FORK-002-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-FORK-002-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-0.png",
+  "UJ-FORK-002-1-listing.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-1-listing.png",
+  "UJ-FORK-002-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-1.png",
+  "UJ-FORK-002-2-review.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-2-review.png",
+  "UJ-FORK-002-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-2.png",
+  "UJ-FORK-002-3-fork.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-3-fork.png",
+  "UJ-FORK-002-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-3.png",
+  "UJ-FORK-002-4-card.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-4-card.png",
+  "UJ-FORK-002-4-link-result.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-4-link-result.png",
+  "UJ-FORK-002-4-table.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-4-table.png",
+  "UJ-FORK-002-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-4.png",
+  "UJ-FORK-002-5-local.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-5-local.png",
+  "UJ-FORK-002-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-5.png",
+  "UJ-FORK-002-6-review.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-6-review.png",
+  "UJ-FORK-002-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-6.png",
+  "UJ-FORK-002-7-after-close.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-7-after-close.png",
+  "UJ-FORK-002-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-7.png",
+  "UJ-FORK-002-8-own-listing.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-8-own-listing.png",
+  "UJ-FORK-002-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-8.png",
+  "UJ-FORK-002-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-9.png",
+  "UJ-FORK-002-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-002-KNOWN.webm"
+ }
+}
