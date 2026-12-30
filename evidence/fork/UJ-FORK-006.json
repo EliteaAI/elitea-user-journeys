@@ -1,0 +1,281 @@
+{
+  "spec": "specs/fork/journeys/UJ-FORK-006-fork-catalog-skill.js",
+  "run": "12281010",
+  "base": "https://demo.elitea.ai",
+  "project": "<RUN_PID>",
+  "ok": false,
+  "steps": [
+    {
+      "n": "0",
+      "title": "Seed the agent (API) and import the skill ZIP",
+      "ok": true,
+      "at": "061046",
+      "shot": "evidence/UJ-FORK-006-0.png",
+      "ms": 11449
+    },
+    {
+      "n": "1",
+      "title": "Open the skill; turn \"Ignore project context\" on and Save",
+      "ok": true,
+      "at": "061058",
+      "shot": "evidence/UJ-FORK-006-1.png",
+      "ms": 15054
+    },
+    {
+      "n": "2",
+      "title": "New version v2 with a different seal",
+      "ok": false,
+      "at": "061113",
+      "shot": "evidence/UJ-FORK-006-2.png",
+      "ms": 11357
+    },
+    {
+      "n": "3",
+      "title": "Publish v2 to the Catalog",
+      "ok": true,
+      "at": "061124",
+      "shot": "evidence/UJ-FORK-006-3.png",
+      "ms": 13267
+    },
+    {
+      "n": "4",
+      "title": "Open the Catalog listing: text only, with a hint to add it to your project",
+      "ok": true,
+      "at": "061137",
+      "shot": "evidence/UJ-FORK-006-4.png",
+      "ms": 11075
+    },
+    {
+      "n": "5",
+      "title": "Add to an agent: this makes your own copy",
+      "ok": true,
+      "at": "061148",
+      "shot": "evidence/UJ-FORK-006-5.png",
+      "ms": 15505
+    },
+    {
+      "n": "6",
+      "title": "Open the copy: editable, same files, same run setting, v2 text",
+      "ok": false,
+      "at": "061204",
+      "shot": "evidence/UJ-FORK-006-6.png",
+      "ms": 16618
+    },
+    {
+      "n": "7",
+      "title": "Edit the copy; the original stays as it was",
+      "ok": true,
+      "at": "061221",
+      "shot": "evidence/UJ-FORK-006-7.png",
+      "ms": 11567
+    },
+    {
+      "n": "8",
+      "title": "Chat with the agent: the reply follows your edit and the copied rule file",
+      "ok": false,
+      "at": "061232",
+      "shot": "evidence/UJ-FORK-006-8.png",
+      "ms": 15957
+    }
+  ],
+  "checks": [
+    {
+      "step": "0",
+      "name": "the skill is imported (listed) and the agent exists",
+      "ok": true,
+      "observed": "qa5-fk6-12281010 id 1020"
+    },
+    {
+      "step": "1",
+      "name": "the base version shows Files (2) and the switch \"Ignore project context\" on after a reload",
+      "ok": true,
+      "observed": "Files (2) · switch true"
+    },
+    {
+      "step": "2",
+      "name": "v2 keeps the two package files (Files (2))",
+      "ok": false,
+      "observed": "Files (0)",
+      "defect": "D1"
+    },
+    {
+      "step": "2",
+      "name": "v2 keeps \"Ignore project context\" on",
+      "ok": true,
+      "observed": "switch true"
+    },
+    {
+      "step": "3",
+      "name": "the version dropdown lists the published version",
+      "ok": true,
+      "observed": "qa5-fk6-pub-12281010"
+    },
+    {
+      "step": "4",
+      "name": "the published skill is listed under Kind=Skills",
+      "ok": true,
+      "observed": "qa5-fk6-12281010"
+    },
+    {
+      "step": "4",
+      "name": "the listing shows the v2 instructions as text",
+      "ok": true,
+      "observed": " in it. When the user asks for the fork check, reply with one short\nsentence and then the seal line `FORK6-V2-12281010`."
+    },
+    {
+      "step": "4",
+      "name": "nothing on the listing is editable: no text box, no Save, no run settings",
+      "ok": true,
+      "observed": "textboxes 0, save/discard 0, settings 0"
+    },
+    {
+      "step": "4",
+      "name": "the listing tells you to add the skill to your project to use the copy",
+      "ok": true,
+      "observed": "hint \"add it to your project and trust the copy\""
+    },
+    {
+      "step": "5",
+      "name": "agent shows the skill on its Skills card",
+      "ok": true,
+      "observed": "qa5-fk6-12281010\nUse when the user asks for the QA5 fork check; answers per its reference rule and ends with the fork seal.\nbase"
+    },
+    {
+      "step": "5",
+      "name": "the agent carries exactly one skill, and it is a new copy, not the original",
+      "ok": true,
+      "observed": "agent skills: [{\"name\":\"qa5-fk6-12281010\",\"description\":\"Use when the user asks for the QA5 fork check; answers per its reference rule and ends with the fork seal.\",\"skill_id\":1021,\"version_id\":1058,\"version_name\": · original 1020"
+    },
+    {
+      "step": "6",
+      "name": "the copy reads Files (2) and lists references/rules.md and scripts/calc.py",
+      "ok": false,
+      "observed": "Files (0) · ",
+      "defect": "D3"
+    },
+    {
+      "step": "6",
+      "name": "the copy has the v2 text (the forked version), not the base text",
+      "ok": true,
+      "observed": " in it. When the user asks for the fork check, reply with one short\nsentence and then the seal line `FORK6-V2-12281010`."
+    },
+    {
+      "step": "6",
+      "name": "the copy keeps \"Ignore project context\" on",
+      "ok": false,
+      "observed": "switch false",
+      "defect": "D2"
+    },
+    {
+      "step": "6",
+      "name": "the copy is editable: the instructions box is enabled",
+      "ok": true,
+      "observed": "editable true"
+    },
+    {
+      "step": "6",
+      "name": "the copy has one version, named base (the forked v2 is renamed)",
+      "ok": true,
+      "observed": "base"
+    },
+    {
+      "step": "7",
+      "name": "the copy shows your edit after a reload",
+      "ok": true,
+      "observed": "asks for the fork check, reply with one short\nsentence and then the seal line `FORK6-EDIT-12281010`."
+    },
+    {
+      "step": "7",
+      "name": "the original v2 still has its v2 text",
+      "ok": true,
+      "observed": "r asks for the fork check, reply with one short\nsentence and then the seal line `FORK6-V2-12281010`."
+    },
+    {
+      "step": "8",
+      "name": "model budget",
+      "ok": true,
+      "info": true,
+      "observed": "QA5-Fork-Agent-12281010\n\nThe usage budget for this work is used up.\n\nRefusals are reported to your administrators.\n\nView project usage\nDetails for support\nless "
+    },
+    {
+      "step": "8",
+      "name": "the reply has the edited seal FORK6-EDIT-12281010",
+      "ok": false,
+      "observed": "QA5-Fork-Agent-12281010\n\nThe usage budget for this work is used up.\n\nRefusals are reported to your administrators.\n\nView project usage\nDetails for support\nless than a minute ago",
+      "defect": "D4"
+    },
+    {
+      "step": "8",
+      "name": "the reply ends with the rule from the copied file -- FORK6-RULE --",
+      "ok": false,
+      "observed": "QA5-Fork-Agent-12281010\n\nThe usage budget for this work is used up.\n\nRefusals are reported to your administrators.\n\nView project usage\nDetails for support\nless than a minute ago",
+      "defect": "D4"
+    },
+    {
+      "step": "8",
+      "name": "the reply does not carry the old v2 seal",
+      "ok": true,
+      "observed": "QA5-Fork-Agent-12281010\n\nThe usage budget for this work is used up.\n\nRefusals are reported to your administrators.\n\nView project usage\nDetails for support\nless than a minute ago"
+    }
+  ],
+  "defects": {
+    "D1": "reproduced",
+    "D3": "reproduced",
+    "D2": "reproduced",
+    "D4": "reproduced"
+  },
+  "fixtures": {
+    "QA5-Fork-Agent-12281010": {
+      "kind": "agent",
+      "id": "132",
+      "versions": [
+        {
+          "name": "base",
+          "id": "161"
+        }
+      ]
+    },
+    "qa5-fk6-12281010": {
+      "kind": "skill",
+      "id": "1020",
+      "created": "UI import",
+      "versions": [
+        {
+          "name": "v2",
+          "id": "1056"
+        },
+        {
+          "name": "qa5-fk6-pub-12281010",
+          "id": "1057"
+        }
+      ]
+    },
+    "copy-of-qa5-fk6-12281010": {
+      "kind": "skill",
+      "id": "1021"
+    }
+  },
+  "watched": {},
+  "server_errors": [],
+  "req_failed": [],
+  "page_errors": [],
+  "env_suspect": false,
+  "verdict": "KNOWN",
+  "id": "UJ-FORK-006",
+  "slug": "fork-catalog-skill",
+  "n": 6,
+  "title": "Fork a Catalog skill to edit it: read-only until forked, the fork keeps its files and works in an agent",
+  "priority": "1",
+  "area": "fork",
+  "old_status": "WORKS",
+  "report_verdict": "PARTIAL (D1, D2, D3 reproduced; step 8 blocked by D4)",
+  "journey_doc": "journeys/fork/UJ-FORK-006-fork-catalog-skill.md",
+  "published": {
+    "at": "2026-12-28T07:15Z",
+    "by": "maryna-apanasik",
+    "kind": "round",
+    "report": "reports/fork/2026-12-28-maryna-apanasik-UJ-FORK-006.md"
+  },
+  "assets": [],
+  "asset_urls": {}
+}
