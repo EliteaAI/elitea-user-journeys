@@ -62,7 +62,7 @@ await step(0, 'Build the plugin ZIPs in memory and record the baseline counts', 
 await step(1, 'Add skill → Import from file → the valid plugin ZIP: the dialog lists what will be imported (to verify)', async () => {
   await openApp('skills', page.locator('body'));
   const importBtn = page.getByTestId('skill-import-button');
-  if (!(await importBtn.isVisible().catch(() => false))) { await page.getByRole('button', { name: 'Show side panel' }).click().catch(() => {}); await importBtn.waitFor({ timeout: 10000 }).catch(() => {}); }
+  if (!(await importBtn.isVisible().catch(() => false))) { await page.getByRole('button', { name: 'Show side panel' }).click().catch(() => {}); await importBtn.waitFor({ timeout: 10000 }); }
   await page.locator('[data-testid="skill-import-input"], input[type="file"][accept*=".md"]').first().setInputFiles({ name: `${PREFIX}valid.zip`, mimeType: 'application/zip', buffer: globalThis.__plug.valid });
   const dlg = page.getByRole('dialog').filter({ hasText: 'Import skill' }).last();
   const opened = await dlg.waitFor({ timeout: 10000 }).then(() => true, () => false);

@@ -17,7 +17,7 @@ var L = {
   menuItem: name => page.getByRole('menuitem', { name, exact: true }),
   composerInput: () => page.getByTestId('chat-message-input').first(),
   fileInput: () => page.locator('input[type="file"]').first(),   // to verify: the composer attachment input
-  importEntry: () => page.getByRole('button', { name: /import/i }).first(),   // to verify: the Import entry at the top of the Chats list
+  importEntry: () => page.getByRole('button', { name: 'Import', exact: true }).first(),   // to verify: the Import entry at the top of the Chats list
   dialog: () => page.getByRole('dialog').last(),
   rtc: () => page.getByTestId('chat-run-to-completion-toggle').first(),
 };
