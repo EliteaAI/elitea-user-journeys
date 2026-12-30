@@ -1,0 +1,616 @@
+{
+ "spec": "specs/fork/journeys/UJ-FORK-005-fork-credentials-and-toolkits.js",
+ "run": "12301409",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed credential, two toolkits, the agent, publish (API)",
+   "ok": true,
+   "at": "101000",
+   "shot": "evidence/j5-0.png",
+   "ms": 7359
+  },
+  {
+   "n": "1",
+   "title": "Open the source agent: both toolkits are attached, no secret is on the page",
+   "ok": true,
+   "at": "101008",
+   "shot": "evidence/j5-1.png",
+   "ms": 9689
+  },
+  {
+   "n": "2",
+   "title": "Menu → Fork → \"Fork parameters\": toolkits listed, credentials warning",
+   "ok": false,
+   "at": "101017",
+   "shot": "evidence/j5-2.png",
+   "ms": 11733
+  },
+  {
+   "n": "3",
+   "title": "Pick the target project → Fork",
+   "ok": true,
+   "at": "101029",
+   "shot": "evidence/j5-3.png",
+   "ms": 8825
+  },
+  {
+   "n": "4",
+   "title": "The copy carries both toolkits, without the secrets, and warns",
+   "ok": true,
+   "at": "101038",
+   "shot": "evidence/j5-4.png",
+   "ms": 16070
+  },
+  {
+   "n": "5",
+   "title": "Nothing leaked: Catalog data, plain export, fork document",
+   "ok": true,
+   "at": "101054",
+   "shot": "evidence/j5-5.png",
+   "ms": 11000
+  },
+  {
+   "n": "6",
+   "title": "Re-enter the credential in the target: warning gone, the copy answers",
+   "ok": true,
+   "at": "101105",
+   "shot": "evidence/j5-6.png",
+   "ms": 267515
+  },
+  {
+   "n": "7",
+   "title": "Toolkit overflow menu: Export, Fork, Copy link, Pin to top, Delete, without leaking the credential",
+   "ok": false,
+   "at": "101533",
+   "shot": "evidence/j5-7.png",
+   "ms": 29901
+  },
+  {
+   "n": "8",
+   "title": "Catalog: Hire → Fork asks which toolkits to bind (observation)",
+   "ok": true,
+   "at": "101602",
+   "shot": "evidence/j5-8.png",
+   "ms": 18280
+  },
+  {
+   "n": "9",
+   "title": "Clean up the fixtures (API)",
+   "ok": true,
+   "at": "101621",
+   "shot": "evidence/j5-9.png",
+   "ms": 4854
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent is published to the Catalog",
+   "ok": true,
+   "observed": "catalog agent 113"
+  },
+  {
+   "step": "1",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "<TARGET_PROJECT>",
+    "to": "<RUN_PID>"
+   }
+  },
+  {
+   "step": "1",
+   "name": "the Tools section holds two toolkit cards",
+   "ok": true,
+   "observed": "2 cards"
+  },
+  {
+   "step": "1",
+   "name": "both toolkits are named on the cards",
+   "ok": true,
+   "observed": "qa5-fk5-tavily-12301409 | qa5-fk5-mcp-12301409"
+  },
+  {
+   "step": "1",
+   "name": "the page text holds no dummy secret",
+   "ok": true,
+   "observed": "page html scanned"
+  },
+  {
+   "step": "2",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "2",
+   "name": "the dialog title reads \"Fork parameters\"",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCance"
+  },
+  {
+   "step": "2",
+   "name": "the dialog lists the agent's toolkits under \"Tools:\" (old app)",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork",
+   "defect": "D1"
+  },
+  {
+   "step": "2",
+   "name": "the dialog says credentials must be provided manually (old app)",
+   "ok": false,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork",
+   "defect": "D2"
+  },
+  {
+   "step": "2",
+   "name": "the dialog holds no dummy secret",
+   "ok": true,
+   "observed": "dialog text scanned"
+  },
+  {
+   "step": "2",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET_PROJECT>"
+   ]
+  },
+  {
+   "step": "3",
+   "name": "Fork is enabled once a project is picked",
+   "ok": true,
+   "observed": "<TARGET_PROJECT>"
+  },
+  {
+   "step": "3",
+   "name": "after Fork",
+   "ok": true,
+   "info": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "the fork reports success",
+   "ok": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "3",
+   "name": "the copy exists in the target project under the same name",
+   "ok": true,
+   "observed": "found by name"
+  },
+  {
+   "step": "4",
+   "name": "the copy has both toolkits attached (a tavily and an MCP)",
+   "ok": true,
+   "observed": "tavily:qa5-fk5-tavily-12301409, mcp:qa5-fk5-mcp-12301409"
+  },
+  {
+   "step": "4",
+   "name": "the copied MCP toolkit holds no Authorization value",
+   "ok": true,
+   "observed": "{}"
+  },
+  {
+   "step": "4",
+   "name": "MCP ordinary header X-Client-Name in the copy",
+   "ok": true,
+   "info": true,
+   "observed": "{}"
+  },
+  {
+   "step": "4",
+   "name": "the copied tavily toolkit carries no credential value",
+   "ok": true,
+   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301409\",\"private\":false}"
+  },
+  {
+   "step": "4",
+   "name": "tavily_configuration in the copy (old app: empty {})",
+   "ok": true,
+   "info": true,
+   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301409\",\"private\":false}"
+  },
+  {
+   "step": "4",
+   "name": "scan fork version + toolkits",
+   "ok": true,
+   "info": true,
+   "observed": "3193 chars, 0 hit(s)"
+  },
+  {
+   "step": "4",
+   "name": "the dummy secret is nowhere in the copy (version, toolkits)",
+   "ok": true,
+   "observed": "scanned"
+  },
+  {
+   "step": "4",
+   "name": "the copy shows both toolkits on the Tools section",
+   "ok": true,
+   "observed": "2 cards"
+  },
+  {
+   "step": "4",
+   "name": "the user is warned to set up the credential again",
+   "ok": true,
+   "observed": "Credential setup required: This toolkit requires your own private tavily credentials. Create a credential with the matching ID \"qa5-fk5-cred-12301409\" in your Private workspace to use this toolkit."
+  },
+  {
+   "step": "4",
+   "name": "the page of the copy holds no dummy secret",
+   "ok": true,
+   "observed": "page html scanned"
+  },
+  {
+   "step": "5",
+   "name": "scan plain export",
+   "ok": true,
+   "info": true,
+   "observed": "2797 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the plain export has no dummy secret (it does carry the toolkits)",
+   "ok": true,
+   "observed": "HTTP 200, 2 toolkits"
+  },
+  {
+   "step": "5",
+   "name": "secret placeholders in the plain export (old app masks as ***MASKED***)",
+   "ok": true,
+   "info": true,
+   "observed": "2"
+  },
+  {
+   "step": "5",
+   "name": "scan fork document",
+   "ok": true,
+   "info": true,
+   "observed": "1890 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the fork document has no dummy secret",
+   "ok": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "5",
+   "name": "scan Catalog version",
+   "ok": true,
+   "info": true,
+   "observed": "919 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the Catalog version details have no dummy secret",
+   "ok": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "5",
+   "name": "scan Catalog list",
+   "ok": true,
+   "info": true,
+   "observed": "490 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the Catalog list row has no dummy secret",
+   "ok": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "5",
+   "name": "Catalog copy: tools, meta keys (old/TMS: meta.fork_toolkits)",
+   "ok": true,
+   "info": true,
+   "observed": "tools=[] meta=category,memory,notes,published_by,source_project_id,source_version_id,step_limit,use_project_skills,variables"
+  },
+  {
+   "step": "5",
+   "name": "scan source agent",
+   "ok": true,
+   "info": true,
+   "observed": "3105 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the source agent version shows no dummy secret (placeholders only)",
+   "ok": true,
+   "observed": "scanned"
+  },
+  {
+   "step": "5",
+   "name": "scan source toolkits",
+   "ok": true,
+   "info": true,
+   "observed": "824 chars, 0 hit(s)"
+  },
+  {
+   "step": "5",
+   "name": "the source toolkit list shows no dummy secret (placeholders only)",
+   "ok": true,
+   "observed": "scanned"
+  },
+  {
+   "step": "6",
+   "name": "the credential is created in the target project under the title the copy points at",
+   "ok": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "6",
+   "name": "the toolkit of the copy no longer asks for credential setup",
+   "ok": true,
+   "observed": "no warning"
+  },
+  {
+   "step": "6",
+   "name": "NOT RUN: the copy cannot run in the target project",
+   "ok": true,
+   "info": true,
+   "observed": "qa5-fk5-agent-12301409 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago | source agent in the source project: qa5-fk5-agent-12301409 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago"
+  },
+  {
+   "step": "6",
+   "name": "the reply holds no dummy secret",
+   "ok": true,
+   "observed": "reply scanned"
+  },
+  {
+   "step": "7",
+   "name": "Export button state",
+   "ok": true,
+   "info": true,
+   "observed": "disabled=true (old app: Export and Fork disabled with a dummy credential)"
+  },
+  {
+   "step": "7",
+   "name": "menu items",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Copy link"
+   ]
+  },
+  {
+   "step": "7",
+   "name": "the menu lists Export, Fork, Copy link, Pin to top and Delete (old app)",
+   "ok": false,
+   "observed": "Copy link",
+   "defect": "D3"
+  },
+  {
+   "step": "7",
+   "name": "Copy link clicked",
+   "ok": true,
+   "info": true,
+   "observed": "no error"
+  },
+  {
+   "step": "7",
+   "name": "the toolkit page shows no dummy secret",
+   "ok": true,
+   "observed": "page html scanned"
+  },
+  {
+   "step": "7",
+   "name": "the toolkit card offers Pin",
+   "ok": true,
+   "observed": "card button"
+  },
+  {
+   "step": "7",
+   "name": "pinned flag after Pin (list API)",
+   "ok": true,
+   "info": true,
+   "observed": "undefined"
+  },
+  {
+   "step": "7",
+   "name": "after Pin the card offers Unpin",
+   "ok": true,
+   "observed": "card button"
+  },
+  {
+   "step": "7",
+   "name": "delete confirmation",
+   "ok": true,
+   "info": true,
+   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301409? Enter the name to complete the action.\nName\nCancel\nDelete"
+  },
+  {
+   "step": "7",
+   "name": "Delete asks for confirmation before removing the toolkit",
+   "ok": true,
+   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301409? Enter the name to complete the action.\nName\nCancel\nDelete"
+  },
+  {
+   "step": "7",
+   "name": "cancelling leaves the toolkit in place",
+   "ok": true,
+   "observed": "qa5-fk5-tavily-12301409"
+  },
+  {
+   "step": "8",
+   "name": "the Hire menu offers Install and Fork",
+   "ok": true,
+   "observed": "Install | Fork"
+  },
+  {
+   "step": "8",
+   "name": "Hire wizard, bindings step",
+   "ok": true,
+   "info": true,
+   "observed": "Hire qa5-fk5-agent-12301409\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301409\n​\ntavily for qa5-fk5-tavily-12301409\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301409\n​\nmcp for qa5-fk5-mcp-12301409\nThis project has no mcp toolkit. Create a toolkit\nCancel\nBack\nNext"
+  },
+  {
+   "step": "8",
+   "name": "the Bindings step names both toolkits the Catalog agent needs",
+   "ok": true,
+   "observed": "Hire qa5-fk5-agent-12301409\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301409\n​\ntavily for qa5-fk5-tavily-12301409\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301409\n​\nmcp for qa5-fk5-mcp-12301409\nThis project has no mcp toolkit. Create"
+  },
+  {
+   "step": "8",
+   "name": "the wizard holds no dummy secret",
+   "ok": true,
+   "observed": "dialog text scanned"
+  },
+  {
+   "step": "9",
+   "name": "unpublish",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 200"
+  },
+  {
+   "step": "9",
+   "name": "delete fork",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete source agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete fork toolkit qa5-fk5-mcp-12301409",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete fork toolkit qa5-fk5-tavily-12301409",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete source toolkit",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete source toolkit",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete target credential",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "delete source credential",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "no fixture of this run is left in either project",
+   "ok": true,
+   "observed": "none"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D2": "reproduced",
+  "D3": "reproduced"
+ },
+ "fixtures": {},
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-FORK-005",
+ "slug": "fork-credentials-and-toolkits",
+ "n": 5,
+ "title": "Fork an agent whose toolkits hold credentials: no secret travels, the user re-enters it, the copy works",
+ "priority": "1",
+ "area": "fork",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL (D1, D2, D3)",
+ "published": {
+  "date": "2026-12-30",
+  "qa": "maryna-apanasik",
+  "build": "demo.elitea.ai as of 2026-12-30 (no version in the UI; code read at elitea-platform@3c27b2aa6)",
+  "report": "reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-005.md",
+  "kind": "round",
+  "at": "2026-12-30T10:29Z"
+ },
+ "journey_doc": "journeys/fork/UJ-FORK-005-fork-credentials-and-toolkits.md",
+ "assets": [
+  "UJ-FORK-005-0.png",
+  "UJ-FORK-005-1-agent.png",
+  "UJ-FORK-005-1.png",
+  "UJ-FORK-005-2-dialog.png",
+  "UJ-FORK-005-2.png",
+  "UJ-FORK-005-3-after-fork.png",
+  "UJ-FORK-005-3.png",
+  "UJ-FORK-005-4-copy.png",
+  "UJ-FORK-005-4.png",
+  "UJ-FORK-005-5.png",
+  "UJ-FORK-005-6-control-source-reply.png",
+  "UJ-FORK-005-6-reply.png",
+  "UJ-FORK-005-6-toolkit.png",
+  "UJ-FORK-005-6.png",
+  "UJ-FORK-005-7-delete-confirm.png",
+  "UJ-FORK-005-7-menu.png",
+  "UJ-FORK-005-7.png",
+  "UJ-FORK-005-8-bindings.png",
+  "UJ-FORK-005-8.png",
+  "UJ-FORK-005-9.png",
+  "UJ-FORK-005-KNOWN.webm"
+ ],
+ "asset_urls": {
+  "UJ-FORK-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-0.png",
+  "UJ-FORK-005-1-agent.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-1-agent.png",
+  "UJ-FORK-005-1.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-1.png",
+  "UJ-FORK-005-2-dialog.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-2-dialog.png",
+  "UJ-FORK-005-2.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-2.png",
+  "UJ-FORK-005-3-after-fork.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-3-after-fork.png",
+  "UJ-FORK-005-3.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-3.png",
+  "UJ-FORK-005-4-copy.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-4-copy.png",
+  "UJ-FORK-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-4.png",
+  "UJ-FORK-005-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-5.png",
+  "UJ-FORK-005-6-control-source-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-control-source-reply.png",
+  "UJ-FORK-005-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-reply.png",
+  "UJ-FORK-005-6-toolkit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-toolkit.png",
+  "UJ-FORK-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6.png",
+  "UJ-FORK-005-7-delete-confirm.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-7-delete-confirm.png",
+  "UJ-FORK-005-7-menu.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-7-menu.png",
+  "UJ-FORK-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-7.png",
+  "UJ-FORK-005-8-bindings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-8-bindings.png",
+  "UJ-FORK-005-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-8.png",
+  "UJ-FORK-005-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-9.png",
+  "UJ-FORK-005-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-KNOWN.webm"
+ }
+}

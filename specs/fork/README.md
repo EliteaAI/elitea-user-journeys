@@ -64,6 +64,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) | Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit | 2 | [`UJ-FORK-007-fork-safeguards.js`](journeys/UJ-FORK-007-fork-safeguards.js) | `./run.sh UJ-FORK-007` | [evidence](../../evidence/fork/UJ-FORK-007.md) |
 | [UJ-FORK-008](../../journeys/fork/UJ-FORK-008-fork-keeps-settings.md) | What travels with a fork: model fallback, starters above the limit, Auto-discovery, editor notes, avatar | 2 | [`UJ-FORK-008-fork-keeps-settings.js`](journeys/UJ-FORK-008-fork-keeps-settings.js) | `./run.sh UJ-FORK-008` | [evidence](../../evidence/fork/UJ-FORK-008.md) |
 | [UJ-FORK-009](../../journeys/fork/UJ-FORK-009-fork-own-skill-to-another-project.md) | Fork my own skill (a non-base version) into another project: text, tags, licence, extra frontmatter, icon, lineage | 1 | [`UJ-FORK-009-fork-own-skill-to-another-project.js`](journeys/UJ-FORK-009-fork-own-skill-to-another-project.js) | `12281656` KNOWN | [evidence](../../evidence/fork/UJ-FORK-009.md) |
+| [UJ-FORK-005](../../journeys/fork/UJ-FORK-005-fork-credentials-and-toolkits.md) | Fork an agent whose toolkits hold credentials: no secret travels, the user re-enters it, the copy works | 1 | [`UJ-FORK-005-fork-credentials-and-toolkits.js`](journeys/UJ-FORK-005-fork-credentials-and-toolkits.js) | `./run.sh UJ-FORK-005` | [evidence](../../evidence/fork/UJ-FORK-005.md) |
 
 ## Controls
 
