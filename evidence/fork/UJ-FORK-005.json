@@ -1,6 +1,6 @@
 {
  "spec": "specs/fork/journeys/UJ-FORK-005-fork-credentials-and-toolkits.js",
- "run": "12301409",
+ "run": "12301639",
  "base": "https://demo.elitea.ai",
  "project": "<RUN_PID>",
  "ok": false,
@@ -9,81 +9,81 @@
    "n": "0",
    "title": "Seed credential, two toolkits, the agent, publish (API)",
    "ok": true,
-   "at": "101000",
+   "at": "123939",
    "shot": "evidence/j5-0.png",
-   "ms": 7359
+   "ms": 7343
   },
   {
    "n": "1",
    "title": "Open the source agent: both toolkits are attached, no secret is on the page",
    "ok": true,
-   "at": "101008",
+   "at": "123946",
    "shot": "evidence/j5-1.png",
-   "ms": 9689
+   "ms": 10487
   },
   {
    "n": "2",
    "title": "Menu → Fork → \"Fork parameters\": toolkits listed, credentials warning",
    "ok": false,
-   "at": "101017",
+   "at": "123957",
    "shot": "evidence/j5-2.png",
-   "ms": 11733
+   "ms": 11894
   },
   {
    "n": "3",
    "title": "Pick the target project → Fork",
    "ok": true,
-   "at": "101029",
+   "at": "124008",
    "shot": "evidence/j5-3.png",
-   "ms": 8825
+   "ms": 8889
   },
   {
    "n": "4",
    "title": "The copy carries both toolkits, without the secrets, and warns",
    "ok": true,
-   "at": "101038",
+   "at": "124017",
    "shot": "evidence/j5-4.png",
-   "ms": 16070
+   "ms": 16162
   },
   {
    "n": "5",
    "title": "Nothing leaked: Catalog data, plain export, fork document",
    "ok": true,
-   "at": "101054",
+   "at": "124034",
    "shot": "evidence/j5-5.png",
-   "ms": 11000
+   "ms": 11269
   },
   {
    "n": "6",
    "title": "Re-enter the credential in the target: warning gone, the copy answers",
    "ok": true,
-   "at": "101105",
+   "at": "124045",
    "shot": "evidence/j5-6.png",
-   "ms": 267515
+   "ms": 280331
   },
   {
    "n": "7",
    "title": "Toolkit overflow menu: Export, Fork, Copy link, Pin to top, Delete, without leaking the credential",
    "ok": false,
-   "at": "101533",
+   "at": "124525",
    "shot": "evidence/j5-7.png",
-   "ms": 29901
+   "ms": 30318
   },
   {
    "n": "8",
    "title": "Catalog: Hire → Fork asks which toolkits to bind (observation)",
    "ok": true,
-   "at": "101602",
+   "at": "124555",
    "shot": "evidence/j5-8.png",
-   "ms": 18280
+   "ms": 18461
   },
   {
    "n": "9",
    "title": "Clean up the fixtures (API)",
    "ok": true,
-   "at": "101621",
+   "at": "124614",
    "shot": "evidence/j5-9.png",
-   "ms": 4854
+   "ms": 4772
   }
  ],
  "checks": [
@@ -91,17 +91,7 @@
    "step": "0",
    "name": "the agent is published to the Catalog",
    "ok": true,
-   "observed": "catalog agent 113"
-  },
-  {
-   "step": "1",
-   "name": "project switched in storage",
-   "ok": true,
-   "info": true,
-   "observed": {
-    "from": "<TARGET_PROJECT>",
-    "to": "<RUN_PID>"
-   }
+   "observed": "catalog agent 121"
   },
   {
    "step": "1",
@@ -113,7 +103,7 @@
    "step": "1",
    "name": "both toolkits are named on the cards",
    "ok": true,
-   "observed": "qa5-fk5-tavily-12301409 | qa5-fk5-mcp-12301409"
+   "observed": "qa5-fk5-tavily-12301639 | qa5-fk5-mcp-12301639"
   },
   {
    "step": "1",
@@ -126,26 +116,26 @@
    "name": "fork dialog",
    "ok": true,
    "info": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301639\nType: agent\nCancel\nFork"
   },
   {
    "step": "2",
    "name": "the dialog title reads \"Fork parameters\"",
    "ok": true,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCance"
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301639\nType: agent\nCance"
   },
   {
    "step": "2",
    "name": "the dialog lists the agent's toolkits under \"Tools:\" (old app)",
    "ok": false,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork",
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301639\nType: agent\nCancel\nFork",
    "defect": "D1"
   },
   {
    "step": "2",
    "name": "the dialog says credentials must be provided manually (old app)",
    "ok": false,
-   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301409\nType: agent\nCancel\nFork",
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk5-agent-12301639\nType: agent\nCancel\nFork",
    "defect": "D2"
   },
   {
@@ -161,6 +151,7 @@
    "info": true,
    "observed": [
     "Select project",
+    "Fork test",
     "<TARGET_PROJECT>"
    ]
   },
@@ -193,7 +184,7 @@
    "step": "4",
    "name": "the copy has both toolkits attached (a tavily and an MCP)",
    "ok": true,
-   "observed": "tavily:qa5-fk5-tavily-12301409, mcp:qa5-fk5-mcp-12301409"
+   "observed": "tavily:qa5-fk5-tavily-12301639, mcp:qa5-fk5-mcp-12301639"
   },
   {
    "step": "4",
@@ -212,14 +203,14 @@
    "step": "4",
    "name": "the copied tavily toolkit carries no credential value",
    "ok": true,
-   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301409\",\"private\":false}"
+   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301639\",\"private\":false}"
   },
   {
    "step": "4",
    "name": "tavily_configuration in the copy (old app: empty {})",
    "ok": true,
    "info": true,
-   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301409\",\"private\":false}"
+   "observed": "{\"elitea_title\":\"qa5-fk5-cred-12301639\",\"private\":false}"
   },
   {
    "step": "4",
@@ -244,7 +235,7 @@
    "step": "4",
    "name": "the user is warned to set up the credential again",
    "ok": true,
-   "observed": "Credential setup required: This toolkit requires your own private tavily credentials. Create a credential with the matching ID \"qa5-fk5-cred-12301409\" in your Private workspace to use this toolkit."
+   "observed": "Credential setup required: This toolkit requires your own private tavily credentials. Create a credential with the matching ID \"qa5-fk5-cred-12301639\" in your Private workspace to use this toolkit."
   },
   {
    "step": "4",
@@ -358,16 +349,39 @@
   },
   {
    "step": "6",
-   "name": "NOT RUN: the copy cannot run in the target project",
+   "name": "first answer of the copy and of the source agent (both toolkits attached)",
    "ok": true,
    "info": true,
-   "observed": "qa5-fk5-agent-12301409 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago | source agent in the source project: qa5-fk5-agent-12301409 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago"
+   "observed": "qa5-fk5-agent-12301639 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago | qa5-fk5-agent-12301639 A required runtime dependency is unavailable. DEPENDENCY_UNAVAILABLE Details for support 2 minutes ago"
+  },
+  {
+   "step": "6",
+   "name": "detach the unreachable MCP toolkit from the copy",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 201"
+  },
+  {
+   "step": "6",
+   "name": "the copy answers with this run's marker once the unreachable MCP toolkit is detached",
+   "ok": true,
+   "observed": "I’m ChatGPT, an AI assistant here to help with your questions.\nRef: FK5-12301639"
   },
   {
    "step": "6",
    "name": "the reply holds no dummy secret",
    "ok": true,
    "observed": "reply scanned"
+  },
+  {
+   "step": "7",
+   "name": "project switched in storage",
+   "ok": true,
+   "info": true,
+   "observed": {
+    "from": "<TARGET_PROJECT>",
+    "to": "<RUN_PID>"
+   }
   },
   {
    "step": "7",
@@ -397,7 +411,7 @@
    "name": "Copy link clicked",
    "ok": true,
    "info": true,
-   "observed": "no error"
+   "observed": "no error; the clipboard is not read (a headed browser asks for permission and the run would hang)"
   },
   {
    "step": "7",
@@ -429,19 +443,19 @@
    "name": "delete confirmation",
    "ok": true,
    "info": true,
-   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301409? Enter the name to complete the action.\nName\nCancel\nDelete"
+   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301639? Enter the name to complete the action.\nName\nCancel\nDelete"
   },
   {
    "step": "7",
    "name": "Delete asks for confirmation before removing the toolkit",
    "ok": true,
-   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301409? Enter the name to complete the action.\nName\nCancel\nDelete"
+   "observed": "Delete confirmation\nAre you sure you want to delete qa5-fk5-tavily-12301639? Enter the name to complete the action.\nName\nCancel\nDelete"
   },
   {
    "step": "7",
    "name": "cancelling leaves the toolkit in place",
    "ok": true,
-   "observed": "qa5-fk5-tavily-12301409"
+   "observed": "qa5-fk5-tavily-12301639"
   },
   {
    "step": "8",
@@ -454,13 +468,13 @@
    "name": "Hire wizard, bindings step",
    "ok": true,
    "info": true,
-   "observed": "Hire qa5-fk5-agent-12301409\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301409\n​\ntavily for qa5-fk5-tavily-12301409\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301409\n​\nmcp for qa5-fk5-mcp-12301409\nThis project has no mcp toolkit. Create a toolkit\nCancel\nBack\nNext"
+   "observed": "Hire qa5-fk5-agent-12301639\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301639\n​\ntavily for qa5-fk5-tavily-12301639\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301639\n​\nmcp for qa5-fk5-mcp-12301639\nThis project has no mcp toolkit. Create a toolkit\nCancel\nBack\nNext"
   },
   {
    "step": "8",
    "name": "the Bindings step names both toolkits the Catalog agent needs",
    "ok": true,
-   "observed": "Hire qa5-fk5-agent-12301409\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301409\n​\ntavily for qa5-fk5-tavily-12301409\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301409\n​\nmcp for qa5-fk5-mcp-12301409\nThis project has no mcp toolkit. Create"
+   "observed": "Hire qa5-fk5-agent-12301639\nStep 3 of 4: Bindings\nBind what the agent needs\ntavily for qa5-fk5-tavily-12301639\n​\ntavily for qa5-fk5-tavily-12301639\nThis project has no tavily toolkit. Create a toolkit\nmcp for qa5-fk5-mcp-12301639\n​\nmcp for qa5-fk5-mcp-12301639\nThis project has no mcp toolkit. Create"
   },
   {
    "step": "8",
@@ -491,14 +505,14 @@
   },
   {
    "step": "9",
-   "name": "delete fork toolkit qa5-fk5-mcp-12301409",
+   "name": "delete fork toolkit qa5-fk5-mcp-12301639",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
   },
   {
    "step": "9",
-   "name": "delete fork toolkit qa5-fk5-tavily-12301409",
+   "name": "delete fork toolkit qa5-fk5-tavily-12301639",
    "ok": true,
    "info": true,
    "observed": "HTTP 204"
@@ -564,7 +578,7 @@
   "build": "demo.elitea.ai as of 2026-12-30 (no version in the UI; code read at elitea-platform@3c27b2aa6)",
   "report": "reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-005.md",
   "kind": "round",
-  "at": "2026-12-30T10:29Z"
+  "at": "2026-12-30T12:50Z"
  },
  "journey_doc": "journeys/fork/UJ-FORK-005-fork-credentials-and-toolkits.md",
  "assets": [
@@ -579,6 +593,7 @@
   "UJ-FORK-005-4.png",
   "UJ-FORK-005-5.png",
   "UJ-FORK-005-6-control-source-reply.png",
+  "UJ-FORK-005-6-reply-detached.png",
   "UJ-FORK-005-6-reply.png",
   "UJ-FORK-005-6-toolkit.png",
   "UJ-FORK-005-6.png",
@@ -602,6 +617,7 @@
   "UJ-FORK-005-4.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-4.png",
   "UJ-FORK-005-5.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-5.png",
   "UJ-FORK-005-6-control-source-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-control-source-reply.png",
+  "UJ-FORK-005-6-reply-detached.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-reply-detached.png",
   "UJ-FORK-005-6-reply.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-reply.png",
   "UJ-FORK-005-6-toolkit.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6-toolkit.png",
   "UJ-FORK-005-6.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-6.png",

@@ -194,14 +194,24 @@ await step(6, 'Re-enter the credential in the target: warning gone, the copy ans
     return poll(lastReply, x => !x.user && x.done && x.text.length > 3, 120000, 1000);
   };
   const noRun = t => /usage budget|current execution path|DEPENDENCY_UNAVAILABLE|runtime dependency is unavailable/i.test(t);
-  const r = await chatOnce(targetPid, fork.id);
+  let r = await chatOnce(targetPid, fork.id);
   await shot('6-reply', await lastMessage());
   if (noRun(r.text)) {
-    // Control: the SOURCE agent (same model, same toolkits) in the source project. Same answer there = the environment, not the fork.
+    // Control: the SOURCE agent (same model, same toolkits) in the source project. Same answer there = the fixture, not the fork.
     const c = await chatOnce(PID, agent.id);
     await shot('6-control-source-reply', await lastMessage());
-    info('NOT RUN: the copy cannot run in the target project', `${r.text.replace(/\s+/g, ' ').slice(0, 160)} | source agent in the source project: ${c.text.replace(/\s+/g, ' ').slice(0, 160)}`);
+    info('first answer of the copy and of the source agent (both toolkits attached)', `${r.text.replace(/\s+/g, ' ').slice(0, 140)} | ${c.text.replace(/\s+/g, ' ').slice(0, 140)}`);
     if (!noRun(c.text)) await expect('the copy answers with this run\'s marker (the source agent does answer)', false, r.text.slice(-200));
+    else {
+      // The MCP fixture points at a server that does not exist, and an agent with an unreachable MCP does not run. Detach it from the
+      // COPY only (API) and ask again: the tavily toolkit with the re-entered credential stays attached.
+      const fm = forkTools.find(t => t.type === 'mcp'), det = (await api('GET', `/elitea_core/application/prompt_lib/${targetPid}/${fork.id}`)).json || {};
+      const dr = await api('PATCH', `/elitea_core/tool/prompt_lib/${targetPid}/${fm.id}`, { entity_id: Number(fork.id), entity_version_id: Number(det.version_details.id), entity_type: 'agent', has_relation: false });
+      info('detach the unreachable MCP toolkit from the copy', `HTTP ${dr.status}`);
+      r = await chatOnce(targetPid, fork.id);
+      await shot('6-reply-detached', await lastMessage());
+      await expect('the copy answers with this run\'s marker once the unreachable MCP toolkit is detached', r.text.includes(MARK), r.text.slice(-200));
+    }
   } else await expect('the copy answers with this run\'s marker', r.text.includes(MARK), r.text.slice(-200));
   await expect('the reply holds no dummy secret', count(r.text, TOKEN) === 0, 'reply scanned');
 });
@@ -216,7 +226,9 @@ await step(7, 'Toolkit overflow menu: Export, Fork, Copy link, Pin to top, Delet
   await shot('7-menu', page.getByRole('menu'));
   await expect('the menu lists Export, Fork, Copy link, Pin to top and Delete (old app)', ['Export', 'Fork', 'Copy link', 'Pin to top', 'Delete'].every(x => items.some(i => i.startsWith(x))), items.join(' | '), { defect: 'D3' });
   const copy = page.getByRole('menuitem', { name: 'Copy link' });
-  if (await copy.isVisible().catch(() => false)) { await copy.click(); await wait(800); info('Copy link clicked', 'no error'); } else await page.keyboard.press('Escape');
+  if (await copy.isVisible().catch(() => false)) { await copy.click(); await wait(800);
+    info('Copy link clicked', 'no error; the clipboard is not read (a headed browser asks for permission and the run would hang)');
+  } else await page.keyboard.press('Escape');
   await expect('the toolkit page shows no dummy secret', count(await page.content(), TOKEN) === 0, 'page html scanned');
   // Pin / unpin from the list card (NG has no Pin item in the toolkit menu)
   await openApp('toolkits', page.getByTestId('toolkit-card'));
