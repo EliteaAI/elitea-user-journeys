@@ -1,0 +1,368 @@
+{
+ "spec": "specs/fork/journeys/UJ-FORK-003-fork-viewer-role.js",
+ "run": "12301339",
+ "base": "https://demo.elitea.ai",
+ "project": "<RUN_PID>",
+ "ok": false,
+ "steps": [
+  {
+   "n": "0",
+   "title": "Seed an agent and a pipeline in the source project (API)",
+   "ok": true,
+   "at": "094001",
+   "shot": "evidence/j3-0.png",
+   "ms": 9307
+  },
+  {
+   "n": "1",
+   "title": "Agent: ⋮ → Fork → \"Fork parameters\": agent entity, the source project is not in the target list",
+   "ok": false,
+   "at": "094010",
+   "shot": "evidence/j3-1.png",
+   "ms": 16002
+  },
+  {
+   "n": "2",
+   "title": "Viewer: fork the agent into a project where the account is only a Viewer → rejected",
+   "ok": true,
+   "at": "094026",
+   "shot": "evidence/j3-2.png",
+   "ms": 1880
+  },
+  {
+   "n": "3",
+   "title": "Viewer: fork the pipeline into the same project → rejected",
+   "ok": true,
+   "at": "094028",
+   "shot": "evidence/j3-3.png",
+   "ms": 1881
+  },
+  {
+   "n": "4",
+   "title": "Nothing was created in the Viewer project; the API answers 403 for the account",
+   "ok": true,
+   "at": "094030",
+   "shot": "evidence/j3-4.png",
+   "ms": 1872
+  },
+  {
+   "n": "5",
+   "title": "SIMULATED 403: how the dialog shows a refused fork (the Viewer project itself is not needed)",
+   "ok": false,
+   "at": "094032",
+   "shot": "evidence/j3-5.png",
+   "ms": 15951
+  },
+  {
+   "n": "6",
+   "title": "Editor/Admin: fork the agent into a project with edit rights → no error",
+   "ok": false,
+   "at": "094048",
+   "shot": "evidence/j3-6.png",
+   "ms": 46292
+  },
+  {
+   "n": "7",
+   "title": "Editor/Admin: fork the pipeline into the same project → no error",
+   "ok": false,
+   "at": "094134",
+   "shot": "evidence/j3-7.png",
+   "ms": 46388
+  },
+  {
+   "n": "8",
+   "title": "Catalog (Marketplace): Hire / Fork is offered in a project with edit rights",
+   "ok": true,
+   "at": "094221",
+   "shot": "evidence/j3-8.png",
+   "ms": 9628
+  },
+  {
+   "n": "9",
+   "title": "Cleanup: delete the copies and the fixtures (API)",
+   "ok": true,
+   "at": "094231",
+   "shot": "evidence/j3-9.png",
+   "ms": 1878
+  }
+ ],
+ "checks": [
+  {
+   "step": "0",
+   "name": "the agent opens in the source project",
+   "ok": true,
+   "observed": "/app/agents/all/170?name=qa5-fk3-agent-12301339"
+  },
+  {
+   "step": "1",
+   "name": "fork dialog",
+   "ok": true,
+   "info": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk3-agent-12301339\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "1",
+   "name": "the dialog title reads \"Fork parameters\"",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk3-agent-12301339\nType: agent\nCance"
+  },
+  {
+   "step": "1",
+   "name": "the main entity is the agent, type agent",
+   "ok": true,
+   "observed": "Fork parameters\nPROJECT\n​\n​\nMAIN ENTITY\nqa5-fk3-agent-12301339\nType: agent\nCancel\nFork"
+  },
+  {
+   "step": "1",
+   "name": "Fork is disabled until a project is picked",
+   "ok": false,
+   "observed": "Fork button",
+   "defect": "D1"
+  },
+  {
+   "step": "1",
+   "name": "project options",
+   "ok": true,
+   "info": true,
+   "observed": [
+    "Select project",
+    "<TARGET>"
+   ]
+  },
+  {
+   "step": "1",
+   "name": "the source project is not offered as a target",
+   "ok": true,
+   "observed": "options: Select project | <TARGET>"
+  },
+  {
+   "step": "2",
+   "name": "BLOCKED step 2",
+   "ok": true,
+   "info": true,
+   "observed": "no Viewer project: pass RUN_VARS=\"VIEWER:'<name>',VIEWER_PID:'<id>'\" (an account with the Viewer role only in that project)"
+  },
+  {
+   "step": "3",
+   "name": "BLOCKED step 3",
+   "ok": true,
+   "info": true,
+   "observed": "no Viewer project: pass RUN_VARS=\"VIEWER:'<name>',VIEWER_PID:'<id>'\" (an account with the Viewer role only in that project)"
+  },
+  {
+   "step": "4",
+   "name": "BLOCKED step 4",
+   "ok": true,
+   "info": true,
+   "observed": "no VIEWER_PID: pass RUN_VARS=\"VIEWER:'<name>',VIEWER_PID:'<id>'\""
+  },
+  {
+   "step": "5",
+   "name": "real 403 body from a project the account may not use (GET, shape only)",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 403 {\"error\":\"insufficient permissions\"}"
+  },
+  {
+   "step": "5",
+   "name": "simulated 403 shown as",
+   "ok": true,
+   "info": true,
+   "observed": "error:insufficient permissions"
+  },
+  {
+   "step": "5",
+   "name": "the fork request went out once and the stub answered 403 (nothing reached the server)",
+   "ok": true,
+   "observed": "hits 1"
+  },
+  {
+   "step": "5",
+   "name": "the dialog shows an error and no success notice",
+   "ok": true,
+   "observed": "error:insufficient permissions"
+  },
+  {
+   "step": "5",
+   "name": "the message says \"Access denied\" and names the project (old app: Access denied: you don't have permission to fork into the \"<project>\" project)",
+   "ok": false,
+   "observed": "error:insufficient permissions",
+   "defect": "D3"
+  },
+  {
+   "step": "6",
+   "name": "Fork is enabled once an editable project is picked",
+   "ok": true,
+   "observed": "<TARGET>"
+  },
+  {
+   "step": "6",
+   "name": "after Fork",
+   "ok": true,
+   "info": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "the agent fork into the editable project works with no error (\"Access denied\" never appears)",
+   "ok": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "6",
+   "name": "a \"Fork Complete\" view with a Got it button is shown (old app)",
+   "ok": false,
+   "observed": "notice:A copy was created in the chosen project.",
+   "defect": "D2"
+  },
+  {
+   "step": "6",
+   "name": "the agent copy exists in the editable project under the same name",
+   "ok": true,
+   "observed": "target has the copy"
+  },
+  {
+   "step": "7",
+   "name": "Fork is enabled once an editable project is picked",
+   "ok": true,
+   "observed": "<TARGET>"
+  },
+  {
+   "step": "7",
+   "name": "after Fork",
+   "ok": true,
+   "info": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "7",
+   "name": "the pipeline fork into the editable project works with no error (\"Access denied\" never appears)",
+   "ok": true,
+   "observed": "notice:A copy was created in the chosen project."
+  },
+  {
+   "step": "7",
+   "name": "a \"Fork Complete\" view with a Got it button is shown (old app)",
+   "ok": false,
+   "observed": "notice:A copy was created in the chosen project.",
+   "defect": "D2"
+  },
+  {
+   "step": "7",
+   "name": "the pipeline copy exists in the editable project under the same name",
+   "ok": true,
+   "observed": "target has the copy"
+  },
+  {
+   "step": "8",
+   "name": "Hire is enabled in a project where the account can create agents",
+   "ok": true,
+   "observed": "marketplace-hire"
+  },
+  {
+   "step": "8",
+   "name": "the Hire menu offers Fork",
+   "ok": true,
+   "observed": "marketplace-hire-fork"
+  },
+  {
+   "step": "8",
+   "name": "BLOCKED step 8",
+   "ok": true,
+   "info": true,
+   "observed": "Viewer half: no VIEWER_PID, so \"Hire is disabled in a Viewer project\" was not looked at"
+  },
+  {
+   "step": "8",
+   "name": "Hire/Fork wizard not walked to the end",
+   "ok": true,
+   "info": true,
+   "observed": "NOT RUN: the Catalog hire creates a copy; covered by the dialog fork of steps 6-7"
+  },
+  {
+   "step": "8",
+   "name": "delete agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete pipeline",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete agent",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "8",
+   "name": "delete pipeline",
+   "ok": true,
+   "info": true,
+   "observed": "HTTP 204"
+  },
+  {
+   "step": "9",
+   "name": "blocked steps",
+   "ok": true,
+   "info": true,
+   "observed": "2, 3, 4, 8"
+  }
+ ],
+ "defects": {
+  "D1": "reproduced",
+  "D3": "reproduced",
+  "D2": "reproduced"
+ },
+ "fixtures": {
+  "qa5-fk3-agent-12301339": {
+   "kind": "agent",
+   "id": "170",
+   "versions": [
+    {
+     "name": "base",
+     "id": "199"
+    }
+   ]
+  },
+  "qa5-fk3-pipe-12301339": {
+   "kind": "pipeline",
+   "id": "171",
+   "versions": [
+    {
+     "name": "base",
+     "id": "200"
+    }
+   ]
+  }
+ },
+ "watched": {},
+ "server_errors": [],
+ "req_failed": [],
+ "page_errors": [],
+ "env_suspect": false,
+ "verdict": "KNOWN",
+ "id": "UJ-FORK-003",
+ "slug": "fork-viewer-role",
+ "n": 3,
+ "title": "Fork and the Viewer role",
+ "priority": "1",
+ "area": "fork",
+ "old_status": "WORKS",
+ "report_verdict": "PARTIAL (D1, D2, D3 candidate; Viewer steps BLOCKED)",
+ "published": {
+  "date": "2026-12-30",
+  "qa": "maryna-apanasik",
+  "build": "not exposed in the UI (code read at the local elitea-platform checkout, 2026-12-30)",
+  "report": "reports/fork/2026-12-30-maryna-apanasik-UJ-FORK-003.md",
+  "kind": "round",
+  "at": "2026-12-30T09:53Z"
+ },
+ "journey_doc": "journeys/fork/UJ-FORK-003-fork-viewer-role.md"
+}

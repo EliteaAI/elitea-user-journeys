@@ -25,6 +25,7 @@ https://demo.elitea.ai.
    harness/envcheck.sh      # env up, session logged in, project reachable
    ./run.sh check           # syntax gate
    ./run.sh UJ-FORK-001   # → evidence/UJ-FORK-001-<VERDICT>.webm, UJ-FORK-001-<step>.png, UJ-FORK-001.json
+   ./run.sh UJ-FORK-003   # → evidence/UJ-FORK-003-<VERDICT>.webm, UJ-FORK-003-<step>.png, UJ-FORK-003.json
    ```
    Give your own private project every time (there is no default): `RUN_PID=<id> ./run.sh <ID>`.
    Another env: `RUN_BASE=https://… RUN_PID=… RUN_SESSION=… ./run.sh <ID>`.
@@ -59,6 +60,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | ID | Journey | Priority | Spec | Run | Latest evidence |
 |---|---|---|---|---|---|
 | [UJ-FORK-001](../../journeys/fork/UJ-FORK-001-fork-chosen-version-to-team.md) | Copy my agent's chosen version into a team project and keep working on it there | 1 | [`UJ-FORK-001-fork-chosen-version-to-team.js`](journeys/UJ-FORK-001-fork-chosen-version-to-team.js) | `./run.sh UJ-FORK-001` | [evidence](../../evidence/fork/UJ-FORK-001.md) |
+| [UJ-FORK-003](../../journeys/fork/UJ-FORK-003-fork-viewer-role.md) | Fork and the Viewer role | 1 | [`UJ-FORK-003-fork-viewer-role.js`](journeys/UJ-FORK-003-fork-viewer-role.js) | `./run.sh UJ-FORK-003` | [evidence](../../evidence/fork/UJ-FORK-003.md) |
 | [UJ-FORK-004](../../journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md) | Fork a pipeline with nested pipelines and agents, run it in the target, independent of the source | 1 | [`UJ-FORK-004-fork-nested-pipeline-tree.js`](journeys/UJ-FORK-004-fork-nested-pipeline-tree.js) | `./run.sh UJ-FORK-004` | [evidence](../../evidence/fork/UJ-FORK-004.md) |
 | [UJ-FORK-006](../../journeys/fork/UJ-FORK-006-fork-catalog-skill.md) | Fork a Catalog skill to edit it: read-only until forked, the fork keeps its files and works in an agent | 1 | [`UJ-FORK-006-fork-catalog-skill.js`](journeys/UJ-FORK-006-fork-catalog-skill.js) | `./run.sh UJ-FORK-006` | [evidence](../../evidence/fork/UJ-FORK-006.md) |
 | [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) | Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit | 2 | [`UJ-FORK-007-fork-safeguards.js`](journeys/UJ-FORK-007-fork-safeguards.js) | `./run.sh UJ-FORK-007` | [evidence](../../evidence/fork/UJ-FORK-007.md) |
