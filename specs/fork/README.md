@@ -62,6 +62,7 @@ takes it into the skills' shared memory from there. `LESSONS.md` is ignored by g
 | [UJ-FORK-004](../../journeys/fork/UJ-FORK-004-fork-nested-pipeline-tree.md) | Fork a pipeline with nested pipelines and agents, run it in the target, independent of the source | 1 | [`UJ-FORK-004-fork-nested-pipeline-tree.js`](journeys/UJ-FORK-004-fork-nested-pipeline-tree.js) | `./run.sh UJ-FORK-004` | [evidence](../../evidence/fork/UJ-FORK-004.md) |
 | [UJ-FORK-006](../../journeys/fork/UJ-FORK-006-fork-catalog-skill.md) | Fork a Catalog skill to edit it: read-only until forked, the fork keeps its files and works in an agent | 1 | [`UJ-FORK-006-fork-catalog-skill.js`](journeys/UJ-FORK-006-fork-catalog-skill.js) | `./run.sh UJ-FORK-006` | [evidence](../../evidence/fork/UJ-FORK-006.md) |
 | [UJ-FORK-007](../../journeys/fork/UJ-FORK-007-fork-safeguards.md) | Fork safeguards: cancel leaves nothing, forking the same agent again gives another copy, a 50-skill agent forks at the skill limit | 2 | [`UJ-FORK-007-fork-safeguards.js`](journeys/UJ-FORK-007-fork-safeguards.js) | `./run.sh UJ-FORK-007` | [evidence](../../evidence/fork/UJ-FORK-007.md) |
+| [UJ-FORK-009](../../journeys/fork/UJ-FORK-009-fork-own-skill-to-another-project.md) | Fork my own skill (a non-base version) into another project: text, tags, licence, extra frontmatter, icon, lineage | 1 | [`UJ-FORK-009-fork-own-skill-to-another-project.js`](journeys/UJ-FORK-009-fork-own-skill-to-another-project.js) | `12281656` KNOWN | [evidence](../../evidence/fork/UJ-FORK-009.md) |
 
 ## Controls
 
