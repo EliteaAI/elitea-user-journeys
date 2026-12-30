@@ -602,8 +602,7 @@
   "UJ-FORK-005-7.png",
   "UJ-FORK-005-8-bindings.png",
   "UJ-FORK-005-8.png",
-  "UJ-FORK-005-9.png",
-  "UJ-FORK-005-KNOWN.webm"
+  "UJ-FORK-005-9.png"
  ],
  "asset_urls": {
   "UJ-FORK-005-0.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-0.png",
@@ -626,7 +625,6 @@
   "UJ-FORK-005-7.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-7.png",
   "UJ-FORK-005-8-bindings.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-8-bindings.png",
   "UJ-FORK-005-8.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-8.png",
-  "UJ-FORK-005-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-9.png",
-  "UJ-FORK-005-KNOWN.webm": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-KNOWN.webm"
+  "UJ-FORK-005-9.png": "https://github.com/EliteaAI/elitea-user-journeys/releases/download/evidence-fork/UJ-FORK-005-9.png"
  }
 }
