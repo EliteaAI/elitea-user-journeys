@@ -90,7 +90,7 @@ Cases in plan: 6 · Run: 26 · Same: 11 · Differs: 12 · Blocked: 0 · Not run:
 
 #### Extra features in NG and notes (not defects)
 
-- The Fork menu item is hidden in the source project when the account lacks `models.applications.fork.post` there; the permission in the TARGET project is only checked by the server, and the server checks `fork.post`, which the Viewer role holds: this is why a Viewer can fork into the project (defect candidate D4, drafted in `bugs/BUG-J3-1-viewer-can-fork.md`).
+- The Fork menu item is hidden in the source project when the account lacks `models.applications.fork.post` there; the permission in the TARGET project is only checked by the server, and the server checks `fork.post`, which the Viewer role holds: this is why a Viewer can fork into the project (D4, [#4975](https://github.com/elitea-ng/elitea-platform/issues/4975)).
 - The Fork dialog lists every project the account belongs to except the source, Viewer projects included; the old app did not offer its read-only project at all.
 - A copy made in a Viewer project cannot be deleted by the Viewer (DELETE answers 403): it stays until someone with edit rights removes it.
 - Catalog: NG has no Fork dialog on a Catalog agent; the Marketplace listing has a **Hire** split button (Install / Fork) that copies into the current project and is disabled without the create permission (disabled in the Viewer project: checked). The old Catalog offers a project list.
